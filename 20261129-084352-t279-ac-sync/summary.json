@@ -1,0 +1,135 @@
+{
+  "batch": "20261129-084352-t279-ac-sync",
+  "preset": "t279-ac-sync",
+  "tickrate": "sprint",
+  "runs": 17,
+  "scenarios": {
+    "t279-600-ac-nodrop": {
+      "n": 8,
+      "blueWin": {
+        "mean": 0.44,
+        "se": 0.06
+      },
+      "redWin": {
+        "mean": 0.56,
+        "se": 0.06
+      },
+      "blueSurvivors": {
+        "mean": 59.5,
+        "se": 10.88
+      },
+      "redSurvivors": {
+        "mean": 53.38,
+        "se": 8.3
+      },
+      "blueCasualties": {
+        "mean": 240.5,
+        "se": 10.88
+      },
+      "seconds": {
+        "mean": 166.7,
+        "se": 13.3
+      },
+      "blueDamage": {
+        "mean": 6450.26,
+        "se": 165.05
+      },
+      "redDamage": {
+        "mean": 6254.16,
+        "se": 177.86
+      },
+      "blueAccuracy": {
+        "mean": 0.67,
+        "se": 0.01
+      },
+      "meanEnemyDist": {
+        "mean": 39.95,
+        "se": 0.97
+      },
+      "cohesion": {
+        "mean": 21.71,
+        "se": 0.48
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 1.15,
+        "se": 0.18
+      },
+      "perfPeakMs": {
+        "mean": 17.18,
+        "se": 3.48
+      },
+      "stuck": 0,
+      "timeouts": 7
+    },
+    "t279-600-ac-nodrop-nosync": {
+      "n": 8,
+      "blueWin": {
+        "mean": 0.5,
+        "se": 0.0
+      },
+      "redWin": {
+        "mean": 0.5,
+        "se": 0.0
+      },
+      "blueSurvivors": {
+        "mean": 30.63,
+        "se": 8.14
+      },
+      "redSurvivors": {
+        "mean": 78.88,
+        "se": 6.23
+      },
+      "blueCasualties": {
+        "mean": 269.38,
+        "se": 8.14
+      },
+      "seconds": {
+        "mean": 180.0,
+        "se": 0.0
+      },
+      "blueDamage": {
+        "mean": 5923.32,
+        "se": 154.93
+      },
+      "redDamage": {
+        "mean": 6909.03,
+        "se": 120.67
+      },
+      "blueAccuracy": {
+        "mean": 0.68,
+        "se": 0.01
+      },
+      "meanEnemyDist": {
+        "mean": 37.74,
+        "se": 0.62
+      },
+      "cohesion": {
+        "mean": 22.71,
+        "se": 1.75
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.95,
+        "se": 0.03
+      },
+      "perfPeakMs": {
+        "mean": 12.84,
+        "se": 0.84
+      },
+      "stuck": 0,
+      "timeouts": 8
+    }
+  },
+  "findings": [
+    "t279-600-ac-nodrop: 7/8 corridas llegaron al tope de tiempo",
+    "t279-600-ac-nodrop-nosync: 8/8 corridas llegaron al tope de tiempo",
+    "t279-600-ac-nodrop: el ganador cambia entre sprint y velocidad normal con la misma semilla (la IA no es determinista; si se repite en varios lotes, revisar)"
+  ]
+}
