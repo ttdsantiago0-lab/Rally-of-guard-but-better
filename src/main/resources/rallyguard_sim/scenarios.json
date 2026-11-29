@@ -6994,6 +6994,16 @@
    ],
    "seeds": 8,
    "minutes": 3
+  },
+  "t266-dung3": {
+   "scenarios": [
+    "t266-dung3-iaf-g12",
+    "t266-dung3-ac-v8",
+    "t266-dung3-nada-v8",
+    "t266-dung3-ac-z16"
+   ],
+   "seeds": 5,
+   "minutes": 3
   }
  },
  "checks": [
@@ -110717,6 +110727,102 @@
    },
    "minutes": 3,
    "note": "F244: arsenal, 8 espadas vs 16 zombis (blueHand:iceandfire:dragonsteel_ice_sword)"
+  },
+  {
+   "id": "t266-dung3-iaf-g12",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "place:iceandfire:graveyard",
+    "guardians:iceandfire:ghost:12"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "minutes": 3,
+   "note": "F245: mazmorra con guardianes (place:iceandfire:graveyard, guardians:iceandfire:ghost:12)"
+  },
+  {
+   "id": "t266-dung3-ac-v8",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "placeTpl:alexscaves:underground_cabin_3",
+    "guardians:minecraft:vindicator:8"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "minutes": 3,
+   "note": "F245: mazmorra con guardianes (placeTpl:alexscaves:underground_cabin_3, guardians:minecraft:vindicator:8)"
+  },
+  {
+   "id": "t266-dung3-nada-v8",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "struct",
+    "guardians:minecraft:vindicator:8"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "minutes": 3,
+   "note": "F245: mazmorra con guardianes (struct, guardians:minecraft:vindicator:8)"
+  },
+  {
+   "id": "t266-dung3-ac-z16",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "placeTpl:alexscaves:underground_cabin_3",
+    "guardians:minecraft:zombie:16"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "minutes": 3,
+   "note": "F245: mazmorra con guardianes (placeTpl:alexscaves:underground_cabin_3, guardians:minecraft:zombie:16)"
   }
  ]
 }

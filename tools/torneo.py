@@ -4957,6 +4957,29 @@ def gen_dung263(seeds=3):
     replace_round(d, 't263-', new, presets); save(d)
     print(','.join(presets))
 
+def gen_dung266(seeds=5):
+    """F245 (O12 propuesto): mazmorras, capacidad 3, un rojo que pegue. Igual que gen_dung263 (llano, distance 20,
+    off:morale, nostuck, azul 8 = 4 escudos + 4 arcos rango 1, 3 min, sin fullTime) con rojos mayores. Brazos:
+    iaf-g12 = place:iceandfire:graveyard + 12 iceandfire:ghost; ac-v8 = placeTpl:alexscaves:underground_cabin_3 + 8
+    vindicadores; nada-v8 = control (struct, sin estructura) + 8 vindicadores; ac-z16 = cabaña + 16 zombis. Un preset
+    t266-dung3, n = 5 (exploración), con mods (lista explícita), seed 26600. Sin Java."""
+    d = load()
+    arms = (('iaf-g12', ['place:iceandfire:graveyard', 'guardians:iceandfire:ghost:12']),
+            ('ac-v8', ['placeTpl:alexscaves:underground_cabin_3', 'guardians:minecraft:vindicator:8']),
+            ('nada-v8', ['struct', 'guardians:minecraft:vindicator:8']),
+            ('ac-z16', ['placeTpl:alexscaves:underground_cabin_3', 'guardians:minecraft:zombie:16']))
+    new, presets = [], {}
+    for arm, extra in arms:
+        sid = f't266-dung3-{arm}'
+        new.append({'id': sid, 'terrain': 'flat', 'distance': 20, 'position': 'front',
+                    'tags': ['off:morale', 'nostuck'] + extra,
+                    'blue': {'kind': 'guard', 'count': 8, 'role': 'mix:shield=4,archer=4', 'rank': 1},
+                    'red': {'kind': 'guard', 'count': 0}, 'minutes': 3,
+                    'note': 'F245: mazmorra con guardianes (' + ', '.join(extra) + ')'})
+        presets.setdefault('t266-dung3', {'scenarios': [], 'seeds': seeds, 'minutes': 3})['scenarios'].append(sid)
+    replace_round(d, 't266-', new, presets); save(d)
+    print(','.join(presets))
+
 def gen_ignishoy264(seeds=30):
     """F243 (O6): ¿se mantiene la cifra de O6 con los valores por defecto de hoy, y qué da un mixto? Copias exactas de
     t88-ignis (8 arcos netherita+, control de O6): a8 = sin cambios, s4a4 = rol mix:shield=4,archer=4, s4a4-nosync =
@@ -5073,6 +5096,8 @@ if __name__ == '__main__':
     cmd = sys.argv[1]
     if cmd == 'gen-arma265':
         gen_arma265()
+    if cmd == 'gen-dung266':
+        gen_dung266()
     if cmd == 'gen-dung263':
         gen_dung263()
     if cmd == 'gen-ignishoy264':
