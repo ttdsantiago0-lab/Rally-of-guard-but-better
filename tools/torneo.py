@@ -4902,7 +4902,11 @@ def gen_responde256(seeds=20):
                   {'tags': [f'instruction:{ins}', 'instructionAt:10', 'nostuck', 'ordResp'], 'blue': n, 'red': n,
                    'role': f'mix:shield={n - n // 2},archer={n // 2}'})
                  for ins in ('AVANZAR', 'MANTENER_LINEA', 'RETIRARSE', 'FLANQUEAR') for n in (16, 64, 100))
-    presets = _copies(d, rows, 't256-', 'F235', lambda sid: 't256-responde', seeds)
+    # 2.o preset (ejecutor, 29-nov): con el mismo número la pelea acaba a los 10-15 s (prueba de vida falla);
+    # t256-responde-r4 = mismas filas con 4 vindicadores por guardia (100 -> 400, el tope por bando)
+    rows += tuple((sid + '-r4', b, dict(ch, red=4 * ch['red'])) for sid, b, ch in rows)
+    presets = _copies(d, rows, 't256-', 'F235',
+                      lambda sid: 't256-responde-r4' if sid.endswith('-r4') else 't256-responde', seeds)
     for sc in d['scenarios']:
         if sc['id'].startswith('t256-'):
             sc['tags'] = ['refuge:24' if t == 'refuge:50' else t for t in sc['tags']]

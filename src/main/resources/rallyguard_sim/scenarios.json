@@ -6899,6 +6899,24 @@
    ],
    "seeds": 20,
    "minutes": 2
+  },
+  "t256-responde-r4": {
+   "scenarios": [
+    "t256-avanzar-b16-r4",
+    "t256-avanzar-b64-r4",
+    "t256-avanzar-b100-r4",
+    "t256-mantener_linea-b16-r4",
+    "t256-mantener_linea-b64-r4",
+    "t256-mantener_linea-b100-r4",
+    "t256-retirarse-b16-r4",
+    "t256-retirarse-b64-r4",
+    "t256-retirarse-b100-r4",
+    "t256-flanquear-b16-r4",
+    "t256-flanquear-b64-r4",
+    "t256-flanquear-b100-r4"
+   ],
+   "seeds": 20,
+   "minutes": 2
   }
  },
  "checks": [
@@ -109204,6 +109222,474 @@
    "red": {
     "kind": "vindicator",
     "count": 100,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t256-avanzar-b16-r4",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:24",
+    "instruction:AVANZAR",
+    "instructionAt:10",
+    "nostuck",
+    "ordResp"
+   ],
+   "note": "F235: copia de t52-escape-vindicadores80-linea-pelear, tags = ['instruction:AVANZAR', 'instructionAt:10', 'nostuck', 'ordResp'], blue = 16, red = 64, role = mix:shield=8,archer=8",
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mix:shield=8,archer=8",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 64,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t256-avanzar-b64-r4",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:24",
+    "instruction:AVANZAR",
+    "instructionAt:10",
+    "nostuck",
+    "ordResp"
+   ],
+   "note": "F235: copia de t52-escape-vindicadores80-linea-pelear, tags = ['instruction:AVANZAR', 'instructionAt:10', 'nostuck', 'ordResp'], blue = 64, red = 256, role = mix:shield=32,archer=32",
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "mix:shield=32,archer=32",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 256,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t256-avanzar-b100-r4",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:24",
+    "instruction:AVANZAR",
+    "instructionAt:10",
+    "nostuck",
+    "ordResp"
+   ],
+   "note": "F235: copia de t52-escape-vindicadores80-linea-pelear, tags = ['instruction:AVANZAR', 'instructionAt:10', 'nostuck', 'ordResp'], blue = 100, red = 400, role = mix:shield=50,archer=50",
+   "blue": {
+    "kind": "guard",
+    "count": 100,
+    "role": "mix:shield=50,archer=50",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 400,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t256-mantener_linea-b16-r4",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:24",
+    "instruction:MANTENER_LINEA",
+    "instructionAt:10",
+    "nostuck",
+    "ordResp"
+   ],
+   "note": "F235: copia de t52-escape-vindicadores80-linea-pelear, tags = ['instruction:MANTENER_LINEA', 'instructionAt:10', 'nostuck', 'ordResp'], blue = 16, red = 64, role = mix:shield=8,archer=8",
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mix:shield=8,archer=8",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 64,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t256-mantener_linea-b64-r4",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:24",
+    "instruction:MANTENER_LINEA",
+    "instructionAt:10",
+    "nostuck",
+    "ordResp"
+   ],
+   "note": "F235: copia de t52-escape-vindicadores80-linea-pelear, tags = ['instruction:MANTENER_LINEA', 'instructionAt:10', 'nostuck', 'ordResp'], blue = 64, red = 256, role = mix:shield=32,archer=32",
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "mix:shield=32,archer=32",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 256,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t256-mantener_linea-b100-r4",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:24",
+    "instruction:MANTENER_LINEA",
+    "instructionAt:10",
+    "nostuck",
+    "ordResp"
+   ],
+   "note": "F235: copia de t52-escape-vindicadores80-linea-pelear, tags = ['instruction:MANTENER_LINEA', 'instructionAt:10', 'nostuck', 'ordResp'], blue = 100, red = 400, role = mix:shield=50,archer=50",
+   "blue": {
+    "kind": "guard",
+    "count": 100,
+    "role": "mix:shield=50,archer=50",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 400,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t256-retirarse-b16-r4",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:24",
+    "instruction:RETIRARSE",
+    "instructionAt:10",
+    "nostuck",
+    "ordResp"
+   ],
+   "note": "F235: copia de t52-escape-vindicadores80-linea-pelear, tags = ['instruction:RETIRARSE', 'instructionAt:10', 'nostuck', 'ordResp'], blue = 16, red = 64, role = mix:shield=8,archer=8",
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mix:shield=8,archer=8",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 64,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t256-retirarse-b64-r4",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:24",
+    "instruction:RETIRARSE",
+    "instructionAt:10",
+    "nostuck",
+    "ordResp"
+   ],
+   "note": "F235: copia de t52-escape-vindicadores80-linea-pelear, tags = ['instruction:RETIRARSE', 'instructionAt:10', 'nostuck', 'ordResp'], blue = 64, red = 256, role = mix:shield=32,archer=32",
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "mix:shield=32,archer=32",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 256,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t256-retirarse-b100-r4",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:24",
+    "instruction:RETIRARSE",
+    "instructionAt:10",
+    "nostuck",
+    "ordResp"
+   ],
+   "note": "F235: copia de t52-escape-vindicadores80-linea-pelear, tags = ['instruction:RETIRARSE', 'instructionAt:10', 'nostuck', 'ordResp'], blue = 100, red = 400, role = mix:shield=50,archer=50",
+   "blue": {
+    "kind": "guard",
+    "count": 100,
+    "role": "mix:shield=50,archer=50",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 400,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t256-flanquear-b16-r4",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:24",
+    "instruction:FLANQUEAR",
+    "instructionAt:10",
+    "nostuck",
+    "ordResp"
+   ],
+   "note": "F235: copia de t52-escape-vindicadores80-linea-pelear, tags = ['instruction:FLANQUEAR', 'instructionAt:10', 'nostuck', 'ordResp'], blue = 16, red = 64, role = mix:shield=8,archer=8",
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mix:shield=8,archer=8",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 64,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t256-flanquear-b64-r4",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:24",
+    "instruction:FLANQUEAR",
+    "instructionAt:10",
+    "nostuck",
+    "ordResp"
+   ],
+   "note": "F235: copia de t52-escape-vindicadores80-linea-pelear, tags = ['instruction:FLANQUEAR', 'instructionAt:10', 'nostuck', 'ordResp'], blue = 64, red = 256, role = mix:shield=32,archer=32",
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "mix:shield=32,archer=32",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 256,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t256-flanquear-b100-r4",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:24",
+    "instruction:FLANQUEAR",
+    "instructionAt:10",
+    "nostuck",
+    "ordResp"
+   ],
+   "note": "F235: copia de t52-escape-vindicadores80-linea-pelear, tags = ['instruction:FLANQUEAR', 'instructionAt:10', 'nostuck', 'ordResp'], blue = 100, red = 400, role = mix:shield=50,archer=50",
+   "blue": {
+    "kind": "guard",
+    "count": 100,
+    "role": "mix:shield=50,archer=50",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 400,
     "role": "native",
     "rank": 0,
     "formation": "LINE",
