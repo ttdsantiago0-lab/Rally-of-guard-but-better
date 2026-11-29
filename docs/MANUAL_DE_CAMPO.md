@@ -1083,6 +1083,8 @@ entera y cada pieza son neutras: sin ventanas se doblan los impactos perdidos pe
 - Regla práctica: contra Tremorzilla lleva **12 escudos** en netherita+; con 8 pierdes uno de cada tres.
 - Afinado (F240, t261, n = 30 pareadas, misma semilla): **10 escudos ganan 90 %** (jefe 3,6 %, 6,7 vivos, 68 s);
   12 ganan 30/30 (8,9 vivos, 58 s). Mínimo: 10; sin sustos: 12.
+- Confirmado (F258, 2.ª semilla 27800, n = 30 pareadas): 10 ganan 90 % otra vez (jefe 2,4 %, 6,7 vivos, 68 s); 12 ganan
+  30/30 (9,2 vivos, 57 s). Con las dos semillas (n = 60): **10 escudos ganan 90 %, jefe 3,0 %**; 12 no pierde nunca.
 
 ## Cuánto tarda una orden en plena pelea (F235, t256-responde-r4, n = 20 por celda, 1 semilla; solo sim)
 
