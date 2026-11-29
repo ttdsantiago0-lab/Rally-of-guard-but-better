@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (26)
+## Vivas (27)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -54,6 +54,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F236]] | O8 | lanzado | 2026-11-29 | Escala: reintento de 900 y 1000 con `maxSide` y 800 de referencia en el mismo lote |
 | [[F237]] |  | veredicto | 2026-11-29 | Mazmorras, prueba de capacidad: ¿puede la sim colocar una estructura de mod y pelear dentro? |
 | [[F238]] | O5 | lanzada | 2026-11-29 | Jefes: ¿cuántos escudos hacen falta contra Tremorzilla con `meleeSync` por defecto? |
+| [[F239]] | O3 | pendiente | 2026-11-29 | La salida de cuatro con más rojo: ¿desde cuánto retirarse es la jugada? |
 
 ## Cerradas recientes (20 de 223; todas en las notas de objetivo)
 
@@ -78,7 +79,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F230]] | O7 | (en [[Turnos 2026-11-28]]) [[F223]], `gh run list` (08:06Z). Sin pausa; ningún issue `decision-david`. Veredicto nuevo: [[F230]] PINTA IGUAL (mixto |
 | [[F231]] | O7 | ESCALA SIN SESGO |
 | [[F232]] | O7 | POR DEFECTO |
-| [[F233]] | O3 | (en [[Turnos 2026-11-29]]) de [[F233]], [[F235]], [[F236]], `gh run list` (04:53Z). Sin pausa; ningún issue `decision-david`. Veredictos nuevos |
+| [[F233]] | O3 | (en [[Turnos 2026-11-29]]) Veredicto nuevo: [[F233]] PELEAR GANA · GRUPO NO PROTEGE. |
 
 ## Objetivos
 
