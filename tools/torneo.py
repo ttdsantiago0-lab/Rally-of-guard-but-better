@@ -4933,8 +4933,21 @@ def gen_place258(seeds=3):
     replace_round(d, 't258-', new, presets); save(d)
     print(','.join(presets))
 
+def gen_tremorcurva259(seeds=30):
+    """F238 (O5): curva de escudos contra Tremorzilla con meleeSync por defecto (F232). Copias exactas de t87-escudos
+    (brazo de 16 de F216) cambiando solo blue = 8 / 12 / 16; sin melee:sync ni off:meleeSync (se mide el defecto).
+    Un preset t259-tremor-curva, n = 30, minutes 5, mods=bestiario, seed 25900."""
+    d = load()
+    rows = tuple((f't259-escudos{n}', 't87-escudos', {'blue': n}) for n in (8, 12, 16))
+    presets = _copies(d, rows, 't259-', 'F238', lambda sid: 't259-tremor-curva', seeds)
+    for p in presets.values():
+        p['minutes'] = 5
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
+    if cmd == 'gen-tremorcurva259':
+        gen_tremorcurva259()
     if cmd == 'gen-place258':
         gen_place258()
     if cmd == 'gen-responde256':
