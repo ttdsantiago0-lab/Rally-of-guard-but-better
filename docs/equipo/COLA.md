@@ -60,7 +60,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F248]] |  | hecha | 2026-11-29 | Shield Grid, capacidad 0: ¿cómo se monta y qué para un escudo de energía? |
 | [[F250]] | O7 | lanzada | 2026-11-29 | ¿Paga la capa de grupo a 8 contra 8 vindicadores en llano? 2.º lote |
 | [[F251]] |  | lanzada | 2026-11-29 | Mazmorras con un rojo que aguanta: cabaña + 16 vindicadores, con y sin capa de grupo |
-| [[F252]] |  | pendiente | 2026-11-29 | Shield Grid, fila 1: rojo duro hasta que el control sufra |
+| [[F252]] |  | lanzada | 2026-11-29 | Shield Grid, fila 1: rojo duro hasta que el control sufra |
 
 ## Cerradas recientes (20 de 230; todas en las notas de objetivo)
 
