@@ -1125,3 +1125,10 @@ Para medir si prende / congela hacen falta blancos que sobrevivan al golpe (pend
   siempre, pero la vida final pasa de 62 % a 99,9 %. Las flechas rojas que hieren bajan 84 % y 99,6 %.
 - En peleas de ~25 s el escudo no se agota (durabilidad ≥ 388/500, energía intacta). No tapa las flechas propias.
 - Creepers: en 8 peleas ninguno llegó a explotar; no hay dato sobre explosiones dentro de la caja.
+
+## Shield Grid contra Pax con pistola: estorba (F256, t276, n = 30 pareadas, 1 semilla; solo sim)
+
+- Mismo escudo tras 4 arcos contra 16 Pax (`scguns:pax`) a 40 bloques. Sin escudo ganan 63 % con 24,5 % de vida; con
+  escudo ganan 3 % con 1,4 %. Las balas no se paran (su daño sube un tercio) y los aciertos propios caen a la mitad
+  (62 → 32 %), cosa que contra esqueletos no pasó. Contra 8 Pax, igual signo: vida 92 → 40 %.
+- Regla: **no montar Shield Grid si el enemigo tiene armas de Scorched Guns.**
