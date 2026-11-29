@@ -1166,3 +1166,10 @@ calidad). Quitándolas, AVANZAR con 100 guardias pasa de 7,5 a 2,7 s y RETIRARSE
 guardias al avanzar (llegan antes) y el tick más caro dobla su coste: no es un cambio por defecto. FLANQUEAR fallaba
 por otra cosa: cada vez que el enemigo se movía la cola mandaba al guardia al final y nunca recibía puesto. Conservando
 su turno, nadie se queda sin puesto, y a 100 por bando se gana el 95 % en vez del 50 %. Falta un 2.º lote para fijarlo.
+
+## Frenar la IA de los mobs "ociosos" tampoco sale gratis (F267, t287, n = 30 pareadas, 1 semilla; solo sim)
+
+A 1000 (500 por bando), frenar solo a los mobs sin blanco cerca (a menos de 8 o 16 bloques) y sin daño reciente baja
+el p99 del servidor 9–14 ms y no favorece a ningún bando. Pero esa regla atrapa a unos dos tercios de los ticks de IA,
+también a los que están disparando: se disparan un 34–43 % menos flechas y la pelea va a medio ritmo, como al frenar a
+todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pelea; no hay versión limpia medida.
