@@ -1,0 +1,131 @@
+{
+  "batch": "20261129-070126-t269-sg",
+  "preset": "t269-sg",
+  "tickrate": "sprint",
+  "runs": 61,
+  "scenarios": {
+    "t269-sg-on": {
+      "n": 30,
+      "blueWin": {
+        "mean": 1.0,
+        "se": 0.0
+      },
+      "redWin": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "blueSurvivors": {
+        "mean": 8.0,
+        "se": 0.0
+      },
+      "redSurvivors": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "blueCasualties": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "seconds": {
+        "mean": 5.42,
+        "se": 0.14
+      },
+      "blueDamage": {
+        "mean": 189.6,
+        "se": 1.39
+      },
+      "redDamage": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "blueAccuracy": {
+        "mean": 0.86,
+        "se": 0.01
+      },
+      "meanEnemyDist": {
+        "mean": 20.9,
+        "se": 0.3
+      },
+      "cohesion": {
+        "mean": 5.06,
+        "se": 0.03
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.17,
+        "se": 0.04
+      },
+      "perfPeakMs": {
+        "mean": 0.41,
+        "se": 0.09
+      },
+      "stuck": 0,
+      "timeouts": 0
+    },
+    "t269-sg-off": {
+      "n": 30,
+      "blueWin": {
+        "mean": 1.0,
+        "se": 0.0
+      },
+      "redWin": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "blueSurvivors": {
+        "mean": 8.0,
+        "se": 0.0
+      },
+      "redSurvivors": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "blueCasualties": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "seconds": {
+        "mean": 5.46,
+        "se": 0.15
+      },
+      "blueDamage": {
+        "mean": 192.3,
+        "se": 1.4
+      },
+      "redDamage": {
+        "mean": 5.12,
+        "se": 0.8
+      },
+      "blueAccuracy": {
+        "mean": 0.85,
+        "se": 0.01
+      },
+      "meanEnemyDist": {
+        "mean": 19.88,
+        "se": 1.05
+      },
+      "cohesion": {
+        "mean": 4.96,
+        "se": 0.17
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.14,
+        "se": 0.02
+      },
+      "perfPeakMs": {
+        "mean": 0.35,
+        "se": 0.04
+      },
+      "stuck": 0,
+      "timeouts": 0
+    }
+  },
+  "findings": []
+}
