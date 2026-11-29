@@ -1074,3 +1074,10 @@ entera y cada pieza son neutras: sin ventanas se doblan los impactos perdidos pe
   a un refugio a 40 bloques no salva a nadie más (ya nadie muere), tarda 120 s y recibe el doble de daño.
 - Con RETIRARSE, en ninguna corrida vuelven los 4: llega la mitad y vuelven a salir de la casa. Con o sin capa de
   grupo da igual. Una línea base del momento jugable, no una regla todavía.
+
+## Cuántos escudos pide Tremorzilla con golpes escalonados (F238, t259, n = 30 pareadas ×3, 1 semilla; solo sim)
+
+- Netherita+, espada + escudo, golpes escalonados por defecto (`[combat] meleeSync`): 8 escudos ganan 67 % (jefe
+  queda con 13,5 % de vida), **12 ganan 93 %** (3,6 %), 16 ganan 97 % (2,0 %). 12 y 16 no se distinguen en victorias;
+  16 deja más vivos (12,5 frente a 9,8).
+- Regla práctica: contra Tremorzilla lleva **12 escudos** en netherita+; con 8 pierdes uno de cada tres.
