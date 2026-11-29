@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (26)
+## Vivas (27)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -54,6 +54,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F235]] | O7 | lanzado | 2026-11-29 | Responsividad: ¿cuánto tarda una orden en cumplirse en plena pelea, a 16, 64 y 100? |
 | [[F236]] | O8 | lanzado | 2026-11-29 | Escala: reintento de 900 y 1000 con `maxSide` y 800 de referencia en el mismo lote |
 | [[F237]] |  | lanzado | 2026-11-29 | Mazmorras, prueba de capacidad: ¿puede la sim colocar una estructura de mod y pelear dentro? |
+| [[F238]] | O5 | pendiente | 2026-11-29 | Jefes: ¿cuántos escudos hacen falta contra Tremorzilla con `meleeSync` por defecto? |
 
 ## Cerradas recientes (20 de 222; todas en las notas de objetivo)
 

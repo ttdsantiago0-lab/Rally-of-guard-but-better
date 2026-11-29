@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-11-29T04:35:00Z",
+  "ultimo_turno": "2026-11-29T04:45:00Z",
   "dia": "2026-11-29",
   "turnos_hoy": {
     "orquestador": 5,
@@ -31,7 +31,7 @@
       "estancado": false
     },
     "O5": {
-      "cifra": "CERRADO por David (2026-11-21): techo aceptado ~78-80 %. ESTANCADO en ~78-80 % (n~190). Curva del tope de cuerpo a cuerpo 4-6-8-12-16 = 8-28-69-57-32 % (F43, F47): el tope 8 del juego es el optimo. Sin mas fichas; opcion para David: aceptar el techo | F216 despachada (28-nov t21): melee:sync contra Tremorzilla (comprobar la pieza antes del defecto; meta sigue cerrada) | F216 APROVECHA (28-nov, seed 23400, n=30): melee:sync vs Tremorzilla jefe 14,7 -> 1,3 % (z -3,5), victorias 67 -> 97 %, vivos 9,1 -> 13,0; 5 stuck en el control (con repeticiones z -1,6) -> F218 = 2.o lote seed 23600 | F218 CONFIRMA (28-nov, seed 23600): vida del jefe -13,2 pp z -3,2, victorias 73 -> 100 %; dos lotes; a la lista de David (reabrir O5 es suyo) | F224 despachada (28-nov t26): melee:sync contra Ignis y Monstrosity (16 escudos netherita+) | F229 CONFIRMA Ignis (28-nov, seed 25100, n=30): vida del jefe 50,8 -> 8,0 % z -5,95, 2.o lote tras F224; Monstrosity con 8 escudos sigue en techo (SIN DISCRIMINACION, -28 s z -14,7). melee:sync: Tremorzilla x2 + Ignis x2 + regresion x2 verde -> auditoria de Fable",
+      "cifra": "CERRADO por David (2026-11-21): techo aceptado ~78-80 %. ESTANCADO en ~78-80 % (n~190). Curva del tope de cuerpo a cuerpo 4-6-8-12-16 = 8-28-69-57-32 % (F43, F47): el tope 8 del juego es el optimo. Sin mas fichas; opcion para David: aceptar el techo | F216 despachada (28-nov t21): melee:sync contra Tremorzilla (comprobar la pieza antes del defecto; meta sigue cerrada) | F216 APROVECHA (28-nov, seed 23400, n=30): melee:sync vs Tremorzilla jefe 14,7 -> 1,3 % (z -3,5), victorias 67 -> 97 %, vivos 9,1 -> 13,0; 5 stuck en el control (con repeticiones z -1,6) -> F218 = 2.o lote seed 23600 | F218 CONFIRMA (28-nov, seed 23600): vida del jefe -13,2 pp z -3,2, victorias 73 -> 100 %; dos lotes; a la lista de David (reabrir O5 es suyo) | F224 despachada (28-nov t26): melee:sync contra Ignis y Monstrosity (16 escudos netherita+) | F229 CONFIRMA Ignis (28-nov, seed 25100, n=30): vida del jefe 50,8 -> 8,0 % z -5,95, 2.o lote tras F224; Monstrosity con 8 escudos sigue en techo (SIN DISCRIMINACION, -28 s z -14,7). melee:sync: Tremorzilla x2 + Ignis x2 + regresion x2 verde -> auditoria de Fable | F238 despachada (29-nov t6): curva 8/12/16 escudos contra Tremorzilla con meleeSync por defecto",
       "intentos": 0,
       "estancado": false
     },
@@ -267,7 +267,8 @@
     "2026-11-28 turno 31 (Opus): ejecutor F230 (O7, mixto 64 v 64 con y sin melee:sync, n=60, seed 25200), en cola tras el ejecutor de F228/F229",
     "F231",
     "2026-11-29 turno 1 (Fable): analista F228 (lote t250-o8-1000, aviso perdido) y ejecutor F232+F233 (una sola llamada)",
-    "2026-11-29 turno 4 (Opus): ejecutor F237 (mazmorras O12, prueba de capacidad place:)"
+    "2026-11-29 turno 4 (Opus): ejecutor F237 (mazmorras O12, prueba de capacidad place:)",
+    "29-nov t6: analista F233 (re, lote t255) + ejecutor F238"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -415,8 +416,9 @@
     "F231": "despachada 28-nov t33 (Opus): t253-sesgo-escala, Rally vs GV sin sesgo a 32/64, seed 25300",
     "F228": "lote t250-o8-1000 terminado 28-nov 08:13Z sin veredicto; analista re-despachado 29-nov t1",
     "F232": "ejecutor despachado 29-nov t1 (regresion + t254-sync-defecto, seed 25400)",
-    "F233": "ejecutor despachado 29-nov t1 (t255-salida-cuatro, seed 25500)",
-    "F237": "ejecutor despachado 29-nov t4 (Opus): t258-place, prueba de capacidad de estructuras de mod, seed 25800, n=3"
+    "F233": "t255 terminado 03:56Z; su analista se cancelo en la cola (run 46222800155); re-despachado 29-nov t6",
+    "F237": "ejecutor despachado 29-nov t4 (Opus): t258-place, prueba de capacidad de estructuras de mod, seed 25800, n=3",
+    "F238": "ejecutor despachado 29-nov t6 (Opus): t259-tremor-curva, 8/12/16 escudos, seed 25900, n=30"
   },
   "pendiente_fable": [
     "HECHO 29-nov t1 (Fable): auditoria de GuardMeleeSyncMixin APROBADA con 3 condiciones (interruptor [combat] meleeSync, contador/bando solo en sim, require = 0) -> F232 la pasa a defecto. Escritas F233 (salida de cuatro, linea base), F234 (herido + caido, espera F233) y F235 (responsividad de ordenes). Siguen para Fable: O11 arsenal + Shield Grid (indicaciones 13 y 19), O12 mazmorras (puede la sim colocar estructuras?), dilucion del mixto a 64, MANTENER a escala, O10 v3",
