@@ -49,8 +49,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F108]] |  | cerrado | 2026-11-23 | Regresión tras 11 commits de Java solo-sim (sin Java, sin generador) |
 | [[F155]] | O7 | hecho | 2026-11-24 | Guardias contra guardias: ¿pierde Rally por su capa de grupo o por lo individual? |
 | [[F165]] | O6 | descartada | 2026-11-24 | Jefes: `spread7` con netherita contra Tremorzilla, ¿el daño se vuelve victoria? |
-| [[F232]] | O7 | pendiente | 2026-11-29 | Golpes escalonados a valor por defecto (con interruptor) + regresión |
-| [[F233]] | O3 | pendiente | 2026-11-29 | La salida de cuatro, línea base: ¿vuelven los 4 a un refugio a 40 bloques? |
+| [[F232]] | O7 | lanzada | 2026-11-29 | Golpes escalonados a valor por defecto (con interruptor) + regresión |
+| [[F233]] | O3 | lanzada | 2026-11-29 | La salida de cuatro, línea base: ¿vuelven los 4 a un refugio a 40 bloques? |
 | [[F234]] | O3 | pendiente | 2026-11-29 | La salida de cuatro con herido y caído: utilitaria contra moralista |
 | [[F235]] | O7 | pendiente | 2026-11-29 | Responsividad: ¿cuánto tarda una orden en cumplirse en plena pelea, a 16, 64 y 100? |
 
