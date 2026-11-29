@@ -1,0 +1,133 @@
+{
+  "batch": "20261129-052420-t261-tremor-fina",
+  "preset": "t261-tremor-fina",
+  "tickrate": "sprint",
+  "runs": 62,
+  "scenarios": {
+    "t261-escudos10": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.93,
+        "se": 0.05
+      },
+      "redWin": {
+        "mean": 0.07,
+        "se": 0.05
+      },
+      "blueSurvivors": {
+        "mean": 6.87,
+        "se": 0.47
+      },
+      "redSurvivors": {
+        "mean": 0.07,
+        "se": 0.05
+      },
+      "blueCasualties": {
+        "mean": 3.13,
+        "se": 0.47
+      },
+      "seconds": {
+        "mean": 65.49,
+        "se": 4.52
+      },
+      "blueDamage": {
+        "mean": 768.2,
+        "se": 24.16
+      },
+      "redDamage": {
+        "mean": 134.22,
+        "se": 7.92
+      },
+      "blueAccuracy": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "meanEnemyDist": {
+        "mean": 19.15,
+        "se": 0.58
+      },
+      "cohesion": {
+        "mean": 14.46,
+        "se": 0.48
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.04,
+        "se": 0.01
+      },
+      "perfPeakMs": {
+        "mean": 2.5,
+        "se": 1.71
+      },
+      "stuck": 0,
+      "timeouts": 0
+    },
+    "t261-escudos12": {
+      "n": 30,
+      "blueWin": {
+        "mean": 1.0,
+        "se": 0.0
+      },
+      "redWin": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "blueSurvivors": {
+        "mean": 8.93,
+        "se": 0.37
+      },
+      "redSurvivors": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "blueCasualties": {
+        "mean": 3.07,
+        "se": 0.37
+      },
+      "seconds": {
+        "mean": 58.49,
+        "se": 1.79
+      },
+      "blueDamage": {
+        "mean": 717.09,
+        "se": 11.04
+      },
+      "redDamage": {
+        "mean": 133.54,
+        "se": 7.18
+      },
+      "blueAccuracy": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "meanEnemyDist": {
+        "mean": 22.25,
+        "se": 0.54
+      },
+      "cohesion": {
+        "mean": 17.3,
+        "se": 0.56
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.04,
+        "se": 0.0
+      },
+      "perfPeakMs": {
+        "mean": 0.94,
+        "se": 0.13
+      },
+      "stuck": 0,
+      "timeouts": 0
+    }
+  },
+  "findings": [
+    "SIN ENFRENTAMIENTO: t261-escudos10 - 1 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)"
+  ]
+}
