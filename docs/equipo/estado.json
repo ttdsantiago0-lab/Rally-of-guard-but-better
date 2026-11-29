@@ -3,7 +3,7 @@
   "ultimo_turno": "2026-11-29T05:15:00Z",
   "dia": "2026-11-29",
   "turnos_hoy": {
-    "orquestador": 7,
+    "orquestador": 8,
     "ejecutor": 5,
     "analista": 8
   },
@@ -496,7 +496,7 @@
     "F223 ARCOS PINTAN (28-nov, t245): con arcos puros la capa completa da E +17,7 pp a 32 y +15,7 a 64 (100 % victorias); cuerpo a cuerpo +24/+24 (F213), mixto +13,9/+4,6 (F221). Cada parte pinta sola: por que la MEZCLA diluye a 64. Dato: el bando off:group recibe 2-7x golpes en ventana; foco formado 0 sin capa"
   ],
   "ultimo_por_rol": {
-    "orquestador": "2026-11-29T05:05:11Z",
+    "orquestador": "2026-11-29T05:17:51Z",
     "ejecutor": "2026-11-29T05:07:19Z",
     "analista": "2026-11-29T05:17:09Z"
   },
