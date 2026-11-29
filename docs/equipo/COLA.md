@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (32)
+## Vivas (33)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -60,6 +60,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F248]] |  | hecha | 2026-11-29 | Shield Grid, capacidad 0: ¿cómo se monta y qué para un escudo de energía? |
 | [[F251]] |  | lanzada | 2026-11-29 | Mazmorras con un rojo que aguanta: cabaña + 16 vindicadores, con y sin capa de grupo |
 | [[F252]] |  | lanzada | 2026-11-29 | Shield Grid, fila 1: rojo duro hasta que el control sufra |
+| [[F253]] | O9 | pendiente | 2026-11-29 | Alex's Caves con el suelo vacío: ¿dónde se rompe, 700 u 800? |
 
 ## Cerradas recientes (20 de 231; todas en las notas de objetivo)
 
