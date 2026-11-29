@@ -1143,3 +1143,10 @@ Para medir si prende / congela hacen falta blancos que sobrevivan al golpe (pend
 - Blazes: las bolas de fuego aciertan igual (vida final 54 % sin escudo, 52 % con él). No baja la puntería propia.
 - Creepers: las explosiones hieren igual (vida 72 % en los dos brazos). El escudo apenas pierde durabilidad.
 - Regla: **Shield Grid solo sirve contra flechas** (F254); contra fuego, explosiones o balas no aporta.
+
+## Rally contra Guard Villagers sin Rally, con arcos: gana igual o más (F260, t278, n = 30 pareadas, 1 semilla; solo sim)
+
+Mixto (mitad espadas, mitad arcos), 8 y 32 por bando, los dos bandos disparan y el Rally juega en los dos lados. El Rally
+gana el 100 % en los dos tamaños, termina con ~80 % de su vida y deja al rival a 0 en ~14 s (GV contra GV: 35–42 s,
+43 / 60 % azul). Sin sesgo de lado (S < 1 EE). Con arcos el margen es mayor que en cuerpo a cuerpo (F205: 80 % a 8).
+Pendiente de 2.º lote para que la cifra quede.
