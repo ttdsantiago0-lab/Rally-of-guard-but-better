@@ -1132,3 +1132,10 @@ Para medir si prende / congela hacen falta blancos que sobrevivan al golpe (pend
   escudo ganan 3 % con 1,4 %. Las balas no se paran (su daño sube un tercio) y los aciertos propios caen a la mitad
   (62 → 32 %), cosa que contra esqueletos no pasó. Contra 8 Pax, igual signo: vida 92 → 40 %.
 - Regla: **no montar Shield Grid si el enemigo tiene armas de Scorched Guns.**
+
+## Shield Grid contra blazes y creepers: no para nada (F259, t277, n = 30 pareadas ×2, 1 semilla; solo sim)
+
+- Mismo escudo tras 4 arcos contra 8 blazes a 30 bloques, y tras 4 guardias cuerpo a cuerpo contra 8 creepers.
+- Blazes: las bolas de fuego aciertan igual (vida final 54 % sin escudo, 52 % con él). No baja la puntería propia.
+- Creepers: las explosiones hieren igual (vida 72 % en los dos brazos). El escudo apenas pierde durabilidad.
+- Regla: **Shield Grid solo sirve contra flechas** (F254); contra fuego, explosiones o balas no aporta.

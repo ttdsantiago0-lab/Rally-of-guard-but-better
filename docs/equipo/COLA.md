@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (37)
+## Vivas (36)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -62,15 +62,13 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F255]] | O8 | lanzada | 2026-11-29 | Escala: 2.º lote de 900 y 1000 con n = 30 |
 | [[F257]] |  | lanzada | 2026-11-29 | Regresión tras 5 commits de Java solo-sim (sin Java, sin generador) |
 | [[F258]] | O5 | lanzada | 2026-11-29 | Jefes: 2.º lote de "10 escudos bastan" contra Tremorzilla (sin Java) |
-| [[F259]] |  | lanzada | 2026-11-29 | Shield Grid, fila 4: ¿para el fuego de los blazes y las explosiones de creeper? |
 | [[F260]] | O7 | lanzada | 2026-11-29 | Rally contra Guard Villagers sin sesgo, con arcos: mixto a 8 y 32 por bando |
 | [[F261]] | O9 | lanzada | 2026-11-29 | 600 con Alex's Caves: ¿la diferencia entre F227 y F253 es `meleeSync` o la semilla? |
 
-## Cerradas recientes (20 de 235; todas en las notas de objetivo)
+## Cerradas recientes (20 de 236; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F226]] | O7 | (en [[Turnos 2026-11-28]]) turno 28, [[F221]], [[F226]], `gh run list`. Sin pausa; ningún issue `decision-david`. Veredicto nuevo: [[F226]] NADA |
 | [[F227]] | O9 | **Veredicto F227 (analista Opus 5.5, 2026-11-28; commit ddf3e66d; seeds 24900–24907 pareadas, 1 control a velocidad |
 | [[F228]] | O8 | SIN CIFRA (falló el lote: tope de bando) |
 | [[F229]] | O5 | CONFIRMA |
@@ -90,6 +88,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F252]] |  | SIN DISCRIMINACIÓN OTRA VEZ |
 | [[F254]] |  | PROTEGE |
 | [[F256]] |  | ESTORBA |
+| [[F259]] |  | NO PARA |
 
 ## Objetivos
 
