@@ -64,7 +64,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F258]] | O5 | lanzada | 2026-11-29 | Jefes: 2.º lote de "10 escudos bastan" contra Tremorzilla (sin Java) |
 | [[F259]] |  | lanzada | 2026-11-29 | Shield Grid, fila 4: ¿para el fuego de los blazes y las explosiones de creeper? |
 | [[F260]] | O7 | lanzada | 2026-11-29 | Rally contra Guard Villagers sin sesgo, con arcos: mixto a 8 y 32 por bando |
-| [[F261]] | O9 | pendiente | 2026-11-29 | 600 con Alex's Caves: ¿la diferencia entre F227 y F253 es `meleeSync` o la semilla? |
+| [[F261]] | O9 | lanzada | 2026-11-29 | 600 con Alex's Caves: ¿la diferencia entre F227 y F253 es `meleeSync` o la semilla? |
 
 ## Cerradas recientes (20 de 235; todas en las notas de objetivo)
 
