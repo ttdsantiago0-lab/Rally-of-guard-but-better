@@ -59,8 +59,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F247]] |  | hecho | 2026-11-29 | Mazmorras, 1.ª limpieza: ¿paga la capa de grupo dentro de la cabaña? |
 | [[F248]] |  | hecha | 2026-11-29 | Shield Grid, capacidad 0: ¿cómo se monta y qué para un escudo de energía? |
 | [[F253]] | O9 | lanzado | 2026-11-29 | Alex's Caves con el suelo vacío: ¿dónde se rompe, 700 u 800? |
-| [[F254]] |  | pendiente | 2026-11-29 | Shield Grid, fila 2: pelea larga con pocos arcos |
-| [[F255]] | O8 | pendiente | 2026-11-29 | Escala: 2.º lote de 900 y 1000 con n = 30 |
+| [[F254]] |  | lanzada | 2026-11-29 | Shield Grid, fila 2: pelea larga con pocos arcos |
+| [[F255]] | O8 | lanzada | 2026-11-29 | Escala: 2.º lote de 900 y 1000 con n = 30 |
 
 ## Cerradas recientes (20 de 233; todas en las notas de objetivo)
 
