@@ -1067,3 +1067,10 @@ entera y cada pieza son neutras: sin ventanas se doblan los impactos perdidos pe
   (`[combat] meleeSync` = true; `off:meleeSync` lo apaga en sim). Sin etiqueta rinde igual que con `melee:sync`
   (vida neta +12,6 contra +13,3 pp, z 0,15) y muy por encima de apagado (−9,7 pp, z 5,9; victorias 83 contra 30 %).
 - La regresión completa sigue en verde con la clave puesta. Falta la confirmación en el juego de David.
+
+## Salida de cuatro contra saqueadores (F233, t255, n = 30 pareadas ×4, 1 semilla; sim)
+
+- 2 escudos + 2 arcos de hierro contra 8 saqueadores de vainilla: pelear gana el 100 % en 14 s sin bajas. Retirarse
+  a un refugio a 40 bloques no salva a nadie más (ya nadie muere), tarda 120 s y recibe el doble de daño.
+- Con RETIRARSE, en ninguna corrida vuelven los 4: llega la mitad y vuelven a salir de la casa. Con o sin capa de
+  grupo da igual. Una línea base del momento jugable, no una regla todavía.
