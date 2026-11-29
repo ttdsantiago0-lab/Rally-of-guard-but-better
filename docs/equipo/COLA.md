@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (27)
+## Vivas (26)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -49,18 +49,16 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F108]] |  | cerrado | 2026-11-23 | Regresión tras 11 commits de Java solo-sim (sin Java, sin generador) |
 | [[F155]] | O7 | hecho | 2026-11-24 | Guardias contra guardias: ¿pierde Rally por su capa de grupo o por lo individual? |
 | [[F165]] | O6 | descartada | 2026-11-24 | Jefes: `spread7` con netherita contra Tremorzilla, ¿el daño se vuelve victoria? |
-| [[F233]] | O3 | lanzada | 2026-11-29 | La salida de cuatro, línea base: ¿vuelven los 4 a un refugio a 40 bloques? |
 | [[F234]] | O3 | pendiente | 2026-11-29 | La salida de cuatro con herido y caído: utilitaria contra moralista |
 | [[F235]] | O7 | lanzado | 2026-11-29 | Responsividad: ¿cuánto tarda una orden en cumplirse en plena pelea, a 16, 64 y 100? |
 | [[F236]] | O8 | lanzado | 2026-11-29 | Escala: reintento de 900 y 1000 con `maxSide` y 800 de referencia en el mismo lote |
 | [[F237]] |  | veredicto | 2026-11-29 | Mazmorras, prueba de capacidad: ¿puede la sim colocar una estructura de mod y pelear dentro? |
 | [[F238]] | O5 | lanzada | 2026-11-29 | Jefes: ¿cuántos escudos hacen falta contra Tremorzilla con `meleeSync` por defecto? |
 
-## Cerradas recientes (20 de 222; todas en las notas de objetivo)
+## Cerradas recientes (20 de 223; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F213]] | O7 | GANA EN LOS DOS LADOS |
 | [[F214]] | O8 | **Veredicto F214 (analista Opus 5.5, 2026-11-28; commit 525e959c; seeds 23200–23229 pareadas, 1 control a velocidad |
 | [[F215]] | O8 | **Veredicto F215 (analista Opus 5.5, 2026-11-28; commit 3beaa5f3; seeds 23300–23314 pareadas, 1 control a velocidad |
 | [[F216]] | O5 | APROVECHA |
@@ -80,6 +78,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F230]] | O7 | (en [[Turnos 2026-11-28]]) [[F223]], `gh run list` (08:06Z). Sin pausa; ningún issue `decision-david`. Veredicto nuevo: [[F230]] PINTA IGUAL (mixto |
 | [[F231]] | O7 | ESCALA SIN SESGO |
 | [[F232]] | O7 | POR DEFECTO |
+| [[F233]] | O3 | (en [[Turnos 2026-11-29]]) de [[F233]], [[F235]], [[F236]], `gh run list` (04:53Z). Sin pausa; ningún issue `decision-david`. Veredictos nuevos |
 
 ## Objetivos
 
