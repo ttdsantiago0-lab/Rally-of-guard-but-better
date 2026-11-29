@@ -4781,6 +4781,18 @@ def gen_ac600249(seeds=8):
         p['minutes'] = 3
     save(d); print(','.join(presets))
 
+def gen_ac800253(seeds=8):
+    """F253 (O9): Alex's Caves con suelo vacio a 600 / 700 / 800 en total. Copia de gen_ac600249 con tres filas, todas
+    nodrop (blue = 300 / 350 / 400, sin maxSide: 400 por bando es el tope). Un preset t273-ac-800, n = 8, minutes 3,
+    seed 27300, mods = lista de AC escrita."""
+    d = load()
+    t = ['reorder:30', 'sample:10', 'nodrop']
+    rows = tuple((f't273-{2 * b}-ac-nodrop', 't96-scale-800', {'blue': b, 'tags': list(t)}) for b in (300, 350, 400))
+    presets = _copies(d, rows, 't273-', 'F253', lambda sid: 't273-ac-800', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    save(d); print(','.join(presets))
+
 def gen_coste1000250(seeds=15):
     """F228 (O8): borde de escala, 900 y 1000 en total. Igual que gen_coste700242: copias de t96-scale-800 con
     blue = 450 / 500 + reorder:30, sin melee:sync. Un preset t250-o8-1000, n = 15, minutes 3, sin mods, seed 25000."""
@@ -5219,6 +5231,8 @@ def gen_arma267(seeds=8):
 
 if __name__ == '__main__':
     cmd = sys.argv[1]
+    if cmd == 'gen-ac800253':
+        gen_ac800253()
     if cmd == 'gen-arma267':
         gen_arma267()
     if cmd == 'gen-arma265':

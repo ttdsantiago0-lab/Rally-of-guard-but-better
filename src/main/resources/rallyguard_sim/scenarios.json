@@ -7073,6 +7073,15 @@
    ],
    "seeds": 8,
    "minutes": 3
+  },
+  "t273-ac-800": {
+   "scenarios": [
+    "t273-600-ac-nodrop",
+    "t273-700-ac-nodrop",
+    "t273-800-ac-nodrop"
+   ],
+   "seeds": 8,
+   "minutes": 3
   }
  },
  "checks": [
@@ -111433,6 +111442,81 @@
    },
    "minutes": 3,
    "note": "F252: Shield Grid, 2 arcos contra 6 creeper a 12 (sg:probe, gv:creepers)"
+  },
+  {
+   "id": "t273-600-ac-nodrop",
+   "terrain": "flat",
+   "distance": 40,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "force",
+    "scale",
+    "unit:10",
+    "arena:160",
+    "reorder:30",
+    "sample:10",
+    "nodrop"
+   ],
+   "minutes": 3,
+   "note": "F253: copia de t96-scale-800, blue = 300, tags = ['reorder:30', 'sample:10', 'nodrop']",
+   "blue": {
+    "kind": "guard",
+    "count": 300,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {}
+  },
+  {
+   "id": "t273-700-ac-nodrop",
+   "terrain": "flat",
+   "distance": 40,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "force",
+    "scale",
+    "unit:10",
+    "arena:160",
+    "reorder:30",
+    "sample:10",
+    "nodrop"
+   ],
+   "minutes": 3,
+   "note": "F253: copia de t96-scale-800, blue = 350, tags = ['reorder:30', 'sample:10', 'nodrop']",
+   "blue": {
+    "kind": "guard",
+    "count": 350,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {}
+  },
+  {
+   "id": "t273-800-ac-nodrop",
+   "terrain": "flat",
+   "distance": 40,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "force",
+    "scale",
+    "unit:10",
+    "arena:160",
+    "reorder:30",
+    "sample:10",
+    "nodrop"
+   ],
+   "minutes": 3,
+   "note": "F253: copia de t96-scale-800, blue = 400, tags = ['reorder:30', 'sample:10', 'nodrop']",
+   "blue": {
+    "kind": "guard",
+    "count": 400,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {}
   }
  ]
 }
