@@ -1,0 +1,136 @@
+{
+  "batch": "20261129-134508-t287-lodestado-4s8",
+  "preset": "t287-lodestado-4s8",
+  "tickrate": "sprint",
+  "runs": 61,
+  "scenarios": {
+    "t287-1000-ctl": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.5,
+        "se": 0.0
+      },
+      "redWin": {
+        "mean": 0.5,
+        "se": 0.0
+      },
+      "blueSurvivors": {
+        "mean": 91.33,
+        "se": 7.74
+      },
+      "redSurvivors": {
+        "mean": 103.7,
+        "se": 9.11
+      },
+      "blueCasualties": {
+        "mean": 408.67,
+        "se": 7.74
+      },
+      "seconds": {
+        "mean": 180.0,
+        "se": 0.0
+      },
+      "blueDamage": {
+        "mean": 10440.65,
+        "se": 180.33
+      },
+      "redDamage": {
+        "mean": 10763.31,
+        "se": 153.47
+      },
+      "blueAccuracy": {
+        "mean": 0.64,
+        "se": 0.0
+      },
+      "meanEnemyDist": {
+        "mean": 38.94,
+        "se": 0.47
+      },
+      "cohesion": {
+        "mean": 26.45,
+        "se": 0.33
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 1.68,
+        "se": 0.01
+      },
+      "perfPeakMs": {
+        "mean": 23.26,
+        "se": 0.95
+      },
+      "stuck": 0,
+      "timeouts": 30
+    },
+    "t287-1000-4s8": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.5,
+        "se": 0.0
+      },
+      "redWin": {
+        "mean": 0.5,
+        "se": 0.0
+      },
+      "blueSurvivors": {
+        "mean": 200.23,
+        "se": 4.95
+      },
+      "redSurvivors": {
+        "mean": 206.27,
+        "se": 4.23
+      },
+      "blueCasualties": {
+        "mean": 299.77,
+        "se": 4.95
+      },
+      "seconds": {
+        "mean": 180.0,
+        "se": 0.0
+      },
+      "blueDamage": {
+        "mean": 7733.13,
+        "se": 106.21
+      },
+      "redDamage": {
+        "mean": 7921.96,
+        "se": 118.37
+      },
+      "blueAccuracy": {
+        "mean": 0.64,
+        "se": 0.01
+      },
+      "meanEnemyDist": {
+        "mean": 29.6,
+        "se": 0.45
+      },
+      "cohesion": {
+        "mean": 27.47,
+        "se": 0.15
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 1.79,
+        "se": 0.01
+      },
+      "perfPeakMs": {
+        "mean": 21.79,
+        "se": 0.5
+      },
+      "stuck": 0,
+      "timeouts": 30
+    }
+  },
+  "findings": [
+    "t287-1000-ctl: 30/30 corridas llegaron al tope de tiempo",
+    "t287-1000-ctl: pico de Rally 23 ms en un tick (media de picos)",
+    "t287-1000-4s8: 30/30 corridas llegaron al tope de tiempo",
+    "t287-1000-4s8: pico de Rally 22 ms en un tick (media de picos)"
+  ]
+}
