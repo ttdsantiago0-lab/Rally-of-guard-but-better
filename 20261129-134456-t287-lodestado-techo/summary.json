@@ -1,0 +1,135 @@
+{
+  "batch": "20261129-134456-t287-lodestado-techo",
+  "preset": "t287-lodestado-techo",
+  "tickrate": "sprint",
+  "runs": 62,
+  "scenarios": {
+    "t287-1000-ctl": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.48,
+        "se": 0.02
+      },
+      "redWin": {
+        "mean": 0.52,
+        "se": 0.02
+      },
+      "blueSurvivors": {
+        "mean": 106.3,
+        "se": 9.31
+      },
+      "redSurvivors": {
+        "mean": 92.83,
+        "se": 8.8
+      },
+      "blueCasualties": {
+        "mean": 393.7,
+        "se": 9.31
+      },
+      "seconds": {
+        "mean": 178.28,
+        "se": 1.72
+      },
+      "blueDamage": {
+        "mean": 10662.3,
+        "se": 176.17
+      },
+      "redDamage": {
+        "mean": 10387.5,
+        "se": 183.28
+      },
+      "blueAccuracy": {
+        "mean": 0.64,
+        "se": 0.01
+      },
+      "meanEnemyDist": {
+        "mean": 39.33,
+        "se": 0.43
+      },
+      "cohesion": {
+        "mean": 26.53,
+        "se": 0.29
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 1.49,
+        "se": 0.03
+      },
+      "perfPeakMs": {
+        "mean": 17.55,
+        "se": 0.49
+      },
+      "stuck": 0,
+      "timeouts": 29
+    },
+    "t287-1000-techo": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.5,
+        "se": 0.0
+      },
+      "redWin": {
+        "mean": 0.5,
+        "se": 0.0
+      },
+      "blueSurvivors": {
+        "mean": 186.3,
+        "se": 4.95
+      },
+      "redSurvivors": {
+        "mean": 207.33,
+        "se": 4.28
+      },
+      "blueCasualties": {
+        "mean": 313.7,
+        "se": 4.95
+      },
+      "seconds": {
+        "mean": 180.0,
+        "se": 0.0
+      },
+      "blueDamage": {
+        "mean": 7738.23,
+        "se": 119.99
+      },
+      "redDamage": {
+        "mean": 8273.85,
+        "se": 134.8
+      },
+      "blueAccuracy": {
+        "mean": 0.74,
+        "se": 0.01
+      },
+      "meanEnemyDist": {
+        "mean": 29.89,
+        "se": 0.6
+      },
+      "cohesion": {
+        "mean": 26.88,
+        "se": 0.18
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 1.39,
+        "se": 0.0
+      },
+      "perfPeakMs": {
+        "mean": 16.52,
+        "se": 0.49
+      },
+      "stuck": 0,
+      "timeouts": 30
+    }
+  },
+  "findings": [
+    "SIN ENFRENTAMIENTO: t287-1000-techo - 1 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)",
+    "t287-1000-ctl: 29/30 corridas llegaron al tope de tiempo",
+    "t287-1000-techo: 30/30 corridas llegaron al tope de tiempo"
+  ]
+}
