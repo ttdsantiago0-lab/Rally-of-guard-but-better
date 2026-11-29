@@ -53,7 +53,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F235]] | O7 | lanzado | 2026-11-29 | Responsividad: ¿cuánto tarda una orden en cumplirse en plena pelea, a 16, 64 y 100? |
 | [[F236]] | O8 | lanzado | 2026-11-29 | Escala: reintento de 900 y 1000 con `maxSide` y 800 de referencia en el mismo lote |
 | [[F237]] |  | veredicto | 2026-11-29 | Mazmorras, prueba de capacidad: ¿puede la sim colocar una estructura de mod y pelear dentro? |
-| [[F239]] | O3 | pendiente | 2026-11-29 | La salida de cuatro con más rojo: ¿desde cuánto retirarse es la jugada? |
+| [[F239]] | O3 | lanzado | 2026-11-29 | La salida de cuatro con más rojo: ¿desde cuánto retirarse es la jugada? |
 
 ## Cerradas recientes (20 de 224; todas en las notas de objetivo)
 
