@@ -1,0 +1,134 @@
+{
+  "batch": "20261129-134455-t287-lodestado-4s16",
+  "preset": "t287-lodestado-4s16",
+  "tickrate": "sprint",
+  "runs": 61,
+  "scenarios": {
+    "t287-1000-ctl": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.48,
+        "se": 0.02
+      },
+      "redWin": {
+        "mean": 0.52,
+        "se": 0.02
+      },
+      "blueSurvivors": {
+        "mean": 103.9,
+        "se": 8.46
+      },
+      "redSurvivors": {
+        "mean": 89.97,
+        "se": 9.19
+      },
+      "blueCasualties": {
+        "mean": 396.1,
+        "se": 8.46
+      },
+      "seconds": {
+        "mean": 179.77,
+        "se": 0.23
+      },
+      "blueDamage": {
+        "mean": 10733.02,
+        "se": 174.03
+      },
+      "redDamage": {
+        "mean": 10465.66,
+        "se": 170.55
+      },
+      "blueAccuracy": {
+        "mean": 0.63,
+        "se": 0.0
+      },
+      "meanEnemyDist": {
+        "mean": 40.12,
+        "se": 0.83
+      },
+      "cohesion": {
+        "mean": 26.72,
+        "se": 0.28
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 1.32,
+        "se": 0.03
+      },
+      "perfPeakMs": {
+        "mean": 15.15,
+        "se": 0.66
+      },
+      "stuck": 0,
+      "timeouts": 29
+    },
+    "t287-1000-4s16": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.5,
+        "se": 0.0
+      },
+      "redWin": {
+        "mean": 0.5,
+        "se": 0.0
+      },
+      "blueSurvivors": {
+        "mean": 196.47,
+        "se": 4.47
+      },
+      "redSurvivors": {
+        "mean": 195.37,
+        "se": 3.6
+      },
+      "blueCasualties": {
+        "mean": 303.53,
+        "se": 4.47
+      },
+      "seconds": {
+        "mean": 180.0,
+        "se": 0.0
+      },
+      "blueDamage": {
+        "mean": 7996.91,
+        "se": 89.17
+      },
+      "redDamage": {
+        "mean": 7970.32,
+        "se": 107.8
+      },
+      "blueAccuracy": {
+        "mean": 0.66,
+        "se": 0.01
+      },
+      "meanEnemyDist": {
+        "mean": 32.19,
+        "se": 0.36
+      },
+      "cohesion": {
+        "mean": 27.33,
+        "se": 0.18
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 1.41,
+        "se": 0.03
+      },
+      "perfPeakMs": {
+        "mean": 15.12,
+        "se": 0.6
+      },
+      "stuck": 0,
+      "timeouts": 30
+    }
+  },
+  "findings": [
+    "t287-1000-ctl: 29/30 corridas llegaron al tope de tiempo",
+    "t287-1000-4s16: 30/30 corridas llegaron al tope de tiempo"
+  ]
+}
