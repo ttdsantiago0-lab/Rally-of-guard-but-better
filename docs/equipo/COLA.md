@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (28)
+## Vivas (29)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -56,6 +56,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F241]] | O3 | hecho | 2026-11-29 | La salida de cuatro con rojo grande: 32 / 48 saqueadores y un devastador |
 | [[F244]] |  | veredicto | 2026-11-29 | Arsenal, prueba de capacidad: ¿usa un guardia un arma de Ice and Fire y se activa su efecto? |
 | [[F245]] |  | lanzada | 2026-11-29 | Mazmorras, capacidad 3: un rojo que pegue |
+| [[F246]] |  | pendiente | 2026-11-29 | Arsenal, capacidad 2: ¿se activa el efecto del dragonacero contra un blanco que aguanta golpes? |
 
 ## Cerradas recientes (20 de 228; todas en las notas de objetivo)
 

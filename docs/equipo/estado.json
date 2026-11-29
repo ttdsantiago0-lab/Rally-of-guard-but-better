@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-11-29T06:10:00Z",
+  "ultimo_turno": "2026-11-29T06:25:00Z",
   "dia": "2026-11-29",
   "turnos_hoy": {
     "orquestador": 13,
@@ -427,9 +427,11 @@
     "F239": "CERRADA: PELEAR AUN GANA en p16/p24/v8; sigue F241",
     "F234": "espera F239 (fila donde retirarse es la jugada) y el diagnostico Fable del refugio",
     "F241": "despachada turno 10 (29-nov): 32/48 saqueadores y devastador, t262, seed 26200",
-    "F244": "ejecutor despachado 29-nov t12 (Opus): t265-arma-*, blueHand: + fx:*, seed 26500, n=8, mods IaF",
+    "F244": "CERRADA: SE USA, EFECTO NO MEDIBLE; sigue F246 (devastadores)",
     "F242": "lote terminado (run 46230832522); analista en curso",
-    "F243": "lote terminado (run 46230834501); analista en curso"
+    "F243": "lote terminado (run 46230834501); analista en curso",
+    "F246": "ejecutor despachado 29-nov t14 (Opus): t267-arma, 4 devastadores, seed 26700, n=8, mods IaF",
+    "F236": "lote t257 terminado 05:19Z sin veredicto a las 06:21Z; analistas en curso. Si sigue sin veredicto, re-despachar"
   },
   "pendiente_fable": [
     "REGLA 8 (29-nov t8): el refugio no retiene a los que llegan: F170 (refugeLeft 0,6-0,7xN, causa RETREAT 95 %) y F233 (vuelven los 4 = 0/30, refugeBlueIn 35 %, refugeLeft 3,8-4,8, causa RETREAT). Leer el codigo de RETIRARSE/retreat:flee/refugeHouse (InstructionInterpreter, SimRunner, SimExtras ~1816) y decir por que RETREAT saca a los que llegaron; F234 depende de ello",
