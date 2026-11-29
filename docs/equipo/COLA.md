@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (27)
+## Vivas (26)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -53,14 +53,12 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F236]] | O8 | lanzado | 2026-11-29 | Escala: reintento de 900 y 1000 con `maxSide` y 800 de referencia en el mismo lote |
 | [[F237]] |  | veredicto | 2026-11-29 | Mazmorras, prueba de capacidad: ¿puede la sim colocar una estructura de mod y pelear dentro? |
 | [[F239]] | O3 | veredicto | 2026-11-29 | La salida de cuatro con más rojo: ¿desde cuánto retirarse es la jugada? |
-| [[F240]] | O5 | lanzada | 2026-11-29 | Jefes: ¿bastan 10 escudos contra Tremorzilla? |
 | [[F241]] | O3 | lanzado | 2026-11-29 | La salida de cuatro con rojo grande: 32 / 48 saqueadores y un devastador |
 
-## Cerradas recientes (20 de 225; todas en las notas de objetivo)
+## Cerradas recientes (20 de 226; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F216]] | O5 | APROVECHA |
 | [[F217]] | O2 | NEUTRO |
 | [[F218]] | O5 | CONFIRMA |
 | [[F219]] | O4 | NEUTRO |
@@ -80,6 +78,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F233]] | O3 | (en [[Turnos 2026-11-29]]) Veredicto nuevo: [[F233]] PELEAR GANA · GRUPO NO PROTEGE. |
 | [[F235]] | O7 | (en [[Turnos 2026-11-29]]) NINGUNA CELDA RESPONDE |
 | [[F238]] | O5 | CURVA |
+| [[F240]] | O5 | 10 BASTAN |
 
 ## Objetivos
 

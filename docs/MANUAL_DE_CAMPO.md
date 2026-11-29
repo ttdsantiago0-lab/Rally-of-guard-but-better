@@ -1081,6 +1081,8 @@ entera y cada pieza son neutras: sin ventanas se doblan los impactos perdidos pe
   queda con 13,5 % de vida), **12 ganan 93 %** (3,6 %), 16 ganan 97 % (2,0 %). 12 y 16 no se distinguen en victorias;
   16 deja más vivos (12,5 frente a 9,8).
 - Regla práctica: contra Tremorzilla lleva **12 escudos** en netherita+; con 8 pierdes uno de cada tres.
+- Afinado (F240, t261, n = 30 pareadas, misma semilla): **10 escudos ganan 90 %** (jefe 3,6 %, 6,7 vivos, 68 s);
+  12 ganan 30/30 (8,9 vivos, 58 s). Mínimo: 10; sin sustos: 12.
 
 ## Cuánto tarda una orden en plena pelea (F235, t256-responde-r4, n = 20 por celda, 1 semilla; solo sim)
 
