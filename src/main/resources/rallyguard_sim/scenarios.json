@@ -7108,6 +7108,16 @@
    ],
    "seeds": 30,
    "minutes": 3
+  },
+  "t276-sg-pax": {
+   "scenarios": [
+    "t276-a4p16-on",
+    "t276-a4p16-off",
+    "t276-a4p8-on",
+    "t276-a4p8-off"
+   ],
+   "seeds": 30,
+   "minutes": 3
   }
  },
  "checks": [
@@ -111761,6 +111771,122 @@
     "rank": 1
    },
    "red": {}
+  },
+  {
+   "id": "t276-a4p16-on",
+   "terrain": "flat",
+   "distance": 40,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "shieldgrid:diamond",
+    "redHand:scguns:pax"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 16,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "minutes": 3,
+   "note": "F256: Shield Grid, 4 arcos contra 16 pillager con Pax a 40 (shieldgrid:diamond)"
+  },
+  {
+   "id": "t276-a4p16-off",
+   "terrain": "flat",
+   "distance": 40,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "sg:probe",
+    "redHand:scguns:pax"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 16,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "minutes": 3,
+   "note": "F256: Shield Grid, 4 arcos contra 16 pillager con Pax a 40 (sg:probe)"
+  },
+  {
+   "id": "t276-a4p8-on",
+   "terrain": "flat",
+   "distance": 40,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "shieldgrid:diamond",
+    "redHand:scguns:pax"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "minutes": 3,
+   "note": "F256: Shield Grid, 4 arcos contra 8 pillager con Pax a 40 (shieldgrid:diamond)"
+  },
+  {
+   "id": "t276-a4p8-off",
+   "terrain": "flat",
+   "distance": 40,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "sg:probe",
+    "redHand:scguns:pax"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "minutes": 3,
+   "note": "F256: Shield Grid, 4 arcos contra 8 pillager con Pax a 40 (sg:probe)"
   }
  ]
 }

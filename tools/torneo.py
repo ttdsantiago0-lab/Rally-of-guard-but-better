@@ -5067,6 +5067,28 @@ def gen_sg274(seeds=30, seeds_creeper=8):
     replace_round(d, 't274-', new, presets); save(d)
     print(','.join(presets))
 
+def gen_sg276(seeds=30):
+    """F256 (O11 propuesto): Shield Grid, fila 3: balas de Pax. Copia de gen_sg274 cambiando solo el rojo: pillager
+    con redHand:scguns:pax (como _gun). Azul arcos (rango 1, kit de siempre) a 40 bloques: a4p16 = 4 arcos contra
+    16 Pax, a4p8 = 4 arcos contra 8 Pax (-on shieldgrid:diamond / -off sg:probe), n = 30, preset t276-sg-pax. Llano,
+    3 min, off:morale, nostuck. Seed 27600 (semillas pareadas), mods=shieldgrid,scorchedguns,framework-neoforge."""
+    d = load()
+    rows = (('a4p16-on', 16, 4, 40, ['shieldgrid:diamond']),
+            ('a4p16-off', 16, 4, 40, ['sg:probe']),
+            ('a4p8-on', 8, 4, 40, ['shieldgrid:diamond']),
+            ('a4p8-off', 8, 4, 40, ['sg:probe']))
+    new, presets = [], {}
+    for arm, k, nb, dist, extra in rows:
+        sid = f't276-{arm}'
+        new.append({'id': sid, 'terrain': 'flat', 'distance': dist, 'position': 'front',
+                    'tags': ['off:morale', 'nostuck'] + extra + ['redHand:scguns:pax'],
+                    'blue': {'kind': 'guard', 'count': nb, 'role': 'archer', 'rank': 1},
+                    'red': red_side('pillager', k), 'minutes': 3,
+                    'note': f'F256: Shield Grid, {nb} arcos contra {k} pillager con Pax a {dist} (' + ', '.join(extra) + ')'})
+        presets.setdefault('t276-sg-pax', {'scenarios': [], 'seeds': seeds, 'minutes': 3})['scenarios'].append(sid)
+    replace_round(d, 't276-', new, presets); save(d)
+    print(','.join(presets))
+
 def gen_coste1000255(seeds=30):
     """F255 (O8): 2.o lote de F236 con n = 30. Copia de gen_coste1000257 sin la fila de 800: 900 (blue = 450,
     maxSide:450) y 1000 (blue = 500, maxSide:500), copias de t96-scale-800 + reorder:30. Un preset t275-o8-2lote,
@@ -5278,6 +5300,8 @@ if __name__ == '__main__':
         gen_arma265()
     if cmd == 'gen-sg269':
         gen_sg269()
+    if cmd == 'gen-sg276':
+        gen_sg276()
     if cmd == 'gen-sg274':
         gen_sg274()
     if cmd == 'gen-coste1000255':
