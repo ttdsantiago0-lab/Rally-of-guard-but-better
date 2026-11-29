@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-11-29T08:45:00Z",
+  "ultimo_turno": "2026-11-29T08:55:00Z",
   "dia": "2026-11-29",
   "turnos_hoy": {
     "orquestador": 25,
@@ -284,7 +284,8 @@
     "2026-11-29 turno 22: ejecutor F256 (Shield Grid contra Pax, seed 27600, mods shieldgrid,scorchedguns,framework-neoforge)",
     "2026-11-29 turno 23 (Opus): ejecutor F257 (regresion tras 5 commits solo-sim, seed 27700) + F258 (jefes, 2.o lote t261-tremor-fina, seed 27800, bestiario) -> run 46241829416",
     "2026-11-29 turno 24: ejecutor F259+F260 (arsenal Shield Grid fuego/explosiones seed 27900; Rally vs GV mixto sin sesgo seed 28000)",
-    "2026-11-29 turno 25: ejecutor F261 (seed 24900; 2 llamadas a build.yml: t279-ac-sync con mods AC y t279-nomods-sync sin mods)"
+    "2026-11-29 turno 25: ejecutor F261 (seed 24900; 2 llamadas a build.yml: t279-ac-sync con mods AC y t279-nomods-sync sin mods)",
+    "2026-11-29 turno 26 (Opus): ninguna ficha nueva; en vuelo F255 y F261 (escala), analistas de F257/F258/F260/F261; lo abierto es de Fable"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -454,7 +455,7 @@
     "F256": "CERRADA: ESTORBA (balas pasan, punteria baja)",
     "F257": "despachada turno 23 (regresion, seed 27700)",
     "F258": "despachada turno 23 (t261-tremor-fina, seed 27800, bestiario)",
-    "F259": "despachada turno 24 (t277-sg-fuego, seed 27900)",
+    "F259": "CERRADA: NO PARA (Shield Grid ni fuego de blaze ni explosion de creeper); regla 8 a Fable (pendiente_fable)",
     "F260": "despachada turno 24 (t278-sesgo-mixto, seed 28000)",
     "F261": "despachada turno 25: 600 AC nodrop con/sin off:meleeSync, seed 24900 (semillas de F227), + misma fila sin mods"
   },
@@ -530,7 +531,8 @@
     "F214 SIN COSTE (28-nov, t236, 400 cac, n=30 pareadas, seed 23200): melee:sync Rally media +0,056 ms (z 1,6), p99 -0,03, peor -0,34; servidor media +0,55 (z 2,0) que se anula en pares de duracion comparable (+0,08, z 0,5). Falta para defecto: auditoria Fable del mixin GuardMeleeSyncMixin + regresion + aviso a David",
     "28-nov t25: paso a defecto de melee:sync = auditoria del mixin GuardMeleeSyncMixin + veredicto de F222 (regresion con sync)",
     "F221 SE DILUYE (28-nov, t243): con mitad de arcos la ventaja de la capa completa cae de +24 a +13,9 pp a 32 y +4,6 pp a 64; casi todas las bajas por flecha; los golpes en ventana del bando con pieza no bajan del espejo (en F213 iban a 0). Que parte de la capa (foco/ventanas de fuego de arcos vs melee:sync) se pierde con arcos y por que a 64 mas",
-    "F223 ARCOS PINTAN (28-nov, t245): con arcos puros la capa completa da E +17,7 pp a 32 y +15,7 a 64 (100 % victorias); cuerpo a cuerpo +24/+24 (F213), mixto +13,9/+4,6 (F221). Cada parte pinta sola: por que la MEZCLA diluye a 64. Dato: el bando off:group recibe 2-7x golpes en ventana; foco formado 0 sin capa"
+    "F223 ARCOS PINTAN (28-nov, t245): con arcos puros la capa completa da E +17,7 pp a 32 y +15,7 a 64 (100 % victorias); cuerpo a cuerpo +24/+24 (F213), mixto +13,9/+4,6 (F221). Cada parte pinta sola: por que la MEZCLA diluye a 64. Dato: el bando off:group recibe 2-7x golpes en ventana; foco formado 0 sin capa",
+    "SHIELD GRID (29-nov t26, Opus): F259 NO PARA fuego de blaze (-1,9 +- 1,8 pp) ni creepers (+0,2 +- 2,1 pp) y F256 ESTORBA contra balas; contradice la lectura de F248. Leer el codigo de Shield Grid (que entidades/danos intercepta el campo) antes de otra ficha de arsenal con ese mod (indicacion 19 del 27: importante para David)"
   ],
   "ultimo_por_rol": {
     "orquestador": "2026-11-29T08:49:34Z",
