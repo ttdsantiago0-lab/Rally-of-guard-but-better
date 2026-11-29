@@ -5048,8 +5048,31 @@ def gen_salida241(seeds=30):
     replace_round(d, 't262-', new, presets); save(d)
     print(','.join(presets))
 
+def gen_arma265(seeds=8):
+    """F244 (O11 propuesto): arsenal, prueba de capacidad. 8 guardias espada (rango 1) contra 16 zombis, llano, distance
+    20, off:morale, 3 min. Brazos: hierro = control (espada de hierro); dragonfuego = blueHand:iceandfire:
+    dragonsteel_fire_sword; dragonhielo = blueHand:iceandfire:dragonsteel_ice_sword (ids leídos del jar
+    iceandfire-2.0-beta.17). Medidas fx:* (debug/sim/SimArsenal). Un preset t265-arma, n = 8 (exploración),
+    mods=iceandfire,uranus,jupiter,citadel, seed 26500."""
+    d = load()
+    arms = (('hierro', []), ('dragonfuego', ['blueHand:iceandfire:dragonsteel_fire_sword']),
+            ('dragonhielo', ['blueHand:iceandfire:dragonsteel_ice_sword']))
+    new, presets = [], {}
+    for arm, extra in arms:
+        sid = f't265-arma-{arm}'
+        new.append({'id': sid, 'terrain': 'flat', 'distance': 20, 'position': 'front',
+                    'tags': ['off:morale'] + extra,
+                    'blue': {'kind': 'guard', 'count': 8, 'role': 'melee', 'rank': 1},
+                    'red': {'kind': 'zombie', 'count': 16, 'role': 'melee'}, 'minutes': 3,
+                    'note': 'F244: arsenal, 8 espadas vs 16 zombis' + (' (' + ', '.join(extra) + ')' if extra else ' (control hierro)')})
+        presets.setdefault('t265-arma', {'scenarios': [], 'seeds': seeds, 'minutes': 3})['scenarios'].append(sid)
+    replace_round(d, 't265-', new, presets); save(d)
+    print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
+    if cmd == 'gen-arma265':
+        gen_arma265()
     if cmd == 'gen-dung263':
         gen_dung263()
     if cmd == 'gen-ignishoy264':

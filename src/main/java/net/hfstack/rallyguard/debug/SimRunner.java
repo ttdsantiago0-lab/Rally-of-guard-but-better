@@ -310,6 +310,7 @@ public final class SimRunner {
         net.hfstack.rallyguard.debug.sim.SimOracle.tick(level, tick, guardsOf(0), UNITS.get(1)); // sonda de techo
         net.hfstack.rallyguard.debug.sim.AttractionProbe.tick(level, tick, guardsOf(0), UNITS.get(1)); // F1
         net.hfstack.rallyguard.debug.sim.SimCombatStats.tick(tick, guardsOf(0), UNITS.get(1));
+        net.hfstack.rallyguard.debug.sim.SimArsenal.tick(tick); // F244: fx:* one tick after each blue melee hit
         if (net.hfstack.rallyguard.debug.sim.SimExtras.tick(level, player, tick, FORM_TICKS, guardsOf(0))) { // E3B block S checks
             endRun(false, "");
             return;
@@ -961,7 +962,7 @@ public final class SimRunner {
             }
             if (noRally(side)) { // F75: a plain Guard Villagers guard - no owner, stance, rank, pack or directive of Rally
                 g.setPersistenceRequired();
-                if (side == 0) applyTier(g);
+                if (side == 0) { applyTier(g); applyBlueHand(g); } // F244: blueHand after the tier
                 // F139: red keeps a side (Factions.of reads it) without an owner, so only GV's blacklist check changes
                 if (side == 1) g.getPersistentData().putUUID(net.hfstack.rallyguard.contract.Factions.SIM_FACTION_KEY, SIM_RED);
                 // F205 (tag norally:fight): a plain-GV blue that must fight guards gets a side too (else the blacklist)
@@ -994,6 +995,7 @@ public final class SimRunner {
                 g.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(Items.BREAD, 16));
             }
             if (side == 0) applyTier(g); // 2026-11-08 (David): gigantes - calidad del equipo, no solo número
+            if (side == 0) applyBlueHand(g); // F244: arsenal lab (after the tier, so the tier never replaces it)
             if (side == 0 && scenario.tags().contains("food:pack")) {
                 GuardPack.of(level, g.getUUID()).setItem(2, new ItemStack(Items.BREAD, 16));
             }
@@ -1175,6 +1177,26 @@ public final class SimRunner {
             if (key != null) cur.enchant(reg.getOrThrow(key), lvl);
         }
         SimProbe.count(g, "kit:tier:" + tier);
+    }
+
+    /**
+     * F244 (simulation only): tag {@code blueHand:<item>} puts that item (e.g. an Ice and Fire dragonsteel sword) in
+     * the main hand of every blue MELEE guard (not bows, crossbows or guns), mirror of {@code redHand}. An unknown id
+     * leaves the kit as it was and is noted once.
+     */
+    private static void applyBlueHand(Guard g) {
+        String hand = scenario.tag("blueHand");
+        if (hand.isEmpty()) return;
+        ItemStack cur = g.getMainHandItem();
+        if (cur.getItem() instanceof net.minecraft.world.item.ProjectileWeaponItem || ammoFor(cur) != null) return;
+        ResourceLocation id = ResourceLocation.tryParse(hand);
+        Item it = id == null ? Items.AIR : BuiltInRegistries.ITEM.get(id);
+        if (it == Items.AIR) {
+            String note = scenario.id() + ": blueHand desconocido " + hand;
+            if (!NOTES.contains(note)) NOTES.add(note);
+            return;
+        }
+        g.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(it));
     }
 
     private static void equip(Mob mob, ItemStack weapon) {
@@ -2018,6 +2040,8 @@ public final class SimRunner {
             if (a == 1 && direct != null && direct != by && !(direct instanceof Projectile)
                     && "scguns".equals(BuiltInRegistries.ENTITY_TYPE.getKey(direct.getType()).getNamespace())) SimProbe.hits[1]++; // F66.7: SG bullets
             net.hfstack.rallyguard.debug.sim.SimCombatStats.damage(event.getEntity(), by, event.getSource(), event.getNewDamage(), v, a, tick);
+            if (a == 0 && v == 1 && by instanceof Guard && event.getSource().getDirectEntity() == by) // F244: melee blow
+                net.hfstack.rallyguard.debug.sim.SimArsenal.meleeHit(event.getEntity(), tick);
             if (a == 0 && v == 1 && by instanceof Guard && event.getSource().getDirectEntity() != null && event.getSource().getDirectEntity() != by) { // F77: blue projectile impacts (Rally or native GV)
                 net.hfstack.rallyguard.debug.sim.SimExtras.count("blueProjHit");
                 double prev = net.hfstack.rallyguard.debug.sim.SimExtras.get("blueProjDmg");
