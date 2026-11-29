@@ -87,7 +87,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F254]] |  | PROTEGE |
 | [[F256]] |  | ESTORBA |
 | [[F259]] |  | NO PARA |
-| [[F261]] | O9 | (en [[Turnos 2026-11-29]]) Veredictos nuevos: |
+| [[F261]] | O9 | (en [[Turnos 2026-11-29]]) Veredicto nuevo: |
 
 ## Objetivos
 
