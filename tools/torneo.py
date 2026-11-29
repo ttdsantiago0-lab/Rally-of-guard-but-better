@@ -4944,8 +4944,39 @@ def gen_tremorcurva259(seeds=30):
         p['minutes'] = 5
     save(d); print(','.join(presets))
 
+def gen_salida239(seeds=30):
+    """F239 (O3): la salida de cuatro con más rojo. Copia de gen_salida255 (base t92-vindicadores80-pelear, azul 2
+    escudos + 2 arcos, refuge:40, off:morale, mismo tope de 2 min) con dos brazos (pelear; retirar = RETIRARSE desde 0
+    + retreat:flee) por rojo: p16 / p24 (minecraft:pillager) y v8 (vindicator, etiqueta threat:vindicator de la base).
+    6 escenarios t260-<rojo>-<brazo>, un preset t260-salida-rojo, n = 30, sin mods, seed 26000."""
+    d = load()
+    by = {s['id']: s for s in d['scenarios']}
+    base = by['t92-vindicadores80-pelear']
+    flee = ['instruction:RETIRARSE', 'instructionAt:0', 'retreat:flee']
+    reds = (('p16', 'minecraft:pillager', 16), ('p24', 'minecraft:pillager', 24), ('v8', 'vindicator', 8))
+    new, presets = [], {}
+    for red, kind, n in reds:
+        for arm, extra in (('pelear', []), ('retirar', flee)):
+            sc = json.loads(json.dumps(base))
+            sc['id'] = f't260-{red}-{arm}'
+            threat = 'threat:vindicator' if kind == 'vindicator' else f'threat:{kind}'
+            tags = ['refuge:40' if t == 'refuge:16' else threat if t == 'threat:vindicator' else t for t in sc['tags']]
+            if 'off:morale' not in tags:
+                tags.append('off:morale')
+            sc['tags'] = tags + extra
+            sc['blue'].update({'count': 4, 'role': 'mix:shield=2,archer=2'})
+            sc['red'].update({'kind': kind, 'count': n})
+            sc['note'] = f'F239: copia de {base["id"]} con azul 2 escudos + 2 arcos, rojo {n} {kind}, refuge:40' \
+                + (', ' + ', '.join(extra) if extra else '')
+            new.append(sc)
+            presets.setdefault('t260-salida-rojo', {'scenarios': [], 'seeds': seeds, 'minutes': sc['minutes']})['scenarios'].append(sc['id'])
+    replace_round(d, 't260-', new, presets); save(d)
+    print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
+    if cmd == 'gen-salida239':
+        gen_salida239()
     if cmd == 'gen-tremorcurva259':
         gen_tremorcurva259()
     if cmd == 'gen-place258':
