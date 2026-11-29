@@ -1117,3 +1117,11 @@ Para medir si prende / congela hacen falta blancos que sobrevivan al golpe (pend
 - 900 guardias (450 v 450) cumplen: servidor p99 43,7 ms, 0,32 % de ticks > 50. 1000 queda en el borde: p99 49,6 de
   media, pero solo 9 de 15 peleas cumplen. Cada 100 guardias más cuestan ≈ 6-7 ms de p99 del servidor; Rally solo
   ≈ 0,8 ms de eso.
+
+## Shield Grid contra arqueros: con pocos arcos decide la pelea (F254, t274, n = 30 pareadas ×2, 1 semilla; solo sim)
+
+- Un escudo `shieldgrid:diamond` montado tras 2 o 4 arcos (hierro, rango 1) contra 24 esqueletos a 40 bloques.
+- 2 arcos: sin escudo pierden 29 de 30 peleas (vida 0,4 %); con escudo ganan 30/30 con 83 % de vida. 4 arcos: ganan
+  siempre, pero la vida final pasa de 62 % a 99,9 %. Las flechas rojas que hieren bajan 84 % y 99,6 %.
+- En peleas de ~25 s el escudo no se agota (durabilidad ≥ 388/500, energía intacta). No tapa las flechas propias.
+- Creepers: en 8 peleas ninguno llegó a explotar; no hay dato sobre explosiones dentro de la caja.

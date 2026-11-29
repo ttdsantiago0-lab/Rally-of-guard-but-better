@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (33)
+## Vivas (32)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -59,14 +59,12 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F247]] |  | hecho | 2026-11-29 | Mazmorras, 1.ª limpieza: ¿paga la capa de grupo dentro de la cabaña? |
 | [[F248]] |  | hecha | 2026-11-29 | Shield Grid, capacidad 0: ¿cómo se monta y qué para un escudo de energía? |
 | [[F253]] | O9 | lanzado | 2026-11-29 | Alex's Caves con el suelo vacío: ¿dónde se rompe, 700 u 800? |
-| [[F254]] |  | lanzada | 2026-11-29 | Shield Grid, fila 2: pelea larga con pocos arcos |
 | [[F255]] | O8 | lanzada | 2026-11-29 | Escala: 2.º lote de 900 y 1000 con n = 30 |
 
-## Cerradas recientes (20 de 233; todas en las notas de objetivo)
+## Cerradas recientes (20 de 234; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F224]] | O5 | APROVECHA |
 | [[F225]] | O7 | NEUTRO |
 | [[F226]] | O7 | (en [[Turnos 2026-11-28]]) turno 28, [[F221]], [[F226]], `gh run list`. Sin pausa; ningún issue `decision-david`. Veredicto nuevo: [[F226]] NADA |
 | [[F227]] | O9 | **Veredicto F227 (analista Opus 5.5, 2026-11-28; commit ddf3e66d; seeds 24900–24907 pareadas, 1 control a velocidad |
@@ -86,6 +84,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F250]] | O7 | SOLO TIEMPO |
 | [[F251]] |  | NEUTRO |
 | [[F252]] |  | SIN DISCRIMINACIÓN OTRA VEZ |
+| [[F254]] |  | PROTEGE |
 
 ## Objetivos
 
