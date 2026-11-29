@@ -353,7 +353,9 @@ public final class SimRunner {
             waveCleared(blue);
         }
         boolean escorting = vip != null; // an escort ends when the VIP arrives or falls, not when red is gone
-        if (blue == 0 || (red == 0 && !escorting) || tick >= capTicks) {
+        // F237: tag fullTime - red at 0 does not end the run (a structure's mobs join red only when adoptConverted finds them)
+        boolean fullTime = scenario.tags().contains("fullTime");
+        if (blue == 0 || (red == 0 && !escorting && !fullTime) || tick >= capTicks) {
             endRun(false, "");
         } else if (!escorting && tick - Math.max(lastDamageTick, FORM_TICKS) > stuckTicks && !scenario.tags().contains("nostuck")) {
             endRun(true, "");
@@ -659,6 +661,7 @@ public final class SimRunner {
         net.hfstack.rallyguard.combat.Breach.reset(scenario.tags().contains("door:breach")); // F46: open the door in the way
         arena.terrain(terrain, bx, bz, rx, rz, job.seed());
         if (scenario.tags().contains("refuge:house")) refugeHouse(bx, bz, blueYaw); // F50: the refuge is a house with a door
+        placeStructure(); // F237: tag place:<namespace:path> (a mod's structure at the centre); off without the tag
         net.hfstack.rallyguard.command.InstructionInterpreter.simFleeCompact = scenario.tags().contains("retreat:compact"); // F54
         if (arena.terrainBlocks() > 0) net.hfstack.rallyguard.debug.sim.SimExtras.put("terrainBlocks", arena.terrainBlocks());
 
@@ -731,6 +734,56 @@ public final class SimRunner {
         java.util.Random labRnd = new java.util.Random(job.seed() * 7919L + RUNS.size());
         improv = scenario.tags().contains("lab") && labRnd.nextBoolean() ? LAB_ACTIONS[labRnd.nextInt(LAB_ACTIONS.length)] : "";
         improvCount = 0;
+    }
+
+    /**
+     * F237 (dungeon lab, capability test), simulation only. Tag {@code place:<namespace:path>}: after the arena terrain,
+     * {@link net.hfstack.rallyguard.debug.sim.SimArena#placeStructure} runs the vanilla {@code place structure} command
+     * at the centre; tag {@code struct} alone (the control) takes the same measures without placing anything. Keys:
+     * {@code struct:ok} (1/0), {@code struct:tries}, {@code struct:blocks} (blocks changed in the cube of 48 around the
+     * centre), {@code struct:mobs} (living non-players in that cube right after placing, before any sim unit spawns;
+     * the hostile ones join red through adoptConverted), {@code struct:err:<text>} (the command's error, text in the
+     * key since extra holds numbers only; also a batch note), and {@code struct:prevLeft} / {@code struct:prevRestored}
+     * (the previous structure run's restore: blocks still different after it / blocks it put back; prevLeft 0 = this run
+     * starts clean). The arena puts the snapshot back in clearTerrain.
+     */
+    private static void placeStructure() {
+        String id = scenario.tag("place");
+        boolean probe = scenario.tags().contains("struct");
+        if (id.isEmpty() && !probe) return;
+        if (arena.structLeft >= 0) {
+            net.hfstack.rallyguard.debug.sim.SimExtras.put("struct:prevLeft", arena.structLeft);
+            net.hfstack.rallyguard.debug.sim.SimExtras.put("struct:prevRestored", arena.structRestored);
+            arena.structLeft = arena.structRestored = -1;
+        }
+        boolean ok = false;
+        if (!id.isEmpty()) {
+            ok = arena.placeStructure(id);
+            net.hfstack.rallyguard.debug.sim.SimExtras.put("struct:tries", arena.structTries);
+            if (!ok) {
+                String err = arena.structError.replaceAll("[^A-Za-z0-9 _.:-]", "").trim();
+                if (err.length() > 80) err = err.substring(0, 80);
+                net.hfstack.rallyguard.debug.sim.SimExtras.put("struct:err:" + err, 1.0D);
+                String note = "place " + id + ": " + arena.structError;
+                if (!NOTES.contains(note)) NOTES.add(note);
+            }
+        }
+        net.hfstack.rallyguard.debug.sim.SimExtras.put("struct:ok", ok ? 1 : 0);
+        net.hfstack.rallyguard.debug.sim.SimExtras.put("struct:blocks", arena.structChanged());
+        net.hfstack.rallyguard.debug.sim.SimExtras.put("struct:mobs", level.getEntitiesOfClass(LivingEntity.class, arena.structBox(),
+                e -> e.isAlive() && !(e instanceof net.minecraft.world.entity.player.Player)).size());
+    }
+
+    /** F237: mean horizontal distance of the living blue units to the arena centre at the end (-1 = none alive). */
+    private static void structEnd() {
+        double sum = 0;
+        int n = 0;
+        for (LivingEntity e : UNITS.get(0)) {
+            if (!e.isAlive()) continue;
+            sum += Math.hypot(e.getX() - (arena.cx + 0.5), e.getZ() - (arena.cz + 0.5));
+            n++;
+        }
+        net.hfstack.rallyguard.debug.sim.SimExtras.put("struct:blueDist", n == 0 ? -1 : Math.round(10.0D * sum / n) / 10.0D);
     }
 
     /**
@@ -1703,6 +1756,7 @@ public final class SimRunner {
         net.hfstack.rallyguard.debug.sim.SimExtras.attributesCheck(guardsOf(0)); // E3B S: no stat ever changes
         if (vip != null) escortReport();
         if (arena != null && arena.refugeDoor != null) refugeHouseEnd(); // F50
+        if (arena != null && scenario != null && (scenario.tags().contains("struct") || !scenario.tag("place").isEmpty())) structEnd(); // F237
         redWaveEnd(); // F99
         net.hfstack.rallyguard.debug.sim.SimExtras.refugeEnd(UNITS.get(0), UNITS.get(1)); // F5
         net.hfstack.rallyguard.debug.sim.SimCombatStats.mountsEnd(MOUNTS); // F2 (2026-11-11): cavalry diagnosis

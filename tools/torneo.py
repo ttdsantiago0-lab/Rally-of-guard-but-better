@@ -4912,8 +4912,31 @@ def gen_responde256(seeds=20):
             sc['tags'] = ['refuge:24' if t == 'refuge:50' else t for t in sc['tags']]
     save(d); print(','.join(presets))
 
+def gen_place258(seeds=3):
+    """F237 (O12 propuesto): ¿puede la sim colocar una estructura de mod y pelear dentro? Azul 8 guardias de Rally
+    (cuerpo a cuerpo, rango 1), sin rojo de la sim (rojo = los hostiles que traiga la estructura, vía adoptConverted),
+    llano, 2 min, off:morale, fullTime (rojo 0 no acaba la corrida) y nostuck. Brazos: place:iceandfire:graveyard,
+    place:alexscaves:underground_cabin, control con la etiqueta struct (mismas medidas sin colocar). Cada brazo es su
+    escenario de un solo preset t258-place (una máquina, una arena: el control corre en el mismo sitio después de
+    las estructuras, así prueba que la limpieza deja el sitio limpio). n = 3, con mods (lista explícita), seed 25800."""
+    d = load()
+    arms = (('iaf', ['place:iceandfire:graveyard']), ('ac', ['place:alexscaves:underground_cabin']), ('nada', ['struct']))
+    new, presets = [], {}
+    for arm, extra in arms:
+        sid = f't258-place-{arm}'
+        new.append({'id': sid, 'terrain': 'flat', 'distance': 20, 'position': 'front',
+                    'tags': ['off:morale', 'fullTime', 'nostuck'] + extra,
+                    'blue': {'kind': 'guard', 'count': 8, 'role': 'melee', 'rank': 1},
+                    'red': {'kind': 'guard', 'count': 0}, 'minutes': 2,
+                    'note': 'F237: estructura de mod en el centro (' + ', '.join(extra) + ')'})
+        presets.setdefault('t258-place', {'scenarios': [], 'seeds': seeds, 'minutes': 2})['scenarios'].append(sid)
+    replace_round(d, 't258-', new, presets); save(d)
+    print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
+    if cmd == 'gen-place258':
+        gen_place258()
     if cmd == 'gen-responde256':
         gen_responde256()
     if cmd == 'gen-coste1000257':

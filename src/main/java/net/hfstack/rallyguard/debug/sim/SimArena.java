@@ -429,7 +429,118 @@ public final class SimArena {
         return placed.size() + replaced.size();
     }
 
+    // ==== F237: a structure of another mod, placed by the vanilla command (sim tag place:<namespace:path>) ====
+
+    /** F237: half side of the measured cube around the arena centre (the ficha's "cube of 48"). */
+    public static final int STRUCT_HALF = 24;
+    /** F237: half side (x/z) of the snapshot that clearTerrain restores: a jigsaw start may land one chunk off centre
+     *  (retries) and reach 16 blocks past it, so the restore box is wider than the measured cube. Inside the arena's
+     *  force-loaded chunks (half + 2 = 50 at the default size 96). */
+    private static final int SNAP_HALF = 40;
+    @Nullable
+    private BlockState[] structSnap;
+    private int snapX0, snapY0, snapZ0, snapW, snapH;
+    /** F237: after the last restore, blocks still different from the snapshot (-1 = no structure was placed). */
+    public int structLeft = -1, structRestored = -1;
+    /** F237: tries the command took (1..5; 0 = never ran), and the last error text ("" = placed). */
+    public int structTries;
+    public String structError = "";
+
+    /**
+     * F237: snapshots the area, then runs {@code place structure <id> x y z} at the arena centre through the server's
+     * command dispatcher (the vanilla PlaceCommand of 1.21.1 calls Structure.generate with the biome predicate
+     * {@code holder -> true}: no biome needed; it only throws "failed to place" when the structure itself finds no
+     * start, or "not loaded" when its box leaves loaded chunks). Ice and Fire's graveyard / mausoleum refuse a start in
+     * a chunk with config chance 0.5 (a fixed roll per chunk and world seed), so a failure is retried one chunk away
+     * in each of the four directions (5 tries in all). Returns true when a try succeeded.
+     */
+    public boolean placeStructure(String id) {
+        snapshot();
+        structTries = 0;
+        structError = "";
+        int[][] offsets = {{0, 0}, {16, 0}, {-16, 0}, {0, 16}, {0, -16}};
+        net.minecraft.commands.CommandSourceStack src = level.getServer().createCommandSourceStack()
+                .withLevel(level).withPosition(net.minecraft.world.phys.Vec3.atCenterOf(new BlockPos(cx, y, cz)))
+                .withPermission(4).withSuppressedOutput();
+        for (int[] o : offsets) {
+            structTries++;
+            String cmd = "place structure " + id + " " + (cx + o[0]) + " " + y + " " + (cz + o[1]);
+            try {
+                level.getServer().getCommands().getDispatcher().execute(cmd, src);
+                structError = "";
+                return true;
+            } catch (com.mojang.brigadier.exceptions.CommandSyntaxException e) {
+                structError = e.getMessage();
+            } catch (RuntimeException e) {
+                structError = e.toString();
+            }
+        }
+        return false;
+    }
+
+    private void snapshot() {
+        snapX0 = cx - SNAP_HALF;
+        snapZ0 = cz - SNAP_HALF;
+        snapY0 = Math.max(level.getMinBuildHeight(), y - STRUCT_HALF);
+        int y1 = Math.min(level.getMaxBuildHeight() - 1, y + STRUCT_HALF);
+        snapW = 2 * SNAP_HALF + 1;
+        snapH = y1 - snapY0 + 1;
+        structSnap = new BlockState[snapW * snapW * snapH];
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        int i = 0;
+        for (int dx = 0; dx < snapW; dx++)
+            for (int dz = 0; dz < snapW; dz++)
+                for (int dy = 0; dy < snapH; dy++)
+                    structSnap[i++] = level.getBlockState(p.set(snapX0 + dx, snapY0 + dy, snapZ0 + dz));
+    }
+
+    /** F237: blocks in the measured cube (centre +- {@link #STRUCT_HALF}) that differ from the snapshot. */
+    public int structChanged() {
+        return structSnap == null ? 0 : compare(false, true);
+    }
+
+    /** The cube the F237 measures use (centre +- {@link #STRUCT_HALF}, clipped to the build height). */
+    public net.minecraft.world.phys.AABB structBox() {
+        return new net.minecraft.world.phys.AABB(cx - STRUCT_HALF, Math.max(level.getMinBuildHeight(), y - STRUCT_HALF), cz - STRUCT_HALF,
+                cx + STRUCT_HALF + 1, Math.min(level.getMaxBuildHeight(), y + STRUCT_HALF + 1), cz + STRUCT_HALF + 1);
+    }
+
+    /** Counts (and, when {@code restore}, puts back) the blocks that differ from the snapshot. */
+    private int compare(boolean restore, boolean cubeOnly) {
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        int i = 0, n = 0;
+        for (int dx = 0; dx < snapW; dx++) {
+            for (int dz = 0; dz < snapW; dz++) {
+                for (int dy = 0; dy < snapH; dy++) {
+                    BlockState was = structSnap[i++];
+                    int x = snapX0 + dx, z = snapZ0 + dz;
+                    if (cubeOnly && (Math.abs(x - cx) > STRUCT_HALF || Math.abs(z - cz) > STRUCT_HALF)) continue;
+                    p.set(x, snapY0 + dy, z);
+                    if (level.getBlockState(p) == was) continue;
+                    n++;
+                    if (restore) level.setBlock(p.immutable(), was, Block.UPDATE_CLIENTS);
+                }
+            }
+        }
+        return n;
+    }
+
+    /** F237: puts the snapshot back and removes every non-player entity the structure left in the snapshot box. */
+    private void clearStructure() {
+        if (structSnap == null) return;
+        structRestored = compare(true, false);
+        structLeft = compare(false, false); // e.g. a block that popped or fell while its neighbours were put back
+        net.minecraft.world.phys.AABB box = new net.minecraft.world.phys.AABB(snapX0, snapY0, snapZ0,
+                snapX0 + snapW, snapY0 + snapH, snapZ0 + snapW);
+        for (net.minecraft.world.entity.Entity e : level.getEntitiesOfClass(net.minecraft.world.entity.Entity.class, box,
+                e -> !(e instanceof net.minecraft.world.entity.player.Player))) {
+            e.discard();
+        }
+        structSnap = null;
+    }
+
     public void clearTerrain() {
+        clearStructure(); // F237: first, so the arena's own terrain is undone over the restored ground
         refugeDoor = null; // F50
         for (BlockPos p : placed) level.setBlock(p, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
         placed.clear();

@@ -6917,6 +6917,15 @@
    ],
    "seeds": 20,
    "minutes": 2
+  },
+  "t258-place": {
+   "scenarios": [
+    "t258-place-iaf",
+    "t258-place-ac",
+    "t258-place-nada"
+   ],
+   "seeds": 3,
+   "minutes": 2
   }
  },
  "checks": [
@@ -109696,6 +109705,78 @@
     "fireMode": "NORMAL",
     "mounted": false
    }
+  },
+  {
+   "id": "t258-place-iaf",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "fullTime",
+    "nostuck",
+    "place:iceandfire:graveyard"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "minutes": 2,
+   "note": "F237: estructura de mod en el centro (place:iceandfire:graveyard)"
+  },
+  {
+   "id": "t258-place-ac",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "fullTime",
+    "nostuck",
+    "place:alexscaves:underground_cabin"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "minutes": 2,
+   "note": "F237: estructura de mod en el centro (place:alexscaves:underground_cabin)"
+  },
+  {
+   "id": "t258-place-nada",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "fullTime",
+    "nostuck",
+    "struct"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "minutes": 2,
+   "note": "F237: estructura de mod en el centro (struct)"
   }
  ]
 }
