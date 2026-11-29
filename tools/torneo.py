@@ -5144,6 +5144,56 @@ def gen_sg276(seeds=30):
     replace_round(d, 't276-', new, presets); save(d)
     print(','.join(presets))
 
+def gen_ordcolas285(seeds=20):
+    """F265 (O7): ¿la espera antes del primer paso son las tres colas apiladas? Copias de las filas r4 de F235
+    (t256-<ins>-b<n>-r4, con ordResp). AVANZAR y RETIRARSE x 16 y 100: base · ord:now · ord:nodelay · now+nodelay;
+    FLANQUEAR x 64 y 100: base · ord:keep · keep+now+nodelay. Partido en tres presets por duración (corren en paralelo
+    en una llamada): t285-ordcolas-b16, t285-ordcolas-b100, t285-ordcolas-flanco. n = 20, sin mods, seed 28500."""
+    d = load()
+    arms = (('base', []), ('now', ['ord:now']), ('nodelay', ['ord:nodelay']), ('now-nodelay', ['ord:now', 'ord:nodelay']))
+    flank = (('base', []), ('keep', ['ord:keep']), ('keep-now-nodelay', ['ord:keep', 'ord:now', 'ord:nodelay']))
+    rows = tuple((f't285-{ins}-b{n}-{arm}', f't256-{ins}-b{n}-r4', {'tags': t} if t else {})
+                 for ins in ('avanzar', 'retirarse') for n in (16, 100) for arm, t in arms)
+    rows += tuple((f't285-flanquear-b{n}-{arm}', f't256-flanquear-b{n}-r4', {'tags': t} if t else {})
+                  for n in (64, 100) for arm, t in flank)
+    presets = _copies(d, rows, 't285-', 'F265', lambda sid: 't285-ordcolas-flanco' if 'flanquear' in sid
+                      else 't285-ordcolas-b16' if '-b16-' in sid else 't285-ordcolas-b100', seeds)
+    save(d); print(','.join(presets))
+
+def gen_refugiovuelve286(seeds=30):
+    """F266 (O3): ¿se van del refugio porque nadie los vuelve a mandar a su puesto? Copias de t255-retirar (F233: 4 contra
+    8 saqueadores, refuge:40, casa, RETIRARSE desde 0 + retreat:flee): base · retreat:repath · repath + retreat:deaf; y
+    las mismas tres con 8 vindicadores (rojo minecraft:vindicator, threat:vindicator). Un preset t286-refugio-vuelve,
+    n = 30, sin mods, seed 25500 (la de F233)."""
+    d = load()
+    arms = (('base', []), ('repath', ['retreat:repath']), ('repath-deaf', ['retreat:repath', 'retreat:deaf']))
+    rows = tuple((f't286-{foe}-{arm}', 't255-retirar',
+                  dict({'tags': t} if t else {}, **({'redSpec': {'kind': 'minecraft:vindicator'}} if foe == 'vind' else {})))
+                 for foe in ('pill', 'vind') for arm, t in arms)
+    presets = _copies(d, rows, 't286-', 'F266', lambda sid: 't286-refugio-vuelve', seeds)
+    for sc in d['scenarios']:
+        if sc['id'].startswith('t286-vind-'):
+            sc['tags'] = ['threat:vindicator' if t == 'threat:minecraft:pillager' else t for t in sc['tags']]
+    save(d); print(','.join(presets))
+
+def gen_lodestado287(seeds=30):
+    """F267 (O8): freno de IA por estado (solo el mob ocioso). Filas de F264 (t96-scale-800 + reorder:30, blue 500,
+    maxSide:500): ctl · lod:ai:2:0 (techo) · lod:ai:2:state:8 · lod:ai:4:state:8 · lod:ai:4:state:16. F264 con 4 filas
+    llegó solo a n = 20 en 105 min, así que se parte en cuatro presets de dos filas, cada uno con su ctl (mismo
+    escenario t287-1000-ctl): t287-lodestado-2s8, -4s8, -4s16, -techo. minutes 3, sin mods, seed 28700."""
+    d = load()
+    base = ['reorder:30', 'maxSide:500']
+    arms = (('2s8', 'lod:ai:2:state:8'), ('4s8', 'lod:ai:4:state:8'), ('4s16', 'lod:ai:4:state:16'), ('techo', 'lod:ai:2:0'))
+    rows = (('t287-1000-ctl', 't96-scale-800', {'blue': 500, 'tags': base}),) + tuple(
+        (f't287-1000-{a}', 't96-scale-800', {'blue': 500, 'tags': base + [tag]}) for a, tag in arms)
+    presets = _copies(d, rows, 't287-', 'F267', lambda sid: 't287-lodestado-' + sid.split('-')[-1], seeds)
+    ctl = presets.pop('t287-lodestado-ctl')['scenarios']
+    for p in presets.values():
+        p['scenarios'] = ctl + p['scenarios']
+        p['minutes'] = 3
+    d['presets'].pop('t287-lodestado-ctl', None)
+    save(d); print(','.join(presets))
+
 def gen_lodlejos264(seeds=30):
     """F264 (O8): freno de IA solo lejos del observador a 1000. Copia de gen_lod1000262 con cuatro filas, todas
     copias de t96-scale-800 + reorder:30, blue 500, maxSide:500: t284-1000-ctl (sin lod), t284-1000-lod2d0
@@ -5395,6 +5445,12 @@ if __name__ == '__main__':
         gen_sg276()
     if cmd == 'gen-sg274':
         gen_sg274()
+    if cmd == 'gen-ordcolas285':
+        gen_ordcolas285()
+    if cmd == 'gen-refugiovuelve286':
+        gen_refugiovuelve286()
+    if cmd == 'gen-lodestado287':
+        gen_lodestado287()
     if cmd == 'gen-lodlejos264':
         gen_lodlejos264()
     if cmd == 'gen-lod1000262':

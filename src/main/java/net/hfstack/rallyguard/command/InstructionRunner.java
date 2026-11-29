@@ -66,6 +66,9 @@ public final class InstructionRunner {
 
     /** F30 (simulation only, tag {@code flank:fixed}; always false in the game): FLANK_POSITION takes one fixed spot. */
     public static boolean simFlankFixed;
+    /** F265 (O7, sim only): tag {@code ord:now} - first step at start, and each directive applied to the members on the
+     *  tick it is issued (not on each guard's staggered stance turn). Off without the tag. */
+    public static boolean simOrdNow;
     /**
      * F30 (simulation only): side per unit key for {@code flank:fixed}. Each per-unit start is its own group, so every
      * unit got side +1; SimExtras fills this with odd unit = +1, even unit = -1 (U3 and U4 on opposite sides).
@@ -171,6 +174,22 @@ public final class InstructionRunner {
                 if (!u.behavior.engage()) HOLD_BACK.add(g.getUUID());
             }
             out.add((adhoc ? "-" : e.getKey()) + "=" + u.family.name() + (profile.identity() ? "" : "*"));
+        }
+        if (simOrdNow) { // F265: the first step now, not on the unit's next once-a-second turn
+            for (Unit u : new ArrayList<>(UNITS.values())) {
+                if (u.group != group) continue;
+                try {
+                    if (!step(level, u, now)) {
+                        UNITS.remove(u.key);
+                        stop(u);
+                    }
+                } catch (RuntimeException ex) {
+                    rf(u, "end:broken");
+                    com.mojang.logging.LogUtils.getLogger().warn("[rallyguard] instruction for {} dropped after an error", u.key, ex);
+                    UNITS.remove(u.key);
+                    stop(u);
+                }
+            }
         }
         return out;
     }
@@ -524,6 +543,9 @@ public final class InstructionRunner {
                 b.shape(), a.fire, 16.0D, "instr " + gr.instruction.name().toLowerCase(Locale.ROOT), layout, b.tempo());
         u.lastVersion = issuedOrder.version();
         issued++;
+        if (simOrdNow) { // F265: every member takes the directive this tick (SlotQueue still hands out 12 slots per tick)
+            for (Guard g : members) net.hfstack.rallyguard.event.SafeTick.run(g, () -> UnitOrders.applyIfNewer(level, g));
+        }
         boolean retreatStep = b.mode() == InstructionInterpreter.Mode.RETREAT_FIGHTING && a.kind != UnitOrders.Kind.HOLD; // F16c
         for (Guard g : members) {
             DOCTRINE.put(g.getUUID(), b.doctrine());

@@ -1156,7 +1156,7 @@ public final class SimRunner {
         unit.setYRot(yaw);
         unit.setYHeadRot(yaw);
         UNITS.get(side).add(unit);
-        net.hfstack.rallyguard.debug.sim.SimAiLod.track(unit); // F127
+        net.hfstack.rallyguard.debug.sim.SimAiLod.track(unit, side); // F127 (F267: with side)
         SimProbe.SIDE.put(unit.getUUID(), side);
         return unit;
     }
@@ -1362,7 +1362,7 @@ public final class SimRunner {
         if (scenario != null) mountSpeed(horse); // F104: mount:speed:<v>, every horse the same base speed
         guard.startRiding(horse, true);
         MOUNTS.add(horse);
-        net.hfstack.rallyguard.debug.sim.SimAiLod.track(horse); // F127
+        net.hfstack.rallyguard.debug.sim.SimAiLod.track(horse, side); // F127 (F267: with side)
     }
 
     /**

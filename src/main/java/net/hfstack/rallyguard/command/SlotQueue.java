@@ -36,10 +36,28 @@ public final class SlotQueue {
 
     private static final Map<UUID, Move> PENDING = new LinkedHashMap<>();
 
+    /** F265 (O7, sim only): tag {@code ord:nodelay} - no leadership delay for slots coming from a player instruction. */
+    public static boolean simNoDelay;
+    /** F265 (O7, sim only): tag {@code ord:keep} - a re-queued guard keeps its ready tick and its place; only the target changes. */
+    public static boolean simKeep;
+    /** F265: true while {@code UnitOrders} applies a directive issued by {@code InstructionRunner} (set and cleared there). */
+    public static boolean instrApply;
+
+    /** E3A A1 leadership delay, or 0 under {@code ord:nodelay} for an instruction's slot (F265). */
+    private static int delay(Guard guard) {
+        if (simNoDelay && instrApply) return 0;
+        return net.hfstack.rallyguard.force.Leadership.responseDelay(guard);
+    }
+
     public static void enqueue(Guard guard, Vec3 target, double speed) {
+        Move queued = PENDING.get(guard.getUUID());
+        if (simKeep && queued != null && !queued.follow()) { // F265: LinkedHashMap.put on a present key keeps its place
+            PENDING.put(guard.getUUID(), new Move(guard.level().dimension(), target, speed, queued.readyTick(), false));
+            return;
+        }
         PENDING.remove(guard.getUUID()); // re-queued: goes to the back with its new slot
         // E3A A1: a unit under a weaker leader takes longer to start (bounded, see Leadership).
-        long ready = guard.level().getGameTime() + net.hfstack.rallyguard.force.Leadership.responseDelay(guard);
+        long ready = guard.level().getGameTime() + delay(guard);
         PENDING.put(guard.getUUID(), new Move(guard.level().dimension(), target, speed, ready, false));
     }
 
@@ -49,8 +67,7 @@ public final class SlotQueue {
      */
     public static void enqueueAfter(Guard guard, Vec3 target, double speed, int extraTicks) {
         PENDING.remove(guard.getUUID());
-        long ready = guard.level().getGameTime() + net.hfstack.rallyguard.force.Leadership.responseDelay(guard)
-                + Math.max(0, extraTicks);
+        long ready = guard.level().getGameTime() + delay(guard) + Math.max(0, extraTicks);
         PENDING.put(guard.getUUID(), new Move(guard.level().dimension(), target, speed, ready, false));
     }
 
@@ -63,7 +80,7 @@ public final class SlotQueue {
         net.minecraft.core.BlockPos post = net.hfstack.rallyguard.order.CommandTargeting.postOf(guard);
         if (queued == null && post != null && Vec3.atBottomCenterOf(post).distanceToSqr(target) < 2.25D) return;
         PENDING.remove(guard.getUUID());
-        long ready = guard.level().getGameTime() + net.hfstack.rallyguard.force.Leadership.responseDelay(guard) / 2;
+        long ready = guard.level().getGameTime() + delay(guard) / 2;
         PENDING.put(guard.getUUID(), new Move(guard.level().dimension(), target, speed, ready, true));
     }
 

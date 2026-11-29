@@ -84,6 +84,12 @@ public final class Tactics {
     /** F103 (sim only, tag focus:open): blue ranged guards switch to the group's focus whenever it is available and the
      *  retarget cooldown allows it, bypassing the ladder's FOCUS_FIRE gate (rank >= 3, no priority threat). */
     public static boolean simFocusOpen = false;
+    /** F266 (O3, sim only): tag {@code retreat:repath} - in an ordered retreat a guard with no target, more than 2 blocks
+     *  from its post, is sent back to it (each {@code moveDue}). Off without the tag. */
+    public static boolean simRetreatRepath = false;
+    /** F266 (O3, sim only): tag {@code retreat:deaf} - in an ordered retreat the target is dropped on every pass (not only
+     *  when the 5 s window opens) unless it is within 3 blocks. Off without the tag. */
+    public static boolean simRetreatDeaf = false;
     /** F126 (sim only, tag focus:quota:K): a blue guard may join the focus only while fewer than K are on it (0 = no cap). */
     public static int simFocusQuota = 0;
     /** F126 (sim only, tag focus:seed): the blue focus exists from 1 shooter on it and is the most-hurt targeted enemy. */
@@ -364,7 +370,21 @@ public final class Tactics {
                     RETREATING_UNTIL.put(guard.getUUID(), now + RETREAT_TICKS);
                     if (target != null) CommandTargeting.disengage(guard);
                 }
-                if (ordered || !moveDue(guard, rung, now)) return; // an ordered retreat already has its path
+                if (ordered) { // an ordered retreat already has its path (F266 sim tags: unless it was knocked off it)
+                    boolean free = target == null || !target.isAlive();
+                    if (simRetreatDeaf && !free && guard.distanceToSqr(target) > 9.0D) {
+                        CommandTargeting.disengage(guard);
+                        free = true;
+                        SimProbe.count(guard, "act:retreatDeaf");
+                    }
+                    if (simRetreatRepath && free && post != null
+                            && guard.position().distanceToSqr(Vec3.atBottomCenterOf(post)) > 4.0D && moveDue(guard, rung, now)) {
+                        MountDriver.moveTo(guard, post, 1.25D);
+                        SimProbe.count(guard, "act:retreatRepath");
+                    }
+                    return;
+                }
+                if (!moveDue(guard, rung, now)) return;
                 Vec3 from = target != null ? target.position() : picture.enemyCentre;
                 BlockPos dest = post;
                 if (from != null && (dest == null || Vec3.atCenterOf(dest).distanceToSqr(from) < guard.distanceToSqr(from))) {

@@ -167,7 +167,15 @@ public final class UnitOrders {
         APPLIED.put(guard.getUUID(), new Applied(key, order.version()));
         // E3B R4 (A10): a guard that just joined this unit doesn't run a directive issued long before it came.
         if (!sameUnit && level.getGameTime() - order.issuedTick() > STALE_FOR_NEWCOMER_TICKS) return;
-        apply(level, guard, key, order);
+        // F265 (sim only, ord:nodelay): mark the apply of an InstructionRunner directive ("instr ..." why) for SlotQueue
+        boolean instr = net.hfstack.rallyguard.command.SlotQueue.simNoDelay && order.source() == Source.PLAYER
+                && order.why() != null && order.why().startsWith("instr ");
+        if (instr) net.hfstack.rallyguard.command.SlotQueue.instrApply = true;
+        try {
+            apply(level, guard, key, order);
+        } finally {
+            if (instr) net.hfstack.rallyguard.command.SlotQueue.instrApply = false;
+        }
         net.hfstack.rallyguard.debug.SimProbe.unitOrderApplied(guard, order.source().name());
         // F167 (O9): who posts the guards - a no-op outside a simulation (count() only sees sim entities)
         if (net.hfstack.rallyguard.debug.SimProbe.isActive()) {

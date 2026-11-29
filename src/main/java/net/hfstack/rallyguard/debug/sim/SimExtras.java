@@ -101,6 +101,8 @@ public final class SimExtras {
         boolean noGroupRed = s.tags().contains("off:group:red");
         net.hfstack.rallyguard.tactics.Tactics.simNoGroupRed = noGroupRed || s.tags().contains("off:group:red:target");
         net.hfstack.rallyguard.tactics.Tactics.simFocusOpen = s.tags().contains("focus:open"); // F103
+        net.hfstack.rallyguard.tactics.Tactics.simRetreatRepath = s.tags().contains("retreat:repath"); // F266
+        net.hfstack.rallyguard.tactics.Tactics.simRetreatDeaf = s.tags().contains("retreat:deaf"); // F266
         net.hfstack.rallyguard.tactics.Tactics.simFocusSeed = s.tags().contains("focus:seed"); // F126
         net.hfstack.rallyguard.tactics.Tactics.simFocusQuota = 0; // F126
         try {
@@ -183,6 +185,10 @@ public final class SimExtras {
         net.hfstack.rallyguard.combat.RangedFireGoal.simPlanMemo = s.tags().contains("perf:planMemo"); // F189 (F190: no confirma, OFF)
         net.hfstack.rallyguard.order.Engagement.simBigCap = bigCap(s.tag("cap")); // F43: cap:big=<n>
         InstructionRunner.simFlankFixed = s.tags().contains("flank:fixed"); // F30
+        InstructionRunner.simOrdNow = s.tags().contains("ord:now"); // F265
+        net.hfstack.rallyguard.command.SlotQueue.simNoDelay = s.tags().contains("ord:nodelay"); // F265
+        net.hfstack.rallyguard.command.SlotQueue.simKeep = s.tags().contains("ord:keep"); // F265
+        net.hfstack.rallyguard.command.SlotQueue.instrApply = false;
         net.hfstack.rallyguard.combat.Breach.simOff = s.tags().contains("off:breach"); // F53 (door:breach is set by SimRunner)
         net.hfstack.rallyguard.combat.Breach.simNoClose = s.tags().contains("door:noclose"); // F53
         net.hfstack.rallyguard.combat.Breach.simMeleeFirst = s.tags().contains("door:meleeFirst"); // F64
@@ -1828,6 +1834,11 @@ public final class SimExtras {
                         ? "target:" + net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(t.getType()).getPath()
                         : net.hfstack.rallyguard.tactics.Tactics.lastRungName(b.getUUID());
                 EXTRA.merge("refugeLeaveCause:" + (cause.isEmpty() ? "none" : cause), 1.0D, Double::sum);
+                // F266: was it hit in the last 100 ticks, and did it have an active path when it walked out
+                if (b.getLastHurtByMob() != null && b.tickCount - b.getLastHurtByMobTimestamp() <= 100)
+                    EXTRA.merge("refugeLeaveHit", 1.0D, Double::sum);
+                if (b instanceof net.minecraft.world.entity.Mob m && !m.getNavigation().isDone())
+                    EXTRA.merge("refugeLeaveNav", 1.0D, Double::sum);
             }
         }
     }
