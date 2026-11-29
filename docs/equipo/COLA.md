@@ -78,7 +78,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F235]] | O7 | (en [[Turnos 2026-11-29]]) NINGUNA CELDA RESPONDE |
 | [[F238]] | O5 | CURVA |
 | [[F240]] | O5 | 10 BASTAN |
-| [[F242]] |  | (en [[Turnos 2026-11-29]]) Veredictos nuevos: |
+| [[F242]] |  | A MEDIAS |
 | [[F243]] | O6 | (en [[Turnos 2026-11-29]]) Veredictos nuevos: |
 
 ## Objetivos
