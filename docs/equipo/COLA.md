@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (33)
+## Vivas (35)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -61,12 +61,13 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F253]] | O9 | hecho | 2026-11-29 | Alex's Caves con el suelo vacío: ¿dónde se rompe, 700 u 800? |
 | [[F262]] | O8 | veredicto | 2026-11-29 | Escala: ¿el freno de IA (`lod:ai:2:0`) lleva 1000 a cumplir y abre 1200? |
 | [[F264]] | O8 | veredicto | 2026-11-29 | Escala: freno de IA solo lejos del observador (`lod:ai:2:D`, D > 0) a 1000 |
+| [[F265]] | O7 | pendiente | 2026-11-29 | Responsividad: ¿la espera antes del primer paso son las tres colas apiladas? |
+| [[F267]] | O8 | pendiente | 2026-11-29 | Escala: freno de IA por estado (solo el mob ocioso), ¿paga sin tocar la cadencia ni el bando? |
 
-## Cerradas recientes (20 de 242; todas en las notas de objetivo)
+## Cerradas recientes (20 de 243; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F233]] | O3 | (en [[Turnos 2026-11-29]]) Veredicto nuevo: [[F233]] PELEAR GANA · GRUPO NO PROTEGE. |
 | [[F235]] | O7 | (en [[Turnos 2026-11-29]]) NINGUNA CELDA RESPONDE |
 | [[F238]] | O5 | CURVA |
 | [[F240]] | O5 | 10 BASTAN |
@@ -86,6 +87,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F260]] | O7 | MIXTO SIN SESGO |
 | [[F261]] | O9 | (en [[Turnos 2026-11-29]]) Veredicto nuevo: |
 | [[F263]] | O10 | NO ERA LOS DATOS |
+| [[F266]] | O3 | (en [[Turnos 2026-11-29]]) [[F234]] sigue esperando (si F266 da NO, O3 queda estancado y va a la lista de David). |
 
 ## Objetivos
 
