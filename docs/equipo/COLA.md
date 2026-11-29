@@ -58,7 +58,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F246]] |  | veredicto | 2026-11-29 | Arsenal, capacidad 2: ¿se activa el efecto del dragonacero contra un blanco que aguanta golpes? |
 | [[F247]] |  | hecho | 2026-11-29 | Mazmorras, 1.ª limpieza: ¿paga la capa de grupo dentro de la cabaña? |
 | [[F248]] |  | hecha | 2026-11-29 | Shield Grid, capacidad 0: ¿cómo se monta y qué para un escudo de energía? |
-| [[F253]] | O9 | lanzado | 2026-11-29 | Alex's Caves con el suelo vacío: ¿dónde se rompe, 700 u 800? |
+| [[F253]] | O9 | hecho | 2026-11-29 | Alex's Caves con el suelo vacío: ¿dónde se rompe, 700 u 800? |
 | [[F255]] | O8 | lanzada | 2026-11-29 | Escala: 2.º lote de 900 y 1000 con n = 30 |
 | [[F257]] |  | lanzada | 2026-11-29 | Regresión tras 5 commits de Java solo-sim (sin Java, sin generador) |
 | [[F258]] | O5 | lanzada | 2026-11-29 | Jefes: 2.º lote de "10 escudos bastan" contra Tremorzilla (sin Java) |
