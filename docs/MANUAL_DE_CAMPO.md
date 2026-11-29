@@ -1158,3 +1158,11 @@ quién gana, pero la pelea va a la mitad de ritmo. Frenar solo a los que están 
 (que está detrás del azul) toca casi solo al rojo: el azul lo barre (E 0,69 frente a 0,49, rojo vivo 1 de 500) y el
 p99 no baja (+0,3 ms). A 96 bloques casi nadie queda fuera y no cambia nada. Un LOD de juego por distancia al jugador
 no sirve así; queda probar el freno por estado (sin blanco / lejos de enemigo), igual para los dos bandos.
+
+## La orden tarda por las colas, y el flanqueo se quedaba sin puesto (F265, t285, n = 20 pareadas, 1 semilla; solo sim)
+
+Entre la orden del jugador y el primer paso hay tres esperas de diseño; la grande es la del líder (0–2 s según su
+calidad). Quitándolas, AVANZAR con 100 guardias pasa de 7,5 a 2,7 s y RETIRARSE de 4,6 a 3,5 s, pero se pierden más
+guardias al avanzar (llegan antes) y el tick más caro dobla su coste: no es un cambio por defecto. FLANQUEAR fallaba
+por otra cosa: cada vez que el enemigo se movía la cola mandaba al guardia al final y nunca recibía puesto. Conservando
+su turno, nadie se queda sin puesto, y a 100 por bando se gana el 95 % en vez del 50 %. Falta un 2.º lote para fijarlo.
