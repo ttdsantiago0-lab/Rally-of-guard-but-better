@@ -5092,8 +5092,29 @@ def gen_arma265(seeds=8):
     replace_round(d, 't265-', new, presets); save(d)
     print(','.join(presets))
 
+def gen_arma267(seeds=8):
+    """F246 (O11 propuesto): arsenal, capacidad 2. Copia de gen_arma265 con otro rojo: 8 guardias espada (rango 1)
+    contra 4 devastadores (ravager, 100 de vida, role native), llano, distance 20, off:morale, 3 min. Brazos hierro
+    (control), dragonfuego, dragonhielo. Un preset t267-arma, n = 8, mods=iceandfire,uranus,jupiter,citadel, seed 26700."""
+    d = load()
+    arms = (('hierro', []), ('dragonfuego', ['blueHand:iceandfire:dragonsteel_fire_sword']),
+            ('dragonhielo', ['blueHand:iceandfire:dragonsteel_ice_sword']))
+    new, presets = [], {}
+    for arm, extra in arms:
+        sid = f't267-arma-{arm}'
+        new.append({'id': sid, 'terrain': 'flat', 'distance': 20, 'position': 'front',
+                    'tags': ['off:morale'] + extra,
+                    'blue': {'kind': 'guard', 'count': 8, 'role': 'melee', 'rank': 1},
+                    'red': {'kind': 'ravager', 'count': 4, 'role': 'native'}, 'minutes': 3,
+                    'note': 'F246: arsenal, 8 espadas vs 4 devastadores' + (' (' + ', '.join(extra) + ')' if extra else ' (control hierro)')})
+        presets.setdefault('t267-arma', {'scenarios': [], 'seeds': seeds, 'minutes': 3})['scenarios'].append(sid)
+    replace_round(d, 't267-', new, presets); save(d)
+    print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
+    if cmd == 'gen-arma267':
+        gen_arma267()
     if cmd == 'gen-arma265':
         gen_arma265()
     if cmd == 'gen-dung266':

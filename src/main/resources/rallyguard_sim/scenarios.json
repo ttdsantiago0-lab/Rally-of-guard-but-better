@@ -7004,6 +7004,15 @@
    ],
    "seeds": 5,
    "minutes": 3
+  },
+  "t267-arma": {
+   "scenarios": [
+    "t267-arma-hierro",
+    "t267-arma-dragonfuego",
+    "t267-arma-dragonhielo"
+   ],
+   "seeds": 8,
+   "minutes": 3
   }
  },
  "checks": [
@@ -110823,6 +110832,74 @@
    },
    "minutes": 3,
    "note": "F245: mazmorra con guardianes (placeTpl:alexscaves:underground_cabin_3, guardians:minecraft:zombie:16)"
+  },
+  {
+   "id": "t267-arma-hierro",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "kind": "ravager",
+    "count": 4,
+    "role": "native"
+   },
+   "minutes": 3,
+   "note": "F246: arsenal, 8 espadas vs 4 devastadores (control hierro)"
+  },
+  {
+   "id": "t267-arma-dragonfuego",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "blueHand:iceandfire:dragonsteel_fire_sword"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "kind": "ravager",
+    "count": 4,
+    "role": "native"
+   },
+   "minutes": 3,
+   "note": "F246: arsenal, 8 espadas vs 4 devastadores (blueHand:iceandfire:dragonsteel_fire_sword)"
+  },
+  {
+   "id": "t267-arma-dragonhielo",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "blueHand:iceandfire:dragonsteel_ice_sword"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "kind": "ravager",
+    "count": 4,
+    "role": "native"
+   },
+   "minutes": 3,
+   "note": "F246: arsenal, 8 espadas vs 4 devastadores (blueHand:iceandfire:dragonsteel_ice_sword)"
   }
  ]
 }
