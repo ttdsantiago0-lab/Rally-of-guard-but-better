@@ -5004,6 +5004,30 @@ def gen_sg269(seeds=30, seeds_creeper=8):
     replace_round(d, 't269-', new, presets); save(d)
     print(','.join(presets))
 
+def gen_sg272(seeds=30, seeds_creeper=8):
+    """F252 (O11 propuesto): Shield Grid, fila 1: rojo duro. Copia de gen_sg269 con el rojo más duro: azul 8 arcos
+    (rango 1, kit de siempre) contra 24 esqueletos a 30 bloques (sk24-on shieldgrid:diamond / sk24-off sg:probe),
+    n = 30, preset t272-sg; exploración t272-sg-creeper: 2 arcos contra 6 creepers a 12 bloques (gv:creepers), n = 8.
+    Llano, 3 min, off:morale, nostuck. Ambos presets seed 27200 (semillas pareadas), mods=shieldgrid."""
+    d = load()
+    rows = (('sk24-on', 'skeleton', 24, 8, 30, ['shieldgrid:diamond']),
+            ('sk24-off', 'skeleton', 24, 8, 30, ['sg:probe']),
+            ('cr-on', 'creeper', 6, 2, 12, ['shieldgrid:diamond', 'gv:creepers']),
+            ('cr-off', 'creeper', 6, 2, 12, ['sg:probe', 'gv:creepers']))
+    new, presets = [], {}
+    for arm, red, k, nb, dist, extra in rows:
+        sid = f't272-{arm}'
+        new.append({'id': sid, 'terrain': 'flat', 'distance': dist, 'position': 'front',
+                    'tags': ['off:morale', 'nostuck'] + extra,
+                    'blue': {'kind': 'guard', 'count': nb, 'role': 'archer', 'rank': 1},
+                    'red': red_side(red, k), 'minutes': 3,
+                    'note': f'F252: Shield Grid, {nb} arcos contra {k} {red} a {dist} (' + ', '.join(extra) + ')'})
+        pid = 't272-sg-creeper' if red == 'creeper' else 't272-sg'
+        presets.setdefault(pid, {'scenarios': [], 'seeds': seeds_creeper if red == 'creeper' else seeds,
+                                 'minutes': 3})['scenarios'].append(sid)
+    replace_round(d, 't272-', new, presets); save(d)
+    print(','.join(presets))
+
 def gen_dung268(seeds=30):
     """F247 (O12 propuesto): mazmorras, 1.a limpieza: ¿paga la capa de grupo dentro de la cabaña? Copia de
     gen_dung266 con solo las filas ac-v8 (placeTpl:alexscaves:underground_cabin_3 + 8 vindicadores) y nada-v8
@@ -5201,6 +5225,8 @@ if __name__ == '__main__':
         gen_arma265()
     if cmd == 'gen-sg269':
         gen_sg269()
+    if cmd == 'gen-sg272':
+        gen_sg272()
     if cmd == 'gen-llano270':
         gen_llano270()
     if cmd == 'gen-dung271':
