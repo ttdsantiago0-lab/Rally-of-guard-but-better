@@ -282,7 +282,7 @@
     "F254 (t20)",
     "F254+F255 (29-nov t21, un ejecutor Opus; F254 no se habia despachado en el t20)",
     "2026-11-29 turno 22: ejecutor F256 (Shield Grid contra Pax, seed 27600, mods shieldgrid,scorchedguns,framework-neoforge)",
-    "2026-11-29 turno 23 (Opus): ejecutor F257 (regresion tras 5 commits solo-sim, seed 27700) + F258 (jefes, 2.o lote t261-tremor-fina, seed 27800, bestiario)"
+    "2026-11-29 turno 23 (Opus): ejecutor F257 (regresion tras 5 commits solo-sim, seed 27700) + F258 (jefes, 2.o lote t261-tremor-fina, seed 27800, bestiario) -> run 46241829416"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
