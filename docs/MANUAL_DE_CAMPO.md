@@ -1119,6 +1119,8 @@ Para medir si prende / congela hacen falta blancos que sobrevivan al golpe (pend
 - 900 guardias (450 v 450) cumplen: servidor p99 43,7 ms, 0,32 % de ticks > 50. 1000 queda en el borde: p99 49,6 de
   media, pero solo 9 de 15 peleas cumplen. Cada 100 guardias más cuestan ≈ 6-7 ms de p99 del servidor; Rally solo
   ≈ 0,8 ms de eso.
+- 2.º lote (F255, t275, n = 30, otra semilla): 900 cumple en 28 de 30 (p99 43,6), 1000 en 18 de 30 (p99 48,8). Con
+  los dos lotes (n = 45): **900 confirmado** (42/45); 1000 sigue en el borde (27/45).
 
 ## Shield Grid contra arqueros: con pocos arcos decide la pelea (F254, t274, n = 30 pareadas ×2, 1 semilla; solo sim)
 

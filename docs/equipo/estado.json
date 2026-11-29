@@ -453,7 +453,7 @@
     "F251": "CERRADA: NEUTRO (cabana 16 vindicadores 4,53 vivos, completo-solo 0,00); dato para Fable",
     "F252": "CERRADA: SIN DISCRIMINACION OTRA VEZ; sigue F254",
     "F254": "CERRADA: PROTEGE (flechas); sigue F256 (balas)",
-    "F255": "lote t275-o8-2lote completo en sim-results (61 corridas); analista despachado en t29",
+    "F255": "CERRADA: 900 CONFIRMA (28/30, n=45 42/45), 1000 BORDE (18/30, 27/45)",
     "F256": "CERRADA: ESTORBA (balas pasan, punteria baja)",
     "F257": "despachada turno 23 (regresion, seed 27700)",
     "F258": "despachada turno 23 (t261-tremor-fina, seed 27800, bestiario)",

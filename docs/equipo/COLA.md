@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (33)
+## Vivas (32)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -59,14 +59,12 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F247]] |  | hecho | 2026-11-29 | Mazmorras, 1.ª limpieza: ¿paga la capa de grupo dentro de la cabaña? |
 | [[F248]] |  | hecha | 2026-11-29 | Shield Grid, capacidad 0: ¿cómo se monta y qué para un escudo de energía? |
 | [[F253]] | O9 | hecho | 2026-11-29 | Alex's Caves con el suelo vacío: ¿dónde se rompe, 700 u 800? |
-| [[F255]] | O8 | lanzada | 2026-11-29 | Escala: 2.º lote de 900 y 1000 con n = 30 |
 | [[F260]] | O7 | lanzada | 2026-11-29 | Rally contra Guard Villagers sin sesgo, con arcos: mixto a 8 y 32 por bando |
 
-## Cerradas recientes (20 de 239; todas en las notas de objetivo)
+## Cerradas recientes (20 de 240; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F230]] | O7 | (en [[Turnos 2026-11-28]]) [[F223]], `gh run list` (08:06Z). Sin pausa; ningún issue `decision-david`. Veredicto nuevo: [[F230]] PINTA IGUAL (mixto |
 | [[F231]] | O7 | ESCALA SIN SESGO |
 | [[F232]] | O7 | POR DEFECTO |
 | [[F233]] | O3 | (en [[Turnos 2026-11-29]]) Veredicto nuevo: [[F233]] PELEAR GANA · GRUPO NO PROTEGE. |
@@ -81,6 +79,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F251]] |  | NEUTRO |
 | [[F252]] |  | SIN DISCRIMINACIÓN OTRA VEZ |
 | [[F254]] |  | PROTEGE |
+| [[F255]] | O8 | 900 CONFIRMA · 1000 BORDE |
 | [[F256]] |  | ESTORBA |
 | [[F257]] |  | VERDE |
 | [[F258]] | O5 | CONFIRMA |
