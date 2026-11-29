@@ -5144,6 +5144,20 @@ def gen_sg276(seeds=30):
     replace_round(d, 't276-', new, presets); save(d)
     print(','.join(presets))
 
+def gen_lod1000262(seeds=30):
+    """F262 (O8): ¿el freno de IA (lod:ai:2:0, los dos bandos) lleva 1000 a cumplir y abre 1200? Copia de
+    gen_coste1000255 con tres filas, todas copias de t96-scale-800 + reorder:30: t282-1000-ctl (blue 500,
+    maxSide:500, repite la fila de 1000 de F255), t282-1000-lod2 (igual + lod:ai:2:0) y t282-1200-lod2 (blue 600,
+    maxSide:600, lod:ai:2:0). Un preset t282-lod1000, minutes 3, sin mods, seed 27500 (pareada con F255)."""
+    d = load()
+    rows = (('t282-1000-ctl', 't96-scale-800', {'blue': 500, 'tags': ['reorder:30', 'maxSide:500']}),
+            ('t282-1000-lod2', 't96-scale-800', {'blue': 500, 'tags': ['reorder:30', 'maxSide:500', 'lod:ai:2:0']}),
+            ('t282-1200-lod2', 't96-scale-800', {'blue': 600, 'tags': ['reorder:30', 'maxSide:600', 'lod:ai:2:0']}))
+    presets = _copies(d, rows, 't282-', 'F262', lambda sid: 't282-lod1000', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    save(d); print(','.join(presets))
+
 def gen_coste1000255(seeds=30):
     """F255 (O8): 2.o lote de F236 con n = 30. Copia de gen_coste1000257 sin la fila de 800: 900 (blue = 450,
     maxSide:450) y 1000 (blue = 500, maxSide:500), copias de t96-scale-800 + reorder:30. Un preset t275-o8-2lote,
@@ -5365,6 +5379,8 @@ if __name__ == '__main__':
         gen_sg276()
     if cmd == 'gen-sg274':
         gen_sg274()
+    if cmd == 'gen-lod1000262':
+        gen_lod1000262()
     if cmd == 'gen-coste1000255':
         gen_coste1000255()
     if cmd == 'gen-sg272':
