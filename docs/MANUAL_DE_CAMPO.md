@@ -1060,3 +1060,10 @@ entera y cada pieza son neutras: sin ventanas se doblan los impactos perdidos pe
 - Vida neta (Rally − GV): +13,1 pp a 8, +23,8 a 32, +23,5 a 64: la ventaja crece con la escala y se estabiliza.
   El bando Rally acaba con ≈ 55 % de sus guardias vivos y pelea ≈ 1/3 menos de tiempo. Sin sesgo de lado (|S| < 1 EE).
 - Solo simulación; `melee:sync` sigue siendo etiqueta de sim (pasarlo al juego lo decide David).
+
+## Golpes escalonados por defecto en el juego (F232, t254 + regresión, n = 30 pareadas ×3, 1 semilla; sim)
+
+- Desde F232 el guardia propio espera hasta medio segundo en vez de golpear a un blanco en i-frames, sin etiqueta
+  (`[combat] meleeSync` = true; `off:meleeSync` lo apaga en sim). Sin etiqueta rinde igual que con `melee:sync`
+  (vida neta +12,6 contra +13,3 pp, z 0,15) y muy por encima de apagado (−9,7 pp, z 5,9; victorias 83 contra 30 %).
+- La regresión completa sigue en verde con la clave puesta. Falta la confirmación en el juego de David.
