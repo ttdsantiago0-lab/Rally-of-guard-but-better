@@ -4793,6 +4793,22 @@ def gen_ac800253(seeds=8):
         p['minutes'] = 3
     save(d); print(','.join(presets))
 
+def gen_acsync261(seeds=8):
+    """F261 (O9): 600 con Alex's Caves, ¿la diferencia F227/F253 es meleeSync o la semilla? Copia de gen_ac600249 con
+    dos filas nodrop (blue = 300, reorder:30, sample:10), con meleeSync por defecto y con off:meleeSync. Dos presets
+    con las mismas filas: t279-ac-sync (mods AC) y t279-nomods-sync (sin mods); n = 8, minutes 3, seed 24900."""
+    d = load()
+    t = ['reorder:30', 'sample:10', 'nodrop']
+    rows = (('t279-600-ac-nodrop', 't96-scale-800', {'blue': 300, 'tags': list(t)}),
+            ('t279-600-ac-nodrop-nosync', 't96-scale-800', {'blue': 300, 'tags': t + ['off:meleeSync']}),
+            ('t279-600-nomods-nodrop', 't96-scale-800', {'blue': 300, 'tags': list(t)}),
+            ('t279-600-nomods-nodrop-nosync', 't96-scale-800', {'blue': 300, 'tags': t + ['off:meleeSync']}))
+    presets = _copies(d, rows, 't279-', 'F261',
+                      lambda sid: 't279-nomods-sync' if '-nomods-' in sid else 't279-ac-sync', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    save(d); print(','.join(presets))
+
 def gen_coste1000250(seeds=15):
     """F228 (O8): borde de escala, 900 y 1000 en total. Igual que gen_coste700242: copias de t96-scale-800 con
     blue = 450 / 500 + reorder:30, sin melee:sync. Un preset t250-o8-1000, n = 15, minutes 3, sin mods, seed 25000."""
@@ -5331,6 +5347,8 @@ def gen_arma267(seeds=8):
 
 if __name__ == '__main__':
     cmd = sys.argv[1]
+    if cmd == 'gen-acsync261':
+        gen_acsync261()
     if cmd == 'gen-ac800253':
         gen_ac800253()
     if cmd == 'gen-arma267':

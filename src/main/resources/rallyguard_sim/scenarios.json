@@ -7140,6 +7140,22 @@
    ],
    "seeds": 30,
    "minutes": 3
+  },
+  "t279-ac-sync": {
+   "scenarios": [
+    "t279-600-ac-nodrop",
+    "t279-600-ac-nodrop-nosync"
+   ],
+   "seeds": 8,
+   "minutes": 3
+  },
+  "t279-nomods-sync": {
+   "scenarios": [
+    "t279-600-nomods-nodrop",
+    "t279-600-nomods-nodrop-nosync"
+   ],
+   "seeds": 8,
+   "minutes": 3
   }
  },
  "checks": [
@@ -112177,6 +112193,108 @@
    },
    "minutes": 3,
    "note": "F260: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'norally', 'norally:fight'], role = mixed, blue = 32, red = 32"
+  },
+  {
+   "id": "t279-600-ac-nodrop",
+   "terrain": "flat",
+   "distance": 40,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "force",
+    "scale",
+    "unit:10",
+    "arena:160",
+    "reorder:30",
+    "sample:10",
+    "nodrop"
+   ],
+   "minutes": 3,
+   "note": "F261: copia de t96-scale-800, blue = 300, tags = ['reorder:30', 'sample:10', 'nodrop']",
+   "blue": {
+    "kind": "guard",
+    "count": 300,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {}
+  },
+  {
+   "id": "t279-600-ac-nodrop-nosync",
+   "terrain": "flat",
+   "distance": 40,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "force",
+    "scale",
+    "unit:10",
+    "arena:160",
+    "reorder:30",
+    "sample:10",
+    "nodrop",
+    "off:meleeSync"
+   ],
+   "minutes": 3,
+   "note": "F261: copia de t96-scale-800, blue = 300, tags = ['reorder:30', 'sample:10', 'nodrop', 'off:meleeSync']",
+   "blue": {
+    "kind": "guard",
+    "count": 300,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {}
+  },
+  {
+   "id": "t279-600-nomods-nodrop",
+   "terrain": "flat",
+   "distance": 40,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "force",
+    "scale",
+    "unit:10",
+    "arena:160",
+    "reorder:30",
+    "sample:10",
+    "nodrop"
+   ],
+   "minutes": 3,
+   "note": "F261: copia de t96-scale-800, blue = 300, tags = ['reorder:30', 'sample:10', 'nodrop']",
+   "blue": {
+    "kind": "guard",
+    "count": 300,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {}
+  },
+  {
+   "id": "t279-600-nomods-nodrop-nosync",
+   "terrain": "flat",
+   "distance": 40,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "force",
+    "scale",
+    "unit:10",
+    "arena:160",
+    "reorder:30",
+    "sample:10",
+    "nodrop",
+    "off:meleeSync"
+   ],
+   "minutes": 3,
+   "note": "F261: copia de t96-scale-800, blue = 300, tags = ['reorder:30', 'sample:10', 'nodrop', 'off:meleeSync']",
+   "blue": {
+    "kind": "guard",
+    "count": 300,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {}
   }
  ]
 }
