@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (26)
+## Vivas (27)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -54,6 +54,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F237]] |  | veredicto | 2026-11-29 | Mazmorras, prueba de capacidad: ¿puede la sim colocar una estructura de mod y pelear dentro? |
 | [[F239]] | O3 | veredicto | 2026-11-29 | La salida de cuatro con más rojo: ¿desde cuánto retirarse es la jugada? |
 | [[F240]] | O5 | lanzada | 2026-11-29 | Jefes: ¿bastan 10 escudos contra Tremorzilla? |
+| [[F241]] | O3 | pendiente | 2026-11-29 | La salida de cuatro con rojo grande: 32 / 48 saqueadores y un devastador |
 
 ## Cerradas recientes (20 de 225; todas en las notas de objetivo)
 
