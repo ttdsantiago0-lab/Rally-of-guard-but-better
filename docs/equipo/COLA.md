@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (33)
+## Vivas (32)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -58,15 +58,13 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F246]] |  | veredicto | 2026-11-29 | Arsenal, capacidad 2: ¿se activa el efecto del dragonacero contra un blanco que aguanta golpes? |
 | [[F247]] |  | hecho | 2026-11-29 | Mazmorras, 1.ª limpieza: ¿paga la capa de grupo dentro de la cabaña? |
 | [[F248]] |  | hecha | 2026-11-29 | Shield Grid, capacidad 0: ¿cómo se monta y qué para un escudo de energía? |
-| [[F250]] | O7 | lanzada | 2026-11-29 | ¿Paga la capa de grupo a 8 contra 8 vindicadores en llano? 2.º lote |
 | [[F251]] |  | lanzada | 2026-11-29 | Mazmorras con un rojo que aguanta: cabaña + 16 vindicadores, con y sin capa de grupo |
 | [[F252]] |  | lanzada | 2026-11-29 | Shield Grid, fila 1: rojo duro hasta que el control sufra |
 
-## Cerradas recientes (20 de 230; todas en las notas de objetivo)
+## Cerradas recientes (20 de 231; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F221]] | O7 | SE DILUYE |
 | [[F222]] | O7 | VERDE |
 | [[F223]] | O7 | ARCOS PINTAN |
 | [[F224]] | O5 | APROVECHA |
@@ -86,6 +84,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F243]] | O6 | (en [[Turnos 2026-11-29]]) Veredictos nuevos: |
 | [[F245]] |  | SE PUEDE |
 | [[F249]] |  | (en [[Turnos 2026-11-29]]) Veredictos nuevos: |
+| [[F250]] | O7 | SOLO TIEMPO |
 
 ## Objetivos
 

@@ -1099,3 +1099,9 @@ entera y cada pieza son neutras: sin ventanas se doblan los impactos perdidos pe
 | `iceandfire:dragonsteel_ice_sword` | sí (8/8) | sí | no medible | igual que la de fuego |
 
 Para medir si prende / congela hacen falta blancos que sobrevivan al golpe (pendiente).
+
+## Capa de grupo a 8 contra 8 vindicadores en llano (F247 + F250, t268 + t270, n = 90 pareadas, 2 semillas; solo sim)
+
+- 8 guardias (4 escudos + 4 arcos) contra 8 vindicadores: con la capa de grupo la pelea dura ~0,8 s menos (−11 %,
+  z −6,5 unido; pasa en los dos lotes). Vivos +0,40 ± 0,13 de 8 unido (z 3,0), pero en el 2.º lote solo z 2,05: la
+  ventaja en bajas es probable, no confirmada. Ambos brazos ganan el 100 %.
