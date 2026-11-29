@@ -7039,6 +7039,24 @@
    ],
    "seeds": 8,
    "minutes": 3
+  },
+  "t270-llano-grupo": {
+   "scenarios": [
+    "t270-llano-nada-v8",
+    "t270-llano-nada-v8-solo"
+   ],
+   "seeds": 60,
+   "minutes": 3
+  },
+  "t271-dung16": {
+   "scenarios": [
+    "t271-dung-ac-v16",
+    "t271-dung-ac-v16-solo",
+    "t271-dung-nada-v16",
+    "t271-dung-nada-v16-solo"
+   ],
+   "seeds": 30,
+   "minutes": 3
   }
  },
  "checks": [
@@ -111138,6 +111156,153 @@
    },
    "minutes": 3,
    "note": "F249: Shield Grid, 8 arcos contra 4 creeper (sg:probe, gv:creepers)"
+  },
+  {
+   "id": "t270-llano-nada-v8",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "struct",
+    "guardians:minecraft:vindicator:8"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "minutes": 3,
+   "note": "F250: mazmorra/llano con/sin capa de grupo (struct, guardians:minecraft:vindicator:8)"
+  },
+  {
+   "id": "t270-llano-nada-v8-solo",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "struct",
+    "guardians:minecraft:vindicator:8",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "minutes": 3,
+   "note": "F250: mazmorra/llano con/sin capa de grupo (struct, guardians:minecraft:vindicator:8, off:group)"
+  },
+  {
+   "id": "t271-dung-ac-v16",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "placeTpl:alexscaves:underground_cabin_3",
+    "guardians:minecraft:vindicator:16"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "minutes": 3,
+   "note": "F251: mazmorra/llano con/sin capa de grupo (placeTpl:alexscaves:underground_cabin_3, guardians:minecraft:vindicator:16)"
+  },
+  {
+   "id": "t271-dung-ac-v16-solo",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "placeTpl:alexscaves:underground_cabin_3",
+    "guardians:minecraft:vindicator:16",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "minutes": 3,
+   "note": "F251: mazmorra/llano con/sin capa de grupo (placeTpl:alexscaves:underground_cabin_3, guardians:minecraft:vindicator:16, off:group)"
+  },
+  {
+   "id": "t271-dung-nada-v16",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "struct",
+    "guardians:minecraft:vindicator:16"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "minutes": 3,
+   "note": "F251: mazmorra/llano con/sin capa de grupo (struct, guardians:minecraft:vindicator:16)"
+  },
+  {
+   "id": "t271-dung-nada-v16-solo",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "struct",
+    "guardians:minecraft:vindicator:16",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "minutes": 3,
+   "note": "F251: mazmorra/llano con/sin capa de grupo (struct, guardians:minecraft:vindicator:16, off:group)"
   }
  ]
 }

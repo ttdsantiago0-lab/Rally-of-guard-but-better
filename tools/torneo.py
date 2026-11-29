@@ -5028,6 +5028,40 @@ def gen_dung268(seeds=30):
     replace_round(d, 't268-', new, presets); save(d)
     print(','.join(presets))
 
+def _dung_grupo(rnd, prefix, preset, base, seeds, ficha):
+    """Comun a gen_llano270 / gen_dung271: filas de gen_dung268 (azul 8 = 4 escudos + 4 arcos rango 1, llano,
+    distance 20, 3 min, off:morale, nostuck), cada base con y sin capa de grupo (-solo = + off:group)."""
+    d = load()
+    arms = []
+    for arm, extra in base:
+        arms += [(arm, extra), (arm + '-solo', extra + ['off:group'])]
+    new, presets = [], {}
+    for arm, extra in arms:
+        sid = f't{rnd}-{prefix}-{arm}'
+        new.append({'id': sid, 'terrain': 'flat', 'distance': 20, 'position': 'front',
+                    'tags': ['off:morale', 'nostuck'] + extra,
+                    'blue': {'kind': 'guard', 'count': 8, 'role': 'mix:shield=4,archer=4', 'rank': 1},
+                    'red': {'kind': 'guard', 'count': 0}, 'minutes': 3,
+                    'note': f'{ficha}: mazmorra/llano con/sin capa de grupo (' + ', '.join(extra) + ')'})
+        presets.setdefault(preset, {'scenarios': [], 'seeds': seeds, 'minutes': 3})['scenarios'].append(sid)
+    replace_round(d, f't{rnd}-', new, presets); save(d)
+    print(','.join(presets))
+
+def gen_llano270(seeds=60):
+    """F250 (O7): 2.o lote del dato en llano de F247. Copia exacta de las filas nada-v8 / nada-v8-solo de
+    gen_dung268 (struct, sin estructura, 8 vindicadores). Un preset t270-llano-grupo, n = 60, seed 27000 pareada,
+    mods iceandfire,uranus,jupiter,alexscaves,citadel. Sin Java."""
+    _dung_grupo(270, 'llano', 't270-llano-grupo',
+                (('nada-v8', ['struct', 'guardians:minecraft:vindicator:8']),), seeds, 'F250')
+
+def gen_dung271(seeds=30):
+    """F251 (O12 propuesto): copia de gen_dung268 con 16 vindicadores en vez de 8: ac-v16 (cabana alexscaves) y
+    nada-v16 (struct, llano), con y sin capa de grupo. Un preset t271-dung16, n = 30, seed 27100 pareada, mismos
+    mods. Sin Java."""
+    _dung_grupo(271, 'dung', 't271-dung16',
+                (('ac-v16', ['placeTpl:alexscaves:underground_cabin_3', 'guardians:minecraft:vindicator:16']),
+                 ('nada-v16', ['struct', 'guardians:minecraft:vindicator:16'])), seeds, 'F251')
+
 def gen_ignishoy264(seeds=30):
     """F243 (O6): ¿se mantiene la cifra de O6 con los valores por defecto de hoy, y qué da un mixto? Copias exactas de
     t88-ignis (8 arcos netherita+, control de O6): a8 = sin cambios, s4a4 = rol mix:shield=4,archer=4, s4a4-nosync =
@@ -5167,6 +5201,10 @@ if __name__ == '__main__':
         gen_arma265()
     if cmd == 'gen-sg269':
         gen_sg269()
+    if cmd == 'gen-llano270':
+        gen_llano270()
+    if cmd == 'gen-dung271':
+        gen_dung271()
     if cmd == 'gen-dung268':
         gen_dung268()
     if cmd == 'gen-dung266':
