@@ -4944,6 +4944,17 @@ def gen_tremorcurva259(seeds=30):
         p['minutes'] = 5
     save(d); print(','.join(presets))
 
+def gen_tremorcurva240(seeds=30):
+    """F240 (O5): ¿bastan 10 escudos contra Tremorzilla? Copia de gen_tremorcurva259 (base t87-escudos, meleeSync por
+    defecto, sin etiquetas de sync) con blue = 10 / 12 (12 = ancla contra F238). Un preset t261-tremor-fina, n = 30,
+    minutes 5, mods=bestiario, seed 25900 (las semillas de F238)."""
+    d = load()
+    rows = tuple((f't261-escudos{n}', 't87-escudos', {'blue': n}) for n in (10, 12))
+    presets = _copies(d, rows, 't261-', 'F240', lambda sid: 't261-tremor-fina', seeds)
+    for p in presets.values():
+        p['minutes'] = 5
+    save(d); print(','.join(presets))
+
 def gen_salida239(seeds=30):
     """F239 (O3): la salida de cuatro con más rojo. Copia de gen_salida255 (base t92-vindicadores80-pelear, azul 2
     escudos + 2 arcos, refuge:40, off:morale, mismo tope de 2 min) con dos brazos (pelear; retirar = RETIRARSE desde 0
@@ -4977,6 +4988,8 @@ if __name__ == '__main__':
     cmd = sys.argv[1]
     if cmd == 'gen-salida239':
         gen_salida239()
+    if cmd == 'gen-tremorcurva240':
+        gen_tremorcurva240()
     if cmd == 'gen-tremorcurva259':
         gen_tremorcurva259()
     if cmd == 'gen-place258':
