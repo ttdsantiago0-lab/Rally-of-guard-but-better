@@ -55,7 +55,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F239]] | O3 | veredicto | 2026-11-29 | La salida de cuatro con más rojo: ¿desde cuánto retirarse es la jugada? |
 | [[F241]] | O3 | hecho | 2026-11-29 | La salida de cuatro con rojo grande: 32 / 48 saqueadores y un devastador |
 | [[F244]] |  | veredicto | 2026-11-29 | Arsenal, prueba de capacidad: ¿usa un guardia un arma de Ice and Fire y se activa su efecto? |
-| [[F246]] |  | pendiente | 2026-11-29 | Arsenal, capacidad 2: ¿se activa el efecto del dragonacero contra un blanco que aguanta golpes? |
+| [[F246]] |  | veredicto | 2026-11-29 | Arsenal, capacidad 2: ¿se activa el efecto del dragonacero contra un blanco que aguanta golpes? |
 | [[F247]] |  | pendiente | 2026-11-29 | Mazmorras, 1.ª limpieza: ¿paga la capa de grupo dentro de la cabaña? |
 | [[F248]] |  | pendiente | 2026-11-29 | Shield Grid, capacidad 0: ¿cómo se monta y qué para un escudo de energía? |
 
