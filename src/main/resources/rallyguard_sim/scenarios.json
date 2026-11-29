@@ -7165,6 +7165,16 @@
    ],
    "seeds": 30,
    "minutes": 3
+  },
+  "t284-lodlejos": {
+   "scenarios": [
+    "t284-1000-ctl",
+    "t284-1000-lod2d0",
+    "t284-1000-lod2d48",
+    "t284-1000-lod2d96"
+   ],
+   "seeds": 30,
+   "minutes": 3
   }
  },
  "checks": [
@@ -112374,6 +112384,105 @@
    "blue": {
     "kind": "guard",
     "count": 600,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {}
+  },
+  {
+   "id": "t284-1000-ctl",
+   "terrain": "flat",
+   "distance": 40,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "force",
+    "scale",
+    "unit:10",
+    "arena:160",
+    "reorder:30",
+    "maxSide:500"
+   ],
+   "minutes": 3,
+   "note": "F264: copia de t96-scale-800, blue = 500, tags = ['reorder:30', 'maxSide:500']",
+   "blue": {
+    "kind": "guard",
+    "count": 500,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {}
+  },
+  {
+   "id": "t284-1000-lod2d0",
+   "terrain": "flat",
+   "distance": 40,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "force",
+    "scale",
+    "unit:10",
+    "arena:160",
+    "reorder:30",
+    "maxSide:500",
+    "lod:ai:2:0"
+   ],
+   "minutes": 3,
+   "note": "F264: copia de t96-scale-800, blue = 500, tags = ['reorder:30', 'maxSide:500', 'lod:ai:2:0']",
+   "blue": {
+    "kind": "guard",
+    "count": 500,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {}
+  },
+  {
+   "id": "t284-1000-lod2d48",
+   "terrain": "flat",
+   "distance": 40,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "force",
+    "scale",
+    "unit:10",
+    "arena:160",
+    "reorder:30",
+    "maxSide:500",
+    "lod:ai:2:48"
+   ],
+   "minutes": 3,
+   "note": "F264: copia de t96-scale-800, blue = 500, tags = ['reorder:30', 'maxSide:500', 'lod:ai:2:48']",
+   "blue": {
+    "kind": "guard",
+    "count": 500,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {}
+  },
+  {
+   "id": "t284-1000-lod2d96",
+   "terrain": "flat",
+   "distance": 40,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "force",
+    "scale",
+    "unit:10",
+    "arena:160",
+    "reorder:30",
+    "maxSide:500",
+    "lod:ai:2:96"
+   ],
+   "minutes": 3,
+   "note": "F264: copia de t96-scale-800, blue = 500, tags = ['reorder:30', 'maxSide:500', 'lod:ai:2:96']",
+   "blue": {
+    "kind": "guard",
+    "count": 500,
     "role": "mixed",
     "rank": 1
    },

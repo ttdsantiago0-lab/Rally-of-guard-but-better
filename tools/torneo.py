@@ -5144,6 +5144,22 @@ def gen_sg276(seeds=30):
     replace_round(d, 't276-', new, presets); save(d)
     print(','.join(presets))
 
+def gen_lodlejos264(seeds=30):
+    """F264 (O8): freno de IA solo lejos del observador a 1000. Copia de gen_lod1000262 con cuatro filas, todas
+    copias de t96-scale-800 + reorder:30, blue 500, maxSide:500: t284-1000-ctl (sin lod), t284-1000-lod2d0
+    (lod:ai:2:0), t284-1000-lod2d48 (lod:ai:2:48) y t284-1000-lod2d96 (lod:ai:2:96). Un preset t284-lodlejos,
+    minutes 3, sin mods, seed 28400."""
+    d = load()
+    base = ['reorder:30', 'maxSide:500']
+    rows = (('t284-1000-ctl', 't96-scale-800', {'blue': 500, 'tags': base}),
+            ('t284-1000-lod2d0', 't96-scale-800', {'blue': 500, 'tags': base + ['lod:ai:2:0']}),
+            ('t284-1000-lod2d48', 't96-scale-800', {'blue': 500, 'tags': base + ['lod:ai:2:48']}),
+            ('t284-1000-lod2d96', 't96-scale-800', {'blue': 500, 'tags': base + ['lod:ai:2:96']}))
+    presets = _copies(d, rows, 't284-', 'F264', lambda sid: 't284-lodlejos', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    save(d); print(','.join(presets))
+
 def gen_lod1000262(seeds=30):
     """F262 (O8): ¿el freno de IA (lod:ai:2:0, los dos bandos) lleva 1000 a cumplir y abre 1200? Copia de
     gen_coste1000255 con tres filas, todas copias de t96-scale-800 + reorder:30: t282-1000-ctl (blue 500,
@@ -5379,6 +5395,8 @@ if __name__ == '__main__':
         gen_sg276()
     if cmd == 'gen-sg274':
         gen_sg274()
+    if cmd == 'gen-lodlejos264':
+        gen_lodlejos264()
     if cmd == 'gen-lod1000262':
         gen_lod1000262()
     if cmd == 'gen-coste1000255':
