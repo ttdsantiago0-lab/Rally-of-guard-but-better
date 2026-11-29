@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (30)
+## Vivas (31)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -58,6 +58,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F246]] |  | veredicto | 2026-11-29 | Arsenal, capacidad 2: ¿se activa el efecto del dragonacero contra un blanco que aguanta golpes? |
 | [[F247]] |  | lanzado | 2026-11-29 | Mazmorras, 1.ª limpieza: ¿paga la capa de grupo dentro de la cabaña? |
 | [[F248]] |  | hecha | 2026-11-29 | Shield Grid, capacidad 0: ¿cómo se monta y qué para un escudo de energía? |
+| [[F249]] |  | pendiente | 2026-11-29 | Shield Grid, fila 0: ¿protege un escudo de energía a 8 arcos contra flechas? |
 
 ## Cerradas recientes (20 de 229; todas en las notas de objetivo)
 

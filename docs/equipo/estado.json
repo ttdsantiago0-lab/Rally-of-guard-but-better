@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-11-29T06:40:00Z",
+  "ultimo_turno": "2026-11-29T06:55:00Z",
   "dia": "2026-11-29",
   "turnos_hoy": {
     "orquestador": 15,
@@ -274,7 +274,8 @@
     "2026-11-29 turno 10: ejecutor F241 (t262-salida-grande, seed 26200, sin mods, sin Java)",
     "F242+F243 (29-nov t11, un ejecutor; F244 escrita, pendiente por chocar en SimRunner con F242)",
     "F244 (t12, Opus)",
-    "2026-11-29 turno 15 (Opus): ejecutor F247+F248 (F247 mazmorras t268-dung-grupo seed 26800 con mods; F248 lectura Shield Grid sin lote)"
+    "2026-11-29 turno 15 (Opus): ejecutor F247+F248 (F247 mazmorras t268-dung-grupo seed 26800 con mods; F248 lectura Shield Grid sin lote)",
+    "F249 (t16, ejecutor Opus: Shield Grid fila 0)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -431,12 +432,14 @@
     "F244": "CERRADA: SE USA, EFECTO NO MEDIBLE; sigue F246 (devastadores)",
     "F242": "lote terminado (run 46230832522); analista en curso",
     "F243": "lote terminado (run 46230834501); analista en curso",
-    "F246": "ejecutor despachado 29-nov t14 (Opus): t267-arma, 4 devastadores, seed 26700, n=8, mods IaF",
+    "F246": "CERRADA: SIN EFECTO; regla 8 a Fable (pendiente_fable)",
     "F236": "lote t257 terminado 05:19Z sin veredicto a las 06:21Z; analistas en curso. Si sigue sin veredicto, re-despachar",
-    "F247": "despachada 29-nov t15 con F248",
-    "F248": "despachada 29-nov t15 con F247 (lectura, sin lote)"
+    "F247": "lote t268 terminado (build 46234506541); analista en cola (46234598466)",
+    "F248": "CERRADA: SE PUEDE MONTAR (etiqueta shieldgrid:<nivel>); sigue F249",
+    "F249": "despachada 29-nov t16 (Opus): t269-sg, seed 26900, Java solo-sim shieldgrid:"
   },
   "pendiente_fable": [
+    "REGLA 8 ARSENAL (29-nov t16): efecto especial de armas de mod falla dos veces (F244 SE USA, EFECTO NO MEDIBLE; F246 SIN EFECTO: dragonacero 0/96 onFireNew/frozen). Leer el codigo: Guard#doHurtTarget frente a Item#hurtEnemy / postHurtEnemy de las armas de IaF y decir si el guardia llama al efecto; sin 3.a ficha de telemetria",
     "REGLA 8 (29-nov t8): el refugio no retiene a los que llegan: F170 (refugeLeft 0,6-0,7xN, causa RETREAT 95 %) y F233 (vuelven los 4 = 0/30, refugeBlueIn 35 %, refugeLeft 3,8-4,8, causa RETREAT). Leer el codigo de RETIRARSE/retreat:flee/refugeHouse (InstructionInterpreter, SimRunner, SimExtras ~1816) y decir por que RETREAT saca a los que llegaron; F234 depende de ello",
     "RESPONSIVIDAD (29-nov t9, de F235 r4 NINGUNA CELDA RESPONDE): leer la via de destino de FLANQUEAR (17-58 % sin puesto a los 10 s) y la espera antes del primer paso de AVANZAR/RETIRARSE (ordT90 4,4 s a 100; ordMoveT90 ~ ordT90). Indicaciones 11 y 15: prioridad cercana",
     "HECHO 29-nov t1 (Fable): auditoria de GuardMeleeSyncMixin APROBADA con 3 condiciones (interruptor [combat] meleeSync, contador/bando solo en sim, require = 0) -> F232 la pasa a defecto. Escritas F233 (salida de cuatro, linea base), F234 (herido + caido, espera F233) y F235 (responsividad de ordenes). Siguen para Fable: O11 arsenal + Shield Grid (indicaciones 13 y 19), O12 mazmorras (puede la sim colocar estructuras?), dilucion del mixto a 64, MANTENER a escala, O10 v3",
