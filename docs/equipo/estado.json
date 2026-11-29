@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-11-29T07:55:00Z",
+  "ultimo_turno": "2026-11-29T08:06:00Z",
   "dia": "2026-11-29",
   "turnos_hoy": {
     "orquestador": 21,
@@ -280,7 +280,8 @@
     "F253 (ejecutor, t19)",
     "analista F236+F243+F251 (t20)",
     "F254 (t20)",
-    "F254+F255 (29-nov t21, un ejecutor Opus; F254 no se habia despachado en el t20)"
+    "F254+F255 (29-nov t21, un ejecutor Opus; F254 no se habia despachado en el t20)",
+    "2026-11-29 turno 22: ejecutor F256 (Shield Grid contra Pax, seed 27600, mods shieldgrid,scorchedguns,framework-neoforge)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -445,8 +446,9 @@
     "F253": "despachada t19 (ejecutor)",
     "F251": "CERRADA: NEUTRO (cabana 16 vindicadores 4,53 vivos, completo-solo 0,00); dato para Fable",
     "F252": "CERRADA: SIN DISCRIMINACION OTRA VEZ; sigue F254",
-    "F254": "despachada t21: Shield Grid fila 2 (t274-sg, seed 27400)",
-    "F255": "despachada t21: 2.o lote O8 900/1000 n=30 seed 27500 (t275-o8-2lote)"
+    "F254": "CERRADA: PROTEGE (flechas); sigue F256 (balas)",
+    "F255": "despachada t21: 2.o lote O8 900/1000 n=30 seed 27500 (t275-o8-2lote)",
+    "F256": "despachada turno 22 (preset t276-sg-pax)"
   },
   "pendiente_fable": [
     "REGLA 8 ARSENAL (29-nov t16): efecto especial de armas de mod falla dos veces (F244 SE USA, EFECTO NO MEDIBLE; F246 SIN EFECTO: dragonacero 0/96 onFireNew/frozen). Leer el codigo: Guard#doHurtTarget frente a Item#hurtEnemy / postHurtEnemy de las armas de IaF y decir si el guardia llama al efecto; sin 3.a ficha de telemetria",
