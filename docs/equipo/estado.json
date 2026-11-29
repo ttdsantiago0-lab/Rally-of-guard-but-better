@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-11-29T09:55:00Z",
+  "ultimo_turno": "2026-11-29T10:08:00Z",
   "dia": "2026-11-29",
   "turnos_hoy": {
     "orquestador": 30,
@@ -56,7 +56,7 @@
       "estancado": false
     },
     "O10": {
-      "cifra": "F111 APRUEBA v1 (23-nov): Brier fuera 0,121 / dejando fuera un tamano 0,176 / vivos 0,153; meta fijada: Brier <= 0,11, <= 0,176, tramos <= 0,08, vivos <= 0,12. F113 = v2 sin sesgo azul | F113 NO (23-nov): v2 quita el sesgo azul (peor tramo 0,041) pero Brier fuera 0,1196 (pedia <=0,115), dejando fuera un tamano 0,180, vivos 0,151: la varianza que falta no es sesgo -> Fable (que variable falta)",
+      "cifra": "F111 APRUEBA v1 (23-nov): Brier fuera 0,121 / dejando fuera un tamano 0,176 / vivos 0,153; meta fijada: Brier <= 0,11, <= 0,176, tramos <= 0,08, vivos <= 0,12. F113 = v2 sin sesgo azul | F113 NO (23-nov): v2 quita el sesgo azul (peor tramo 0,041) pero Brier fuera 0,1196 (pedia <=0,115), dejando fuera un tamano 0,180, vivos 0,151: la varianza que falta no es sesgo -> Fable (que variable falta) | F263 (29-nov t31): refit v2 con los datos de hoy (la herramienta fallaba por filas con un bando vacio)",
       "intentos": 1,
       "estancado": false
     }
@@ -288,7 +288,8 @@
     "2026-11-29 turno 26 (Opus): ninguna ficha nueva; en vuelo F255 y F261 (escala), analistas de F257/F258/F260/F261; lo abierto es de Fable",
     "t28 (29-nov): analistas re-despachados para F257/F258 (c1787279) y F260 (0fd82dd3): sus lotes no tenian analista (avisos cancelados por concurrencia)",
     "t29 (09:40Z): un analista para F255 (t275-o8-2lote) + F260 (t278-sesgo-mixto, re: run 46247141472 cancelado en la cola de concurrencia a las 09:33Z)",
-    "F262 (29-nov t30, ejecutor)"
+    "F262 (29-nov t30, ejecutor)",
+    "2026-11-29 turno 31 (Opus): ejecutor F263 (O10, solo Python: fuera_de_vista.py ya no corre con los datos de hoy; refit v2 sin variable nueva)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -459,8 +460,9 @@
     "F257": "despachada turno 23 (regresion, seed 27700)",
     "F258": "despachada turno 23 (t261-tremor-fina, seed 27800, bestiario)",
     "F259": "CERRADA: NO PARA (Shield Grid ni fuego de blaze ni explosion de creeper); regla 8 a Fable (pendiente_fable)",
-    "F260": "lote t278-sesgo-mixto completo (181 corridas); 1.er analista cancelado (46247141472), re-despachado en t29",
-    "F261": "despachada turno 25: 600 AC nodrop con/sin off:meleeSync, seed 24900 (semillas de F227), + misma fila sin mods"
+    "F260": "CERRADA: MIXTO SIN SESGO (Rally 100 % a 8 y 32 con arcos, E +79/+81 pp)",
+    "F261": "despachada turno 25: 600 AC nodrop con/sin off:meleeSync, seed 24900 (semillas de F227), + misma fila sin mods",
+    "F263": "despachada 29-nov t31 (Opus): sin lote, cuenta local"
   },
   "pendiente_fable": [
     "F261 ES OTRA COSA (29-nov t28): con AC y seed 24900 los dos brazos dan p99 79-81 ms (F227: 42,5); meleeSync no explica el coste (+1,9 +- 2,4 ms p99); AC = 71 % de las muestras (MagnetUtil por guardia y tick). Comparar con el reparto de F227 y revisar F237-F252 / runner antes de otra ficha de escala con AC",
