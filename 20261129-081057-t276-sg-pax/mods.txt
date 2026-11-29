@@ -1,0 +1,1 @@
+shieldgrid,scorchedguns,framework-neoforge,geckolib-neoforge-1.21.1-4.9.2,curios-neoforge
