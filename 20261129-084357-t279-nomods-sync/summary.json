@@ -1,0 +1,134 @@
+{
+  "batch": "20261129-084357-t279-nomods-sync",
+  "preset": "t279-nomods-sync",
+  "tickrate": "sprint",
+  "runs": 17,
+  "scenarios": {
+    "t279-600-nomods-nodrop": {
+      "n": 8,
+      "blueWin": {
+        "mean": 0.5,
+        "se": 0.0
+      },
+      "redWin": {
+        "mean": 0.5,
+        "se": 0.0
+      },
+      "blueSurvivors": {
+        "mean": 34.0,
+        "se": 12.27
+      },
+      "redSurvivors": {
+        "mean": 72.88,
+        "se": 10.45
+      },
+      "blueCasualties": {
+        "mean": 266.0,
+        "se": 12.27
+      },
+      "seconds": {
+        "mean": 180.0,
+        "se": 0.0
+      },
+      "blueDamage": {
+        "mean": 6030.99,
+        "se": 216.9
+      },
+      "redDamage": {
+        "mean": 6745.99,
+        "se": 223.49
+      },
+      "blueAccuracy": {
+        "mean": 0.67,
+        "se": 0.01
+      },
+      "meanEnemyDist": {
+        "mean": 38.35,
+        "se": 1.05
+      },
+      "cohesion": {
+        "mean": 21.59,
+        "se": 0.63
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.73,
+        "se": 0.04
+      },
+      "perfPeakMs": {
+        "mean": 16.84,
+        "se": 3.2
+      },
+      "stuck": 0,
+      "timeouts": 8
+    },
+    "t279-600-nomods-nodrop-nosync": {
+      "n": 8,
+      "blueWin": {
+        "mean": 0.5,
+        "se": 0.0
+      },
+      "redWin": {
+        "mean": 0.5,
+        "se": 0.0
+      },
+      "blueSurvivors": {
+        "mean": 42.38,
+        "se": 8.58
+      },
+      "redSurvivors": {
+        "mean": 56.13,
+        "se": 9.07
+      },
+      "blueCasualties": {
+        "mean": 257.63,
+        "se": 8.58
+      },
+      "seconds": {
+        "mean": 180.0,
+        "se": 0.0
+      },
+      "blueDamage": {
+        "mean": 6403.21,
+        "se": 182.43
+      },
+      "redDamage": {
+        "mean": 6635.69,
+        "se": 160.26
+      },
+      "blueAccuracy": {
+        "mean": 0.67,
+        "se": 0.01
+      },
+      "meanEnemyDist": {
+        "mean": 39.37,
+        "se": 0.93
+      },
+      "cohesion": {
+        "mean": 23.1,
+        "se": 0.53
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.67,
+        "se": 0.02
+      },
+      "perfPeakMs": {
+        "mean": 10.83,
+        "se": 0.83
+      },
+      "stuck": 0,
+      "timeouts": 8
+    }
+  },
+  "findings": [
+    "t279-600-nomods-nodrop: 8/8 corridas llegaron al tope de tiempo",
+    "t279-600-nomods-nodrop-nosync: 8/8 corridas llegaron al tope de tiempo"
+  ]
+}
