@@ -54,8 +54,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F237]] |  | veredicto | 2026-11-29 | Mazmorras, prueba de capacidad: ¿puede la sim colocar una estructura de mod y pelear dentro? |
 | [[F239]] | O3 | veredicto | 2026-11-29 | La salida de cuatro con más rojo: ¿desde cuánto retirarse es la jugada? |
 | [[F241]] | O3 | lanzado | 2026-11-29 | La salida de cuatro con rojo grande: 32 / 48 saqueadores y un devastador |
-| [[F242]] |  | pendiente | 2026-11-29 | Mazmorras, capacidad 2: medir donde cae la pieza y poner guardianes |
-| [[F243]] | O6 | pendiente | 2026-11-29 | Ignis: ¿se mantiene la cifra de O6 con los valores por defecto de hoy, y qué da un mixto? |
+| [[F242]] |  | lanzada | 2026-11-29 | Mazmorras, capacidad 2: medir donde cae la pieza y poner guardianes |
+| [[F243]] | O6 | lanzada | 2026-11-29 | Ignis: ¿se mantiene la cifra de O6 con los valores por defecto de hoy, y qué da un mixto? |
 | [[F244]] |  | pendiente | 2026-11-29 | Arsenal, prueba de capacidad: ¿usa un guardia un arma de Ice and Fire y se activa su efecto? |
 
 ## Cerradas recientes (20 de 226; todas en las notas de objetivo)
