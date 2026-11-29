@@ -62,8 +62,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F255]] | O8 | lanzada | 2026-11-29 | Escala: 2.º lote de 900 y 1000 con n = 30 |
 | [[F257]] |  | lanzada | 2026-11-29 | Regresión tras 5 commits de Java solo-sim (sin Java, sin generador) |
 | [[F258]] | O5 | lanzada | 2026-11-29 | Jefes: 2.º lote de "10 escudos bastan" contra Tremorzilla (sin Java) |
-| [[F259]] |  | pendiente | 2026-11-29 | Shield Grid, fila 4: ¿para el fuego de los blazes y las explosiones de creeper? |
-| [[F260]] | O7 | pendiente | 2026-11-29 | Rally contra Guard Villagers sin sesgo, con arcos: mixto a 8 y 32 por bando |
+| [[F259]] |  | lanzada | 2026-11-29 | Shield Grid, fila 4: ¿para el fuego de los blazes y las explosiones de creeper? |
+| [[F260]] | O7 | lanzada | 2026-11-29 | Rally contra Guard Villagers sin sesgo, con arcos: mixto a 8 y 32 por bando |
 
 ## Cerradas recientes (20 de 235; todas en las notas de objetivo)
 
