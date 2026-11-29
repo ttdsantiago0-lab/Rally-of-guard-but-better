@@ -1,0 +1,135 @@
+{
+  "batch": "20261129-075449-t275-o8-2lote",
+  "preset": "t275-o8-2lote",
+  "tickrate": "sprint",
+  "runs": 61,
+  "scenarios": {
+    "t275-900-mixto": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.52,
+        "se": 0.02
+      },
+      "redWin": {
+        "mean": 0.48,
+        "se": 0.02
+      },
+      "blueSurvivors": {
+        "mean": 80.2,
+        "se": 8.94
+      },
+      "redSurvivors": {
+        "mean": 85.8,
+        "se": 9.16
+      },
+      "blueCasualties": {
+        "mean": 369.8,
+        "se": 8.94
+      },
+      "seconds": {
+        "mean": 178.77,
+        "se": 1.23
+      },
+      "blueDamage": {
+        "mean": 9567.39,
+        "se": 166.27
+      },
+      "redDamage": {
+        "mean": 9713.36,
+        "se": 174.93
+      },
+      "blueAccuracy": {
+        "mean": 0.65,
+        "se": 0.01
+      },
+      "meanEnemyDist": {
+        "mean": 39.74,
+        "se": 0.82
+      },
+      "cohesion": {
+        "mean": 25.69,
+        "se": 0.26
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 1.28,
+        "se": 0.02
+      },
+      "perfPeakMs": {
+        "mean": 14.85,
+        "se": 0.74
+      },
+      "stuck": 0,
+      "timeouts": 29
+    },
+    "t275-1000-mixto": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.5,
+        "se": 0.0
+      },
+      "redWin": {
+        "mean": 0.5,
+        "se": 0.0
+      },
+      "blueSurvivors": {
+        "mean": 102.17,
+        "se": 9.06
+      },
+      "redSurvivors": {
+        "mean": 107.33,
+        "se": 8.95
+      },
+      "blueCasualties": {
+        "mean": 397.83,
+        "se": 9.06
+      },
+      "seconds": {
+        "mean": 180.0,
+        "se": 0.0
+      },
+      "blueDamage": {
+        "mean": 10386.17,
+        "se": 191.69
+      },
+      "redDamage": {
+        "mean": 10471.35,
+        "se": 177.45
+      },
+      "blueAccuracy": {
+        "mean": 0.63,
+        "se": 0.0
+      },
+      "meanEnemyDist": {
+        "mean": 38.94,
+        "se": 0.45
+      },
+      "cohesion": {
+        "mean": 26.6,
+        "se": 0.23
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 1.53,
+        "se": 0.02
+      },
+      "perfPeakMs": {
+        "mean": 16.37,
+        "se": 0.27
+      },
+      "stuck": 0,
+      "timeouts": 30
+    }
+  },
+  "findings": [
+    "t275-900-mixto: 29/30 corridas llegaron al tope de tiempo",
+    "t275-1000-mixto: 30/30 corridas llegaron al tope de tiempo",
+    "t275-900-mixto: el ganador cambia entre sprint y velocidad normal con la misma semilla (la IA no es determinista; si se repite en varios lotes, revisar)"
+  ]
+}
