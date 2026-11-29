@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-11-29T09:03:00Z",
+  "ultimo_turno": "2026-11-29T09:30:00Z",
   "dia": "2026-11-29",
   "turnos_hoy": {
     "orquestador": 27,
@@ -285,7 +285,8 @@
     "2026-11-29 turno 23 (Opus): ejecutor F257 (regresion tras 5 commits solo-sim, seed 27700) + F258 (jefes, 2.o lote t261-tremor-fina, seed 27800, bestiario) -> run 46241829416",
     "2026-11-29 turno 24: ejecutor F259+F260 (arsenal Shield Grid fuego/explosiones seed 27900; Rally vs GV mixto sin sesgo seed 28000)",
     "2026-11-29 turno 25: ejecutor F261 (seed 24900; 2 llamadas a build.yml: t279-ac-sync con mods AC y t279-nomods-sync sin mods)",
-    "2026-11-29 turno 26 (Opus): ninguna ficha nueva; en vuelo F255 y F261 (escala), analistas de F257/F258/F260/F261; lo abierto es de Fable"
+    "2026-11-29 turno 26 (Opus): ninguna ficha nueva; en vuelo F255 y F261 (escala), analistas de F257/F258/F260/F261; lo abierto es de Fable",
+    "t28 (29-nov): analistas re-despachados para F257/F258 (c1787279) y F260 (0fd82dd3): sus lotes no tenian analista (avisos cancelados por concurrencia)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -460,6 +461,7 @@
     "F261": "despachada turno 25: 600 AC nodrop con/sin off:meleeSync, seed 24900 (semillas de F227), + misma fila sin mods"
   },
   "pendiente_fable": [
+    "F261 ES OTRA COSA (29-nov t28): con AC y seed 24900 los dos brazos dan p99 79-81 ms (F227: 42,5); meleeSync no explica el coste (+1,9 +- 2,4 ms p99); AC = 71 % de las muestras (MagnetUtil por guardia y tick). Comparar con el reparto de F227 y revisar F237-F252 / runner antes de otra ficha de escala con AC",
     "REGLA 8 ARSENAL (29-nov t16): efecto especial de armas de mod falla dos veces (F244 SE USA, EFECTO NO MEDIBLE; F246 SIN EFECTO: dragonacero 0/96 onFireNew/frozen). Leer el codigo: Guard#doHurtTarget frente a Item#hurtEnemy / postHurtEnemy de las armas de IaF y decir si el guardia llama al efecto; sin 3.a ficha de telemetria",
     "REGLA 8 (29-nov t8): el refugio no retiene a los que llegan: F170 (refugeLeft 0,6-0,7xN, causa RETREAT 95 %) y F233 (vuelven los 4 = 0/30, refugeBlueIn 35 %, refugeLeft 3,8-4,8, causa RETREAT). Leer el codigo de RETIRARSE/retreat:flee/refugeHouse (InstructionInterpreter, SimRunner, SimExtras ~1816) y decir por que RETREAT saca a los que llegaron; F234 depende de ello",
     "RESPONSIVIDAD (29-nov t9, de F235 r4 NINGUNA CELDA RESPONDE): leer la via de destino de FLANQUEAR (17-58 % sin puesto a los 10 s) y la espera antes del primer paso de AVANZAR/RETIRARSE (ordT90 4,4 s a 100; ordMoveT90 ~ ordT90). Indicaciones 11 y 15: prioridad cercana",
