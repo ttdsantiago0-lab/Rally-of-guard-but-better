@@ -1150,3 +1150,11 @@ Mixto (mitad espadas, mitad arcos), 8 y 32 por bando, los dos bandos disparan y 
 gana el 100 % en los dos tamaños, termina con ~80 % de su vida y deja al rival a 0 en ~14 s (GV contra GV: 35–42 s,
 43 / 60 % azul). Sin sesgo de lado (S < 1 EE). Con arcos el margen es mayor que en cuerpo a cuerpo (F205: 80 % a 8).
 Pendiente de 2.º lote para que la cifra quede.
+
+## Frenar la IA solo lejos del observador decide la pelea y no ahorra (F264, t284, n = 20 pareadas, 1 semilla; solo sim)
+
+A 1000 (500 por bando), frenar la IA de todos los mobs a 1 de cada 2 ticks baja el p99 del servidor 14 ms sin cambiar
+quién gana, pero la pelea va a la mitad de ritmo. Frenar solo a los que están a más de 48 bloques del observador
+(que está detrás del azul) toca casi solo al rojo: el azul lo barre (E 0,69 frente a 0,49, rojo vivo 1 de 500) y el
+p99 no baja (+0,3 ms). A 96 bloques casi nadie queda fuera y no cambia nada. Un LOD de juego por distancia al jugador
+no sirve así; queda probar el freno por estado (sin blanco / lejos de enemigo), igual para los dos bandos.
