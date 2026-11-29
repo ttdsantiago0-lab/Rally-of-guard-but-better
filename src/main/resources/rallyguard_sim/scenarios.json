@@ -7082,6 +7082,32 @@
    ],
    "seeds": 8,
    "minutes": 3
+  },
+  "t274-sg": {
+   "scenarios": [
+    "t274-a2-on",
+    "t274-a2-off",
+    "t274-a4-on",
+    "t274-a4-off"
+   ],
+   "seeds": 30,
+   "minutes": 3
+  },
+  "t274-sg-creeper": {
+   "scenarios": [
+    "t274-cr1-on",
+    "t274-cr1-off"
+   ],
+   "seeds": 8,
+   "minutes": 3
+  },
+  "t275-o8-2lote": {
+   "scenarios": [
+    "t275-900-mixto",
+    "t275-1000-mixto"
+   ],
+   "seeds": 30,
+   "minutes": 3
   }
  },
  "checks": [
@@ -111513,6 +111539,224 @@
    "blue": {
     "kind": "guard",
     "count": 400,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {}
+  },
+  {
+   "id": "t274-a2-on",
+   "terrain": "flat",
+   "distance": 40,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "shieldgrid:diamond"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 2,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "kind": "skeleton",
+    "count": 24,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "minutes": 3,
+   "note": "F254: Shield Grid, 2 arcos contra 24 skeleton a 40 (shieldgrid:diamond)"
+  },
+  {
+   "id": "t274-a2-off",
+   "terrain": "flat",
+   "distance": 40,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "sg:probe"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 2,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "kind": "skeleton",
+    "count": 24,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "minutes": 3,
+   "note": "F254: Shield Grid, 2 arcos contra 24 skeleton a 40 (sg:probe)"
+  },
+  {
+   "id": "t274-a4-on",
+   "terrain": "flat",
+   "distance": 40,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "shieldgrid:diamond"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "kind": "skeleton",
+    "count": 24,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "minutes": 3,
+   "note": "F254: Shield Grid, 4 arcos contra 24 skeleton a 40 (shieldgrid:diamond)"
+  },
+  {
+   "id": "t274-a4-off",
+   "terrain": "flat",
+   "distance": 40,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "sg:probe"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "kind": "skeleton",
+    "count": 24,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "minutes": 3,
+   "note": "F254: Shield Grid, 4 arcos contra 24 skeleton a 40 (sg:probe)"
+  },
+  {
+   "id": "t274-cr1-on",
+   "terrain": "flat",
+   "distance": 6,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "shieldgrid:diamond",
+    "gv:creepers"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 1,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "kind": "creeper",
+    "count": 6,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "minutes": 3,
+   "note": "F254: Shield Grid, 1 arcos contra 6 creeper a 6 (shieldgrid:diamond, gv:creepers)"
+  },
+  {
+   "id": "t274-cr1-off",
+   "terrain": "flat",
+   "distance": 6,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "sg:probe",
+    "gv:creepers"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 1,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "kind": "creeper",
+    "count": 6,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "minutes": 3,
+   "note": "F254: Shield Grid, 1 arcos contra 6 creeper a 6 (sg:probe, gv:creepers)"
+  },
+  {
+   "id": "t275-900-mixto",
+   "terrain": "flat",
+   "distance": 40,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "force",
+    "scale",
+    "unit:10",
+    "arena:160",
+    "reorder:30",
+    "maxSide:450"
+   ],
+   "minutes": 3,
+   "note": "F255: copia de t96-scale-800, blue = 450, tags = ['reorder:30', 'maxSide:450']",
+   "blue": {
+    "kind": "guard",
+    "count": 450,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {}
+  },
+  {
+   "id": "t275-1000-mixto",
+   "terrain": "flat",
+   "distance": 40,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "force",
+    "scale",
+    "unit:10",
+    "arena:160",
+    "reorder:30",
+    "maxSide:500"
+   ],
+   "minutes": 3,
+   "note": "F255: copia de t96-scale-800, blue = 500, tags = ['reorder:30', 'maxSide:500']",
+   "blue": {
+    "kind": "guard",
+    "count": 500,
     "role": "mixed",
     "rank": 1
    },

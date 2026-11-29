@@ -5040,6 +5040,45 @@ def gen_sg272(seeds=30, seeds_creeper=8):
     replace_round(d, 't272-', new, presets); save(d)
     print(','.join(presets))
 
+def gen_sg274(seeds=30, seeds_creeper=8):
+    """F254 (O11 propuesto): Shield Grid, fila 2: pelea larga con pocos arcos. Copia de gen_sg272 cambiando solo el
+    numero de azules y la distancia: a2 = 2 arcos y a4 = 4 arcos (rango 1) contra 24 esqueletos a 40 bloques
+    (-on shieldgrid:diamond / -off sg:probe), n = 30, preset t274-sg; exploracion t274-sg-creeper: 1 arco contra
+    6 creepers a 6 bloques (gv:creepers), n = 8. Llano, 3 min, off:morale, nostuck. Ambos presets seed 27400
+    (semillas pareadas), mods=shieldgrid."""
+    d = load()
+    rows = (('a2-on', 'skeleton', 24, 2, 40, ['shieldgrid:diamond']),
+            ('a2-off', 'skeleton', 24, 2, 40, ['sg:probe']),
+            ('a4-on', 'skeleton', 24, 4, 40, ['shieldgrid:diamond']),
+            ('a4-off', 'skeleton', 24, 4, 40, ['sg:probe']),
+            ('cr1-on', 'creeper', 6, 1, 6, ['shieldgrid:diamond', 'gv:creepers']),
+            ('cr1-off', 'creeper', 6, 1, 6, ['sg:probe', 'gv:creepers']))
+    new, presets = [], {}
+    for arm, red, k, nb, dist, extra in rows:
+        sid = f't274-{arm}'
+        new.append({'id': sid, 'terrain': 'flat', 'distance': dist, 'position': 'front',
+                    'tags': ['off:morale', 'nostuck'] + extra,
+                    'blue': {'kind': 'guard', 'count': nb, 'role': 'archer', 'rank': 1},
+                    'red': red_side(red, k), 'minutes': 3,
+                    'note': f'F254: Shield Grid, {nb} arcos contra {k} {red} a {dist} (' + ', '.join(extra) + ')'})
+        pid = 't274-sg-creeper' if red == 'creeper' else 't274-sg'
+        presets.setdefault(pid, {'scenarios': [], 'seeds': seeds_creeper if red == 'creeper' else seeds,
+                                 'minutes': 3})['scenarios'].append(sid)
+    replace_round(d, 't274-', new, presets); save(d)
+    print(','.join(presets))
+
+def gen_coste1000255(seeds=30):
+    """F255 (O8): 2.o lote de F236 con n = 30. Copia de gen_coste1000257 sin la fila de 800: 900 (blue = 450,
+    maxSide:450) y 1000 (blue = 500, maxSide:500), copias de t96-scale-800 + reorder:30. Un preset t275-o8-2lote,
+    minutes 3, sin mods, seed 27500."""
+    d = load()
+    rows = (('t275-900-mixto', 't96-scale-800', {'blue': 450, 'tags': ['reorder:30', 'maxSide:450']}),
+            ('t275-1000-mixto', 't96-scale-800', {'blue': 500, 'tags': ['reorder:30', 'maxSide:500']}))
+    presets = _copies(d, rows, 't275-', 'F255', lambda sid: 't275-o8-2lote', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    save(d); print(','.join(presets))
+
 def gen_dung268(seeds=30):
     """F247 (O12 propuesto): mazmorras, 1.a limpieza: ¿paga la capa de grupo dentro de la cabaña? Copia de
     gen_dung266 con solo las filas ac-v8 (placeTpl:alexscaves:underground_cabin_3 + 8 vindicadores) y nada-v8
@@ -5239,6 +5278,10 @@ if __name__ == '__main__':
         gen_arma265()
     if cmd == 'gen-sg269':
         gen_sg269()
+    if cmd == 'gen-sg274':
+        gen_sg274()
+    if cmd == 'gen-coste1000255':
+        gen_coste1000255()
     if cmd == 'gen-sg272':
         gen_sg272()
     if cmd == 'gen-llano270':
