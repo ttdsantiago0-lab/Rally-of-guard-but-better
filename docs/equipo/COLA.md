@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (27)
+## Vivas (28)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -55,6 +55,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F239]] | O3 | veredicto | 2026-11-29 | La salida de cuatro con más rojo: ¿desde cuánto retirarse es la jugada? |
 | [[F241]] | O3 | hecho | 2026-11-29 | La salida de cuatro con rojo grande: 32 / 48 saqueadores y un devastador |
 | [[F244]] |  | lanzado | 2026-11-29 | Arsenal, prueba de capacidad: ¿usa un guardia un arma de Ice and Fire y se activa su efecto? |
+| [[F245]] |  | pendiente | 2026-11-29 | Mazmorras, capacidad 3: un rojo que pegue |
 
 ## Cerradas recientes (20 de 228; todas en las notas de objetivo)
 
