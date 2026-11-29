@@ -1090,3 +1090,12 @@ entera y cada pieza son neutras: sin ventanas se doblan los impactos perdidos pe
   hacia el refugio en 4-5 s. AVANZAR tarda 6-8 s. MANTENER LÍNEA deja a la mitad fuera de su puesto 10 s después, y
   FLANQUEAR casi no se ve cumplida en 10 s. Con 16, un solo rezagado basta para que ninguna llegue al 90 %.
 - Exploración (n = 20), una semilla; la meta de 3 s no se cumple todavía con ninguna orden.
+
+## Arsenal: armas de otros mods en manos de guardias (F244, t265-arma, n = 8, 1 semilla; solo sim, exploración)
+
+| arma | ¿la empuña? | ¿golpea? | efecto especial | nota |
+|---|---|---|---|---|
+| `iceandfire:dragonsteel_fire_sword` | sí (8/8) | sí | no medible | mata de un golpe a zombis; 8 guardias ganan 100 % a 16 zombis en 7 s (hierro: 25 %) |
+| `iceandfire:dragonsteel_ice_sword` | sí (8/8) | sí | no medible | igual que la de fuego |
+
+Para medir si prende / congela hacen falta blancos que sobrevivan al golpe (pendiente).
