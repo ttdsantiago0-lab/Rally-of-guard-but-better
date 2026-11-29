@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-11-29T09:30:00Z",
+  "ultimo_turno": "2026-11-29T09:40:00Z",
   "dia": "2026-11-29",
   "turnos_hoy": {
     "orquestador": 28,
@@ -286,7 +286,8 @@
     "2026-11-29 turno 24: ejecutor F259+F260 (arsenal Shield Grid fuego/explosiones seed 27900; Rally vs GV mixto sin sesgo seed 28000)",
     "2026-11-29 turno 25: ejecutor F261 (seed 24900; 2 llamadas a build.yml: t279-ac-sync con mods AC y t279-nomods-sync sin mods)",
     "2026-11-29 turno 26 (Opus): ninguna ficha nueva; en vuelo F255 y F261 (escala), analistas de F257/F258/F260/F261; lo abierto es de Fable",
-    "t28 (29-nov): analistas re-despachados para F257/F258 (c1787279) y F260 (0fd82dd3): sus lotes no tenian analista (avisos cancelados por concurrencia)"
+    "t28 (29-nov): analistas re-despachados para F257/F258 (c1787279) y F260 (0fd82dd3): sus lotes no tenian analista (avisos cancelados por concurrencia)",
+    "t29 (09:40Z): un analista para F255 (t275-o8-2lote) + F260 (t278-sesgo-mixto, re: run 46247141472 cancelado en la cola de concurrencia a las 09:33Z)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -452,12 +453,12 @@
     "F251": "CERRADA: NEUTRO (cabana 16 vindicadores 4,53 vivos, completo-solo 0,00); dato para Fable",
     "F252": "CERRADA: SIN DISCRIMINACION OTRA VEZ; sigue F254",
     "F254": "CERRADA: PROTEGE (flechas); sigue F256 (balas)",
-    "F255": "despachada t21: 2.o lote O8 900/1000 n=30 seed 27500 (t275-o8-2lote)",
+    "F255": "lote t275-o8-2lote completo en sim-results (61 corridas); analista despachado en t29",
     "F256": "CERRADA: ESTORBA (balas pasan, punteria baja)",
     "F257": "despachada turno 23 (regresion, seed 27700)",
     "F258": "despachada turno 23 (t261-tremor-fina, seed 27800, bestiario)",
     "F259": "CERRADA: NO PARA (Shield Grid ni fuego de blaze ni explosion de creeper); regla 8 a Fable (pendiente_fable)",
-    "F260": "despachada turno 24 (t278-sesgo-mixto, seed 28000)",
+    "F260": "lote t278-sesgo-mixto completo (181 corridas); 1.er analista cancelado (46247141472), re-despachado en t29",
     "F261": "despachada turno 25: 600 AC nodrop con/sin off:meleeSync, seed 24900 (semillas de F227), + misma fila sin mods"
   },
   "pendiente_fable": [
