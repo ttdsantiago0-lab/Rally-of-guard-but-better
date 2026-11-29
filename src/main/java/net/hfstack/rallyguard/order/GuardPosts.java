@@ -40,6 +40,7 @@ public final class GuardPosts {
         guard.setFollowing(false);
         guard.setPatrolPos(pos);
         guard.setPatrolling(true);
+        if (net.hfstack.rallyguard.debug.sim.SimExtras.running()) net.hfstack.rallyguard.debug.sim.SimExtras.postSet(guard, pos); // F235: measure only
     }
 
     /** Releases the guard from any post (it goes back to Guard Villagers' free roaming,

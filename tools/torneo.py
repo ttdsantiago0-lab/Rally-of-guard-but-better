@@ -4877,8 +4877,43 @@ def gen_salida255(seeds=30):
     replace_round(d, 't255-', new, presets); save(d)
     print(','.join(presets))
 
+def gen_coste1000257(seeds=15):
+    """F236 (O8): reintento de F228 con maxSide. Copias de t96-scale-800 + reorder:30, sin etiqueta melee:sync (rige la
+    clave por defecto desde F232): 800 de referencia (blue = 400), 900 (blue = 450, maxSide:450) y 1000 (blue = 500,
+    maxSide:500) en el mismo lote. Un preset t257-o8-1000, n = 15, minutes 3, sin mods, seed 25700."""
+    d = load()
+    rows = (('t257-800-mixto', 't96-scale-800', {'blue': 400, 'tags': ['reorder:30']}),
+            ('t257-900-mixto', 't96-scale-800', {'blue': 450, 'tags': ['reorder:30', 'maxSide:450']}),
+            ('t257-1000-mixto', 't96-scale-800', {'blue': 500, 'tags': ['reorder:30', 'maxSide:500']}))
+    presets = _copies(d, rows, 't257-', 'F236', lambda sid: 't257-o8-1000', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    save(d); print(','.join(presets))
+
+def gen_responde256(seeds=20):
+    """F235 (O7): ¿cuánto tarda una orden en cumplirse en plena pelea? Copias de t52-escape-vindicadores80-linea-pelear
+    (llano, arena:160, distancia 30, off:morale) con refuge:24 en vez de refuge:50 en todas las filas (solo RETIRARSE
+    lo usa), instructionAt:10, nostuck y ordResp (medida F235 en SimExtras); instrucción AVANZAR / MANTENER_LINEA /
+    RETIRARSE / FLANQUEAR x tamaño 16 / 64 / 100 azules (mix escudo/arco a medias) contra el mismo número de
+    vindicadores. Un preset t256-responde, n = 20, sin mods, seed 25600."""
+    d = load()
+    base = 't52-escape-vindicadores80-linea-pelear'
+    rows = tuple((f't256-{ins.lower()}-b{n}', base,
+                  {'tags': [f'instruction:{ins}', 'instructionAt:10', 'nostuck', 'ordResp'], 'blue': n, 'red': n,
+                   'role': f'mix:shield={n - n // 2},archer={n // 2}'})
+                 for ins in ('AVANZAR', 'MANTENER_LINEA', 'RETIRARSE', 'FLANQUEAR') for n in (16, 64, 100))
+    presets = _copies(d, rows, 't256-', 'F235', lambda sid: 't256-responde', seeds)
+    for sc in d['scenarios']:
+        if sc['id'].startswith('t256-'):
+            sc['tags'] = ['refuge:24' if t == 'refuge:50' else t for t in sc['tags']]
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
+    if cmd == 'gen-responde256':
+        gen_responde256()
+    if cmd == 'gen-coste1000257':
+        gen_coste1000257()
     if cmd == 'gen-syncdefecto254':
         gen_syncdefecto254()
     if cmd == 'gen-salida255':

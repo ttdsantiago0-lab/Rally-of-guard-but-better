@@ -164,6 +164,7 @@ public final class SimExtras {
         SETTLE_AT.clear();
         settleSample = -1;
         advReset(); // F178
+        ordReset(s.tags().contains("ordResp")); // F235
         blueOwnerId = null;
         relayNoCharge = s.tags().contains("relayNoCharge"); // F15b
         net.hfstack.rallyguard.order.MountDriver.simRider = s.tag("rider"); // F2: "" (game) | standoff | kite
@@ -303,6 +304,7 @@ public final class SimExtras {
                 }
                 if (earlyK > 0 || hurtTrigger || early0K > 0 || forceT > 0) delay = Integer.MAX_VALUE; // F69/F129: the trigger, not the clock, gives the order
                 if (delay <= 0) {
+                    ordMark(blue); // F235: before start (a post handed out at once must be seen)
                     InstructionRunner.start(level, blueOwner, blue, i, blueAt, blueYaw);
                     orderGiven = true; // F15
                     holdMark(blue); // F173
@@ -578,6 +580,7 @@ public final class SimExtras {
             pendingInstruction = null;
             List<Guard> alive = new java.util.ArrayList<>();
             for (Guard g : (List<Guard>) a[2]) if (g.isAlive() && !UNIT_OWN.contains(UNIT_OF.getOrDefault(g.getUUID(), 0))) alive.add(g); // F16: a unit already on its own order keeps it
+            ordMark(alive); // F235: before start (a post handed out at once must be seen)
             if (!alive.isEmpty()) InstructionRunner.start((ServerLevel) a[0], (UUID) a[1], alive,
                     (InstructionInterpreter.Instruction) a[3], alive.get(0).position(), (Float) a[5]);
             EXTRA.put("orderAt", (double) samples);
@@ -743,6 +746,7 @@ public final class SimExtras {
     public static boolean tick(ServerLevel level, net.minecraft.server.level.ServerPlayer player, int tick, int formTicks,
                                List<Guard> blue) {
         if (scenario == null) return false;
+        ordTick(tick); // F235: measure only, off without ordResp
         moraleTick(level, tick, formTicks, blue);
         spreadTick(tick, formTicks, blue); // F132
         planTick(level, tick, formTicks, blue);
@@ -1350,6 +1354,173 @@ public final class SimExtras {
         if (advSample < 0) advSample = samples; // F178: the advance marks count from the first order
     }
 
+    // ==== F235 (2026-11-29, sim only, tag ordResp, measure only): how long each blue guard takes to obey the order ====
+
+    /** F235: tag {@code ordResp} on; the fight tick seen last, the tick of the first general instruction (-1 = none). */
+    private static boolean ordOn, ordWritten;
+    private static int ordCurTick, ordTick0 = -1, ordTickN;
+    /** F235: RETIRARSE / MANTENER_LINEA also need the melee target dropped; RETIRARSE's destination is the refuge. */
+    private static boolean ordNeedsFree;
+    @javax.annotation.Nullable
+    private static Vec3 ordRefuge;
+    private static double ordCoh = -1, ordNoDest10 = -1;
+    private static final List<LivingEntity> ORD_GUARDS = new java.util.ArrayList<>();
+    private static final Map<UUID, Vec3> ORD_POS0 = new java.util.HashMap<>();
+    private static final Map<UUID, Boolean> ORD_RANGED = new java.util.HashMap<>();
+    /** F235: the last GV post given to the guard after the order (GuardPosts.post). */
+    private static final Map<UUID, net.minecraft.core.BlockPos> ORD_POST = new java.util.HashMap<>();
+    /** F235: ticks after the order at which the guard complied / met only the movement part / died before complying. */
+    private static final Map<UUID, Integer> ORD_DONE = new java.util.HashMap<>();
+    private static final Map<UUID, Integer> ORD_MOVED = new java.util.HashMap<>();
+    private static final Map<UUID, Integer> ORD_DIED = new java.util.HashMap<>();
+    /** F235: Rally's own cost of each of the 40 ticks (2 s) after the order. */
+    private static final long[] ORD_TICK_NS = new long[40];
+    /** F235: the window measured after the order (60 s) and the 10 s mark. */
+    private static final int ORD_WINDOW = 20 * 60, ORD_MARK = 20 * 10;
+
+    private static void ordReset(boolean on) {
+        ordOn = on;
+        ordWritten = false;
+        ordCurTick = 0;
+        ordTick0 = -1;
+        ordTickN = 0;
+        ordNeedsFree = false;
+        ordRefuge = null;
+        ordCoh = -1;
+        ordNoDest10 = -1;
+        ORD_GUARDS.clear();
+        ORD_POS0.clear();
+        ORD_RANGED.clear();
+        ORD_POST.clear();
+        ORD_DONE.clear();
+        ORD_MOVED.clear();
+        ORD_DIED.clear();
+    }
+
+    /** F235: GuardPosts.post hook (no-op unless an ordResp run is measuring an order this guard got). */
+    public static void postSet(Guard guard, net.minecraft.core.BlockPos pos) {
+        if (!ordOn || ordTick0 < 0 || ordWritten || pos == null || !ORD_POS0.containsKey(guard.getUUID())) return;
+        ORD_POST.put(guard.getUUID(), pos.immutable());
+    }
+
+    /** F235: the first general instruction of the run - where each living guard stood and whether it shoots. */
+    private static void ordMark(List<? extends LivingEntity> guards) {
+        if (!ordOn || ordTick0 >= 0) return;
+        ordTick0 = ordCurTick;
+        ordNeedsFree = "RETIRARSE".equals(instruction) || "MANTENER_LINEA".equals(instruction);
+        ordRefuge = "RETIRARSE".equals(instruction) ? InstructionRunner.retreatPoint : null;
+        for (LivingEntity g : guards) {
+            if (!g.isAlive() || !(g instanceof Guard guard)) continue;
+            ORD_GUARDS.add(g);
+            ORD_POS0.put(g.getUUID(), g.position());
+            ORD_RANGED.put(g.getUUID(), net.hfstack.rallyguard.combat.WeaponProfile.forGuard(guard) != null);
+        }
+        EXTRA.put("ordAt", ordTick0 / 20.0D);
+    }
+
+    /**
+     * F235, every fight tick: a guard complies the first tick it (a) went >= 3 blocks toward its destination (the
+     * refuge for RETIRARSE, else its last post after the order) or stands <= 2 from it, and (b) for RETIRARSE /
+     * MANTENER_LINEA, a guard without a ranged weapon has no living target.
+     */
+    private static void ordTick(int tick) {
+        ordCurTick = tick;
+        if (!ordOn || ordTick0 < 0 || ordWritten) return;
+        int dt = tick - ordTick0;
+        if (dt <= 0) return;
+        if (ordTickN < ORD_TICK_NS.length) ORD_TICK_NS[ordTickN++] = net.hfstack.rallyguard.debug.Perf.lastTickNanos();
+        int noDest = 0, open = 0;
+        for (LivingEntity e : ORD_GUARDS) {
+            UUID id = e.getUUID();
+            if (ORD_DONE.containsKey(id) || ORD_DIED.containsKey(id)) continue;
+            if (!e.isAlive()) {
+                ORD_DIED.put(id, dt);
+                continue;
+            }
+            open++;
+            net.minecraft.core.BlockPos post = ORD_POST.get(id);
+            Vec3 dest = ordRefuge != null ? ordRefuge : post == null ? null : Vec3.atBottomCenterOf(post);
+            if (dest == null) {
+                noDest++;
+                continue;
+            }
+            Vec3 p0 = ORD_POS0.get(id);
+            Vec3 to = new Vec3(dest.x - p0.x, 0, dest.z - p0.z);
+            double len = to.length();
+            double prog = len < 1.0E-3D ? 0.0D : ((e.getX() - p0.x) * to.x + (e.getZ() - p0.z) * to.z) / len;
+            double near = Math.sqrt((e.getX() - dest.x) * (e.getX() - dest.x) + (e.getZ() - dest.z) * (e.getZ() - dest.z));
+            if (prog < 3.0D && near > 2.0D) continue;
+            ORD_MOVED.putIfAbsent(id, dt);
+            boolean free = !ordNeedsFree || Boolean.TRUE.equals(ORD_RANGED.get(id))
+                    || !(e instanceof net.minecraft.world.entity.Mob m) || m.getTarget() == null || !m.getTarget().isAlive();
+            if (free) ORD_DONE.put(id, dt);
+        }
+        if (dt == ORD_MARK) {
+            ordNoDest10 = open == 0 ? 0.0D : Math.round(100.0D * noDest / open * 10) / 10.0D;
+            double sum = 0;
+            int n = 0;
+            for (LivingEntity a : ORD_GUARDS) {
+                if (!a.isAlive()) continue;
+                double best = Double.MAX_VALUE;
+                for (LivingEntity b : ORD_GUARDS) if (b != a && b.isAlive()) best = Math.min(best, a.distanceToSqr(b));
+                if (best < Double.MAX_VALUE) {
+                    sum += Math.sqrt(best);
+                    n++;
+                }
+            }
+            ordCoh = n == 0 ? -1 : Math.round(sum / n * 10) / 10.0D;
+        }
+        if (dt >= ORD_WINDOW) ordWrite();
+    }
+
+    /** F235: seconds after the order by which a share q of the guards that could comply did, or -1. */
+    private static double ordQuantile(Map<UUID, Integer> done, @javax.annotation.Nullable Boolean ranged, double q) {
+        List<Integer> times = new java.util.ArrayList<>();
+        int den = 0;
+        for (LivingEntity e : ORD_GUARDS) {
+            UUID id = e.getUUID();
+            if (ranged != null && !ranged.equals(ORD_RANGED.get(id))) continue;
+            Integer t = done.get(id);
+            if (t != null) times.add(t);
+            if (t != null || !ORD_DIED.containsKey(id)) den++; // died before complying = no chance, left out
+        }
+        if (den == 0) return -1;
+        java.util.Collections.sort(times);
+        int k = (int) Math.ceil(q * den);
+        return times.size() >= k && k > 0 ? times.get(k - 1) / 20.0D : -1;
+    }
+
+    /** F235: ordN, ordDied, ordT50 / ordT90 (+ R / I by family), ordMoveT90, ordDone10 (%), ordNoDest10 (%), ordCoh, ordTickP99 (ms). */
+    private static void ordWrite() {
+        if (ordWritten || ordTick0 < 0) return;
+        ordWritten = true;
+        int n = ORD_GUARDS.size(), died = 0, den10 = 0, done10 = 0;
+        for (LivingEntity e : ORD_GUARDS) {
+            UUID id = e.getUUID();
+            Integer t = ORD_DONE.get(id);
+            Integer d = ORD_DIED.get(id);
+            if (t == null && d != null) died++;
+            if (t != null && t <= ORD_MARK) done10++;
+            if (!(t == null && d != null && d <= ORD_MARK)) den10++;
+        }
+        EXTRA.put("ordN", (double) n);
+        EXTRA.put("ordDied", (double) died);
+        EXTRA.put("ordT50", ordQuantile(ORD_DONE, null, 0.5D));
+        EXTRA.put("ordT90", ordQuantile(ORD_DONE, null, 0.9D));
+        EXTRA.put("ordT90R", ordQuantile(ORD_DONE, Boolean.TRUE, 0.9D));
+        EXTRA.put("ordT90I", ordQuantile(ORD_DONE, Boolean.FALSE, 0.9D));
+        EXTRA.put("ordMoveT90", ordQuantile(ORD_MOVED, null, 0.9D));
+        EXTRA.put("ordDone10", den10 == 0 ? -1 : Math.round(1000.0D * done10 / den10) / 10.0D);
+        EXTRA.put("ordNoDest10", ordNoDest10);
+        EXTRA.put("ordCoh", ordCoh);
+        if (ordTickN > 0) {
+            long[] v = java.util.Arrays.copyOf(ORD_TICK_NS, ordTickN);
+            java.util.Arrays.sort(v);
+            int k = Math.max(0, (int) Math.ceil(0.99D * v.length) - 1);
+            EXTRA.put("ordTickP99", Math.round(v[k] / 1.0e4) / 100.0D);
+        }
+    }
+
     // ==== F178 (2026-11-25, sim only, telemetry): how far and how together blue advances after the order ====
 
     /** F178: sample of the first order (-1 = none); advance direction (blue centre at the order -> red centre), red centre then. */
@@ -1714,6 +1885,8 @@ public final class SimExtras {
 
     public static void finish(SimRun r) {
         holdFinish(); // F173: before blueSide is cleared
+        if (ordTick0 >= 0) ordWrite(); // F235
+        ordReset(false);
         HOLD_AT.clear();
         HOLD_RANGED.clear(); // F174
         SETTLE_AT.clear();
