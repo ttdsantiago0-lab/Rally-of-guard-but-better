@@ -1081,3 +1081,10 @@ entera y cada pieza son neutras: sin ventanas se doblan los impactos perdidos pe
   queda con 13,5 % de vida), **12 ganan 93 %** (3,6 %), 16 ganan 97 % (2,0 %). 12 y 16 no se distinguen en victorias;
   16 deja más vivos (12,5 frente a 9,8).
 - Regla práctica: contra Tremorzilla lleva **12 escudos** en netherita+; con 8 pierdes uno de cada tres.
+
+## Cuánto tarda una orden en plena pelea (F235, t256-responde-r4, n = 20 por celda, 1 semilla; solo sim)
+
+- Con la pelea ya trabada, RETIRARSE es la orden que antes se cumple: a 64 y 100 guardias el 90 % está en marcha
+  hacia el refugio en 4-5 s. AVANZAR tarda 6-8 s. MANTENER LÍNEA deja a la mitad fuera de su puesto 10 s después, y
+  FLANQUEAR casi no se ve cumplida en 10 s. Con 16, un solo rezagado basta para que ninguna llegue al 90 %.
+- Exploración (n = 20), una semilla; la meta de 3 s no se cumple todavía con ninguna orden.

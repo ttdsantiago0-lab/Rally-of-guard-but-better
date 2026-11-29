@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (27)
+## Vivas (26)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -50,17 +50,15 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F155]] | O7 | hecho | 2026-11-24 | Guardias contra guardias: ¿pierde Rally por su capa de grupo o por lo individual? |
 | [[F165]] | O6 | descartada | 2026-11-24 | Jefes: `spread7` con netherita contra Tremorzilla, ¿el daño se vuelve victoria? |
 | [[F234]] | O3 | pendiente | 2026-11-29 | La salida de cuatro con herido y caído: utilitaria contra moralista |
-| [[F235]] | O7 | lanzado | 2026-11-29 | Responsividad: ¿cuánto tarda una orden en cumplirse en plena pelea, a 16, 64 y 100? |
 | [[F236]] | O8 | lanzado | 2026-11-29 | Escala: reintento de 900 y 1000 con `maxSide` y 800 de referencia en el mismo lote |
 | [[F237]] |  | veredicto | 2026-11-29 | Mazmorras, prueba de capacidad: ¿puede la sim colocar una estructura de mod y pelear dentro? |
 | [[F239]] | O3 | lanzado | 2026-11-29 | La salida de cuatro con más rojo: ¿desde cuánto retirarse es la jugada? |
 | [[F240]] | O5 | pendiente | 2026-11-29 | Jefes: ¿bastan 10 escudos contra Tremorzilla? |
 
-## Cerradas recientes (20 de 224; todas en las notas de objetivo)
+## Cerradas recientes (20 de 225; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F215]] | O8 | **Veredicto F215 (analista Opus 5.5, 2026-11-28; commit 3beaa5f3; seeds 23300–23314 pareadas, 1 control a velocidad |
 | [[F216]] | O5 | APROVECHA |
 | [[F217]] | O2 | NEUTRO |
 | [[F218]] | O5 | CONFIRMA |
@@ -79,6 +77,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F231]] | O7 | ESCALA SIN SESGO |
 | [[F232]] | O7 | POR DEFECTO |
 | [[F233]] | O3 | (en [[Turnos 2026-11-29]]) Veredicto nuevo: [[F233]] PELEAR GANA · GRUPO NO PROTEGE. |
+| [[F235]] | O7 | (en [[Turnos 2026-11-29]]) NINGUNA CELDA RESPONDE |
 | [[F238]] | O5 | CURVA |
 
 ## Objetivos
