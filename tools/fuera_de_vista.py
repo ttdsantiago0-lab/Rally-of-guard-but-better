@@ -33,15 +33,22 @@ EXCLUDE_TAGS = {
     'relayNoCharge': 'relevos', 'waves': 'oleadas', 'wavePause': 'oleadas', 'waveKinds': 'oleadas',
     'village': 'aldea', 'door': 'aldea', 'force': 'fuerzas', 'mirror': 'espejo guardia v guardia',
     'scale': 'escala espejo', 'rider': 'montados', 'flank': 'flanqueo', 'lab': 'improvisación',
+    # F263: prefijos que aparecieron en lotes posteriores al 23-nov y no son "campo abierto sin órdenes"
+    'struct': 'estructura', 'place': 'estructura', 'placeTpl': 'estructura', 'guardians': 'mazmorra',
+    'shieldgrid': 'rejilla de escudos', 'lure': 'cebo', 'unit': 'unidades', 'fullTime': 'tiempo completo',
+    'lod': 'LOD de IA',
 }
 BOSSES = ('cataclysm:', 'alexscaves:')
 LAWS = (1.0, 1.25, 1.5, 1.75, 2.0)
 RANGED_RED = ('pillager', 'skeleton', 'stray', 'blaze')
 
 
-def load_rows():
+def load_rows(only=None):
+    """only: conjunto de carpetas de primer nivel de torneo-data (F263: --carpetas-de <commit>); None = todas."""
     rows = []
     for f in sorted(glob.glob(os.path.join(DATA, '**', 'runs.jsonl'), recursive=True)):
+        if only is not None and os.path.relpath(f, DATA).split(os.sep)[0] not in only:
+            continue
         with open(f, encoding='utf-8') as fh:
             for line in fh:
                 line = line.strip()
@@ -108,8 +115,9 @@ def simulate(A0, R0, a, b, pA, pR, cap):
         nA, nR = A - dA, R - dR
         if nA <= 0 or nR <= 0:
             # fracción del paso en que cada bando llega a 0: gana el que aguanta más
-            fa = A / dA if nA <= 0 else 2.0
-            fr = R / dR if nR <= 0 else 2.0
+            # F263: dA/dR == 0 -> ese bando no llega a 0 en este paso
+            fa = A / dA if nA <= 0 and dA > 0 else 2.0
+            fr = R / dR if nR <= 0 and dR > 0 else 2.0
             if fr <= fa:
                 return max(0.0, A - dA * fr), 0.0, t - 1 + fr, 'blue'
             return 0.0, max(0.0, R - dR * fa), t - 1 + fa, 'red'
@@ -495,13 +503,23 @@ def v2_section(train, test, params, laws, small, big, sparams, shared, v1):
 def main():
     t0 = time.time()
     scen = {s['id']: s for s in json.load(open(SCEN, encoding='utf-8'))['scenarios']}
-    raw = load_rows()
+    only = None
+    if '--carpetas-de' in sys.argv[1:]:  # F263, prueba de vida: solo las carpetas que había en ese commit
+        import subprocess
+        ref = sys.argv[sys.argv.index('--carpetas-de') + 1]
+        ls = subprocess.run(['git', '-C', ROOT, 'ls-tree', '--name-only', ref, 'tools/torneo-data/'],
+                            capture_output=True, text=True, check=True).stdout.split()
+        only = {os.path.basename(x) for x in ls}
+    raw = load_rows(only)
     ignored = collections.Counter()
     excl = collections.Counter()
     runs = []
     for row in raw:
         if row.get('control') or row.get('stuck') or row.get('retried'):
             ignored['control/stuck/retried'] += 1
+            continue
+        if row['blue']['start'] <= 0 or row['red']['start'] <= 0:  # F263
+            ignored['bando vacío'] += 1
             continue
         sc = scen.get(row['scenario'])
         if sc is None:
