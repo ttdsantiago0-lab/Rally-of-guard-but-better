@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-11-29T04:05:00Z",
+  "ultimo_turno": "2026-11-29T04:20:00Z",
   "dia": "2026-11-29",
   "turnos_hoy": {
     "orquestador": 3,
@@ -265,7 +265,8 @@
     "t29: F227 (ejecutor, en cola tras F226) + analista F219,F220,F224 (re: su aviso del t27 salio cancelado) · runs 46119687056 (ejecutor) y 46119688756 (analista)",
     "2026-11-28 turno 31 (Opus): ejecutor F230 (O7, mixto 64 v 64 con y sin melee:sync, n=60, seed 25200), en cola tras el ejecutor de F228/F229",
     "F231",
-    "2026-11-29 turno 1 (Fable): analista F228 (lote t250-o8-1000, aviso perdido) y ejecutor F232+F233 (una sola llamada)"
+    "2026-11-29 turno 1 (Fable): analista F228 (lote t250-o8-1000, aviso perdido) y ejecutor F232+F233 (una sola llamada)",
+    "2026-11-29 turno 4 (Opus): ejecutor F237 (mazmorras O12, prueba de capacidad place:)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -413,7 +414,8 @@
     "F231": "despachada 28-nov t33 (Opus): t253-sesgo-escala, Rally vs GV sin sesgo a 32/64, seed 25300",
     "F228": "lote t250-o8-1000 terminado 28-nov 08:13Z sin veredicto; analista re-despachado 29-nov t1",
     "F232": "ejecutor despachado 29-nov t1 (regresion + t254-sync-defecto, seed 25400)",
-    "F233": "ejecutor despachado 29-nov t1 (t255-salida-cuatro, seed 25500)"
+    "F233": "ejecutor despachado 29-nov t1 (t255-salida-cuatro, seed 25500)",
+    "F237": "ejecutor despachado 29-nov t4 (Opus): t258-place, prueba de capacidad de estructuras de mod, seed 25800, n=3"
   },
   "pendiente_fable": [
     "HECHO 29-nov t1 (Fable): auditoria de GuardMeleeSyncMixin APROBADA con 3 condiciones (interruptor [combat] meleeSync, contador/bando solo en sim, require = 0) -> F232 la pasa a defecto. Escritas F233 (salida de cuatro, linea base), F234 (herido + caido, espera F233) y F235 (responsividad de ordenes). Siguen para Fable: O11 arsenal + Shield Grid (indicaciones 13 y 19), O12 mazmorras (puede la sim colocar estructuras?), dilucion del mixto a 64, MANTENER a escala, O10 v3",
