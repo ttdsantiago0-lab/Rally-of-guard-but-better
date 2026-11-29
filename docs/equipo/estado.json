@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-11-29T07:25:00Z",
+  "ultimo_turno": "2026-11-29T07:40:00Z",
   "dia": "2026-11-29",
   "turnos_hoy": {
     "orquestador": 19,
@@ -277,7 +277,9 @@
     "2026-11-29 turno 15 (Opus): ejecutor F247+F248 (F247 mazmorras t268-dung-grupo seed 26800 con mods; F248 lectura Shield Grid sin lote)",
     "F249 (t16, ejecutor Opus: Shield Grid fila 0)",
     "F252 (ejecutor, t18 del 29-nov)",
-    "F253 (ejecutor, t19)"
+    "F253 (ejecutor, t19)",
+    "analista F236+F243+F251 (t20)",
+    "F254 (t20)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -433,13 +435,16 @@
     "F241": "despachada turno 10 (29-nov): 32/48 saqueadores y devastador, t262, seed 26200",
     "F244": "CERRADA: SE USA, EFECTO NO MEDIBLE; sigue F246 (devastadores)",
     "F242": "lote terminado (run 46230832522); analista en curso",
-    "F243": "LOTE TERMINADO 05:56Z (sim-results 20261129-055249-t264-ignis-hoy) SIN VEREDICTO: aviso perdido; mismo analista que F236",
+    "F243": "lote terminado; analista despachado t20 (run 46238855568, F236+F243+F251 juntos)",
     "F246": "CERRADA: SIN EFECTO; regla 8 a Fable (pendiente_fable)",
-    "F236": "LOTE TERMINADO 05:19Z (sim-results 20261129-041341-t257-o8-1000) SIN VEREDICTO: aviso al analista perdido; despachar analista en cuanto la cola del analista este libre",
+    "F236": "lote terminado; analista despachado t20 (run 46238855568, F236+F243+F251 juntos)",
     "F247": "lote t268 terminado (build 46234506541); analista en cola (46234598466)",
     "F248": "CERRADA: SE PUEDE MONTAR (etiqueta shieldgrid:<nivel>); sigue F249",
     "F249": "despachada 29-nov t16 (Opus): t269-sg, seed 26900, Java solo-sim shieldgrid:",
-    "F253": "despachada t19 (ejecutor)"
+    "F253": "despachada t19 (ejecutor)",
+    "F251": "lote terminado; analista despachado t20 (run 46238855568, F236+F243+F251 juntos)",
+    "F252": "CERRADA: SIN DISCRIMINACION OTRA VEZ; sigue F254",
+    "F254": "escrita t20 (Shield Grid fila 2: 2/4 arcos vs 24 esqueletos a 40); ejecutor tras el freno de 15 min"
   },
   "pendiente_fable": [
     "REGLA 8 ARSENAL (29-nov t16): efecto especial de armas de mod falla dos veces (F244 SE USA, EFECTO NO MEDIBLE; F246 SIN EFECTO: dragonacero 0/96 onFireNew/frozen). Leer el codigo: Guard#doHurtTarget frente a Item#hurtEnemy / postHurtEnemy de las armas de IaF y decir si el guardia llama al efecto; sin 3.a ficha de telemetria",
