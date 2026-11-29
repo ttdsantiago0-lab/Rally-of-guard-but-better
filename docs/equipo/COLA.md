@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (25)
+## Vivas (26)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -53,6 +53,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F233]] | O3 | lanzada | 2026-11-29 | La salida de cuatro, línea base: ¿vuelven los 4 a un refugio a 40 bloques? |
 | [[F234]] | O3 | pendiente | 2026-11-29 | La salida de cuatro con herido y caído: utilitaria contra moralista |
 | [[F235]] | O7 | pendiente | 2026-11-29 | Responsividad: ¿cuánto tarda una orden en cumplirse en plena pelea, a 16, 64 y 100? |
+| [[F236]] | O8 | pendiente | 2026-11-29 | Escala: reintento de 900 y 1000 con `maxSide` y 800 de referencia en el mismo lote |
 
 ## Cerradas recientes (20 de 221; todas en las notas de objetivo)
 
