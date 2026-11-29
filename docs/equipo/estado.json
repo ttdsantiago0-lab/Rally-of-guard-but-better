@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-11-29T04:20:00Z",
+  "ultimo_turno": "2026-11-29T04:35:00Z",
   "dia": "2026-11-29",
   "turnos_hoy": {
     "orquestador": 4,
@@ -109,7 +109,8 @@
     "Informar a David (28-nov): el equipo estuvo parado el 26 y el 27; los latidos programados de equipo.yml en main salen 'skipped' (parece EQUIPO_ON apagado o distinto en main). Si fue a proposito, nada; si no, revisar la variable",
     "CI (flujo = David): el grupo de concurrencia equipo-analista guarda un solo pendiente; el 28-nov 02:33-02:37Z un aviso de lote cancelo a otro y se perdieron los analisis de F199 y F203 (relanzados a mano). Haria falta cola por lote o reintento",
     "Informar a David (no bloquea, 29-nov): golpes escalonados pasan a valor por defecto en la rama con interruptor ([combat] meleeSync = true, F232) como regla tactica medida (regresion verde x2, n >= 30 x2, auditoria del mixin por Fable). Se ve: un guardia espera hasta medio segundo en vez de golpear a la vez que otro. Puede apagarlo con la clave",
-    "CI (flujo = David, 29-nov): el aviso del lote de F228 (run 46121648203, 28-nov 08:13Z) se perdio otra vez en la cola de concurrencia del analista y el equipo quedo sin lotes 19 h; re-despachado a mano"
+    "CI (flujo = David, 29-nov): el aviso del lote de F228 (run 46121648203, 28-nov 08:13Z) se perdio otra vez en la cola de concurrencia del analista y el equipo quedo sin lotes 19 h; re-despachado a mano",
+    "Para la lista de David (no bloquea, 29-nov t5): O9 con Alex's Caves a 300 v 300 cumple solo con el suelo vacio (F227: p99 92,4 -> 42,5 ms, 98 % -> 0,14 % ticks > 50); el iman de AC sobre ~2000 objetos tirados es el coste. Limpiar o fusionar el botin en batalla cambia lo que el jugador ve = decision suya"
   ],
   "despachadas": [
     "F15",
