@@ -51,8 +51,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F165]] | O6 | descartada | 2026-11-24 | Jefes: `spread7` con netherita contra Tremorzilla, ¿el daño se vuelve victoria? |
 | [[F233]] | O3 | lanzada | 2026-11-29 | La salida de cuatro, línea base: ¿vuelven los 4 a un refugio a 40 bloques? |
 | [[F234]] | O3 | pendiente | 2026-11-29 | La salida de cuatro con herido y caído: utilitaria contra moralista |
-| [[F235]] | O7 | pendiente | 2026-11-29 | Responsividad: ¿cuánto tarda una orden en cumplirse en plena pelea, a 16, 64 y 100? |
-| [[F236]] | O8 | pendiente | 2026-11-29 | Escala: reintento de 900 y 1000 con `maxSide` y 800 de referencia en el mismo lote |
+| [[F235]] | O7 | lanzado | 2026-11-29 | Responsividad: ¿cuánto tarda una orden en cumplirse en plena pelea, a 16, 64 y 100? |
+| [[F236]] | O8 | lanzado | 2026-11-29 | Escala: reintento de 900 y 1000 con `maxSide` y 800 de referencia en el mismo lote |
 
 ## Cerradas recientes (20 de 222; todas en las notas de objetivo)
 
