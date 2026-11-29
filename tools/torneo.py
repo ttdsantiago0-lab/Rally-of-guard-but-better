@@ -4980,6 +4980,30 @@ def gen_dung266(seeds=5):
     replace_round(d, 't266-', new, presets); save(d)
     print(','.join(presets))
 
+def gen_sg269(seeds=30, seeds_creeper=8):
+    """F249 (O11 propuesto): Shield Grid, fila 0. Azul 8 arcos (rango 1, kit de siempre) dentro de la caja del escudo
+    (etiqueta solo-sim shieldgrid:diamond: núcleo + módulo + estabilizador + batería 4 bloques detrás del centro azul,
+    AllowMobEntry) contra 8 esqueletos a 20 bloques, llano, 3 min, off:morale, nostuck. Brazos sg-on / sg-off (control
+    sg:probe: mismas medidas sin escudo), n = 30, preset t269-sg; exploración t269-sg-creeper (8 arcos contra 4
+    creepers, gv:creepers para que les tiren), n = 8. Ambos presets seed 26900 (semillas pareadas), mods=shieldgrid."""
+    d = load()
+    rows = (('sg-on', 'skeleton', 8, ['shieldgrid:diamond']), ('sg-off', 'skeleton', 8, ['sg:probe']),
+            ('sg-on-creeper', 'creeper', 4, ['shieldgrid:diamond', 'gv:creepers']),
+            ('sg-off-creeper', 'creeper', 4, ['sg:probe', 'gv:creepers']))
+    new, presets = [], {}
+    for arm, red, k, extra in rows:
+        sid = f't269-{arm}'
+        new.append({'id': sid, 'terrain': 'flat', 'distance': 20, 'position': 'front',
+                    'tags': ['off:morale', 'nostuck'] + extra,
+                    'blue': {'kind': 'guard', 'count': 8, 'role': 'archer', 'rank': 1},
+                    'red': red_side(red, k), 'minutes': 3,
+                    'note': f'F249: Shield Grid, 8 arcos contra {k} {red} (' + ', '.join(extra) + ')'})
+        pid = 't269-sg-creeper' if red == 'creeper' else 't269-sg'
+        presets.setdefault(pid, {'scenarios': [], 'seeds': seeds_creeper if red == 'creeper' else seeds,
+                                 'minutes': 3})['scenarios'].append(sid)
+    replace_round(d, 't269-', new, presets); save(d)
+    print(','.join(presets))
+
 def gen_dung268(seeds=30):
     """F247 (O12 propuesto): mazmorras, 1.a limpieza: ¿paga la capa de grupo dentro de la cabaña? Copia de
     gen_dung266 con solo las filas ac-v8 (placeTpl:alexscaves:underground_cabin_3 + 8 vindicadores) y nada-v8
@@ -5141,6 +5165,8 @@ if __name__ == '__main__':
         gen_arma267()
     if cmd == 'gen-arma265':
         gen_arma265()
+    if cmd == 'gen-sg269':
+        gen_sg269()
     if cmd == 'gen-dung268':
         gen_dung268()
     if cmd == 'gen-dung266':

@@ -536,6 +536,11 @@ public final class SimArena {
         return null;
     }
 
+    /** F249: takes the restore snapshot unless a structure tag already took it (clearTerrain puts it back). */
+    public void snapshotIfNone() {
+        if (structSnap == null) snapshot();
+    }
+
     private void snapshot() {
         snapX0 = cx - SNAP_HALF;
         snapZ0 = cz - SNAP_HALF;

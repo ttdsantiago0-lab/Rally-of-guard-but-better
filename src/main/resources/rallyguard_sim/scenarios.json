@@ -7023,6 +7023,22 @@
    ],
    "seeds": 30,
    "minutes": 3
+  },
+  "t269-sg": {
+   "scenarios": [
+    "t269-sg-on",
+    "t269-sg-off"
+   ],
+   "seeds": 30,
+   "minutes": 3
+  },
+  "t269-sg-creeper": {
+   "scenarios": [
+    "t269-sg-on-creeper",
+    "t269-sg-off-creeper"
+   ],
+   "seeds": 8,
+   "minutes": 3
   }
  },
  "checks": [
@@ -111008,6 +111024,120 @@
    },
    "minutes": 3,
    "note": "F247: mazmorra con/sin capa de grupo (struct, guardians:minecraft:vindicator:8, off:group)"
+  },
+  {
+   "id": "t269-sg-on",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "shieldgrid:diamond"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "kind": "skeleton",
+    "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "minutes": 3,
+   "note": "F249: Shield Grid, 8 arcos contra 8 skeleton (shieldgrid:diamond)"
+  },
+  {
+   "id": "t269-sg-off",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "sg:probe"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "kind": "skeleton",
+    "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "minutes": 3,
+   "note": "F249: Shield Grid, 8 arcos contra 8 skeleton (sg:probe)"
+  },
+  {
+   "id": "t269-sg-on-creeper",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "shieldgrid:diamond",
+    "gv:creepers"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "kind": "creeper",
+    "count": 4,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "minutes": 3,
+   "note": "F249: Shield Grid, 8 arcos contra 4 creeper (shieldgrid:diamond, gv:creepers)"
+  },
+  {
+   "id": "t269-sg-off-creeper",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "sg:probe",
+    "gv:creepers"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "kind": "creeper",
+    "count": 4,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "minutes": 3,
+   "note": "F249: Shield Grid, 8 arcos contra 4 creeper (sg:probe, gv:creepers)"
   }
  ]
 }

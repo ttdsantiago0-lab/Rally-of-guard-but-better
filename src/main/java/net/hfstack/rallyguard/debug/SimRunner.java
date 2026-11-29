@@ -273,6 +273,7 @@ public final class SimRunner {
                 }
                 case FORM -> {
                     tick++;
+                    shieldGridFormTick(); // F249: only with shieldgrid: / sg:probe
                     if (tick >= FORM_TICKS) {
                         kitCheck(); // what they really carry when the fight starts (fightTick begins at FORM_TICKS + 1)
                         engage();
@@ -663,6 +664,7 @@ public final class SimRunner {
         arena.terrain(terrain, bx, bz, rx, rz, job.seed());
         if (scenario.tags().contains("refuge:house")) refugeHouse(bx, bz, blueYaw); // F50: the refuge is a house with a door
         placeStructure(bx, bz); // F237/F242: tags place: / placeTpl: / guardians: (a mod's structure, its guards); off without them
+        placeShieldGrid(bx, bz); // F249: tag shieldgrid:<tier> (Shield Grid's energy shield over blue); off without it
         net.hfstack.rallyguard.command.InstructionInterpreter.simFleeCompact = scenario.tags().contains("retreat:compact"); // F54
         if (arena.terrainBlocks() > 0) net.hfstack.rallyguard.debug.sim.SimExtras.put("terrainBlocks", arena.terrainBlocks());
 
@@ -826,6 +828,112 @@ public final class SimRunner {
             made++;
         }
         net.hfstack.rallyguard.debug.sim.SimExtras.put("struct:guardians", made);
+    }
+
+    /** F249: the placed Shield Grid core and battery (null = no shield this run). */
+    private static BlockPos sgCore, sgBattery;
+
+    /**
+     * F249 (arsenal lab, Shield Grid row 0), simulation only. Tag {@code shieldgrid:<iron|diamond|netherite>}: after the
+     * terrain, on the floor 4 blocks behind blue's centre (blue faces -Z), a face-touching row of the mod's core
+     * {@code shieldgrid:<tier>_shield_grid}, one {@code shield_projector}, one {@code shield_stabilizer} and one
+     * {@code shield_battery}, placed by registry id (no compile-time dependency on the jar). NBT through
+     * saveWithoutMetadata + loadWithComponents: battery {@code StoredEnergy} = 400, core {@code Durability} = its max
+     * and {@code AllowMobEntry} = true (otherwise the mod pushes our own guards out). The core lights itself up in its
+     * tickServer. The arena snapshot (as tag place:) puts the ground back in clearTerrain. Tag {@code sg:probe} alone
+     * (the control) takes the same measures without placing anything. Keys: {@code sg:err:<id>} (a block not in the
+     * registry: nothing placed, the run goes on), {@code sg:placed}, {@code sg:max}, {@code sg:active} (core state
+     * property "active" at the 1st second), {@code sg:activeEnd}, {@code sg:energy} / {@code sg:durability} (final),
+     * {@code sg:blueHpLostForm} (blue health missing at the end of the forming phase: guards pushed out lose 1 each).
+     */
+    private static void placeShieldGrid(int bx, int bz) {
+        sgCore = sgBattery = null;
+        String tier = scenario.tag("shieldgrid");
+        if (tier.isEmpty()) return;
+        String[] ids = {"shieldgrid:" + tier + "_shield_grid", "shieldgrid:shield_projector",
+                "shieldgrid:shield_stabilizer", "shieldgrid:shield_battery"};
+        net.minecraft.world.level.block.Block[] blocks = new net.minecraft.world.level.block.Block[ids.length];
+        for (int i = 0; i < ids.length; i++) {
+            ResourceLocation rl = ResourceLocation.tryParse(ids[i]);
+            java.util.Optional<net.minecraft.world.level.block.Block> b = rl == null ? java.util.Optional.empty()
+                    : BuiltInRegistries.BLOCK.getOptional(rl);
+            if (b.isEmpty()) {
+                net.hfstack.rallyguard.debug.sim.SimExtras.put("sg:err:" + ids[i].replaceAll("[^A-Za-z0-9_.:-]", ""), 1.0D);
+                String note = scenario.id() + ": shieldgrid sin bloque " + ids[i];
+                if (!NOTES.contains(note)) NOTES.add(note);
+                return;
+            }
+            blocks[i] = b.get();
+        }
+        arena.snapshotIfNone();
+        int y = arena.y, z = arena.clampZ(bz + 4);
+        for (int i = 0; i < blocks.length; i++) {
+            level.setBlock(new BlockPos(bx + i, y, z), blocks[i].defaultBlockState(), net.minecraft.world.level.block.Block.UPDATE_ALL);
+        }
+        sgCore = new BlockPos(bx, y, z);
+        sgBattery = new BlockPos(bx + 3, y, z);
+        sgSetNbt(sgBattery, "StoredEnergy", 400, null);
+        int max = sgInt(sgCore, "getMaxDurability");
+        if (max < 0) max = "iron".equals(tier) ? 100 : "netherite".equals(tier) ? 1000 : 500; // F248: tier energy
+        sgSetNbt(sgCore, "Durability", max, Boolean.TRUE);
+        net.hfstack.rallyguard.debug.sim.SimExtras.put("sg:placed", 1.0D);
+        net.hfstack.rallyguard.debug.sim.SimExtras.put("sg:max", max);
+    }
+
+    /** F249: writes one int key (and, when allowMob != null, AllowMobEntry) into a block entity's saved NBT. */
+    private static void sgSetNbt(BlockPos pos, String key, int value, Boolean allowMob) {
+        net.minecraft.world.level.block.entity.BlockEntity be = level.getBlockEntity(pos);
+        if (be == null) {
+            net.hfstack.rallyguard.debug.sim.SimExtras.put("sg:err:noBlockEntity:" + key, 1.0D);
+            return;
+        }
+        net.minecraft.nbt.CompoundTag tag = be.saveWithoutMetadata(level.registryAccess());
+        tag.putInt(key, value);
+        if (allowMob != null) tag.putBoolean("AllowMobEntry", allowMob);
+        be.loadWithComponents(tag, level.registryAccess());
+        be.setChanged();
+    }
+
+    /** F249: a public no-arg int getter of the block entity at pos, by reflection (-1 = missing or failed). */
+    private static int sgInt(BlockPos pos, String method) {
+        net.minecraft.world.level.block.entity.BlockEntity be = pos == null ? null : level.getBlockEntity(pos);
+        if (be == null) return -1;
+        try {
+            Object v = be.getClass().getMethod(method).invoke(be);
+            return v instanceof Integer i ? i : -1;
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            return -1;
+        }
+    }
+
+    /** F249: the core's "active" block state property (1/0; -1 = no core there or no such property). */
+    private static int sgActive() {
+        if (sgCore == null) return -1;
+        net.minecraft.world.level.block.state.BlockState st = level.getBlockState(sgCore);
+        for (java.util.Map.Entry<net.minecraft.world.level.block.state.properties.Property<?>, Comparable<?>> en : st.getValues().entrySet()) {
+            if ("active".equals(en.getKey().getName())) return Boolean.TRUE.equals(en.getValue()) ? 1 : 0;
+        }
+        return -1;
+    }
+
+    /** F249: measures during the forming phase (tick 20 = the 1st second; FORM_TICKS = its end). */
+    private static void shieldGridFormTick() {
+        if (scenario == null || (scenario.tag("shieldgrid").isEmpty() && !scenario.tags().contains("sg:probe"))) return;
+        if (tick == 20) net.hfstack.rallyguard.debug.sim.SimExtras.put("sg:active", sgActive());
+        if (tick == FORM_TICKS) {
+            double lost = 0;
+            for (LivingEntity e : UNITS.get(0)) lost += Math.max(0, e.getMaxHealth() - (e.isAlive() ? e.getHealth() : 0));
+            net.hfstack.rallyguard.debug.sim.SimExtras.put("sg:blueHpLostForm", Math.round(10.0D * lost) / 10.0D);
+        }
+    }
+
+    /** F249: final shield measures (before cleanup puts the ground back). */
+    private static void shieldGridEnd() {
+        if (scenario == null || (scenario.tag("shieldgrid").isEmpty() && !scenario.tags().contains("sg:probe"))) return;
+        if (sgCore == null) return;
+        net.hfstack.rallyguard.debug.sim.SimExtras.put("sg:activeEnd", sgActive());
+        net.hfstack.rallyguard.debug.sim.SimExtras.put("sg:durability", sgInt(sgCore, "getDurability"));
+        net.hfstack.rallyguard.debug.sim.SimExtras.put("sg:energy", sgInt(sgBattery, "getStoredEnergy"));
     }
 
     /** F237: mean horizontal distance of the living blue units to the structure's real centre (F242) at the end (-1 = none alive). */
@@ -1833,6 +1941,7 @@ public final class SimRunner {
         if (arena != null && arena.refugeDoor != null) refugeHouseEnd(); // F50
         if (arena != null && scenario != null && (scenario.tags().contains("struct") || !scenario.tag("place").isEmpty()
                 || !scenario.tag("placeTpl").isEmpty() || !scenario.tag("guardians").isEmpty())) structEnd(); // F237/F242
+        shieldGridEnd(); // F249
         redWaveEnd(); // F99
         net.hfstack.rallyguard.debug.sim.SimExtras.refugeEnd(UNITS.get(0), UNITS.get(1)); // F5
         net.hfstack.rallyguard.debug.sim.SimCombatStats.mountsEnd(MOUNTS); // F2 (2026-11-11): cavalry diagnosis
