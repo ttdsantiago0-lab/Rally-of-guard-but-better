@@ -4984,8 +4984,39 @@ def gen_salida239(seeds=30):
     replace_round(d, 't260-', new, presets); save(d)
     print(','.join(presets))
 
+def gen_salida241(seeds=30):
+    """F241 (O3): la salida de cuatro con rojo grande. Copia de gen_salida239 (base t92-vindicadores80-pelear, azul 2
+    escudos + 2 arcos, refuge:40, off:morale, tope 2 min) con rojos p32 / p48 (minecraft:pillager) y r1 (1 ravager,
+    etiqueta threat:ravager como t92-devastadores8). Brazos pelear / retirar (RETIRARSE desde 0 + retreat:flee).
+    6 escenarios t262-<rojo>-<brazo>, un preset t262-salida-grande, n = 30, sin mods, seed 26200."""
+    d = load()
+    by = {s['id']: s for s in d['scenarios']}
+    base = by['t92-vindicadores80-pelear']
+    flee = ['instruction:RETIRARSE', 'instructionAt:0', 'retreat:flee']
+    reds = (('p32', 'minecraft:pillager', 32), ('p48', 'minecraft:pillager', 48), ('r1', 'ravager', 1))
+    new, presets = [], {}
+    for red, kind, n in reds:
+        for arm, extra in (('pelear', []), ('retirar', flee)):
+            sc = json.loads(json.dumps(base))
+            sc['id'] = f't262-{red}-{arm}'
+            threat = f'threat:{kind}'
+            tags = ['refuge:40' if t == 'refuge:16' else threat if t == 'threat:vindicator' else t for t in sc['tags']]
+            if 'off:morale' not in tags:
+                tags.append('off:morale')
+            sc['tags'] = tags + extra
+            sc['blue'].update({'count': 4, 'role': 'mix:shield=2,archer=2'})
+            sc['red'].update({'kind': kind, 'count': n})
+            sc['note'] = f'F241: copia de {base["id"]} con azul 2 escudos + 2 arcos, rojo {n} {kind}, refuge:40' \
+                + (', ' + ', '.join(extra) if extra else '')
+            new.append(sc)
+            presets.setdefault('t262-salida-grande', {'scenarios': [], 'seeds': seeds, 'minutes': sc['minutes']})['scenarios'].append(sc['id'])
+    replace_round(d, 't262-', new, presets); save(d)
+    print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
+    if cmd == 'gen-salida241':
+        gen_salida241()
     if cmd == 'gen-salida239':
         gen_salida239()
     if cmd == 'gen-tremorcurva240':
