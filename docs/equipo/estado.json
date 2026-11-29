@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-11-29T07:05:00Z",
+  "ultimo_turno": "2026-11-29T07:15:00Z",
   "dia": "2026-11-29",
   "turnos_hoy": {
     "orquestador": 17,
@@ -275,7 +275,8 @@
     "F242+F243 (29-nov t11, un ejecutor; F244 escrita, pendiente por chocar en SimRunner con F242)",
     "F244 (t12, Opus)",
     "2026-11-29 turno 15 (Opus): ejecutor F247+F248 (F247 mazmorras t268-dung-grupo seed 26800 con mods; F248 lectura Shield Grid sin lote)",
-    "F249 (t16, ejecutor Opus: Shield Grid fila 0)"
+    "F249 (t16, ejecutor Opus: Shield Grid fila 0)",
+    "F252 (ejecutor, t18 del 29-nov)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
