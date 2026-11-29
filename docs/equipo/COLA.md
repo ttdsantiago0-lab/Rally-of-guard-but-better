@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (29)
+## Vivas (27)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -54,16 +54,12 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F237]] |  | veredicto | 2026-11-29 | Mazmorras, prueba de capacidad: ¿puede la sim colocar una estructura de mod y pelear dentro? |
 | [[F239]] | O3 | veredicto | 2026-11-29 | La salida de cuatro con más rojo: ¿desde cuánto retirarse es la jugada? |
 | [[F241]] | O3 | hecho | 2026-11-29 | La salida de cuatro con rojo grande: 32 / 48 saqueadores y un devastador |
-| [[F242]] |  | lanzada | 2026-11-29 | Mazmorras, capacidad 2: medir donde cae la pieza y poner guardianes |
-| [[F243]] | O6 | lanzada | 2026-11-29 | Ignis: ¿se mantiene la cifra de O6 con los valores por defecto de hoy, y qué da un mixto? |
-| [[F244]] |  | pendiente | 2026-11-29 | Arsenal, prueba de capacidad: ¿usa un guardia un arma de Ice and Fire y se activa su efecto? |
+| [[F244]] |  | lanzado | 2026-11-29 | Arsenal, prueba de capacidad: ¿usa un guardia un arma de Ice and Fire y se activa su efecto? |
 
-## Cerradas recientes (20 de 226; todas en las notas de objetivo)
+## Cerradas recientes (20 de 228; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F217]] | O2 | NEUTRO |
-| [[F218]] | O5 | CONFIRMA |
 | [[F219]] | O4 | NEUTRO |
 | [[F220]] | O8 | CUMPLE A 800 |
 | [[F221]] | O7 | SE DILUYE |
@@ -82,6 +78,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F235]] | O7 | (en [[Turnos 2026-11-29]]) NINGUNA CELDA RESPONDE |
 | [[F238]] | O5 | CURVA |
 | [[F240]] | O5 | 10 BASTAN |
+| [[F242]] |  | (en [[Turnos 2026-11-29]]) Veredictos nuevos: |
+| [[F243]] | O6 | (en [[Turnos 2026-11-29]]) Veredictos nuevos: |
 
 ## Objetivos
 
