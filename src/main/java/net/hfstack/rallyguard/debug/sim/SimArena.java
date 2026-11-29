@@ -74,6 +74,8 @@ public final class SimArena {
         this.y = y;
         this.clearTop = clearTop;
         this.floor = floor;
+        this.structX = cx;
+        this.structZ = cz;
     }
 
     public int half() {
@@ -445,6 +447,9 @@ public final class SimArena {
     /** F237: tries the command took (1..5; 0 = never ran), and the last error text ("" = placed). */
     public int structTries;
     public String structError = "";
+    /** F242: the real centre of the placed piece (the successful try's point, or the template's middle); the F237
+     *  measures (cube, mobs, blueDist) and the F242 guardians use it. The arena centre when nothing was placed. */
+    public int structX, structZ;
 
     /**
      * F237: snapshots the area, then runs {@code place structure <id> x y z} at the arena centre through the server's
@@ -458,6 +463,8 @@ public final class SimArena {
         snapshot();
         structTries = 0;
         structError = "";
+        structX = cx;
+        structZ = cz;
         int[][] offsets = {{0, 0}, {16, 0}, {-16, 0}, {0, 16}, {0, -16}};
         net.minecraft.commands.CommandSourceStack src = level.getServer().createCommandSourceStack()
                 .withLevel(level).withPosition(net.minecraft.world.phys.Vec3.atCenterOf(new BlockPos(cx, y, cz)))
@@ -468,6 +475,8 @@ public final class SimArena {
             try {
                 level.getServer().getCommands().getDispatcher().execute(cmd, src);
                 structError = "";
+                structX = cx + o[0]; // F242: measure around the chunk that accepted the start
+                structZ = cz + o[1];
                 return true;
             } catch (com.mojang.brigadier.exceptions.CommandSyntaxException e) {
                 structError = e.getMessage();
@@ -476,6 +485,55 @@ public final class SimArena {
             }
         }
         return false;
+    }
+
+    /**
+     * F242: snapshots the area, then runs the vanilla {@code place template <id> x y z} with the template centred on the
+     * arena centre at the floor's height (y = the first air layer). The template's size comes from the server's
+     * StructureTemplateManager (missing template = error, nothing placed). One try; true when the command ran.
+     */
+    public boolean placeTemplate(String id) {
+        snapshot();
+        structTries = 1;
+        structError = "";
+        structX = cx;
+        structZ = cz;
+        ResourceLocation rl = ResourceLocation.tryParse(id);
+        java.util.Optional<net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate> tpl =
+                rl == null ? java.util.Optional.empty() : level.getStructureManager().get(rl);
+        if (tpl.isEmpty()) {
+            structError = "no template " + id;
+            return false;
+        }
+        net.minecraft.core.Vec3i size = tpl.get().getSize();
+        int x0 = cx - size.getX() / 2, z0 = cz - size.getZ() / 2;
+        net.minecraft.commands.CommandSourceStack src = level.getServer().createCommandSourceStack()
+                .withLevel(level).withPosition(net.minecraft.world.phys.Vec3.atCenterOf(new BlockPos(cx, y, cz)))
+                .withPermission(4).withSuppressedOutput();
+        try {
+            level.getServer().getCommands().getDispatcher().execute("place template " + id + " " + x0 + " " + y + " " + z0, src);
+        } catch (com.mojang.brigadier.exceptions.CommandSyntaxException e) {
+            structError = e.getMessage();
+            return false;
+        } catch (RuntimeException e) {
+            structError = e.toString();
+            return false;
+        }
+        structX = x0 + size.getX() / 2;
+        structZ = z0 + size.getZ() / 2;
+        return true;
+    }
+
+    /** F242: a free standing spot (feet and head air, solid below) near (x, z), searched up from the floor; null = none. */
+    @Nullable
+    public BlockPos freeSpot(int x, int z) {
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        int top = Math.min(level.getMaxBuildHeight() - 2, y + STRUCT_HALF);
+        for (int yy = Math.max(level.getMinBuildHeight() + 1, y - 4); yy < top; yy++) {
+            if (level.getBlockState(p.set(x, yy, z)).isAir() && level.getBlockState(p.set(x, yy + 1, z)).isAir()
+                    && !level.getBlockState(p.set(x, yy - 1, z)).isAir()) return new BlockPos(x, yy, z);
+        }
+        return null;
     }
 
     private void snapshot() {
@@ -499,10 +557,10 @@ public final class SimArena {
         return structSnap == null ? 0 : compare(false, true);
     }
 
-    /** The cube the F237 measures use (centre +- {@link #STRUCT_HALF}, clipped to the build height). */
+    /** The cube the F237 measures use (F242: real centre +- {@link #STRUCT_HALF}, clipped to the build height). */
     public net.minecraft.world.phys.AABB structBox() {
-        return new net.minecraft.world.phys.AABB(cx - STRUCT_HALF, Math.max(level.getMinBuildHeight(), y - STRUCT_HALF), cz - STRUCT_HALF,
-                cx + STRUCT_HALF + 1, Math.min(level.getMaxBuildHeight(), y + STRUCT_HALF + 1), cz + STRUCT_HALF + 1);
+        return new net.minecraft.world.phys.AABB(structX - STRUCT_HALF, Math.max(level.getMinBuildHeight(), y - STRUCT_HALF), structZ - STRUCT_HALF,
+                structX + STRUCT_HALF + 1, Math.min(level.getMaxBuildHeight(), y + STRUCT_HALF + 1), structZ + STRUCT_HALF + 1);
     }
 
     /** Counts (and, when {@code restore}, puts back) the blocks that differ from the snapshot. */
@@ -514,7 +572,7 @@ public final class SimArena {
                 for (int dy = 0; dy < snapH; dy++) {
                     BlockState was = structSnap[i++];
                     int x = snapX0 + dx, z = snapZ0 + dz;
-                    if (cubeOnly && (Math.abs(x - cx) > STRUCT_HALF || Math.abs(z - cz) > STRUCT_HALF)) continue;
+                    if (cubeOnly && (Math.abs(x - structX) > STRUCT_HALF || Math.abs(z - structZ) > STRUCT_HALF)) continue;
                     p.set(x, snapY0 + dy, z);
                     if (level.getBlockState(p) == was) continue;
                     n++;
@@ -537,6 +595,8 @@ public final class SimArena {
             e.discard();
         }
         structSnap = null;
+        structX = cx; // F242
+        structZ = cz;
     }
 
     public void clearTerrain() {

@@ -4933,6 +4933,41 @@ def gen_place258(seeds=3):
     replace_round(d, 't258-', new, presets); save(d)
     print(','.join(presets))
 
+def gen_dung263(seeds=3):
+    """F242 (O12 propuesto): mazmorras, capacidad 2. Como gen_place258 (llano, distance 20, off:morale, nostuck) pero
+    azul 8 guardias de Rally 4 escudos + 4 arcos (rango 1), 3 min, sin fullTime (los guardianes son rojo desde el
+    principio). Las medidas struct:* van alrededor del centro real de la pieza (F242). Brazos: iaf = place:
+    iceandfire:graveyard + guardians:iceandfire:ghost:6; ac = placeTpl:alexscaves:underground_cabin_3 (la mayor de
+    las 7 plantillas sueltas de la cabaña: 11x12x11, 527 bloques no aire) + 6 zombis; nada = control (struct, sin
+    estructura, mismos 6 zombis en el centro). Un preset t263-dung (una máquina, una arena: la limpieza se prueba entre
+    brazos), n = 3, con mods (lista explícita), seed 26400."""
+    d = load()
+    arms = (('iaf', ['place:iceandfire:graveyard', 'guardians:iceandfire:ghost:6']),
+            ('ac', ['placeTpl:alexscaves:underground_cabin_3', 'guardians:minecraft:zombie:6']),
+            ('nada', ['struct', 'guardians:minecraft:zombie:6']))
+    new, presets = [], {}
+    for arm, extra in arms:
+        sid = f't263-dung-{arm}'
+        new.append({'id': sid, 'terrain': 'flat', 'distance': 20, 'position': 'front',
+                    'tags': ['off:morale', 'nostuck'] + extra,
+                    'blue': {'kind': 'guard', 'count': 8, 'role': 'mix:shield=4,archer=4', 'rank': 1},
+                    'red': {'kind': 'guard', 'count': 0}, 'minutes': 3,
+                    'note': 'F242: mazmorra con guardianes (' + ', '.join(extra) + ')'})
+        presets.setdefault('t263-dung', {'scenarios': [], 'seeds': seeds, 'minutes': 3})['scenarios'].append(sid)
+    replace_round(d, 't263-', new, presets); save(d)
+    print(','.join(presets))
+
+def gen_ignishoy264(seeds=30):
+    """F243 (O6): ¿se mantiene la cifra de O6 con los valores por defecto de hoy, y qué da un mixto? Copias exactas de
+    t88-ignis (8 arcos netherita+, control de O6): a8 = sin cambios, s4a4 = rol mix:shield=4,archer=4, s4a4-nosync =
+    igual + off:meleeSync. Un preset t264-ignis-hoy, n = 30, minutes 4 (los de la base), mods=bestiario, seed 26300."""
+    d = load()
+    mix = 'mix:shield=4,archer=4'
+    rows = (('t264-ignis-a8', 't88-ignis', {}), ('t264-ignis-s4a4', 't88-ignis', {'role': mix}),
+            ('t264-ignis-s4a4-nosync', 't88-ignis', {'role': mix, 'tags': ['off:meleeSync']}))
+    presets = _copies(d, rows, 't264-', 'F243', lambda sid: 't264-ignis-hoy', seeds)
+    save(d); print(','.join(presets))
+
 def gen_tremorcurva259(seeds=30):
     """F238 (O5): curva de escudos contra Tremorzilla con meleeSync por defecto (F232). Copias exactas de t87-escudos
     (brazo de 16 de F216) cambiando solo blue = 8 / 12 / 16; sin melee:sync ni off:meleeSync (se mide el defecto).
@@ -5015,6 +5050,10 @@ def gen_salida241(seeds=30):
 
 if __name__ == '__main__':
     cmd = sys.argv[1]
+    if cmd == 'gen-dung263':
+        gen_dung263()
+    if cmd == 'gen-ignishoy264':
+        gen_ignishoy264()
     if cmd == 'gen-salida241':
         gen_salida241()
     if cmd == 'gen-salida239':

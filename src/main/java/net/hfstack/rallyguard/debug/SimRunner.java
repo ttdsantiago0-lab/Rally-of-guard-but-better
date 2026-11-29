@@ -661,7 +661,7 @@ public final class SimRunner {
         net.hfstack.rallyguard.combat.Breach.reset(scenario.tags().contains("door:breach")); // F46: open the door in the way
         arena.terrain(terrain, bx, bz, rx, rz, job.seed());
         if (scenario.tags().contains("refuge:house")) refugeHouse(bx, bz, blueYaw); // F50: the refuge is a house with a door
-        placeStructure(); // F237: tag place:<namespace:path> (a mod's structure at the centre); off without the tag
+        placeStructure(bx, bz); // F237/F242: tags place: / placeTpl: / guardians: (a mod's structure, its guards); off without them
         net.hfstack.rallyguard.command.InstructionInterpreter.simFleeCompact = scenario.tags().contains("retreat:compact"); // F54
         if (arena.terrainBlocks() > 0) net.hfstack.rallyguard.debug.sim.SimExtras.put("terrainBlocks", arena.terrainBlocks());
 
@@ -747,18 +747,21 @@ public final class SimRunner {
      * (the previous structure run's restore: blocks still different after it / blocks it put back; prevLeft 0 = this run
      * starts clean). The arena puts the snapshot back in clearTerrain.
      */
-    private static void placeStructure() {
+    private static void placeStructure(int bx, int bz) {
         String id = scenario.tag("place");
+        String tpl = scenario.tag("placeTpl"); // F242
+        String guardians = scenario.tag("guardians"); // F242
         boolean probe = scenario.tags().contains("struct");
-        if (id.isEmpty() && !probe) return;
+        if (id.isEmpty() && tpl.isEmpty() && guardians.isEmpty() && !probe) return;
         if (arena.structLeft >= 0) {
             net.hfstack.rallyguard.debug.sim.SimExtras.put("struct:prevLeft", arena.structLeft);
             net.hfstack.rallyguard.debug.sim.SimExtras.put("struct:prevRestored", arena.structRestored);
             arena.structLeft = arena.structRestored = -1;
         }
         boolean ok = false;
-        if (!id.isEmpty()) {
-            ok = arena.placeStructure(id);
+        if (!id.isEmpty() || !tpl.isEmpty()) {
+            ok = tpl.isEmpty() ? arena.placeStructure(id) : arena.placeTemplate(tpl);
+            if (!tpl.isEmpty()) id = tpl;
             net.hfstack.rallyguard.debug.sim.SimExtras.put("struct:tries", arena.structTries);
             if (!ok) {
                 String err = arena.structError.replaceAll("[^A-Za-z0-9 _.:-]", "").trim();
@@ -772,15 +775,65 @@ public final class SimRunner {
         net.hfstack.rallyguard.debug.sim.SimExtras.put("struct:blocks", arena.structChanged());
         net.hfstack.rallyguard.debug.sim.SimExtras.put("struct:mobs", level.getEntitiesOfClass(LivingEntity.class, arena.structBox(),
                 e -> e.isAlive() && !(e instanceof net.minecraft.world.entity.player.Player)).size());
+        // F242: where the piece really is, and how far blue starts from it (blue still starts where it always did)
+        net.hfstack.rallyguard.debug.sim.SimExtras.put("struct:dx", arena.structX - arena.cx);
+        net.hfstack.rallyguard.debug.sim.SimExtras.put("struct:dz", arena.structZ - arena.cz);
+        net.hfstack.rallyguard.debug.sim.SimExtras.put("struct:spawnDist",
+                Math.round(10.0D * Math.hypot(bx - arena.structX, bz - arena.structZ)) / 10.0D);
+        if (!guardians.isEmpty()) spawnGuardians(guardians);
     }
 
-    /** F237: mean horizontal distance of the living blue units to the arena centre at the end (-1 = none alive). */
+    /**
+     * F242, simulation only. Tag {@code guardians:<entityId>:<n>}: after placing, n mobs of that id (as the game spawns
+     * them: MobSpawnType.COMMAND, own gear) on free spots in a ring of 2 around the structure's real centre; they join
+     * RED the same way adoptConverted adopts a stray hostile. Keys: {@code struct:guardians} (how many spawned),
+     * {@code struct:guardiansErr:<id>} when the id is not registered. struct:mobs above is measured BEFORE them.
+     */
+    private static void spawnGuardians(String spec) {
+        int cut = spec.lastIndexOf(':');
+        int n;
+        try {
+            n = cut < 0 ? 0 : Integer.parseInt(spec.substring(cut + 1));
+        } catch (NumberFormatException e) {
+            n = 0;
+        }
+        String id = cut < 0 ? spec : spec.substring(0, cut);
+        ResourceLocation rl = ResourceLocation.tryParse(id.contains(":") ? id : "minecraft:" + id);
+        java.util.Optional<EntityType<?>> type = rl == null ? java.util.Optional.empty() : BuiltInRegistries.ENTITY_TYPE.getOptional(rl);
+        if (type.isEmpty() || n <= 0) {
+            net.hfstack.rallyguard.debug.sim.SimExtras.put("struct:guardiansErr:" + id.replaceAll("[^A-Za-z0-9_.:-]", ""), 1.0D);
+            String note = scenario.id() + ": guardians " + spec + " no valido";
+            if (!NOTES.contains(note)) NOTES.add(note);
+            return;
+        }
+        int made = 0;
+        for (int i = 0; i < n; i++) {
+            double a = 2 * Math.PI * i / n;
+            int x = arena.structX + (int) Math.round(2 * Math.cos(a)), z = arena.structZ + (int) Math.round(2 * Math.sin(a));
+            BlockPos at = arena.freeSpot(x, z);
+            if (at == null) at = new BlockPos(x, arena.standY(x, z), z);
+            Entity e = type.get().spawn(level, at, MobSpawnType.COMMAND);
+            if (!(e instanceof Mob m)) {
+                if (e != null) e.discard();
+                continue;
+            }
+            if (m instanceof Zombie zombie) zombie.setBaby(false);
+            m.setPersistenceRequired();
+            UNITS.get(1).add(m); // not SimAiLod-tracked: SimAiLod.begin runs after this and resets (as adoptConverted)
+            SimProbe.SIDE.put(m.getUUID(), 1);
+            SimProbe.count(m, "guardian");
+            made++;
+        }
+        net.hfstack.rallyguard.debug.sim.SimExtras.put("struct:guardians", made);
+    }
+
+    /** F237: mean horizontal distance of the living blue units to the structure's real centre (F242) at the end (-1 = none alive). */
     private static void structEnd() {
         double sum = 0;
         int n = 0;
         for (LivingEntity e : UNITS.get(0)) {
             if (!e.isAlive()) continue;
-            sum += Math.hypot(e.getX() - (arena.cx + 0.5), e.getZ() - (arena.cz + 0.5));
+            sum += Math.hypot(e.getX() - (arena.structX + 0.5), e.getZ() - (arena.structZ + 0.5)); // F242: real centre
             n++;
         }
         net.hfstack.rallyguard.debug.sim.SimExtras.put("struct:blueDist", n == 0 ? -1 : Math.round(10.0D * sum / n) / 10.0D);
@@ -1756,7 +1809,8 @@ public final class SimRunner {
         net.hfstack.rallyguard.debug.sim.SimExtras.attributesCheck(guardsOf(0)); // E3B S: no stat ever changes
         if (vip != null) escortReport();
         if (arena != null && arena.refugeDoor != null) refugeHouseEnd(); // F50
-        if (arena != null && scenario != null && (scenario.tags().contains("struct") || !scenario.tag("place").isEmpty())) structEnd(); // F237
+        if (arena != null && scenario != null && (scenario.tags().contains("struct") || !scenario.tag("place").isEmpty()
+                || !scenario.tag("placeTpl").isEmpty() || !scenario.tag("guardians").isEmpty())) structEnd(); // F237/F242
         redWaveEnd(); // F99
         net.hfstack.rallyguard.debug.sim.SimExtras.refugeEnd(UNITS.get(0), UNITS.get(1)); // F5
         net.hfstack.rallyguard.debug.sim.SimCombatStats.mountsEnd(MOUNTS); // F2 (2026-11-11): cavalry diagnosis

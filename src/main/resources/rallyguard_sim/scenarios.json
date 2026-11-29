@@ -6967,6 +6967,24 @@
    ],
    "seeds": 30,
    "minutes": 2
+  },
+  "t263-dung": {
+   "scenarios": [
+    "t263-dung-iaf",
+    "t263-dung-ac",
+    "t263-dung-nada"
+   ],
+   "seeds": 3,
+   "minutes": 3
+  },
+  "t264-ignis-hoy": {
+   "scenarios": [
+    "t264-ignis-a8",
+    "t264-ignis-s4a4",
+    "t264-ignis-s4a4-nosync"
+   ],
+   "seeds": 30,
+   "minutes": 4
   }
  },
  "checks": [
@@ -110443,6 +110461,178 @@
    },
    "red": {
     "kind": "ravager",
+    "count": 1,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t263-dung-iaf",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "place:iceandfire:graveyard",
+    "guardians:iceandfire:ghost:6"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "minutes": 3,
+   "note": "F242: mazmorra con guardianes (place:iceandfire:graveyard, guardians:iceandfire:ghost:6)"
+  },
+  {
+   "id": "t263-dung-ac",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "placeTpl:alexscaves:underground_cabin_3",
+    "guardians:minecraft:zombie:6"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "minutes": 3,
+   "note": "F242: mazmorra con guardianes (placeTpl:alexscaves:underground_cabin_3, guardians:minecraft:zombie:6)"
+  },
+  {
+   "id": "t263-dung-nada",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "struct",
+    "guardians:minecraft:zombie:6"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "minutes": 3,
+   "note": "F242: mazmorra con guardianes (struct, guardians:minecraft:zombie:6)"
+  },
+  {
+   "id": "t264-ignis-a8",
+   "terrain": "flat",
+   "distance": 36,
+   "position": "front",
+   "minutes": 4,
+   "tags": [
+    "torneo",
+    "threat:cataclysm:ignis",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "tier:netherite+"
+   ],
+   "note": "F243: copia de t88-ignis (control)",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "kind": "cataclysm:ignis",
+    "count": 1,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t264-ignis-s4a4",
+   "terrain": "flat",
+   "distance": 36,
+   "position": "front",
+   "minutes": 4,
+   "tags": [
+    "torneo",
+    "threat:cataclysm:ignis",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "tier:netherite+"
+   ],
+   "note": "F243: copia de t88-ignis, role = mix:shield=4,archer=4",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "cataclysm:ignis",
+    "count": 1,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t264-ignis-s4a4-nosync",
+   "terrain": "flat",
+   "distance": 36,
+   "position": "front",
+   "minutes": 4,
+   "tags": [
+    "torneo",
+    "threat:cataclysm:ignis",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "tier:netherite+",
+    "off:meleeSync"
+   ],
+   "note": "F243: copia de t88-ignis, role = mix:shield=4,archer=4, tags = ['off:meleeSync']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "cataclysm:ignis",
     "count": 1,
     "role": "native",
     "rank": 0,
