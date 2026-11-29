@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (29)
+## Vivas (28)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -55,14 +55,12 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F239]] | O3 | veredicto | 2026-11-29 | La salida de cuatro con más rojo: ¿desde cuánto retirarse es la jugada? |
 | [[F241]] | O3 | hecho | 2026-11-29 | La salida de cuatro con rojo grande: 32 / 48 saqueadores y un devastador |
 | [[F244]] |  | veredicto | 2026-11-29 | Arsenal, prueba de capacidad: ¿usa un guardia un arma de Ice and Fire y se activa su efecto? |
-| [[F245]] |  | lanzada | 2026-11-29 | Mazmorras, capacidad 3: un rojo que pegue |
 | [[F246]] |  | pendiente | 2026-11-29 | Arsenal, capacidad 2: ¿se activa el efecto del dragonacero contra un blanco que aguanta golpes? |
 
-## Cerradas recientes (20 de 228; todas en las notas de objetivo)
+## Cerradas recientes (20 de 229; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F219]] | O4 | NEUTRO |
 | [[F220]] | O8 | CUMPLE A 800 |
 | [[F221]] | O7 | SE DILUYE |
 | [[F222]] | O7 | VERDE |
@@ -82,6 +80,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F240]] | O5 | 10 BASTAN |
 | [[F242]] |  | A MEDIAS |
 | [[F243]] | O6 | (en [[Turnos 2026-11-29]]) Veredictos nuevos: |
+| [[F245]] |  | SE PUEDE |
 
 ## Objetivos
 
