@@ -7118,6 +7118,28 @@
    ],
    "seeds": 30,
    "minutes": 3
+  },
+  "t277-sg-fuego": {
+   "scenarios": [
+    "t277-a4b8-on",
+    "t277-a4b8-off",
+    "t277-m4c8-on",
+    "t277-m4c8-off"
+   ],
+   "seeds": 30,
+   "minutes": 3
+  },
+  "t278-sesgo-mixto": {
+   "scenarios": [
+    "t278-8-gv-gv",
+    "t278-8-sync-gv",
+    "t278-8-gv-sync",
+    "t278-32-gv-gv",
+    "t278-32-sync-gv",
+    "t278-32-gv-sync"
+   ],
+   "seeds": 30,
+   "minutes": 3
   }
  },
  "checks": [
@@ -111887,6 +111909,274 @@
    },
    "minutes": 3,
    "note": "F256: Shield Grid, 4 arcos contra 8 pillager con Pax a 40 (sg:probe)"
+  },
+  {
+   "id": "t277-a4b8-on",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "shieldgrid:diamond"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "kind": "blaze",
+    "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "minutes": 3,
+   "note": "F259: Shield Grid, 4 archer contra 8 blaze a 30 (shieldgrid:diamond)"
+  },
+  {
+   "id": "t277-a4b8-off",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "sg:probe"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "kind": "blaze",
+    "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "minutes": 3,
+   "note": "F259: Shield Grid, 4 archer contra 8 blaze a 30 (sg:probe)"
+  },
+  {
+   "id": "t277-m4c8-on",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "shieldgrid:diamond",
+    "gv:creepers"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "kind": "creeper",
+    "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "minutes": 3,
+   "note": "F259: Shield Grid, 4 melee contra 8 creeper a 20 (shieldgrid:diamond, gv:creepers)"
+  },
+  {
+   "id": "t277-m4c8-off",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "sg:probe",
+    "gv:creepers"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "kind": "creeper",
+    "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "minutes": 3,
+   "note": "F259: Shield Grid, 4 melee contra 8 creeper a 20 (sg:probe, gv:creepers)"
+  },
+  {
+   "id": "t278-8-gv-gv",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "norally:red",
+    "off:lowRetreat",
+    "norally",
+    "norally:fight"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 8
+   },
+   "minutes": 3,
+   "note": "F260: copia de t189-gv8-nr, tags = ['norally', 'norally:fight'], role = mixed, blue = 8, red = 8"
+  },
+  {
+   "id": "t278-8-sync-gv",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "norally:red",
+    "off:lowRetreat",
+    "melee:sync"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 8
+   },
+   "minutes": 3,
+   "note": "F260: copia de t217-cac-sync, role = mixed, blue = 8, red = 8"
+  },
+  {
+   "id": "t278-8-gv-sync",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "norally",
+    "norally:fight"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 8
+   },
+   "minutes": 3,
+   "note": "F260: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'norally', 'norally:fight'], role = mixed, blue = 8, red = 8"
+  },
+  {
+   "id": "t278-32-gv-gv",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "norally:red",
+    "off:lowRetreat",
+    "norally",
+    "norally:fight"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 32,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 32
+   },
+   "minutes": 3,
+   "note": "F260: copia de t189-gv8-nr, tags = ['norally', 'norally:fight'], role = mixed, blue = 32, red = 32"
+  },
+  {
+   "id": "t278-32-sync-gv",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "norally:red",
+    "off:lowRetreat",
+    "melee:sync"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 32,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 32
+   },
+   "minutes": 3,
+   "note": "F260: copia de t217-cac-sync, role = mixed, blue = 32, red = 32"
+  },
+  {
+   "id": "t278-32-gv-sync",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "norally",
+    "norally:fight"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 32,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 32
+   },
+   "minutes": 3,
+   "note": "F260: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'norally', 'norally:fight'], role = mixed, blue = 32, red = 32"
   }
  ]
 }

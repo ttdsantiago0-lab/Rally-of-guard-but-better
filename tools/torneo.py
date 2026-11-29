@@ -5067,6 +5067,45 @@ def gen_sg274(seeds=30, seeds_creeper=8):
     replace_round(d, 't274-', new, presets); save(d)
     print(','.join(presets))
 
+def gen_sg277(seeds=30):
+    """F259 (O11 propuesto): Shield Grid, fila 4: fuego de blazes y explosiones de creeper. Copia de gen_sg276
+    cambiando solo rojo y azul: a4b8 = 4 arcos (rango 1) contra 8 blaze a 30; m4c8 = 4 melee (rango 1) contra
+    8 creeper a 20 con gv:creepers. -on shieldgrid:diamond / -off sg:probe, n = 30, preset t277-sg-fuego. Llano,
+    3 min, off:morale, nostuck. Seed 27900 (semillas pareadas), mods=shieldgrid."""
+    d = load()
+    rows = (('a4b8-on', 'blaze', 8, 'archer', 30, ['shieldgrid:diamond']),
+            ('a4b8-off', 'blaze', 8, 'archer', 30, ['sg:probe']),
+            ('m4c8-on', 'creeper', 8, 'melee', 20, ['shieldgrid:diamond', 'gv:creepers']),
+            ('m4c8-off', 'creeper', 8, 'melee', 20, ['sg:probe', 'gv:creepers']))
+    new, presets = [], {}
+    for arm, red, k, role, dist, extra in rows:
+        sid = f't277-{arm}'
+        new.append({'id': sid, 'terrain': 'flat', 'distance': dist, 'position': 'front',
+                    'tags': ['off:morale', 'nostuck'] + extra,
+                    'blue': {'kind': 'guard', 'count': 4, 'role': role, 'rank': 1},
+                    'red': red_side(red, k), 'minutes': 3,
+                    'note': f'F259: Shield Grid, 4 {role} contra {k} {red} a {dist} (' + ', '.join(extra) + ')'})
+        presets.setdefault('t277-sg-fuego', {'scenarios': [], 'seeds': seeds, 'minutes': 3})['scenarios'].append(sid)
+    replace_round(d, 't277-', new, presets); save(d)
+    print(','.join(presets))
+
+def gen_sesgomixto278(seeds=30):
+    """F260 (O7): Rally contra GV sin sesgo, con arcos. Copia de gen_sesgo227 / gen_sesgoescala253 (mismas bases y
+    etiquetas) con role = mixed (el rojo lo hereda del azul: SimScenario.side copia los campos que faltan) y
+    blue = red = N, N = 8 y 32. Un preset t278-sesgo-mixto, n = 30, minutes 3, sin mods, seed 28000."""
+    d = load()
+    nf = ['norally', 'norally:fight']
+    rows = []
+    for n in (8, 32):
+        rows += [(f't278-{n}-gv-gv', 't189-gv8-nr', {'tags': nf, 'role': 'mixed', 'blue': n, 'red': n}),
+                 (f't278-{n}-sync-gv', 't217-cac-sync', {'role': 'mixed', 'blue': n, 'red': n}),
+                 (f't278-{n}-gv-sync', 't169-gvg-espejo-8',
+                  {'tags': ['off:lowRetreat', 'melee:sync'] + nf, 'role': 'mixed', 'blue': n, 'red': n})]
+    presets = _copies(d, tuple(rows), 't278-', 'F260', lambda sid: 't278-sesgo-mixto', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    save(d); print(','.join(presets))
+
 def gen_sg276(seeds=30):
     """F256 (O11 propuesto): Shield Grid, fila 3: balas de Pax. Copia de gen_sg274 cambiando solo el rojo: pillager
     con redHand:scguns:pax (como _gun). Azul arcos (rango 1, kit de siempre) a 40 bloques: a4p16 = 4 arcos contra
@@ -5300,6 +5339,10 @@ if __name__ == '__main__':
         gen_arma265()
     if cmd == 'gen-sg269':
         gen_sg269()
+    if cmd == 'gen-sg277':
+        gen_sg277()
+    if cmd == 'gen-sesgomixto278':
+        gen_sesgomixto278()
     if cmd == 'gen-sg276':
         gen_sg276()
     if cmd == 'gen-sg274':
