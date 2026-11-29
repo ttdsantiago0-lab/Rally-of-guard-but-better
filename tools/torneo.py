@@ -4980,6 +4980,30 @@ def gen_dung266(seeds=5):
     replace_round(d, 't266-', new, presets); save(d)
     print(','.join(presets))
 
+def gen_dung268(seeds=30):
+    """F247 (O12 propuesto): mazmorras, 1.a limpieza: ¿paga la capa de grupo dentro de la cabaña? Copia de
+    gen_dung266 con solo las filas ac-v8 (placeTpl:alexscaves:underground_cabin_3 + 8 vindicadores) y nada-v8
+    (struct, sin estructura, + 8 vindicadores), cada una con y sin capa de grupo (-solo = + off:group). Mismo azul
+    8 = 4 escudos + 4 arcos rango 1, llano, distance 20, 3 min, off:morale, nostuck. Un preset t268-dung-grupo,
+    n = 30, con mods (lista explícita), seed 26800 pareada. Sin Java."""
+    d = load()
+    base = (('ac-v8', ['placeTpl:alexscaves:underground_cabin_3', 'guardians:minecraft:vindicator:8']),
+            ('nada-v8', ['struct', 'guardians:minecraft:vindicator:8']))
+    arms = []
+    for arm, extra in base:
+        arms += [(arm, extra), (arm + '-solo', extra + ['off:group'])]
+    new, presets = [], {}
+    for arm, extra in arms:
+        sid = f't268-dung-{arm}'
+        new.append({'id': sid, 'terrain': 'flat', 'distance': 20, 'position': 'front',
+                    'tags': ['off:morale', 'nostuck'] + extra,
+                    'blue': {'kind': 'guard', 'count': 8, 'role': 'mix:shield=4,archer=4', 'rank': 1},
+                    'red': {'kind': 'guard', 'count': 0}, 'minutes': 3,
+                    'note': 'F247: mazmorra con/sin capa de grupo (' + ', '.join(extra) + ')'})
+        presets.setdefault('t268-dung-grupo', {'scenarios': [], 'seeds': seeds, 'minutes': 3})['scenarios'].append(sid)
+    replace_round(d, 't268-', new, presets); save(d)
+    print(','.join(presets))
+
 def gen_ignishoy264(seeds=30):
     """F243 (O6): ¿se mantiene la cifra de O6 con los valores por defecto de hoy, y qué da un mixto? Copias exactas de
     t88-ignis (8 arcos netherita+, control de O6): a8 = sin cambios, s4a4 = rol mix:shield=4,archer=4, s4a4-nosync =
@@ -5117,6 +5141,8 @@ if __name__ == '__main__':
         gen_arma267()
     if cmd == 'gen-arma265':
         gen_arma265()
+    if cmd == 'gen-dung268':
+        gen_dung268()
     if cmd == 'gen-dung266':
         gen_dung266()
     if cmd == 'gen-dung263':

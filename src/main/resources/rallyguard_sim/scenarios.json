@@ -7013,6 +7013,16 @@
    ],
    "seeds": 8,
    "minutes": 3
+  },
+  "t268-dung-grupo": {
+   "scenarios": [
+    "t268-dung-ac-v8",
+    "t268-dung-ac-v8-solo",
+    "t268-dung-nada-v8",
+    "t268-dung-nada-v8-solo"
+   ],
+   "seeds": 30,
+   "minutes": 3
   }
  },
  "checks": [
@@ -110900,6 +110910,104 @@
    },
    "minutes": 3,
    "note": "F246: arsenal, 8 espadas vs 4 devastadores (blueHand:iceandfire:dragonsteel_ice_sword)"
+  },
+  {
+   "id": "t268-dung-ac-v8",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "placeTpl:alexscaves:underground_cabin_3",
+    "guardians:minecraft:vindicator:8"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "minutes": 3,
+   "note": "F247: mazmorra con/sin capa de grupo (placeTpl:alexscaves:underground_cabin_3, guardians:minecraft:vindicator:8)"
+  },
+  {
+   "id": "t268-dung-ac-v8-solo",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "placeTpl:alexscaves:underground_cabin_3",
+    "guardians:minecraft:vindicator:8",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "minutes": 3,
+   "note": "F247: mazmorra con/sin capa de grupo (placeTpl:alexscaves:underground_cabin_3, guardians:minecraft:vindicator:8, off:group)"
+  },
+  {
+   "id": "t268-dung-nada-v8",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "struct",
+    "guardians:minecraft:vindicator:8"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "minutes": 3,
+   "note": "F247: mazmorra con/sin capa de grupo (struct, guardians:minecraft:vindicator:8)"
+  },
+  {
+   "id": "t268-dung-nada-v8-solo",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "struct",
+    "guardians:minecraft:vindicator:8",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "minutes": 3,
+   "note": "F247: mazmorra con/sin capa de grupo (struct, guardians:minecraft:vindicator:8, off:group)"
   }
  ]
 }
