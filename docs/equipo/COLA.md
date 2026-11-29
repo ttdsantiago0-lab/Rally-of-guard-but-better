@@ -61,8 +61,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F253]] | O9 | lanzado | 2026-11-29 | Alex's Caves con el suelo vacío: ¿dónde se rompe, 700 u 800? |
 | [[F255]] | O8 | lanzada | 2026-11-29 | Escala: 2.º lote de 900 y 1000 con n = 30 |
 | [[F256]] |  | pendiente | 2026-11-29 | Shield Grid, fila 3: ¿para las balas de los Pax? |
-| [[F257]] |  | pendiente | 2026-11-29 | Regresión tras 5 commits de Java solo-sim (sin Java, sin generador) |
-| [[F258]] | O5 | pendiente | 2026-11-29 | Jefes: 2.º lote de "10 escudos bastan" contra Tremorzilla (sin Java) |
+| [[F257]] |  | lanzada | 2026-11-29 | Regresión tras 5 commits de Java solo-sim (sin Java, sin generador) |
+| [[F258]] | O5 | lanzada | 2026-11-29 | Jefes: 2.º lote de "10 escudos bastan" contra Tremorzilla (sin Java) |
 
 ## Cerradas recientes (20 de 234; todas en las notas de objetivo)
 
