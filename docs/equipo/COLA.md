@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (33)
+## Vivas (32)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -50,7 +50,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F155]] | O7 | hecho | 2026-11-24 | Guardias contra guardias: ¿pierde Rally por su capa de grupo o por lo individual? |
 | [[F165]] | O6 | descartada | 2026-11-24 | Jefes: `spread7` con netherita contra Tremorzilla, ¿el daño se vuelve victoria? |
 | [[F234]] | O3 | pendiente | 2026-11-29 | La salida de cuatro con herido y caído: utilitaria contra moralista |
-| [[F236]] | O8 | lanzado | 2026-11-29 | Escala: reintento de 900 y 1000 con `maxSide` y 800 de referencia en el mismo lote |
+| [[F236]] | O8 | cerrado | 2026-11-29 | Escala: reintento de 900 y 1000 con `maxSide` y 800 de referencia en el mismo lote |
 | [[F237]] |  | veredicto | 2026-11-29 | Mazmorras, prueba de capacidad: ¿puede la sim colocar una estructura de mod y pelear dentro? |
 | [[F239]] | O3 | veredicto | 2026-11-29 | La salida de cuatro con más rojo: ¿desde cuánto retirarse es la jugada? |
 | [[F241]] | O3 | hecho | 2026-11-29 | La salida de cuatro con rojo grande: 32 / 48 saqueadores y un devastador |
@@ -58,15 +58,13 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F246]] |  | veredicto | 2026-11-29 | Arsenal, capacidad 2: ¿se activa el efecto del dragonacero contra un blanco que aguanta golpes? |
 | [[F247]] |  | hecho | 2026-11-29 | Mazmorras, 1.ª limpieza: ¿paga la capa de grupo dentro de la cabaña? |
 | [[F248]] |  | hecha | 2026-11-29 | Shield Grid, capacidad 0: ¿cómo se monta y qué para un escudo de energía? |
-| [[F251]] |  | lanzada | 2026-11-29 | Mazmorras con un rojo que aguanta: cabaña + 16 vindicadores, con y sin capa de grupo |
 | [[F253]] | O9 | lanzado | 2026-11-29 | Alex's Caves con el suelo vacío: ¿dónde se rompe, 700 u 800? |
 | [[F254]] |  | pendiente | 2026-11-29 | Shield Grid, fila 2: pelea larga con pocos arcos |
 
-## Cerradas recientes (20 de 232; todas en las notas de objetivo)
+## Cerradas recientes (20 de 233; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F223]] | O7 | ARCOS PINTAN |
 | [[F224]] | O5 | APROVECHA |
 | [[F225]] | O7 | NEUTRO |
 | [[F226]] | O7 | (en [[Turnos 2026-11-28]]) turno 28, [[F221]], [[F226]], `gh run list`. Sin pausa; ningún issue `decision-david`. Veredicto nuevo: [[F226]] NADA |
@@ -81,10 +79,11 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F238]] | O5 | CURVA |
 | [[F240]] | O5 | 10 BASTAN |
 | [[F242]] |  | A MEDIAS |
-| [[F243]] | O6 | (en [[Turnos 2026-11-29]]) Veredictos nuevos: |
+| [[F243]] | O6 | SE MANTIENE |
 | [[F245]] |  | SE PUEDE |
 | [[F249]] |  | (en [[Turnos 2026-11-29]]) Veredictos nuevos: |
 | [[F250]] | O7 | SOLO TIEMPO |
+| [[F251]] |  | NEUTRO |
 | [[F252]] |  | SIN DISCRIMINACIÓN OTRA VEZ |
 
 ## Objetivos

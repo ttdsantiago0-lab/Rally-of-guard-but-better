@@ -1105,3 +1105,15 @@ Para medir si prende / congela hacen falta blancos que sobrevivan al golpe (pend
 - 8 guardias (4 escudos + 4 arcos) contra 8 vindicadores: con la capa de grupo la pelea dura ~0,8 s menos (−11 %,
   z −6,5 unido; pasa en los dos lotes). Vivos +0,40 ± 0,13 de 8 unido (z 3,0), pero en el 2.º lote solo z 2,05: la
   ventaja en bajas es probable, no confirmada. Ambos brazos ganan el 100 %.
+
+## Ignis: solo arcos, nada de escudos (F243, t264, n = 30 pareadas ×3, 1 semilla; solo sim)
+
+- 8 arqueros en netherita+ contra Ignis siguen igual con los valores de hoy: 100 % victoria, 6,77 de 8 vivos (O6).
+- Cambiar 4 arcos por 4 escudos cuesta 2,7 guardias (4,07 de 8, z −10,6): los escudos mueren casi todos por el
+  golpe de llamas. `meleeSync` mata a Ignis 19 s antes (z −4,3) pero no salva vivos (z 1,8).
+
+## Escala: cuántos guardias aguanta el servidor sin mods (F236, t257, n = 15 pareadas ×3, 1 semilla; solo sim)
+
+- 900 guardias (450 v 450) cumplen: servidor p99 43,7 ms, 0,32 % de ticks > 50. 1000 queda en el borde: p99 49,6 de
+  media, pero solo 9 de 15 peleas cumplen. Cada 100 guardias más cuestan ≈ 6-7 ms de p99 del servidor; Rally solo
+  ≈ 0,8 ms de eso.
