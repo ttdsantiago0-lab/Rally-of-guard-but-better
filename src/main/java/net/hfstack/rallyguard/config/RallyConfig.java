@@ -19,6 +19,8 @@ public final class RallyConfig {
 
     // Ranged fire (E1-G)
     public static final ModConfigSpec.BooleanValue FINITE_ARROWS;
+    /** F232 (O7): staggered melee blows (combat/MeleeWindows + mixin/sim/GuardMeleeSyncMixin). */
+    public static final ModConfigSpec.BooleanValue MELEE_SYNC;
     public static final ModConfigSpec.IntValue BOW_MAX, BOW_OPTIMAL, BOW_MIN;
     public static final ModConfigSpec.IntValue CROSSBOW_MAX, CROSSBOW_OPTIMAL, CROSSBOW_MIN;
     public static final ModConfigSpec.IntValue GUN_MAX, GUN_OPTIMAL, GUN_MIN;
@@ -153,6 +155,12 @@ public final class RallyConfig {
                 .defineInRange("rangeRankCap", 0.75D, 0.0D, 2.0D);
         SPREAD_RANK_FLOOR = b.comment("E3B R7: tightest spread rank can give, as a factor (0.3 = never below 30 % of the recruit's)")
                 .defineInRange("spreadRankFloor", 0.3D, 0.05D, 1.0D);
+        b.pop();
+
+        b.comment("Melee combat (F232)").push("combat");
+        MELEE_SYNC = b.comment("The owned guard waits up to half a second instead of striking a target that has just been hit",
+                        "(the blow would be wasted on its invulnerability window). Off = Guard Villagers' plain melee")
+                .define("meleeSync", true);
         b.pop();
 
         b.comment("Field manual: what the doctrine tournament PROVED works (docs/MANUAL_DE_CAMPO.md). Each switch off = the old behaviour")

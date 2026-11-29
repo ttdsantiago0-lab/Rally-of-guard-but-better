@@ -4838,8 +4838,51 @@ def gen_sesgoescala253(seeds=30):
         p['minutes'] = 3
     save(d); print(','.join(presets))
 
+def gen_syncdefecto254(seeds=30):
+    """F232 (O7): golpes escalonados por defecto ([combat] meleeSync = true). Fila 8 v 8 de F196 (t189-gv8-nr, Rally
+    contra GV sin Rally) con tres brazos: defecto (sin etiqueta = la clave), etiqueta (melee:sync), apagado
+    (off:meleeSync). Un preset t254-sync-defecto, n = 30, sin mods, seed 25400."""
+    d = load()
+    rows = (('t254-defecto', 't189-gv8-nr', {}), ('t254-etiqueta', 't189-gv8-nr', {'tags': ['melee:sync']}),
+            ('t254-apagado', 't189-gv8-nr', {'tags': ['off:meleeSync']}))
+    presets = _copies(d, rows, 't254-', 'F232', lambda sid: 't254-sync-defecto', seeds)
+    save(d); print(','.join(presets))
+
+def gen_salida255(seeds=30):
+    """F233 (O3): la salida de cuatro. Base t92-vindicadores80-pelear (casa con puerta de F54) con azul = 2 escudos +
+    2 arcos (hierro, rango 1), rojo = 8 saqueadores de vainilla (minecraft:pillager, ballesta), refuge:40 en vez de
+    refuge:16, off:morale. Brazos: pelear; retirar (RETIRARSE desde 0 + retreat:flee como F54); retirar-solo (+ off:group);
+    retirar-tarde (instructionAt:6). Un preset t255-salida-cuatro, n = 30, sin mods, seed 25500."""
+    d = load()
+    by = {s['id']: s for s in d['scenarios']}
+    base = by['t92-vindicadores80-pelear']
+    flee = ['instruction:RETIRARSE', 'instructionAt:0', 'retreat:flee']
+    late = ['instruction:RETIRARSE', 'instructionAt:6', 'retreat:flee']
+    arms = (('pelear', []), ('retirar', flee), ('retirar-solo', flee + ['off:group']), ('retirar-tarde', late))
+    new, presets = [], {}
+    for arm, extra in arms:
+        sc = json.loads(json.dumps(base))
+        sc['id'] = f't255-{arm}'
+        tags = ['refuge:40' if t == 'refuge:16' else 'threat:minecraft:pillager' if t == 'threat:vindicator' else t
+                for t in sc['tags']]
+        if 'off:morale' not in tags:
+            tags.append('off:morale')
+        sc['tags'] = tags + extra
+        sc['blue'].update({'count': 4, 'role': 'mix:shield=2,archer=2'})
+        sc['red'].update({'kind': 'minecraft:pillager', 'count': 8})
+        sc['note'] = f'F233: copia de {base["id"]} con azul 2 escudos + 2 arcos, rojo 8 minecraft:pillager, refuge:40' \
+            + (', ' + ', '.join(extra) if extra else '')
+        new.append(sc)
+        presets.setdefault('t255-salida-cuatro', {'scenarios': [], 'seeds': seeds, 'minutes': sc['minutes']})['scenarios'].append(sc['id'])
+    replace_round(d, 't255-', new, presets); save(d)
+    print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
+    if cmd == 'gen-syncdefecto254':
+        gen_syncdefecto254()
+    if cmd == 'gen-salida255':
+        gen_salida255()
     if cmd == 'gen-sesgoescala253':
         gen_sesgoescala253()
     if cmd == 'gen-duelosync252':

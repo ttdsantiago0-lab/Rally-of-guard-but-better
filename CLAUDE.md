@@ -42,7 +42,7 @@ the "don't break these things" summary.
   `mixin/GuardHeroOfTheVillageMixin` (Hero of the Village no longer shields anyone
   from owned guards); `mixin/sim/MobAiLodMixin` (F127, SIMULATION ONLY: skips
   `Mob#serverAiStep` for sim mobs under tag `lod:ai:N:D`; off everywhere else);
-  `mixin/sim/GuardMeleeSyncMixin` (F193, SIMULATION ONLY: owned guard holds a melee blow while the target is in i-frames, tag `melee:sync`).
+  `mixin/sim/GuardMeleeSyncMixin` (F193/F232, IN PLAY by default since F232, key `[combat] meleeSync`: owned guard holds a melee blow while the target is in i-frames; `require = 0`; sim tags `melee:sync` / `off:meleeSync` force it).
 - Only delete files after explicit permission in-session; this repo has no
   standing blanket delete permission.
 
