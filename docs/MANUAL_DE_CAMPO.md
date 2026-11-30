@@ -1191,6 +1191,10 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   forjas de Cataclysm (empuje) matan 0,8 s antes, reciben ~25 puntos menos de daño y salvan 1,2-1,3 guardias de 8; el
   garrote primitivo (aturdir) pasa de perder el 80 % a ganar siempre con 7,7 vivos de 8. La daga desolada pierde igual
   con o sin ella (blanco demasiado duro para medirla).
+- La capa de grupo (blanco compartido + esperar los i-frames) sigue mandando con estas armas (F281, t306, n = 30
+  pareadas, 1 semilla): con la forja contra 4 ravagers, sin grupo se pierde casi siempre (0-27 %) y con grupo se gana
+  97-100 %; con el empuje vale todavía más (+1,1 vivos de 8). Con el garrote aturdidor contra 8 ravagers el grupo
+  suma +0,8 vivos (no significativo). No hace falta cambiar la doctrina según el arma.
 
 ## En la retirada ordenada, el que se salió del camino vuelve a su puesto (F269, t289, n = 30 pareadas, 2.ª semilla; en el juego)
 

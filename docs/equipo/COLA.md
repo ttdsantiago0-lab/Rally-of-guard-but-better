@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (36)
+## Vivas (35)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -63,13 +63,11 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F264]] | O8 | veredicto | 2026-11-29 | Escala: freno de IA solo lejos del observador (`lod:ai:2:D`, D > 0) a 1000 |
 | [[F273]] |  | descartada | 2026-11-30 | Shield Grid, capacidad 1: ¿el escudo de energía para flechas y deja salir las nuestras? |
 | [[F279]] | O7 | lanzada | 2026-11-30 | Responsividad: cifra vigente de las tres órdenes con los defectos de hoy |
-| [[F281]] |  | lanzada | 2026-11-30 | Arsenal: ¿el empuje y el aturdir cambian lo que vale la capa de grupo? |
 
-## Cerradas recientes (20 de 256; todas en las notas de objetivo)
+## Cerradas recientes (20 de 257; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F257]] |  | VERDE |
 | [[F258]] | O5 | CONFIRMA |
 | [[F259]] |  | NO PARA |
 | [[F260]] | O7 | MIXTO SIN SESGO |
@@ -89,6 +87,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F277]] | O7 | POR DEFECTO |
 | [[F278]] | O7 | SIRVE A ESCALA |
 | [[F280]] |  | DESPIERTA 3 DE 4 |
+| [[F281]] |  | CAMBIA LA TÁCTICA |
 
 ## Objetivos
 
