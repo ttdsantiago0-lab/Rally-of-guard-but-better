@@ -1189,3 +1189,12 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
 - Ahora (clave `[command] retreatRepath` = true), el guardia sin blanco que quedó a más de 2 bloques de su puesto vuelve
   a caminar hacia él: dentro 77–82 %; contra vindicadores sobreviven 3,27 de 4 frente a 1,93, con un tercio del daño.
   Confirmado con dos semillas (F266, F269) y la regresión en verde. Se apaga con la clave.
+
+## Al re-dar una orden de formación, el que ya esperaba puesto no pierde su turno (F268, t288, n = 30 pareadas, 2.ª semilla; en el juego)
+
+- Sin esto, cada nueva orden mandaba al final de la cola al guardia que ya esperaba puesto y le reiniciaba la espera:
+  al FLANQUEAR, un tercio de los guardias seguía sin puesto a los 10 s y se perdían 1 de cada 4 (64) o casi la mitad
+  (100) de las peleas.
+- Ahora (clave `[command] slotKeepTurn` = true) conserva turno y espera; solo cambia el destino: 0 % sin puesto,
+  victoria 100 % (64) y 93 % (100), 6 pp más de guardias vivos, sin coste de tick. Confirmado con dos semillas
+  (F265, F268) y la regresión en verde. Se apaga con la clave.

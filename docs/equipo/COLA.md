@@ -87,7 +87,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F263]] | O10 | NO ERA LOS DATOS |
 | [[F266]] | O3 | (en [[Turnos 2026-11-29]]) [[F234]] sigue esperando (si F266 da NO, O3 queda estancado y va a la lista de David). |
 | [[F267]] | O8 | NO · PAGA PERO PARTE LA CADENCIA |
-| [[F268]] | O7 | (en [[Turnos 2026-11-30]]) Leí el lote t289 (181 corridas, commit d08370e6) y la regresión compartida con F268 (reg-* del mismo commit). Veredicto |
+| [[F268]] | O7 | (en [[Turnos 2026-11-30]]) POR DEFECTO |
 | [[F269]] | O3 | (en [[Turnos 2026-11-30]]) Veredictos nuevos. |
 | [[F270]] |  | EFECTO SALTA en fuego · hielo A MEDIAS (contador ciego) |
 

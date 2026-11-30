@@ -264,6 +264,7 @@ public final class RallyConfig {
                 .defineInRange("largeArmySize", 100, 2, 100000);
         ROUT_FLEE_SHARE = b.comment("Share of a routed unit that flees (the rest break ranks)")
                 .defineInRange("routFleeShare", 0.35D, 0.0D, 1.0D);
+        // F268 (round t288, n = 30 paired, seed 28800, regression green): FLANK guards with no slot at 10 s 33/31 % -> 0 %.
         SLOT_KEEP_TURN = b.comment("F268: a guard already waiting for a formation slot that gets a new destination keeps its turn",
                         "and its wait; only the destination changes (off = re-queued at the back with a fresh wait)")
                 .define("slotKeepTurn", true);
