@@ -1,0 +1,192 @@
+{
+  "batch": "20261130-060016-t298-bowwalk-juego-retirarse",
+  "preset": "t298-bowwalk-juego-retirarse",
+  "tickrate": "sprint",
+  "runs": 91,
+  "scenarios": {
+    "t298-retirarse-b100-base": {
+      "n": 30,
+      "blueWin": {
+        "mean": 1.0,
+        "se": 0.0
+      },
+      "redWin": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "blueSurvivors": {
+        "mean": 44.67,
+        "se": 0.88
+      },
+      "redSurvivors": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "blueCasualties": {
+        "mean": 55.33,
+        "se": 0.88
+      },
+      "seconds": {
+        "mean": 58.81,
+        "se": 2.06
+      },
+      "blueDamage": {
+        "mean": 10858.03,
+        "se": 7.44
+      },
+      "redDamage": {
+        "mean": 1542.59,
+        "se": 26.68
+      },
+      "blueAccuracy": {
+        "mean": 0.95,
+        "se": 0.0
+      },
+      "meanEnemyDist": {
+        "mean": 14.79,
+        "se": 1.44
+      },
+      "cohesion": {
+        "mean": 11.48,
+        "se": 0.36
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.85,
+        "se": 0.03
+      },
+      "perfPeakMs": {
+        "mean": 15.44,
+        "se": 0.89
+      },
+      "stuck": 0,
+      "timeouts": 0
+    },
+    "t298-retirarse-b100-juego": {
+      "n": 30,
+      "blueWin": {
+        "mean": 1.0,
+        "se": 0.0
+      },
+      "redWin": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "blueSurvivors": {
+        "mean": 46.93,
+        "se": 0.53
+      },
+      "redSurvivors": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "blueCasualties": {
+        "mean": 53.07,
+        "se": 0.53
+      },
+      "seconds": {
+        "mean": 54.21,
+        "se": 1.76
+      },
+      "blueDamage": {
+        "mean": 10844.53,
+        "se": 7.22
+      },
+      "redDamage": {
+        "mean": 1476.84,
+        "se": 16.53
+      },
+      "blueAccuracy": {
+        "mean": 0.95,
+        "se": 0.01
+      },
+      "meanEnemyDist": {
+        "mean": 12.71,
+        "se": 0.99
+      },
+      "cohesion": {
+        "mean": 12.22,
+        "se": 0.31
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.84,
+        "se": 0.02
+      },
+      "perfPeakMs": {
+        "mean": 16.31,
+        "se": 0.72
+      },
+      "stuck": 0,
+      "timeouts": 0
+    },
+    "t298-retirarse-b100-oraculo": {
+      "n": 30,
+      "blueWin": {
+        "mean": 1.0,
+        "se": 0.0
+      },
+      "redWin": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "blueSurvivors": {
+        "mean": 44.57,
+        "se": 0.81
+      },
+      "redSurvivors": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "blueCasualties": {
+        "mean": 55.43,
+        "se": 0.81
+      },
+      "seconds": {
+        "mean": 52.26,
+        "se": 1.08
+      },
+      "blueDamage": {
+        "mean": 10843.83,
+        "se": 8.55
+      },
+      "redDamage": {
+        "mean": 1550.13,
+        "se": 25.12
+      },
+      "blueAccuracy": {
+        "mean": 0.96,
+        "se": 0.0
+      },
+      "meanEnemyDist": {
+        "mean": 11.03,
+        "se": 0.7
+      },
+      "cohesion": {
+        "mean": 12.38,
+        "se": 0.27
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.9,
+        "se": 0.02
+      },
+      "perfPeakMs": {
+        "mean": 16.53,
+        "se": 0.95
+      },
+      "stuck": 0,
+      "timeouts": 0
+    }
+  },
+  "findings": []
+}
