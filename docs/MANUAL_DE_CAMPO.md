@@ -1237,3 +1237,10 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
 - El 10 % de peleas más lentas con 100: AVANZAR 5,5 s, RETIRARSE 4,5 s, FLANQUEAR 27 s (meta: 3 s; aún no).
 - FLANQUEAR con 100 contra la horda gana 90 % de las veces (antes 53 %).
 - Con 16 lo que tarda es el camino de los arqueros, no el arco ni el cuerpo a cuerpo.
+
+## A 8 contra 12 vindicadores, la capa de grupo salva escudos (F283 + F285, n = 90 pareadas, 2 semillas; solo sim)
+
+- 8 guardias (4 escudos + 4 arcos) contra 12 vindicadores en llano ganan siempre, con o sin capa de grupo. Con ella
+  quedan **+0,62 guardias vivos de 8** (z 5,1), la pelea dura ~2 s menos y gastan ~30 % menos flechas.
+- Los arcos viven siempre en los dos casos: lo que salva la capa son los escudos (de 0,3 a 0,9 vivos por pelea).
+- Contra 16 vindicadores mueren todos los escudos igual (F283): ahí solo acorta la pelea.
