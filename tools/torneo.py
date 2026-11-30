@@ -5556,8 +5556,49 @@ def gen_bowwalkescala300(seeds=30):
     presets = _copies(d, rows, 't300-', 'F278', lambda sid: 't300-bowwalk-escala', seeds)
     save(d); print(','.join(presets))
 
+def gen_ordvigente304(seeds=30):
+    """F279 (O7): cifra vigente de las tres órdenes con los defectos de hoy (slotKeepTurn, retreatRepath, bowWalk).
+    Copias de t256-{avanzar,retirarse,flanquear}-b{16,64,100}-r4 (ordResp): hoy (sin etiquetas) · ayer (off:bowWalk +
+    off:ordKeep + off:retreatRepath; SimExtras líneas 104/190/192 fuerzan las tres claves a FALSE). Un preset por
+    instrucción (una llamada): t304-vigente-{avanzar,retirarse,flanquear}. n = 30, sin mods, seed 30400."""
+    d = load()
+    arms = (('hoy', []), ('ayer', ['off:bowWalk', 'off:ordKeep', 'off:retreatRepath']))
+    rows = tuple((f't304-{ins}-b{n}-{arm}', f't256-{ins}-b{n}-r4', {'tags': t} if t else {})
+                 for ins in ('avanzar', 'retirarse', 'flanquear') for n in (16, 64, 100) for arm, t in arms)
+    presets = _copies(d, rows, 't304-', 'F279', lambda sid: 't304-vigente-' + sid.split('-')[1], seeds)
+    save(d); print(','.join(presets))
+
+def gen_armamods305(seeds=30):
+    """F280: arsenal, capacidad 5: arsenal:hurtEnemy con armas de Cataclysm 3.33 y Alex's Caves 2.0.10 (leídas con
+    javap en los jar de ci/modpack.json; cuerpo a cuerpo, sin use() y con efecto en hurtEnemy que no exige Player):
+    cataclysm:infernal_forge (Infernal_forge: sonido + knockback 0,5) y cataclysm:void_forge (Void_forge: igual);
+    alexscaves:primitive_club (PrimitiveClubItem: STUNNED al azar) y alexscaves:desolate_dagger (DesolateDaggerItem:
+    lanza 1 DesolateDaggerEntity al blanco). Copias de t292-arma-dragonhielo[-fx] cambiando solo blueHand; rojo 4
+    ravager como t292. Un preset t305-arma-mods, n = 30, seed 30500,
+    mods=cataclysm 1.21.1-3.33,lionfishapi,curios-neoforge,geckolib-neoforge-1.21.1-4.9.2,alexscaves,citadel."""
+    d = load()
+    by = {s['id']: s for s in d['scenarios']}
+    arms = (('infernalforge', 'cataclysm:infernal_forge'), ('voidforge', 'cataclysm:void_forge'),
+            ('club', 'alexscaves:primitive_club'), ('daga', 'alexscaves:desolate_dagger'))
+    new, presets = [], {}
+    for arm, hand in arms:
+        for fx in (False, True):
+            base = 't292-arma-dragonhielo' + ('-fx' if fx else '')
+            sc = json.loads(json.dumps(by[base]))
+            sc['id'] = f't305-arma-{arm}' + ('-fx' if fx else '')
+            sc['tags'] = [t for t in sc['tags'] if not t.startswith('blueHand:')] + [f'blueHand:{hand}']
+            sc['note'] = f'F280: copia de {base}, blueHand = {hand}, rojo = 4 ravager'
+            new.append(sc)
+            presets.setdefault('t305-arma-mods', {'scenarios': [], 'seeds': seeds, 'minutes': sc['minutes']})['scenarios'].append(sc['id'])
+    replace_round(d, 't305-', new, presets); save(d)
+    print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
+    if cmd == 'gen-ordvigente304':
+        gen_ordvigente304()
+    if cmd == 'gen-armamods305':
+        gen_armamods305()
     if cmd == 'gen-bowwalkescala300':
         gen_bowwalkescala300()
     if cmd == 'gen-armageneral298':

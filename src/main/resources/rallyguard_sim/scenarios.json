@@ -7400,6 +7400,56 @@
    ],
    "seeds": 30,
    "minutes": 2
+  },
+  "t304-vigente-avanzar": {
+   "scenarios": [
+    "t304-avanzar-b16-hoy",
+    "t304-avanzar-b16-ayer",
+    "t304-avanzar-b64-hoy",
+    "t304-avanzar-b64-ayer",
+    "t304-avanzar-b100-hoy",
+    "t304-avanzar-b100-ayer"
+   ],
+   "seeds": 30,
+   "minutes": 2
+  },
+  "t304-vigente-retirarse": {
+   "scenarios": [
+    "t304-retirarse-b16-hoy",
+    "t304-retirarse-b16-ayer",
+    "t304-retirarse-b64-hoy",
+    "t304-retirarse-b64-ayer",
+    "t304-retirarse-b100-hoy",
+    "t304-retirarse-b100-ayer"
+   ],
+   "seeds": 30,
+   "minutes": 2
+  },
+  "t304-vigente-flanquear": {
+   "scenarios": [
+    "t304-flanquear-b16-hoy",
+    "t304-flanquear-b16-ayer",
+    "t304-flanquear-b64-hoy",
+    "t304-flanquear-b64-ayer",
+    "t304-flanquear-b100-hoy",
+    "t304-flanquear-b100-ayer"
+   ],
+   "seeds": 30,
+   "minutes": 2
+  },
+  "t305-arma-mods": {
+   "scenarios": [
+    "t305-arma-infernalforge",
+    "t305-arma-infernalforge-fx",
+    "t305-arma-voidforge",
+    "t305-arma-voidforge-fx",
+    "t305-arma-club",
+    "t305-arma-club-fx",
+    "t305-arma-daga",
+    "t305-arma-daga-fx"
+   ],
+   "seeds": 30,
+   "minutes": 3
   }
  },
  "checks": [
@@ -116064,6 +116114,923 @@
     "fireMode": "NORMAL",
     "mounted": false
    }
+  },
+  {
+   "id": "t304-avanzar-b16-hoy",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:24",
+    "instruction:AVANZAR",
+    "instructionAt:10",
+    "nostuck",
+    "ordResp"
+   ],
+   "note": "F279: copia de t256-avanzar-b16-r4 (control)",
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mix:shield=8,archer=8",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 64,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t304-avanzar-b16-ayer",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:24",
+    "instruction:AVANZAR",
+    "instructionAt:10",
+    "nostuck",
+    "ordResp",
+    "off:bowWalk",
+    "off:ordKeep",
+    "off:retreatRepath"
+   ],
+   "note": "F279: copia de t256-avanzar-b16-r4, tags = ['off:bowWalk', 'off:ordKeep', 'off:retreatRepath']",
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mix:shield=8,archer=8",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 64,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t304-avanzar-b64-hoy",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:24",
+    "instruction:AVANZAR",
+    "instructionAt:10",
+    "nostuck",
+    "ordResp"
+   ],
+   "note": "F279: copia de t256-avanzar-b64-r4 (control)",
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "mix:shield=32,archer=32",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 256,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t304-avanzar-b64-ayer",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:24",
+    "instruction:AVANZAR",
+    "instructionAt:10",
+    "nostuck",
+    "ordResp",
+    "off:bowWalk",
+    "off:ordKeep",
+    "off:retreatRepath"
+   ],
+   "note": "F279: copia de t256-avanzar-b64-r4, tags = ['off:bowWalk', 'off:ordKeep', 'off:retreatRepath']",
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "mix:shield=32,archer=32",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 256,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t304-avanzar-b100-hoy",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:24",
+    "instruction:AVANZAR",
+    "instructionAt:10",
+    "nostuck",
+    "ordResp"
+   ],
+   "note": "F279: copia de t256-avanzar-b100-r4 (control)",
+   "blue": {
+    "kind": "guard",
+    "count": 100,
+    "role": "mix:shield=50,archer=50",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 400,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t304-avanzar-b100-ayer",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:24",
+    "instruction:AVANZAR",
+    "instructionAt:10",
+    "nostuck",
+    "ordResp",
+    "off:bowWalk",
+    "off:ordKeep",
+    "off:retreatRepath"
+   ],
+   "note": "F279: copia de t256-avanzar-b100-r4, tags = ['off:bowWalk', 'off:ordKeep', 'off:retreatRepath']",
+   "blue": {
+    "kind": "guard",
+    "count": 100,
+    "role": "mix:shield=50,archer=50",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 400,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t304-retirarse-b16-hoy",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:24",
+    "instruction:RETIRARSE",
+    "instructionAt:10",
+    "nostuck",
+    "ordResp"
+   ],
+   "note": "F279: copia de t256-retirarse-b16-r4 (control)",
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mix:shield=8,archer=8",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 64,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t304-retirarse-b16-ayer",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:24",
+    "instruction:RETIRARSE",
+    "instructionAt:10",
+    "nostuck",
+    "ordResp",
+    "off:bowWalk",
+    "off:ordKeep",
+    "off:retreatRepath"
+   ],
+   "note": "F279: copia de t256-retirarse-b16-r4, tags = ['off:bowWalk', 'off:ordKeep', 'off:retreatRepath']",
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mix:shield=8,archer=8",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 64,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t304-retirarse-b64-hoy",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:24",
+    "instruction:RETIRARSE",
+    "instructionAt:10",
+    "nostuck",
+    "ordResp"
+   ],
+   "note": "F279: copia de t256-retirarse-b64-r4 (control)",
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "mix:shield=32,archer=32",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 256,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t304-retirarse-b64-ayer",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:24",
+    "instruction:RETIRARSE",
+    "instructionAt:10",
+    "nostuck",
+    "ordResp",
+    "off:bowWalk",
+    "off:ordKeep",
+    "off:retreatRepath"
+   ],
+   "note": "F279: copia de t256-retirarse-b64-r4, tags = ['off:bowWalk', 'off:ordKeep', 'off:retreatRepath']",
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "mix:shield=32,archer=32",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 256,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t304-retirarse-b100-hoy",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:24",
+    "instruction:RETIRARSE",
+    "instructionAt:10",
+    "nostuck",
+    "ordResp"
+   ],
+   "note": "F279: copia de t256-retirarse-b100-r4 (control)",
+   "blue": {
+    "kind": "guard",
+    "count": 100,
+    "role": "mix:shield=50,archer=50",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 400,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t304-retirarse-b100-ayer",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:24",
+    "instruction:RETIRARSE",
+    "instructionAt:10",
+    "nostuck",
+    "ordResp",
+    "off:bowWalk",
+    "off:ordKeep",
+    "off:retreatRepath"
+   ],
+   "note": "F279: copia de t256-retirarse-b100-r4, tags = ['off:bowWalk', 'off:ordKeep', 'off:retreatRepath']",
+   "blue": {
+    "kind": "guard",
+    "count": 100,
+    "role": "mix:shield=50,archer=50",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 400,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t304-flanquear-b16-hoy",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:24",
+    "instruction:FLANQUEAR",
+    "instructionAt:10",
+    "nostuck",
+    "ordResp"
+   ],
+   "note": "F279: copia de t256-flanquear-b16-r4 (control)",
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mix:shield=8,archer=8",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 64,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t304-flanquear-b16-ayer",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:24",
+    "instruction:FLANQUEAR",
+    "instructionAt:10",
+    "nostuck",
+    "ordResp",
+    "off:bowWalk",
+    "off:ordKeep",
+    "off:retreatRepath"
+   ],
+   "note": "F279: copia de t256-flanquear-b16-r4, tags = ['off:bowWalk', 'off:ordKeep', 'off:retreatRepath']",
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mix:shield=8,archer=8",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 64,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t304-flanquear-b64-hoy",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:24",
+    "instruction:FLANQUEAR",
+    "instructionAt:10",
+    "nostuck",
+    "ordResp"
+   ],
+   "note": "F279: copia de t256-flanquear-b64-r4 (control)",
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "mix:shield=32,archer=32",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 256,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t304-flanquear-b64-ayer",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:24",
+    "instruction:FLANQUEAR",
+    "instructionAt:10",
+    "nostuck",
+    "ordResp",
+    "off:bowWalk",
+    "off:ordKeep",
+    "off:retreatRepath"
+   ],
+   "note": "F279: copia de t256-flanquear-b64-r4, tags = ['off:bowWalk', 'off:ordKeep', 'off:retreatRepath']",
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "mix:shield=32,archer=32",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 256,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t304-flanquear-b100-hoy",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:24",
+    "instruction:FLANQUEAR",
+    "instructionAt:10",
+    "nostuck",
+    "ordResp"
+   ],
+   "note": "F279: copia de t256-flanquear-b100-r4 (control)",
+   "blue": {
+    "kind": "guard",
+    "count": 100,
+    "role": "mix:shield=50,archer=50",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 400,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t304-flanquear-b100-ayer",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:24",
+    "instruction:FLANQUEAR",
+    "instructionAt:10",
+    "nostuck",
+    "ordResp",
+    "off:bowWalk",
+    "off:ordKeep",
+    "off:retreatRepath"
+   ],
+   "note": "F279: copia de t256-flanquear-b100-r4, tags = ['off:bowWalk', 'off:ordKeep', 'off:retreatRepath']",
+   "blue": {
+    "kind": "guard",
+    "count": 100,
+    "role": "mix:shield=50,archer=50",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 400,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t305-arma-infernalforge",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "blueHand:cataclysm:infernal_forge"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "kind": "ravager",
+    "count": 4,
+    "role": "native"
+   },
+   "minutes": 3,
+   "note": "F280: copia de t292-arma-dragonhielo, blueHand = cataclysm:infernal_forge, rojo = 4 ravager"
+  },
+  {
+   "id": "t305-arma-infernalforge-fx",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "arsenal:hurtEnemy",
+    "blueHand:cataclysm:infernal_forge"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "kind": "ravager",
+    "count": 4,
+    "role": "native"
+   },
+   "minutes": 3,
+   "note": "F280: copia de t292-arma-dragonhielo-fx, blueHand = cataclysm:infernal_forge, rojo = 4 ravager"
+  },
+  {
+   "id": "t305-arma-voidforge",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "blueHand:cataclysm:void_forge"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "kind": "ravager",
+    "count": 4,
+    "role": "native"
+   },
+   "minutes": 3,
+   "note": "F280: copia de t292-arma-dragonhielo, blueHand = cataclysm:void_forge, rojo = 4 ravager"
+  },
+  {
+   "id": "t305-arma-voidforge-fx",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "arsenal:hurtEnemy",
+    "blueHand:cataclysm:void_forge"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "kind": "ravager",
+    "count": 4,
+    "role": "native"
+   },
+   "minutes": 3,
+   "note": "F280: copia de t292-arma-dragonhielo-fx, blueHand = cataclysm:void_forge, rojo = 4 ravager"
+  },
+  {
+   "id": "t305-arma-club",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "blueHand:alexscaves:primitive_club"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "kind": "ravager",
+    "count": 4,
+    "role": "native"
+   },
+   "minutes": 3,
+   "note": "F280: copia de t292-arma-dragonhielo, blueHand = alexscaves:primitive_club, rojo = 4 ravager"
+  },
+  {
+   "id": "t305-arma-club-fx",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "arsenal:hurtEnemy",
+    "blueHand:alexscaves:primitive_club"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "kind": "ravager",
+    "count": 4,
+    "role": "native"
+   },
+   "minutes": 3,
+   "note": "F280: copia de t292-arma-dragonhielo-fx, blueHand = alexscaves:primitive_club, rojo = 4 ravager"
+  },
+  {
+   "id": "t305-arma-daga",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "blueHand:alexscaves:desolate_dagger"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "kind": "ravager",
+    "count": 4,
+    "role": "native"
+   },
+   "minutes": 3,
+   "note": "F280: copia de t292-arma-dragonhielo, blueHand = alexscaves:desolate_dagger, rojo = 4 ravager"
+  },
+  {
+   "id": "t305-arma-daga-fx",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "arsenal:hurtEnemy",
+    "blueHand:alexscaves:desolate_dagger"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "kind": "ravager",
+    "count": 4,
+    "role": "native"
+   },
+   "minutes": 3,
+   "note": "F280: copia de t292-arma-dragonhielo-fx, blueHand = alexscaves:desolate_dagger, rojo = 4 ravager"
   }
  ]
 }
