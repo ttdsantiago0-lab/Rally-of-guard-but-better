@@ -1184,6 +1184,9 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
 - Confirmado con 2.ª semilla y contador arreglado (F271, t292, n = 30 pareadas): con la etiqueta cada blanco queda
   helado o quemado desde el primer golpe vivo (4/4 en 30/30 corridas; 0 sin ella). Daño recibido: hielo 57 → 25
   (+1,2 vivos de 8), fuego 59 → 43 (+0,7). El hielo es el que más pesa.
+- Probado más allá (F276, t298, n = 30 pareadas, 1 semilla): la espada de plata contra no muertos (`dread_thrall`)
+  mata 1,3 s antes con la etiqueta (9,4 → 8,2 s). El dragonacero de rayo contra ravagers va **peor** con ella: tarda
+  1,2 s más, recibe 9 puntos más de daño y pierde 0,6 guardias de 8. Si se enciende en el juego, sin el rayo.
 
 ## En la retirada ordenada, el que se salió del camino vuelve a su puesto (F269, t289, n = 30 pareadas, 2.ª semilla; en el juego)
 
