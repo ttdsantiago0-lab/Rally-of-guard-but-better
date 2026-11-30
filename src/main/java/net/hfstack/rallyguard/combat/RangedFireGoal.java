@@ -56,10 +56,13 @@ public final class RangedFireGoal extends Goal {
      *  CONFIRMA, reverted by F191). When on, the plan computed by canUse/canContinueToUse is reused by tick() in the
      *  same game tick (same guard, same target). */
     public static boolean simPlanMemo = false;
-    /** F274 (O7): simulation tag {@code ord:bowWalk}, set per run by SimExtras; false outside a simulation (reset in
-     *  SimRunner.finishBatch). When on, move() leaves the navigation alone while the guard still has an unmet
-     *  player-order destination more than 2 blocks away (SimExtras.ordPending); the shot itself is unchanged. */
-    public static boolean simBowWalk = false;
+    /** F274/F275 (O7): who decides whether move() leaves the navigation alone while a player order's path is still
+     *  pending (the shot itself is unchanged). Set per run by SimExtras, reset in SimRunner.finishBatch:
+     *  0 = config key {@code [combat] bowWalk} (game reading, off by default), 1 = sim tag {@code ord:bowWalk} (game
+     *  reading forced on), 2 = sim tag {@code ord:bowWalkOracle} (F274's measure-only reading SimExtras.ordPending). */
+    public static int simBowWalk = 0;
+    /** F275: a post younger than this (ticks) still counts as a fresh order. */
+    public static final long BOW_WALK_WINDOW = 200L;
 
     private final Guard guard;
     private int cooldown;
@@ -188,13 +191,31 @@ public final class RangedFireGoal extends Goal {
         }
     }
 
+    private boolean bowWalkHold() {
+        if (simBowWalk == 2) return net.hfstack.rallyguard.debug.sim.SimExtras.ordPending(guard);
+        if (simBowWalk == 1 || RallyConfig.on(RallyConfig.BOW_WALK)) return orderPathPending(guard);
+        return false;
+    }
+
+    /** F275: a reading the game has - the guard is posted (GuardPosts), its post is more than 2 blocks away
+     *  horizontally, and that post was set at most {@link #BOW_WALK_WINDOW} ticks ago (GuardPosts.postedAt). */
+    public static boolean orderPathPending(Guard guard) {
+        if (!guard.isPatrolling()) return false;
+        net.minecraft.core.BlockPos post = guard.getPatrolPos();
+        if (post == null) return false;
+        long at = net.hfstack.rallyguard.order.GuardPosts.postedAt(guard);
+        if (at == Long.MIN_VALUE || guard.level().getGameTime() - at > BOW_WALK_WINDOW) return false;
+        double dx = guard.getX() - (post.getX() + 0.5D), dz = guard.getZ() - (post.getZ() + 0.5D);
+        return dx * dx + dz * dz > 4.0D;
+    }
+
     private void move(Plan p) {
         if (guard.isPassenger()) return; // the mount driver steers riders
         if (FieldManual.dodging(guard)) return; // running from a swelling creeper: don't stop or redirect it
         if (FieldManual.kiting(guard)) return; // stepping back from melee (field manual, 2026-11-08)
         if (net.hfstack.rallyguard.debug.sim.SimOracle.kiting(guard)) return; // sonda de techo (simulation only)
-        if (simBowWalk && net.hfstack.rallyguard.debug.sim.SimExtras.ordPending(guard)) { // F274: keep the order's path
-            net.hfstack.rallyguard.debug.sim.SimExtras.count("bowWalkSkips");
+        if (bowWalkHold()) { // F274/F275: keep the order's path
+            if (net.hfstack.rallyguard.debug.sim.SimExtras.running()) net.hfstack.rallyguard.debug.sim.SimExtras.count("bowWalkSkips");
             return;
         }
         var nav = guard.getNavigation();

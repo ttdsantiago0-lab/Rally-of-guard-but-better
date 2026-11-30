@@ -186,7 +186,8 @@ public final class SimExtras {
         net.hfstack.rallyguard.order.Engagement.simBigCap = bigCap(s.tag("cap")); // F43: cap:big=<n>
         InstructionRunner.simFlankFixed = s.tags().contains("flank:fixed"); // F30
         InstructionRunner.simOrdNow = s.tags().contains("ord:now"); // F265
-        net.hfstack.rallyguard.combat.RangedFireGoal.simBowWalk = s.tags().contains("ord:bowWalk"); // F274
+        net.hfstack.rallyguard.combat.RangedFireGoal.simBowWalk = s.tags().contains("ord:bowWalkOracle") ? 2
+                : s.tags().contains("ord:bowWalk") ? 1 : 0; // F274 oracle / F275 game reading / 0 = config key
         net.hfstack.rallyguard.command.SlotQueue.simNoDelay = s.tags().contains("ord:nodelay"); // F265
         net.hfstack.rallyguard.command.SlotQueue.simKeep = s.tags().contains("ord:keep") ? Boolean.TRUE : s.tags().contains("off:ordKeep") ? Boolean.FALSE : null; // F265/F268: null = config key
         net.hfstack.rallyguard.command.SlotQueue.instrApply = false;

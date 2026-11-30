@@ -2065,7 +2065,7 @@ public final class SimRunner {
         net.hfstack.rallyguard.combat.FireWindows.reset(null);
         net.hfstack.rallyguard.combat.MeleeWindows.simSync = null; // F193/F232: never leaks into play (null = config key)
         net.hfstack.rallyguard.command.SlotQueue.simKeep = null; // F268
-        net.hfstack.rallyguard.combat.RangedFireGoal.simBowWalk = false; // F274: never leaks into play
+        net.hfstack.rallyguard.combat.RangedFireGoal.simBowWalk = 0; // F274/F275: never leaks into play
         net.hfstack.rallyguard.tactics.Tactics.simRetreatRepath = null; // F269
         net.hfstack.rallyguard.combat.MeleeWindows.simSpread = false; // F206
         net.hfstack.rallyguard.tactics.Tactics.simNoGroup = false; // F79: never leaks into play

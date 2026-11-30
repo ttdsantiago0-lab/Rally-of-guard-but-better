@@ -37,10 +37,21 @@ public final class GuardPosts {
      *  vehicle drives its passenger's position. */
     public static void post(Guard guard, BlockPos pos) {
         MountDriver.dismountIfUndrivable(guard);
+        if (!guard.isPatrolling() || !pos.equals(guard.getPatrolPos())) POSTED_AT.put(guard, guard.level().getGameTime()); // F275
         guard.setFollowing(false);
         guard.setPatrolPos(pos);
         guard.setPatrolling(true);
         if (net.hfstack.rallyguard.debug.sim.SimExtras.running()) net.hfstack.rallyguard.debug.sim.SimExtras.postSet(guard, pos); // F235: measure only
+    }
+
+    /** F275: game time a guard was last given a NEW post (a re-post of the same block keeps the old time); in memory
+     *  only, weak keys so removed guards drop out. Read by RangedFireGoal.orderPathPending. */
+    private static final java.util.Map<Guard, Long> POSTED_AT = new java.util.WeakHashMap<>();
+
+    /** F275: when this guard's current post was set, or Long.MIN_VALUE if not known (posted before a restart). */
+    public static long postedAt(Guard guard) {
+        Long t = POSTED_AT.get(guard);
+        return t == null ? Long.MIN_VALUE : t;
     }
 
     /** Releases the guard from any post (it goes back to Guard Villagers' free roaming,

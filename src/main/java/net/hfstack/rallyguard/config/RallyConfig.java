@@ -21,6 +21,8 @@ public final class RallyConfig {
     public static final ModConfigSpec.BooleanValue FINITE_ARROWS;
     /** F232 (O7): staggered melee blows (combat/MeleeWindows + mixin/sim/GuardMeleeSyncMixin). */
     public static final ModConfigSpec.BooleanValue MELEE_SYNC;
+    /** F275 (O7): an archer with a fresh post far away keeps walking instead of repositioning to shoot. */
+    public static final ModConfigSpec.BooleanValue BOW_WALK;
     public static final ModConfigSpec.BooleanValue SLOT_KEEP_TURN, RETREAT_REPATH;
     public static final ModConfigSpec.IntValue BOW_MAX, BOW_OPTIMAL, BOW_MIN;
     public static final ModConfigSpec.IntValue CROSSBOW_MAX, CROSSBOW_OPTIMAL, CROSSBOW_MIN;
@@ -162,6 +164,9 @@ public final class RallyConfig {
         MELEE_SYNC = b.comment("The owned guard waits up to half a second instead of striking a target that has just been hit",
                         "(the blow would be wasted on its invulnerability window). Off = Guard Villagers' plain melee")
                 .define("meleeSync", true);
+        BOW_WALK = b.comment("F275: an archer given a new post (order) more than 2 blocks away less than 10 s ago keeps walking there",
+                        "instead of stepping to its shooting distance; it still shoots. Off = the old behaviour")
+                .define("bowWalk", false);
         b.pop();
 
         b.comment("Field manual: what the doctrine tournament PROVED works (docs/MANUAL_DE_CAMPO.md). Each switch off = the old behaviour")

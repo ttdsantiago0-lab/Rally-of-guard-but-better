@@ -5507,8 +5507,23 @@ def gen_arcopies297(seeds=30):
     presets = _copies(d, rows, 't297-', 'F274', lambda sid: 't297-arcopies-' + sid.split('-')[1], seeds)
     save(d); print(','.join(presets))
 
+def gen_bowwalkjuego298(seeds=30):
+    """F275 (O7): ¿una lectura que el juego tiene (puesto de GuardPosts a > 2 bloques, puesto hace <= 200 ticks) da
+    el efecto del oráculo de F274? Copias de t285-<ins>-b100-base (filas r4 de F265, valores por defecto de hoy, sin
+    now/nodelay). RETIRARSE y AVANZAR x 100: base · ord:bowWalk (lectura de juego) · ord:bowWalkOracle (lectura de
+    F274). Partido por instrucción (una llamada): t298-bowwalk-juego-retirarse, t298-bowwalk-juego-avanzar.
+    n = 30, sin mods, seed 29900."""
+    d = load()
+    arms = (('base', []), ('juego', ['ord:bowWalk']), ('oraculo', ['ord:bowWalkOracle']))
+    rows = tuple((f't298-{ins}-b100-{arm}', f't285-{ins}-b100-base', {'tags': t} if t else {})
+                 for ins in ('retirarse', 'avanzar') for arm, t in arms)
+    presets = _copies(d, rows, 't298-', 'F275', lambda sid: 't298-bowwalk-juego-' + sid.split('-')[1], seeds)
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
+    if cmd == 'gen-bowwalkjuego298':
+        gen_bowwalkjuego298()
     if cmd == 'gen-armaefecto292':
         gen_armaefecto292()
     if cmd == 'gen-arcopies297':
