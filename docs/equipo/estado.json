@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-11-30T06:50:00Z",
+  "ultimo_turno": "2026-11-30T07:15:00Z",
   "dia": "2026-11-30",
   "turnos_hoy": {
     "orquestador": 8,
@@ -306,7 +306,8 @@
     "F274 (30-nov t3, Opus)",
     "F275 (30-nov t6) + analista F271 (re: lote t292 sin leer)",
     "F276 (30-nov t7, Opus)",
-    "F277+F278 (un solo turno de ejecutor, 30-nov t8)"
+    "F277+F278 (un solo turno de ejecutor, 30-nov t8)",
+    "F279+F280 (30-nov orquestador t9, Opus; un solo ejecutor)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -494,8 +495,10 @@
     "F271": "CERRADA: CAPACIDAD CONFIRMADA (hielo 57->25, fuego 59->43); a la lista de David; sigue F276",
     "F276": "CERRADA: SOLO PLATA (plata -1,27 s 8,9 EE; rayo peor con hurtEnemy); a la lista de David",
     "F275": "CERRADA: LECTURA DE JUEGO SIRVE; sigue F277 (regresion con bowWalk=true)",
-    "F277": "despachada 30-nov t8 (regresion con [combat] bowWalk=true)",
-    "F278": "despachada 30-nov t8 (seed 30300, t300-bowwalk-escala, b16/b64)"
+    "F277": "CERRADA: POR DEFECTO (bowWalk=true, regresion 0 rojas)",
+    "F278": "CERRADA: SIRVE A ESCALA (b64 -1,24 s 3,9 EE; b16 cola p90 15 s no es el arco)",
+    "F279": "despachada 30-nov t9 (Opus): t304-vigente-*, seed 30400, sin Java, 3 ordenes x 16/64/100 x hoy/ayer",
+    "F280": "despachada 30-nov t9 (Opus): t305-arma-mods, seed 30500, sin Java, Cataclysm + Alex's Caves hurtEnemy"
   },
   "pendiente_fable": [
     "PARA EL PROXIMO FABLE (30-nov t3, Opus): regla 8 del caido (F234 + F272 CAPACIDAD FALTA dos veces): leer SimDowned, por que el portador no arranca la carga (1/22). Luego: caballeria F219/F104, mazmorras F247 (varianza de tiempo), O10 variable que falta, AC MagnetUtil (F261).",
