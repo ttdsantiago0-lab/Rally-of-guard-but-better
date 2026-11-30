@@ -56,6 +56,10 @@ public final class RangedFireGoal extends Goal {
      *  CONFIRMA, reverted by F191). When on, the plan computed by canUse/canContinueToUse is reused by tick() in the
      *  same game tick (same guard, same target). */
     public static boolean simPlanMemo = false;
+    /** F274 (O7): simulation tag {@code ord:bowWalk}, set per run by SimExtras; false outside a simulation (reset in
+     *  SimRunner.finishBatch). When on, move() leaves the navigation alone while the guard still has an unmet
+     *  player-order destination more than 2 blocks away (SimExtras.ordPending); the shot itself is unchanged. */
+    public static boolean simBowWalk = false;
 
     private final Guard guard;
     private int cooldown;
@@ -189,6 +193,10 @@ public final class RangedFireGoal extends Goal {
         if (FieldManual.dodging(guard)) return; // running from a swelling creeper: don't stop or redirect it
         if (FieldManual.kiting(guard)) return; // stepping back from melee (field manual, 2026-11-08)
         if (net.hfstack.rallyguard.debug.sim.SimOracle.kiting(guard)) return; // sonda de techo (simulation only)
+        if (simBowWalk && net.hfstack.rallyguard.debug.sim.SimExtras.ordPending(guard)) { // F274: keep the order's path
+            net.hfstack.rallyguard.debug.sim.SimExtras.count("bowWalkSkips");
+            return;
+        }
         var nav = guard.getNavigation();
         Vec3 me = guard.position();
         Vec3 them = p.target().position();

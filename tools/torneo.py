@@ -5494,10 +5494,25 @@ def gen_caidoign293(seeds=30):
     presets = _copies(d, rows, 't293-', 'F272', lambda sid: 't293-caido-ign', seeds)
     save(d); print(','.join(presets))
 
+def gen_arcopies297(seeds=30):
+    """F274 (O7): ¿el arquero frena RETIRARSE porque su meta de tiro le para los pies? Copias de t285-<ins>-b100-base
+    (filas r4 de F265 con ordResp, valores por defecto de hoy). RETIRARSE y AVANZAR x 100: base · ord:bowWalk ·
+    ord:now + ord:nodelay · now + nodelay + bowWalk. Partido por instrucción (corren en paralelo en una llamada):
+    t297-arcopies-retirarse, t297-arcopies-avanzar. n = 30, sin mods, seed 29700."""
+    d = load()
+    arms = (('base', []), ('bowwalk', ['ord:bowWalk']), ('now-nodelay', ['ord:now', 'ord:nodelay']),
+            ('now-nodelay-bowwalk', ['ord:now', 'ord:nodelay', 'ord:bowWalk']))
+    rows = tuple((f't297-{ins}-b100-{arm}', f't285-{ins}-b100-base', {'tags': t} if t else {})
+                 for ins in ('retirarse', 'avanzar') for arm, t in arms)
+    presets = _copies(d, rows, 't297-', 'F274', lambda sid: 't297-arcopies-' + sid.split('-')[1], seeds)
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     if cmd == 'gen-armaefecto292':
         gen_armaefecto292()
+    if cmd == 'gen-arcopies297':
+        gen_arcopies297()
     if cmd == 'gen-caidoign293':
         gen_caidoign293()
     if cmd == 'gen-acsync261':

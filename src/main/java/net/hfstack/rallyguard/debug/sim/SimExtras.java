@@ -186,6 +186,7 @@ public final class SimExtras {
         net.hfstack.rallyguard.order.Engagement.simBigCap = bigCap(s.tag("cap")); // F43: cap:big=<n>
         InstructionRunner.simFlankFixed = s.tags().contains("flank:fixed"); // F30
         InstructionRunner.simOrdNow = s.tags().contains("ord:now"); // F265
+        net.hfstack.rallyguard.combat.RangedFireGoal.simBowWalk = s.tags().contains("ord:bowWalk"); // F274
         net.hfstack.rallyguard.command.SlotQueue.simNoDelay = s.tags().contains("ord:nodelay"); // F265
         net.hfstack.rallyguard.command.SlotQueue.simKeep = s.tags().contains("ord:keep") ? Boolean.TRUE : s.tags().contains("off:ordKeep") ? Boolean.FALSE : null; // F265/F268: null = config key
         net.hfstack.rallyguard.command.SlotQueue.instrApply = false;
@@ -1412,6 +1413,22 @@ public final class SimExtras {
         ORD_POST.put(guard.getUUID(), pos.immutable());
     }
 
+    /**
+     * F274: true while an ordResp run is measuring the first instruction (60 s window) and this guard, alive and part
+     * of it, still stands more than 2 blocks (horizontal) from its destination - the refuge for RETIRARSE, else its
+     * last post after the order. Same destination ordTick uses for ORD_DONE.
+     */
+    public static boolean ordPending(Guard guard) {
+        if (!ordOn || ordTick0 < 0 || ordWritten) return false;
+        UUID id = guard.getUUID();
+        if (!ORD_POS0.containsKey(id) || ORD_DIED.containsKey(id)) return false;
+        net.minecraft.core.BlockPos post = ORD_POST.get(id);
+        Vec3 dest = ordRefuge != null ? ordRefuge : post == null ? null : Vec3.atBottomCenterOf(post);
+        if (dest == null) return false;
+        double dx = guard.getX() - dest.x, dz = guard.getZ() - dest.z;
+        return dx * dx + dz * dz > 4.0D;
+    }
+
     /** F235: the first general instruction of the run - where each living guard stood and whether it shoots. */
     private static void ordMark(List<? extends LivingEntity> guards) {
         if (!ordOn || ordTick0 >= 0) return;
@@ -1513,6 +1530,7 @@ public final class SimExtras {
             if (!(t == null && d != null && d <= ORD_MARK)) den10++;
         }
         EXTRA.put("ordN", (double) n);
+        EXTRA.putIfAbsent("bowWalkSkips", 0.0D); // F274: 0 written explicitly (life test: = 0 without the tag)
         EXTRA.put("ordDied", (double) died);
         EXTRA.put("ordT50", ordQuantile(ORD_DONE, null, 0.5D));
         EXTRA.put("ordT90", ordQuantile(ORD_DONE, null, 0.9D));

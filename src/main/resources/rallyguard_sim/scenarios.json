@@ -7342,6 +7342,26 @@
    ],
    "seeds": 30,
    "minutes": 2
+  },
+  "t297-arcopies-retirarse": {
+   "scenarios": [
+    "t297-retirarse-b100-base",
+    "t297-retirarse-b100-bowwalk",
+    "t297-retirarse-b100-now-nodelay",
+    "t297-retirarse-b100-now-nodelay-bowwalk"
+   ],
+   "seeds": 30,
+   "minutes": 2
+  },
+  "t297-arcopies-avanzar": {
+   "scenarios": [
+    "t297-avanzar-b100-base",
+    "t297-avanzar-b100-bowwalk",
+    "t297-avanzar-b100-now-nodelay",
+    "t297-avanzar-b100-now-nodelay-bowwalk"
+   ],
+   "seeds": 30,
+   "minutes": 2
   }
  },
  "checks": [
@@ -115184,6 +115204,330 @@
    "red": {
     "kind": "minecraft:vindicator",
     "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t297-retirarse-b100-base",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:24",
+    "instruction:RETIRARSE",
+    "instructionAt:10",
+    "nostuck",
+    "ordResp"
+   ],
+   "note": "F274: copia de t285-retirarse-b100-base (control)",
+   "blue": {
+    "kind": "guard",
+    "count": 100,
+    "role": "mix:shield=50,archer=50",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 400,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t297-retirarse-b100-bowwalk",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:24",
+    "instruction:RETIRARSE",
+    "instructionAt:10",
+    "nostuck",
+    "ordResp",
+    "ord:bowWalk"
+   ],
+   "note": "F274: copia de t285-retirarse-b100-base, tags = ['ord:bowWalk']",
+   "blue": {
+    "kind": "guard",
+    "count": 100,
+    "role": "mix:shield=50,archer=50",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 400,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t297-retirarse-b100-now-nodelay",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:24",
+    "instruction:RETIRARSE",
+    "instructionAt:10",
+    "nostuck",
+    "ordResp",
+    "ord:now",
+    "ord:nodelay"
+   ],
+   "note": "F274: copia de t285-retirarse-b100-base, tags = ['ord:now', 'ord:nodelay']",
+   "blue": {
+    "kind": "guard",
+    "count": 100,
+    "role": "mix:shield=50,archer=50",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 400,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t297-retirarse-b100-now-nodelay-bowwalk",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:24",
+    "instruction:RETIRARSE",
+    "instructionAt:10",
+    "nostuck",
+    "ordResp",
+    "ord:now",
+    "ord:nodelay",
+    "ord:bowWalk"
+   ],
+   "note": "F274: copia de t285-retirarse-b100-base, tags = ['ord:now', 'ord:nodelay', 'ord:bowWalk']",
+   "blue": {
+    "kind": "guard",
+    "count": 100,
+    "role": "mix:shield=50,archer=50",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 400,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t297-avanzar-b100-base",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:24",
+    "instruction:AVANZAR",
+    "instructionAt:10",
+    "nostuck",
+    "ordResp"
+   ],
+   "note": "F274: copia de t285-avanzar-b100-base (control)",
+   "blue": {
+    "kind": "guard",
+    "count": 100,
+    "role": "mix:shield=50,archer=50",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 400,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t297-avanzar-b100-bowwalk",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:24",
+    "instruction:AVANZAR",
+    "instructionAt:10",
+    "nostuck",
+    "ordResp",
+    "ord:bowWalk"
+   ],
+   "note": "F274: copia de t285-avanzar-b100-base, tags = ['ord:bowWalk']",
+   "blue": {
+    "kind": "guard",
+    "count": 100,
+    "role": "mix:shield=50,archer=50",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 400,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t297-avanzar-b100-now-nodelay",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:24",
+    "instruction:AVANZAR",
+    "instructionAt:10",
+    "nostuck",
+    "ordResp",
+    "ord:now",
+    "ord:nodelay"
+   ],
+   "note": "F274: copia de t285-avanzar-b100-base, tags = ['ord:now', 'ord:nodelay']",
+   "blue": {
+    "kind": "guard",
+    "count": 100,
+    "role": "mix:shield=50,archer=50",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 400,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t297-avanzar-b100-now-nodelay-bowwalk",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:24",
+    "instruction:AVANZAR",
+    "instructionAt:10",
+    "nostuck",
+    "ordResp",
+    "ord:now",
+    "ord:nodelay",
+    "ord:bowWalk"
+   ],
+   "note": "F274: copia de t285-avanzar-b100-base, tags = ['ord:now', 'ord:nodelay', 'ord:bowWalk']",
+   "blue": {
+    "kind": "guard",
+    "count": 100,
+    "role": "mix:shield=50,archer=50",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 400,
     "role": "native",
     "rank": 0,
     "formation": "LINE",
