@@ -120,6 +120,7 @@
     "F271 (30-nov, solo sim, n=30, 2 semillas): con arsenal:hurtEnemy el dragonacero de hielo baja el dano recibido 57->25 (+1,2 vivos de 8) y el de fuego 59->43 (+0,7). Pasarlo al juego (compat/ para guardias propios) = David. F276 mide si vale para rayo y plata",
     "F276 (30-nov, solo sim, n=30): arsenal:hurtEnemy no es general: la espada de plata de IaF mejora contra no muertos (-1,27 s, 8,9 EE) pero el dragonacero de rayo empeora (+1,16 s, +8,7 dano, -0,63 vivos). Si David pasa hurtEnemy al juego, decidir arma por arma (hielo, fuego, plata si; rayo no)",
     "F280 (30-nov, solo sim, n=30): arsenal:hurtEnemy tambien despierta Cataclysm (forjas infernal/vacio: -0,8 s, -25 dano recibido, +1,2 vivos) y Alex's Caves (garrote: victoria 20->100 %, vivos 0,4->7,7); daga desolada sin dato. Lista arma por arma para David con F271/F276",
+    "F282 (30-nov, solo sim, n=30): corrige F281: contra 3 ravagers (sin grupo fuera del suelo, 4,1 vivos) la interaccion forja x grupo es +0,47 vivos (1,2 EE), -6,6 dano (0,9 EE): ERA EL SUELO. Grupo y forja suman por separado (grupo +1,5/+2,0 vivos; forja +0,9 con grupo). Sigue sin hacer falta doctrina por arma",
     "F281 (30-nov, solo sim, n=30): la capa de grupo (foco + melee:sync) sigue valiendo con armas de efecto: con la forja de Cataclysm vale MAS con el empuje (+1,13 vivos, -24 dano recibido, 3,1/3,9 EE; sin grupo pierde siempre), con el garrote aturdidor igual (+0,8, 1,2 EE). No hace falta doctrina por arma",
     "Informar a David (no bloquea): [combat] bowWalk = true por defecto desde F277 (2026-11-30; F274/F275 n=30 pareadas, 2 semillas: AVANZAR 100 ordT90 -0,70 s, RETIRARSE -0,39 s, sin perder vivos ni flechas; regresion 0 rojas). Los arqueros no pisan la ruta de una orden pendiente al apuntar. Se apaga con la clave"
   ],
@@ -503,6 +504,7 @@
     "F278": "CERRADA: SIRVE A ESCALA (b64 -1,24 s 3,9 EE; b16 cola p90 15 s no es el arco)",
     "F279": "CERRADA: SUMAN (6/6 filas de 64/100 bajan ordT90; p90 a 100 sin llegar a 3 s)",
     "F280": "CERRADA: DESPIERTA 3 DE 4 (forjas Cataclysm y garrote AC si; daga neutra en el suelo); a la lista de David",
+    "F282": "CERRADA: ERA EL SUELO (interaccion +0,47 vivos 1,2 EE, -6,6 dano 0,9 EE; forge3-solo 4,13 vivos)",
     "F281": "CERRADA: CAMBIA LA TACTICA solo forja y al reves (grupo vale MAS con empuje: +1,13 vivos 3,1 EE, base-solo en el suelo); garrote NO CAMBIA",
     "F282": "despachada 30-nov t11: forja vs 3 devastadores, seed 30700",
     "F283": "despachada 30-nov t11: 8 vs 12/16 vindicadores completo vs solo, seed 30800",

@@ -1195,6 +1195,9 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   pareadas, 1 semilla): con la forja contra 4 ravagers, sin grupo se pierde casi siempre (0-27 %) y con grupo se gana
   97-100 %; con el empuje vale todavía más (+1,1 vivos de 8). Con el garrote aturdidor contra 8 ravagers el grupo
   suma +0,8 vivos (no significativo). No hace falta cambiar la doctrina según el arma.
+- Corrección (F282, t307, n = 30 pareadas, 1 semilla, contra 3 ravagers para que sin grupo no se pierda todo): el grupo
+  vale lo mismo con o sin el empuje de la forja (+1,5 frente a +2,0 vivos de 8; diferencia no significativa). Lo de
+  "vale más con el empuje" de F281 era efecto del suelo. Grupo y forja suman cada uno por su lado.
 
 ## En la retirada ordenada, el que se salió del camino vuelve a su puesto (F269, t289, n = 30 pareadas, 2.ª semilla; en el juego)
 

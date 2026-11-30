@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (37)
+## Vivas (36)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -62,15 +62,13 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F262]] | O8 | veredicto | 2026-11-29 | Escala: ¿el freno de IA (`lod:ai:2:0`) lleva 1000 a cumplir y abre 1200? |
 | [[F264]] | O8 | veredicto | 2026-11-29 | Escala: freno de IA solo lejos del observador (`lod:ai:2:D`, D > 0) a 1000 |
 | [[F273]] |  | descartada | 2026-11-30 | Shield Grid, capacidad 1: ¿el escudo de energía para flechas y deja salir las nuestras? |
-| [[F282]] |  | lanzada | 2026-11-30 | Arsenal: la forja contra 3 devastadores, sin suelo en `forge-solo` |
 | [[F283]] | O7 | lanzada | 2026-11-30 | ¿Paga la capa de grupo a 8 cuando la pelea es dura? 8 contra 12 y 16 vindicadores |
 | [[F284]] | O2 | lanzada | 2026-11-30 | Aldea dura con los defectos de hoy: ¿`bowWalk` ayuda o estorba al arquero en la calle? |
 
-## Cerradas recientes (20 de 258; todas en las notas de objetivo)
+## Cerradas recientes (20 de 259; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F259]] |  | NO PARA |
 | [[F260]] | O7 | MIXTO SIN SESGO |
 | [[F261]] | O9 | (en [[Turnos 2026-11-29]]) Veredicto nuevo: |
 | [[F263]] | O10 | NO ERA LOS DATOS |
@@ -90,6 +88,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F279]] | O7 | (en [[Turnos 2026-11-30]]) Veredictos nuevos. |
 | [[F280]] |  | DESPIERTA 3 DE 4 |
 | [[F281]] |  | CAMBIA LA TÁCTICA |
+| [[F282]] |  | ERA EL SUELO |
 
 ## Objetivos
 
