@@ -1,0 +1,192 @@
+{
+  "batch": "20261130-043428-t288-keep-defecto-b100",
+  "preset": "t288-keep-defecto-b100",
+  "tickrate": "sprint",
+  "runs": 91,
+  "scenarios": {
+    "t288-flanquear-b100-defecto": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.97,
+        "se": 0.02
+      },
+      "redWin": {
+        "mean": 0.03,
+        "se": 0.02
+      },
+      "blueSurvivors": {
+        "mean": 28.3,
+        "se": 2.03
+      },
+      "redSurvivors": {
+        "mean": 2.17,
+        "se": 1.7
+      },
+      "blueCasualties": {
+        "mean": 71.7,
+        "se": 2.03
+      },
+      "seconds": {
+        "mean": 86.33,
+        "se": 3.28
+      },
+      "blueDamage": {
+        "mean": 10828.97,
+        "se": 25.78
+      },
+      "redDamage": {
+        "mean": 2066.74,
+        "se": 56.23
+      },
+      "blueAccuracy": {
+        "mean": 0.9,
+        "se": 0.01
+      },
+      "meanEnemyDist": {
+        "mean": 13.17,
+        "se": 0.86
+      },
+      "cohesion": {
+        "mean": 17.07,
+        "se": 0.79
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.53,
+        "se": 0.02
+      },
+      "perfPeakMs": {
+        "mean": 7.94,
+        "se": 0.69
+      },
+      "stuck": 0,
+      "timeouts": 2
+    },
+    "t288-flanquear-b100-etiqueta": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.97,
+        "se": 0.02
+      },
+      "redWin": {
+        "mean": 0.03,
+        "se": 0.02
+      },
+      "blueSurvivors": {
+        "mean": 28.27,
+        "se": 2.19
+      },
+      "redSurvivors": {
+        "mean": 2.07,
+        "se": 1.55
+      },
+      "blueCasualties": {
+        "mean": 71.73,
+        "se": 2.19
+      },
+      "seconds": {
+        "mean": 88.45,
+        "se": 3.41
+      },
+      "blueDamage": {
+        "mean": 10834.4,
+        "se": 24.5
+      },
+      "redDamage": {
+        "mean": 2052.69,
+        "se": 63.75
+      },
+      "blueAccuracy": {
+        "mean": 0.9,
+        "se": 0.01
+      },
+      "meanEnemyDist": {
+        "mean": 13.2,
+        "se": 1.2
+      },
+      "cohesion": {
+        "mean": 19.31,
+        "se": 0.95
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.53,
+        "se": 0.02
+      },
+      "perfPeakMs": {
+        "mean": 7.69,
+        "se": 0.4
+      },
+      "stuck": 0,
+      "timeouts": 2
+    },
+    "t288-flanquear-b100-apagado": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.77,
+        "se": 0.05
+      },
+      "redWin": {
+        "mean": 0.23,
+        "se": 0.05
+      },
+      "blueSurvivors": {
+        "mean": 22.27,
+        "se": 2.68
+      },
+      "redSurvivors": {
+        "mean": 22.87,
+        "se": 8.79
+      },
+      "blueCasualties": {
+        "mean": 77.73,
+        "se": 2.68
+      },
+      "seconds": {
+        "mean": 104.38,
+        "se": 3.98
+      },
+      "blueDamage": {
+        "mean": 10465.5,
+        "se": 160.25
+      },
+      "redDamage": {
+        "mean": 2198.78,
+        "se": 75.55
+      },
+      "blueAccuracy": {
+        "mean": 0.9,
+        "se": 0.01
+      },
+      "meanEnemyDist": {
+        "mean": 12.97,
+        "se": 1.17
+      },
+      "cohesion": {
+        "mean": 20.56,
+        "se": 1.22
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.43,
+        "se": 0.01
+      },
+      "perfPeakMs": {
+        "mean": 10.38,
+        "se": 0.72
+      },
+      "stuck": 0,
+      "timeouts": 14
+    }
+  },
+  "findings": []
+}
