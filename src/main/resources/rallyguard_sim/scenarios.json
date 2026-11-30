@@ -7390,6 +7390,16 @@
    ],
    "seeds": 30,
    "minutes": 3
+  },
+  "t300-bowwalk-escala": {
+   "scenarios": [
+    "t300-avanzar-b16-base",
+    "t300-avanzar-b16-juego",
+    "t300-avanzar-b64-base",
+    "t300-avanzar-b64-juego"
+   ],
+   "seeds": 30,
+   "minutes": 2
   }
  },
  "checks": [
@@ -115894,6 +115904,166 @@
    },
    "minutes": 3,
    "note": "F276: copia de t292-arma-dragonhielo-fx, blueHand = iceandfire:silver_sword, rojo = 4 iceandfire:dread_thrall"
+  },
+  {
+   "id": "t300-avanzar-b16-base",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:24",
+    "instruction:AVANZAR",
+    "instructionAt:10",
+    "nostuck",
+    "ordResp",
+    "off:bowWalk"
+   ],
+   "note": "F278: copia de t256-avanzar-b16-r4, tags = ['off:bowWalk']",
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mix:shield=8,archer=8",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 64,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t300-avanzar-b16-juego",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:24",
+    "instruction:AVANZAR",
+    "instructionAt:10",
+    "nostuck",
+    "ordResp",
+    "ord:bowWalk"
+   ],
+   "note": "F278: copia de t256-avanzar-b16-r4, tags = ['ord:bowWalk']",
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mix:shield=8,archer=8",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 64,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t300-avanzar-b64-base",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:24",
+    "instruction:AVANZAR",
+    "instructionAt:10",
+    "nostuck",
+    "ordResp",
+    "off:bowWalk"
+   ],
+   "note": "F278: copia de t256-avanzar-b64-r4, tags = ['off:bowWalk']",
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "mix:shield=32,archer=32",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 256,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t300-avanzar-b64-juego",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:24",
+    "instruction:AVANZAR",
+    "instructionAt:10",
+    "nostuck",
+    "ordResp",
+    "ord:bowWalk"
+   ],
+   "note": "F278: copia de t256-avanzar-b64-r4, tags = ['ord:bowWalk']",
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "mix:shield=32,archer=32",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 256,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
   }
  ]
 }

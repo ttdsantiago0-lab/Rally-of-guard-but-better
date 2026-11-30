@@ -5545,8 +5545,21 @@ def gen_armageneral298(seeds=30):
     replace_round(d, 't298-arma-', new, presets); save(d)
     print(','.join(presets))
 
+def gen_bowwalkescala300(seeds=30):
+    """F278 (O7): ¿bowWalk (lectura de juego) ayuda también a 16 y 64? Copias de t256-avanzar-b{16,64}-r4 (las mismas
+    bases que t285-*-base de F265/F275, con ordResp). AVANZAR x 16 y 64: off:bowWalk (base, no depende del defecto de
+    F277) · ord:bowWalk. Un preset t300-bowwalk-escala, n = 30, sin mods, seed 30300."""
+    d = load()
+    arms = (('base', ['off:bowWalk']), ('juego', ['ord:bowWalk']))
+    rows = tuple((f't300-avanzar-b{n}-{arm}', f't256-avanzar-b{n}-r4', {'tags': t})
+                 for n in (16, 64) for arm, t in arms)
+    presets = _copies(d, rows, 't300-', 'F278', lambda sid: 't300-bowwalk-escala', seeds)
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
+    if cmd == 'gen-bowwalkescala300':
+        gen_bowwalkescala300()
     if cmd == 'gen-armageneral298':
         gen_armageneral298()
     if cmd == 'gen-bowwalkjuego298':

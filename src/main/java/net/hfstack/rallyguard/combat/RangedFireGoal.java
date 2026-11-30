@@ -58,8 +58,9 @@ public final class RangedFireGoal extends Goal {
     public static boolean simPlanMemo = false;
     /** F274/F275 (O7): who decides whether move() leaves the navigation alone while a player order's path is still
      *  pending (the shot itself is unchanged). Set per run by SimExtras, reset in SimRunner.finishBatch:
-     *  0 = config key {@code [combat] bowWalk} (game reading, off by default), 1 = sim tag {@code ord:bowWalk} (game
-     *  reading forced on), 2 = sim tag {@code ord:bowWalkOracle} (F274's measure-only reading SimExtras.ordPending). */
+     *  0 = config key {@code [combat] bowWalk} (game reading, on by default since F277), 1 = sim tag {@code ord:bowWalk}
+     *  (game reading forced on), 2 = sim tag {@code ord:bowWalkOracle} (F274's measure-only reading SimExtras.ordPending),
+     *  -1 = sim tag {@code off:bowWalk} (F277: forced off, the old behaviour whatever the key says). */
     public static int simBowWalk = 0;
     /** F275: a post younger than this (ticks) still counts as a fresh order. */
     public static final long BOW_WALK_WINDOW = 200L;
@@ -192,6 +193,7 @@ public final class RangedFireGoal extends Goal {
     }
 
     private boolean bowWalkHold() {
+        if (simBowWalk == -1) return false; // F277: off:bowWalk
         if (simBowWalk == 2) return net.hfstack.rallyguard.debug.sim.SimExtras.ordPending(guard);
         if (simBowWalk == 1 || RallyConfig.on(RallyConfig.BOW_WALK)) return orderPathPending(guard);
         return false;

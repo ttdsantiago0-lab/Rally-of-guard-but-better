@@ -165,8 +165,8 @@ public final class RallyConfig {
                         "(the blow would be wasted on its invulnerability window). Off = Guard Villagers' plain melee")
                 .define("meleeSync", true);
         BOW_WALK = b.comment("F275: an archer given a new post (order) more than 2 blocks away less than 10 s ago keeps walking there",
-                        "instead of stepping to its shooting distance; it still shoots. Off = the old behaviour")
-                .define("bowWalk", false);
+                        "instead of stepping to its shooting distance; it still shoots. Default on since F277. Off = the old behaviour")
+                .define("bowWalk", true);
         b.pop();
 
         b.comment("Field manual: what the doctrine tournament PROVED works (docs/MANUAL_DE_CAMPO.md). Each switch off = the old behaviour")
