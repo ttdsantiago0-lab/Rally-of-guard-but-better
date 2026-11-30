@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-11-30T06:25:00Z",
+  "ultimo_turno": "2026-11-30T06:50:00Z",
   "dia": "2026-11-30",
   "turnos_hoy": {
     "orquestador": 7,
@@ -117,7 +117,8 @@
     "Informar a David (no bloquea, 30-nov): F268 y F269 ponen en la rama dos claves nuevas en true si su 2.o lote y la regresion pasan: [command] slotKeepTurn (un guardia que espera puesto no pierde el turno cuando cambia el destino: arregla FLANQUEAR) y [command] retreatRepath (en retirada ordenada, el que se salio del camino vuelve a el). Puede apagarlas con la clave",
     "Para la lista de David (30-nov, F270, si da EFECTO SALTA): las armas de mod con efecto al golpear (dragonacero de Ice and Fire) no hacen efecto en manos de un guardia porque el juego solo llama a ese efecto cuando pega un jugador. Rally puede llamarlo para guardias propios: cambia lo que el jugador ve = decision suya",
     "F270 (30-nov, solo sim): las armas de Ice and Fire solo hacen su efecto en guardias si Rally llama a Item#hurtEnemy (fuego 96/96 golpes; hielo: dano recibido 61 -> 25, vivos +1,25 de 8). ¿Pasarlo al juego (compat/ para guardias propios)? Cambia lo que el jugador ve",
-    "F271 (30-nov, solo sim, n=30, 2 semillas): con arsenal:hurtEnemy el dragonacero de hielo baja el dano recibido 57->25 (+1,2 vivos de 8) y el de fuego 59->43 (+0,7). Pasarlo al juego (compat/ para guardias propios) = David. F276 mide si vale para rayo y plata"
+    "F271 (30-nov, solo sim, n=30, 2 semillas): con arsenal:hurtEnemy el dragonacero de hielo baja el dano recibido 57->25 (+1,2 vivos de 8) y el de fuego 59->43 (+0,7). Pasarlo al juego (compat/ para guardias propios) = David. F276 mide si vale para rayo y plata",
+    "F276 (30-nov, solo sim, n=30): arsenal:hurtEnemy no es general: la espada de plata de IaF mejora contra no muertos (-1,27 s, 8,9 EE) pero el dragonacero de rayo empeora (+1,16 s, +8,7 dano, -0,63 vivos). Si David pasa hurtEnemy al juego, decidir arma por arma (hielo, fuego, plata si; rayo no)"
   ],
   "despachadas": [
     "F15",
@@ -303,7 +304,8 @@
     "F271+F272+F273 (30-nov orquestador t2, Opus; un solo ejecutor)",
     "F274 (30-nov t3, Opus)",
     "F275 (30-nov t6) + analista F271 (re: lote t292 sin leer)",
-    "F276 (30-nov t7, Opus)"
+    "F276 (30-nov t7, Opus)",
+    "F277+F278 (un solo turno de ejecutor, 30-nov t8)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -489,7 +491,10 @@
     "F273": "DESCARTADA: duplicada de F249/F254",
     "F274": "CERRADA: ERA EL ARCO EN PARTE; sigue F275",
     "F271": "CERRADA: CAPACIDAD CONFIRMADA (hielo 57->25, fuego 59->43); a la lista de David; sigue F276",
-    "F276": "despachada 30-nov t7 (seed 30100, preset t298-arma-general)"
+    "F276": "CERRADA: SOLO PLATA (plata -1,27 s 8,9 EE; rayo peor con hurtEnemy); a la lista de David",
+    "F275": "CERRADA: LECTURA DE JUEGO SIRVE; sigue F277 (regresion con bowWalk=true)",
+    "F277": "despachada 30-nov t8 (regresion con [combat] bowWalk=true)",
+    "F278": "despachada 30-nov t8 (seed 30300, t300-bowwalk-escala, b16/b64)"
   },
   "pendiente_fable": [
     "PARA EL PROXIMO FABLE (30-nov t3, Opus): regla 8 del caido (F234 + F272 CAPACIDAD FALTA dos veces): leer SimDowned, por que el portador no arranca la carga (1/22). Luego: caballeria F219/F104, mazmorras F247 (varianza de tiempo), O10 variable que falta, AC MagnetUtil (F261).",
