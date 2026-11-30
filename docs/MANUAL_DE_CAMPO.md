@@ -1181,3 +1181,11 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
 - Con la etiqueta de sim `arsenal:hurtEnemy` (Rally llama a `hurtEnemy` tras cada golpe que deja vivo al blanco): el
   fuego prende en el 100 % de los golpes; con el hielo, el daño que recibe el escuadrón baja de 61 a 25 y sobrevive
   1,25 guardias más de 8. Falta confirmar el hielo con un contador arreglado. En el juego sigue apagado: decide David.
+
+## En la retirada ordenada, el que se salió del camino vuelve a su puesto (F269, t289, n = 30 pareadas, 2.ª semilla; en el juego)
+
+- Sin esto, en una salida de cuatro hacia un refugio, los guardias salían del refugio por su propio camino (no por un
+  golpe) y nadie los devolvía: solo un 28–38 % estaba dentro al final.
+- Ahora (clave `[command] retreatRepath` = true), el guardia sin blanco que quedó a más de 2 bloques de su puesto vuelve
+  a caminar hacia él: dentro 77–82 %; contra vindicadores sobreviven 3,27 de 4 frente a 1,93, con un tercio del daño.
+  Confirmado con dos semillas (F266, F269) y la regresión en verde. Se apaga con la clave.

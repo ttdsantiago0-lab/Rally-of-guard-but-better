@@ -267,6 +267,7 @@ public final class RallyConfig {
         SLOT_KEEP_TURN = b.comment("F268: a guard already waiting for a formation slot that gets a new destination keeps its turn",
                         "and its wait; only the destination changes (off = re-queued at the back with a fresh wait)")
                 .define("slotKeepTurn", true);
+        // F269 (round t289, n = 30 paired, seed 28900, regression green): refugeBlueIn 0.28 -> 0.82 vs vindicators.
         RETREAT_REPATH = b.comment("F269: in an ordered retreat, a guard with no target that ended up more than 2 blocks from",
                         "its post walks back towards it")
                 .define("retreatRepath", true);
