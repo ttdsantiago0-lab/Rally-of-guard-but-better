@@ -63,7 +63,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F264]] | O8 | veredicto | 2026-11-29 | Escala: freno de IA solo lejos del observador (`lod:ai:2:D`, D > 0) a 1000 |
 | [[F271]] |  | lanzada | 2026-11-30 | Arsenal, capacidad 3b: arreglar el contador de efecto y confirmar el hielo con otra semilla |
 | [[F273]] |  | descartada | 2026-11-30 | Shield Grid, capacidad 1: ¿el escudo de energía para flechas y deja salir las nuestras? |
-| [[F274]] | O7 | pendiente | 2026-11-30 | Responsividad: ¿el arquero frena RETIRARSE porque su meta de tiro le para los pies? |
+| [[F274]] | O7 | lanzada | 2026-11-30 | Responsividad: ¿el arquero frena RETIRARSE porque su meta de tiro le para los pies? |
 
 ## Cerradas recientes (20 de 249; todas en las notas de objetivo)
 
