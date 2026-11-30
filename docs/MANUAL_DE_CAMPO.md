@@ -1225,6 +1225,8 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   apaga con la clave.
 - También con menos guardias (F278, n = 30 pareadas): AVANZAR con 64, de 6,3 a 5,0 s; con 16, de 11,2 a 8,6 s (no
   empeora). Con 16 el 10 % más lento sigue tardando ~15 s: ahí el retraso no viene del arco.
+- Entre casas (F284, aldea del juego, 8 contra 32 Pax, n = 30 pareadas): la regla actúa pero no cambia ni la
+  victoria ni los guardias vivos (40 frente a 43 % y 50 frente a 57 %, todo dentro del ruido). No estorba en la aldea.
 
 ## Cuánto tarda hoy una orden en cumplirse (F279; n = 30 pareadas por fila; en el juego)
 
