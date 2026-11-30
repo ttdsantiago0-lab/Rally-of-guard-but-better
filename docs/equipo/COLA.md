@@ -62,7 +62,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F262]] | O8 | veredicto | 2026-11-29 | Escala: ¿el freno de IA (`lod:ai:2:0`) lleva 1000 a cumplir y abre 1200? |
 | [[F264]] | O8 | veredicto | 2026-11-29 | Escala: freno de IA solo lejos del observador (`lod:ai:2:D`, D > 0) a 1000 |
 | [[F273]] |  | descartada | 2026-11-30 | Shield Grid, capacidad 1: ¿el escudo de energía para flechas y deja salir las nuestras? |
-| [[F276]] |  | pendiente | 2026-11-30 | Arsenal, capacidad 4: ¿`arsenal:hurtEnemy` sirve más allá del hielo y el fuego (plata contra no muertos, rayo) |
+| [[F276]] |  | lanzada | 2026-11-30 | Arsenal, capacidad 4: ¿`arsenal:hurtEnemy` sirve más allá del hielo y el fuego (plata contra no muertos, rayo) |
 
 ## Cerradas recientes (20 de 252; todas en las notas de objetivo)
 
