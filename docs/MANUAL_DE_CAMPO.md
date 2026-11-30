@@ -1212,3 +1212,5 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
 - Ahora (clave `[combat] bowWalk` = true) el arquero con un puesto nuevo a más de 2 bloques (dado hace ≤ 10 s) sigue
   andando: AVANZAR −0,70 s, RETIRARSE −0,39 s, sin perder guardias vivos ni flechas. Regresión en verde (F277). Se
   apaga con la clave.
+- También con menos guardias (F278, n = 30 pareadas): AVANZAR con 64, de 6,3 a 5,0 s; con 16, de 11,2 a 8,6 s (no
+  empeora). Con 16 el 10 % más lento sigue tardando ~15 s: ahí el retraso no viene del arco.
