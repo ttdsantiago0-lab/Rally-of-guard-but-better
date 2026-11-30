@@ -118,7 +118,8 @@
     "Para la lista de David (30-nov, F270, si da EFECTO SALTA): las armas de mod con efecto al golpear (dragonacero de Ice and Fire) no hacen efecto en manos de un guardia porque el juego solo llama a ese efecto cuando pega un jugador. Rally puede llamarlo para guardias propios: cambia lo que el jugador ve = decision suya",
     "F270 (30-nov, solo sim): las armas de Ice and Fire solo hacen su efecto en guardias si Rally llama a Item#hurtEnemy (fuego 96/96 golpes; hielo: dano recibido 61 -> 25, vivos +1,25 de 8). ¿Pasarlo al juego (compat/ para guardias propios)? Cambia lo que el jugador ve",
     "F271 (30-nov, solo sim, n=30, 2 semillas): con arsenal:hurtEnemy el dragonacero de hielo baja el dano recibido 57->25 (+1,2 vivos de 8) y el de fuego 59->43 (+0,7). Pasarlo al juego (compat/ para guardias propios) = David. F276 mide si vale para rayo y plata",
-    "F276 (30-nov, solo sim, n=30): arsenal:hurtEnemy no es general: la espada de plata de IaF mejora contra no muertos (-1,27 s, 8,9 EE) pero el dragonacero de rayo empeora (+1,16 s, +8,7 dano, -0,63 vivos). Si David pasa hurtEnemy al juego, decidir arma por arma (hielo, fuego, plata si; rayo no)"
+    "F276 (30-nov, solo sim, n=30): arsenal:hurtEnemy no es general: la espada de plata de IaF mejora contra no muertos (-1,27 s, 8,9 EE) pero el dragonacero de rayo empeora (+1,16 s, +8,7 dano, -0,63 vivos). Si David pasa hurtEnemy al juego, decidir arma por arma (hielo, fuego, plata si; rayo no)",
+    "Informar a David (no bloquea): [combat] bowWalk = true por defecto desde F277 (2026-11-30; F274/F275 n=30 pareadas, 2 semillas: AVANZAR 100 ordT90 -0,70 s, RETIRARSE -0,39 s, sin perder vivos ni flechas; regresion 0 rojas). Los arqueros no pisan la ruta de una orden pendiente al apuntar. Se apaga con la clave"
   ],
   "despachadas": [
     "F15",

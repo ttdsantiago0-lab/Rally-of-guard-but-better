@@ -1204,3 +1204,11 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
 - Ahora (clave `[command] slotKeepTurn` = true) conserva turno y espera; solo cambia el destino: 0 % sin puesto,
   victoria 100 % (64) y 93 % (100), 6 pp más de guardias vivos, sin coste de tick. Confirmado con dos semillas
   (F265, F268) y la regresión en verde. Se apaga con la clave.
+
+## El arquero que recibe una orden de moverse no se para a apuntar hasta llegar (F274, F275, F277; n = 30 pareadas, 2 semillas; en el juego)
+
+- Antes, la meta de tiro del arco pisaba la ruta de la orden: con 100 guardias, AVANZAR tardaba 5,3 s en tener al
+  90 % en su puesto y RETIRARSE 4,2 s.
+- Ahora (clave `[combat] bowWalk` = true) el arquero con un puesto nuevo a más de 2 bloques (dado hace ≤ 10 s) sigue
+  andando: AVANZAR −0,70 s, RETIRARSE −0,39 s, sin perder guardias vivos ni flechas. Regresión en verde (F277). Se
+  apaga con la clave.
