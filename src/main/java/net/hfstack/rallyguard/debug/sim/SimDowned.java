@@ -31,13 +31,20 @@ import java.util.function.Predicate;
  *       post) at 60 % speed and does not fight; the nearest other healthy shield guard places itself between the
  *       carrier and the nearest red unit. Without {@code carry} the group follows its order without the downed one.</li>
  * </ul>
+ * <ul>
+ *   <li>{@code downed:ignored} (F272, with {@code downed}) - red units drop a downed guard as their target (every tick
+ *       and at the fall) and cannot pick it again ({@link #refuseTarget}, from SimRunner's LivingChangeTargetEvent);
+ *       area blows (sweep) can still kill it.</li>
+ * </ul>
  * Carrier and screen are skipped by {@code Tactics.step} while busy ({@link #busy}), so the retreat's own repath does
  * not take them off their task; the guard's mode is never changed (GuardModes rule), only its navigation.
  * Extras: {@code downedAt} (tick of the first fall, -1 never), {@code downedCount}, {@code downedKilled},
  * {@code carryStart} (tick of the first pick-up, -1 never), {@code carryCount}, {@code carrierHits},
  * {@code woundBack} (1 = every wounded guard alive inside the refuge at the end), {@code woundAlive},
  * {@code allBack} (1 = every blue guard alive inside the refuge), {@code othersAlive} (blue alive that were not
- * wounded), {@code woundInT} (seconds until the wounded guard first stood inside the refuge, -1 never).
+ * wounded), {@code woundInT} (seconds until the wounded guard first stood inside the refuge, -1 never),
+ * {@code downedLifeTicks} (F272: sum over downed guards of the ticks each stayed alive after falling, until it died or
+ * the run ended), {@code downedSaved} (F272: downed guards alive at the end), {@code redTargetDrops} (F272).
  */
 public final class SimDowned {
     private SimDowned() {
@@ -47,6 +54,7 @@ public final class SimDowned {
     public static int woundPct = 100;
     public static boolean downed = false;
     public static boolean carry = false;
+    public static boolean ignored = false; // F272: downed:ignored
 
     private static final double SPEED = 1.25D;
     private static final double CARRY_SPEED = SPEED * 0.6D;
@@ -58,6 +66,8 @@ public final class SimDowned {
     private static final Set<UUID> BUSY = new HashSet<>(); // carriers and screens this tick
     private static boolean woundDone;
     private static int woundInTick;
+    private static int lastTick;
+    private static long lifeTicks; // F272: ticks alive after the fall, of downed guards already dead
 
     /** Called by SimExtras.begin with the run's tags. */
     public static void begin(SimScenario s) {
@@ -68,6 +78,8 @@ public final class SimDowned {
         BUSY.clear();
         woundDone = false;
         woundInTick = -1;
+        lastTick = 0;
+        lifeTicks = 0;
         woundK = 0;
         woundPct = 100;
         String w = s.tag("wound");
@@ -82,9 +94,12 @@ public final class SimDowned {
         }
         downed = s.tags().contains("downed");
         carry = downed && s.tags().contains("carry");
+        ignored = downed && s.tags().contains("downed:ignored");
         if (downed) {
             SimExtras.put("downedAt", -1);
             SimExtras.put("carryStart", -1);
+            SimExtras.put("downedLifeTicks", 0);
+            SimExtras.put("downedSaved", 0);
         }
     }
 
@@ -99,6 +114,11 @@ public final class SimDowned {
 
     public static boolean isDowned(LivingEntity e) {
         return !DOWNED.isEmpty() && e != null && DOWNED.containsKey(e.getUUID());
+    }
+
+    /** F272 (downed:ignored): true when a red unit is about to target a downed guard (SimRunner cancels it). */
+    public static boolean refuseTarget(LivingEntity mob, LivingEntity newTarget) {
+        return ignored && newTarget != null && isDowned(newTarget);
     }
 
     private static boolean shield(Guard g) {
@@ -128,6 +148,11 @@ public final class SimDowned {
         guard.setDeltaMovement(Vec3.ZERO);
         SimExtras.count("downedCount");
         if (SimExtras.get("downedAt") < 0) SimExtras.put("downedAt", tick);
+        if (ignored && event.getSource().getEntity() instanceof net.minecraft.world.entity.Mob m
+                && m.getTarget() == guard) { // F272: the one that felled it lets go at once
+            m.setTarget(null);
+            SimExtras.count("redTargetDrops");
+        }
     }
 
     /** LivingDamageEvent.Post on a blue guard: blows taken by a carrier while carrying. */
@@ -156,12 +181,22 @@ public final class SimDowned {
             }
         }
         BUSY.clear();
+        lastTick = tick;
         if (!downed || DOWNED.isEmpty()) return;
+        if (ignored) { // F272: no red unit keeps a downed guard as its target
+            for (LivingEntity r : red) {
+                if (r instanceof net.minecraft.world.entity.Mob m && m.isAlive() && isDowned(m.getTarget())) {
+                    m.setTarget(null);
+                    SimExtras.count("redTargetDrops");
+                }
+            }
+        }
         Map<UUID, Guard> byId = new HashMap<>();
         for (Guard g : blue) byId.put(g.getUUID(), g);
         for (UUID d : new ArrayList<>(DOWNED.keySet())) {
             Guard dg = byId.get(d);
             if (dg == null || !dg.isAlive()) { // dead (guardsOf lists only the living)
+                lifeTicks += Math.max(0, tick - DOWNED.get(d)); // F272
                 DOWNED.remove(d);
                 CARRIER_OF.remove(d);
                 CARRYING.remove(d);
@@ -259,6 +294,18 @@ public final class SimDowned {
     /** At the end of a run with a refuge: the F234 extras. {@code all} = every blue unit of the run (dead included). */
     public static void end(List<LivingEntity> all, Predicate<LivingEntity> inRefuge) {
         if (!active()) return;
+        if (downed) { // F272: the ones still downed at the end are alive (dead ones left DOWNED in tick)
+            long life = lifeTicks;
+            int saved = 0;
+            for (LivingEntity e : all) {
+                Integer fell = DOWNED.get(e.getUUID());
+                if (fell == null || !e.isAlive()) continue;
+                saved++;
+                life += Math.max(0, lastTick - fell);
+            }
+            SimExtras.put("downedLifeTicks", life);
+            SimExtras.put("downedSaved", saved);
+        }
         int woundIn = 0, woundAlive = 0, others = 0, allIn = 0;
         for (LivingEntity e : all) {
             boolean alive = e.isAlive();

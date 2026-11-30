@@ -7322,6 +7322,26 @@
    ],
    "seeds": 30,
    "minutes": 2
+  },
+  "t292-arma-efecto": {
+   "scenarios": [
+    "t292-arma-dragonfuego",
+    "t292-arma-dragonfuego-fx",
+    "t292-arma-dragonhielo",
+    "t292-arma-dragonhielo-fx"
+   ],
+   "seeds": 30,
+   "minutes": 3
+  },
+  "t293-caido-ign": {
+   "scenarios": [
+    "t293-vind-utilitaria",
+    "t293-vind-utilitaria-ign",
+    "t293-vind-moralista",
+    "t293-vind-moralista-ign"
+   ],
+   "seeds": 30,
+   "minutes": 2
   }
  },
  "checks": [
@@ -114885,6 +114905,276 @@
     "wound:1:25"
    ],
    "note": "F234: copia de t286-vind-base, tags = ['retreat:repath', 'wound:1:25']",
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "mix:shield=2,archer=2",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:vindicator",
+    "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t292-arma-dragonfuego",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "blueHand:iceandfire:dragonsteel_fire_sword"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "kind": "ravager",
+    "count": 4,
+    "role": "native"
+   },
+   "minutes": 3,
+   "note": "F271: copia de t290-arma-dragonfuego (control)"
+  },
+  {
+   "id": "t292-arma-dragonfuego-fx",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "blueHand:iceandfire:dragonsteel_fire_sword",
+    "arsenal:hurtEnemy"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "kind": "ravager",
+    "count": 4,
+    "role": "native"
+   },
+   "minutes": 3,
+   "note": "F271: copia de t290-arma-dragonfuego-fx (control)"
+  },
+  {
+   "id": "t292-arma-dragonhielo",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "blueHand:iceandfire:dragonsteel_ice_sword"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "kind": "ravager",
+    "count": 4,
+    "role": "native"
+   },
+   "minutes": 3,
+   "note": "F271: copia de t290-arma-dragonhielo (control)"
+  },
+  {
+   "id": "t292-arma-dragonhielo-fx",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "blueHand:iceandfire:dragonsteel_ice_sword",
+    "arsenal:hurtEnemy"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "kind": "ravager",
+    "count": 4,
+    "role": "native"
+   },
+   "minutes": 3,
+   "note": "F271: copia de t290-arma-dragonhielo-fx (control)"
+  },
+  {
+   "id": "t293-vind-utilitaria",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:40",
+    "nostuck",
+    "refuge:house",
+    "instruction:RETIRARSE",
+    "instructionAt:0",
+    "retreat:flee",
+    "retreat:repath",
+    "wound:1:25",
+    "downed"
+   ],
+   "note": "F272: copia de t291-vind-utilitaria (control)",
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "mix:shield=2,archer=2",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:vindicator",
+    "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t293-vind-utilitaria-ign",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:40",
+    "nostuck",
+    "refuge:house",
+    "instruction:RETIRARSE",
+    "instructionAt:0",
+    "retreat:flee",
+    "retreat:repath",
+    "wound:1:25",
+    "downed",
+    "downed:ignored"
+   ],
+   "note": "F272: copia de t291-vind-utilitaria, tags = ['downed:ignored']",
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "mix:shield=2,archer=2",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:vindicator",
+    "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t293-vind-moralista",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:40",
+    "nostuck",
+    "refuge:house",
+    "instruction:RETIRARSE",
+    "instructionAt:0",
+    "retreat:flee",
+    "retreat:repath",
+    "wound:1:25",
+    "downed",
+    "carry"
+   ],
+   "note": "F272: copia de t291-vind-moralista (control)",
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "mix:shield=2,archer=2",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:vindicator",
+    "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t293-vind-moralista-ign",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:40",
+    "nostuck",
+    "refuge:house",
+    "instruction:RETIRARSE",
+    "instructionAt:0",
+    "retreat:flee",
+    "retreat:repath",
+    "wound:1:25",
+    "downed",
+    "carry",
+    "downed:ignored"
+   ],
+   "note": "F272: copia de t291-vind-moralista, tags = ['downed:ignored']",
    "blue": {
     "kind": "guard",
     "count": 4,

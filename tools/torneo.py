@@ -5473,8 +5473,33 @@ def gen_salidacaido291(seeds=30):
     presets = _copies(d, rows, 't291-', 'F234', lambda sid: 't291-salida-caido-' + sid.split('-')[1], seeds)
     save(d); print(','.join(presets))
 
+def gen_armaefecto292(seeds=30):
+    """F271: arsenal, capacidad 3b: la foto "antes" de SimArsenal.meleeHit se toma antes de hurtEnemy. Copias exactas
+    de t290-arma-{dragonfuego,dragonhielo}[-fx] (sin hierro). Un preset t292-arma-efecto, n = 30,
+    mods=iceandfire,uranus,jupiter,citadel, seed 29400."""
+    d = load()
+    rows = tuple((f't292-arma-{arm}' + ('-fx' if fx else ''), f't290-arma-{arm}' + ('-fx' if fx else ''), {})
+                 for arm in ('dragonfuego', 'dragonhielo') for fx in (False, True))
+    presets = _copies(d, rows, 't292-', 'F271', lambda sid: 't292-arma-efecto', seeds)
+    save(d); print(','.join(presets))
+
+def gen_caidoign293(seeds=30):
+    """F272 (O3): el caído, capacidad 2: el rojo suelta al caído y no lo puede volver a elegir (downed:ignored, solo
+    sim). Copias de t291-vind-{utilitaria,moralista} (retreat:repath + wound:1:25 + downed [+ carry]), cada una sin y
+    con downed:ignored. Un preset t293-caido-ign, n = 30, sin mods, seed 29500."""
+    d = load()
+    rows = tuple((f't293-vind-{arm}' + ('-ign' if ign else ''), f't291-vind-{arm}',
+                  {'tags': ['downed:ignored']} if ign else {})
+                 for arm in ('utilitaria', 'moralista') for ign in (False, True))
+    presets = _copies(d, rows, 't293-', 'F272', lambda sid: 't293-caido-ign', seeds)
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
+    if cmd == 'gen-armaefecto292':
+        gen_armaefecto292()
+    if cmd == 'gen-caidoign293':
+        gen_caidoign293()
     if cmd == 'gen-acsync261':
         gen_acsync261()
     if cmd == 'gen-ac800253':

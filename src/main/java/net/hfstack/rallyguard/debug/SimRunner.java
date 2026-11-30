@@ -2138,6 +2138,15 @@ public final class SimRunner {
             net.hfstack.rallyguard.debug.sim.SimDowned.pre(event, g, tick);
     }
 
+    /** F272 (sim only, tag downed:ignored): a red unit may not pick a downed blue guard as its target. */
+    @SubscribeEvent
+    public void onRedChangeTarget(net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent event) {
+        if (!SimProbe.active || !net.hfstack.rallyguard.debug.sim.SimDowned.ignored) return;
+        if (SimProbe.sideOf(event.getEntity()) != 1) return;
+        if (net.hfstack.rallyguard.debug.sim.SimDowned.refuseTarget(event.getEntity(), event.getNewAboutToBeSetTarget()))
+            event.setCanceled(true);
+    }
+
     @SubscribeEvent
     public void onDamage(LivingDamageEvent.Post event) {
         if (!SimProbe.active) return;

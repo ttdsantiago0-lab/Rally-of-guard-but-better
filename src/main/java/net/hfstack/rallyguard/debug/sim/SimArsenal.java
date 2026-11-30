@@ -59,6 +59,9 @@ public final class SimArsenal {
     public static void meleeHit(LivingEntity victim, LivingEntity attacker, int tick) {
         if (IN_CALL) return; // F270: damage done by the weapon's own effect is not a new blow
         SimExtras.count("fx:hits");
+        // F271: the "before" picture is taken BEFORE hurtEnemy, or the effect it adds counts as already there.
+        Pending before = new Pending(victim, victim.getRemainingFireTicks() > 0,
+                new HashSet<>(victim.getActiveEffectsMap().keySet()), tick);
         if (simHurtEnemy && attacker != null && victim.isAlive() && victim.getHealth() > 0.0F) {
             net.minecraft.world.item.ItemStack stack = attacker.getMainHandItem();
             if (!stack.isEmpty()) {
@@ -74,8 +77,7 @@ public final class SimArsenal {
             }
         }
         if (PENDING.size() > 4096) return; // never grows without bound
-        PENDING.add(new Pending(victim, victim.getRemainingFireTicks() > 0,
-                new HashSet<>(victim.getActiveEffectsMap().keySet()), tick));
+        PENDING.add(before);
     }
 
     /** Once per simulation tick: checks the hits of earlier ticks. */
