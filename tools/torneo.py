@@ -5613,8 +5613,58 @@ def gen_armagrupo306(seeds=30):
     presets = _copies(d, tuple(rows), 't306-', 'F281', lambda sid: 't306-arma-grupo', seeds)
     save(d); print(','.join(presets))
 
+def gen_armagrupo307(seeds=30):
+    """F282: copia exacta de las 4 filas forge* de gen_armagrupo306 (t306-arma-forge[-fx][-solo]) con el rojo en 3
+    ravager (nada mas cambia): ¿sale forge-solo del suelo y sigue la interaccion efecto x capa de grupo? Un preset
+    t307-forja3, n = 30, seed 30700, mods = los de F281."""
+    d = load()
+    rows = []
+    for fx in ('', '-fx'):
+        for solo in ('', '-solo'):
+            rows.append((f't307-forge3{fx}{solo}', f't306-arma-forge{fx}{solo}', {'red': 3}))
+    presets = _copies(d, tuple(rows), 't307-', 'F282', lambda sid: 't307-forja3', seeds)
+    save(d); print(','.join(presets))
+
+def gen_llano308(seeds=30):
+    """F283 (O7): copias exactas de t270-llano-nada-v8 / -solo (gen_llano270) con el rojo en 12 y en 16 vindicator
+    (solo cambia la etiqueta guardians:minecraft:vindicator:N). Un preset t308-llano-duro, n = 30, seed 30800
+    pareada, mods iceandfire,uranus,jupiter,alexscaves,citadel. Sin Java."""
+    d = load()
+    rows = []
+    for n in (12, 16):
+        for solo in ('', '-solo'):
+            rows.append((f't308-v{n}{solo}', f't270-llano-nada-v8{solo}', {'vind': n}))
+    by = {s['id']: s for s in d['scenarios']}
+    new, presets = [], {}
+    for sid, base, ch in rows:
+        sc = json.loads(json.dumps(by[base]))
+        sc['id'] = sid
+        sc['tags'] = [f"guardians:minecraft:vindicator:{ch['vind']}" if t == 'guardians:minecraft:vindicator:8' else t
+                      for t in sc['tags']]
+        sc['note'] = f"F283: copia de {base}, rojo = {ch['vind']} vindicator"
+        new.append(sc)
+        presets.setdefault('t308-llano-duro', {'scenarios': [], 'seeds': seeds, 'minutes': sc['minutes']})['scenarios'].append(sid)
+    replace_round(d, 't308-', new, presets); save(d)
+    print(','.join(presets))
+
+def gen_aldeawalk309(seeds=30):
+    """F284 (O2): copias exactas de t239-e4a4-sync y t239-s4a4-sync (defectos de hoy), cada una con un gemelo
+    + off:bowWalk. Un preset t309-aldea-walk, n = 30, seed 30900, mods=bestiario."""
+    d = load()
+    nw = {'tags': ['off:bowWalk']}
+    rows = (('t309-e4a4', 't239-e4a4-sync', {}), ('t309-e4a4-nowalk', 't239-e4a4-sync', nw),
+            ('t309-s4a4', 't239-s4a4-sync', {}), ('t309-s4a4-nowalk', 't239-s4a4-sync', nw))
+    presets = _copies(d, rows, 't309-', 'F284', lambda sid: 't309-aldea-walk', seeds)
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
+    if cmd == 'gen-armagrupo307':
+        gen_armagrupo307()
+    if cmd == 'gen-llano308':
+        gen_llano308()
+    if cmd == 'gen-aldeawalk309':
+        gen_aldeawalk309()
     if cmd == 'gen-armagrupo306':
         gen_armagrupo306()
     if cmd == 'gen-ordvigente304':
