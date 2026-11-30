@@ -1222,3 +1222,13 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   apaga con la clave.
 - También con menos guardias (F278, n = 30 pareadas): AVANZAR con 64, de 6,3 a 5,0 s; con 16, de 11,2 a 8,6 s (no
   empeora). Con 16 el 10 % más lento sigue tardando ~15 s: ahí el retraso no viene del arco.
+
+## Cuánto tarda hoy una orden en cumplirse (F279; n = 30 pareadas por fila; en el juego)
+
+- Con los tres arreglos de hoy juntos (`[combat] bowWalk`, `[command] slotKeepTurn`, `[command] retreatRepath`), el
+  90 % de los guardias llega a su puesto en (media, con 16 / 64 / 100 guardias): AVANZAR 6,6 / 5,0 / 4,6 s,
+  RETIRARSE 6,8 / 4,3 / 3,9 s, FLANQUEAR 15,3 / 19,6 / 21,2 s. Sin ellos: AVANZAR 14,7 / 8,1 / 7,5 s, RETIRARSE
+  6,5 / 5,8 / 4,5 s, FLANQUEAR 24,9 / 26,5 / 27,2 s. Ninguna fila pierde guardias.
+- El 10 % de peleas más lentas con 100: AVANZAR 5,5 s, RETIRARSE 4,5 s, FLANQUEAR 27 s (meta: 3 s; aún no).
+- FLANQUEAR con 100 contra la horda gana 90 % de las veces (antes 53 %).
+- Con 16 lo que tarda es el camino de los arqueros, no el arco ni el cuerpo a cuerpo.
