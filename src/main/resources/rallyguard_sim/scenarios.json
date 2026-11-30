@@ -7502,6 +7502,24 @@
    ],
    "seeds": 60,
    "minutes": 3
+  },
+  "t311-llano-mixta": {
+   "scenarios": [
+    "t311-v8p4",
+    "t311-v8p4-solo",
+    "t311-v10p6",
+    "t311-v10p6-solo"
+   ],
+   "seeds": 30,
+   "minutes": 3
+  },
+  "t312-sordera": {
+   "scenarios": [
+    "t312-pill",
+    "t312-pill-deaf"
+   ],
+   "seeds": 60,
+   "minutes": 2
   }
  },
  "checks": [
@@ -117668,6 +117686,193 @@
    },
    "minutes": 3,
    "note": "F285: copia de t308-v12-solo (control)"
+  },
+  {
+   "id": "t311-v8p4",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "struct",
+    "guardians:minecraft:vindicator:8"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:pillager",
+    "count": 4,
+    "role": "native",
+    "rank": 0
+   },
+   "minutes": 3,
+   "note": "F286: copia de t270-llano-nada-v8, guardianes = 8 vindicator, rojo = 4 pillager"
+  },
+  {
+   "id": "t311-v8p4-solo",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "struct",
+    "guardians:minecraft:vindicator:8",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:pillager",
+    "count": 4,
+    "role": "native",
+    "rank": 0
+   },
+   "minutes": 3,
+   "note": "F286: copia de t270-llano-nada-v8-solo, guardianes = 8 vindicator, rojo = 4 pillager"
+  },
+  {
+   "id": "t311-v10p6",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "struct",
+    "guardians:minecraft:vindicator:10"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:pillager",
+    "count": 6,
+    "role": "native",
+    "rank": 0
+   },
+   "minutes": 3,
+   "note": "F286: copia de t270-llano-nada-v8, guardianes = 10 vindicator, rojo = 6 pillager"
+  },
+  {
+   "id": "t311-v10p6-solo",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "struct",
+    "guardians:minecraft:vindicator:10",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:pillager",
+    "count": 6,
+    "role": "native",
+    "rank": 0
+   },
+   "minutes": 3,
+   "note": "F286: copia de t270-llano-nada-v8-solo, guardianes = 10 vindicator, rojo = 6 pillager"
+  },
+  {
+   "id": "t312-pill",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:minecraft:pillager",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:40",
+    "nostuck",
+    "refuge:house",
+    "instruction:RETIRARSE",
+    "instructionAt:0",
+    "retreat:flee"
+   ],
+   "note": "F287: copia de t286-pill-base (control)",
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "mix:shield=2,archer=2",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:pillager",
+    "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t312-pill-deaf",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:minecraft:pillager",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:40",
+    "nostuck",
+    "refuge:house",
+    "instruction:RETIRARSE",
+    "instructionAt:0",
+    "retreat:flee",
+    "retreat:deaf"
+   ],
+   "note": "F287: copia de t286-pill-base, tags = ['retreat:deaf']",
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "mix:shield=2,archer=2",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:pillager",
+    "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
   }
  ]
 }

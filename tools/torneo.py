@@ -5665,8 +5665,43 @@ def gen_llano310(seeds=60):
     presets = _copies(d, rows, 't310-', 'F285', lambda sid: 't310-llano12', seeds)
     save(d); print(','.join(presets))
 
+def gen_mixta311(seeds=30):
+    """F286 (O7): ¿paga la capa de grupo a 8 en pelea mixta? Copias de t270-llano-nada-v8 / -solo (bases de F283) con
+    guardians:minecraft:vindicator:N (como gen_llano308) y el rojo = P minecraft:pillager (native, rango 0, como
+    t286-pill-base). Brazos v8p4 y v10p6, completo y -solo. Un preset t311-llano-mixta, n = 30, seed 31100 pareada,
+    mods iceandfire,uranus,jupiter,alexscaves,citadel. Sin Java."""
+    d = load()
+    by = {s['id']: s for s in d['scenarios']}
+    new, presets = [], {}
+    for n, p in ((8, 4), (10, 6)):
+        for solo in ('', '-solo'):
+            base = f't270-llano-nada-v8{solo}'
+            sc = json.loads(json.dumps(by[base]))
+            sc['id'] = f't311-v{n}p{p}{solo}'
+            sc['tags'] = [f'guardians:minecraft:vindicator:{n}' if t == 'guardians:minecraft:vindicator:8' else t
+                          for t in sc['tags']]
+            sc['red'].update({'kind': 'minecraft:pillager', 'count': p, 'role': 'native', 'rank': 0})
+            sc['note'] = f'F286: copia de {base}, guardianes = {n} vindicator, rojo = {p} pillager'
+            new.append(sc)
+            presets.setdefault('t311-llano-mixta', {'scenarios': [], 'seeds': seeds, 'minutes': sc['minutes']})['scenarios'].append(sc['id'])
+    replace_round(d, 't311-', new, presets); save(d)
+    print(','.join(presets))
+
+def gen_sordera312(seeds=60):
+    """F287 (O3): 2.o lote de retreat:deaf sobre el re-encaminado por defecto (F269). Copias de t286-pill-base:
+    t312-pill (control exacto) · t312-pill-deaf (+ retreat:deaf). Un preset t312-sordera, n = 60, seed 31200
+    pareada, sin mods. Sin Java."""
+    d = load()
+    rows = (('t312-pill', 't286-pill-base', {}), ('t312-pill-deaf', 't286-pill-base', {'tags': ['retreat:deaf']}))
+    presets = _copies(d, rows, 't312-', 'F287', lambda sid: 't312-sordera', seeds)
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
+    if cmd == 'gen-mixta311':
+        gen_mixta311()
+    if cmd == 'gen-sordera312':
+        gen_sordera312()
     if cmd == 'gen-llano310':
         gen_llano310()
     if cmd == 'gen-armagrupo307':
