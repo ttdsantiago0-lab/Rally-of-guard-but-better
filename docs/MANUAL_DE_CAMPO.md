@@ -1187,6 +1187,10 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
 - Probado más allá (F276, t298, n = 30 pareadas, 1 semilla): la espada de plata contra no muertos (`dread_thrall`)
   mata 1,3 s antes con la etiqueta (9,4 → 8,2 s). El dragonacero de rayo contra ravagers va **peor** con ella: tarda
   1,2 s más, recibe 9 puntos más de daño y pierde 0,6 guardias de 8. Si se enciende en el juego, sin el rayo.
+- Cataclysm y Alex's Caves (F280, t305, n = 30 pareadas, 1 semilla, contra 4 ravagers): con la etiqueta las dos
+  forjas de Cataclysm (empuje) matan 0,8 s antes, reciben ~25 puntos menos de daño y salvan 1,2-1,3 guardias de 8; el
+  garrote primitivo (aturdir) pasa de perder el 80 % a ganar siempre con 7,7 vivos de 8. La daga desolada pierde igual
+  con o sin ella (blanco demasiado duro para medirla).
 
 ## En la retirada ordenada, el que se salió del camino vuelve a su puesto (F269, t289, n = 30 pareadas, 2.ª semilla; en el juego)
 
