@@ -1180,7 +1180,10 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   dragonacero, así que un guardia con espada de fuego o de hielo pega como con una espada normal muy fuerte.
 - Con la etiqueta de sim `arsenal:hurtEnemy` (Rally llama a `hurtEnemy` tras cada golpe que deja vivo al blanco): el
   fuego prende en el 100 % de los golpes; con el hielo, el daño que recibe el escuadrón baja de 61 a 25 y sobrevive
-  1,25 guardias más de 8. Falta confirmar el hielo con un contador arreglado. En el juego sigue apagado: decide David.
+  1,25 guardias más de 8. En el juego sigue apagado: decide David.
+- Confirmado con 2.ª semilla y contador arreglado (F271, t292, n = 30 pareadas): con la etiqueta cada blanco queda
+  helado o quemado desde el primer golpe vivo (4/4 en 30/30 corridas; 0 sin ella). Daño recibido: hielo 57 → 25
+  (+1,2 vivos de 8), fuego 59 → 43 (+0,7). El hielo es el que más pesa.
 
 ## En la retirada ordenada, el que se salió del camino vuelve a su puesto (F269, t289, n = 30 pareadas, 2.ª semilla; en el juego)
 
