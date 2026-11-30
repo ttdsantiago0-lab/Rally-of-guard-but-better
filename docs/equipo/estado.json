@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-11-30T06:00:00Z",
+  "ultimo_turno": "2026-11-30T06:25:00Z",
   "dia": "2026-11-30",
   "turnos_hoy": {
     "orquestador": 6,
@@ -116,7 +116,8 @@
     "O8 ESTANCADO (30-nov, 3 fichas: F262, F264, F267): 900 cumple, 1000 en el borde (p99 49,6, 9/15 corridas). El freno de IA quita 9-14 ms de p99 a 1000 solo con la pelea a medio ritmo (flechas x0,57-0,66), por techo, distancia o estado. Opciones: aceptar 900 como tope vigente; aceptar el freno lejos del jugador sabiendo que alli se pelea mas lento; cerrar la via de IA y buscar otra palanca",
     "Informar a David (no bloquea, 30-nov): F268 y F269 ponen en la rama dos claves nuevas en true si su 2.o lote y la regresion pasan: [command] slotKeepTurn (un guardia que espera puesto no pierde el turno cuando cambia el destino: arregla FLANQUEAR) y [command] retreatRepath (en retirada ordenada, el que se salio del camino vuelve a el). Puede apagarlas con la clave",
     "Para la lista de David (30-nov, F270, si da EFECTO SALTA): las armas de mod con efecto al golpear (dragonacero de Ice and Fire) no hacen efecto en manos de un guardia porque el juego solo llama a ese efecto cuando pega un jugador. Rally puede llamarlo para guardias propios: cambia lo que el jugador ve = decision suya",
-    "F270 (30-nov, solo sim): las armas de Ice and Fire solo hacen su efecto en guardias si Rally llama a Item#hurtEnemy (fuego 96/96 golpes; hielo: dano recibido 61 -> 25, vivos +1,25 de 8). ¿Pasarlo al juego (compat/ para guardias propios)? Cambia lo que el jugador ve"
+    "F270 (30-nov, solo sim): las armas de Ice and Fire solo hacen su efecto en guardias si Rally llama a Item#hurtEnemy (fuego 96/96 golpes; hielo: dano recibido 61 -> 25, vivos +1,25 de 8). ¿Pasarlo al juego (compat/ para guardias propios)? Cambia lo que el jugador ve",
+    "F271 (30-nov, solo sim, n=30, 2 semillas): con arsenal:hurtEnemy el dragonacero de hielo baja el dano recibido 57->25 (+1,2 vivos de 8) y el de fuego 59->43 (+0,7). Pasarlo al juego (compat/ para guardias propios) = David. F276 mide si vale para rayo y plata"
   ],
   "despachadas": [
     "F15",
@@ -301,7 +302,8 @@
     "2026-11-30 turno 1 (Fable): ejecutor F234+F269+F268+F270 (una sola llamada; seeds 29100 / 28900 / 28800 / 29000; una regresion compartida F268/F269)",
     "F271+F272+F273 (30-nov orquestador t2, Opus; un solo ejecutor)",
     "F274 (30-nov t3, Opus)",
-    "F275 (30-nov t6) + analista F271 (re: lote t292 sin leer)"
+    "F275 (30-nov t6) + analista F271 (re: lote t292 sin leer)",
+    "F276 (30-nov t7, Opus)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -486,7 +488,8 @@
     "F272": "CERRADA: CAPACIDAD FALTA OTRA VEZ; regla 8 a Fable",
     "F273": "DESCARTADA: duplicada de F249/F254",
     "F274": "CERRADA: ERA EL ARCO EN PARTE; sigue F275",
-    "F271": "lote t292 verde (run 46355478752); analista re-despachado 30-nov t6"
+    "F271": "CERRADA: CAPACIDAD CONFIRMADA (hielo 57->25, fuego 59->43); a la lista de David; sigue F276",
+    "F276": "despachada 30-nov t7 (seed 30100, preset t298-arma-general)"
   },
   "pendiente_fable": [
     "PARA EL PROXIMO FABLE (30-nov t3, Opus): regla 8 del caido (F234 + F272 CAPACIDAD FALTA dos veces): leer SimDowned, por que el portador no arranca la carga (1/22). Luego: caballeria F219/F104, mazmorras F247 (varianza de tiempo), O10 variable que falta, AC MagnetUtil (F261).",
