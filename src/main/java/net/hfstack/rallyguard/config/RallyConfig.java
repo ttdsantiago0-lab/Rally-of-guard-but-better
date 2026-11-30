@@ -21,6 +21,7 @@ public final class RallyConfig {
     public static final ModConfigSpec.BooleanValue FINITE_ARROWS;
     /** F232 (O7): staggered melee blows (combat/MeleeWindows + mixin/sim/GuardMeleeSyncMixin). */
     public static final ModConfigSpec.BooleanValue MELEE_SYNC;
+    public static final ModConfigSpec.BooleanValue SLOT_KEEP_TURN, RETREAT_REPATH;
     public static final ModConfigSpec.IntValue BOW_MAX, BOW_OPTIMAL, BOW_MIN;
     public static final ModConfigSpec.IntValue CROSSBOW_MAX, CROSSBOW_OPTIMAL, CROSSBOW_MIN;
     public static final ModConfigSpec.IntValue GUN_MAX, GUN_OPTIMAL, GUN_MIN;
@@ -263,6 +264,12 @@ public final class RallyConfig {
                 .defineInRange("largeArmySize", 100, 2, 100000);
         ROUT_FLEE_SHARE = b.comment("Share of a routed unit that flees (the rest break ranks)")
                 .defineInRange("routFleeShare", 0.35D, 0.0D, 1.0D);
+        SLOT_KEEP_TURN = b.comment("F268: a guard already waiting for a formation slot that gets a new destination keeps its turn",
+                        "and its wait; only the destination changes (off = re-queued at the back with a fresh wait)")
+                .define("slotKeepTurn", true);
+        RETREAT_REPATH = b.comment("F269: in an ordered retreat, a guard with no target that ended up more than 2 blocks from",
+                        "its post walks back towards it")
+                .define("retreatRepath", true);
         b.pop();
 
         b.comment("Leadership score and how a leader changes EXECUTION - never health, damage or speed (E3A A1)").push("leadership");

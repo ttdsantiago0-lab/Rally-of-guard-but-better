@@ -38,8 +38,16 @@ public final class SlotQueue {
 
     /** F265 (O7, sim only): tag {@code ord:nodelay} - no leadership delay for slots coming from a player instruction. */
     public static boolean simNoDelay;
-    /** F265 (O7, sim only): tag {@code ord:keep} - a re-queued guard keeps its ready tick and its place; only the target changes. */
-    public static boolean simKeep;
+    /** F265/F268 (O7): a re-queued guard keeps its ready tick and its place; only the target changes. Game default since
+     *  F268 (key {@code [command] slotKeepTurn}). In a sim: TRUE = tag {@code ord:keep}, FALSE = tag {@code off:ordKeep},
+     *  null = the key. Back to null at batch end (SimRunner.finishBatch). */
+    public static Boolean simKeep = null;
+
+    private static boolean keepTurn() {
+        Boolean forced = net.hfstack.rallyguard.debug.sim.SimExtras.running() ? simKeep : null;
+        if (forced != null) return forced;
+        return net.hfstack.rallyguard.config.RallyConfig.on(net.hfstack.rallyguard.config.RallyConfig.SLOT_KEEP_TURN);
+    }
     /** F265: true while {@code UnitOrders} applies a directive issued by {@code InstructionRunner} (set and cleared there). */
     public static boolean instrApply;
 
@@ -51,7 +59,7 @@ public final class SlotQueue {
 
     public static void enqueue(Guard guard, Vec3 target, double speed) {
         Move queued = PENDING.get(guard.getUUID());
-        if (simKeep && queued != null && !queued.follow()) { // F265: LinkedHashMap.put on a present key keeps its place
+        if (queued != null && !queued.follow() && keepTurn()) { // F265: LinkedHashMap.put on a present key keeps its place
             PENDING.put(guard.getUUID(), new Move(guard.level().dimension(), target, speed, queued.readyTick(), false));
             return;
         }

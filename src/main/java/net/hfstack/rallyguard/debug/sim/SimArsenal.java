@@ -36,11 +36,43 @@ public final class SimArsenal {
 
     public static void begin() {
         PENDING.clear();
+        IN_CALL = false;
     }
+
+    /**
+     * F270 (O11 proposed, sim only, tag {@code arsenal:hurtEnemy}; set by SimExtras.begin): Minecraft 1.21.1's
+     * {@code Mob#doHurtTarget} applies damage, knockback and {@code EnchantmentHelper.doPostAttackEffects} but never
+     * calls {@code Item#hurtEnemy} (only {@code Player#attack} does), so weapon effects that live there (Ice and Fire's
+     * {@code ActivePostHitSwordItem}) never fire for a guard. With the tag, after a blue guard's melee blow that did
+     * damage and left the victim alive, {@code Item#hurtEnemy(stack, victim, guard)} is called once. Not
+     * {@code postHurtEnemy}: in 1.21 that one spends durability (SwordItem) and Guard Villagers already does.
+     */
+    public static boolean simHurtEnemy = false;
+    private static boolean IN_CALL = false;
 
     /** A blue guard's melee blow landed on a red unit (damage already applied). */
     public static void meleeHit(LivingEntity victim, int tick) {
+        meleeHit(victim, null, tick);
+    }
+
+    /** Same, with the guard that struck (F270: {@code arsenal:hurtEnemy}). */
+    public static void meleeHit(LivingEntity victim, LivingEntity attacker, int tick) {
+        if (IN_CALL) return; // F270: damage done by the weapon's own effect is not a new blow
         SimExtras.count("fx:hits");
+        if (simHurtEnemy && attacker != null && victim.isAlive() && victim.getHealth() > 0.0F) {
+            net.minecraft.world.item.ItemStack stack = attacker.getMainHandItem();
+            if (!stack.isEmpty()) {
+                IN_CALL = true;
+                try {
+                    stack.getItem().hurtEnemy(stack, victim, attacker);
+                    SimExtras.count("fx:hurtEnemyCalls");
+                } catch (RuntimeException e) { // the weapon belongs to another mod: never break the run
+                    SimExtras.count("fx:hurtEnemyError");
+                } finally {
+                    IN_CALL = false;
+                }
+            }
+        }
         if (PENDING.size() > 4096) return; // never grows without bound
         PENDING.add(new Pending(victim, victim.getRemainingFireTicks() > 0,
                 new HashSet<>(victim.getActiveEffectsMap().keySet()), tick));

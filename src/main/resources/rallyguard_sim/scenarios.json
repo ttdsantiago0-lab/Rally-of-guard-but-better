@@ -7259,6 +7259,69 @@
    ],
    "seeds": 30,
    "minutes": 3
+  },
+  "t288-keep-defecto-b64": {
+   "scenarios": [
+    "t288-flanquear-b64-defecto",
+    "t288-flanquear-b64-etiqueta",
+    "t288-flanquear-b64-apagado"
+   ],
+   "seeds": 30,
+   "minutes": 2
+  },
+  "t288-keep-defecto-b100": {
+   "scenarios": [
+    "t288-flanquear-b100-defecto",
+    "t288-flanquear-b100-etiqueta",
+    "t288-flanquear-b100-apagado"
+   ],
+   "seeds": 30,
+   "minutes": 2
+  },
+  "t289-repath-defecto": {
+   "scenarios": [
+    "t289-pill-defecto",
+    "t289-pill-etiqueta",
+    "t289-pill-apagado",
+    "t289-vind-defecto",
+    "t289-vind-etiqueta",
+    "t289-vind-apagado"
+   ],
+   "seeds": 30,
+   "minutes": 2
+  },
+  "t290-arma-efecto": {
+   "scenarios": [
+    "t290-arma-hierro",
+    "t290-arma-hierro-fx",
+    "t290-arma-dragonfuego",
+    "t290-arma-dragonfuego-fx",
+    "t290-arma-dragonhielo",
+    "t290-arma-dragonhielo-fx"
+   ],
+   "seeds": 8,
+   "minutes": 3
+  },
+  "t291-salida-caido-pill": {
+   "scenarios": [
+    "t291-pill-utilitaria",
+    "t291-pill-moralista",
+    "t291-pill-moralista-solo",
+    "t291-pill-sin-caido",
+    "t291-pill-moralista-sorda"
+   ],
+   "seeds": 30,
+   "minutes": 2
+  },
+  "t291-salida-caido-vind": {
+   "scenarios": [
+    "t291-vind-utilitaria",
+    "t291-vind-moralista",
+    "t291-vind-moralista-solo",
+    "t291-vind-sin-caido"
+   ],
+   "seeds": 30,
+   "minutes": 2
   }
  },
  "checks": [
@@ -113823,6 +113886,1020 @@
     "rank": 1
    },
    "red": {}
+  },
+  {
+   "id": "t288-flanquear-b64-defecto",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:24",
+    "instruction:FLANQUEAR",
+    "instructionAt:10",
+    "nostuck",
+    "ordResp"
+   ],
+   "note": "F268: copia de t285-flanquear-b64-base (control)",
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "mix:shield=32,archer=32",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 256,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t288-flanquear-b64-etiqueta",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:24",
+    "instruction:FLANQUEAR",
+    "instructionAt:10",
+    "nostuck",
+    "ordResp",
+    "ord:keep"
+   ],
+   "note": "F268: copia de t285-flanquear-b64-base, tags = ['ord:keep']",
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "mix:shield=32,archer=32",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 256,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t288-flanquear-b64-apagado",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:24",
+    "instruction:FLANQUEAR",
+    "instructionAt:10",
+    "nostuck",
+    "ordResp",
+    "off:ordKeep"
+   ],
+   "note": "F268: copia de t285-flanquear-b64-base, tags = ['off:ordKeep']",
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "mix:shield=32,archer=32",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 256,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t288-flanquear-b100-defecto",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:24",
+    "instruction:FLANQUEAR",
+    "instructionAt:10",
+    "nostuck",
+    "ordResp"
+   ],
+   "note": "F268: copia de t285-flanquear-b100-base (control)",
+   "blue": {
+    "kind": "guard",
+    "count": 100,
+    "role": "mix:shield=50,archer=50",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 400,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t288-flanquear-b100-etiqueta",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:24",
+    "instruction:FLANQUEAR",
+    "instructionAt:10",
+    "nostuck",
+    "ordResp",
+    "ord:keep"
+   ],
+   "note": "F268: copia de t285-flanquear-b100-base, tags = ['ord:keep']",
+   "blue": {
+    "kind": "guard",
+    "count": 100,
+    "role": "mix:shield=50,archer=50",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 400,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t288-flanquear-b100-apagado",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:24",
+    "instruction:FLANQUEAR",
+    "instructionAt:10",
+    "nostuck",
+    "ordResp",
+    "off:ordKeep"
+   ],
+   "note": "F268: copia de t285-flanquear-b100-base, tags = ['off:ordKeep']",
+   "blue": {
+    "kind": "guard",
+    "count": 100,
+    "role": "mix:shield=50,archer=50",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 400,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t289-pill-defecto",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:minecraft:pillager",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:40",
+    "nostuck",
+    "refuge:house",
+    "instruction:RETIRARSE",
+    "instructionAt:0",
+    "retreat:flee"
+   ],
+   "note": "F269: copia de t286-pill-base (control)",
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "mix:shield=2,archer=2",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:pillager",
+    "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t289-pill-etiqueta",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:minecraft:pillager",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:40",
+    "nostuck",
+    "refuge:house",
+    "instruction:RETIRARSE",
+    "instructionAt:0",
+    "retreat:flee",
+    "retreat:repath"
+   ],
+   "note": "F269: copia de t286-pill-base, tags = ['retreat:repath']",
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "mix:shield=2,archer=2",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:pillager",
+    "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t289-pill-apagado",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:minecraft:pillager",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:40",
+    "nostuck",
+    "refuge:house",
+    "instruction:RETIRARSE",
+    "instructionAt:0",
+    "retreat:flee",
+    "off:retreatRepath"
+   ],
+   "note": "F269: copia de t286-pill-base, tags = ['off:retreatRepath']",
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "mix:shield=2,archer=2",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:pillager",
+    "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t289-vind-defecto",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:40",
+    "nostuck",
+    "refuge:house",
+    "instruction:RETIRARSE",
+    "instructionAt:0",
+    "retreat:flee"
+   ],
+   "note": "F269: copia de t286-vind-base (control)",
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "mix:shield=2,archer=2",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:vindicator",
+    "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t289-vind-etiqueta",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:40",
+    "nostuck",
+    "refuge:house",
+    "instruction:RETIRARSE",
+    "instructionAt:0",
+    "retreat:flee",
+    "retreat:repath"
+   ],
+   "note": "F269: copia de t286-vind-base, tags = ['retreat:repath']",
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "mix:shield=2,archer=2",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:vindicator",
+    "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t289-vind-apagado",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:40",
+    "nostuck",
+    "refuge:house",
+    "instruction:RETIRARSE",
+    "instructionAt:0",
+    "retreat:flee",
+    "off:retreatRepath"
+   ],
+   "note": "F269: copia de t286-vind-base, tags = ['off:retreatRepath']",
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "mix:shield=2,archer=2",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:vindicator",
+    "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t290-arma-hierro",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "kind": "ravager",
+    "count": 4,
+    "role": "native"
+   },
+   "minutes": 3,
+   "note": "F270: copia de t267-arma-hierro (control)"
+  },
+  {
+   "id": "t290-arma-hierro-fx",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "arsenal:hurtEnemy"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "kind": "ravager",
+    "count": 4,
+    "role": "native"
+   },
+   "minutes": 3,
+   "note": "F270: copia de t267-arma-hierro, tags = ['arsenal:hurtEnemy']"
+  },
+  {
+   "id": "t290-arma-dragonfuego",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "blueHand:iceandfire:dragonsteel_fire_sword"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "kind": "ravager",
+    "count": 4,
+    "role": "native"
+   },
+   "minutes": 3,
+   "note": "F270: copia de t267-arma-dragonfuego (control)"
+  },
+  {
+   "id": "t290-arma-dragonfuego-fx",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "blueHand:iceandfire:dragonsteel_fire_sword",
+    "arsenal:hurtEnemy"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "kind": "ravager",
+    "count": 4,
+    "role": "native"
+   },
+   "minutes": 3,
+   "note": "F270: copia de t267-arma-dragonfuego, tags = ['arsenal:hurtEnemy']"
+  },
+  {
+   "id": "t290-arma-dragonhielo",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "blueHand:iceandfire:dragonsteel_ice_sword"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "kind": "ravager",
+    "count": 4,
+    "role": "native"
+   },
+   "minutes": 3,
+   "note": "F270: copia de t267-arma-dragonhielo (control)"
+  },
+  {
+   "id": "t290-arma-dragonhielo-fx",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "blueHand:iceandfire:dragonsteel_ice_sword",
+    "arsenal:hurtEnemy"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "kind": "ravager",
+    "count": 4,
+    "role": "native"
+   },
+   "minutes": 3,
+   "note": "F270: copia de t267-arma-dragonhielo, tags = ['arsenal:hurtEnemy']"
+  },
+  {
+   "id": "t291-pill-utilitaria",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:minecraft:pillager",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:40",
+    "nostuck",
+    "refuge:house",
+    "instruction:RETIRARSE",
+    "instructionAt:0",
+    "retreat:flee",
+    "retreat:repath",
+    "wound:1:25",
+    "downed"
+   ],
+   "note": "F234: copia de t286-pill-base, tags = ['retreat:repath', 'wound:1:25', 'downed']",
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "mix:shield=2,archer=2",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:pillager",
+    "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t291-pill-moralista",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:minecraft:pillager",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:40",
+    "nostuck",
+    "refuge:house",
+    "instruction:RETIRARSE",
+    "instructionAt:0",
+    "retreat:flee",
+    "retreat:repath",
+    "wound:1:25",
+    "downed",
+    "carry"
+   ],
+   "note": "F234: copia de t286-pill-base, tags = ['retreat:repath', 'wound:1:25', 'downed', 'carry']",
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "mix:shield=2,archer=2",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:pillager",
+    "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t291-pill-moralista-solo",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:minecraft:pillager",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:40",
+    "nostuck",
+    "refuge:house",
+    "instruction:RETIRARSE",
+    "instructionAt:0",
+    "retreat:flee",
+    "retreat:repath",
+    "wound:1:25",
+    "downed",
+    "carry",
+    "off:group"
+   ],
+   "note": "F234: copia de t286-pill-base, tags = ['retreat:repath', 'wound:1:25', 'downed', 'carry', 'off:group']",
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "mix:shield=2,archer=2",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:pillager",
+    "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t291-pill-sin-caido",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:minecraft:pillager",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:40",
+    "nostuck",
+    "refuge:house",
+    "instruction:RETIRARSE",
+    "instructionAt:0",
+    "retreat:flee",
+    "retreat:repath",
+    "wound:1:25"
+   ],
+   "note": "F234: copia de t286-pill-base, tags = ['retreat:repath', 'wound:1:25']",
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "mix:shield=2,archer=2",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:pillager",
+    "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t291-pill-moralista-sorda",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:minecraft:pillager",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:40",
+    "nostuck",
+    "refuge:house",
+    "instruction:RETIRARSE",
+    "instructionAt:0",
+    "retreat:flee",
+    "retreat:repath",
+    "wound:1:25",
+    "downed",
+    "carry",
+    "retreat:deaf"
+   ],
+   "note": "F234: copia de t286-pill-base, tags = ['retreat:repath', 'wound:1:25', 'downed', 'carry', 'retreat:deaf']",
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "mix:shield=2,archer=2",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:pillager",
+    "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t291-vind-utilitaria",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:40",
+    "nostuck",
+    "refuge:house",
+    "instruction:RETIRARSE",
+    "instructionAt:0",
+    "retreat:flee",
+    "retreat:repath",
+    "wound:1:25",
+    "downed"
+   ],
+   "note": "F234: copia de t286-vind-base, tags = ['retreat:repath', 'wound:1:25', 'downed']",
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "mix:shield=2,archer=2",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:vindicator",
+    "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t291-vind-moralista",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:40",
+    "nostuck",
+    "refuge:house",
+    "instruction:RETIRARSE",
+    "instructionAt:0",
+    "retreat:flee",
+    "retreat:repath",
+    "wound:1:25",
+    "downed",
+    "carry"
+   ],
+   "note": "F234: copia de t286-vind-base, tags = ['retreat:repath', 'wound:1:25', 'downed', 'carry']",
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "mix:shield=2,archer=2",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:vindicator",
+    "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t291-vind-moralista-solo",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:40",
+    "nostuck",
+    "refuge:house",
+    "instruction:RETIRARSE",
+    "instructionAt:0",
+    "retreat:flee",
+    "retreat:repath",
+    "wound:1:25",
+    "downed",
+    "carry",
+    "off:group"
+   ],
+   "note": "F234: copia de t286-vind-base, tags = ['retreat:repath', 'wound:1:25', 'downed', 'carry', 'off:group']",
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "mix:shield=2,archer=2",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:vindicator",
+    "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t291-vind-sin-caido",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:40",
+    "nostuck",
+    "refuge:house",
+    "instruction:RETIRARSE",
+    "instructionAt:0",
+    "retreat:flee",
+    "retreat:repath",
+    "wound:1:25"
+   ],
+   "note": "F234: copia de t286-vind-base, tags = ['retreat:repath', 'wound:1:25']",
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "mix:shield=2,archer=2",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:vindicator",
+    "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
   }
  ]
 }

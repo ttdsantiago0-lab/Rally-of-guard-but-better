@@ -101,7 +101,7 @@ public final class SimExtras {
         boolean noGroupRed = s.tags().contains("off:group:red");
         net.hfstack.rallyguard.tactics.Tactics.simNoGroupRed = noGroupRed || s.tags().contains("off:group:red:target");
         net.hfstack.rallyguard.tactics.Tactics.simFocusOpen = s.tags().contains("focus:open"); // F103
-        net.hfstack.rallyguard.tactics.Tactics.simRetreatRepath = s.tags().contains("retreat:repath"); // F266
+        net.hfstack.rallyguard.tactics.Tactics.simRetreatRepath = s.tags().contains("retreat:repath") ? Boolean.TRUE : s.tags().contains("off:retreatRepath") ? Boolean.FALSE : null; // F266/F269: null = config key
         net.hfstack.rallyguard.tactics.Tactics.simRetreatDeaf = s.tags().contains("retreat:deaf"); // F266
         net.hfstack.rallyguard.tactics.Tactics.simFocusSeed = s.tags().contains("focus:seed"); // F126
         net.hfstack.rallyguard.tactics.Tactics.simFocusQuota = 0; // F126
@@ -187,7 +187,7 @@ public final class SimExtras {
         InstructionRunner.simFlankFixed = s.tags().contains("flank:fixed"); // F30
         InstructionRunner.simOrdNow = s.tags().contains("ord:now"); // F265
         net.hfstack.rallyguard.command.SlotQueue.simNoDelay = s.tags().contains("ord:nodelay"); // F265
-        net.hfstack.rallyguard.command.SlotQueue.simKeep = s.tags().contains("ord:keep"); // F265
+        net.hfstack.rallyguard.command.SlotQueue.simKeep = s.tags().contains("ord:keep") ? Boolean.TRUE : s.tags().contains("off:ordKeep") ? Boolean.FALSE : null; // F265/F268: null = config key
         net.hfstack.rallyguard.command.SlotQueue.instrApply = false;
         net.hfstack.rallyguard.combat.Breach.simOff = s.tags().contains("off:breach"); // F53 (door:breach is set by SimRunner)
         net.hfstack.rallyguard.combat.Breach.simNoClose = s.tags().contains("door:noclose"); // F53
@@ -206,6 +206,8 @@ public final class SimExtras {
         SimOracle.begin(s); // sonda de techo: oracle:aim|cadence|target|kite|all
         SimCombatStats.begin();
         SimArsenal.begin(); // F244
+        SimArsenal.simHurtEnemy = s.tags().contains("arsenal:hurtEnemy"); // F270
+        SimDowned.begin(s); // F234: wound:K:P, downed, carry
         SimCombatStats.lureBegin(s.tag("lure")); // F128: bait accounting only
         net.hfstack.rallyguard.combat.Testudo.simOff = s.tags().contains("off:testudo");
         net.hfstack.rallyguard.combat.FieldManual.simNoThreats = s.tags().contains("off:threats");

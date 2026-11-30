@@ -5425,12 +5425,68 @@ def gen_arma267(seeds=8):
     replace_round(d, 't267-', new, presets); save(d)
     print(','.join(presets))
 
+def gen_keepdefecto288(seeds=30):
+    """F268 (O7): la cola conserva el turno, a valor por defecto ([command] slotKeepTurn = true). Copias de
+    t285-flanquear-b64-base y -b100-base: defecto (sin etiqueta) · etiqueta (ord:keep) · apagado (off:ordKeep).
+    Un preset por tamaño (corren en paralelo en una llamada): t288-keep-defecto-b64, t288-keep-defecto-b100.
+    n = 30, sin mods, seed 28800."""
+    d = load()
+    arms = (('defecto', []), ('etiqueta', ['ord:keep']), ('apagado', ['off:ordKeep']))
+    rows = tuple((f't288-flanquear-b{n}-{arm}', f't285-flanquear-b{n}-base', {'tags': t} if t else {})
+                 for n in (64, 100) for arm, t in arms)
+    presets = _copies(d, rows, 't288-', 'F268', lambda sid: 't288-keep-defecto-b' + sid.split('-b')[1].split('-')[0], seeds)
+    save(d); print(','.join(presets))
+
+def gen_repathdefecto289(seeds=30):
+    """F269 (O3): la retirada ordenada re-encamina, a valor por defecto ([command] retreatRepath = true). Copias de
+    t286-pill-base y t286-vind-base: defecto (sin etiqueta) · etiqueta (retreat:repath) · apagado (off:retreatRepath).
+    Un preset t289-repath-defecto, n = 30, sin mods, seed 28900."""
+    d = load()
+    arms = (('defecto', []), ('etiqueta', ['retreat:repath']), ('apagado', ['off:retreatRepath']))
+    rows = tuple((f't289-{foe}-{arm}', f't286-{foe}-base', {'tags': t} if t else {})
+                 for foe in ('pill', 'vind') for arm, t in arms)
+    presets = _copies(d, rows, 't289-', 'F269', lambda sid: 't289-repath-defecto', seeds)
+    save(d); print(','.join(presets))
+
+def gen_armaefecto290(seeds=8):
+    """F270 (O11 propuesto): arsenal, capacidad 3: Rally llama a Item#hurtEnemy tras el golpe del guardia. Copias de
+    t267-arma-{hierro,dragonfuego,dragonhielo} (F246), cada una sin y con arsenal:hurtEnemy. Un preset
+    t290-arma-efecto, n = 8, mods=iceandfire,uranus,jupiter,citadel, seed 29000."""
+    d = load()
+    rows = tuple((f't290-arma-{arm}' + ('-fx' if fx else ''), f't267-arma-{arm}', {'tags': ['arsenal:hurtEnemy']} if fx else {})
+                 for arm in ('hierro', 'dragonfuego', 'dragonhielo') for fx in (False, True))
+    presets = _copies(d, rows, 't290-', 'F270', lambda sid: 't290-arma-efecto', seeds)
+    save(d); print(','.join(presets))
+
+def gen_salidacaido291(seeds=30):
+    """F234 (O3): la salida de cuatro con herido y caído. Copias de t286-pill-base y t286-vind-base (F266), todas con
+    retreat:repath y wound:1:25: utilitaria (downed) · moralista (downed + carry) · moralista-solo (+ off:group) ·
+    sin-caido (control) · y solo contra saqueadores moralista-sorda (moralista + retreat:deaf). Dos presets en la misma
+    llamada: t291-salida-caido-pill (5 filas), t291-salida-caido-vind (4). n = 30, sin mods, seed 29100."""
+    d = load()
+    base = ['retreat:repath', 'wound:1:25']
+    arms = (('utilitaria', ['downed']), ('moralista', ['downed', 'carry']),
+            ('moralista-solo', ['downed', 'carry', 'off:group']), ('sin-caido', []),
+            ('moralista-sorda', ['downed', 'carry', 'retreat:deaf']))
+    rows = tuple((f't291-{foe}-{arm}', f't286-{foe}-base', {'tags': base + t})
+                 for foe in ('pill', 'vind') for arm, t in arms if not (foe == 'vind' and arm == 'moralista-sorda'))
+    presets = _copies(d, rows, 't291-', 'F234', lambda sid: 't291-salida-caido-' + sid.split('-')[1], seeds)
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     if cmd == 'gen-acsync261':
         gen_acsync261()
     if cmd == 'gen-ac800253':
         gen_ac800253()
+    if cmd == 'gen-keepdefecto288':
+        gen_keepdefecto288()
+    if cmd == 'gen-repathdefecto289':
+        gen_repathdefecto289()
+    if cmd == 'gen-armaefecto290':
+        gen_armaefecto290()
+    if cmd == 'gen-salidacaido291':
+        gen_salidacaido291()
     if cmd == 'gen-arma267':
         gen_arma267()
     if cmd == 'gen-arma265':

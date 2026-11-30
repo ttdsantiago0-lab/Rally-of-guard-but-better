@@ -312,6 +312,11 @@ public final class SimRunner {
         net.hfstack.rallyguard.debug.sim.AttractionProbe.tick(level, tick, guardsOf(0), UNITS.get(1)); // F1
         net.hfstack.rallyguard.debug.sim.SimCombatStats.tick(tick, guardsOf(0), UNITS.get(1));
         net.hfstack.rallyguard.debug.sim.SimArsenal.tick(tick); // F244: fx:* one tick after each blue melee hit
+        if (net.hfstack.rallyguard.debug.sim.SimDowned.active()) { // F234: wound:K:P / downed / carry
+            java.util.function.Predicate<LivingEntity> inRefuge = null;
+            if (arena != null && arena.refugeDoor != null) inRefuge = u0 -> arena.inRefuge(u0.getX(), u0.getY(), u0.getZ());
+            net.hfstack.rallyguard.debug.sim.SimDowned.tick(tick, guardsOf(0), UNITS.get(1), inRefuge);
+        }
         if (net.hfstack.rallyguard.debug.sim.SimExtras.tick(level, player, tick, FORM_TICKS, guardsOf(0))) { // E3B block S checks
             endRun(false, "");
             return;
@@ -992,6 +997,7 @@ public final class SimRunner {
         net.hfstack.rallyguard.debug.sim.SimExtras.put("refugeBlueOutAlive", outAlive);
         int start = UNITS.get(0).size();
         net.hfstack.rallyguard.debug.sim.SimExtras.put("refugeBlueIn", start == 0 ? 0 : Math.round(100.0D * blueIn / start) / 100.0D);
+        net.hfstack.rallyguard.debug.sim.SimDowned.end(UNITS.get(0), u0 -> arena.inRefuge(u0.getX(), u0.getY(), u0.getZ())); // F234
     }
 
     private static List<Vec3> slots(SimScenario.Side cfg, Vec3 anchor, float yaw) {
@@ -2058,6 +2064,8 @@ public final class SimRunner {
         net.hfstack.rallyguard.debug.sim.SimOracle.reset();
         net.hfstack.rallyguard.combat.FireWindows.reset(null);
         net.hfstack.rallyguard.combat.MeleeWindows.simSync = null; // F193/F232: never leaks into play (null = config key)
+        net.hfstack.rallyguard.command.SlotQueue.simKeep = null; // F268
+        net.hfstack.rallyguard.tactics.Tactics.simRetreatRepath = null; // F269
         net.hfstack.rallyguard.combat.MeleeWindows.simSpread = false; // F206
         net.hfstack.rallyguard.tactics.Tactics.simNoGroup = false; // F79: never leaks into play
         net.hfstack.rallyguard.tactics.Tactics.simNoGroupRed = false; // F85
@@ -2122,9 +2130,19 @@ public final class SimRunner {
 
     // ==== Events (only while a run is live) ====
 
+    /** F234 (sim only, tag downed): a lethal blow on a blue guard leaves it downed at 1 health instead. */
+    @SubscribeEvent
+    public void onDamagePre(LivingDamageEvent.Pre event) {
+        if (!SimProbe.active || !net.hfstack.rallyguard.debug.sim.SimDowned.downed) return;
+        if (event.getEntity() instanceof Guard g && SimProbe.sideOf(g) == 0)
+            net.hfstack.rallyguard.debug.sim.SimDowned.pre(event, g, tick);
+    }
+
     @SubscribeEvent
     public void onDamage(LivingDamageEvent.Post event) {
         if (!SimProbe.active) return;
+        if (net.hfstack.rallyguard.debug.sim.SimDowned.carry && event.getEntity() instanceof Guard cg && SimProbe.sideOf(cg) == 0)
+            net.hfstack.rallyguard.debug.sim.SimDowned.post(cg); // F234: blows on a carrier
         int v = SimProbe.sideOf(event.getEntity());
         Entity by = event.getSource().getEntity();
         if (by == null && event.getSource().getDirectEntity() instanceof Projectile p) by = p.getOwner();
@@ -2149,8 +2167,9 @@ public final class SimRunner {
             if (a == 1 && direct != null && direct != by && !(direct instanceof Projectile)
                     && "scguns".equals(BuiltInRegistries.ENTITY_TYPE.getKey(direct.getType()).getNamespace())) SimProbe.hits[1]++; // F66.7: SG bullets
             net.hfstack.rallyguard.debug.sim.SimCombatStats.damage(event.getEntity(), by, event.getSource(), event.getNewDamage(), v, a, tick);
-            if (a == 0 && v == 1 && by instanceof Guard && event.getSource().getDirectEntity() == by) // F244: melee blow
-                net.hfstack.rallyguard.debug.sim.SimArsenal.meleeHit(event.getEntity(), tick);
+            if (a == 0 && v == 1 && by instanceof Guard g && event.getSource().getDirectEntity() == by) // F244: melee blow
+                net.hfstack.rallyguard.debug.sim.SimArsenal.meleeHit(event.getEntity(),
+                        event.getSource().is(net.minecraft.world.damagesource.DamageTypes.MOB_ATTACK) ? g : null, tick); // F270
             if (a == 0 && v == 1 && by instanceof Guard && event.getSource().getDirectEntity() != null && event.getSource().getDirectEntity() != by) { // F77: blue projectile impacts (Rally or native GV)
                 net.hfstack.rallyguard.debug.sim.SimExtras.count("blueProjHit");
                 double prev = net.hfstack.rallyguard.debug.sim.SimExtras.get("blueProjDmg");

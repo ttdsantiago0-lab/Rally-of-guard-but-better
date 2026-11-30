@@ -84,9 +84,16 @@ public final class Tactics {
     /** F103 (sim only, tag focus:open): blue ranged guards switch to the group's focus whenever it is available and the
      *  retarget cooldown allows it, bypassing the ladder's FOCUS_FIRE gate (rank >= 3, no priority threat). */
     public static boolean simFocusOpen = false;
-    /** F266 (O3, sim only): tag {@code retreat:repath} - in an ordered retreat a guard with no target, more than 2 blocks
-     *  from its post, is sent back to it (each {@code moveDue}). Off without the tag. */
-    public static boolean simRetreatRepath = false;
+    /** F266/F269 (O3): in an ordered retreat a guard with no target, more than 2 blocks from its post, is sent back to it
+     *  (each {@code moveDue}). Game default since F269 (key {@code [command] retreatRepath}). In a sim: TRUE = tag
+     *  {@code retreat:repath}, FALSE = tag {@code off:retreatRepath}, null = the key. Back to null at batch end. */
+    public static Boolean simRetreatRepath = null;
+
+    private static boolean retreatRepath(boolean sim) {
+        Boolean forced = sim ? simRetreatRepath : null;
+        if (forced != null) return forced;
+        return net.hfstack.rallyguard.config.RallyConfig.on(net.hfstack.rallyguard.config.RallyConfig.RETREAT_REPATH);
+    }
     /** F266 (O3, sim only): tag {@code retreat:deaf} - in an ordered retreat the target is dropped on every pass (not only
      *  when the 5 s window opens) unless it is within 3 blocks. Off without the tag. */
     public static boolean simRetreatDeaf = false;
@@ -199,6 +206,7 @@ public final class Tactics {
 
     public static void step(ServerLevel level, Guard guard, DirectiveRegistry.Directive playerDirective) {
         if (KamikazeOrder.isRunning(guard)) return;
+        if (net.hfstack.rallyguard.debug.sim.SimDowned.busy(guard)) return; // F234 (sim only): a carrier / screen at its task
         // Idle guards (no target, nowhere to go) cost nothing: no picture, no terrain, no ladder.
         if (guard.getTarget() == null && guard.getNavigation().isDone()
                 && !net.hfstack.rallyguard.morale.Morale.state(guard).broken()) { // E3B M: a broken guard still runs home
@@ -377,10 +385,11 @@ public final class Tactics {
                         free = true;
                         SimProbe.count(guard, "act:retreatDeaf");
                     }
-                    if (simRetreatRepath && free && post != null
+                    boolean inSim = net.hfstack.rallyguard.debug.sim.SimExtras.running();
+                    if (free && post != null && retreatRepath(inSim)
                             && guard.position().distanceToSqr(Vec3.atBottomCenterOf(post)) > 4.0D && moveDue(guard, rung, now)) {
                         MountDriver.moveTo(guard, post, 1.25D);
-                        SimProbe.count(guard, "act:retreatRepath");
+                        if (inSim) SimProbe.count(guard, "act:retreatRepath");
                     }
                     return;
                 }
