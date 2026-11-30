@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (37)
+## Vivas (36)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -64,13 +64,11 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F265]] | O7 | pendiente | 2026-11-29 | Responsividad: ¿la espera antes del primer paso son las tres colas apiladas? |
 | [[F268]] | O7 | lanzada | 2026-11-30 | La cola de puestos conserva el turno al re-encolar: a valor por defecto (con interruptor) + regresión |
 | [[F269]] | O3 | lanzada | 2026-11-30 | La retirada ordenada re-encamina al que se salió del camino: a valor por defecto (con interruptor) + regresión |
-| [[F270]] |  | lanzada | 2026-11-30 | Arsenal, capacidad 3: el guardia nunca llama al efecto del arma (`Item#hurtEnemy`); ¿salta si Rally lo llama? |
 
-## Cerradas recientes (20 de 244; todas en las notas de objetivo)
+## Cerradas recientes (20 de 245; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F238]] | O5 | CURVA |
 | [[F240]] | O5 | 10 BASTAN |
 | [[F242]] |  | A MEDIAS |
 | [[F243]] | O6 | SE MANTIENE |
@@ -90,6 +88,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F263]] | O10 | NO ERA LOS DATOS |
 | [[F266]] | O3 | (en [[Turnos 2026-11-29]]) [[F234]] sigue esperando (si F266 da NO, O3 queda estancado y va a la lista de David). |
 | [[F267]] | O8 | NO · PAGA PERO PARTE LA CADENCIA |
+| [[F270]] |  | EFECTO SALTA en fuego · hielo A MEDIAS (contador ciego) |
 
 ## Objetivos
 

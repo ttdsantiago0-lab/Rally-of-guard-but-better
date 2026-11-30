@@ -1173,3 +1173,11 @@ A 1000 (500 por bando), frenar solo a los mobs sin blanco cerca (a menos de 8 o 
 el p99 del servidor 9–14 ms y no favorece a ningún bando. Pero esa regla atrapa a unos dos tercios de los ticks de IA,
 también a los que están disparando: se disparan un 34–43 % menos flechas y la pelea va a medio ritmo, como al frenar a
 todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pelea; no hay versión limpia medida.
+
+## Las armas de Ice and Fire solo funcionan en un guardia si Rally llama a su efecto (F270, t290, n = 8 pareadas, 1 semilla; solo sim)
+
+- Un mob que pega (`Mob#doHurtTarget`) no llama a `Item#hurtEnemy`; solo el jugador lo hace. Ahí viven los efectos del
+  dragonacero, así que un guardia con espada de fuego o de hielo pega como con una espada normal muy fuerte.
+- Con la etiqueta de sim `arsenal:hurtEnemy` (Rally llama a `hurtEnemy` tras cada golpe que deja vivo al blanco): el
+  fuego prende en el 100 % de los golpes; con el hielo, el daño que recibe el escuadrón baja de 61 a 25 y sobrevive
+  1,25 guardias más de 8. Falta confirmar el hielo con un contador arreglado. En el juego sigue apagado: decide David.
