@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (35)
+## Vivas (36)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -63,6 +63,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F264]] | O8 | veredicto | 2026-11-29 | Escala: freno de IA solo lejos del observador (`lod:ai:2:D`, D > 0) a 1000 |
 | [[F273]] |  | descartada | 2026-11-30 | Shield Grid, capacidad 1: ¿el escudo de energía para flechas y deja salir las nuestras? |
 | [[F284]] | O2 | lanzada | 2026-11-30 | Aldea dura con los defectos de hoy: ¿`bowWalk` ayuda o estorba al arquero en la calle? |
+| [[F285]] | O7 | pendiente | 2026-11-30 | 2.º lote de F283: ¿paga la capa de grupo a 8 contra 12 vindicadores con otra semilla? |
 
 ## Cerradas recientes (20 de 260; todas en las notas de objetivo)
 
