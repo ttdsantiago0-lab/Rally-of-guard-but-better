@@ -1,0 +1,320 @@
+{
+  "batch": "20261130-043451-t291-salida-caido-pill",
+  "preset": "t291-salida-caido-pill",
+  "tickrate": "sprint",
+  "runs": 151,
+  "scenarios": {
+    "t291-pill-utilitaria": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.53,
+        "se": 0.02
+      },
+      "redWin": {
+        "mean": 0.47,
+        "se": 0.02
+      },
+      "blueSurvivors": {
+        "mean": 4.0,
+        "se": 0.0
+      },
+      "redSurvivors": {
+        "mean": 2.9,
+        "se": 0.27
+      },
+      "blueCasualties": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "seconds": {
+        "mean": 118.77,
+        "se": 0.95
+      },
+      "blueDamage": {
+        "mean": 37.5,
+        "se": 3.96
+      },
+      "redDamage": {
+        "mean": 16.45,
+        "se": 2.22
+      },
+      "blueAccuracy": {
+        "mean": 0.1,
+        "se": 0.06
+      },
+      "meanEnemyDist": {
+        "mean": 10.44,
+        "se": 0.6
+      },
+      "cohesion": {
+        "mean": 7.57,
+        "se": 0.23
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.02,
+        "se": 0.0
+      },
+      "perfPeakMs": {
+        "mean": 1.75,
+        "se": 0.49
+      },
+      "stuck": 0,
+      "timeouts": 28
+    },
+    "t291-pill-moralista": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.53,
+        "se": 0.02
+      },
+      "redWin": {
+        "mean": 0.47,
+        "se": 0.02
+      },
+      "blueSurvivors": {
+        "mean": 4.0,
+        "se": 0.0
+      },
+      "redSurvivors": {
+        "mean": 2.8,
+        "se": 0.3
+      },
+      "blueCasualties": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "seconds": {
+        "mean": 117.07,
+        "se": 2.05
+      },
+      "blueDamage": {
+        "mean": 41.7,
+        "se": 4.62
+      },
+      "redDamage": {
+        "mean": 13.31,
+        "se": 1.65
+      },
+      "blueAccuracy": {
+        "mean": 0.15,
+        "se": 0.06
+      },
+      "meanEnemyDist": {
+        "mean": 9.63,
+        "se": 0.61
+      },
+      "cohesion": {
+        "mean": 7.33,
+        "se": 0.29
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.01,
+        "se": 0.0
+      },
+      "perfPeakMs": {
+        "mean": 1.14,
+        "se": 0.15
+      },
+      "stuck": 0,
+      "timeouts": 28
+    },
+    "t291-pill-moralista-solo": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.55,
+        "se": 0.03
+      },
+      "redWin": {
+        "mean": 0.45,
+        "se": 0.03
+      },
+      "blueSurvivors": {
+        "mean": 4.0,
+        "se": 0.0
+      },
+      "redSurvivors": {
+        "mean": 2.87,
+        "se": 0.35
+      },
+      "blueCasualties": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "seconds": {
+        "mean": 117.93,
+        "se": 1.57
+      },
+      "blueDamage": {
+        "mean": 33.13,
+        "se": 4.53
+      },
+      "redDamage": {
+        "mean": 11.81,
+        "se": 1.53
+      },
+      "blueAccuracy": {
+        "mean": 0.12,
+        "se": 0.06
+      },
+      "meanEnemyDist": {
+        "mean": 9.54,
+        "se": 0.59
+      },
+      "cohesion": {
+        "mean": 7.14,
+        "se": 0.24
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.01,
+        "se": 0.0
+      },
+      "perfPeakMs": {
+        "mean": 1.62,
+        "se": 0.34
+      },
+      "stuck": 0,
+      "timeouts": 27
+    },
+    "t291-pill-sin-caido": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.55,
+        "se": 0.03
+      },
+      "redWin": {
+        "mean": 0.45,
+        "se": 0.03
+      },
+      "blueSurvivors": {
+        "mean": 4.0,
+        "se": 0.0
+      },
+      "redSurvivors": {
+        "mean": 2.9,
+        "se": 0.3
+      },
+      "blueCasualties": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "seconds": {
+        "mean": 118.12,
+        "se": 1.31
+      },
+      "blueDamage": {
+        "mean": 43.47,
+        "se": 6.01
+      },
+      "redDamage": {
+        "mean": 14.09,
+        "se": 2.67
+      },
+      "blueAccuracy": {
+        "mean": 0.1,
+        "se": 0.06
+      },
+      "meanEnemyDist": {
+        "mean": 9.97,
+        "se": 0.57
+      },
+      "cohesion": {
+        "mean": 7.32,
+        "se": 0.26
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.01,
+        "se": 0.0
+      },
+      "perfPeakMs": {
+        "mean": 1.47,
+        "se": 0.29
+      },
+      "stuck": 0,
+      "timeouts": 27
+    },
+    "t291-pill-moralista-sorda": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.5,
+        "se": 0.0
+      },
+      "redWin": {
+        "mean": 0.5,
+        "se": 0.0
+      },
+      "blueSurvivors": {
+        "mean": 4.0,
+        "se": 0.0
+      },
+      "redSurvivors": {
+        "mean": 4.6,
+        "se": 0.31
+      },
+      "blueCasualties": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "seconds": {
+        "mean": 120.0,
+        "se": 0.0
+      },
+      "blueDamage": {
+        "mean": 9.23,
+        "se": 1.97
+      },
+      "redDamage": {
+        "mean": 7.24,
+        "se": 1.64
+      },
+      "blueAccuracy": {
+        "mean": 0.13,
+        "se": 0.06
+      },
+      "meanEnemyDist": {
+        "mean": 8.45,
+        "se": 0.35
+      },
+      "cohesion": {
+        "mean": 6.02,
+        "se": 0.1
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.01,
+        "se": 0.0
+      },
+      "perfPeakMs": {
+        "mean": 1.11,
+        "se": 0.33
+      },
+      "stuck": 0,
+      "timeouts": 30
+    }
+  },
+  "findings": [
+    "t291-pill-utilitaria: 28/30 corridas llegaron al tope de tiempo",
+    "t291-pill-moralista: 28/30 corridas llegaron al tope de tiempo",
+    "t291-pill-moralista-solo: 27/30 corridas llegaron al tope de tiempo",
+    "t291-pill-sin-caido: 27/30 corridas llegaron al tope de tiempo",
+    "t291-pill-moralista-sorda: 30/30 corridas llegaron al tope de tiempo"
+  ]
+}
