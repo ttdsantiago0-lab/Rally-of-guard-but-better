@@ -62,9 +62,9 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F262]] | O8 | veredicto | 2026-11-29 | Escala: ¿el freno de IA (`lod:ai:2:0`) lleva 1000 a cumplir y abre 1200? |
 | [[F264]] | O8 | veredicto | 2026-11-29 | Escala: freno de IA solo lejos del observador (`lod:ai:2:D`, D > 0) a 1000 |
 | [[F265]] | O7 | pendiente | 2026-11-29 | Responsividad: ¿la espera antes del primer paso son las tres colas apiladas? |
-| [[F268]] | O7 | pendiente | 2026-11-30 | La cola de puestos conserva el turno al re-encolar: a valor por defecto (con interruptor) + regresión |
-| [[F269]] | O3 | pendiente | 2026-11-30 | La retirada ordenada re-encamina al que se salió del camino: a valor por defecto (con interruptor) + regresión |
-| [[F270]] |  | pendiente | 2026-11-30 | Arsenal, capacidad 3: el guardia nunca llama al efecto del arma (`Item#hurtEnemy`); ¿salta si Rally lo llama? |
+| [[F268]] | O7 | lanzada | 2026-11-30 | La cola de puestos conserva el turno al re-encolar: a valor por defecto (con interruptor) + regresión |
+| [[F269]] | O3 | lanzada | 2026-11-30 | La retirada ordenada re-encamina al que se salió del camino: a valor por defecto (con interruptor) + regresión |
+| [[F270]] |  | lanzada | 2026-11-30 | Arsenal, capacidad 3: el guardia nunca llama al efecto del arma (`Item#hurtEnemy`); ¿salta si Rally lo llama? |
 
 ## Cerradas recientes (20 de 244; todas en las notas de objetivo)
 
