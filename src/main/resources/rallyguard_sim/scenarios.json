@@ -7450,6 +7450,20 @@
    ],
    "seeds": 30,
    "minutes": 3
+  },
+  "t306-arma-grupo": {
+   "scenarios": [
+    "t306-arma-forge",
+    "t306-arma-forge-solo",
+    "t306-arma-forge-fx",
+    "t306-arma-forge-fx-solo",
+    "t306-arma-club8",
+    "t306-arma-club8-solo",
+    "t306-arma-club8-fx",
+    "t306-arma-club8-fx-solo"
+   ],
+   "seeds": 30,
+   "minutes": 3
   }
  },
  "checks": [
@@ -117031,6 +117045,198 @@
    },
    "minutes": 3,
    "note": "F280: copia de t292-arma-dragonhielo-fx, blueHand = alexscaves:desolate_dagger, rojo = 4 ravager"
+  },
+  {
+   "id": "t306-arma-forge",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "blueHand:cataclysm:infernal_forge"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "kind": "ravager",
+    "count": 4,
+    "role": "native"
+   },
+   "minutes": 3,
+   "note": "F281: copia de t305-arma-infernalforge (control)"
+  },
+  {
+   "id": "t306-arma-forge-solo",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "blueHand:cataclysm:infernal_forge",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "kind": "ravager",
+    "count": 4,
+    "role": "native"
+   },
+   "minutes": 3,
+   "note": "F281: copia de t305-arma-infernalforge, tags = ['off:group']"
+  },
+  {
+   "id": "t306-arma-forge-fx",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "arsenal:hurtEnemy",
+    "blueHand:cataclysm:infernal_forge"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "kind": "ravager",
+    "count": 4,
+    "role": "native"
+   },
+   "minutes": 3,
+   "note": "F281: copia de t305-arma-infernalforge-fx (control)"
+  },
+  {
+   "id": "t306-arma-forge-fx-solo",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "arsenal:hurtEnemy",
+    "blueHand:cataclysm:infernal_forge",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "kind": "ravager",
+    "count": 4,
+    "role": "native"
+   },
+   "minutes": 3,
+   "note": "F281: copia de t305-arma-infernalforge-fx, tags = ['off:group']"
+  },
+  {
+   "id": "t306-arma-club8",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "blueHand:alexscaves:primitive_club"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "kind": "ravager",
+    "count": 8,
+    "role": "native"
+   },
+   "minutes": 3,
+   "note": "F281: copia de t305-arma-club, red = 8"
+  },
+  {
+   "id": "t306-arma-club8-solo",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "blueHand:alexscaves:primitive_club",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "kind": "ravager",
+    "count": 8,
+    "role": "native"
+   },
+   "minutes": 3,
+   "note": "F281: copia de t305-arma-club, red = 8, tags = ['off:group']"
+  },
+  {
+   "id": "t306-arma-club8-fx",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "arsenal:hurtEnemy",
+    "blueHand:alexscaves:primitive_club"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "kind": "ravager",
+    "count": 8,
+    "role": "native"
+   },
+   "minutes": 3,
+   "note": "F281: copia de t305-arma-club-fx, red = 8"
+  },
+  {
+   "id": "t306-arma-club8-fx-solo",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "arsenal:hurtEnemy",
+    "blueHand:alexscaves:primitive_club",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "kind": "ravager",
+    "count": 8,
+    "role": "native"
+   },
+   "minutes": 3,
+   "note": "F281: copia de t305-arma-club-fx, red = 8, tags = ['off:group']"
   }
  ]
 }

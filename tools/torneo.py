@@ -5593,8 +5593,30 @@ def gen_armamods305(seeds=30):
     replace_round(d, 't305-', new, presets); save(d)
     print(','.join(presets))
 
+def gen_armagrupo306(seeds=30):
+    """F281: arsenal x capa de grupo: ¿el empuje (forja infernal) y el aturdir (garrote) cambian lo que vale el foco
+    compartido + melee:sync? Copias de t305-arma-{infernalforge,club}[-fx], cada una sin y con off:group (azul
+    individual: FireWindows.simOffBlue, apaga también melee:sync, F213). Forja contra 4 ravager (como t305); garrote
+    contra 8 ravager (con 4 la fila -fx estaba en el techo). Un preset t306-arma-grupo, n = 30, seed 30600,
+    mods=cataclysm 1.21.1-3.33,lionfishapi,curios-neoforge,geckolib-neoforge-1.21.1-4.9.2,alexscaves,citadel."""
+    d = load()
+    arms = (('forge', 'infernalforge', {}), ('club8', 'club', {'red': 8}))
+    rows = []
+    for name, src, ch in arms:
+        for fx in (False, True):
+            for solo in (False, True):
+                c = dict(ch)
+                if solo:
+                    c['tags'] = ['off:group']
+                rows.append((f't306-arma-{name}' + ('-fx' if fx else '') + ('-solo' if solo else ''),
+                             f't305-arma-{src}' + ('-fx' if fx else ''), c))
+    presets = _copies(d, tuple(rows), 't306-', 'F281', lambda sid: 't306-arma-grupo', seeds)
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
+    if cmd == 'gen-armagrupo306':
+        gen_armagrupo306()
     if cmd == 'gen-ordvigente304':
         gen_ordvigente304()
     if cmd == 'gen-armamods305':
