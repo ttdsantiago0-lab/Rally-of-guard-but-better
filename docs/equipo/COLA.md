@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (34)
+## Vivas (37)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -62,6 +62,9 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F262]] | O8 | veredicto | 2026-11-29 | Escala: ¿el freno de IA (`lod:ai:2:0`) lleva 1000 a cumplir y abre 1200? |
 | [[F264]] | O8 | veredicto | 2026-11-29 | Escala: freno de IA solo lejos del observador (`lod:ai:2:D`, D > 0) a 1000 |
 | [[F265]] | O7 | pendiente | 2026-11-29 | Responsividad: ¿la espera antes del primer paso son las tres colas apiladas? |
+| [[F268]] | O7 | pendiente | 2026-11-30 | La cola de puestos conserva el turno al re-encolar: a valor por defecto (con interruptor) + regresión |
+| [[F269]] | O3 | pendiente | 2026-11-30 | La retirada ordenada re-encamina al que se salió del camino: a valor por defecto (con interruptor) + regresión |
+| [[F270]] |  | pendiente | 2026-11-30 | Arsenal, capacidad 3: el guardia nunca llama al efecto del arma (`Item#hurtEnemy`); ¿salta si Rally lo llama? |
 
 ## Cerradas recientes (20 de 244; todas en las notas de objetivo)
 
@@ -102,6 +105,6 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 
 ## Bitácora
 
-[[Turnos 2026-11-21]] · [[Turnos 2026-11-22]] · [[Turnos 2026-11-23]] · [[Turnos 2026-11-24]] · [[Turnos 2026-11-25]] · [[Turnos 2026-11-28]] · [[Turnos 2026-11-29]] (las anteriores en `docs/equipo/turnos/`)
+[[Turnos 2026-11-22]] · [[Turnos 2026-11-23]] · [[Turnos 2026-11-24]] · [[Turnos 2026-11-25]] · [[Turnos 2026-11-28]] · [[Turnos 2026-11-29]] · [[Turnos 2026-11-30]] (las anteriores en `docs/equipo/turnos/`)
 
 <!-- fin del índice: lo que se escriba debajo de esta línea se migra a notas con tools/cola_grafo.py -->
