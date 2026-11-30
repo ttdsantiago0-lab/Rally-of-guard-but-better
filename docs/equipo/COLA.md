@@ -61,15 +61,14 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F253]] | O9 | hecho | 2026-11-29 | Alex's Caves con el suelo vacío: ¿dónde se rompe, 700 u 800? |
 | [[F262]] | O8 | veredicto | 2026-11-29 | Escala: ¿el freno de IA (`lod:ai:2:0`) lleva 1000 a cumplir y abre 1200? |
 | [[F264]] | O8 | veredicto | 2026-11-29 | Escala: freno de IA solo lejos del observador (`lod:ai:2:D`, D > 0) a 1000 |
-| [[F265]] | O7 | pendiente | 2026-11-29 | Responsividad: ¿la espera antes del primer paso son las tres colas apiladas? |
 | [[F271]] |  | lanzada | 2026-11-30 | Arsenal, capacidad 3b: arreglar el contador de efecto y confirmar el hielo con otra semilla |
-| [[F273]] |  | pendiente | 2026-11-30 | Shield Grid, capacidad 1: ¿el escudo de energía para flechas y deja salir las nuestras? |
+| [[F273]] |  | descartada | 2026-11-30 | Shield Grid, capacidad 1: ¿el escudo de energía para flechas y deja salir las nuestras? |
+| [[F274]] | O7 | pendiente | 2026-11-30 | Responsividad: ¿el arquero frena RETIRARSE porque su meta de tiro le para los pies? |
 
-## Cerradas recientes (20 de 248; todas en las notas de objetivo)
+## Cerradas recientes (20 de 249; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F245]] |  | SE PUEDE |
 | [[F249]] |  | (en [[Turnos 2026-11-29]]) Veredictos nuevos: |
 | [[F250]] | O7 | SOLO TIEMPO |
 | [[F251]] |  | NEUTRO |
@@ -83,9 +82,10 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F260]] | O7 | MIXTO SIN SESGO |
 | [[F261]] | O9 | (en [[Turnos 2026-11-29]]) Veredicto nuevo: |
 | [[F263]] | O10 | NO ERA LOS DATOS |
+| [[F265]] | O7 | (en [[Turnos 2026-11-30]]) Veredictos nuevos. |
 | [[F266]] | O3 | (en [[Turnos 2026-11-29]]) [[F234]] sigue esperando (si F266 da NO, O3 queda estancado y va a la lista de David). |
 | [[F267]] | O8 | NO · PAGA PERO PARTE LA CADENCIA |
-| [[F268]] | O7 | (en [[Turnos 2026-11-30]]) POR DEFECTO |
+| [[F268]] | O7 | (en [[Turnos 2026-11-30]]) Veredictos nuevos. |
 | [[F269]] | O3 | (en [[Turnos 2026-11-30]]) Veredictos nuevos. |
 | [[F270]] |  | EFECTO SALTA en fuego · hielo A MEDIAS (contador ciego) |
 | [[F272]] | O3 | (en [[Turnos 2026-11-30]]) CAPACIDAD FALTA OTRA VEZ |
