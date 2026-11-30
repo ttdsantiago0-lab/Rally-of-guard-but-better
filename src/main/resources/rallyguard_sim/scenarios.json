@@ -7380,6 +7380,16 @@
    ],
    "seeds": 30,
    "minutes": 2
+  },
+  "t298-arma-general": {
+   "scenarios": [
+    "t298-arma-rayo",
+    "t298-arma-rayo-fx",
+    "t298-arma-plata",
+    "t298-arma-plata-fx"
+   ],
+   "seeds": 30,
+   "minutes": 3
   }
  },
  "checks": [
@@ -115790,6 +115800,100 @@
     "fireMode": "NORMAL",
     "mounted": false
    }
+  },
+  {
+   "id": "t298-arma-rayo",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "blueHand:iceandfire:dragonsteel_lightning_sword"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "kind": "ravager",
+    "count": 4,
+    "role": "native"
+   },
+   "minutes": 3,
+   "note": "F276: copia de t292-arma-dragonhielo, blueHand = iceandfire:dragonsteel_lightning_sword, rojo = 4 ravager"
+  },
+  {
+   "id": "t298-arma-rayo-fx",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "arsenal:hurtEnemy",
+    "blueHand:iceandfire:dragonsteel_lightning_sword"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "kind": "ravager",
+    "count": 4,
+    "role": "native"
+   },
+   "minutes": 3,
+   "note": "F276: copia de t292-arma-dragonhielo-fx, blueHand = iceandfire:dragonsteel_lightning_sword, rojo = 4 ravager"
+  },
+  {
+   "id": "t298-arma-plata",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "blueHand:iceandfire:silver_sword"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "kind": "iceandfire:dread_thrall",
+    "count": 4,
+    "role": "native"
+   },
+   "minutes": 3,
+   "note": "F276: copia de t292-arma-dragonhielo, blueHand = iceandfire:silver_sword, rojo = 4 iceandfire:dread_thrall"
+  },
+  {
+   "id": "t298-arma-plata-fx",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "arsenal:hurtEnemy",
+    "blueHand:iceandfire:silver_sword"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "kind": "iceandfire:dread_thrall",
+    "count": 4,
+    "role": "native"
+   },
+   "minutes": 3,
+   "note": "F276: copia de t292-arma-dragonhielo-fx, blueHand = iceandfire:silver_sword, rojo = 4 iceandfire:dread_thrall"
   }
  ]
 }

@@ -5520,8 +5520,35 @@ def gen_bowwalkjuego298(seeds=30):
     presets = _copies(d, rows, 't298-', 'F275', lambda sid: 't298-bowwalk-juego-' + sid.split('-')[1], seeds)
     save(d); print(','.join(presets))
 
+def gen_armageneral298(seeds=30):
+    """F276: arsenal, capacidad 4: ¿arsenal:hurtEnemy vale más allá del hielo y el fuego? Copias de
+    t292-arma-dragonhielo[-fx] cambiando solo blueHand y el rojo: rayo = iceandfire:dragonsteel_lightning_sword vs
+    4 ravager; plata = iceandfire:silver_sword vs 4 iceandfire:dread_thrall (no muerto: #minecraft:undead en IaF CE
+    1.21.1). Ids comprobados en IafItems.java (IAFEnvoy/IceAndFire-CE, rama 1.21.1). Prefijo de reemplazo
+    't298-arma-' (no 't298-': ahí viven las filas de F275). Un preset t298-arma-general, n = 30,
+    mods=iceandfire,uranus,jupiter,citadel, seed 30100."""
+    d = load()
+    by = {s['id']: s for s in d['scenarios']}
+    arms = (('rayo', 'iceandfire:dragonsteel_lightning_sword', 'ravager'),
+            ('plata', 'iceandfire:silver_sword', 'iceandfire:dread_thrall'))
+    new, presets = [], {}
+    for arm, hand, foe in arms:
+        for fx in (False, True):
+            base = 't292-arma-dragonhielo' + ('-fx' if fx else '')
+            sc = json.loads(json.dumps(by[base]))
+            sc['id'] = f't298-arma-{arm}' + ('-fx' if fx else '')
+            sc['tags'] = [t for t in sc['tags'] if not t.startswith('blueHand:')] + [f'blueHand:{hand}']
+            sc['red']['kind'] = foe
+            sc['note'] = f'F276: copia de {base}, blueHand = {hand}, rojo = 4 {foe}'
+            new.append(sc)
+            presets.setdefault('t298-arma-general', {'scenarios': [], 'seeds': seeds, 'minutes': sc['minutes']})['scenarios'].append(sc['id'])
+    replace_round(d, 't298-arma-', new, presets); save(d)
+    print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
+    if cmd == 'gen-armageneral298':
+        gen_armageneral298()
     if cmd == 'gen-bowwalkjuego298':
         gen_bowwalkjuego298()
     if cmd == 'gen-armaefecto292':
