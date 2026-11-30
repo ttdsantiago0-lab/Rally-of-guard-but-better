@@ -62,8 +62,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F262]] | O8 | veredicto | 2026-11-29 | Escala: ¿el freno de IA (`lod:ai:2:0`) lleva 1000 a cumplir y abre 1200? |
 | [[F264]] | O8 | veredicto | 2026-11-29 | Escala: freno de IA solo lejos del observador (`lod:ai:2:D`, D > 0) a 1000 |
 | [[F265]] | O7 | pendiente | 2026-11-29 | Responsividad: ¿la espera antes del primer paso son las tres colas apiladas? |
-| [[F271]] |  | pendiente | 2026-11-30 | Arsenal, capacidad 3b: arreglar el contador de efecto y confirmar el hielo con otra semilla |
-| [[F272]] | O3 | pendiente | 2026-11-30 | El caído, capacidad 2: ¿muere porque el rojo lo sigue teniendo de blanco? |
+| [[F271]] |  | lanzada | 2026-11-30 | Arsenal, capacidad 3b: arreglar el contador de efecto y confirmar el hielo con otra semilla |
+| [[F272]] | O3 | lanzada | 2026-11-30 | El caído, capacidad 2: ¿muere porque el rojo lo sigue teniendo de blanco? |
 | [[F273]] |  | pendiente | 2026-11-30 | Shield Grid, capacidad 1: ¿el escudo de energía para flechas y deja salir las nuestras? |
 
 ## Cerradas recientes (20 de 247; todas en las notas de objetivo)
