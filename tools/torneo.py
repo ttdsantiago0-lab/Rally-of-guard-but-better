@@ -5657,8 +5657,18 @@ def gen_aldeawalk309(seeds=30):
     presets = _copies(d, rows, 't309-', 'F284', lambda sid: 't309-aldea-walk', seeds)
     save(d); print(','.join(presets))
 
+def gen_llano310(seeds=60):
+    """F285 (O7): 2.o lote de F283. Copias exactas de t308-v12 y t308-v12-solo (gen_llano308); solo cambia el
+    prefijo del id a t310-. Un preset t310-llano12, n = 60, seed 31000 pareada, mods = los de F283. Sin Java."""
+    d = load()
+    rows = (('t310-v12', 't308-v12', {}), ('t310-v12-solo', 't308-v12-solo', {}))
+    presets = _copies(d, rows, 't310-', 'F285', lambda sid: 't310-llano12', seeds)
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
+    if cmd == 'gen-llano310':
+        gen_llano310()
     if cmd == 'gen-armagrupo307':
         gen_armagrupo307()
     if cmd == 'gen-llano308':
