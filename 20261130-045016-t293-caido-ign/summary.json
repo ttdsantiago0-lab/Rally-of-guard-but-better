@@ -1,0 +1,258 @@
+{
+  "batch": "20261130-045016-t293-caido-ign",
+  "preset": "t293-caido-ign",
+  "tickrate": "sprint",
+  "runs": 121,
+  "scenarios": {
+    "t293-vind-utilitaria": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.5,
+        "se": 0.0
+      },
+      "redWin": {
+        "mean": 0.5,
+        "se": 0.0
+      },
+      "blueSurvivors": {
+        "mean": 3.13,
+        "se": 0.12
+      },
+      "redSurvivors": {
+        "mean": 7.93,
+        "se": 0.05
+      },
+      "blueCasualties": {
+        "mean": 0.87,
+        "se": 0.12
+      },
+      "seconds": {
+        "mean": 120.0,
+        "se": 0.0
+      },
+      "blueDamage": {
+        "mean": 9.97,
+        "se": 1.88
+      },
+      "redDamage": {
+        "mean": 110.69,
+        "se": 15.71
+      },
+      "blueAccuracy": {
+        "mean": 0.1,
+        "se": 0.06
+      },
+      "meanEnemyDist": {
+        "mean": 8.79,
+        "se": 0.39
+      },
+      "cohesion": {
+        "mean": 4.61,
+        "se": 0.68
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.04,
+        "se": 0.0
+      },
+      "perfPeakMs": {
+        "mean": 1.52,
+        "se": 0.29
+      },
+      "stuck": 0,
+      "timeouts": 30
+    },
+    "t293-vind-utilitaria-ign": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.5,
+        "se": 0.0
+      },
+      "redWin": {
+        "mean": 0.5,
+        "se": 0.0
+      },
+      "blueSurvivors": {
+        "mean": 4.0,
+        "se": 0.0
+      },
+      "redSurvivors": {
+        "mean": 7.9,
+        "se": 0.06
+      },
+      "blueCasualties": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "seconds": {
+        "mean": 120.0,
+        "se": 0.0
+      },
+      "blueDamage": {
+        "mean": 8.77,
+        "se": 2.51
+      },
+      "redDamage": {
+        "mean": 18.16,
+        "se": 3.39
+      },
+      "blueAccuracy": {
+        "mean": 0.1,
+        "se": 0.05
+      },
+      "meanEnemyDist": {
+        "mean": 7.36,
+        "se": 0.12
+      },
+      "cohesion": {
+        "mean": 4.74,
+        "se": 0.53
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.04,
+        "se": 0.0
+      },
+      "perfPeakMs": {
+        "mean": 1.65,
+        "se": 0.43
+      },
+      "stuck": 0,
+      "timeouts": 30
+    },
+    "t293-vind-moralista": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.5,
+        "se": 0.0
+      },
+      "redWin": {
+        "mean": 0.5,
+        "se": 0.0
+      },
+      "blueSurvivors": {
+        "mean": 3.13,
+        "se": 0.12
+      },
+      "redSurvivors": {
+        "mean": 7.93,
+        "se": 0.05
+      },
+      "blueCasualties": {
+        "mean": 0.87,
+        "se": 0.12
+      },
+      "seconds": {
+        "mean": 120.0,
+        "se": 0.0
+      },
+      "blueDamage": {
+        "mean": 10.37,
+        "se": 1.99
+      },
+      "redDamage": {
+        "mean": 105.28,
+        "se": 14.57
+      },
+      "blueAccuracy": {
+        "mean": 0.03,
+        "se": 0.03
+      },
+      "meanEnemyDist": {
+        "mean": 7.99,
+        "se": 0.15
+      },
+      "cohesion": {
+        "mean": 2.86,
+        "se": 0.27
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.04,
+        "se": 0.0
+      },
+      "perfPeakMs": {
+        "mean": 1.38,
+        "se": 0.33
+      },
+      "stuck": 0,
+      "timeouts": 30
+    },
+    "t293-vind-moralista-ign": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.5,
+        "se": 0.0
+      },
+      "redWin": {
+        "mean": 0.5,
+        "se": 0.0
+      },
+      "blueSurvivors": {
+        "mean": 3.97,
+        "se": 0.03
+      },
+      "redSurvivors": {
+        "mean": 7.93,
+        "se": 0.05
+      },
+      "blueCasualties": {
+        "mean": 0.03,
+        "se": 0.03
+      },
+      "seconds": {
+        "mean": 120.0,
+        "se": 0.0
+      },
+      "blueDamage": {
+        "mean": 13.33,
+        "se": 3.14
+      },
+      "redDamage": {
+        "mean": 21.19,
+        "se": 3.03
+      },
+      "blueAccuracy": {
+        "mean": 0.1,
+        "se": 0.06
+      },
+      "meanEnemyDist": {
+        "mean": 7.28,
+        "se": 0.19
+      },
+      "cohesion": {
+        "mean": 5.42,
+        "se": 0.75
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.04,
+        "se": 0.0
+      },
+      "perfPeakMs": {
+        "mean": 1.3,
+        "se": 0.2
+      },
+      "stuck": 0,
+      "timeouts": 30
+    }
+  },
+  "findings": [
+    "t293-vind-utilitaria: 30/30 corridas llegaron al tope de tiempo",
+    "t293-vind-utilitaria-ign: 30/30 corridas llegaron al tope de tiempo",
+    "t293-vind-moralista: 30/30 corridas llegaron al tope de tiempo",
+    "t293-vind-moralista-ign: 30/30 corridas llegaron al tope de tiempo"
+  ]
+}
