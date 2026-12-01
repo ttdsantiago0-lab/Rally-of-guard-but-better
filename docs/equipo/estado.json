@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-01T01:50:00Z",
+  "ultimo_turno": "2026-12-01T01:46:31Z",
   "dia": "2026-12-01",
   "turnos_hoy": {
     "orquestador": 5,
@@ -26,7 +26,7 @@
       "estancado": false
     },
     "O4": {
-      "cifra": "CUMPLIDO por composicion: 4 escudos + 4 arcos montados vs 32 Pax 100 % / ~7,0 de 8 (n=60; control espadas 3,4-3,6); vs 48 Pax 100 % / 6,5. Dato para el planificador, nada cambia en el juego. Ordenes (reserva, flanco, pie) no ayudan (F32) | F87 (22-nov): caballeria con espada en persecucion (redflee), capacidad + 1.a cifra | F87 NO (+0,72; el azul perdia el choque). F89 = 2.o lote con rojo 6 y redflee:5 (2.o intento de la capacidad persecucion) | F89 sin discriminacion (a pie tambien se mata al 100 % de fugitivos a pie); F91 = fugitivos montados (3.er escenario; si NO con prueba de vida = 2.o fallo -> Fable) | F91 sin discriminacion (a pie tambien se mata al 100 % de fugitivos montados; no es 2.o fallo); persecucion en llano cerrada | F95 (22-nov) ESTORBA en pasillos (-1,83 vivos, z -4,2): 2.o resultado sin ventaja de la espada montada -> F98 = diagnostico de Fable (leer codigo); O4 sigue cumplido por composicion | Fable 23-nov t1 (F98): alcance montado bien; jinetes llegan sueltos (velocidad aleatoria por caballo), -27 a -31 % impactos por guardia-s; aldea = el caballo no entra en casas (limite de Minecraft; desmontar = David). F104 = misma velocidad de caballos (solo sim), pendiente de despacho | F104 PARCIAL (23-nov, n=30): misma velocidad de caballos recupera 34 % de la brecha de impactos/guardia-s en llano (z 3,5), 27 % en pasillos (z 1,6); cohesion igual. Siguiente candidato: panico del caballo herido / ancho del caballo | F104 PARCIAL (23-nov): misma velocidad recupera 34 % de la brecha en llano (z 3,5), cohesion igual; 3.er resultado sin ventaja -> diagnostico Fable (regla 8) | F219 despachada (28-nov t22): melee:sync con jinetes de espada (t136 jinete-igual, llano y pasillos)",
+      "cifra": "CUMPLIDO por composicion: 4 escudos + 4 arcos montados vs 32 Pax 100 % / ~7,0 de 8 (n=60; control espadas 3,4-3,6); vs 48 Pax 100 % / 6,5. Dato para el planificador, nada cambia en el juego. Ordenes (reserva, flanco, pie) no ayudan (F32) | F87 (22-nov): caballeria con espada en persecucion (redflee), capacidad + 1.a cifra | F87 NO (+0,72; el azul perdia el choque). F89 = 2.o lote con rojo 6 y redflee:5 (2.o intento de la capacidad persecucion) | F89 sin discriminacion (a pie tambien se mata al 100 % de fugitivos a pie); F91 = fugitivos montados (3.er escenario; si NO con prueba de vida = 2.o fallo -> Fable) | F91 sin discriminacion (a pie tambien se mata al 100 % de fugitivos montados; no es 2.o fallo); persecucion en llano cerrada | F95 (22-nov) ESTORBA en pasillos (-1,83 vivos, z -4,2): 2.o resultado sin ventaja de la espada montada -> F98 = diagnostico de Fable (leer codigo); O4 sigue cumplido por composicion | Fable 23-nov t1 (F98): alcance montado bien; jinetes llegan sueltos (velocidad aleatoria por caballo), -27 a -31 % impactos por guardia-s; aldea = el caballo no entra en casas (limite de Minecraft; desmontar = David). F104 = misma velocidad de caballos (solo sim), pendiente de despacho | F104 PARCIAL (23-nov, n=30): misma velocidad de caballos recupera 34 % de la brecha de impactos/guardia-s en llano (z 3,5), 27 % en pasillos (z 1,6); cohesion igual. Siguiente candidato: panico del caballo herido / ancho del caballo | F104 PARCIAL (23-nov): misma velocidad recupera 34 % de la brecha en llano (z 3,5), cohesion igual; 3.er resultado sin ventaja -> diagnostico Fable (regla 8) | F219 despachada (28-nov t22): melee:sync con jinetes de espada (t136 jinete-igual, llano y pasillos) | F296 escrita (1-dic t6, Opus): pelea pareja en pasillos (6/8 vindicadores) con/sin meleeSync, vivos montados, seed 32100",
       "intentos": 0,
       "estancado": false
     },
@@ -321,7 +321,8 @@
     "2026-12-01 turno 1 (Fable): analista con los lotes de F286 (20261130-084251-t311-llano-mixta) y F287 (20261130-084230-t312-sordera); ejecutor F288 (seed 31300)",
     "2026-12-01 turno 3 (Opus): ejecutor F289+F290+F291 (una sola llamada; seeds 31400 / 31500 / 31600; coordinacion, retirada, aldea)",
     "F292+F293 (un solo ejecutor, orquestador 1-dic t4)",
-    "F294+F295 (un solo turno de ejecutor, 1-dic t5)"
+    "F294+F295 (un solo turno de ejecutor, 1-dic t5)",
+    "2026-12-01 turno 6: ejecutor F296 (caballeria pareja, sin Java, seed 32100)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -524,9 +525,10 @@
     "F291": "CERRADA 1-dic",
     "F292": "CERRADA 1-dic",
     "F293": "CERRADA 1-dic",
-    "F294": "despachada 1-dic t5",
-    "F295": "despachada 1-dic t5",
-    "F289": "CERRADA 1-dic"
+    "F294": "lanzada t319-aldea-grupo (seed 31900)",
+    "F295": "lanzada t320-retira-ya (seed 32000)",
+    "F289": "CERRADA 1-dic",
+    "F296": "despachada al ejecutor (1-dic t6)"
   },
   "pendiente_fable": [
     "REGLA 8 COORDINACION A 8 (1-dic t5, Opus): O7 estancado; en 8 contra mixto los arcos no mueren en 240 corridas (F289 de frente, F292 por detras/flanco): leer por que los saqueadores no eligen arcos (blanco del Pillager/IA vanilla frente a escudos delante) o disenar un escenario donde el rojo si alcance la retaguardia; sin 4.a ficha de telemetria. Ademas pendiente: decidir si O7 se reabre con la responsividad (F295) como su 2.a direccion",
