@@ -1293,3 +1293,6 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   interpolar) y con **~38 arqueros** sueltos: la coordinación vale ~4 guardias de espada o ~6 de arco por cada 32.
 - Con arco la ventaja a igualdad es menor (+17 pp de vida frente a +24 con espada) pero se pierde más despacio al
   crecer el enemigo. A 40 individuales el coordinado pierde casi siempre en los dos casos.
+- El valor no crece con el tamaño: 64 coordinados empatan con ~74 sueltos (1,16×, F306), casi lo mismo que a 32.
+  En cambio **8 contra 8 la coordinación no da ventaja** (gana 55 %, vida igual): con tan pocos apenas hay golpes
+  perdidos que repartir mejor.
