@@ -1262,3 +1262,11 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
 - La ganancia está en las espadas que sobreviven (1,0 frente a 0,55 de 4); los arcos viven igual con o sin grupo.
 - Con escudos (4 escudos + 4 arcos) la capa de grupo no cambia nada medible (+7 puntos, ruido).
 - La aldea del juego ya juega con grupo: esto confirma que no hay que quitarlo, no cambia ninguna regla.
+
+## Montados, los golpes escalonados salvan jinetes (F296, n = 30 pareadas por tamaño; solo sim)
+
+- 8 jinetes con espada contra 8 vindicadores en pasillos: con golpes escalonados (defecto desde F232) terminan con
+  **2,7** jinetes vivos de 8; sin ellos, 1,0 (+1,7, 4 EE). Ganan el 47 % frente al 23 %.
+- Contra 6 vindicadores pasa lo mismo: 4,6 frente a 2,6 vivos y peleas 22 s más cortas.
+- Ningún golpe cae en la invulnerabilidad del enemigo con sync (8-11 por pelea sin él). No cambia ninguna regla: el
+  defecto ya está puesto; esto confirma que vale también a caballo.
