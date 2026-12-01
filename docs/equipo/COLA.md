@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (38)
+## Vivas (36)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -62,19 +62,13 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F262]] | O8 | veredicto | 2026-11-29 | Escala: ¿el freno de IA (`lod:ai:2:0`) lleva 1000 a cumplir y abre 1200? |
 | [[F264]] | O8 | veredicto | 2026-11-29 | Escala: freno de IA solo lejos del observador (`lod:ai:2:D`, D > 0) a 1000 |
 | [[F273]] |  | descartada | 2026-11-30 | Shield Grid, capacidad 1: ¿el escudo de energía para flechas y deja salir las nuestras? |
-| [[F289]] | O7 | pendiente | 2026-12-01 | ¿Paga la capa de grupo a 8 cuando el rojo dispara a los arcos? |
-| [[F291]] | O2 | pendiente | 2026-12-01 | Aldea dura con pistoleros: ¿paga la capa de grupo entre casas? |
-| [[F292]] | O7 | lanzada | 2026-12-01 | ¿Paga la capa de grupo a 8 cuando los saqueadores llegan por detrás o por el flanco? |
-| [[F293]] |  | pendiente | 2026-12-01 | Capacidad: ¿el candado de navegación de Guard Villagers congela el esquive de creeper de un guardia apostado? |
+| [[F294]] | O2 | pendiente | 2026-12-01 | Aldea dura con pistoleros, 2.º lote: ¿la capa de grupo paga entre casas? |
+| [[F295]] | responsividad | pendiente | 2026-12-01 | Responsividad: ¿obedecer sin espera solo al RETIRARSE baja el p90 a ≤ 3 s sin perder guardias? |
 
-## Cerradas recientes (20 de 266; todas en las notas de objetivo)
+## Cerradas recientes (20 de 270; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F269]] | O3 | (en [[Turnos 2026-11-30]]) Veredictos nuevos. |
-| [[F270]] |  | EFECTO SALTA en fuego · hielo A MEDIAS (contador ciego) |
-| [[F271]] |  | CAPACIDAD CONFIRMADA |
-| [[F272]] | O3 | (en [[Turnos 2026-11-30]]) CAPACIDAD FALTA OTRA VEZ |
 | [[F274]] | O7 | ERA EL ARCO EN PARTE |
 | [[F275]] | O7 | LECTURA DE JUEGO SIRVE |
 | [[F276]] |  | SOLO PLATA |
@@ -87,10 +81,14 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F283]] | O7 | PAGA A 8 |
 | [[F284]] | O2 | NEUTRO |
 | [[F285]] | O7 | CONFIRMA |
-| [[F286]] | O7 | (en [[Turnos 2026-12-01]]) Veredictos nuevos e intentos |
+| [[F286]] | O7 | (en [[Turnos 2026-12-01]]) Veredictos e intentos. |
 | [[F287]] | O3 | (en [[Turnos 2026-12-01]]) Decisión sobre la sordera. |
 | [[F288]] | O3 | (en [[Turnos 2026-12-01]]) [[F287]] NO CONFIRMA al límite → O3 1; [[F288]] CAPACIDAD FALTA → O3 2, y es el 3.er fallo del caído: sigue en |
+| [[F289]] | O7 | (en [[Turnos 2026-12-01]]) Veredictos e intentos. |
 | [[F290]] | O3 | (en [[Turnos 2026-12-01]]) Veredictos e intentos. |
+| [[F291]] | O2 |  |
+| [[F292]] | O7 | (en [[Turnos 2026-12-01]]) Veredictos e intentos. |
+| [[F293]] |  |  |
 
 ## Objetivos
 
