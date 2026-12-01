@@ -3,7 +3,7 @@
   "ultimo_turno": "2026-12-01T03:30:00Z",
   "dia": "2026-12-01",
   "turnos_hoy": {
-    "orquestador": 9,
+    "orquestador": 10,
     "ejecutor": 9,
     "analista": 22
   },
@@ -628,7 +628,7 @@
     "F300 (1-dic, analista Opus): RETIRARSE A ESCALA SIGUE ROTA con repath por defecto: reachedRefuge b8 0,976 / b100 0,694 (0,71x; F170 0,68 / 0,51); retreat:deaf no ayuda a 100 (-0,019, z -2,1). atRefuge final ~0 en todo; a 100 ~62 salidas del refugio por pelea, ~57 con causa RETREAT y ~44 refugeLeaveNav. 2.o fallo (F170, F300) -> regla 8: leer por que la propia orden de retirada saca a los guardias del refugio (causa RETREAT) y por que a 100 un 30 % nunca llega"
   ],
   "ultimo_por_rol": {
-    "orquestador": "2026-12-01T03:17:31Z",
+    "orquestador": "2026-12-01T03:40:13Z",
     "ejecutor": "2026-12-01T03:19:58Z",
     "analista": "2026-12-01T03:25:18Z"
   },
