@@ -5745,8 +5745,48 @@ def gen_aldeagrupo316(seeds=30):
     presets = _copies(d, rows, 't316-', 'F291', lambda sid: 't316-aldea-grupo', seeds)
     save(d); print(','.join(presets))
 
+def gen_pinzarojo317(seeds=30):
+    """F292 (O7): copia exacta de gen_mixta314 con la carga (6, 8) solamente y sc['position'] = rear o flank (los
+    saqueadores salen 12 bloques a la espalda del azul, o por el flanco; SimRunner l. 650-657). Brazos t317-rear,
+    t317-rear-solo, t317-flank, t317-flank-solo. Un preset t317-llano-espalda, n = 30, seed 31700 pareada, mods
+    iceandfire,uranus,jupiter,alexscaves,citadel. Sin Java."""
+    d = load()
+    by = {s['id']: s for s in d['scenarios']}
+    new, presets = [], {}
+    n, p = 6, 8
+    for pos in ('rear', 'flank'):
+        for solo in ('', '-solo'):
+            base = f't270-llano-nada-v8{solo}'
+            sc = json.loads(json.dumps(by[base]))
+            sc['id'] = f't317-{pos}{solo}'
+            sc['tags'] = [f'guardians:minecraft:vindicator:{n}' if t == 'guardians:minecraft:vindicator:8' else t
+                          for t in sc['tags']]
+            sc['red'].update({'kind': 'minecraft:pillager', 'count': p, 'role': 'native', 'rank': 0})
+            sc['position'] = pos
+            sc['note'] = f'F292: copia de {base}, guardianes = {n} vindicator, rojo = {p} pillager, position = {pos}'
+            new.append(sc)
+            presets.setdefault('t317-llano-espalda', {'scenarios': [], 'seeds': seeds, 'minutes': sc['minutes']})['scenarios'].append(sc['id'])
+    replace_round(d, 't317-', new, presets); save(d)
+    print(','.join(presets))
+
+def gen_candado318(seeds=30):
+    """F293: el candado de navegación de GV con el azul apostado. Copias de t5-final-creeper-linea-base (8 = 4 escudos
+    + 4 arcos contra 24 creeper): t318-libre (copia exacta) · t318-apostado (+ instruction:MANTENER_LINEA +
+    instructionAt:0: blueInstructed() hace que engage() no llame a GuardModes.free y la orden HOLD aposta al azul).
+    Contadores act:moveLocked:*, act:dodgePosted, act:dodgeMoved10/N en FieldManual. Un preset t318-candado, n = 30,
+    seed 31800 pareada, sin mods."""
+    d = load()
+    rows = (('t318-libre', 't5-final-creeper-linea-base', {}),
+            ('t318-apostado', 't5-final-creeper-linea-base', {'tags': ['instruction:MANTENER_LINEA', 'instructionAt:0']}))
+    presets = _copies(d, rows, 't318-', 'F293', lambda sid: 't318-candado', seeds)
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
+    if cmd == 'gen-pinzarojo317':
+        gen_pinzarojo317()
+    if cmd == 'gen-candado318':
+        gen_candado318()
     if cmd == 'gen-mixta314':
         gen_mixta314()
     if cmd == 'gen-sordera315':

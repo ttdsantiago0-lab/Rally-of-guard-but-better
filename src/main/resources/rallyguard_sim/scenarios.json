@@ -7556,6 +7556,24 @@
    ],
    "seeds": 30,
    "minutes": 3
+  },
+  "t317-llano-espalda": {
+   "scenarios": [
+    "t317-rear",
+    "t317-rear-solo",
+    "t317-flank",
+    "t317-flank-solo"
+   ],
+   "seeds": 30,
+   "minutes": 3
+  },
+  "t318-candado": {
+   "scenarios": [
+    "t318-libre",
+    "t318-apostado"
+   ],
+   "seeds": 30,
+   "minutes": 2
   }
  },
  "checks": [
@@ -118329,6 +118347,172 @@
    "red": {
     "kind": "pillager",
     "count": 32,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t317-rear",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "rear",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "struct",
+    "guardians:minecraft:vindicator:6"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:pillager",
+    "count": 8,
+    "role": "native",
+    "rank": 0
+   },
+   "minutes": 3,
+   "note": "F292: copia de t270-llano-nada-v8, guardianes = 6 vindicator, rojo = 8 pillager, position = rear"
+  },
+  {
+   "id": "t317-rear-solo",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "rear",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "struct",
+    "guardians:minecraft:vindicator:6",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:pillager",
+    "count": 8,
+    "role": "native",
+    "rank": 0
+   },
+   "minutes": 3,
+   "note": "F292: copia de t270-llano-nada-v8-solo, guardianes = 6 vindicator, rojo = 8 pillager, position = rear"
+  },
+  {
+   "id": "t317-flank",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "flank",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "struct",
+    "guardians:minecraft:vindicator:6"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:pillager",
+    "count": 8,
+    "role": "native",
+    "rank": 0
+   },
+   "minutes": 3,
+   "note": "F292: copia de t270-llano-nada-v8, guardianes = 6 vindicator, rojo = 8 pillager, position = flank"
+  },
+  {
+   "id": "t317-flank-solo",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "flank",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "struct",
+    "guardians:minecraft:vindicator:6",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:pillager",
+    "count": 8,
+    "role": "native",
+    "rank": 0
+   },
+   "minutes": 3,
+   "note": "F292: copia de t270-llano-nada-v8-solo, guardianes = 6 vindicator, rojo = 8 pillager, position = flank"
+  },
+  {
+   "id": "t318-libre",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:creeper",
+    "comp:linea",
+    "resp:base"
+   ],
+   "note": "F293: copia de t5-final-creeper-linea-base (control)",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "creeper",
+    "count": 24,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t318-apostado",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:creeper",
+    "comp:linea",
+    "resp:base",
+    "instruction:MANTENER_LINEA",
+    "instructionAt:0"
+   ],
+   "note": "F293: copia de t5-final-creeper-linea-base, tags = ['instruction:MANTENER_LINEA', 'instructionAt:0']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "creeper",
+    "count": 24,
     "role": "native",
     "rank": 0,
     "formation": "LINE",

@@ -303,6 +303,7 @@ public final class FieldManual {
     public static void forget(UUID id) {
         SHIELD_UP.remove(id);
         DODGE_UNTIL.remove(id);
+        DODGE_FROM.remove(id);
     }
 
     // ==== Get away from a swelling creeper ====
@@ -312,6 +313,33 @@ public final class FieldManual {
     private static final java.util.Map<UUID, Long> DODGE_UNTIL = new java.util.HashMap<>();
     private static final double DODGE_SEE = 7.0D, DODGE_RUN = 9.0D;
     private static final int DODGE_TICKS = 30;
+
+    /**
+     * F293, simulation only (telemetry, no behaviour): where and when a sim guard started a creeper dodge. 20 ticks later
+     * {@link #dodgeMovedProbe} adds the horizontal blocks walked since (tenths, {@code act:dodgeMoved10}) and counts the
+     * dodge measured ({@code act:dodgeMovedN}). Off the sim nothing is stored.
+     */
+    private static final java.util.Map<UUID, Object[]> DODGE_FROM = new java.util.HashMap<>();
+
+    private static void dodgeMovedProbe(ServerLevel level, Guard g) {
+        if (DODGE_FROM.isEmpty()) return;
+        Object[] from = DODGE_FROM.get(g.getUUID());
+        if (from == null || level.getGameTime() - (Long) from[1] < 20L) return;
+        DODGE_FROM.remove(g.getUUID());
+        net.minecraft.world.phys.Vec3 p0 = (net.minecraft.world.phys.Vec3) from[0];
+        double dx = g.getX() - p0.x, dz = g.getZ() - p0.z;
+        net.hfstack.rallyguard.debug.SimProbe.count(g, "act:dodgeMovedN");
+        net.hfstack.rallyguard.debug.SimProbe.add(g, "act:dodgeMoved10", Math.round(10.0D * Math.sqrt(dx * dx + dz * dz)));
+    }
+
+    /**
+     * F293, telemetry only: right after a moveTo, Guard Villagers' GuardGroundPathNavigation.isDone() is true for a
+     * guard that patrols, has no target and stands on its patrol pos (GV Guard.java l. 1789, state-based, so the same
+     * tick shows it; a failed path also reads done) - the fresh path is never walked. Counts act:moveLocked:<what>.
+     */
+    private static void moveLockProbe(Guard g, String what) {
+        if (g.getNavigation().isDone()) net.hfstack.rallyguard.debug.SimProbe.count(g, "act:moveLocked:" + what);
+    }
 
     /** True while this guard is getting away from a creeper (its movement and creeper targeting are paused). */
     public static boolean dodging(Guard g) {
@@ -326,6 +354,7 @@ public final class FieldManual {
 
     /** Every 5 ticks per guard: a creeper swelling within 7 blocks -> run 9 blocks straight away from it. */
     public static void dodge(ServerLevel level, Guard g) {
+        dodgeMovedProbe(level, g); // F293: telemetry only, before any early return
         // Riders don't: galloping away (ronda 11) left cavalry's survivors vs creepers unchanged and its wins lower
         // (36-45 % instead of 54-71 %, n = 30, two seed sets) - reverted.
         if (simNoDodge || !RallyConfig.on(RallyConfig.CREEPER_DODGE) || g.isPassenger()) return;
@@ -346,7 +375,15 @@ public final class FieldManual {
         net.minecraft.world.phys.Vec3 dest = g.position().add(away.scale(DODGE_RUN));
         if (g.getTarget() == near) g.setTarget(null);
         g.getNavigation().moveTo(dest.x, dest.y, dest.z, 1.4D);
-        if (!dodging(g)) net.hfstack.rallyguard.debug.SimProbe.count(g, "act:creeperDodge");
+        if (!dodging(g)) {
+            net.hfstack.rallyguard.debug.SimProbe.count(g, "act:creeperDodge");
+            moveLockProbe(g, "dodge"); // F293
+            if (g.isPatrolling()) net.hfstack.rallyguard.debug.SimProbe.count(g, "act:dodgePosted");
+            if (net.hfstack.rallyguard.debug.SimProbe.isSimEntity(g)) {
+                if (DODGE_FROM.size() > 256) DODGE_FROM.clear(); // earlier runs' guards
+                DODGE_FROM.put(g.getUUID(), new Object[]{g.position(), level.getGameTime()});
+            }
+        }
         long now = level.getGameTime();
         if (DODGE_UNTIL.size() > 256) DODGE_UNTIL.values().removeIf(t -> t <= now); // guards that died mid-dodge
         DODGE_UNTIL.put(g.getUUID(), now + DODGE_TICKS);
@@ -469,7 +506,10 @@ public final class FieldManual {
         away = away.lengthSqr() < 1.0E-4 ? new net.minecraft.world.phys.Vec3(1, 0, 0) : away.normalize();
         net.minecraft.world.phys.Vec3 dest = g.position().add(away.scale(keep + (STANDOFF_FAR - STANDOFF_MIN) - d));
         if (!g.getNavigation().moveTo(dest.x, dest.y, dest.z, 1.1D)) return; // cornered: stand and fight
-        if (!kiting(g)) net.hfstack.rallyguard.debug.SimProbe.count(g, "act:standOff");
+        if (!kiting(g)) {
+            net.hfstack.rallyguard.debug.SimProbe.count(g, "act:standOff");
+            moveLockProbe(g, "standOff"); // F293
+        }
         long now = level.getGameTime();
         if (KITE_UNTIL.size() > 256) KITE_UNTIL.values().removeIf(x -> x <= now);
         KITE_UNTIL.put(g.getUUID(), now + 20L);
@@ -514,6 +554,7 @@ public final class FieldManual {
         }
         if (!g.getNavigation().moveTo(dest.x, dest.y, dest.z, 1.1D)) return 0; // no path: today's straight line
         net.hfstack.rallyguard.debug.SimProbe.count(g, "act:coverStep");
+        moveLockProbe(g, "cover"); // F293
         long now = level.getGameTime();
         if (KITE_UNTIL.size() > 256) KITE_UNTIL.values().removeIf(x -> x <= now);
         KITE_UNTIL.put(g.getUUID(), now + 20L);
@@ -596,7 +637,10 @@ public final class FieldManual {
         away = away.lengthSqr() < 1.0E-4 ? new net.minecraft.world.phys.Vec3(1, 0, 0) : away.normalize();
         net.minecraft.world.phys.Vec3 dest = g.position().add(away.scale(far - Math.sqrt(best)));
         if (!g.getNavigation().moveTo(dest.x, dest.y, dest.z, 1.2D)) return; // no way back there: stand and fight
-        if (!kiting(g)) net.hfstack.rallyguard.debug.SimProbe.count(g, bigRule ? "act:kiteBig" : "act:kite");
+        if (!kiting(g)) {
+            net.hfstack.rallyguard.debug.SimProbe.count(g, bigRule ? "act:kiteBig" : "act:kite");
+            moveLockProbe(g, "kite"); // F293
+        }
         long now = level.getGameTime();
         if (KITE_UNTIL.size() > 256) KITE_UNTIL.values().removeIf(t -> t <= now); // guards that died mid-step
         // F34: the longer walk gets proportionally more time (40 ticks were sized for 6 -> 11), only under the tag
