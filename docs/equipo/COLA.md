@@ -63,8 +63,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F264]] | O8 | veredicto | 2026-11-29 | Escala: freno de IA solo lejos del observador (`lod:ai:2:D`, D > 0) a 1000 |
 | [[F273]] |  | descartada | 2026-11-30 | Shield Grid, capacidad 1: ¿el escudo de energía para flechas y deja salir las nuestras? |
 | [[F296]] | O4 | cerrado | 2026-12-01 | Caballería con espada en pelea pareja: ¿los golpes escalonados salvan jinetes? |
-| [[F300]] | O3 | pendiente | 2026-12-01 | RETIRARSE a 100 con los defectos de hoy: ¿re-encaminado y sordera arreglan "se rompe en 50"? |
-| [[F301]] | O4 | pendiente | 2026-12-01 | Caballería mixta en escenario más duro: ¿dónde se rompe y paga ir montado? |
+| [[F300]] | O3 | lanzada | 2026-12-01 | RETIRARSE a 100 con los defectos de hoy: ¿re-encaminado y sordera arreglan "se rompe en 50"? |
+| [[F301]] | O4 | lanzada | 2026-12-01 | Caballería mixta en escenario más duro: ¿dónde se rompe y paga ir montado? |
 
 ## Cerradas recientes (20 de 275; todas en las notas de objetivo)
 
