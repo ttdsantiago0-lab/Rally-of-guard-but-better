@@ -5815,8 +5815,44 @@ def gen_cabpareja321(seeds=30):
         p['minutes'] = 3
     save(d); print(','.join(presets))
 
+def gen_ordmantener322(seeds=30):
+    """F297 (O7): cifra vigente de MANTENER_LINEA con los defectos de hoy. Mismo patrón que gen_ordvigente304:
+    copias de t256-mantener_linea-b{16,64,100}-r4: hoy (sin etiquetas) · ayer (off:bowWalk + off:ordKeep +
+    off:retreatRepath). Un preset t322-vigente-mantener, n = 30, sin mods, seed 32200. Sin Java."""
+    d = load()
+    arms = (('hoy', []), ('ayer', ['off:bowWalk', 'off:ordKeep', 'off:retreatRepath']))
+    rows = tuple((f't322-mantener_linea-b{n}-{arm}', f't256-mantener_linea-b{n}-r4', {'tags': t} if t else {})
+                 for n in (16, 64, 100) for arm, t in arms)
+    presets = _copies(d, rows, 't322-', 'F297', lambda sid: 't322-vigente-mantener', seeds)
+    save(d); print(','.join(presets))
+
+def gen_cabhoy323(seeds=30):
+    """F298 (O4): cifra vigente de la caballería mixta (4 escudos + 4 arcos montados) con los defectos de hoy.
+    Copias exactas de t79-cab-escudos (32 Pax) y t79-p48-cab-escudos (48 Pax): hoy (sin etiquetas) · nosync
+    (+ off:meleeSync). Un preset t323-cab-hoy, n = 30, mods=bestiario, seed 32300. Sin Java."""
+    d = load()
+    ns = {'tags': ['off:meleeSync']}
+    rows = (('t323-p32-hoy', 't79-cab-escudos', {}), ('t323-p32-nosync', 't79-cab-escudos', ns),
+            ('t323-p48-hoy', 't79-p48-cab-escudos', {}), ('t323-p48-nosync', 't79-p48-cab-escudos', ns))
+    presets = _copies(d, rows, 't323-', 'F298', lambda sid: 't323-cab-hoy', seeds)
+    save(d); print(','.join(presets))
+
+def gen_aldeagrupo324(seeds=30):
+    """F299 (O2): 3.er lote de la ablación de la capa de grupo en la aldea dura. Copia exacta de gen_aldeagrupo319
+    cambiando solo los ids (t324-*). Un preset t324-aldea-grupo, n = 30, seed 32400 pareada, mods=bestiario. Sin Java."""
+    d = load()
+    og = {'tags': ['off:group']}
+    rows = (('t324-e4a4', 't239-e4a4-sync', {}), ('t324-e4a4-solo', 't239-e4a4-sync', og),
+            ('t324-s4a4', 't239-s4a4-sync', {}), ('t324-s4a4-solo', 't239-s4a4-sync', og))
+    presets = _copies(d, rows, 't324-', 'F299', lambda sid: 't324-aldea-grupo', seeds)
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
+    for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
+                   ('gen-aldeagrupo324', gen_aldeagrupo324)):
+        if cmd == _n:
+            _f()
     if cmd == 'gen-cabpareja321':
         gen_cabpareja321()
     if cmd == 'gen-aldeagrupo319':
