@@ -66,8 +66,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F302]] |  | cerrado | 2026-12-01 | Guardias contra guardias: ¿cuántos guardias vale la coordinación a 32? |
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F304]] | O4 | lanzada | 2026-12-01 | Caballería mixta aún más dura: ¿se rompe a 112 o 144 Pax? |
-| [[F308]] | O7 | pendiente | 2026-12-01 | Rally contra Guard Villagers sin Rally: ¿cuántos guardias GV empatan con 32 de Rally? |
-| [[F309]] | O7 | pendiente | 2026-12-01 | Guardias contra guardias: ¿cuántos guardias mixtos vale la coordinación a 32? |
+| [[F308]] | O7 | lanzada | 2026-12-01 | Rally contra Guard Villagers sin Rally: ¿cuántos guardias GV empatan con 32 de Rally? |
+| [[F309]] | O7 | lanzada | 2026-12-01 | Guardias contra guardias: ¿cuántos guardias mixtos vale la coordinación a 32? |
 
 ## Cerradas recientes (20 de 280; todas en las notas de objetivo)
 
