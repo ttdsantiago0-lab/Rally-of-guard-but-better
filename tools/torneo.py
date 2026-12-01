@@ -5847,10 +5847,33 @@ def gen_aldeagrupo324(seeds=30):
     presets = _copies(d, rows, 't324-', 'F299', lambda sid: 't324-aldea-grupo', seeds)
     save(d); print(','.join(presets))
 
+def gen_retescala325(seeds=30):
+    """F300 (O3): RETIRARSE a 100 con los defectos de hoy (re-encaminado F269). Copias exactas de t197-ret-b{8,100}:
+    hoy (las etiquetas de t197 tal cual) · deaf (+ retreat:deaf). Un preset t325-retirada-escala, n = 30, seed 32500
+    pareada, sin mods. Sin Java."""
+    d = load()
+    arms = (('hoy', {}), ('deaf', {'tags': ['retreat:deaf']}))
+    rows = tuple((f't325-b{n}-{arm}', f't197-ret-b{n}', ch) for n in (8, 100) for arm, ch in arms)
+    presets = _copies(d, rows, 't325-', 'F300', lambda sid: 't325-retirada-escala', seeds)
+    save(d); print(','.join(presets))
+
+def gen_cabdura326(seeds=30):
+    """F301 (O4): caballería mixta en escenario más duro. Copias exactas de t79-p48-cab-escudos (arena 160,
+    mods=bestiario); solo cambia el número de Pax (64 / 80) y, en pie, el rol (mix:shield=4,archer=4, sin @m; el
+    resto de etiquetas, incluidas comp:cab y rider:kite, quedan iguales). Un preset t326-cab-dura, n = 30,
+    seed 32600 pareada. Sin Java."""
+    d = load()
+    arms = (('cab', {}), ('pie', {'role': 'mix:shield=4,archer=4'}))
+    rows = tuple((f't326-p{n}-{arm}', 't79-p48-cab-escudos', dict({'red': n}, **ch)) for n in (64, 80)
+                 for arm, ch in arms)
+    presets = _copies(d, rows, 't326-', 'F301', lambda sid: 't326-cab-dura', seeds)
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
-                   ('gen-aldeagrupo324', gen_aldeagrupo324)):
+                   ('gen-aldeagrupo324', gen_aldeagrupo324), ('gen-retescala325', gen_retescala325),
+                   ('gen-cabdura326', gen_cabdura326)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
