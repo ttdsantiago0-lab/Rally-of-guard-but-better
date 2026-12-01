@@ -522,7 +522,7 @@
     "F288": "despachada al ejecutor el 1-dic t1",
     "F291": "lanzada 16d9bc95 run 46546771137 (en vuelo)",
     "F292": "despachada 1-dic t4",
-    "F293": "despachada 1-dic t4"
+    "F293": "cerrada 1-dic: SIN CANDADO (1,2 % bloqueados)"
   },
   "pendiente_fable": [
     "HECHO 1-dic t1 (Fable): regla 8 del caido: GV GuardGroundPathNavigation.isDone() = true si patrulla + sin blanco + pisa su puesto -> el portador de SimDowned no camina -> F288. ESCRITA F293 (Opus t4) para comprobar si ese candado frena en el JUEGO los moveTo de FieldManual (348/471/515/598: creeper y esquives), Unstuck y Kite sobre un guardia apostado sin blanco (ficha de capacidad corta tras el veredicto de F288). SIGUEN: FLANQUEAR lento a 100 (F279), caballeria F104/F219, mazmorras F247, O10 variable que falta, AC MagnetUtil (F261), MANTENER a escala (F174).",

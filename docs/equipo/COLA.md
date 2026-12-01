@@ -65,7 +65,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F289]] | O7 | pendiente | 2026-12-01 | ¿Paga la capa de grupo a 8 cuando el rojo dispara a los arcos? |
 | [[F291]] | O2 | lanzada | 2026-12-01 | Aldea dura con pistoleros: ¿paga la capa de grupo entre casas? |
 | [[F292]] | O7 | lanzada | 2026-12-01 | ¿Paga la capa de grupo a 8 cuando los saqueadores llegan por detrás o por el flanco? |
-| [[F293]] |  | lanzada | 2026-12-01 | Capacidad: ¿el candado de navegación de Guard Villagers congela el esquive de creeper de un guardia apostado? |
+| [[F293]] |  | pendiente | 2026-12-01 | Capacidad: ¿el candado de navegación de Guard Villagers congela el esquive de creeper de un guardia apostado? |
 
 ## Cerradas recientes (20 de 266; todas en las notas de objetivo)
 
