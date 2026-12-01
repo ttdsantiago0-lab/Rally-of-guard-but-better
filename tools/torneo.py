@@ -5705,8 +5705,54 @@ def gen_caidopuesto313(seeds=30):
     presets = _copies(d, rows, 't313-', 'F288', lambda sid: 't313-caido-puesto', seeds)
     save(d); print(','.join(presets))
 
+def gen_mixta314(seeds=30):
+    """F289 (O7): idéntico a gen_mixta311 salvo las cargas: (6, 8) y (4, 12) (vindicadores de la estructura,
+    saqueadores del rojo), para que el rojo dispare a los arcos. Un preset t314-llano-tiradores, n = 30, seed 31400
+    pareada, mods iceandfire,uranus,jupiter,alexscaves,citadel. Sin Java."""
+    d = load()
+    by = {s['id']: s for s in d['scenarios']}
+    new, presets = [], {}
+    for n, p in ((6, 8), (4, 12)):
+        for solo in ('', '-solo'):
+            base = f't270-llano-nada-v8{solo}'
+            sc = json.loads(json.dumps(by[base]))
+            sc['id'] = f't314-v{n}p{p}{solo}'
+            sc['tags'] = [f'guardians:minecraft:vindicator:{n}' if t == 'guardians:minecraft:vindicator:8' else t
+                          for t in sc['tags']]
+            sc['red'].update({'kind': 'minecraft:pillager', 'count': p, 'role': 'native', 'rank': 0})
+            sc['note'] = f'F289: copia de {base}, guardianes = {n} vindicator, rojo = {p} pillager'
+            new.append(sc)
+            presets.setdefault('t314-llano-tiradores', {'scenarios': [], 'seeds': seeds, 'minutes': sc['minutes']})['scenarios'].append(sc['id'])
+    replace_round(d, 't314-', new, presets); save(d)
+    print(','.join(presets))
+
+def gen_sordera315(seeds=60):
+    """F290 (O3): 3.er lote de retreat:deaf. Copias exactas de t312-pill y t312-pill-deaf (solo cambia el prefijo a
+    t315-). Un preset t315-sordera, n = 60, seed 31500 pareada, sin mods. Sin Java."""
+    d = load()
+    rows = (('t315-pill', 't312-pill', {}), ('t315-pill-deaf', 't312-pill-deaf', {}))
+    presets = _copies(d, rows, 't315-', 'F290', lambda sid: 't315-sordera', seeds)
+    save(d); print(','.join(presets))
+
+def gen_aldeagrupo316(seeds=30):
+    """F291 (O2, O7): ablación de la capa de grupo en la aldea dura. Copias exactas de t239-e4a4-sync y
+    t239-s4a4-sync (bases de F284), cada una con un gemelo + off:group. Un preset t316-aldea-grupo, n = 30,
+    seed 31600 pareada, mods=bestiario. Sin Java."""
+    d = load()
+    og = {'tags': ['off:group']}
+    rows = (('t316-e4a4', 't239-e4a4-sync', {}), ('t316-e4a4-solo', 't239-e4a4-sync', og),
+            ('t316-s4a4', 't239-s4a4-sync', {}), ('t316-s4a4-solo', 't239-s4a4-sync', og))
+    presets = _copies(d, rows, 't316-', 'F291', lambda sid: 't316-aldea-grupo', seeds)
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
+    if cmd == 'gen-mixta314':
+        gen_mixta314()
+    if cmd == 'gen-sordera315':
+        gen_sordera315()
+    if cmd == 'gen-aldeagrupo316':
+        gen_aldeagrupo316()
     if cmd == 'gen-caidopuesto313':
         gen_caidopuesto313()
     if cmd == 'gen-mixta311':
