@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-01T02:40:00Z",
+  "ultimo_turno": "2026-12-01T03:05:00Z",
   "dia": "2026-12-01",
   "turnos_hoy": {
     "orquestador": 8,
@@ -324,7 +324,8 @@
     "F294+F295 (un solo turno de ejecutor, 1-dic t5)",
     "2026-12-01 turno 6: ejecutor F296 (caballeria pareja, sin Java, seed 32100)",
     "F297+F298+F299 (1-dic t7, un solo ejecutor)",
-    "F300+F301 (1-dic t8, un solo ejecutor; seeds 32500 / 32600; retirada a escala, caballeria dura)"
+    "F300+F301 (1-dic t8, un solo ejecutor; seeds 32500 / 32600; retirada a escala, caballeria dura)",
+    "2026-12-01 turno 9 (Opus): ejecutor F302+F303 (una sola llamada; seeds 32700 y 33000, sin Java)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -535,7 +536,9 @@
     "F299": "CERRADA 1-dic: SE DILUYE",
     "F298": "CERRADA 1-dic: SE MANTIENE",
     "F300": "CERRADA: SIGUE ROTA -> pendiente_fable",
-    "F301": "despachada al ejecutor (1-dic t8)"
+    "F301": "despachada al ejecutor (1-dic t8)",
+    "F302": "despachada t9 (t327-equivale, seed 32700, sin mods)",
+    "F303": "despachada t9 (t328-dung-v16, seed 33000, mods mazmorra)"
   },
   "pendiente_fable": [
     "MANTENER_LINEA NO OBEDECE (F297, 1-dic, analista Opus): con los defectos de hoy a 64/100 solo 13/33 % de peleas cumple a 10 s, p90 a 100 = 43,6 s, 5-7 de 30 a 16/64 nunca llegan al 90 %; falta el tramo R (ordT90R = ordT90, ordT90I ~0): leer por que los guardias no llegan/no se quedan en su puesto bajo MANTENER (SlotQueue/GuardModes post, GV isDone de patrulla?), junto a FLANQUEAR lento (F279)",
