@@ -62,8 +62,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F262]] | O8 | veredicto | 2026-11-29 | Escala: ¿el freno de IA (`lod:ai:2:0`) lleva 1000 a cumplir y abre 1200? |
 | [[F264]] | O8 | veredicto | 2026-11-29 | Escala: freno de IA solo lejos del observador (`lod:ai:2:D`, D > 0) a 1000 |
 | [[F273]] |  | descartada | 2026-11-30 | Shield Grid, capacidad 1: ¿el escudo de energía para flechas y deja salir las nuestras? |
-| [[F294]] | O2 | pendiente | 2026-12-01 | Aldea dura con pistoleros, 2.º lote: ¿la capa de grupo paga entre casas? |
-| [[F295]] | responsividad | pendiente | 2026-12-01 | Responsividad: ¿obedecer sin espera solo al RETIRARSE baja el p90 a ≤ 3 s sin perder guardias? |
+| [[F294]] | O2 | lanzada | 2026-12-01 | Aldea dura con pistoleros, 2.º lote: ¿la capa de grupo paga entre casas? |
+| [[F295]] | responsividad | lanzada | 2026-12-01 | Responsividad: ¿obedecer sin espera solo al RETIRARSE baja el p90 a ≤ 3 s sin perder guardias? |
 
 ## Cerradas recientes (20 de 270; todas en las notas de objetivo)
 
