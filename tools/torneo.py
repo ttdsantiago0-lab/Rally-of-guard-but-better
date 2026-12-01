@@ -5802,8 +5802,23 @@ def gen_ordretira320(seeds=30):
     presets = _copies(d, rows, 't320-', 'F295', lambda sid: 't320-retira-ya', seeds)
     save(d); print(','.join(presets))
 
+def gen_cabpareja321(seeds=30):
+    """F296 (O4): caballería con espada en pelea pareja. Copias de t136-cab-velocidad-corridors-jinete-igual con 6 u 8
+    vindicadores; cada tamaño con un gemelo + off:meleeSync (sync es el defecto desde F232). Un preset t321-cab-pareja,
+    n = 30, minutes 3, mods=bestiario, seed 32100."""
+    d = load()
+    base = 't136-cab-velocidad-corridors-jinete-igual'
+    rows = tuple((f't321-r{n}{suf}', base, dict({'red': n}, **ch)) for n in (6, 8)
+                 for suf, ch in (('', {}), ('-nosync', {'tags': ['off:meleeSync']})))
+    presets = _copies(d, rows, 't321-', 'F296', lambda sid: 't321-cab-pareja', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
+    if cmd == 'gen-cabpareja321':
+        gen_cabpareja321()
     if cmd == 'gen-aldeagrupo319':
         gen_aldeagrupo319()
     if cmd == 'gen-ordretira320':
