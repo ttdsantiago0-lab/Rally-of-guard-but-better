@@ -64,8 +64,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F273]] |  | descartada | 2026-11-30 | Shield Grid, capacidad 1: ¿el escudo de energía para flechas y deja salir las nuestras? |
 | [[F296]] | O4 | cerrado | 2026-12-01 | Caballería con espada en pelea pareja: ¿los golpes escalonados salvan jinetes? |
 | [[F301]] | O4 | lanzada | 2026-12-01 | Caballería mixta en escenario más duro: ¿dónde se rompe y paga ir montado? |
-| [[F302]] |  | pendiente | 2026-12-01 | Guardias contra guardias: ¿cuántos guardias vale la coordinación a 32? |
-| [[F303]] |  | pendiente | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
+| [[F302]] |  | lanzado | 2026-12-01 | Guardias contra guardias: ¿cuántos guardias vale la coordinación a 32? |
+| [[F303]] |  | lanzado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 
 ## Cerradas recientes (20 de 276; todas en las notas de objetivo)
 
