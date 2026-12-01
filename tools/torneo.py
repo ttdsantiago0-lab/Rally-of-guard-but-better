@@ -5955,6 +5955,45 @@ def gen_ignis332(seeds=30):
     presets = _copies(d, rows, 't332-', 'F307', lambda sid: 't332-ignis-curva', seeds)
     save(d); print(','.join(presets))
 
+def gen_equivale333(seeds=30):
+    """F308 (O7): ¿cuántos guardias GV sin Rally empatan con 32 de Rally? Copia de gen_sesgoescala253 (mismas bases y
+    etiquetas) con Rally 32 fijo y GV M = 40/48/64, Rally en azul (t217-cac-sync) y en rojo (t169-gvg-espejo-8 +
+    off:lowRetreat + melee:sync + norally + norally:fight). Un preset t333-equivale-gv, n = 30, minutes 3, sin mods,
+    seed 33500 pareada. Sin Java."""
+    d = load()
+    nf = ['norally', 'norally:fight']
+    rows = []
+    for m in (40, 48, 64):
+        rows += [(f't333-r32-gv{m}', 't217-cac-sync', {'blue': 32, 'red': m}),
+                 (f't333-gv{m}-r32', 't169-gvg-espejo-8',
+                  {'tags': ['off:lowRetreat', 'melee:sync'] + nf, 'blue': m, 'red': 32})]
+    presets = _copies(d, tuple(rows), 't333-', 'F308', lambda sid: 't333-equivale-gv', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    for sc in d['scenarios']:
+        if sc['id'].startswith('t333-'):
+            sc['minutes'] = 3
+    save(d); print(','.join(presets))
+
+def gen_equivale334(seeds=30):
+    """F309 (O7): ¿cuántos guardias mixtos vale la coordinación a 32? Copia de gen_equivale330 con role = mixed en los
+    dos bandos (como gen_duelomixto243) y M = 32/36/40, sin las filas cuerpo a cuerpo. Un preset t334-equivale-mixto,
+    n = 30, minutes 3, sin mods, seed 33600 pareada. Sin Java."""
+    d = load()
+    base, nr = 't169-gvg-espejo-8', ['off:lowRetreat', 'melee:sync']
+    mix = {'role': 'mixed', 'redSpec': {'role': 'mixed'}}
+    rows = tuple((f't334-x-c32-s{m}', base, dict({'tags': nr + ['off:group:red'], 'blue': 32, 'red': m}, **mix))
+                 for m in (32, 36, 40))
+    rows += tuple((f't334-x-s{m}-c32', base, dict({'tags': nr + ['off:group'], 'blue': m, 'red': 32}, **mix))
+                  for m in (32, 36, 40))
+    presets = _copies(d, rows, 't334-', 'F309', lambda sid: 't334-equivale-mixto', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    for sc in d['scenarios']:
+        if sc['id'].startswith('t334-'):
+            sc['minutes'] = 3
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -5962,7 +6001,8 @@ if __name__ == '__main__':
                    ('gen-cabdura326', gen_cabdura326), ('gen-equivale327', gen_equivale327),
                    ('gen-dung328', gen_dung328), ('gen-cabdura329', gen_cabdura329),
                    ('gen-equivale330', gen_equivale330), ('gen-equivale331', gen_equivale331),
-                   ('gen-ignis332', gen_ignis332)):
+                   ('gen-ignis332', gen_ignis332), ('gen-equivale333', gen_equivale333),
+                   ('gen-equivale334', gen_equivale334)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
