@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (37)
+## Vivas (39)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -65,6 +65,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F296]] | O4 | cerrado | 2026-12-01 | Caballería con espada en pelea pareja: ¿los golpes escalonados salvan jinetes? |
 | [[F302]] |  | cerrado | 2026-12-01 | Guardias contra guardias: ¿cuántos guardias vale la coordinación a 32? |
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
+| [[F304]] | O4 | pendiente | 2026-12-01 | Caballería mixta aún más dura: ¿se rompe a 112 o 144 Pax? |
+| [[F305]] | O7 | pendiente | 2026-12-01 | Guardias contra guardias: ¿cuántos arqueros vale la coordinación a 32? |
 
 ## Cerradas recientes (20 de 277; todas en las notas de objetivo)
 
@@ -89,7 +91,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F298]] | O4 | SE MANTIENE |
 | [[F299]] | O2 | (en [[Turnos 2026-12-01]]) contra 12 vindicadores +0,62 vivos [[F283]] [[F285]]; aldea con pistoleros no confirmada [[F299]]. Rally contra GV sin |
 | [[F300]] | O3 | (en [[Turnos 2026-12-01]]) Veredictos e intentos. |
-| [[F301]] | O4 | (en [[Turnos 2026-12-01]]) TECHO NO ALCANZADO |
+| [[F301]] | O4 | (en [[Turnos 2026-12-01]]) Veredictos e intentos. |
 
 ## Objetivos
 
