@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (39)
+## Vivas (40)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -66,13 +66,13 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F302]] |  | cerrado | 2026-12-01 | Guardias contra guardias: ¿cuántos guardias vale la coordinación a 32? |
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F304]] | O4 | lanzada | 2026-12-01 | Caballería mixta aún más dura: ¿se rompe a 112 o 144 Pax? |
-| [[F305]] | O7 | lanzada | 2026-12-01 | Guardias contra guardias: ¿cuántos arqueros vale la coordinación a 32? |
+| [[F306]] | O7 | pendiente | 2026-12-01 | Guardias contra guardias: ¿el factor de la coordinación cambia con el tamaño (8 y 64)? |
+| [[F307]] | O6 | pendiente | 2026-12-01 | Jefes: ¿cuántos arqueros netherita+ hacen falta contra Ignis? |
 
-## Cerradas recientes (20 de 277; todas en las notas de objetivo)
+## Cerradas recientes (20 de 278; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F281]] |  | CAMBIA LA TÁCTICA |
 | [[F282]] |  | ERA EL SUELO |
 | [[F283]] | O7 | PAGA A 8 |
 | [[F284]] | O2 | NEUTRO |
@@ -92,6 +92,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F299]] | O2 | (en [[Turnos 2026-12-01]]) contra 12 vindicadores +0,62 vivos [[F283]] [[F285]]; aldea con pistoleros no confirmada [[F299]]. Rally contra GV sin |
 | [[F300]] | O3 | (en [[Turnos 2026-12-01]]) Veredictos e intentos. |
 | [[F301]] | O4 | (en [[Turnos 2026-12-01]]) Veredictos e intentos. |
+| [[F305]] | O7 | (en [[Turnos 2026-12-01]]) Veredictos e intentos. |
 
 ## Objetivos
 
