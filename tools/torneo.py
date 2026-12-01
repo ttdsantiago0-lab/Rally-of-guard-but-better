@@ -5925,13 +5925,44 @@ def gen_equivale330(seeds=30):
             sc['minutes'] = 3
     save(d); print(','.join(presets))
 
+def gen_equivale331(seeds=30):
+    """F306 (O7): ¿el factor de la coordinación cambia con el tamaño? Copia de gen_equivale327 (base t169-gvg-espejo-8
+    + off:lowRetreat + melee:sync, arena por defecto, minutes 3) cambiando solo los tamaños: completo 8 contra 8/10/12
+    y completo 64 contra 64/72/80, en azul (off:group:red) y en rojo (off:group). Presets t331-equivale8 y
+    t331-equivale64, n = 30, sin mods, seed 33300 pareada. Sin Java."""
+    d = load()
+    base, nr = 't169-gvg-espejo-8', ['off:lowRetreat', 'melee:sync']
+    rows = ()
+    for n, ms in ((8, (8, 10, 12)), (64, (64, 72, 80))):
+        rows += tuple((f't331-c{n}-s{m}', base, {'tags': nr + ['off:group:red'], 'blue': n, 'red': m}) for m in ms)
+        rows += tuple((f't331-s{m}-c{n}', base, {'tags': nr + ['off:group'], 'blue': m, 'red': n}) for m in ms)
+    small = {f't331-{a}' for a in ('c8-s8', 'c8-s10', 'c8-s12', 's8-c8', 's10-c8', 's12-c8')}
+    presets = _copies(d, rows, 't331-', 'F306',
+                      lambda sid: 't331-equivale8' if sid in small else 't331-equivale64', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    for sc in d['scenarios']:
+        if sc['id'].startswith('t331-'):
+            sc['minutes'] = 3
+    save(d); print(','.join(presets))
+
+def gen_ignis332(seeds=30):
+    """F307 (O6): ¿cuántos arqueros netherita+ hacen falta contra Ignis? Copias exactas de t264-ignis-a8 (F243)
+    cambiando solo blue = 4 / 6 / 8 (8 = control). Un preset t332-ignis-curva, n = 30, minutes 4 (los de la base),
+    mods=bestiario, seed 33400 pareada. Sin Java."""
+    d = load()
+    rows = tuple((f't332-ignis-a{n}', 't264-ignis-a8', {'blue': n}) for n in (4, 6, 8))
+    presets = _copies(d, rows, 't332-', 'F307', lambda sid: 't332-ignis-curva', seeds)
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
                    ('gen-aldeagrupo324', gen_aldeagrupo324), ('gen-retescala325', gen_retescala325),
                    ('gen-cabdura326', gen_cabdura326), ('gen-equivale327', gen_equivale327),
                    ('gen-dung328', gen_dung328), ('gen-cabdura329', gen_cabdura329),
-                   ('gen-equivale330', gen_equivale330)):
+                   ('gen-equivale330', gen_equivale330), ('gen-equivale331', gen_equivale331),
+                   ('gen-ignis332', gen_ignis332)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
