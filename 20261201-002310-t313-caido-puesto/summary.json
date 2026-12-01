@@ -1,0 +1,134 @@
+{
+  "batch": "20261201-002310-t313-caido-puesto",
+  "preset": "t313-caido-puesto",
+  "tickrate": "sprint",
+  "runs": 61,
+  "scenarios": {
+    "t313-vind-utilitaria-ign": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.5,
+        "se": 0.0
+      },
+      "redWin": {
+        "mean": 0.5,
+        "se": 0.0
+      },
+      "blueSurvivors": {
+        "mean": 4.0,
+        "se": 0.0
+      },
+      "redSurvivors": {
+        "mean": 8.0,
+        "se": 0.0
+      },
+      "blueCasualties": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "seconds": {
+        "mean": 120.0,
+        "se": 0.0
+      },
+      "blueDamage": {
+        "mean": 9.03,
+        "se": 2.34
+      },
+      "redDamage": {
+        "mean": 16.82,
+        "se": 3.17
+      },
+      "blueAccuracy": {
+        "mean": 0.13,
+        "se": 0.06
+      },
+      "meanEnemyDist": {
+        "mean": 7.87,
+        "se": 0.65
+      },
+      "cohesion": {
+        "mean": 5.21,
+        "se": 0.81
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.05,
+        "se": 0.01
+      },
+      "perfPeakMs": {
+        "mean": 1.26,
+        "se": 0.17
+      },
+      "stuck": 0,
+      "timeouts": 30
+    },
+    "t313-vind-moralista-ign": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.5,
+        "se": 0.0
+      },
+      "redWin": {
+        "mean": 0.5,
+        "se": 0.0
+      },
+      "blueSurvivors": {
+        "mean": 3.83,
+        "se": 0.07
+      },
+      "redSurvivors": {
+        "mean": 7.97,
+        "se": 0.03
+      },
+      "blueCasualties": {
+        "mean": 0.17,
+        "se": 0.07
+      },
+      "seconds": {
+        "mean": 120.0,
+        "se": 0.0
+      },
+      "blueDamage": {
+        "mean": 7.83,
+        "se": 1.7
+      },
+      "redDamage": {
+        "mean": 22.31,
+        "se": 4.54
+      },
+      "blueAccuracy": {
+        "mean": 0.1,
+        "se": 0.06
+      },
+      "meanEnemyDist": {
+        "mean": 7.36,
+        "se": 0.2
+      },
+      "cohesion": {
+        "mean": 5.4,
+        "se": 1.04
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.05,
+        "se": 0.0
+      },
+      "perfPeakMs": {
+        "mean": 1.63,
+        "se": 0.43
+      },
+      "stuck": 0,
+      "timeouts": 30
+    }
+  },
+  "findings": [
+    "t313-vind-utilitaria-ign: 30/30 corridas llegaron al tope de tiempo",
+    "t313-vind-moralista-ign: 30/30 corridas llegaron al tope de tiempo"
+  ]
+}
