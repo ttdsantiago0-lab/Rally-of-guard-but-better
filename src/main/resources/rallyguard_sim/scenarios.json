@@ -7680,6 +7680,30 @@
    ],
    "seeds": 30,
    "minutes": 3
+  },
+  "t329-cab-dura2": {
+   "scenarios": [
+    "t329-p112-cab",
+    "t329-p112-pie",
+    "t329-p144-cab",
+    "t329-p144-pie"
+   ],
+   "seeds": 30,
+   "minutes": 3
+  },
+  "t330-equivale-arcos": {
+   "scenarios": [
+    "t330-a-c32-s32",
+    "t330-a-c32-s36",
+    "t330-a-c32-s40",
+    "t330-a-s32-c32",
+    "t330-a-s36-c32",
+    "t330-a-s40-c32",
+    "t330-m-c32-s36",
+    "t330-m-s36-c32"
+   ],
+   "seeds": 30,
+   "minutes": 3
   }
  },
  "checks": [
@@ -120238,6 +120262,360 @@
    },
    "minutes": 3,
    "note": "F303: mazmorra/llano con/sin capa de grupo (struct, guardians:minecraft:vindicator:16, off:group)"
+  },
+  {
+   "id": "t329-p112-cab",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:pillager",
+    "comp:cab",
+    "food:pack",
+    "off:morale",
+    "lab:C",
+    "family:fuego",
+    "rider:kite",
+    "redHand:scguns:pax",
+    "measuredist",
+    "arena:160",
+    "unit:4"
+   ],
+   "note": "F304: copia de t79-p48-cab-escudos, red = 112",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield@m=4,archer@m=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 112,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t329-p112-pie",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:pillager",
+    "comp:cab",
+    "food:pack",
+    "off:morale",
+    "lab:C",
+    "family:fuego",
+    "rider:kite",
+    "redHand:scguns:pax",
+    "measuredist",
+    "arena:160",
+    "unit:4"
+   ],
+   "note": "F304: copia de t79-p48-cab-escudos, red = 112, role = mix:shield=4,archer=4",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 112,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t329-p144-cab",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:pillager",
+    "comp:cab",
+    "food:pack",
+    "off:morale",
+    "lab:C",
+    "family:fuego",
+    "rider:kite",
+    "redHand:scguns:pax",
+    "measuredist",
+    "arena:160",
+    "unit:4"
+   ],
+   "note": "F304: copia de t79-p48-cab-escudos, red = 144",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield@m=4,archer@m=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 144,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t329-p144-pie",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:pillager",
+    "comp:cab",
+    "food:pack",
+    "off:morale",
+    "lab:C",
+    "family:fuego",
+    "rider:kite",
+    "redHand:scguns:pax",
+    "measuredist",
+    "arena:160",
+    "unit:4"
+   ],
+   "note": "F304: copia de t79-p48-cab-escudos, red = 144, role = mix:shield=4,archer=4",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 144,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t330-a-c32-s32",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 32,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "count": 32,
+    "role": "archer"
+   },
+   "minutes": 3,
+   "note": "F305: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'off:group:red'], blue = 32, red = 32, role = archer, redSpec = {'role': 'archer'}"
+  },
+  {
+   "id": "t330-a-c32-s36",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 32,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "count": 36,
+    "role": "archer"
+   },
+   "minutes": 3,
+   "note": "F305: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'off:group:red'], blue = 32, red = 36, role = archer, redSpec = {'role': 'archer'}"
+  },
+  {
+   "id": "t330-a-c32-s40",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 32,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "count": 40,
+    "role": "archer"
+   },
+   "minutes": 3,
+   "note": "F305: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'off:group:red'], blue = 32, red = 40, role = archer, redSpec = {'role': 'archer'}"
+  },
+  {
+   "id": "t330-a-s32-c32",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 32,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "count": 32,
+    "role": "archer"
+   },
+   "minutes": 3,
+   "note": "F305: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'off:group'], blue = 32, red = 32, role = archer, redSpec = {'role': 'archer'}"
+  },
+  {
+   "id": "t330-a-s36-c32",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 36,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "count": 32,
+    "role": "archer"
+   },
+   "minutes": 3,
+   "note": "F305: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'off:group'], blue = 36, red = 32, role = archer, redSpec = {'role': 'archer'}"
+  },
+  {
+   "id": "t330-a-s40-c32",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 40,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "count": 32,
+    "role": "archer"
+   },
+   "minutes": 3,
+   "note": "F305: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'off:group'], blue = 40, red = 32, role = archer, redSpec = {'role': 'archer'}"
+  },
+  {
+   "id": "t330-m-c32-s36",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 32,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "count": 36
+   },
+   "minutes": 3,
+   "note": "F305: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'off:group:red'], blue = 32, red = 36"
+  },
+  {
+   "id": "t330-m-s36-c32",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 36,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "count": 32
+   },
+   "minutes": 3,
+   "note": "F305: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'off:group'], blue = 36, red = 32"
   }
  ]
 }

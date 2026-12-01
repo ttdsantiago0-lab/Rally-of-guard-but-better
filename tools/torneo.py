@@ -5894,12 +5894,44 @@ def gen_dung328(seeds=30):
                 (('ac-v16', ['placeTpl:alexscaves:underground_cabin_3', 'guardians:minecraft:vindicator:16']),
                  ('nada-v16', ['struct', 'guardians:minecraft:vindicator:16'])), seeds, 'F303')
 
+def gen_cabdura329(seeds=30):
+    """F304 (O4): caballería mixta aún más dura. Copia exacta de gen_cabdura326 cambiando solo los tamaños
+    (64/80 -> 112/144). Un preset t329-cab-dura2, n = 30, seed 33100 pareada, mods=bestiario. Sin Java."""
+    d = load()
+    arms = (('cab', {}), ('pie', {'role': 'mix:shield=4,archer=4'}))
+    rows = tuple((f't329-p{n}-{arm}', 't79-p48-cab-escudos', dict({'red': n}, **ch)) for n in (112, 144)
+                 for arm, ch in arms)
+    presets = _copies(d, rows, 't329-', 'F304', lambda sid: 't329-cab-dura2', seeds)
+    save(d); print(','.join(presets))
+
+def gen_equivale330(seeds=30):
+    """F305 (O7): ¿cuántos arqueros vale la coordinación a 32? Copia de gen_equivale327 con role = archer en los dos
+    bandos (como gen_dueloarcos245) y M = 32/36/40; más dos filas cuerpo a cuerpo M = 36 (copia exacta de t327).
+    Un preset t330-equivale-arcos, n = 30, minutes 3, sin mods, seed 33200 pareada. Sin Java."""
+    d = load()
+    base, nr = 't169-gvg-espejo-8', ['off:lowRetreat', 'melee:sync']
+    arc = {'role': 'archer', 'redSpec': {'role': 'archer'}}
+    rows = tuple((f't330-a-c32-s{m}', base, dict({'tags': nr + ['off:group:red'], 'blue': 32, 'red': m}, **arc))
+                 for m in (32, 36, 40))
+    rows += tuple((f't330-a-s{m}-c32', base, dict({'tags': nr + ['off:group'], 'blue': m, 'red': 32}, **arc))
+                  for m in (32, 36, 40))
+    rows += (('t330-m-c32-s36', base, {'tags': nr + ['off:group:red'], 'blue': 32, 'red': 36}),
+             ('t330-m-s36-c32', base, {'tags': nr + ['off:group'], 'blue': 36, 'red': 32}))
+    presets = _copies(d, rows, 't330-', 'F305', lambda sid: 't330-equivale-arcos', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    for sc in d['scenarios']:
+        if sc['id'].startswith('t330-'):
+            sc['minutes'] = 3
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
                    ('gen-aldeagrupo324', gen_aldeagrupo324), ('gen-retescala325', gen_retescala325),
                    ('gen-cabdura326', gen_cabdura326), ('gen-equivale327', gen_equivale327),
-                   ('gen-dung328', gen_dung328)):
+                   ('gen-dung328', gen_dung328), ('gen-cabdura329', gen_cabdura329),
+                   ('gen-equivale330', gen_equivale330)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
