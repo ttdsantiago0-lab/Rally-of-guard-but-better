@@ -1113,6 +1113,8 @@ Para medir si prende / congela hacen falta blancos que sobrevivan al golpe (pend
 - 8 arqueros en netherita+ contra Ignis siguen igual con los valores de hoy: 100 % victoria, 6,77 de 8 vivos (O6).
 - Cambiar 4 arcos por 4 escudos cuesta 2,7 guardias (4,07 de 8, z −10,6): los escudos mueren casi todos por el
   golpe de llamas. `meleeSync` mata a Ignis 19 s antes (z −4,3) pero no salva vivos (z 1,8).
+- Cuántos hacen falta (F307, t332, n = 30 por fila, 1 semilla): 6 arqueros bastan (97–100 % victoria, 74 % vivos,
+  4,45 de 6); 4 aún ganan el 93 % pero pierden el 42 % de la tropa (2,33 de 4). Con 8: 84 % vivos, 16 s antes que 4.
 
 ## Escala: cuántos guardias aguanta el servidor sin mods (F236, t257, n = 15 pareadas ×3, 1 semilla; solo sim)
 
