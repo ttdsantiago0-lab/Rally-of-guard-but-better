@@ -62,20 +62,17 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F262]] | O8 | veredicto | 2026-11-29 | Escala: ¿el freno de IA (`lod:ai:2:0`) lleva 1000 a cumplir y abre 1200? |
 | [[F264]] | O8 | veredicto | 2026-11-29 | Escala: freno de IA solo lejos del observador (`lod:ai:2:D`, D > 0) a 1000 |
 | [[F273]] |  | descartada | 2026-11-30 | Shield Grid, capacidad 1: ¿el escudo de energía para flechas y deja salir las nuestras? |
-| [[F294]] | O2 | pendiente | 2026-12-01 | Aldea dura con pistoleros, 2.º lote: ¿la capa de grupo paga entre casas? |
-| [[F295]] | responsividad | pendiente | 2026-12-01 | Responsividad: ¿obedecer sin espera solo al RETIRARSE baja el p90 a ≤ 3 s sin perder guardias? |
 | [[F296]] | O4 | cerrado | 2026-12-01 | Caballería con espada en pelea pareja: ¿los golpes escalonados salvan jinetes? |
+| [[F298]] | O4 | pendiente | 2026-12-01 | Caballería mixta: cifra vigente de O4 con los defectos de hoy |
+| [[F299]] | O2 | pendiente | 2026-12-01 | Aldea dura con pistoleros, 3.er lote: ¿aguanta "grupo paga" de F294? |
 
-## Cerradas recientes (20 de 270; todas en las notas de objetivo)
+## Cerradas recientes (20 de 273; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F274]] | O7 | ERA EL ARCO EN PARTE |
-| [[F275]] | O7 | LECTURA DE JUEGO SIRVE |
-| [[F276]] |  | SOLO PLATA |
 | [[F277]] | O7 | POR DEFECTO |
 | [[F278]] | O7 | SIRVE A ESCALA |
-| [[F279]] | O7 | (en [[Turnos 2026-11-30]]) Veredictos nuevos. |
+| [[F279]] | O7 | (en [[Turnos 2026-12-01]]) [[F297]] responsividad: MANTENER_LINEA nunca se remidió con los defectos de hoy (en [[F235]] NO OBEDECE; [[F279]] |
 | [[F280]] |  | DESPIERTA 3 DE 4 |
 | [[F281]] |  | CAMBIA LA TÁCTICA |
 | [[F282]] |  | ERA EL SUELO |
@@ -90,6 +87,9 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F291]] | O2 |  |
 | [[F292]] | O7 | (en [[Turnos 2026-12-01]]) Veredictos e intentos. |
 | [[F293]] |  |  |
+| [[F294]] | O2 | (en [[Turnos 2026-12-01]]) Veredictos e intentos. |
+| [[F295]] | responsividad | (en [[Turnos 2026-12-01]]) Veredictos e intentos. |
+| [[F297]] | responsividad | (en [[Turnos 2026-12-01]]) [[F297]] responsividad: MANTENER_LINEA nunca se remidió con los defectos de hoy (en [[F235]] NO OBEDECE; [[F279]] |
 
 ## Objetivos
 
