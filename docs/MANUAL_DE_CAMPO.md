@@ -1246,3 +1246,11 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
 - Contra 16 vindicadores mueren todos los escudos igual (F283): ahí solo acorta la pelea.
 - Contra un rojo mixto (8 vindicadores + 4 saqueadores, F286, n = 30) la capa de grupo solo acorta la pelea ~1 s y
   gasta ~25 % menos flechas; los guardias vivos no cambian (+0,23, ruido). Los arcos siguen viviendo siempre.
+
+## En la huida, no responder al tirador lejano lleva a los cuatro al refugio (F266 + F287 + F290, n = 150 pareadas, 3 semillas; solo sim)
+
+- Salida de cuatro guardias contra 8 saqueadores, refugio a 40 bloques, con el re-encaminado por defecto: vuelven los
+  4 al refugio en el 36 % de las corridas. Con `retreat:deaf` (no se vuelven contra quien les pega si está a más de
+  3 bloques) llegan en el 59 % (+22,7 pp, z 3,9), con la mitad de daño recibido y los mismos vivos.
+- Coste: el azul deja de contestar y quedan ~1,4 saqueadores más vivos; casi nunca gana la escaramuza.
+- Contra vindicadores no actúa (están a ≤ 3 bloques). Sigue siendo etiqueta solo-sim: ponerla en el juego lo decide David.

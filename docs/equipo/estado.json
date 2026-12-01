@@ -123,7 +123,8 @@
     "F282 (30-nov, solo sim, n=30): corrige F281: contra 3 ravagers (sin grupo fuera del suelo, 4,1 vivos) la interaccion forja x grupo es +0,47 vivos (1,2 EE), -6,6 dano (0,9 EE): ERA EL SUELO. Grupo y forja suman por separado (grupo +1,5/+2,0 vivos; forja +0,9 con grupo). Sigue sin hacer falta doctrina por arma",
     "F281 (30-nov, solo sim, n=30): la capa de grupo (foco + melee:sync) sigue valiendo con armas de efecto: con la forja de Cataclysm vale MAS con el empuje (+1,13 vivos, -24 dano recibido, 3,1/3,9 EE; sin grupo pierde siempre), con el garrote aturdidor igual (+0,8, 1,2 EE). No hace falta doctrina por arma",
     "Informar a David (no bloquea): [combat] bowWalk = true por defecto desde F277 (2026-11-30; F274/F275 n=30 pareadas, 2 semillas: AVANZAR 100 ordT90 -0,70 s, RETIRARSE -0,39 s, sin perder vivos ni flechas; regresion 0 rojas). Los arqueros no pisan la ruta de una orden pendiente al apuntar. Se apaga con la clave",
-    "Informar a David (no bloquea, 30-nov t13): el analista agoto sus 24 turnos a las ~08:40Z mientras el ejecutor iba en 10/20; los lotes de la tarde esperan al dia siguiente. Subir el tope del analista o bajar el del ejecutor = David"
+    "Informar a David (no bloquea, 30-nov t13): el analista agoto sus 24 turnos a las ~08:40Z mientras el ejecutor iba en 10/20; los lotes de la tarde esperan al dia siguiente. Subir el tope del analista o bajar el del ejecutor = David",
+    "F290 (1-dic, solo sim, 3 semillas, n=150 pareadas): retreat:deaf (en la retirada el guardia no se vuelve contra quien le dispara si esta a mas de 3 bloques) sobre el re-encaminado por defecto: 'vuelven los 4 al refugio' contra 8 saqueadores +22,7 pp (3,9 EE; 36 % -> 59 %), dano recibido a la mitad, vivos igual. Coste: quedan +1,4 saqueadores vivos y el azul casi nunca gana la escaramuza. Ponerlo por defecto = David"
   ],
   "despachadas": [
     "F15",
