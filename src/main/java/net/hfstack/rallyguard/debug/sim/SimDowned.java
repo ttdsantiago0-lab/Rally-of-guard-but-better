@@ -1,6 +1,7 @@
 package net.hfstack.rallyguard.debug.sim;
 
 import net.hfstack.rallyguard.order.CommandTargeting;
+import net.hfstack.rallyguard.order.GuardModes;
 import net.hfstack.rallyguard.order.MountDriver;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.LivingEntity;
@@ -45,6 +46,14 @@ import java.util.function.Predicate;
  * wounded), {@code woundInT} (seconds until the wounded guard first stood inside the refuge, -1 never),
  * {@code downedLifeTicks} (F272: sum over downed guards of the ticks each stayed alive after falling, until it died or
  * the run ended), {@code downedSaved} (F272: downed guards alive at the end), {@code redTargetDrops} (F272).
+ * <p>F288 (with {@code carry}): Guard Villagers' navigation reports {@code isDone()} whenever a patrolling guard with
+ * no target stands on its post block, so a path given to a carrier standing on its refuge post was never walked.
+ * The carrier's (and the screen's) POST now moves instead, through {@link GuardModes#postAndMove}: to the downed
+ * guard when picked, back to the post it had before ({@code HOME}) when the carry starts; a released carrier or
+ * screen (downed dead, carrier replaced, carrier home) is posted back to its {@code HOME}. Extras:
+ * {@code carrierPicked} (1 = a carrier was picked), {@code carryWalkTicks} (sum of ticks from pick to pick-up),
+ * {@code downedBack} (downed guards alive inside the refuge at the end), {@code carrierFrozen} (ticks a carrier not yet
+ * carrying had a finished navigation more than 2 blocks from its downed guard).
  */
 public final class SimDowned {
     private SimDowned() {
@@ -64,6 +73,11 @@ public final class SimDowned {
     private static final Map<UUID, UUID> CARRIER_OF = new HashMap<>(); // downed -> carrier (walking to it or carrying)
     private static final Set<UUID> CARRYING = new HashSet<>(); // downed guards being carried
     private static final Set<UUID> BUSY = new HashSet<>(); // carriers and screens this tick
+    private static final Map<UUID, BlockPos> HOME = new HashMap<>(); // F288: carrier/screen -> its post before the task
+    private static final Map<UUID, Integer> PICK_TICK = new HashMap<>(); // F288: downed -> tick its carrier was picked
+    private static final Map<UUID, UUID> SCREEN_OF = new HashMap<>(); // F288: carrier -> its screen
+    private static final Map<UUID, Vec3> SCREEN_SPOT = new HashMap<>(); // F288: screen -> last spot it was posted at
+    private static final Map<UUID, Integer> SCREEN_TICK = new HashMap<>(); // F288: screen -> tick of that post
     private static boolean woundDone;
     private static int woundInTick;
     private static int lastTick;
@@ -76,6 +90,11 @@ public final class SimDowned {
         CARRIER_OF.clear();
         CARRYING.clear();
         BUSY.clear();
+        HOME.clear();
+        PICK_TICK.clear();
+        SCREEN_OF.clear();
+        SCREEN_SPOT.clear();
+        SCREEN_TICK.clear();
         woundDone = false;
         woundInTick = -1;
         lastTick = 0;
@@ -100,6 +119,12 @@ public final class SimDowned {
             SimExtras.put("carryStart", -1);
             SimExtras.put("downedLifeTicks", 0);
             SimExtras.put("downedSaved", 0);
+            SimExtras.put("downedBack", 0);
+        }
+        if (carry) {
+            SimExtras.put("carrierPicked", 0);
+            SimExtras.put("carryWalkTicks", 0);
+            SimExtras.put("carrierFrozen", 0);
         }
     }
 
@@ -198,8 +223,10 @@ public final class SimDowned {
             if (dg == null || !dg.isAlive()) { // dead (guardsOf lists only the living)
                 lifeTicks += Math.max(0, tick - DOWNED.get(d)); // F272
                 DOWNED.remove(d);
-                CARRIER_OF.remove(d);
+                UUID was = CARRIER_OF.remove(d);
+                if (was != null) release(was, byId); // F288: the carrier (and its screen) go back to their posts
                 CARRYING.remove(d);
+                PICK_TICK.remove(d);
                 continue;
             }
             dg.getNavigation().stop();
@@ -207,7 +234,8 @@ public final class SimDowned {
             Guard c = byId.get(CARRIER_OF.get(d));
             if (c == null || !healthy(c) || !shield(c)) { // pick (or replace) a carrier: nearest healthy free shield
                 CARRYING.remove(d);
-                CARRIER_OF.remove(d);
+                UUID was = CARRIER_OF.remove(d);
+                if (was != null) release(was, byId); // F288: a replaced carrier goes back to its post
                 c = null;
                 double best = Double.MAX_VALUE;
                 for (Guard g : blue) {
@@ -220,6 +248,14 @@ public final class SimDowned {
                 }
                 if (c == null) continue;
                 CARRIER_OF.put(d, c.getUUID());
+                SCREEN_OF.values().remove(c.getUUID()); // F288: a screen promoted to carrier keeps its HOME, not its spot
+                SCREEN_SPOT.remove(c.getUUID());
+                SCREEN_TICK.remove(c.getUUID());
+                // F288: move the carrier's POST to the downed guard (a path alone is never walked on its own post)
+                if (!HOME.containsKey(c.getUUID())) HOME.put(c.getUUID(), CommandTargeting.postOf(c));
+                GuardModes.postAndMove(c, dg.position(), SPEED);
+                PICK_TICK.put(d, tick);
+                SimExtras.put("carrierPicked", 1);
             }
             BUSY.add(c.getUUID());
             if (c.getTarget() != null) c.setTarget(null); // the carrier does not fight (null always passes the gate)
@@ -228,8 +264,16 @@ public final class SimDowned {
                     CARRYING.add(d);
                     SimExtras.count("carryCount");
                     if (SimExtras.get("carryStart") < 0) SimExtras.put("carryStart", tick);
+                    Integer picked = PICK_TICK.get(d);
+                    if (picked != null) SimExtras.put("carryWalkTicks", SimExtras.get("carryWalkTicks") + (tick - picked));
+                    BlockPos home = HOME.get(c.getUUID());
+                    if (home != null) GuardModes.postAndMove(c, Vec3.atBottomCenterOf(home), CARRY_SPEED); // F288
                 } else {
-                    if (tick % 10 == 0 || c.getNavigation().isDone()) MountDriver.moveTo(c, dg.blockPosition(), SPEED);
+                    boolean stopped = c.getNavigation().isDone();
+                    if (stopped) SimExtras.count("carrierFrozen");
+                    Integer picked = PICK_TICK.get(d);
+                    int since = picked == null ? 0 : tick - picked;
+                    if (stopped && since >= 40 && since % 40 == 0) GuardModes.postAndMove(c, dg.position(), SPEED); // F288 retry
                     continue;
                 }
             }
@@ -237,11 +281,34 @@ public final class SimDowned {
             Vec3 back = Vec3.directionFromRotation(0, c.getYRot()).multiply(-0.8D, 0, -0.8D);
             dg.teleportTo(c.getX() + back.x, c.getY(), c.getZ() + back.z);
             dg.setDeltaMovement(Vec3.ZERO);
-            BlockPos post = CommandTargeting.postOf(c);
-            if (post != null && c.position().distanceToSqr(Vec3.atBottomCenterOf(post)) > 4.0D
-                    && (tick % 10 == 0 || c.getNavigation().isDone())) MountDriver.moveTo(c, post, CARRY_SPEED);
-            screen(tick, c, blue, red);
+            BlockPos home = HOME.get(c.getUUID());
+            BlockPos post = home != null ? home : CommandTargeting.postOf(c);
+            boolean atHome = post == null || c.position().distanceToSqr(Vec3.atBottomCenterOf(post)) <= 4.0D;
+            if (!atHome && tick % 10 == 0 && c.getNavigation().isDone()
+                    && !c.blockPosition().equals(post)) MountDriver.moveTo(c, post, CARRY_SPEED); // F288: re-route only
+            if (atHome) releaseScreen(c.getUUID(), byId); // F288: carry over, the screen goes back
+            else screen(tick, c, blue, red);
         }
+    }
+
+    /** F288: a carrier leaves its task - back to its post, and its screen too. */
+    private static void release(UUID carrier, Map<UUID, Guard> byId) {
+        releaseScreen(carrier, byId);
+        goHome(carrier, byId);
+    }
+
+    private static void releaseScreen(UUID carrier, Map<UUID, Guard> byId) {
+        UUID sc = SCREEN_OF.remove(carrier);
+        if (sc != null) goHome(sc, byId);
+    }
+
+    private static void goHome(UUID id, Map<UUID, Guard> byId) {
+        SCREEN_SPOT.remove(id);
+        SCREEN_TICK.remove(id);
+        if (!HOME.containsKey(id)) return;
+        BlockPos home = HOME.remove(id);
+        Guard g = byId.get(id);
+        if (home != null && g != null && g.isAlive() && !isDowned(g)) GuardModes.postAndMove(g, Vec3.atBottomCenterOf(home), SPEED);
     }
 
     /** The nearest other healthy shield guard stands 2 blocks from the carrier, towards the nearest red unit. */
@@ -257,23 +324,39 @@ public final class SimDowned {
             }
         }
         if (foe == null) return;
-        Guard sc = null;
-        best = Double.MAX_VALUE;
-        for (Guard g : blue) {
-            if (g == carrier || !healthy(g) || !shield(g) || CARRIER_OF.containsValue(g.getUUID())) continue;
-            double ds = g.distanceToSqr(carrier);
-            if (ds < best) {
-                best = ds;
-                sc = g;
-            }
+        Map<UUID, Guard> byId = new HashMap<>();
+        for (Guard g : blue) byId.put(g.getUUID(), g);
+        Guard sc = byId.get(SCREEN_OF.get(carrier.getUUID())); // F288: the screen sticks while it can
+        if (sc != null && (!healthy(sc) || !shield(sc) || CARRIER_OF.containsValue(sc.getUUID()))) {
+            releaseScreen(carrier.getUUID(), byId);
+            sc = null;
         }
-        if (sc == null) return;
+        if (sc == null) {
+            best = Double.MAX_VALUE;
+            for (Guard g : blue) {
+                if (g == carrier || !healthy(g) || !shield(g) || CARRIER_OF.containsValue(g.getUUID())
+                        || SCREEN_OF.containsValue(g.getUUID())) continue;
+                double ds = g.distanceToSqr(carrier);
+                if (ds < best) {
+                    best = ds;
+                    sc = g;
+                }
+            }
+            if (sc == null) return;
+            SCREEN_OF.put(carrier.getUUID(), sc.getUUID());
+            if (!HOME.containsKey(sc.getUUID())) HOME.put(sc.getUUID(), CommandTargeting.postOf(sc));
+        }
         BUSY.add(sc.getUUID());
         Vec3 dir = foe.position().subtract(carrier.position()).multiply(1, 0, 1);
         if (dir.lengthSqr() < 1.0E-4) return;
         Vec3 spot = carrier.position().add(dir.normalize().scale(2.0D));
-        if (sc.position().distanceToSqr(spot) > 2.25D && (tick % 10 == 0 || sc.getNavigation().isDone())) {
-            sc.getNavigation().moveTo(spot.x, spot.y, spot.z, SPEED);
+        Vec3 last = SCREEN_SPOT.get(sc.getUUID());
+        Integer movedAt = SCREEN_TICK.get(sc.getUUID());
+        // F288: move the screen's POST (at most every 10 ticks, and only when the spot moved more than 1.5 blocks)
+        if ((last == null || last.distanceToSqr(spot) > 2.25D) && (movedAt == null || tick - movedAt >= 10)) {
+            GuardModes.postAndMove(sc, spot, SPEED);
+            SCREEN_SPOT.put(sc.getUUID(), spot);
+            SCREEN_TICK.put(sc.getUUID(), tick);
             SimExtras.count("screenMoves");
         }
     }
@@ -305,6 +388,9 @@ public final class SimDowned {
             }
             SimExtras.put("downedLifeTicks", life);
             SimExtras.put("downedSaved", saved);
+            int back = 0; // F288: rescued = alive inside the refuge
+            for (LivingEntity e : all) if (DOWNED.containsKey(e.getUUID()) && e.isAlive() && inRefuge.test(e)) back++;
+            SimExtras.put("downedBack", back);
         }
         int woundIn = 0, woundAlive = 0, others = 0, allIn = 0;
         for (LivingEntity e : all) {

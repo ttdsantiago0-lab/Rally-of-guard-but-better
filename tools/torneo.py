@@ -5696,8 +5696,19 @@ def gen_sordera312(seeds=60):
     presets = _copies(d, rows, 't312-', 'F287', lambda sid: 't312-sordera', seeds)
     save(d); print(','.join(presets))
 
+def gen_caidopuesto313(seeds=30):
+    """F288 (O3): el caído, capacidad 3: el portador mueve su PUESTO al caído (GuardModes.postAndMove; la navegación
+    de GV no camina un camino dado sobre el propio puesto). Copias exactas de t293-vind-{utilitaria,moralista}-ign
+    (el cambio está en SimDowned bajo downed + carry). Un preset t313-caido-puesto, n = 30, seed 31300 pareada, sin mods."""
+    d = load()
+    rows = tuple((f't313-vind-{arm}-ign', f't293-vind-{arm}-ign', {}) for arm in ('utilitaria', 'moralista'))
+    presets = _copies(d, rows, 't313-', 'F288', lambda sid: 't313-caido-puesto', seeds)
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
+    if cmd == 'gen-caidopuesto313':
+        gen_caidopuesto313()
     if cmd == 'gen-mixta311':
         gen_mixta311()
     if cmd == 'gen-sordera312':
