@@ -5869,11 +5869,37 @@ def gen_cabdura326(seeds=30):
     presets = _copies(d, rows, 't326-', 'F301', lambda sid: 't326-cab-dura', seeds)
     save(d); print(','.join(presets))
 
+def gen_equivale327(seeds=30):
+    """F302 (O7): guardias contra guardias, ¿cuántos guardias vale la coordinación a 32? Copia de gen_dueloescala235
+    (base t169-gvg-espejo-8 + off:lowRetreat + melee:sync, arena por defecto) cambiando solo los tamaños: completo
+    32 contra 32/40/48 individuales, en azul (off:group:red) y en rojo (off:group). Un preset t327-equivale, n = 30,
+    minutes 3, sin mods, seed 32700 pareada. Sin Java."""
+    d = load()
+    base, nr = 't169-gvg-espejo-8', ['off:lowRetreat', 'melee:sync']
+    rows = tuple((f't327-c32-s{m}', base, {'tags': nr + ['off:group:red'], 'blue': 32, 'red': m}) for m in (32, 40, 48))
+    rows += tuple((f't327-s{m}-c32', base, {'tags': nr + ['off:group'], 'blue': m, 'red': 32}) for m in (32, 40, 48))
+    presets = _copies(d, rows, 't327-', 'F302', lambda sid: 't327-equivale', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    for sc in d['scenarios']:
+        if sc['id'].startswith('t327-'):
+            sc['minutes'] = 3
+    save(d); print(','.join(presets))
+
+def gen_dung328(seeds=30):
+    """F303 (O12 propuesto): mazmorras con rojo que aguante. Copia de gen_dung268 cambiando solo
+    guardians:minecraft:vindicator:8 -> :16 (cabaña ac-v16 y llano nada-v16, con y sin capa de grupo). Un preset
+    t328-dung-v16, n = 30, seed 33000 pareada, mods iceandfire,uranus,jupiter,alexscaves,citadel. Sin Java."""
+    _dung_grupo(328, 'dung', 't328-dung-v16',
+                (('ac-v16', ['placeTpl:alexscaves:underground_cabin_3', 'guardians:minecraft:vindicator:16']),
+                 ('nada-v16', ['struct', 'guardians:minecraft:vindicator:16'])), seeds, 'F303')
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
                    ('gen-aldeagrupo324', gen_aldeagrupo324), ('gen-retescala325', gen_retescala325),
-                   ('gen-cabdura326', gen_cabdura326)):
+                   ('gen-cabdura326', gen_cabdura326), ('gen-equivale327', gen_equivale327),
+                   ('gen-dung328', gen_dung328)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
