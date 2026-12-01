@@ -5781,8 +5781,33 @@ def gen_candado318(seeds=30):
     presets = _copies(d, rows, 't318-', 'F293', lambda sid: 't318-candado', seeds)
     save(d); print(','.join(presets))
 
+def gen_aldeagrupo319(seeds=30):
+    """F294 (O2): 2.º lote de la ablación de la capa de grupo en la aldea dura. Copia exacta de gen_aldeagrupo316
+    cambiando solo los ids (t319-*). Un preset t319-aldea-grupo, n = 30, seed 31900 pareada, mods=bestiario. Sin Java."""
+    d = load()
+    og = {'tags': ['off:group']}
+    rows = (('t319-e4a4', 't239-e4a4-sync', {}), ('t319-e4a4-solo', 't239-e4a4-sync', og),
+            ('t319-s4a4', 't239-s4a4-sync', {}), ('t319-s4a4-solo', 't239-s4a4-sync', og))
+    presets = _copies(d, rows, 't319-', 'F294', lambda sid: 't319-aldea-grupo', seeds)
+    save(d); print(','.join(presets))
+
+def gen_ordretira320(seeds=30):
+    """F295 (responsividad): RETIRARSE sin espera sobre los defectos de hoy. Copias exactas de
+    t304-retirarse-b{64,100}-hoy: hoy (copia) · nodelay (+ ord:nodelay, SlotQueue.simNoDelay) · ya (+ ord:now +
+    ord:nodelay, InstructionRunner.simOrdNow; SimExtras l. 188/191). Un preset t320-retira-ya, n = 30, seed 32000
+    pareada, sin mods. Sin Java."""
+    d = load()
+    arms = (('hoy', {}), ('nodelay', {'tags': ['ord:nodelay']}), ('ya', {'tags': ['ord:now', 'ord:nodelay']}))
+    rows = tuple((f't320-retirarse-b{n}-{arm}', f't304-retirarse-b{n}-hoy', ch) for n in (64, 100) for arm, ch in arms)
+    presets = _copies(d, rows, 't320-', 'F295', lambda sid: 't320-retira-ya', seeds)
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
+    if cmd == 'gen-aldeagrupo319':
+        gen_aldeagrupo319()
+    if cmd == 'gen-ordretira320':
+        gen_ordretira320()
     if cmd == 'gen-pinzarojo317':
         gen_pinzarojo317()
     if cmd == 'gen-candado318':
