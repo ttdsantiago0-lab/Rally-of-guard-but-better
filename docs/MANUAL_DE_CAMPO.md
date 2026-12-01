@@ -1244,3 +1244,5 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   quedan **+0,62 guardias vivos de 8** (z 5,1), la pelea dura ~2 s menos y gastan ~30 % menos flechas.
 - Los arcos viven siempre en los dos casos: lo que salva la capa son los escudos (de 0,3 a 0,9 vivos por pelea).
 - Contra 16 vindicadores mueren todos los escudos igual (F283): ahí solo acorta la pelea.
+- Contra un rojo mixto (8 vindicadores + 4 saqueadores, F286, n = 30) la capa de grupo solo acorta la pelea ~1 s y
+  gasta ~25 % menos flechas; los guardias vivos no cambian (+0,23, ruido). Los arcos siguen viviendo siempre.

@@ -1,0 +1,134 @@
+{
+  "batch": "20261130-084230-t312-sordera",
+  "preset": "t312-sordera",
+  "tickrate": "sprint",
+  "runs": 121,
+  "scenarios": {
+    "t312-pill": {
+      "n": 60,
+      "blueWin": {
+        "mean": 0.53,
+        "se": 0.01
+      },
+      "redWin": {
+        "mean": 0.48,
+        "se": 0.01
+      },
+      "blueSurvivors": {
+        "mean": 4.0,
+        "se": 0.0
+      },
+      "redSurvivors": {
+        "mean": 2.85,
+        "se": 0.21
+      },
+      "blueCasualties": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "seconds": {
+        "mean": 119.41,
+        "se": 0.38
+      },
+      "blueDamage": {
+        "mean": 39.93,
+        "se": 3.52
+      },
+      "redDamage": {
+        "mean": 15.15,
+        "se": 1.74
+      },
+      "blueAccuracy": {
+        "mean": 0.22,
+        "se": 0.05
+      },
+      "meanEnemyDist": {
+        "mean": 10.3,
+        "se": 0.43
+      },
+      "cohesion": {
+        "mean": 7.32,
+        "se": 0.17
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.01,
+        "se": 0.0
+      },
+      "perfPeakMs": {
+        "mean": 0.93,
+        "se": 0.08
+      },
+      "stuck": 0,
+      "timeouts": 57
+    },
+    "t312-pill-deaf": {
+      "n": 60,
+      "blueWin": {
+        "mean": 0.53,
+        "se": 0.01
+      },
+      "redWin": {
+        "mean": 0.48,
+        "se": 0.01
+      },
+      "blueSurvivors": {
+        "mean": 4.0,
+        "se": 0.0
+      },
+      "redSurvivors": {
+        "mean": 4.0,
+        "se": 0.21
+      },
+      "blueCasualties": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "seconds": {
+        "mean": 118.02,
+        "se": 1.13
+      },
+      "blueDamage": {
+        "mean": 13.1,
+        "se": 2.4
+      },
+      "redDamage": {
+        "mean": 8.38,
+        "se": 1.6
+      },
+      "blueAccuracy": {
+        "mean": 0.17,
+        "se": 0.05
+      },
+      "meanEnemyDist": {
+        "mean": 8.91,
+        "se": 0.3
+      },
+      "cohesion": {
+        "mean": 6.39,
+        "se": 0.1
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.01,
+        "se": 0.0
+      },
+      "perfPeakMs": {
+        "mean": 0.98,
+        "se": 0.15
+      },
+      "stuck": 0,
+      "timeouts": 57
+    }
+  },
+  "findings": [
+    "t312-pill: 57/60 corridas llegaron al tope de tiempo",
+    "t312-pill-deaf: 57/60 corridas llegaron al tope de tiempo"
+  ]
+}

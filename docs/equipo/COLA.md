@@ -87,7 +87,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F284]] | O2 | NEUTRO |
 | [[F285]] | O7 | CONFIRMA |
 | [[F286]] | O7 | (en [[Turnos 2026-12-01]]) Veredictos nuevos: |
-| [[F287]] | O3 | (en [[Turnos 2026-12-01]]) Veredictos nuevos: |
+| [[F287]] | O3 | (en [[Turnos 2026-12-01]]) NO CONFIRMA |
 
 ## Objetivos
 
