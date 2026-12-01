@@ -3,7 +3,7 @@
   "ultimo_turno": "2026-12-01T02:20:00Z",
   "dia": "2026-12-01",
   "turnos_hoy": {
-    "orquestador": 6,
+    "orquestador": 7,
     "ejecutor": 6,
     "analista": 16
   },
@@ -613,7 +613,7 @@
     "F292 (1-dic, analista): ARCOS SIN AMENAZA OTRA VEZ. Con saqueadores detras o al flanco (position rear/flank) ningun arco azul muere en 120 corridas (F289: 0 en 120 con el rojo delante). Leer por que el saqueador de Minecraft nunca elige al arquero (eleccion de blanco: nearest/hurtBy) y si la sim pone de verdad al rojo detras (struct:dx/dz no lo mide). Sin esto no hay pelea mixta donde la capa de grupo pueda cubrir al tirador (D-0017 punto 2)"
   ],
   "ultimo_por_rol": {
-    "orquestador": "2026-12-01T02:07:55Z",
+    "orquestador": "2026-12-01T02:31:40Z",
     "ejecutor": "2026-12-01T02:11:19Z",
     "analista": "2026-12-01T02:30:06Z"
   },
