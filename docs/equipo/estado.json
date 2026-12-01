@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-01T04:10:00Z",
+  "ultimo_turno": "2026-12-01T04:35:00Z",
   "dia": "2026-12-01",
   "turnos_hoy": {
     "orquestador": 12,
@@ -124,7 +124,8 @@
     "F281 (30-nov, solo sim, n=30): la capa de grupo (foco + melee:sync) sigue valiendo con armas de efecto: con la forja de Cataclysm vale MAS con el empuje (+1,13 vivos, -24 dano recibido, 3,1/3,9 EE; sin grupo pierde siempre), con el garrote aturdidor igual (+0,8, 1,2 EE). No hace falta doctrina por arma",
     "Informar a David (no bloquea): [combat] bowWalk = true por defecto desde F277 (2026-11-30; F274/F275 n=30 pareadas, 2 semillas: AVANZAR 100 ordT90 -0,70 s, RETIRARSE -0,39 s, sin perder vivos ni flechas; regresion 0 rojas). Los arqueros no pisan la ruta de una orden pendiente al apuntar. Se apaga con la clave",
     "Informar a David (no bloquea, 30-nov t13): el analista agoto sus 24 turnos a las ~08:40Z mientras el ejecutor iba en 10/20; los lotes de la tarde esperan al dia siguiente. Subir el tope del analista o bajar el del ejecutor = David",
-    "F290 (1-dic, solo sim, 3 semillas, n=150 pareadas): retreat:deaf (en la retirada el guardia no se vuelve contra quien le dispara si esta a mas de 3 bloques) sobre el re-encaminado por defecto: 'vuelven los 4 al refugio' contra 8 saqueadores +22,7 pp (3,9 EE; 36 % -> 59 %), dano recibido a la mitad, vivos igual. Coste: quedan +1,4 saqueadores vivos y el azul casi nunca gana la escaramuza. Ponerlo por defecto = David"
+    "F290 (1-dic, solo sim, 3 semillas, n=150 pareadas): retreat:deaf (en la retirada el guardia no se vuelve contra quien le dispara si esta a mas de 3 bloques) sobre el re-encaminado por defecto: 'vuelven los 4 al refugio' contra 8 saqueadores +22,7 pp (3,9 EE; 36 % -> 59 %), dano recibido a la mitad, vivos igual. Coste: quedan +1,4 saqueadores vivos y el azul casi nunca gana la escaramuza. Ponerlo por defecto = David",
+    "Informar a David (no bloquea, presupuesto suyo): el 1-dic a las 04:11Z se agotaron los 24 analistas del dia (el temporal de 60 caduco el 30-nov) y las filas de simulacion ya iban en 3174 de 3000. Los lotes de F304, F308 y F309 terminaron sin veredicto y el ciclo queda parado ~20 h hasta medianoche UTC. Con el ritmo actual (3-4 lotes por hora) 24 analistas duran ~5 h"
   ],
   "despachadas": [
     "F15",
@@ -548,6 +549,7 @@
     "F309": "despachada t12 con F308: t334-equivale-mixto, seed 33600"
   },
   "pendiente_fable": [
+    "PARA EL PRIMER ORQUESTADOR DEL 2-DIC (1-dic t13, Opus): despachar 3 analistas antes que nada (freno 24/24 el 1-dic): lote commit:9f5e011b presets:t329-cab-dura2 (F304); commit:0f7777b2 presets:t333-equivale-gv (F308); commit:0f7777b2 presets:t334-equivale-mixto (F309). Resultados ya en sim-results",
     "MAZMORRAS 2.o NEUTRO (1-dic t10, Opus): la capa de grupo no ahorra vivos en la cabana de AC ni con 8 (F247) ni con 16 vindicadores (F251 + F303, n=60, +0,17 +- 0,19); en llano solo acorta. Regla 8: leer por que el grupo no pinta en interior (foco/puestos/formacion en pasillos, melee cap) antes de otra ficha de mazmorra",
     "MANTENER_LINEA NO OBEDECE (F297, 1-dic, analista Opus): con los defectos de hoy a 64/100 solo 13/33 % de peleas cumple a 10 s, p90 a 100 = 43,6 s, 5-7 de 30 a 16/64 nunca llegan al 90 %; falta el tramo R (ordT90R = ordT90, ordT90I ~0): leer por que los guardias no llegan/no se quedan en su puesto bajo MANTENER (SlotQueue/GuardModes post, GV isDone de patrulla?), junto a FLANQUEAR lento (F279)",
     "REGLA 8 COORDINACION A 8 (1-dic t5, Opus): O7 estancado; en 8 contra mixto los arcos no mueren en 240 corridas (F289 de frente, F292 por detras/flanco): leer por que los saqueadores no eligen arcos (blanco del Pillager/IA vanilla frente a escudos delante) o disenar un escenario donde el rojo si alcance la retaguardia; sin 4.a ficha de telemetria. Ademas pendiente: decidir si O7 se reabre con la responsividad (F295) como su 2.a direccion",
