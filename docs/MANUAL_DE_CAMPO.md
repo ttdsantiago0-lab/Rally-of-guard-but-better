@@ -1254,3 +1254,11 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   3 bloques) llegan en el 59 % (+22,7 pp, z 3,9), con la mitad de daño recibido y los mismos vivos.
 - Coste: el azul deja de contestar y quedan ~1,4 saqueadores más vivos; casi nunca gana la escaramuza.
 - Contra vindicadores no actúa (están a ≤ 3 bloques). Sigue siendo etiqueta solo-sim: ponerla en el juego lo decide David.
+
+## En la aldea con pistoleros, la capa de grupo paga con espadas (F291 + F294, n = 60 pareadas, 2 semillas; solo sim)
+
+- 8 guardias (4 espadas + 4 arcos) contra 32 Pax armados entre casas: con capa de grupo ganan sin dejar Pax vivo el
+  **45 %** de las veces; sin ella, el 23 % (+22 puntos, 2,5 EE, justo en el umbral). Las peleas duran ~21 s menos.
+- La ganancia está en las espadas que sobreviven (1,0 frente a 0,55 de 4); los arcos viven igual con o sin grupo.
+- Con escudos (4 escudos + 4 arcos) la capa de grupo no cambia nada medible (+7 puntos, ruido).
+- La aldea del juego ya juega con grupo: esto confirma que no hay que quitarlo, no cambia ninguna regla.
