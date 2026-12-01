@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (37)
+## Vivas (36)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -63,14 +63,12 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F264]] | O8 | veredicto | 2026-11-29 | Escala: freno de IA solo lejos del observador (`lod:ai:2:D`, D > 0) a 1000 |
 | [[F273]] |  | descartada | 2026-11-30 | Shield Grid, capacidad 1: ¿el escudo de energía para flechas y deja salir las nuestras? |
 | [[F296]] | O4 | cerrado | 2026-12-01 | Caballería con espada en pelea pareja: ¿los golpes escalonados salvan jinetes? |
-| [[F298]] | O4 | lanzada | 2026-12-01 | Caballería mixta: cifra vigente de O4 con los defectos de hoy |
 | [[F299]] | O2 | lanzada | 2026-12-01 | Aldea dura con pistoleros, 3.er lote: ¿aguanta "grupo paga" de F294? |
 
-## Cerradas recientes (20 de 273; todas en las notas de objetivo)
+## Cerradas recientes (20 de 274; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F277]] | O7 | POR DEFECTO |
 | [[F278]] | O7 | SIRVE A ESCALA |
 | [[F279]] | O7 | (en [[Turnos 2026-12-01]]) [[F297]] responsividad: MANTENER_LINEA nunca se remidió con los defectos de hoy (en [[F235]] NO OBEDECE; [[F279]] |
 | [[F280]] |  | DESPIERTA 3 DE 4 |
@@ -90,6 +88,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F294]] | O2 | (en [[Turnos 2026-12-01]]) Veredictos e intentos. |
 | [[F295]] | responsividad | (en [[Turnos 2026-12-01]]) Veredictos e intentos. |
 | [[F297]] | responsividad | (en [[Turnos 2026-12-01]]) [[F297]] responsividad: MANTENER_LINEA nunca se remidió con los defectos de hoy (en [[F235]] NO OBEDECE; [[F279]] |
+| [[F298]] | O4 | SE MANTIENE |
 
 ## Objetivos
 

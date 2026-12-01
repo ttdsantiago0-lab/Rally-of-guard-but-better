@@ -1270,3 +1270,11 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
 - Contra 6 vindicadores pasa lo mismo: 4,6 frente a 2,6 vivos y peleas 22 s más cortas.
 - Ningún golpe cae en la invulnerabilidad del enemigo con sync (8-11 por pelea sin él). No cambia ninguna regla: el
   defecto ya está puesto; esto confirma que vale también a caballo.
+
+## La caballería mixta sigue en meta con los defectos de hoy (F298, n = 30 pareadas por tamaño; solo sim)
+
+- 4 jinetes con escudo + 4 arqueros montados contra 32 saqueadores con armas: ganan **siempre** y terminan con 7 de 8
+  vivos (88 %); contra 48, 6,7 de 8 (84 %). Igual o algo mejor que en noviembre (F40: 87 % y 81 %).
+- Los arqueros montados no mueren nunca (120 de 120 peleas); todas las bajas son jinetes con escudo.
+- Los golpes escalonados no cambian nada aquí (diferencias de ruido): sirven en el choque de espadas, no estorban
+  contra pistoleros. No cambia ninguna regla.
