@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (38)
+## Vivas (37)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -63,15 +63,13 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F264]] | O8 | veredicto | 2026-11-29 | Escala: freno de IA solo lejos del observador (`lod:ai:2:D`, D > 0) a 1000 |
 | [[F273]] |  | descartada | 2026-11-30 | Shield Grid, capacidad 1: ¿el escudo de energía para flechas y deja salir las nuestras? |
 | [[F296]] | O4 | cerrado | 2026-12-01 | Caballería con espada en pelea pareja: ¿los golpes escalonados salvan jinetes? |
-| [[F301]] | O4 | lanzada | 2026-12-01 | Caballería mixta en escenario más duro: ¿dónde se rompe y paga ir montado? |
 | [[F302]] |  | lanzado | 2026-12-01 | Guardias contra guardias: ¿cuántos guardias vale la coordinación a 32? |
 | [[F303]] |  | lanzado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 
-## Cerradas recientes (20 de 276; todas en las notas de objetivo)
+## Cerradas recientes (20 de 277; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F280]] |  | DESPIERTA 3 DE 4 |
 | [[F281]] |  | CAMBIA LA TÁCTICA |
 | [[F282]] |  | ERA EL SUELO |
 | [[F283]] | O7 | PAGA A 8 |
@@ -91,6 +89,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F298]] | O4 | SE MANTIENE |
 | [[F299]] | O2 | (en [[Turnos 2026-12-01]]) contra 12 vindicadores +0,62 vivos [[F283]] [[F285]]; aldea con pistoleros no confirmada [[F299]]. Rally contra GV sin |
 | [[F300]] | O3 | (en [[Turnos 2026-12-01]]) Veredictos e intentos. |
+| [[F301]] | O4 | (en [[Turnos 2026-12-01]]) TECHO NO ALCANZADO |
 
 ## Objetivos
 

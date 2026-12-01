@@ -1278,3 +1278,11 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
 - Los arqueros montados no mueren nunca (120 de 120 peleas); todas las bajas son jinetes con escudo.
 - Los golpes escalonados no cambian nada aquí (diferencias de ruido): sirven en el choque de espadas, no estorban
   contra pistoleros. No cambia ninguna regla.
+
+## Ir montado vale casi el doble de supervivientes contra muchos pistoleros (F301, n = 30 pareadas por tamaño; solo sim)
+
+- 4 jinetes con escudo + 4 arqueros montados contra 64 saqueadores armados: ganan **siempre** con 6,8 de 8 vivos; contra
+  80, siempre y con 6,4. Todavía no hemos encontrado dónde se rompe (lo siguiente es 112).
+- El mismo equipo a pie: 3,9 vivos a 64 (pierde el 7 %) y 2,8 a 80 (pierde el 17 %). Montar salva ~3 guardias más de 8
+  (8-10 EE) y acaba la pelea 14-23 s antes.
+- Montados, los arqueros no mueren nunca; las bajas son escudos. A pie, contra 80, no queda ningún escudo vivo.
