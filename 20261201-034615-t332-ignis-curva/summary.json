@@ -1,0 +1,195 @@
+{
+  "batch": "20261201-034615-t332-ignis-curva",
+  "preset": "t332-ignis-curva",
+  "tickrate": "sprint",
+  "runs": 92,
+  "scenarios": {
+    "t332-ignis-a4": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.93,
+        "se": 0.05
+      },
+      "redWin": {
+        "mean": 0.07,
+        "se": 0.05
+      },
+      "blueSurvivors": {
+        "mean": 2.33,
+        "se": 0.21
+      },
+      "redSurvivors": {
+        "mean": 0.07,
+        "se": 0.05
+      },
+      "blueCasualties": {
+        "mean": 1.67,
+        "se": 0.21
+      },
+      "seconds": {
+        "mean": 100.18,
+        "se": 3.07
+      },
+      "blueDamage": {
+        "mean": 499.82,
+        "se": 7.01
+      },
+      "redDamage": {
+        "mean": 101.23,
+        "se": 6.14
+      },
+      "blueAccuracy": {
+        "mean": 0.89,
+        "se": 0.0
+      },
+      "meanEnemyDist": {
+        "mean": 18.58,
+        "se": 0.17
+      },
+      "cohesion": {
+        "mean": 14.3,
+        "se": 0.3
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.05,
+        "se": 0.0
+      },
+      "perfPeakMs": {
+        "mean": 2.07,
+        "se": 0.36
+      },
+      "stuck": 0,
+      "timeouts": 0
+    },
+    "t332-ignis-a6": {
+      "n": 30,
+      "blueWin": {
+        "mean": 1.0,
+        "se": 0.0
+      },
+      "redWin": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "blueSurvivors": {
+        "mean": 4.4,
+        "se": 0.18
+      },
+      "redSurvivors": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "blueCasualties": {
+        "mean": 1.6,
+        "se": 0.18
+      },
+      "seconds": {
+        "mean": 86.57,
+        "se": 1.3
+      },
+      "blueDamage": {
+        "mean": 500.6,
+        "se": 4.73
+      },
+      "redDamage": {
+        "mean": 106.91,
+        "se": 6.27
+      },
+      "blueAccuracy": {
+        "mean": 0.89,
+        "se": 0.0
+      },
+      "meanEnemyDist": {
+        "mean": 18.33,
+        "se": 0.11
+      },
+      "cohesion": {
+        "mean": 14.61,
+        "se": 0.24
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.06,
+        "se": 0.0
+      },
+      "perfPeakMs": {
+        "mean": 2.02,
+        "se": 0.37
+      },
+      "stuck": 0,
+      "timeouts": 0
+    },
+    "t332-ignis-a8": {
+      "n": 30,
+      "blueWin": {
+        "mean": 1.0,
+        "se": 0.0
+      },
+      "redWin": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "blueSurvivors": {
+        "mean": 6.7,
+        "se": 0.19
+      },
+      "redSurvivors": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "blueCasualties": {
+        "mean": 1.3,
+        "se": 0.19
+      },
+      "seconds": {
+        "mean": 82.82,
+        "se": 1.06
+      },
+      "blueDamage": {
+        "mean": 491.41,
+        "se": 2.99
+      },
+      "redDamage": {
+        "mean": 114.25,
+        "se": 5.21
+      },
+      "blueAccuracy": {
+        "mean": 0.89,
+        "se": 0.0
+      },
+      "meanEnemyDist": {
+        "mean": 18.3,
+        "se": 0.09
+      },
+      "cohesion": {
+        "mean": 14.53,
+        "se": 0.27
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.07,
+        "se": 0.0
+      },
+      "perfPeakMs": {
+        "mean": 2.71,
+        "se": 0.47
+      },
+      "stuck": 0,
+      "timeouts": 0
+    }
+  },
+  "findings": [
+    "SIN ENFRENTAMIENTO: t332-ignis-a6 - 1 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)",
+    "t332-ignis-a4: el ganador cambia entre sprint y velocidad normal con la misma semilla (la IA no es determinista; si se repite en varios lotes, revisar)"
+  ]
+}
