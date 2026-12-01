@@ -1286,3 +1286,10 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
 - El mismo equipo a pie: 3,9 vivos a 64 (pierde el 7 %) y 2,8 a 80 (pierde el 17 %). Montar salva ~3 guardias más de 8
   (8-10 EE) y acaba la pelea 14-23 s antes.
 - Montados, los arqueros no mueren nunca; las bajas son escudos. A pie, contra 80, no queda ningún escudo vivo.
+
+## Cuánto vale la coordinación en guardias (F302, F305, n = 30 pareadas; solo sim, espejo llano hierro)
+
+- 32 guardias coordinados (capitán, formación, fuego repartido) empatan con **36 espadachines** sueltos (comprobado sin
+  interpolar) y con **~38 arqueros** sueltos: la coordinación vale ~4 guardias de espada o ~6 de arco por cada 32.
+- Con arco la ventaja a igualdad es menor (+17 pp de vida frente a +24 con espada) pero se pierde más despacio al
+  crecer el enemigo. A 40 individuales el coordinado pierde casi siempre en los dos casos.
