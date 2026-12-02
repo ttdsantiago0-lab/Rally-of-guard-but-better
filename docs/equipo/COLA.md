@@ -69,8 +69,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F332]] | O5 | lanzada | 2026-12-02 | Jefes: el suelo contra Monstrosity (1 y 2 escudos netherita+) |
 | [[F334]] | O9 | lanzada | 2026-12-02 | Escala: ¿el freno de IA (`lod:ai:2:0`) sube el tope sin mods a 450–500 por bando sin cambiar quién gana? |
 | [[F335]] | O7 | lanzada | 2026-12-02 | Coordinación en mixto a 16: ¿la capa de grupo paga en vivos entre 8 y 32? |
-| [[F336]] | O7 | pendiente | 2026-12-02 | Guardias contra guardias: fijar M* cuerpo a cuerpo a 32 sin interpolar |
-| [[F337]] | O5 | pendiente | 2026-12-02 | Jefes: ¿cuántos escudos netherita+ bastan contra el Ender Guardian? |
+| [[F336]] | O7 | lanzada | 2026-12-02 | Guardias contra guardias: fijar M* cuerpo a cuerpo a 32 sin interpolar |
+| [[F337]] | O5 | lanzada | 2026-12-02 | Jefes: ¿cuántos escudos netherita+ bastan contra el Ender Guardian? |
 
 ## Cerradas recientes (20 de 305; todas en las notas de objetivo)
 
