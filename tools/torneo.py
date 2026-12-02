@@ -6113,6 +6113,19 @@ def gen_cabreves344(seeds=30):
     presets = _copies(d, rows, 't344-', 'F319', lambda sid: 't344-cab-reves', seeds)
     save(d); print(','.join(presets))
 
+def gen_escmont345(seeds=30):
+    """F321 (O4): escudos montados + arcos a pie al techo de Pax y 2.º lote contra vindicadores. Copias tal cual de
+    t329-p{112,144}-cab y t338-v48-cab cambiando solo role: cab (control) · escmont (mix:shield@m=4,archer=4) ·
+    pie (mix:shield=4,archer=4, solo v48). Un preset t345-escmont-techo, n = 30, seed 35100 pareada, mods=bestiario.
+    Sin Java."""
+    d = load()
+    esc, pie = {'role': 'mix:shield@m=4,archer=4'}, {'role': 'mix:shield=4,archer=4'}
+    rows = (('t345-p112-cab', 't329-p112-cab', {}), ('t345-p112-escmont', 't329-p112-cab', esc),
+            ('t345-p144-cab', 't329-p144-cab', {}), ('t345-p144-escmont', 't329-p144-cab', esc),
+            ('t345-v48-pie', 't338-v48-cab', pie), ('t345-v48-escmont', 't338-v48-cab', esc))
+    presets = _copies(d, rows, 't345-', 'F321', lambda sid: 't345-escmont-techo', seeds)
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -6126,7 +6139,7 @@ if __name__ == '__main__':
                    ('gen-cabvindi338', gen_cabvindi338), ('gen-holdfirm339', gen_holdfirm339),
                    ('gen-aldealejos340', gen_aldealejos340), ('gen-retsorda341', gen_retsorda341),
                    ('gen-cabkite342', gen_cabkite342), ('gen-aldealejos343', gen_aldealejos343),
-                   ('gen-cabreves344', gen_cabreves344)):
+                   ('gen-cabreves344', gen_cabreves344), ('gen-escmont345', gen_escmont345)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
