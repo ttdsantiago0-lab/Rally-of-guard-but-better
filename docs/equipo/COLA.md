@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (40)
+## Vivas (41)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -67,13 +67,13 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F325]] | O9 | lanzada | 2026-12-02 | Escala: tope vigente sin mods con los defectos de hoy (350 / 400 / 450 por bando) |
-| [[F329]] | O7 | lanzada | 2026-12-02 | Órdenes: pelea pareja larga, versión 2 (espejo Rally y rojo en superioridad) |
+| [[F330]] | O5 | pendiente | 2026-12-02 | Jefes: ¿cuántos escudos netherita+ bastan contra Monstrosity? |
+| [[F331]] | O7 | pendiente | 2026-12-02 | Guardias contra guardias: ¿cuántos arqueros vale la coordinación a 32? |
 
-## Cerradas recientes (20 de 300; todas en las notas de objetivo)
+## Cerradas recientes (20 de 301; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F307]] | O6 | 6 BASTAN |
 | [[F308]] | O7 | VALE < 1,25× |
 | [[F309]] | O7 | VALE ≈ 1,12× |
 | [[F310]] | responsividad | PARCIAL |
@@ -93,6 +93,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F326]] |  | CAPACIDAD FALTA |
 | [[F327]] | O7 | (en [[Turnos 2026-12-02]]) 1. Veredictos F326 y F327 leídos; sin intentos ni estancados nuevos; sin issue. |
 | [[F328]] |  | CAUSA = el goal no corre |
+| [[F329]] | O7 | (en [[Turnos 2026-12-02]]) 1. Veredictos F328 y F329 leídos; los dos a Fable (regla 8 / decisión de 3.ª); sin intentos ni issue. |
 
 ## Objetivos
 
