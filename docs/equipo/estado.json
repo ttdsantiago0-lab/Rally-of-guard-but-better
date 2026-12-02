@@ -126,7 +126,8 @@
     "Informar a David (no bloquea, 30-nov t13): el analista agoto sus 24 turnos a las ~08:40Z mientras el ejecutor iba en 10/20; los lotes de la tarde esperan al dia siguiente. Subir el tope del analista o bajar el del ejecutor = David",
     "F290 (1-dic, solo sim, 3 semillas, n=150 pareadas): retreat:deaf (en la retirada el guardia no se vuelve contra quien le dispara si esta a mas de 3 bloques) sobre el re-encaminado por defecto: 'vuelven los 4 al refugio' contra 8 saqueadores +22,7 pp (3,9 EE; 36 % -> 59 %), dano recibido a la mitad, vivos igual. Coste: quedan +1,4 saqueadores vivos y el azul casi nunca gana la escaramuza. Ponerlo por defecto = David",
     "Informar a David (no bloquea, presupuesto suyo): el 1-dic a las 04:11Z se agotaron los 24 analistas del dia (el temporal de 60 caduco el 30-nov) y las filas de simulacion ya iban en 3174 de 3000. Los lotes de F304, F308 y F309 terminaron sin veredicto y el ciclo queda parado ~20 h hasta medianoche UTC. Con el ritmo actual (3-4 lotes por hora) 24 analistas duran ~5 h",
-    "2-dic: MANTENER firme (hold:firm, F310+F314): gana siempre y 25-30 s antes, mismos vivos (+4 pp a 100 en la union, sin significacion), +50 % de coste por tick a 100; en el juego se ve volver al puesto. Defecto = decision de David"
+    "2-dic: MANTENER firme (hold:firm, F310+F314): gana siempre y 25-30 s antes, mismos vivos (+4 pp a 100 en la union, sin significacion), +50 % de coste por tick a 100; en el juego se ve volver al puesto. Defecto = decision de David",
+    "Pregunta a David (F310+F322, n=60): MANTENER firme (hold:firm) hace volver al puesto a los guardias bajo MANTENER; gana siempre, ~33 s antes y +6,5 pp vivos a 100 (4,7 EE). ¿Se activa en el juego? Si sí: clave de config + regresion"
   ],
   "despachadas": [
     "F15",

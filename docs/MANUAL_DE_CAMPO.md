@@ -1373,3 +1373,11 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
 - Repite con otra semilla y aguanta el techo (F321, seed 35100): contra 112 / 144 Pax viven 4,2 / 2,8 de 8 frente a
   4,6 / 3,2 todo montado (87 % de victorias a 144 en los dos), y contra 48 vindicadores 3,2 frente a 3,5 a pie. Iguala
   en todo, con un coste pequeño (~0,4 vivos) que no llega a medirse; no supera a la mejor de cada caso.
+
+## MANTENER firme: volver al puesto gana antes y salva gente (F310 + F322, n = 60 pareadas; solo sim)
+
+- Con `hold:firm` los guardias bajo MANTENER vuelven al puesto en vez de perseguir. Arcos con escudos contra 4 veces su
+  número de vindicadores: ganan siempre (la base empata por tiempo 10–50 %), unos 33 s antes, acaban a 1–5 bloques del
+  puesto (base 12–14) y con más vivos: +2,5 pp a 16, **+6,5 pp a 100** (4,7 EE). Dos semillas, mismo signo.
+- No es obediencia inmediata: llegan al puesto a los 35–50 s (mediana), no a los 10 s. En 100 contra 200 la orden se
+  cumple más (37 % en su sitio a los 10 s). Coste: +0,23 ms/tick a 100. No está activado en el juego (decide David).
