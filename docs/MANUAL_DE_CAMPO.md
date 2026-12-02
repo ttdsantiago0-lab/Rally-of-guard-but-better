@@ -1327,3 +1327,10 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   Pero vuelven tarde: durante la pelea pasan la mayor parte del tiempo fuera de su puesto.
 - Si además se les prohíbe el paso atrás ante el cuerpo a cuerpo, llegan al puesto en 5–6 s… y mueren todos. El paso
   atrás es lo que los saca del puesto y lo que los mantiene vivos. No cambia ninguna regla.
+
+## Aldea contra 32 pistoleros: con 10 basta para casi todo, lo que falta es sacarlos de las casas (F312, n = 30 por tamaño; solo sim)
+
+- Mitad escudo, mitad arco, en la aldea del juego contra 32 Pax con armas: con 8 guardias se gana limpio ~la mitad de
+  las veces; con 10, el **83 %**; con 12, también el 83 %, pero con más vivos (82 % contra 73 %) y ~13 s antes.
+- Lo que no se gana no es por falta de tropa: al acabar el tiempo los Pax que quedan están **dentro de las casas** y los
+  guardias fuera, sin verlos. Más guardias no lo arreglan; hace falta entrar o cercar las puertas. No cambia ninguna regla.
