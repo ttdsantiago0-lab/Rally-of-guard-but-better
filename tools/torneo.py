@@ -6244,6 +6244,17 @@ def gen_equivalearcos356(seeds=30):
             sc['minutes'] = 3
     save(d); print(','.join(presets))
 
+def gen_monstsuelo357(seeds=30):
+    """F332 (O5): el suelo contra Monstrosity. Copias exactas de t355-monst-b3 (t251-monst8-sync con blue = 3)
+    cambiando solo blue = 1/2/3 (b3 = control, debe repetir F330). Un preset t357-monst-suelo, n = 30, minutes 5,
+    mods=bestiario, seed 36200 pareada. Sin Java."""
+    d = load()
+    rows = tuple((f't357-monst-b{n}', 't355-monst-b3', {'blue': n} if n != 3 else {}) for n in (1, 2, 3))
+    presets = _copies(d, rows, 't357-', 'F332', lambda sid: 't357-monst-suelo', seeds)
+    for p in presets.values():
+        p['minutes'] = 5
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -6262,7 +6273,8 @@ if __name__ == '__main__':
                    ('gen-topehoy349', gen_topehoy349), ('gen-culatazo350', gen_culatazo350),
                    ('gen-pelealarga351', gen_pelealarga351), ('gen-culatazovida352', gen_culatazovida352),
                    ('gen-pelealarga2-353', gen_pelealarga2_353),
-                   ('gen-monstcurva355', gen_monstcurva355), ('gen-equivalearcos356', gen_equivalearcos356)):
+                   ('gen-monstcurva355', gen_monstcurva355), ('gen-equivalearcos356', gen_equivalearcos356),
+                   ('gen-monstsuelo357', gen_monstsuelo357)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
