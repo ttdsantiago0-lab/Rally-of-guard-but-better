@@ -1,0 +1,134 @@
+{
+  "batch": "20261202-121436-t348b-o3-compacta",
+  "preset": "t348b-o3-compacta",
+  "tickrate": "sprint",
+  "runs": 61,
+  "scenarios": {
+    "t348b-casa": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.5,
+        "se": 0.0
+      },
+      "redWin": {
+        "mean": 0.5,
+        "se": 0.0
+      },
+      "blueSurvivors": {
+        "mean": 5.6,
+        "se": 0.18
+      },
+      "redSurvivors": {
+        "mean": 79.57,
+        "se": 0.18
+      },
+      "blueCasualties": {
+        "mean": 2.4,
+        "se": 0.18
+      },
+      "seconds": {
+        "mean": 120.0,
+        "se": 0.0
+      },
+      "blueDamage": {
+        "mean": 34.37,
+        "se": 5.07
+      },
+      "redDamage": {
+        "mean": 72.49,
+        "se": 6.27
+      },
+      "blueAccuracy": {
+        "mean": 0.53,
+        "se": 0.09
+      },
+      "meanEnemyDist": {
+        "mean": 5.88,
+        "se": 0.13
+      },
+      "cohesion": {
+        "mean": 7.69,
+        "se": 0.7
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.05,
+        "se": 0.0
+      },
+      "perfPeakMs": {
+        "mean": 1.59,
+        "se": 0.35
+      },
+      "stuck": 0,
+      "timeouts": 30
+    },
+    "t348b-casa-compacta": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.5,
+        "se": 0.0
+      },
+      "redWin": {
+        "mean": 0.5,
+        "se": 0.0
+      },
+      "blueSurvivors": {
+        "mean": 5.5,
+        "se": 0.23
+      },
+      "redSurvivors": {
+        "mean": 79.43,
+        "se": 0.2
+      },
+      "blueCasualties": {
+        "mean": 2.5,
+        "se": 0.23
+      },
+      "seconds": {
+        "mean": 120.0,
+        "se": 0.0
+      },
+      "blueDamage": {
+        "mean": 36.47,
+        "se": 6.83
+      },
+      "redDamage": {
+        "mean": 83.05,
+        "se": 9.8
+      },
+      "blueAccuracy": {
+        "mean": 0.43,
+        "se": 0.09
+      },
+      "meanEnemyDist": {
+        "mean": 4.81,
+        "se": 0.14
+      },
+      "cohesion": {
+        "mean": 5.44,
+        "se": 0.89
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.08,
+        "se": 0.0
+      },
+      "perfPeakMs": {
+        "mean": 1.82,
+        "se": 0.23
+      },
+      "stuck": 0,
+      "timeouts": 30
+    }
+  },
+  "findings": [
+    "t348b-casa: 30/30 corridas llegaron al tope de tiempo",
+    "t348b-casa-compacta: 30/30 corridas llegaron al tope de tiempo"
+  ]
+}
