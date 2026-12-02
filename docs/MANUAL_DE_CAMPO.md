@@ -1344,3 +1344,9 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   las veces; con 10, el **83 %**; con 12, también el 83 %, pero con más vivos (82 % contra 73 %) y ~13 s antes.
 - Lo que no se gana no es por falta de tropa: al acabar el tiempo los Pax que quedan están **dentro de las casas** y los
   guardias fuera, sin verlos. Más guardias no lo arreglan; hace falta entrar o cercar las puertas. No cambia ninguna regla.
+
+## Arcos montados contra cuerpo a cuerpo: lo que cuesta es ir montado, no el kiteo (F317, n = 30 pareadas; solo sim)
+
+- Contra 32 / 48 vindicadores, 4 arcos montados viven menos que a pie (3,6 / 2,0 frente a 3,9 / 3,0 de 4). Dejar los
+  escudos a pie no lo arregla. Quitar el kiteo de los jinetes (`rider:off`) es mucho peor: dejan de tirar y caen todos
+  en 10–15 s. El kiteo de jinetes (regla del juego desde la ronda 49) se queda; contra cuerpo a cuerpo, arcos a pie.
