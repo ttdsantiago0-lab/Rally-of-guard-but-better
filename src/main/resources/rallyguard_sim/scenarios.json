@@ -8013,6 +8013,28 @@
    ],
    "seeds": 30,
    "minutes": 3
+  },
+  "t360-equivale-cac": {
+   "scenarios": [
+    "t360-c32-s34",
+    "t360-c32-s36",
+    "t360-c32-s38",
+    "t360-s34-c32",
+    "t360-s36-c32",
+    "t360-s38-c32"
+   ],
+   "seeds": 30,
+   "minutes": 3
+  },
+  "t361-ender-curva": {
+   "scenarios": [
+    "t361-ender-b2",
+    "t361-ender-b3",
+    "t361-ender-b4",
+    "t361-ender-b6"
+   ],
+   "seeds": 30,
+   "minutes": 5
   }
  },
  "checks": [
@@ -125351,6 +125373,292 @@
    },
    "minutes": 3,
    "note": "F335: copia de t308-v12-solo, blue = 16, role = mix:shield=8,archer=8, rojo = 24 vindicator"
+  },
+  {
+   "id": "t360-c32-s34",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 32,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "count": 34
+   },
+   "minutes": 3,
+   "note": "F336: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'off:group:red'], blue = 32, red = 34"
+  },
+  {
+   "id": "t360-c32-s36",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 32,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "count": 36
+   },
+   "minutes": 3,
+   "note": "F336: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'off:group:red'], blue = 32, red = 36"
+  },
+  {
+   "id": "t360-c32-s38",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 32,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "count": 38
+   },
+   "minutes": 3,
+   "note": "F336: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'off:group:red'], blue = 32, red = 38"
+  },
+  {
+   "id": "t360-s34-c32",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 34,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "count": 32
+   },
+   "minutes": 3,
+   "note": "F336: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'off:group'], blue = 34, red = 32"
+  },
+  {
+   "id": "t360-s36-c32",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 36,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "count": 32
+   },
+   "minutes": 3,
+   "note": "F336: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'off:group'], blue = 36, red = 32"
+  },
+  {
+   "id": "t360-s38-c32",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 38,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "count": 32
+   },
+   "minutes": 3,
+   "note": "F336: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'off:group'], blue = 38, red = 32"
+  },
+  {
+   "id": "t361-ender-b2",
+   "terrain": "flat",
+   "distance": 36,
+   "position": "front",
+   "minutes": 5,
+   "tags": [
+    "torneo",
+    "threat:cataclysm:ender_guardian",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "tier:netherite+",
+    "melee:sync"
+   ],
+   "note": "F337: copia de t141-enderguardian-defecto, role = shield, blue = 2, minutes = 5, tags = ['melee:sync']",
+   "blue": {
+    "kind": "guard",
+    "count": 2,
+    "role": "shield",
+    "rank": 1
+   },
+   "red": {
+    "kind": "cataclysm:ender_guardian",
+    "count": 1,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t361-ender-b3",
+   "terrain": "flat",
+   "distance": 36,
+   "position": "front",
+   "minutes": 5,
+   "tags": [
+    "torneo",
+    "threat:cataclysm:ender_guardian",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "tier:netherite+",
+    "melee:sync"
+   ],
+   "note": "F337: copia de t141-enderguardian-defecto, role = shield, blue = 3, minutes = 5, tags = ['melee:sync']",
+   "blue": {
+    "kind": "guard",
+    "count": 3,
+    "role": "shield",
+    "rank": 1
+   },
+   "red": {
+    "kind": "cataclysm:ender_guardian",
+    "count": 1,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t361-ender-b4",
+   "terrain": "flat",
+   "distance": 36,
+   "position": "front",
+   "minutes": 5,
+   "tags": [
+    "torneo",
+    "threat:cataclysm:ender_guardian",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "tier:netherite+",
+    "melee:sync"
+   ],
+   "note": "F337: copia de t141-enderguardian-defecto, role = shield, blue = 4, minutes = 5, tags = ['melee:sync']",
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "shield",
+    "rank": 1
+   },
+   "red": {
+    "kind": "cataclysm:ender_guardian",
+    "count": 1,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t361-ender-b6",
+   "terrain": "flat",
+   "distance": 36,
+   "position": "front",
+   "minutes": 5,
+   "tags": [
+    "torneo",
+    "threat:cataclysm:ender_guardian",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "tier:netherite+",
+    "melee:sync"
+   ],
+   "note": "F337: copia de t141-enderguardian-defecto, role = shield, blue = 6, minutes = 5, tags = ['melee:sync']",
+   "blue": {
+    "kind": "guard",
+    "count": 6,
+    "role": "shield",
+    "rank": 1
+   },
+   "red": {
+    "kind": "cataclysm:ender_guardian",
+    "count": 1,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
   }
  ]
 }

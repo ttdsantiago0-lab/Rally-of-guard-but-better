@@ -6281,6 +6281,34 @@ def gen_llano359(seeds=30):
             sc['note'] += ', rojo = 24 vindicator'
     save(d); print(','.join(presets))
 
+def gen_equivale360(seeds=30):
+    """F336 (O7): fijar M* cuerpo a cuerpo a 32 sin interpolar. Copia exacta de gen_equivale327 (base
+    t169-gvg-espejo-8 + off:lowRetreat + melee:sync, arena por defecto, minutes 3) cambiando solo M = 34/36/38. Un
+    preset t360-equivale-cac, n = 30, sin mods, seed 36600 pareada. Sin Java."""
+    d = load()
+    base, nr = 't169-gvg-espejo-8', ['off:lowRetreat', 'melee:sync']
+    rows = tuple((f't360-c32-s{m}', base, {'tags': nr + ['off:group:red'], 'blue': 32, 'red': m}) for m in (34, 36, 38))
+    rows += tuple((f't360-s{m}-c32', base, {'tags': nr + ['off:group'], 'blue': m, 'red': 32}) for m in (34, 36, 38))
+    presets = _copies(d, rows, 't360-', 'F336', lambda sid: 't360-equivale-cac', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    for sc in d['scenarios']:
+        if sc['id'].startswith('t360-'):
+            sc['minutes'] = 3
+    save(d); print(','.join(presets))
+
+def gen_endercurva361(seeds=30):
+    """F337 (O5): ¿cuántos escudos netherita+ bastan contra el Ender Guardian? Copias de t141-enderguardian-defecto
+    cambiando solo blue.role = shield, blue.count = 2/3/4/6, minutes = 5 y añadiendo melee:sync (como t251-monst8-sync,
+    base de F330). Un preset t361-ender-curva, n = 30, mods=bestiario, seed 36700 pareada. Sin Java."""
+    d = load()
+    rows = tuple((f't361-ender-b{n}', 't141-enderguardian-defecto',
+                  {'role': 'shield', 'blue': n, 'minutes': 5, 'tags': ['melee:sync']}) for n in (2, 3, 4, 6))
+    presets = _copies(d, rows, 't361-', 'F337', lambda sid: 't361-ender-curva', seeds)
+    for p in presets.values():
+        p['minutes'] = 5
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -6301,7 +6329,8 @@ if __name__ == '__main__':
                    ('gen-pelealarga2-353', gen_pelealarga2_353),
                    ('gen-monstcurva355', gen_monstcurva355), ('gen-equivalearcos356', gen_equivalearcos356),
                    ('gen-monstsuelo357', gen_monstsuelo357), ('gen-topelod358', gen_topelod358),
-                   ('gen-llano359', gen_llano359)):
+                   ('gen-llano359', gen_llano359), ('gen-equivale360', gen_equivale360),
+                   ('gen-endercurva361', gen_endercurva361)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
