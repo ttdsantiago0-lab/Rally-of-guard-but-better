@@ -1319,3 +1319,11 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   que con la columna. Y un refugio sin puerta no salva a nadie si el enemigo es igual de numeroso (casi todos mueren
   con las dos formas). No cambia ninguna regla; qué forma debe tomar una retirada grande al llegar es una decisión
   pendiente.
+
+## Mantener firme: volver al puesto sí, quitar el paso atrás del arquero no (F310, n = 30 pareadas; solo sim)
+
+- Con la vuelta al puesto bajo MANTENER (solo en simulación), los arqueros acaban en su sitio (a ~1 bloque, antes a
+  ~14), ganan todas las peleas contra 4 vindicadores por guardia (antes 50–83 % con empates por tiempo) y ~30 s antes.
+  Pero vuelven tarde: durante la pelea pasan la mayor parte del tiempo fuera de su puesto.
+- Si además se les prohíbe el paso atrás ante el cuerpo a cuerpo, llegan al puesto en 5–6 s… y mueren todos. El paso
+  atrás es lo que los saca del puesto y lo que los mantiene vivos. No cambia ninguna regla.
