@@ -66,7 +66,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F302]] |  | cerrado | 2026-12-01 | Guardias contra guardias: ¿cuántos guardias vale la coordinación a 32? |
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F317]] | O4 | lanzada | 2026-12-02 | Caballería contra vindicadores: ¿mueren los arcos montados por el kiteo o por ir montados? |
-| [[F318]] | O2 | pendiente | 2026-12-02 | Brecha lejana, 2.º lote: ¿se repite a 8 y qué hace en la aldea de O2? |
+| [[F318]] | O2 | lanzada | 2026-12-02 | Brecha lejana, 2.º lote: ¿se repite a 8 y qué hace en la aldea de O2? |
 
 ## Cerradas recientes (20 de 290; todas en las notas de objetivo)
 
