@@ -65,7 +65,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F296]] | O4 | cerrado | 2026-12-01 | Caballería con espada en pelea pareja: ¿los golpes escalonados salvan jinetes? |
 | [[F302]] |  | cerrado | 2026-12-01 | Guardias contra guardias: ¿cuántos guardias vale la coordinación a 32? |
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
-| [[F320]] |  | lanzado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
+| [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 
 ## Cerradas recientes (20 de 293; todas en las notas de objetivo)
 
