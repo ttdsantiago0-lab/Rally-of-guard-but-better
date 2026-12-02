@@ -6016,6 +6016,31 @@ def gen_retcompacta336(seeds=30):
     presets = _copies(d, rows, 't336-', 'F311', lambda sid: 't336-retirada-compacta', seeds)
     save(d); print(','.join(presets))
 
+def gen_aldeacurva337(seeds=30):
+    """F312 (O2): aldea dura, ¿cuántos guardias contra 32 Pax? Copias exactas de t180-aldea32-s4a4 cambiando solo
+    blue.count y blue.role: s4a4 (control, 8) · s5a5 (10) · s6a6 (12). Un preset t337-aldea-curva, n = 30,
+    mods=bestiario, seed 34000 pareada. Sin Java."""
+    d = load()
+    rows = tuple((f't337-aldea32-s{k}a{k}', 't180-aldea32-s4a4',
+                  {'blue': 2 * k, 'role': f'mix:scutum={k},archer={k}'}) for k in (4, 5, 6))
+    presets = _copies(d, rows, 't337-', 'F312', lambda sid: 't337-aldea-curva', seeds)
+    save(d); print(','.join(presets))
+
+def gen_cabvindi338(seeds=30):
+    """F313 (O4): caballería mixta contra vindicadores. Copia de gen_cabdura326 (base t79-p48-cab-escudos, arena 160)
+    cambiando solo el rojo: kind vindicator, 32 / 48, sin redHand:scguns:pax, threat:pillager -> threat:vindicator.
+    pie = mix:shield=4,archer=4. Un preset t338-cab-vindi, n = 30, seed 34100 pareada, mods=bestiario. Sin Java."""
+    d = load()
+    arms = (('cab', {}), ('pie', {'role': 'mix:shield=4,archer=4'}))
+    rows = tuple((f't338-v{n}-{arm}', 't79-p48-cab-escudos', dict({'red': n, 'redSpec': {'kind': 'vindicator'}}, **ch))
+                 for n in (32, 48) for arm, ch in arms)
+    presets = _copies(d, rows, 't338-', 'F313', lambda sid: 't338-cab-vindi', seeds)
+    for sc in d['scenarios']:
+        if sc['id'].startswith('t338-'):
+            sc['tags'] = ['threat:vindicator' if t == 'threat:pillager' else t
+                          for t in sc['tags'] if t != 'redHand:scguns:pax']
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -6025,7 +6050,8 @@ if __name__ == '__main__':
                    ('gen-equivale330', gen_equivale330), ('gen-equivale331', gen_equivale331),
                    ('gen-ignis332', gen_ignis332), ('gen-equivale333', gen_equivale333),
                    ('gen-equivale334', gen_equivale334), ('gen-holdfirm335', gen_holdfirm335),
-                   ('gen-retcompacta336', gen_retcompacta336)):
+                   ('gen-retcompacta336', gen_retcompacta336), ('gen-aldeacurva337', gen_aldeacurva337),
+                   ('gen-cabvindi338', gen_cabvindi338)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':

@@ -7786,6 +7786,25 @@
    ],
    "seeds": 30,
    "minutes": 2
+  },
+  "t337-aldea-curva": {
+   "scenarios": [
+    "t337-aldea32-s4a4",
+    "t337-aldea32-s5a5",
+    "t337-aldea32-s6a6"
+   ],
+   "seeds": 30,
+   "minutes": 3
+  },
+  "t338-cab-vindi": {
+   "scenarios": [
+    "t338-v32-cab",
+    "t338-v32-pie",
+    "t338-v48-cab",
+    "t338-v48-pie"
+   ],
+   "seeds": 30,
+   "minutes": 3
   }
  },
  "checks": [
@@ -121918,6 +121937,258 @@
    "red": {
     "kind": "vindicator",
     "count": 100,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t337-aldea32-s4a4",
+   "terrain": "village",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:pillager",
+    "comp:linea",
+    "food:pack",
+    "off:morale",
+    "lab:C",
+    "family:fuego",
+    "redHand:scguns:pax",
+    "nostuck",
+    "probe:deaths",
+    "off:cover"
+   ],
+   "note": "F312: copia de t180-aldea32-s4a4, blue = 8, role = mix:scutum=4,archer=4",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:scutum=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 32,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t337-aldea32-s5a5",
+   "terrain": "village",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:pillager",
+    "comp:linea",
+    "food:pack",
+    "off:morale",
+    "lab:C",
+    "family:fuego",
+    "redHand:scguns:pax",
+    "nostuck",
+    "probe:deaths",
+    "off:cover"
+   ],
+   "note": "F312: copia de t180-aldea32-s4a4, blue = 10, role = mix:scutum=5,archer=5",
+   "blue": {
+    "kind": "guard",
+    "count": 10,
+    "role": "mix:scutum=5,archer=5",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 32,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t337-aldea32-s6a6",
+   "terrain": "village",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:pillager",
+    "comp:linea",
+    "food:pack",
+    "off:morale",
+    "lab:C",
+    "family:fuego",
+    "redHand:scguns:pax",
+    "nostuck",
+    "probe:deaths",
+    "off:cover"
+   ],
+   "note": "F312: copia de t180-aldea32-s4a4, blue = 12, role = mix:scutum=6,archer=6",
+   "blue": {
+    "kind": "guard",
+    "count": 12,
+    "role": "mix:scutum=6,archer=6",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 32,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t338-v32-cab",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:cab",
+    "food:pack",
+    "off:morale",
+    "lab:C",
+    "family:fuego",
+    "rider:kite",
+    "measuredist",
+    "arena:160",
+    "unit:4"
+   ],
+   "note": "F313: copia de t79-p48-cab-escudos, red = 32, redSpec = {'kind': 'vindicator'}",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield@m=4,archer@m=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 32,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t338-v32-pie",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:cab",
+    "food:pack",
+    "off:morale",
+    "lab:C",
+    "family:fuego",
+    "rider:kite",
+    "measuredist",
+    "arena:160",
+    "unit:4"
+   ],
+   "note": "F313: copia de t79-p48-cab-escudos, red = 32, redSpec = {'kind': 'vindicator'}, role = mix:shield=4,archer=4",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 32,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t338-v48-cab",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:cab",
+    "food:pack",
+    "off:morale",
+    "lab:C",
+    "family:fuego",
+    "rider:kite",
+    "measuredist",
+    "arena:160",
+    "unit:4"
+   ],
+   "note": "F313: copia de t79-p48-cab-escudos, red = 48, redSpec = {'kind': 'vindicator'}",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield@m=4,archer@m=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 48,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t338-v48-pie",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:cab",
+    "food:pack",
+    "off:morale",
+    "lab:C",
+    "family:fuego",
+    "rider:kite",
+    "measuredist",
+    "arena:160",
+    "unit:4"
+   ],
+   "note": "F313: copia de t79-p48-cab-escudos, red = 48, redSpec = {'kind': 'vindicator'}, role = mix:shield=4,archer=4",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 48,
     "role": "native",
     "rank": 0,
     "formation": "LINE",
