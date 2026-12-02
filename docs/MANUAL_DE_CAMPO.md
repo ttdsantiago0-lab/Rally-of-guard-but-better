@@ -1320,6 +1320,13 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   con las dos formas). No cambia ninguna regla; qué forma debe tomar una retirada grande al llegar es una decisión
   pendiente.
 
+## Quedarse en el refugio: no es que se giren contra quien les pega (F316, n = 30 pareadas; solo sim)
+
+- Con la retirada "sorda" (no devuelven golpes durante la retirada, solo en simulación) casi nadie sale ya del refugio
+  por girarse contra un enemigo, pero salen igual: la mayoría de las salidas vienen de la propia orden de retirada, que
+  los vuelve a mover. A 100 contra 100 no salva a nadie y los rojos acaban con ~7 más vivos (−23 % de daño hecho).
+  No cambia ninguna regla.
+
 ## Mantener firme: volver al puesto sí, quitar el paso atrás del arquero no (F310, n = 30 pareadas; solo sim)
 
 - Con la vuelta al puesto bajo MANTENER (solo en simulación), los arqueros acaban en su sitio (a ~1 bloque, antes a

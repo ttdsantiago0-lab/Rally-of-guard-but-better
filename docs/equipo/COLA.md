@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (40)
+## Vivas (39)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -67,13 +67,11 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F314]] | responsividad | lanzada | 2026-12-02 | MANTENER firme, 2.º lote: ¿se confirma la propina (victoria, tiempo, vivos a 100)? |
 | [[F315]] | O2 | lanzada | 2026-12-02 | Aldea dura: ¿la brecha no salta porque el Pax encerrado está a más de 16 bloques? |
-| [[F316]] | O3 | lanzada | 2026-12-02 | Retirada compacta: ¿salen del refugio porque se vuelven contra quien les pega? |
 
-## Cerradas recientes (20 de 287; todas en las notas de objetivo)
+## Cerradas recientes (20 de 288; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F291]] | O2 |  |
 | [[F292]] | O7 | (en [[Turnos 2026-12-01]]) Veredictos e intentos. |
 | [[F293]] |  |  |
 | [[F294]] | O2 | (en [[Turnos 2026-12-01]]) Veredictos e intentos. |
@@ -93,6 +91,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F311]] | O3 | ERA LA FORMA |
 | [[F312]] | O2 | MÁS DE 12 |
 | [[F313]] | O4 | NEUTRO — y peor: montar CUESTA contra vindicadores |
+| [[F316]] | O3 | NO ES EL GIRO |
 
 ## Objetivos
 
