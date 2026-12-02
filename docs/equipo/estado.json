@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-02T13:10:00Z",
+  "ultimo_turno": "2026-12-02T13:40:00Z",
   "dia": "2026-12-02",
   "turnos_hoy": {
     "orquestador": 12,
@@ -341,7 +341,8 @@
     "F321 (2-dic t8 Opus, un solo ejecutor; caballeria, sin Java, seed 35100)",
     "F322+F323 (un solo ejecutor, orquestador turno 9 del 2-dic)",
     "F324 (turno 10, arsenal: clic secundario de Scorched Guns)",
-    "2026-12-02 turno 11 (Opus): ejecutor F325+F326+F327 (seeds 35600/35700/35800; F326 Java solo-sim)"
+    "2026-12-02 turno 11 (Opus): ejecutor F325+F326+F327 (seeds 35600/35700/35800; F326 Java solo-sim)",
+    "F328+F329 (un solo turno de ejecutor, 2-dic t12)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -574,7 +575,12 @@
     "F321": "despachada 2-dic t8 (escmont al techo 112/144 Pax + 2.a semilla v48, seed 35100, sin Java)",
     "F322": "despachada 2-dic t9 (t347-mantener-firme2)",
     "F323": "despachada 2-dic t9 (t348-retcomp2 + t348b-o3-compacta)",
-    "F324": "despachada t10 (capacidad; lote solo si el paso 1 lo permite)"
+    "F324": "despachada t10 (capacidad; lote solo si el paso 1 lo permite)",
+    "F325": "despachada t11 (run 46886711294 en curso a las 13:40)",
+    "F326": "CERRADA 2-dic: CAPACIDAD FALTA (1.er fallo) -> F328",
+    "F327": "CERRADA 2-dic: NO SIRVE (1.er fallo del escenario) -> F329",
+    "F328": "despachada t12 (diagnostico culatazo, t352-culatazo-vida, seed 35700, n=5)",
+    "F329": "despachada t12 (t353-pelea-larga2, seed 35900, n=8, sin mods)"
   },
   "pendiente_fable": [
     "HECHO 2-dic t1 (Fable): (1) regla 8 de MANTENER leida: F297 se leyo al reves (ordT90R/I = familias arco/cuerpo a cuerpo; I 'rapido' era -1 = nunca); la medida exige a los escudos no tener blanco aunque la orden da engage=true; y nada devuelve al guardia al puesto (UN postAndMove, RETURN_TO_SLOT pide rango >= 2 y sale 0 veces, correa 16+, kite y REPOSITION pisan el camino) -> F310 (hold:firm, solo sim, medida por posicion). (2) regla 8 de RETIRARSE a escala: geometria, no desobediencia: COLUMN centrada en el refugio = +-23,75 bloques a 100 contra radio 8 -> llegada esperada 0,67, medida 0,694 -> F311 (retreat:compact, sin Java). OJO analistas: en las claves ord*, R = Ranged, I = Infantry, -1 = nunca. SIGUEN para Fable: arcos sin amenaza a 8 (F289/F292: blanco del saqueador), mazmorras interior (F247/F251/F303), FLANQUEAR lento (F279), caballeria F104, O10 variable, AC MagnetUtil (F261), Shield Grid",
