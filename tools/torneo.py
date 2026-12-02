@@ -6126,6 +6126,27 @@ def gen_escmont345(seeds=30):
     presets = _copies(d, rows, 't345-', 'F321', lambda sid: 't345-escmont-techo', seeds)
     save(d); print(','.join(presets))
 
+def gen_holdfirm2_347(seeds=30):
+    """F322 (O7): MANTENER firme, 2.º lote. Copias tal cual de t335-b{16,100}-r4-{base,firme} y b100-r2 = las de
+    b100-r4 con 200 vindicadores. Sin hold:nokite. Un preset t347-mantener-firme2, n = 30, sin mods, seed 35200
+    pareada. Sin Java."""
+    d = load()
+    scen = (('b16-r4', 't335-b16-r4', {}), ('b100-r4', 't335-b100-r4', {}), ('b100-r2', 't335-b100-r4', {'red': 200}))
+    rows = tuple((f't347-{sn}-{arm}', f'{base}-{arm}', ch) for sn, base, ch in scen for arm in ('base', 'firme'))
+    presets = _copies(d, rows, 't347-', 'F322', lambda sid: 't347-mantener-firme2', seeds)
+    save(d); print(','.join(presets))
+
+def gen_retcomp2_348(seeds=30):
+    """F323 (O3): RETIRARSE compacta, 2.º lote + casa de O3. t348-retcomp2 (sin mods) = copias tal cual de las 4
+    filas de t336; t348b-o3-compacta (mods=bestiario) = t97-casa tal cual y + retreat:compact. n = 30, seed 35300
+    pareada en los dos presets. Sin Java."""
+    d = load()
+    rows = tuple((f't348-b{n}-{arm}', f't336-b{n}-{arm}', {}) for n in (8, 100) for arm in ('hoy', 'compacta'))
+    presets = _copies(d, rows, 't348-', 'F323', lambda sid: 't348-retcomp2', seeds)
+    rows = (('t348b-casa', 't97-casa', {}), ('t348b-casa-compacta', 't97-casa', {'tags': ['retreat:compact']}))
+    presets.update(_copies(d, rows, 't348b-', 'F323', lambda sid: 't348b-o3-compacta', seeds))
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -6139,7 +6160,8 @@ if __name__ == '__main__':
                    ('gen-cabvindi338', gen_cabvindi338), ('gen-holdfirm339', gen_holdfirm339),
                    ('gen-aldealejos340', gen_aldealejos340), ('gen-retsorda341', gen_retsorda341),
                    ('gen-cabkite342', gen_cabkite342), ('gen-aldealejos343', gen_aldealejos343),
-                   ('gen-cabreves344', gen_cabreves344), ('gen-escmont345', gen_escmont345)):
+                   ('gen-cabreves344', gen_cabreves344), ('gen-escmont345', gen_escmont345),
+                   ('gen-holdfirm2-347', gen_holdfirm2_347), ('gen-retcomp2-348', gen_retcomp2_348)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
