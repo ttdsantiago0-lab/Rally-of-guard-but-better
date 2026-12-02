@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-02T09:45:00Z",
+  "ultimo_turno": "2026-12-02T10:05:00Z",
   "dia": "2026-12-02",
   "turnos_hoy": {
     "orquestador": 3,
@@ -330,7 +330,8 @@
     "F304+F305 (un solo turno de ejecutor, 1-dic t10)",
     "2026-12-01 turno 11 (Opus): ejecutor F306+F307 (sin Java; seeds 33300/33400)",
     "2026-12-02 turno 1 (Fable): analista F304+F308+F309 (una sola llamada, run 46848368633) y ejecutor F310+F311 (una sola llamada; F310 Java solo-sim hold:firm seed 33700, F311 sin Java retreat:compact seed 33800)",
-    "F312+F313 (2-dic t2 Opus, un solo ejecutor)"
+    "F312+F313 (2-dic t2 Opus, un solo ejecutor)",
+    "F314+F315+F316 (un solo turno de ejecutor; orquestador t3 2-dic, Opus)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -549,8 +550,13 @@
     "F306": "CERRADA 1-dic: NO PAGA A 8 (64: 1,16x) -> pendiente_fable",
     "F308": "CERRADA 2-dic: Rally vs GV ~1,15x en guardias a 32",
     "F309": "CERRADA 2-dic: mixto ~1,12x",
-    "F310": "despachada 2-dic t1: t335-mantener-firme (9 filas, n=30, seed 33700)",
-    "F311": "despachada 2-dic t1: t336-retirada-compacta (4 filas, n=30, seed 33800)"
+    "F310": "CERRADA: PARCIAL, sigue F314",
+    "F311": "CERRADA: ERA LA FORMA, sigue F316",
+    "F313": "CERRADA: NEUTRO (montar cuesta contra vindicadores -0,73/-1,70 vivos); siguiente candidato: por que mueren los arcos montados / desmontar contra cuerpo a cuerpo",
+    "F314": "despachada 2-dic t3",
+    "F315": "despachada 2-dic t3",
+    "F316": "despachada 2-dic t3",
+    "F312": "CERRADA: MAS DE 12, sigue F315"
   },
   "pendiente_fable": [
     "HECHO 2-dic t1 (Fable): (1) regla 8 de MANTENER leida: F297 se leyo al reves (ordT90R/I = familias arco/cuerpo a cuerpo; I 'rapido' era -1 = nunca); la medida exige a los escudos no tener blanco aunque la orden da engage=true; y nada devuelve al guardia al puesto (UN postAndMove, RETURN_TO_SLOT pide rango >= 2 y sale 0 veces, correa 16+, kite y REPOSITION pisan el camino) -> F310 (hold:firm, solo sim, medida por posicion). (2) regla 8 de RETIRARSE a escala: geometria, no desobediencia: COLUMN centrada en el refugio = +-23,75 bloques a 100 contra radio 8 -> llegada esperada 0,67, medida 0,694 -> F311 (retreat:compact, sin Java). OJO analistas: en las claves ord*, R = Ranged, I = Infantry, -1 = nunca. SIGUEN para Fable: arcos sin amenaza a 8 (F289/F292: blanco del saqueador), mazmorras interior (F247/F251/F303), FLANQUEAR lento (F279), caballeria F104, O10 variable, AC MagnetUtil (F261), Shield Grid",
