@@ -132,6 +132,14 @@ public final class InstructionRunner {
     private static final Map<UUID, Doctrine> DOCTRINE = new HashMap<>();
     /** Guards whose subgroup's instruction says "only answer whoever hits you" (engage = false). */
     private static final java.util.Set<UUID> HOLD_BACK = new java.util.HashSet<>();
+    /** F310 (O7, sim only): guards whose unit is in {@code Mode.HOLD} -> that unit's key. Filled on every step of a
+     *  HOLD unit, emptied when the unit ends ({@link #stop}), on release / forget / clearAll. Read only under the
+     *  sim tags {@code hold:firm} / {@code hold:nokite}; never consulted in the game. */
+    private static final Map<UUID, String> HOLD_FIRM = new HashMap<>();
+    /** F310 (sim only): tag {@code hold:firm} - a guard under HOLD walks back to its post (Tactics.holdFirm). */
+    public static boolean simHoldFirm;
+    /** F310 (sim only): tag {@code hold:nokite} - an archer under HOLD takes no step back from melee (FieldManual). */
+    public static boolean simHoldNoKite;
     private static long issued;
 
     // ==== Starting / stopping ====
@@ -199,6 +207,7 @@ public final class InstructionRunner {
         if (UNITS.isEmpty()) return;
         for (Guard g : guards) {
             HOLD_BACK.remove(g.getUUID());
+            HOLD_FIRM.remove(g.getUUID()); // F310
             if (DOCTRINE.remove(g.getUUID()) == null) continue;
             Iterator<Map.Entry<String, Unit>> it = UNITS.entrySet().iterator();
             while (it.hasNext()) {
@@ -218,6 +227,7 @@ public final class InstructionRunner {
     }
 
     private static void stop(Unit u) {
+        if (!HOLD_FIRM.isEmpty()) HOLD_FIRM.values().removeIf(u.key::equals); // F310: the unit's HOLD ends with it
         if (u.adhoc || u.simRebound) UnitOrders.unbindAdhoc(u.key); // F16e: a sim re-bound unit is ad hoc too
     }
 
@@ -309,6 +319,7 @@ public final class InstructionRunner {
             for (Guard g : members) {
                 DOCTRINE.remove(g.getUUID());
                 HOLD_BACK.remove(g.getUUID());
+                HOLD_FIRM.remove(g.getUUID()); // F310
             }
             return false; // superseded by another directive
         }
@@ -529,6 +540,9 @@ public final class InstructionRunner {
             }
             default -> a = Action.hold(centre, gr.facing, b.fire());
         }
+        if (b.mode() == InstructionInterpreter.Mode.HOLD) { // F310: HOLD_FIRM is kept while the unit holds
+            for (Guard g : members) HOLD_FIRM.put(g.getUUID(), u.key);
+        }
 
         String sig = a.kind + "|" + (a.at == null ? "-" : Math.round(a.at.x / 4) + "," + Math.round(a.at.z / 4)) + "|" + a.fire;
         if (sig.equals(u.lastSig) && current != null) {
@@ -729,6 +743,12 @@ public final class InstructionRunner {
     public static void forget(UUID guardId) {
         DOCTRINE.remove(guardId);
         HOLD_BACK.remove(guardId);
+        HOLD_FIRM.remove(guardId); // F310
+    }
+
+    /** F310 (sim only): true while this guard's unit is under a HOLD instruction (MANTENER_LINEA infantry/ranged). */
+    public static boolean holdFirm(UUID guardId) {
+        return HOLD_FIRM.containsKey(guardId);
     }
 
     public static void clearAll() {
@@ -736,6 +756,7 @@ public final class InstructionRunner {
         UNITS.clear();
         DOCTRINE.clear();
         HOLD_BACK.clear();
+        HOLD_FIRM.clear(); // F310
         issued = 0;
         InstructionInterpreter.reset();
     }

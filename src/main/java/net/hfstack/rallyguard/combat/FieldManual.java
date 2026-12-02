@@ -631,6 +631,11 @@ public final class FieldManual {
             }
         }
         if (near == null) return;
+        if (net.hfstack.rallyguard.command.InstructionRunner.simHoldNoKite // F310 (sim only): no step back under HOLD
+                && net.hfstack.rallyguard.command.InstructionRunner.holdFirm(g.getUUID())) {
+            net.hfstack.rallyguard.debug.SimProbe.count(g, "act:holdNoKite");
+            return;
+        }
         boolean bigRule = big != null && near.getMaxHealth() >= KITE_BIG_HEALTH;
         double far = bigRule ? big[1] : KITE_FAR;
         net.minecraft.world.phys.Vec3 away = g.position().subtract(near.position()).multiply(1, 0, 1);

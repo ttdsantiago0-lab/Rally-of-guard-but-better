@@ -207,6 +207,8 @@ public final class Tactics {
     public static void step(ServerLevel level, Guard guard, DirectiveRegistry.Directive playerDirective) {
         if (KamikazeOrder.isRunning(guard)) return;
         if (net.hfstack.rallyguard.debug.sim.SimDowned.busy(guard)) return; // F234 (sim only): a carrier / screen at its task
+        // F310 (sim only, tag hold:firm): before the idle shortcut - a guard idle off its post must still walk back.
+        if (net.hfstack.rallyguard.command.InstructionRunner.simHoldFirm && holdFirm(guard, level.getGameTime())) return;
         // Idle guards (no target, nowhere to go) cost nothing: no picture, no terrain, no ladder.
         if (guard.getTarget() == null && guard.getNavigation().isDone()
                 && !net.hfstack.rallyguard.morale.Morale.state(guard).broken()) { // E3B M: a broken guard still runs home
@@ -540,6 +542,33 @@ public final class Tactics {
     private static void focusJoin(Guard guard, SquadPicture picture) {
         picture.focusCount++;
         SimProbe.count(guard, "act:focusJoin");
+    }
+
+    /**
+     * F310 (O7, simulation only, tag {@code hold:firm}; never runs in the game): a posted guard whose unit is under a
+     * HOLD instruction and stands more than 2 blocks (horizontal) from its post walks back to it, with the moveDue
+     * cadence. An archer keeps its target (it shoots on arrival); a melee guard keeps fighting only while its live
+     * target is within 4 blocks of the post, else it disengages and walks back. True = this guard's step ends here
+     * this turn, so the ladder's rung cannot overwrite the path to the post.
+     */
+    private static boolean holdFirm(Guard guard, long now) {
+        if (!net.hfstack.rallyguard.command.InstructionRunner.holdFirm(guard.getUUID())) return false;
+        BlockPos post = CommandTargeting.postOf(guard);
+        if (post == null) return false;
+        double dx = guard.getX() - (post.getX() + 0.5D), dz = guard.getZ() - (post.getZ() + 0.5D);
+        if (dx * dx + dz * dz <= 4.0D) return false;
+        LivingEntity target = guard.getTarget();
+        boolean live = target != null && target.isAlive();
+        if (!Engagement.isRanged(guard) && live) {
+            double tx = target.getX() - (post.getX() + 0.5D), tz = target.getZ() - (post.getZ() + 0.5D);
+            if (tx * tx + tz * tz <= 16.0D) return false; // fights at its post: the ladder runs as usual
+            CommandTargeting.disengage(guard);
+        }
+        if (moveDue(guard, DecisionLadder.Rung.RETURN_TO_SLOT, now)) {
+            MountDriver.moveTo(guard, post, 1.0D);
+            SimProbe.count(guard, "act:holdRepath");
+        }
+        return true;
     }
 
     private static boolean moveDue(Guard guard, DecisionLadder.Rung rung, long now) {

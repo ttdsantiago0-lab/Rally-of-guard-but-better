@@ -193,6 +193,14 @@ public final class RangedFireGoal extends Goal {
     }
 
     private boolean bowWalkHold() {
+        if (net.hfstack.rallyguard.command.InstructionRunner.simHoldFirm // F310 (sim only): under HOLD, no 10 s window
+                && net.hfstack.rallyguard.command.InstructionRunner.holdFirm(guard.getUUID())) {
+            net.minecraft.core.BlockPos post = guard.isPatrolling() ? guard.getPatrolPos() : null;
+            if (post != null) {
+                double dx = guard.getX() - (post.getX() + 0.5D), dz = guard.getZ() - (post.getZ() + 0.5D);
+                if (dx * dx + dz * dz > 4.0D) return true;
+            }
+        }
         if (simBowWalk == -1) return false; // F277: off:bowWalk
         if (simBowWalk == 2) return net.hfstack.rallyguard.debug.sim.SimExtras.ordPending(guard);
         if (simBowWalk == 1 || RallyConfig.on(RallyConfig.BOW_WALK)) return orderPathPending(guard);

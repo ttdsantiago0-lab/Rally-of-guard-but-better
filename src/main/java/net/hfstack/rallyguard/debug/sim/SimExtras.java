@@ -101,6 +101,8 @@ public final class SimExtras {
         boolean noGroupRed = s.tags().contains("off:group:red");
         net.hfstack.rallyguard.tactics.Tactics.simNoGroupRed = noGroupRed || s.tags().contains("off:group:red:target");
         net.hfstack.rallyguard.tactics.Tactics.simFocusOpen = s.tags().contains("focus:open"); // F103
+        net.hfstack.rallyguard.command.InstructionRunner.simHoldFirm = s.tags().contains("hold:firm"); // F310
+        net.hfstack.rallyguard.command.InstructionRunner.simHoldNoKite = s.tags().contains("hold:nokite"); // F310
         net.hfstack.rallyguard.tactics.Tactics.simRetreatRepath = s.tags().contains("retreat:repath") ? Boolean.TRUE : s.tags().contains("off:retreatRepath") ? Boolean.FALSE : null; // F266/F269: null = config key
         net.hfstack.rallyguard.tactics.Tactics.simRetreatDeaf = s.tags().contains("retreat:deaf"); // F266
         net.hfstack.rallyguard.tactics.Tactics.simFocusSeed = s.tags().contains("focus:seed"); // F126
@@ -1388,6 +1390,13 @@ public final class SimExtras {
     private static final long[] ORD_TICK_NS = new long[40];
     /** F235: the window measured after the order (60 s) and the 10 s mark. */
     private static final int ORD_WINDOW = 20 * 60, ORD_MARK = 20 * 10;
+    /** F310: MANTENER_LINEA measured by position only (<= 3 blocks horizontal from the last post after the order). */
+    private static boolean ordHold;
+    private static final Map<UUID, Integer> ORD_PDONE = new java.util.HashMap<>();
+    private static final Map<UUID, Integer> ORD_PDIED = new java.util.HashMap<>();
+    /** F310: [total, ranged, infantry]: living / at-post guards at the 10 s mark; guard-ticks at post / counted 5-60 s. */
+    private static final long[] ORD_POS10_N = new long[3], ORD_POS10_IN = new long[3], ORD_HOLD_N = new long[3],
+            ORD_HOLD_IN = new long[3];
 
     private static void ordReset(boolean on) {
         ordOn = on;
@@ -1406,6 +1415,13 @@ public final class SimExtras {
         ORD_DONE.clear();
         ORD_MOVED.clear();
         ORD_DIED.clear();
+        ordHold = false; // F310
+        ORD_PDONE.clear();
+        ORD_PDIED.clear();
+        java.util.Arrays.fill(ORD_POS10_N, 0L);
+        java.util.Arrays.fill(ORD_POS10_IN, 0L);
+        java.util.Arrays.fill(ORD_HOLD_N, 0L);
+        java.util.Arrays.fill(ORD_HOLD_IN, 0L);
     }
 
     /** F235: GuardPosts.post hook (no-op unless an ordResp run is measuring an order this guard got). */
@@ -1436,6 +1452,7 @@ public final class SimExtras {
         ordTick0 = ordCurTick;
         ordNeedsFree = "RETIRARSE".equals(instruction) || "MANTENER_LINEA".equals(instruction);
         ordRefuge = "RETIRARSE".equals(instruction) ? InstructionRunner.retreatPoint : null;
+        ordHold = "MANTENER_LINEA".equals(instruction); // F310
         for (LivingEntity g : guards) {
             if (!g.isAlive() || !(g instanceof Guard guard)) continue;
             ORD_GUARDS.add(g);
@@ -1497,11 +1514,65 @@ public final class SimExtras {
             }
             ordCoh = n == 0 ? -1 : Math.round(sum / n * 10) / 10.0D;
         }
+        if (ordHold) ordHoldTick(dt); // F310
         if (dt >= ORD_WINDOW) ordWrite();
+    }
+
+    /**
+     * F310 (measure only, ordResp + MANTENER_LINEA): position against the guard's last post after the order, with no
+     * progress or free-of-target condition. First tick at <= 3 blocks (ORD_PDONE), share at post among the living at
+     * 10 s, and guard-ticks at post among the living between 5 s and 60 s (or the end of the fight).
+     */
+    private static void ordHoldTick(int dt) {
+        boolean mark = dt == ORD_MARK, window = dt >= 20 * 5 && dt <= ORD_WINDOW;
+        for (LivingEntity e : ORD_GUARDS) {
+            UUID id = e.getUUID();
+            if (ORD_PDIED.containsKey(id)) continue;
+            if (!e.isAlive()) {
+                ORD_PDIED.put(id, dt);
+                continue;
+            }
+            net.minecraft.core.BlockPos post = ORD_POST.get(id);
+            boolean at = false;
+            if (post != null) {
+                double dx = e.getX() - (post.getX() + 0.5D), dz = e.getZ() - (post.getZ() + 0.5D);
+                at = dx * dx + dz * dz <= 9.0D;
+            }
+            if (at) ORD_PDONE.putIfAbsent(id, dt);
+            int fam = Boolean.TRUE.equals(ORD_RANGED.get(id)) ? 1 : 2;
+            if (mark) {
+                ORD_POS10_N[0]++;
+                ORD_POS10_N[fam]++;
+                if (at) {
+                    ORD_POS10_IN[0]++;
+                    ORD_POS10_IN[fam]++;
+                }
+            }
+            if (window) {
+                ORD_HOLD_N[0]++;
+                ORD_HOLD_N[fam]++;
+                if (at) {
+                    ORD_HOLD_IN[0]++;
+                    ORD_HOLD_IN[fam]++;
+                }
+            }
+        }
+    }
+
+    /** F310: share in/n rounded (percent with one decimal if pct, else a fraction with three), -1 when n = 0. */
+    private static double ordShare(long in, long n, boolean pct) {
+        if (n == 0) return -1;
+        return pct ? Math.round(1000.0D * in / n) / 10.0D : Math.round(1000.0D * in / n) / 1000.0D;
     }
 
     /** F235: seconds after the order by which a share q of the guards that could comply did, or -1. */
     private static double ordQuantile(Map<UUID, Integer> done, @javax.annotation.Nullable Boolean ranged, double q) {
+        return ordQuantile(done, ORD_DIED, ranged, q);
+    }
+
+    /** F310: the same with its own "died before complying" map. */
+    private static double ordQuantile(Map<UUID, Integer> done, Map<UUID, Integer> diedMap,
+                                      @javax.annotation.Nullable Boolean ranged, double q) {
         List<Integer> times = new java.util.ArrayList<>();
         int den = 0;
         for (LivingEntity e : ORD_GUARDS) {
@@ -1509,7 +1580,7 @@ public final class SimExtras {
             if (ranged != null && !ranged.equals(ORD_RANGED.get(id))) continue;
             Integer t = done.get(id);
             if (t != null) times.add(t);
-            if (t != null || !ORD_DIED.containsKey(id)) den++; // died before complying = no chance, left out
+            if (t != null || !diedMap.containsKey(id)) den++; // died before complying = no chance, left out
         }
         if (den == 0) return -1;
         java.util.Collections.sort(times);
@@ -1541,6 +1612,17 @@ public final class SimExtras {
         EXTRA.put("ordDone10", den10 == 0 ? -1 : Math.round(1000.0D * done10 / den10) / 10.0D);
         EXTRA.put("ordNoDest10", ordNoDest10);
         EXTRA.put("ordCoh", ordCoh);
+        if (ordHold) { // F310: position-only measures (R = ranged family, I = infantry; -1 = never / none)
+            EXTRA.put("ordT90P", ordQuantile(ORD_PDONE, ORD_PDIED, null, 0.9D));
+            EXTRA.put("ordT90PR", ordQuantile(ORD_PDONE, ORD_PDIED, Boolean.TRUE, 0.9D));
+            EXTRA.put("ordT90PI", ordQuantile(ORD_PDONE, ORD_PDIED, Boolean.FALSE, 0.9D));
+            String[] suf = {"", "R", "I"};
+            for (int i = 0; i < 3; i++) {
+                EXTRA.put("ordPos10" + suf[i], ordShare(ORD_POS10_IN[i], ORD_POS10_N[i], true));
+                EXTRA.put("holdIn" + suf[i], ordShare(ORD_HOLD_IN[i], ORD_HOLD_N[i], false));
+                EXTRA.put("holdInN" + suf[i], (double) ORD_HOLD_N[i]);
+            }
+        }
         if (ordTickN > 0) {
             long[] v = java.util.Arrays.copyOf(ORD_TICK_NS, ordTickN);
             java.util.Arrays.sort(v);

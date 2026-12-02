@@ -5994,6 +5994,28 @@ def gen_equivale334(seeds=30):
             sc['minutes'] = 3
     save(d); print(','.join(presets))
 
+def gen_holdfirm335(seeds=30):
+    """F310 (O7): MANTENER firme. Copias de t256-mantener_linea-b{16,100}-r4 y b100-r1 (la de 100 con 100
+    vindicadores) x brazos base (sin etiquetas) · firme (hold:firm) · firme-nokite (hold:firm, hold:nokite).
+    Un preset t335-mantener-firme, n = 30, sin mods, seed 33700 pareada."""
+    d = load()
+    scen = (('b16-r4', 't256-mantener_linea-b16-r4', {}), ('b100-r4', 't256-mantener_linea-b100-r4', {}),
+            ('b100-r1', 't256-mantener_linea-b100-r4', {'red': 100}))
+    arms = (('base', []), ('firme', ['hold:firm']), ('firme-nokite', ['hold:firm', 'hold:nokite']))
+    rows = tuple((f't335-{sn}-{arm}', base, dict(ch, **({'tags': t} if t else {})))
+                 for sn, base, ch in scen for arm, t in arms)
+    presets = _copies(d, rows, 't335-', 'F310', lambda sid: 't335-mantener-firme', seeds)
+    save(d); print(','.join(presets))
+
+def gen_retcompacta336(seeds=30):
+    """F311 (O3): RETIRARSE a 100 con la forma compacta. Copias de t197-ret-b{8,100}: hoy (tal cual) · compacta
+    (+ retreat:compact, F54). Un preset t336-retirada-compacta, n = 30, sin mods, seed 33800 pareada. Sin Java."""
+    d = load()
+    arms = (('hoy', {}), ('compacta', {'tags': ['retreat:compact']}))
+    rows = tuple((f't336-b{n}-{arm}', f't197-ret-b{n}', ch) for n in (8, 100) for arm, ch in arms)
+    presets = _copies(d, rows, 't336-', 'F311', lambda sid: 't336-retirada-compacta', seeds)
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -6002,7 +6024,8 @@ if __name__ == '__main__':
                    ('gen-dung328', gen_dung328), ('gen-cabdura329', gen_cabdura329),
                    ('gen-equivale330', gen_equivale330), ('gen-equivale331', gen_equivale331),
                    ('gen-ignis332', gen_ignis332), ('gen-equivale333', gen_equivale333),
-                   ('gen-equivale334', gen_equivale334)):
+                   ('gen-equivale334', gen_equivale334), ('gen-holdfirm335', gen_holdfirm335),
+                   ('gen-retcompacta336', gen_retcompacta336)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
