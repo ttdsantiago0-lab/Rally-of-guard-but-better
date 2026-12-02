@@ -3,7 +3,7 @@
   "ultimo_turno": "2026-12-02T10:30:00Z",
   "dia": "2026-12-02",
   "turnos_hoy": {
-    "orquestador": 4,
+    "orquestador": 5,
     "ejecutor": 4,
     "analista": 8
   },
@@ -646,7 +646,7 @@
     "F316 (2-dic, analista): retreat:compact + retreat:deaf a 100 no bajan las salidas del refugio (73 -> 74); solo las de golpe (~15 %). Leer quien re-encamina al guardia ya llegado al refugio (causa RETREAT sube)"
   ],
   "ultimo_por_rol": {
-    "orquestador": "2026-12-02T10:16:44Z",
+    "orquestador": "2026-12-02T10:39:19Z",
     "ejecutor": "2026-12-02T10:19:03Z",
     "analista": "2026-12-02T10:26:56Z"
   },
