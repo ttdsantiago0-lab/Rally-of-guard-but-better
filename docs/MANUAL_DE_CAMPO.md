@@ -1359,3 +1359,11 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   en vez de seis de cada diez; en la aldea del juego (16 Pax) se gana igual pero con menos vivos (69 % contra 87 %).
 - Los que no terminan siguen a ~50 bloques del último Pax: el problema es a quién buscan, no la puerta. No cambia
   ninguna regla.
+
+## Escudos a caballo y arcos a pie: la mezcla que vale contra todo (F319, n = 30 pareadas; solo sim)
+
+- 4 escudos montados + 4 arcos a pie igualan a la mejor composición en los dos casos: contra 32 / 48 vindicadores viven
+  como todo a pie (4,0 / 3,2 de 8) y contra 48 Pax como todo montado (6,6 frente a 6,9). Todo montado pierde contra
+  vindicadores (1,8 de 8 a 48) y todo a pie pierde contra Pax (4,2 de 8).
+- Contra Pax lo que salva es que los escudos vayan montados (viven 2,6 de 4 frente a 0,5 a pie); los arcos viven igual.
+  Composición = elección del jugador; no cambia ninguna regla.
