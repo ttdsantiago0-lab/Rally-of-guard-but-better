@@ -6255,6 +6255,32 @@ def gen_monstsuelo357(seeds=30):
         p['minutes'] = 5
     save(d); print(','.join(presets))
 
+def gen_topelod358(seeds=10):
+    """F334 (O9): ¿el freno de IA lod:ai:2:0 sube el tope sin mods? Copias de t131-tope-350 (como gen_topehoy349):
+    450 control, 450 + lod:ai:2:0, 500 + lod:ai:2:0 (maxSide:N porque el tope del sim es 400 por bando). Un preset
+    t358-tope-lod, n = 10, seed 36400 pareada, sin mods. Sin Java."""
+    d = load()
+    rows = (('t358-450-ctl', 't131-tope-350', {'blue': 450, 'tags': ['maxSide:450']}),
+            ('t358-450-lod2', 't131-tope-350', {'blue': 450, 'tags': ['maxSide:450', 'lod:ai:2:0']}),
+            ('t358-500-lod2', 't131-tope-350', {'blue': 500, 'tags': ['maxSide:500', 'lod:ai:2:0']}))
+    presets = _copies(d, rows, 't358-', 'F334', lambda sid: 't358-tope-lod', seeds)
+    save(d); print(','.join(presets))
+
+def gen_llano359(seeds=30):
+    """F335 (O7): mixto a 16. Copias exactas de t308-v12 / t308-v12-solo (gen_llano308) cambiando solo blue.count
+    8 -> 16, role mix:shield=8,archer=8 y la etiqueta guardians:minecraft:vindicator:12 -> :24. Un preset
+    t359-mixto16, n = 30, seed 36500 pareada, mods iceandfire,uranus,jupiter,alexscaves,citadel. Sin Java."""
+    d = load()
+    rows = tuple((f't359-b16-v24{solo}', f't308-v12{solo}', {'blue': 16, 'role': 'mix:shield=8,archer=8'})
+                 for solo in ('', '-solo'))
+    presets = _copies(d, rows, 't359-', 'F335', lambda sid: 't359-mixto16', seeds)
+    for sc in d['scenarios']:
+        if sc['id'].startswith('t359-'):
+            sc['tags'] = ['guardians:minecraft:vindicator:24' if t == 'guardians:minecraft:vindicator:12' else t
+                          for t in sc['tags']]
+            sc['note'] += ', rojo = 24 vindicator'
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -6274,7 +6300,8 @@ if __name__ == '__main__':
                    ('gen-pelealarga351', gen_pelealarga351), ('gen-culatazovida352', gen_culatazovida352),
                    ('gen-pelealarga2-353', gen_pelealarga2_353),
                    ('gen-monstcurva355', gen_monstcurva355), ('gen-equivalearcos356', gen_equivalearcos356),
-                   ('gen-monstsuelo357', gen_monstsuelo357)):
+                   ('gen-monstsuelo357', gen_monstsuelo357), ('gen-topelod358', gen_topelod358),
+                   ('gen-llano359', gen_llano359)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':

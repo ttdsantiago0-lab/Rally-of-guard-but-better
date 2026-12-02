@@ -7996,6 +7996,23 @@
    ],
    "seeds": 30,
    "minutes": 5
+  },
+  "t358-tope-lod": {
+   "scenarios": [
+    "t358-450-ctl",
+    "t358-450-lod2",
+    "t358-500-lod2"
+   ],
+   "seeds": 10,
+   "minutes": 3
+  },
+  "t359-mixto16": {
+   "scenarios": [
+    "t359-b16-v24",
+    "t359-b16-v24-solo"
+   ],
+   "seeds": 30,
+   "minutes": 3
   }
  },
  "checks": [
@@ -125214,6 +125231,126 @@
     "fireMode": "NORMAL",
     "mounted": false
    }
+  },
+  {
+   "id": "t358-450-ctl",
+   "terrain": "flat",
+   "distance": 40,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "force",
+    "scale",
+    "unit:10",
+    "arena:160",
+    "maxSide:450"
+   ],
+   "minutes": 3,
+   "note": "F334: copia de t131-tope-350, blue = 450, tags = ['maxSide:450']",
+   "blue": {
+    "kind": "guard",
+    "count": 450,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {}
+  },
+  {
+   "id": "t358-450-lod2",
+   "terrain": "flat",
+   "distance": 40,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "force",
+    "scale",
+    "unit:10",
+    "arena:160",
+    "maxSide:450",
+    "lod:ai:2:0"
+   ],
+   "minutes": 3,
+   "note": "F334: copia de t131-tope-350, blue = 450, tags = ['maxSide:450', 'lod:ai:2:0']",
+   "blue": {
+    "kind": "guard",
+    "count": 450,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {}
+  },
+  {
+   "id": "t358-500-lod2",
+   "terrain": "flat",
+   "distance": 40,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "force",
+    "scale",
+    "unit:10",
+    "arena:160",
+    "maxSide:500",
+    "lod:ai:2:0"
+   ],
+   "minutes": 3,
+   "note": "F334: copia de t131-tope-350, blue = 500, tags = ['maxSide:500', 'lod:ai:2:0']",
+   "blue": {
+    "kind": "guard",
+    "count": 500,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {}
+  },
+  {
+   "id": "t359-b16-v24",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "struct",
+    "guardians:minecraft:vindicator:24"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mix:shield=8,archer=8",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "minutes": 3,
+   "note": "F335: copia de t308-v12, blue = 16, role = mix:shield=8,archer=8, rojo = 24 vindicator"
+  },
+  {
+   "id": "t359-b16-v24-solo",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "struct",
+    "guardians:minecraft:vindicator:24",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mix:shield=8,archer=8",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "minutes": 3,
+   "note": "F335: copia de t308-v12-solo, blue = 16, role = mix:shield=8,archer=8, rojo = 24 vindicator"
   }
  ]
 }
