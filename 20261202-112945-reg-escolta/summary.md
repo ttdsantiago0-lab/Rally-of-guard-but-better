@@ -1,0 +1,38 @@
+# Simulación Rally - lote 20261202-112945-reg-escolta
+
+Preset `reg-escolta` · velocidad `sprint` · 66 corridas · 8 escenarios.
+
+| Escenario | n | Victoria azul | Victoria rojo | Superv. azul | Superv. rojo | Tiempo (s) | Daño azul | Daño rojo | Precisión azul | Dist. | Cohesión | Sin contacto |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| t17-escolta-zombis-linea-defender | 8 | 100 % ± 0 | 0 % ± 0 | 8.0 ± 0.0 | 0.0 ± 0.0 | 65 ± 0 | 1170 ± 6 | 0 ± 0 | 93 % ± 1 | 20.1 ± 0.3 | 7.3 ± 0.3 | 0 |
+| t17-escolta-esqueletos-linea-defender | 8 | 100 % ± 0 | 0 % ± 0 | 8.0 ± 0.0 | 0.0 ± 0.0 | 65 ± 0 | 685 ± 4 | 14 ± 2 | 86 % ± 1 | 22.1 ± 0.1 | 4.3 ± 0.2 | 0 |
+| t17-escolta-mezcla-linea-defender | 8 | 100 % ± 0 | 0 % ± 0 | 8.0 ± 0.0 | 0.0 ± 0.0 | 65 ± 0 | 837 ± 7 | 6 ± 2 | 87 % ± 1 | 19.2 ± 0.3 | 5.3 ± 0.3 | 0 |
+| t17-escolta-esqueletos-escudo-defender | 8 | 50 % ± 0 | 50 % ± 0 | 8.0 ± 0.0 | 7.0 ± 0.7 | 33 ± 5 | 118 ± 14 | 11 ± 2 | 0 % ± 0 | 11.9 ± 0.4 | 3.4 ± 0.2 | 0 |
+| t19-testudo-esqueletos-escudo-testudocarga | 8 | 100 % ± 0 | 0 % ± 0 | 8.0 ± 0.0 | 0.0 ± 0.0 | 89 ± 6 | 236 ± 14 | 55 ± 5 | 0 % ± 0 | 16.2 ± 1.3 | 11.6 ± 2.0 | 0 |
+| t19-testudo-mezcla-escudo-testudocarga | 8 | 100 % ± 0 | 0 % ± 0 | 7.9 ± 0.1 | 0.0 ± 0.0 | 166 ± 7 | 775 ± 18 | 88 ± 6 | 0 % ± 0 | 17.4 ± 1.6 | 12.9 ± 1.1 | 1 |
+| t20-amenaza-blaze-escudo-base-r6 | 8 | 100 % ± 0 | 0 % ± 0 | 8.0 ± 0.0 | 0.0 ± 0.0 | 25 ± 2 | 144 ± 0 | 11 ± 1 | 0 % ± 0 | 7.9 ± 0.3 | 4.8 ± 0.3 | 0 |
+| t20-amenaza-blaze-escudo-base-r10 | 8 | 100 % ± 0 | 0 % ± 0 | 8.0 ± 0.0 | 0.0 ± 0.0 | 32 ± 2 | 240 ± 0 | 17 ± 2 | 0 % ± 0 | 8.1 ± 0.3 | 6.5 ± 0.2 | 0 |
+
+## Espejo (control: debe dar ≈50 %)
+
+## Control de velocidad (misma semilla a velocidad normal)
+- t17-escolta-zombis-linea-defender semilla 35000: sprint → blue (8/0 vivos), normal → blue (8/0 vivos)
+
+## Jerarquía de órdenes
+- Reglas con histéresis (39↔41 %, entrada 40 %, salida 20 %): 1 activación, 0 desactivaciones -> sin alternancia ✓
+
+## Alarma anti-inflado: puntería y alcance (decisiones C1/C2, sin cambiar)
+- Alcance por rango +15 % (tope +75 %, R5 = +75 %); dispersión −12 % por rango (suelo 30 %, R5 = 40 %); maestría: cada efecto ≤ 50 % (desde rango 0)
+
+## Comprobación global: vida/daño/velocidad iguales al aparecer y al terminar en 64 de 64 corridas ✓
+
+## Causas de muerte del bando azul (causa:tipo=bajas)
+- t19-testudo-mezcla-escudo-testudocarga: enemy:explosion.player=1
+
+## Motivos de decisión (cambios registrados): ENGAGE 1130, FORMATION_HOLD 897, LOW_HEALTH_RETREAT 34, MORALE_SHAKEN 130, MORALE_WAVERING 7, NONE 181, OUT_OF_RANGE 4, RALLIED 1, REFUSE_ATTACK 5, ROUTED_FLEE 3, SEEK_ENEMY 908, STUCK 8, TOO_CLOSE 2
+
+## Qué aprendimos
+- Sin diferencias significativas con el lote anterior y ninguna improvisación candidata.
+
+## Hallazgos
+- SIN ENFRENTAMIENTO: t19-testudo-mezcla-escudo-testudocarga - 1 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)
