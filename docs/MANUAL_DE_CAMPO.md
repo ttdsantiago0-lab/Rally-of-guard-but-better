@@ -1334,6 +1334,9 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   Pero vuelven tarde: durante la pelea pasan la mayor parte del tiempo fuera de su puesto.
 - Si además se les prohíbe el paso atrás ante el cuerpo a cuerpo, llegan al puesto en 5–6 s… y mueren todos. El paso
   atrás es lo que los saca del puesto y lo que los mantiene vivos. No cambia ninguna regla.
+- Segundo lote con otra semilla (F314): se repite que ganan siempre y ~25–30 s antes; el aumento de vivos a 100
+  guardias no se repite con claridad (+2 pp, dentro del ruido). Es una ventaja de tiempo, no de bajas; activarlo en el
+  juego lo decide David.
 
 ## Aldea contra 32 pistoleros: con 10 basta para casi todo, lo que falta es sacarlos de las casas (F312, n = 30 por tamaño; solo sim)
 
