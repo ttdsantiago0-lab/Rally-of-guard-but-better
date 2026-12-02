@@ -178,6 +178,8 @@ public final class GunAmmo {
     static final class Rationed extends Goal {
         private final Guard guard;
         private final Goal inner;
+        /** F326: game time of this guard's last butt stroke (simulation tag gun:butt only). */
+        long lastButt = Long.MIN_VALUE / 2;
 
         Rationed(Guard guard, Goal inner) {
             this.guard = guard;
@@ -221,6 +223,8 @@ public final class GunAmmo {
 
         @Override
         public void tick() {
+            // F326 (simulation only, tag gun:butt): a gunner with the target in reach clubs it instead of shooting this tick
+            if (ScorchedGunsCompat.simButt && ScorchedGunsCompat.tryButt(guard, this)) return;
             int before = magazine(guard.getMainHandItem());
             inner.tick();
             chargeReload(guard, before);

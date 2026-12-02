@@ -1227,7 +1227,9 @@ public final class SimRunner {
             case "spear" -> new ItemStack(Items.TRIDENT);
             case "fist" -> ItemStack.EMPTY;
             case "gunner" -> {
-                String id = RallyConfig.get(RallyConfig.SIM_GUN_ITEM::get, "");
+                // F326: tag gunItem:<id> (e.g. gunItem:scguns:callwell) overrides the config for this scenario
+                String tagged = scenario == null ? "" : scenario.tag("gunItem");
+                String id = !tagged.isEmpty() ? tagged : RallyConfig.get(RallyConfig.SIM_GUN_ITEM::get, "");
                 Item gun = id.isEmpty() ? Items.AIR : BuiltInRegistries.ITEM.get(ResourceLocation.tryParse(id));
                 if (gun == Items.AIR) {
                     if (!NOTES.contains(NO_GUN)) NOTES.add(NO_GUN);
@@ -2069,6 +2071,7 @@ public final class SimRunner {
         net.hfstack.rallyguard.tactics.Tactics.simRetreatRepath = null; // F269
         net.hfstack.rallyguard.command.InstructionRunner.simHoldFirm = false; // F310: never leaks into play
         net.hfstack.rallyguard.command.InstructionRunner.simHoldNoKite = false; // F310
+        net.hfstack.rallyguard.compat.ScorchedGunsCompat.simButt = false; // F326: never leaks into play
         net.hfstack.rallyguard.combat.MeleeWindows.simSpread = false; // F206
         net.hfstack.rallyguard.tactics.Tactics.simNoGroup = false; // F79: never leaks into play
         net.hfstack.rallyguard.tactics.Tactics.simNoGroupRed = false; // F85

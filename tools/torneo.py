@@ -6147,6 +6147,49 @@ def gen_retcomp2_348(seeds=30):
     presets.update(_copies(d, rows, 't348b-', 'F323', lambda sid: 't348b-o3-compacta', seeds))
     save(d); print(','.join(presets))
 
+def gen_topehoy349(seeds=10):
+    """F325 (O9): tope sin mods con los defectos de hoy. Copias exactas de t131-tope-350 a 350 / 400 / 450 por bando
+    (mirror: el rojo copia al azul); 450 lleva maxSide:450 (el tope del sim es 400 por bando). Un preset
+    t349-tope-hoy, n = 10, seed 35600 pareada, sin mods. Sin Java."""
+    d = load()
+    rows = (('t349-tope-350', 't131-tope-350', {}), ('t349-tope-400', 't131-tope-350', {'blue': 400}),
+            ('t349-tope-450', 't131-tope-350', {'blue': 450, 'tags': ['maxSide:450']}))
+    presets = _copies(d, rows, 't349-', 'F325', lambda sid: 't349-tope-hoy', seeds)
+    save(d); print(','.join(presets))
+
+def gen_culatazo350(seeds=30):
+    """F326: culatazo propio de Rally (gun:butt, Java solo-sim). 8 pistoleros (rol gunner con gunItem:scguns:callwell:
+    en CI simulation.gunItem está vacío y el rol caería a ballesta) contra 16 / 24 vindicadores a 24 bloques, llano,
+    off:morale; base vs gun:butt. Un preset t350-culatazo, n = 30, seed 35700 pareada, mods=bestiario (trae
+    Scorched Guns)."""
+    d = load(); new = []; ids = []
+    for n in (16, 24):
+        for arm in ('base', 'butt'):
+            sid = f't350-v{n}-{arm}'
+            tags = ['torneo', 'threat:vindicator', 'off:morale', 'measuredist', 'gunItem:scguns:callwell']
+            if arm == 'butt':
+                tags.append('gun:butt')
+            new.append({'id': sid, 'terrain': 'flat', 'distance': 24, 'position': 'front', 'minutes': 3, 'tags': tags,
+                        'note': f'F326: 8 pistoleros (callwell) contra {n} vindicadores, {arm}',
+                        'blue': {'kind': 'guard', 'count': 8, 'role': 'gunner', 'rank': 1},
+                        'red': {'kind': 'vindicator', 'count': n, 'role': 'native', 'rank': 0, 'formation': 'LINE',
+                                'fireMode': 'NORMAL', 'mounted': False}})
+            ids.append(sid)
+    presets = {'t350-culatazo': {'scenarios': ids, 'seeds': seeds, 'minutes': 3}}
+    replace_round(d, 't350-', new, presets)
+    save(d); print(','.join(presets))
+
+def gen_pelealarga351(seeds=8):
+    """F327 (O7): pelea pareja larga. Copias de t182-gv8-rally (mirror, off:morale, probe:hp, norally:red, rango 1)
+    con rol mixed: 16 v 16 y 100 v 100, distancia 20 y 48, 4 min. Un preset t351-pelea-larga, n = 8, seed 35800
+    pareada, sin mods. Sin Java."""
+    d = load()
+    rows = tuple((f't351-b{n}-d{dist}', 't182-gv8-rally', {'blue': n, 'red': n, 'role': 'mixed', 'distance': dist,
+                                                           'minutes': 4})
+                 for n in (16, 100) for dist in (20, 48))
+    presets = _copies(d, rows, 't351-', 'F327', lambda sid: 't351-pelea-larga', seeds)
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -6161,7 +6204,9 @@ if __name__ == '__main__':
                    ('gen-aldealejos340', gen_aldealejos340), ('gen-retsorda341', gen_retsorda341),
                    ('gen-cabkite342', gen_cabkite342), ('gen-aldealejos343', gen_aldealejos343),
                    ('gen-cabreves344', gen_cabreves344), ('gen-escmont345', gen_escmont345),
-                   ('gen-holdfirm2-347', gen_holdfirm2_347), ('gen-retcomp2-348', gen_retcomp2_348)):
+                   ('gen-holdfirm2-347', gen_holdfirm2_347), ('gen-retcomp2-348', gen_retcomp2_348),
+                   ('gen-topehoy349', gen_topehoy349), ('gen-culatazo350', gen_culatazo350),
+                   ('gen-pelealarga351', gen_pelealarga351)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':

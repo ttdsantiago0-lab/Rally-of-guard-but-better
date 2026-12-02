@@ -7918,6 +7918,35 @@
    ],
    "seeds": 30,
    "minutes": 2
+  },
+  "t349-tope-hoy": {
+   "scenarios": [
+    "t349-tope-350",
+    "t349-tope-400",
+    "t349-tope-450"
+   ],
+   "seeds": 10,
+   "minutes": 3
+  },
+  "t350-culatazo": {
+   "scenarios": [
+    "t350-v16-base",
+    "t350-v16-butt",
+    "t350-v24-base",
+    "t350-v24-butt"
+   ],
+   "seeds": 30,
+   "minutes": 3
+  },
+  "t351-pelea-larga": {
+   "scenarios": [
+    "t351-b16-d20",
+    "t351-b16-d48",
+    "t351-b100-d20",
+    "t351-b100-d48"
+   ],
+   "seeds": 8,
+   "minutes": 4
   }
  },
  "checks": [
@@ -124310,6 +124339,287 @@
     "fireMode": "NORMAL",
     "mounted": false
    }
+  },
+  {
+   "id": "t349-tope-350",
+   "terrain": "flat",
+   "distance": 40,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "force",
+    "scale",
+    "unit:10",
+    "arena:160"
+   ],
+   "minutes": 3,
+   "note": "F325: copia de t131-tope-350 (control)",
+   "blue": {
+    "kind": "guard",
+    "count": 350,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {}
+  },
+  {
+   "id": "t349-tope-400",
+   "terrain": "flat",
+   "distance": 40,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "force",
+    "scale",
+    "unit:10",
+    "arena:160"
+   ],
+   "minutes": 3,
+   "note": "F325: copia de t131-tope-350, blue = 400",
+   "blue": {
+    "kind": "guard",
+    "count": 400,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {}
+  },
+  {
+   "id": "t349-tope-450",
+   "terrain": "flat",
+   "distance": 40,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "force",
+    "scale",
+    "unit:10",
+    "arena:160",
+    "maxSide:450"
+   ],
+   "minutes": 3,
+   "note": "F325: copia de t131-tope-350, blue = 450, tags = ['maxSide:450']",
+   "blue": {
+    "kind": "guard",
+    "count": 450,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {}
+  },
+  {
+   "id": "t350-v16-base",
+   "terrain": "flat",
+   "distance": 24,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "off:morale",
+    "measuredist",
+    "gunItem:scguns:callwell"
+   ],
+   "note": "F326: 8 pistoleros (callwell) contra 16 vindicadores, base",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "gunner",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 16,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t350-v16-butt",
+   "terrain": "flat",
+   "distance": 24,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "off:morale",
+    "measuredist",
+    "gunItem:scguns:callwell",
+    "gun:butt"
+   ],
+   "note": "F326: 8 pistoleros (callwell) contra 16 vindicadores, butt",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "gunner",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 16,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t350-v24-base",
+   "terrain": "flat",
+   "distance": 24,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "off:morale",
+    "measuredist",
+    "gunItem:scguns:callwell"
+   ],
+   "note": "F326: 8 pistoleros (callwell) contra 24 vindicadores, base",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "gunner",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 24,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t350-v24-butt",
+   "terrain": "flat",
+   "distance": 24,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "off:morale",
+    "measuredist",
+    "gunItem:scguns:callwell",
+    "gun:butt"
+   ],
+   "note": "F326: 8 pistoleros (callwell) contra 24 vindicadores, butt",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "gunner",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 24,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t351-b16-d20",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "norally:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 16
+   },
+   "minutes": 4,
+   "note": "F327: copia de t182-gv8-rally, blue = 16, red = 16, role = mixed, distance = 20, minutes = 4"
+  },
+  {
+   "id": "t351-b16-d48",
+   "terrain": "flat",
+   "distance": 48,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "norally:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 16
+   },
+   "minutes": 4,
+   "note": "F327: copia de t182-gv8-rally, blue = 16, red = 16, role = mixed, distance = 48, minutes = 4"
+  },
+  {
+   "id": "t351-b100-d20",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "norally:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 100,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 100
+   },
+   "minutes": 4,
+   "note": "F327: copia de t182-gv8-rally, blue = 100, red = 100, role = mixed, distance = 20, minutes = 4"
+  },
+  {
+   "id": "t351-b100-d48",
+   "terrain": "flat",
+   "distance": 48,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "norally:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 100,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 100
+   },
+   "minutes": 4,
+   "note": "F327: copia de t182-gv8-rally, blue = 100, red = 100, role = mixed, distance = 48, minutes = 4"
   }
  ]
 }

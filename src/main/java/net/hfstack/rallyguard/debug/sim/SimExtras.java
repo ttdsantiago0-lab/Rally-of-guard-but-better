@@ -103,6 +103,7 @@ public final class SimExtras {
         net.hfstack.rallyguard.tactics.Tactics.simFocusOpen = s.tags().contains("focus:open"); // F103
         net.hfstack.rallyguard.command.InstructionRunner.simHoldFirm = s.tags().contains("hold:firm"); // F310
         net.hfstack.rallyguard.command.InstructionRunner.simHoldNoKite = s.tags().contains("hold:nokite"); // F310
+        net.hfstack.rallyguard.compat.ScorchedGunsCompat.simButt = s.tags().contains("gun:butt"); // F326 (sim only)
         net.hfstack.rallyguard.tactics.Tactics.simRetreatRepath = s.tags().contains("retreat:repath") ? Boolean.TRUE : s.tags().contains("off:retreatRepath") ? Boolean.FALSE : null; // F266/F269: null = config key
         net.hfstack.rallyguard.tactics.Tactics.simRetreatDeaf = s.tags().contains("retreat:deaf"); // F266
         net.hfstack.rallyguard.tactics.Tactics.simFocusSeed = s.tags().contains("focus:seed"); // F126

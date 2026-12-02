@@ -98,6 +98,69 @@ public final class ScorchedGunsCompat {
         if (!guard.getPersistentData().contains("scguns:GunnerChecked")) guard.getPersistentData().putBoolean("scguns:GunnerChecked", true);
     }
 
+    /**
+     * F326 (2026-12-02, SIMULATION ONLY, tag {@code gun:butt}; set by SimExtras.begin, cleared by SimRunner.finishBatch):
+     * Rally's own butt stroke. F324 found Scorched Guns' melee (key V) only runs through a ServerPlayer, but every gun
+     * carries {@code Gun$General.getMeleeDamage()/getMeleeReach()} (javap on ScorchedGuns-1.5.jar:
+     * {@code GunItem.getModifiedGun(ItemStack)} -> {@code Gun.getGeneral()}). Never on outside the simulation.
+     */
+    public static boolean simButt;
+    private static final int BUTT_COOLDOWN = 20;
+    private static final double BUTT_DEFAULT_REACH = 2.5D;
+    private static java.lang.reflect.Method mGetModifiedGun, mGetGeneral, mMeleeDamage, mMeleeReach;
+    private static boolean buttBroken;
+
+    /** float[]{damage, reach} of the gun in hand, or null (not a gun / reflection failed: logged once, never retried). */
+    private static float[] meleeStats(ItemStack stack) {
+        if (buttBroken || !isGun(stack)) return null;
+        try {
+            if (mGetModifiedGun == null) {
+                mGetModifiedGun = gunItemClass.getMethod("getModifiedGun", ItemStack.class);
+                Class<?> gun = Class.forName("top.ribs.scguns.common.Gun");
+                mGetGeneral = gun.getMethod("getGeneral");
+                Class<?> general = Class.forName("top.ribs.scguns.common.Gun$General");
+                mMeleeDamage = general.getMethod("getMeleeDamage");
+                mMeleeReach = general.getMethod("getMeleeReach");
+            }
+            Object general = mGetGeneral.invoke(mGetModifiedGun.invoke(stack.getItem(), stack));
+            return new float[]{(Float) mMeleeDamage.invoke(general), (Float) mMeleeReach.invoke(general)};
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError e) {
+            buttBroken = true;
+            LOGGER.warn("[rallyguard] gun:butt could not read the gun's melee stats ({})", e.toString());
+            return null;
+        }
+    }
+
+    /**
+     * One butt stroke if an owned guard holding a gun has a live target within the gun's melee reach (2.5 when it has
+     * none), is off its 20-tick cooldown and the target is not in i-frames. Uses the current target only (never changes
+     * it, so the combat gate is untouched). True = it struck (the gun goal skips this tick).
+     */
+    static boolean tryButt(Guard guard, GunAmmo.Rationed goal) {
+        if (guard.getOwnerId() == null) return false;
+        net.minecraft.world.entity.LivingEntity target = guard.getTarget();
+        if (target == null || !target.isAlive() || target.hurtTime > 0) return false;
+        long now = guard.level().getGameTime();
+        if (now - goal.lastButt < BUTT_COOLDOWN) return false;
+        float[] stats = meleeStats(guard.getMainHandItem());
+        if (stats == null || stats[0] <= 0) return false;
+        double reach = stats[1] > 0 ? stats[1] : BUTT_DEFAULT_REACH;
+        if (guard.distanceTo(target) > reach) return false;
+        goal.lastButt = now;
+        guard.getLookControl().setLookAt(target, 30.0F, 30.0F);
+        guard.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+        float before = target.getHealth();
+        target.hurt(guard.damageSources().mobAttack(guard), stats[0]);
+        float dealt = Math.max(0.0F, before - target.getHealth());
+        net.hfstack.rallyguard.debug.SimProbe.count(guard, "act:gunButt");
+        if (net.hfstack.rallyguard.debug.sim.SimExtras.running()) {
+            double cur = net.hfstack.rallyguard.debug.sim.SimExtras.get("gunButtDmg");
+            net.hfstack.rallyguard.debug.sim.SimExtras.put("gunButtDmg", Math.round((Math.max(0.0D, cur) + dealt) * 10) / 10.0D);
+            net.hfstack.rallyguard.debug.sim.SimExtras.put("gunButtMeleeDmg", stats[0]); // the meleeDamage read from the gun
+        }
+        return true;
+    }
+
     /** A guard hit by a bullet: the adaptive stand-off moves it further out (FieldManual). */
     @SubscribeEvent
     public void onBulletHit(net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post event) {
