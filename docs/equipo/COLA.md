@@ -92,7 +92,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F318]] | O2 | NO |
 | [[F319]] | O4 | SIRVE EN LOS DOS |
 | [[F321]] | O4 | UNIVERSAL HASTA EL TECHO |
-| [[F323]] | O3 | confirmado |
+| [[F323]] | O3 | CONFIRMA Y NO ESTORBA |
 
 ## Objetivos
 

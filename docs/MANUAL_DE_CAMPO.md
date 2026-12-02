@@ -1319,6 +1319,9 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   que con la columna. Y un refugio sin puerta no salva a nadie si el enemigo es igual de numeroso (casi todos mueren
   con las dos formas). No cambia ninguna regla; qué forma debe tomar una retirada grande al llegar es una decisión
   pendiente.
+- Segundo lote con otra semilla (F323): se repite (llegan el 98 % con 100 frente al 68 %, ~1,7 guardias más vivos). Y
+  en la retirada pequeña a la casa con puerta (8 contra 80 vindicadores) la forma compacta no cuesta nada: los mismos
+  vivos (5,5 de 8) y los mismos dentro. Sigue sin cambiar ninguna regla: es candidata, lo decide David.
 
 ## Quedarse en el refugio: no es que se giren contra quien les pega (F316, n = 30 pareadas; solo sim)
 

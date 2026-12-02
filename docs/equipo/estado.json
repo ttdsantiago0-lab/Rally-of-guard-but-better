@@ -659,7 +659,8 @@
     "F306 (1-dic, analista Opus): COORDINACION A 8 NO PAGA: espejo cuerpo a cuerpo 8 contra 8, completo - individual Ē +0,9 ± 0,8 pp (gana 55 %), frente a +25 pp a 32 y 64 (factor 1,13x / 1,16x). A 8 el individual apenas golpea en i-frames (iframeHits ~1 vs 55-78 a 64): el reparto de golpes no tiene que corregir. Meta 'paga desde 8' (indicacion 16) abierta: que capa de grupo podria rendir a 8",
     "F316 (2-dic, analista): retreat:compact + retreat:deaf a 100 no bajan las salidas del refugio (73 -> 74); solo las de golpe (~15 %). Leer quien re-encamina al guardia ya llegado al refugio (causa RETREAT sube)",
     "2-dic t5 (Opus, regla 8): llegar al puesto de MANTENER en 10 s falla dos veces (F310 holdIn 0,39/0,29; F314 0,07-0,38, ordT90P mediana 36-49 s, meta 'bueno' p90 <= 3 s): leer por que el re-encaminado de hold:firm tarda (velocidad, correa, pathfinding) antes de otra ficha de ordenes",
-    "2-dic t7 (Opus, regla 8): limpiar casas falla dos veces en O2 (F315 SOLO A 8, F318 NO: door:far estorba, 13/15 agotadas a >= 45 bloques del blanco): leer por que los guardias no llegan al ultimo Pax antes de otra ficha de aldea"
+    "2-dic t7 (Opus, regla 8): limpiar casas falla dos veces en O2 (F315 SOLO A 8, F318 NO: door:far estorba, 13/15 agotadas a >= 45 bloques del blanco): leer por que los guardias no llegan al ultimo Pax antes de otra ficha de aldea",
+    "F323 CONFIRMA Y NO ESTORBA (2-dic, analista Opus): retreat:compact candidato a defecto con dos semillas (llegada a 100 +0,29, n=60, 72 EE; casa O3 vivos -0,3 EE, refugeBlueIn +0,9 EE). Para Fable/David: (1) si la retirada grande toma forma compacta en el juego (cambia lo que se ve = David); (2) por que a 100 ~4 de cada 5 vuelven a salir del refugio con causa RETREAT (F311/F316/F323), antes de pasarla a defecto"
   ],
   "ultimo_por_rol": {
     "orquestador": "2026-12-02T12:30:09Z",
