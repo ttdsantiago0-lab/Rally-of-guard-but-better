@@ -1389,3 +1389,8 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   100 % y vuelven todos (6 escudos: 5,9 de 6). Lo único que compra cada escudo más es tiempo: 91 / 75 / 67 / 61 s.
 - Con 3 aún no se ha visto el límite. Comparado con Tremorzilla (10 escudos) e Ignis (6 arcos), Monstrosity es el jefe
   más barato. Composición = elección del jugador; no cambia ninguna regla.
+
+## Ronda 349 (F325): el tope sin mods sube a 400 por bando (2026-12-02; `tools/torneo-data/t349/`)
+
+- Con los defectos de hoy, 400 v 400 sin mods cumple en 20/20 (p99 43,7 ms, 0,29 % de ticks lentos); 450 v 450 ya no
+  (p99 52,1, 6/20). Rally sigue en ≈ 6 % del tick. Sin jugador cerca; peleas cortadas por `stuck` a ≈ 110 s.

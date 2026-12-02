@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (41)
+## Vivas (40)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -66,15 +66,13 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F302]] |  | cerrado | 2026-12-01 | Guardias contra guardias: ¿cuántos guardias vale la coordinación a 32? |
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
-| [[F325]] | O9 | lanzada | 2026-12-02 | Escala: tope vigente sin mods con los defectos de hoy (350 / 400 / 450 por bando) |
 | [[F332]] | O5 | pendiente | 2026-12-02 | Jefes: el suelo contra Monstrosity (1 y 2 escudos netherita+) |
 | [[F333]] |  | pendiente | 2026-12-02 | Regresión tras 2 commits de Java que tocan `ScorchedGunsCompat` (sin Java, sin generador) |
 
-## Cerradas recientes (20 de 303; todas en las notas de objetivo)
+## Cerradas recientes (20 de 304; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F310]] | responsividad | PARCIAL |
 | [[F311]] | O3 | ERA LA FORMA |
 | [[F312]] | O2 | MÁS DE 12 |
 | [[F313]] | O4 | NEUTRO — y peor: montar CUESTA contra vindicadores |
@@ -88,6 +86,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F322]] | O7 | CONFIRMA |
 | [[F323]] | O3 | CONFIRMA Y NO ESTORBA |
 | [[F324]] |  | Veredicto: EXIGE JUGADOR |
+| [[F325]] | O9 | SUBE: tope sin mods ≥ 400 por bando (400 cumple 20/20; 450 no, 6/20); Rally ≈ 6 % del tick. |
 | [[F326]] |  | CAPACIDAD FALTA |
 | [[F327]] | O7 | (en [[Turnos 2026-12-02]]) 1. Veredictos F326 y F327 leídos; sin intentos ni estancados nuevos; sin issue. |
 | [[F328]] |  | CAUSA = el goal no corre |
