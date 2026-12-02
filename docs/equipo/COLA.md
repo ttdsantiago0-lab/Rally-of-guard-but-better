@@ -67,8 +67,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F321]] | O4 | lanzada | 2026-12-02 | Escudos montados + arcos a pie: ¿aguanta el techo de Pax y repite contra vindicadores? |
-| [[F322]] | O7 | pendiente | 2026-12-02 | MANTENER firme, 2.º lote: ¿la propina de `hold:firm` se repite? |
-| [[F323]] | O3 | pendiente | 2026-12-02 | RETIRARSE compacta, 2.º lote + no estorba a O3 |
+| [[F322]] | O7 | lanzada | 2026-12-02 | MANTENER firme, 2.º lote: ¿la propina de `hold:firm` se repite? |
+| [[F323]] | O3 | lanzada | 2026-12-02 | RETIRARSE compacta, 2.º lote + no estorba a O3 |
 
 ## Cerradas recientes (20 de 293; todas en las notas de objetivo)
 
