@@ -3,7 +3,7 @@
   "ultimo_turno": "2026-12-02T14:00:00Z",
   "dia": "2026-12-02",
   "turnos_hoy": {
-    "orquestador": 13,
+    "orquestador": 14,
     "ejecutor": 13,
     "analista": 22
   },
@@ -673,7 +673,7 @@
     "F323 CONFIRMA Y NO ESTORBA (2-dic, analista Opus): retreat:compact candidato a defecto con dos semillas (llegada a 100 +0,29, n=60, 72 EE; casa O3 vivos -0,3 EE, refugeBlueIn +0,9 EE). Para Fable/David: (1) si la retirada grande toma forma compacta en el juego (cambia lo que se ve = David); (2) por que a 100 ~4 de cada 5 vuelven a salir del refugio con causa RETREAT (F311/F316/F323), antes de pasarla a defecto"
   ],
   "ultimo_por_rol": {
-    "orquestador": "2026-12-02T13:37:56Z",
+    "orquestador": "2026-12-02T14:00:49Z",
     "ejecutor": "2026-12-02T13:40:27Z",
     "analista": "2026-12-02T13:47:54Z"
   },
