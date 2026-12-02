@@ -6213,6 +6213,37 @@ def gen_pelealarga2_353(seeds=8):
             sc['note'] += ', rojo con Rally (sin norally:red)'
     save(d); print(','.join(presets))
 
+def gen_monstcurva355(seeds=30):
+    """F330 (O5): ¿cuántos escudos netherita+ bastan contra Monstrosity? Copias exactas de t251-monst8-sync (16 -> 8
+    escudos, melee:sync, netherite+, off:morale) cambiando solo blue = 3/4/6/8. Un preset t355-monst-curva, n = 30,
+    minutes 5 (como la base), mods=bestiario, seed 36000 pareada. Sin Java."""
+    d = load()
+    rows = tuple((f't355-monst-b{n}', 't251-monst8-sync', {'blue': n}) for n in (3, 4, 6, 8))
+    presets = _copies(d, rows, 't355-', 'F330', lambda sid: 't355-monst-curva', seeds)
+    for p in presets.values():
+        p['minutes'] = 5
+    save(d); print(','.join(presets))
+
+def gen_equivalearcos356(seeds=30):
+    """F331 (O7): ¿cuántos arqueros vale la coordinación a 32? Copia de gen_equivale327 (base t169-gvg-espejo-8 +
+    off:lowRetreat + melee:sync) cambiando solo role = archer en los dos bandos (como gen_dueloarcos245); M =
+    32/36/40. Réplica con semillas nuevas de las filas t330-a-* de F305. Un preset t356-equivale-arcos, n = 30,
+    minutes 3, sin mods, seed 36100 pareada. Sin Java."""
+    d = load()
+    base, nr = 't169-gvg-espejo-8', ['off:lowRetreat', 'melee:sync']
+    arc = {'role': 'archer', 'redSpec': {'role': 'archer'}}
+    rows = tuple((f't356-c32-s{m}', base, dict({'tags': nr + ['off:group:red'], 'blue': 32, 'red': m}, **arc))
+                 for m in (32, 36, 40))
+    rows += tuple((f't356-s{m}-c32', base, dict({'tags': nr + ['off:group'], 'blue': m, 'red': 32}, **arc))
+                  for m in (32, 36, 40))
+    presets = _copies(d, rows, 't356-', 'F331', lambda sid: 't356-equivale-arcos', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    for sc in d['scenarios']:
+        if sc['id'].startswith('t356-'):
+            sc['minutes'] = 3
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -6230,7 +6261,8 @@ if __name__ == '__main__':
                    ('gen-holdfirm2-347', gen_holdfirm2_347), ('gen-retcomp2-348', gen_retcomp2_348),
                    ('gen-topehoy349', gen_topehoy349), ('gen-culatazo350', gen_culatazo350),
                    ('gen-pelealarga351', gen_pelealarga351), ('gen-culatazovida352', gen_culatazovida352),
-                   ('gen-pelealarga2-353', gen_pelealarga2_353)):
+                   ('gen-pelealarga2-353', gen_pelealarga2_353),
+                   ('gen-monstcurva355', gen_monstcurva355), ('gen-equivalearcos356', gen_equivalearcos356)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
