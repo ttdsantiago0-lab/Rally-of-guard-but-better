@@ -7947,6 +7947,24 @@
    ],
    "seeds": 8,
    "minutes": 4
+  },
+  "t352-culatazo-vida": {
+   "scenarios": [
+    "t352-v16-base",
+    "t352-v16-butt"
+   ],
+   "seeds": 5,
+   "minutes": 3
+  },
+  "t353-pelea-larga2": {
+   "scenarios": [
+    "t353-rr16",
+    "t353-rr100",
+    "t353-gv2-16",
+    "t353-gv2-100"
+   ],
+   "seeds": 8,
+   "minutes": 4
   }
  },
  "checks": [
@@ -124620,6 +124638,157 @@
    },
    "minutes": 4,
    "note": "F327: copia de t182-gv8-rally, blue = 100, red = 100, role = mixed, distance = 48, minutes = 4"
+  },
+  {
+   "id": "t352-v16-base",
+   "terrain": "flat",
+   "distance": 24,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "off:morale",
+    "measuredist",
+    "gunItem:scguns:callwell"
+   ],
+   "note": "F328: copia de t350-v16-base (control)",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "gunner",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 16,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t352-v16-butt",
+   "terrain": "flat",
+   "distance": 24,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "off:morale",
+    "measuredist",
+    "gunItem:scguns:callwell",
+    "gun:butt"
+   ],
+   "note": "F328: copia de t350-v16-butt (control)",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "gunner",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 16,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t353-rr16",
+   "terrain": "flat",
+   "distance": 48,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 16
+   },
+   "minutes": 4,
+   "note": "F329: copia de t351-b16-d48 (control), rojo con Rally (sin norally:red)"
+  },
+  {
+   "id": "t353-rr100",
+   "terrain": "flat",
+   "distance": 48,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 100,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 100
+   },
+   "minutes": 4,
+   "note": "F329: copia de t351-b100-d48 (control), rojo con Rally (sin norally:red)"
+  },
+  {
+   "id": "t353-gv2-16",
+   "terrain": "flat",
+   "distance": 48,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "norally:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 32
+   },
+   "minutes": 4,
+   "note": "F329: copia de t351-b16-d48, red = 32"
+  },
+  {
+   "id": "t353-gv2-100",
+   "terrain": "flat",
+   "distance": 48,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "norally:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 100,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 200
+   },
+   "minutes": 4,
+   "note": "F329: copia de t351-b100-d48, red = 200"
   }
  ]
 }

@@ -104,6 +104,7 @@ public final class SimExtras {
         net.hfstack.rallyguard.command.InstructionRunner.simHoldFirm = s.tags().contains("hold:firm"); // F310
         net.hfstack.rallyguard.command.InstructionRunner.simHoldNoKite = s.tags().contains("hold:nokite"); // F310
         net.hfstack.rallyguard.compat.ScorchedGunsCompat.simButt = s.tags().contains("gun:butt"); // F326 (sim only)
+        buttTagged = s.tags().contains("gun:butt"); // F328
         net.hfstack.rallyguard.tactics.Tactics.simRetreatRepath = s.tags().contains("retreat:repath") ? Boolean.TRUE : s.tags().contains("off:retreatRepath") ? Boolean.FALSE : null; // F266/F269: null = config key
         net.hfstack.rallyguard.tactics.Tactics.simRetreatDeaf = s.tags().contains("retreat:deaf"); // F266
         net.hfstack.rallyguard.tactics.Tactics.simFocusSeed = s.tags().contains("focus:seed"); // F126
@@ -905,6 +906,8 @@ public final class SimExtras {
     }
 
     /** Named SimProbe counters copied for blue (E3B R1 and later blocks). */
+    /** F328: the running scenario carries gun:butt (to report butt:flagOff if the switch is off at the end). */
+    private static boolean buttTagged;
     private static final String[] COUNTERS = {"terrainReads", "coreDecisions", "outnumberedRetreats", "rungChanges",
             "rallies", "pursuitDeaths", "morale_ROTO", "morale_DESTROZADO", "morale_VACILANTE",
             "fills", "reconSightings", "ambushSprung", "ambushDiscovered", "lanePassed", "laneTimedOut", "delaySteps", "pursuitLimited",
@@ -2086,7 +2089,9 @@ public final class SimExtras {
         if (clearance >= 0.0D) EXTRA.put("clearance", clearance);
         // torneo 2026-11-04: "act:" = what the guards actually DID (shots by arc, shots not taken and why, shield
         // blocks), so a winning run can be described by its behaviour and not only by the response's label.
-        for (String pre : new String[]{"linkSkipped:", "linkStep:", "death:", "act:", "kit:", "uo:"}) { // E3-COORD M2
+        if (buttTagged && !net.hfstack.rallyguard.compat.ScorchedGunsCompat.simButt) EXTRA.put("butt:flagOff", 1.0D); // F328
+        buttTagged = false;
+        for (String pre : new String[]{"linkSkipped:", "linkStep:", "death:", "act:", "kit:", "uo:", "butt:"}) { // E3-COORD M2, F328
             for (Map.Entry<String, Long> e : net.hfstack.rallyguard.debug.SimProbe.countedWithPrefix(pre, 0).entrySet()) {
                 EXTRA.put(e.getKey(), (double) e.getValue());
             }

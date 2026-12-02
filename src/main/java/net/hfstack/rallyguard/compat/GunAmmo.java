@@ -193,12 +193,20 @@ public final class GunAmmo {
 
         @Override
         public boolean canUse() {
-            return inner.canUse() && canFight(guard);
+            return buttProbe(inner.canUse() && canFight(guard));
         }
 
         @Override
         public boolean canContinueToUse() {
-            return inner.canContinueToUse() && canFight(guard);
+            return buttProbe(inner.canContinueToUse() && canFight(guard));
+        }
+
+        /** F328 (sim only, tag gun:butt): the goal says no while the target is within butt reach. */
+        private boolean buttProbe(boolean ok) {
+            if (!ok && ScorchedGunsCompat.simButt && ScorchedGunsCompat.buttNear(guard)) {
+                net.hfstack.rallyguard.debug.SimProbe.count(guard, "butt:canUseNear");
+            }
+            return ok;
         }
 
         @Override
@@ -224,6 +232,9 @@ public final class GunAmmo {
         @Override
         public void tick() {
             // F326 (simulation only, tag gun:butt): a gunner with the target in reach clubs it instead of shooting this tick
+            if (ScorchedGunsCompat.simButt && ScorchedGunsCompat.buttNear(guard)) {
+                net.hfstack.rallyguard.debug.SimProbe.count(guard, "butt:near"); // F328: counted whether tryButt strikes or not
+            }
             if (ScorchedGunsCompat.simButt && ScorchedGunsCompat.tryButt(guard, this)) return;
             int before = magazine(guard.getMainHandItem());
             inner.tick();

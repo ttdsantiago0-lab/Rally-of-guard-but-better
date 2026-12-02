@@ -137,15 +137,18 @@ public final class ScorchedGunsCompat {
      * it, so the combat gate is untouched). True = it struck (the gun goal skips this tick).
      */
     static boolean tryButt(Guard guard, GunAmmo.Rationed goal) {
-        if (guard.getOwnerId() == null) return false;
+        // F328 (sim only, telemetry): one counter per early exit, so the runs say WHICH check stops every stroke
+        net.hfstack.rallyguard.debug.SimProbe.count(guard, "butt:calls");
+        if (guard.getOwnerId() == null) return buttExit(guard, "butt:noOwner");
         net.minecraft.world.entity.LivingEntity target = guard.getTarget();
-        if (target == null || !target.isAlive() || target.hurtTime > 0) return false;
+        if (target == null || !target.isAlive()) return buttExit(guard, "butt:noTarget");
+        if (target.hurtTime > 0) return buttExit(guard, "butt:hurt");
         long now = guard.level().getGameTime();
-        if (now - goal.lastButt < BUTT_COOLDOWN) return false;
+        if (now - goal.lastButt < BUTT_COOLDOWN) return buttExit(guard, "butt:cool");
         float[] stats = meleeStats(guard.getMainHandItem());
-        if (stats == null || stats[0] <= 0) return false;
+        if (stats == null || stats[0] <= 0) return buttExit(guard, "butt:stats");
         double reach = stats[1] > 0 ? stats[1] : BUTT_DEFAULT_REACH;
-        if (guard.distanceTo(target) > reach) return false;
+        if (guard.distanceTo(target) > reach) return buttExit(guard, "butt:far");
         goal.lastButt = now;
         guard.getLookControl().setLookAt(target, 30.0F, 30.0F);
         guard.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
@@ -159,6 +162,17 @@ public final class ScorchedGunsCompat {
             net.hfstack.rallyguard.debug.sim.SimExtras.put("gunButtMeleeDmg", stats[0]); // the meleeDamage read from the gun
         }
         return true;
+    }
+
+    private static boolean buttExit(Guard guard, String key) {
+        net.hfstack.rallyguard.debug.SimProbe.count(guard, key);
+        return false;
+    }
+
+    /** F328 (sim only): the guard's live target is within the default butt reach (2.5 blocks). */
+    static boolean buttNear(Guard guard) {
+        net.minecraft.world.entity.LivingEntity target = guard.getTarget();
+        return target != null && target.isAlive() && guard.distanceTo(target) <= BUTT_DEFAULT_REACH;
     }
 
     /** A guard hit by a bullet: the adaptive stand-off moves it further out (FieldManual). */

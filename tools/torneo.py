@@ -6190,6 +6190,29 @@ def gen_pelealarga351(seeds=8):
     presets = _copies(d, rows, 't351-', 'F327', lambda sid: 't351-pelea-larga', seeds)
     save(d); print(','.join(presets))
 
+def gen_culatazovida352(seeds=5):
+    """F328: prueba de vida del culatazo (Java solo-sim: contadores butt:* por salida de tryButt). Copias tal cual de
+    t350-v16-{base,butt} (16 vindicadores). Un preset t352-culatazo-vida, n = 5, seed 35700 pareada, mods=bestiario."""
+    d = load()
+    rows = tuple((f't352-v16-{arm}', f't350-v16-{arm}', {}) for arm in ('base', 'butt'))
+    presets = _copies(d, rows, 't352-', 'F328', lambda sid: 't352-culatazo-vida', seeds)
+    save(d); print(','.join(presets))
+
+def gen_pelealarga2_353(seeds=8):
+    """F329 (O7): pelea pareja larga, v2. Copias de t351-b{16,100}-d48 (mirror, off:morale, probe:hp, mixed, rango 1,
+    4 min, distancia 48): rr16 / rr100 = espejo Rally contra Rally (se quitan norally:red y off:group:red);
+    gv2-16 / gv2-100 = Rally contra el doble de GV nativo (norally:red se queda). Rojo <= 400: sin maxSide. Un preset
+    t353-pelea-larga2, n = 8, seed 35900 pareada, sin mods. Sin Java."""
+    d = load()
+    rows = (('t353-rr16', 't351-b16-d48', {}), ('t353-rr100', 't351-b100-d48', {}),
+            ('t353-gv2-16', 't351-b16-d48', {'red': 32}), ('t353-gv2-100', 't351-b100-d48', {'red': 200}))
+    presets = _copies(d, rows, 't353-', 'F329', lambda sid: 't353-pelea-larga2', seeds)
+    for sc in d['scenarios']:
+        if sc['id'] in ('t353-rr16', 't353-rr100'):
+            sc['tags'] = [t for t in sc['tags'] if t not in ('norally:red', 'off:group:red')]
+            sc['note'] += ', rojo con Rally (sin norally:red)'
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -6206,7 +6229,8 @@ if __name__ == '__main__':
                    ('gen-cabreves344', gen_cabreves344), ('gen-escmont345', gen_escmont345),
                    ('gen-holdfirm2-347', gen_holdfirm2_347), ('gen-retcomp2-348', gen_retcomp2_348),
                    ('gen-topehoy349', gen_topehoy349), ('gen-culatazo350', gen_culatazo350),
-                   ('gen-pelealarga351', gen_pelealarga351)):
+                   ('gen-pelealarga351', gen_pelealarga351), ('gen-culatazovida352', gen_culatazovida352),
+                   ('gen-pelealarga2-353', gen_pelealarga2_353)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
