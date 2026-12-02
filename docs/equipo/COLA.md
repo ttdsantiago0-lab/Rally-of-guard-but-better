@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (41)
+## Vivas (40)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -68,13 +68,11 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F325]] | O9 | lanzada | 2026-12-02 | Escala: tope vigente sin mods con los defectos de hoy (350 / 400 / 450 por bando) |
 | [[F326]] |  | lanzada | 2026-12-02 | Arsenal: culatazo propio de Rally para pistoleros (`gun:butt`) |
-| [[F327]] | O7 | lanzada | 2026-12-02 | Órdenes: un escenario de pelea pareja larga para medir la responsividad |
 
-## Cerradas recientes (20 de 297; todas en las notas de objetivo)
+## Cerradas recientes (20 de 298; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F304]] | O4 | TECHO EN 144 |
 | [[F305]] | O7 | (en [[Turnos 2026-12-01]]) Veredictos e intentos. |
 | [[F306]] | O7 | (en [[Turnos 2026-12-01]]) Veredictos e intentos. |
 | [[F307]] | O6 | 6 BASTAN |
@@ -94,6 +92,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F322]] | O7 | CONFIRMA |
 | [[F323]] | O3 | CONFIRMA Y NO ESTORBA |
 | [[F324]] |  | Veredicto: EXIGE JUGADOR |
+| [[F327]] | O7 | (en [[Turnos 2026-12-02]]) NO SIRVE |
 
 ## Objetivos
 
