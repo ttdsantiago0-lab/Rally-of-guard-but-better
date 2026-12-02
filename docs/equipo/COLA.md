@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (40)
+## Vivas (37)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -65,17 +65,11 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F296]] | O4 | cerrado | 2026-12-01 | Caballería con espada en pelea pareja: ¿los golpes escalonados salvan jinetes? |
 | [[F302]] |  | cerrado | 2026-12-01 | Guardias contra guardias: ¿cuántos guardias vale la coordinación a 32? |
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
-| [[F304]] | O4 | lanzada | 2026-12-01 | Caballería mixta aún más dura: ¿se rompe a 112 o 144 Pax? |
-| [[F308]] | O7 | lanzada | 2026-12-01 | Rally contra Guard Villagers sin Rally: ¿cuántos guardias GV empatan con 32 de Rally? |
-| [[F309]] | O7 | lanzada | 2026-12-01 | Guardias contra guardias: ¿cuántos guardias mixtos vale la coordinación a 32? |
 
-## Cerradas recientes (20 de 280; todas en las notas de objetivo)
+## Cerradas recientes (20 de 283; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F284]] | O2 | NEUTRO |
-| [[F285]] | O7 | CONFIRMA |
-| [[F286]] | O7 | (en [[Turnos 2026-12-01]]) Veredictos e intentos. |
 | [[F287]] | O3 | (en [[Turnos 2026-12-01]]) Decisión sobre la sordera. |
 | [[F288]] | O3 | (en [[Turnos 2026-12-01]]) [[F287]] NO CONFIRMA al límite → O3 1; [[F288]] CAPACIDAD FALTA → O3 2, y es el 3.er fallo del caído: sigue en |
 | [[F289]] | O7 | (en [[Turnos 2026-12-01]]) Veredictos e intentos. |
@@ -90,9 +84,12 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F299]] | O2 | (en [[Turnos 2026-12-01]]) contra 12 vindicadores +0,62 vivos [[F283]] [[F285]]; aldea con pistoleros no confirmada [[F299]]. Rally contra GV sin |
 | [[F300]] | O3 | (en [[Turnos 2026-12-01]]) Veredictos e intentos. |
 | [[F301]] | O4 | (en [[Turnos 2026-12-01]]) Veredictos e intentos. |
+| [[F304]] | O4 | TECHO EN 144 |
 | [[F305]] | O7 | (en [[Turnos 2026-12-01]]) Veredictos e intentos. |
 | [[F306]] | O7 | (en [[Turnos 2026-12-01]]) Veredictos e intentos. |
 | [[F307]] | O6 | 6 BASTAN |
+| [[F308]] | O7 | VALE < 1,25× |
+| [[F309]] | O7 | VALE ≈ 1,12× |
 
 ## Objetivos
 

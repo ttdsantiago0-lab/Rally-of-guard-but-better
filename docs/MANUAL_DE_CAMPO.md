@@ -1298,3 +1298,13 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
 - El valor no crece con el tamaño: 64 coordinados empatan con ~74 sueltos (1,16×, F306), casi lo mismo que a 32.
   En cambio **8 contra 8 la coordinación no da ventaja** (gana 55 %, vida igual): con tan pocos apenas hay golpes
   perdidos que repartir mejor.
+
+## Dónde se rompe la caballería mixta y cuánto vale Rally contra guardias sin Rally (F304, F308, F309, n = 30 pareadas; solo sim)
+
+- 4 jinetes con escudo + 4 arqueros montados contra 112 saqueadores armados: ganan **siempre** con 4,7 de 8 vivos.
+  Contra 144 aún ganan el 97 %, pero solo quedan 3,2 de 8 y ya caen también arqueros: **el límite práctico es ~112**.
+  A pie el mismo equipo pierde la mitad a 112 y casi siempre a 144; montar salva ~3-3,5 guardias de 8.
+- 32 guardias con Rally empatan con **~37 guardias de Guard Villagers sin Rally** (cuerpo a cuerpo, hierro, llano):
+  Rally vale ≈ 1,15×. Contra 40 GV ya pierde casi siempre.
+- Con la composición mixta (mitad arcos, mitad espadas) la coordinación vale ~36 sueltos por 32 (1,12×): lo mismo que
+  con espadas. Todas las medidas a 32 caen entre 1,12× y 1,17×.
