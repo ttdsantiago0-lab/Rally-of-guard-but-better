@@ -1,0 +1,12 @@
+{
+  "batch": "20261202-130223-t349-tope-hoy",
+  "preset": "t349-tope-hoy",
+  "tickrate": "sprint",
+  "runs": 62,
+  "scenarios": {},
+  "findings": [
+    "SIN ENFRENTAMIENTO: t349-tope-350 - 20 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)",
+    "SIN ENFRENTAMIENTO: t349-tope-400 - 20 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)",
+    "SIN ENFRENTAMIENTO: t349-tope-450 - 20 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)"
+  ]
+}
