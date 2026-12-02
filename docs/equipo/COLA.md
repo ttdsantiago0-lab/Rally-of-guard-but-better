@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (40)
+## Vivas (39)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -67,13 +67,11 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F325]] | O9 | lanzada | 2026-12-02 | Escala: tope vigente sin mods con los defectos de hoy (350 / 400 / 450 por bando) |
-| [[F330]] | O5 | lanzada | 2026-12-02 | Jefes: ¿cuántos escudos netherita+ bastan contra Monstrosity? |
 
-## Cerradas recientes (20 de 302; todas en las notas de objetivo)
+## Cerradas recientes (20 de 303; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F309]] | O7 | VALE ≈ 1,12× |
 | [[F310]] | responsividad | PARCIAL |
 | [[F311]] | O3 | ERA LA FORMA |
 | [[F312]] | O2 | MÁS DE 12 |
@@ -92,6 +90,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F327]] | O7 | (en [[Turnos 2026-12-02]]) 1. Veredictos F326 y F327 leídos; sin intentos ni estancados nuevos; sin issue. |
 | [[F328]] |  | CAUSA = el goal no corre |
 | [[F329]] | O7 | (en [[Turnos 2026-12-02]]) 1. Veredictos F328 y F329 leídos; los dos a Fable (regla 8 / decisión de 3.ª); sin intentos ni issue. |
+| [[F330]] | O5 | 3 BASTAN |
 | [[F331]] | O7 | VALE ≈ 1,125× |
 
 ## Objetivos

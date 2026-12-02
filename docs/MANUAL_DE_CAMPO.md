@@ -1382,3 +1382,10 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   puesto (base 12–14) y con más vivos: +2,5 pp a 16, **+6,5 pp a 100** (4,7 EE). Dos semillas, mismo signo.
 - No es obediencia inmediata: llegan al puesto a los 35–50 s (mediana), no a los 10 s. En 100 contra 200 la orden se
   cumple más (37 % en su sitio a los 10 s). Coste: +0,23 ms/tick a 100. No está activado en el juego (decide David).
+
+## Netherite Monstrosity: 3 escudos netherita+ bastan (F330, n = 30 pareadas por tamaño; solo sim)
+
+- Con espada de netherita + escudo y el golpe escalonado del juego (`melee:sync`), 3 / 4 / 6 / 8 guardias ganan el
+  100 % y vuelven todos (6 escudos: 5,9 de 6). Lo único que compra cada escudo más es tiempo: 91 / 75 / 67 / 61 s.
+- Con 3 aún no se ha visto el límite. Comparado con Tremorzilla (10 escudos) e Ignis (6 arcos), Monstrosity es el jefe
+  más barato. Composición = elección del jugador; no cambia ninguna regla.
