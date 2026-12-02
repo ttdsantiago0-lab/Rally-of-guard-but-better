@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-02T14:00:00Z",
+  "ultimo_turno": "2026-12-02T14:20:00Z",
   "dia": "2026-12-02",
   "turnos_hoy": {
     "orquestador": 14,
@@ -343,7 +343,8 @@
     "F324 (turno 10, arsenal: clic secundario de Scorched Guns)",
     "2026-12-02 turno 11 (Opus): ejecutor F325+F326+F327 (seeds 35600/35700/35800; F326 Java solo-sim)",
     "F328+F329 (un solo turno de ejecutor, 2-dic t12)",
-    "F330+F331 (2-dic t13 Opus, un solo ejecutor; sin Java; seeds 36000/36100)"
+    "F330+F331 (2-dic t13 Opus, un solo ejecutor; sin Java; seeds 36000/36100)",
+    "F332+F333 (2-dic t14, un solo ejecutor)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -581,7 +582,9 @@
     "F326": "CERRADA 2-dic: CAPACIDAD FALTA (1.er fallo) -> F328",
     "F327": "CERRADA 2-dic: NO SIRVE (1.er fallo del escenario) -> F329",
     "F328": "despachada t12 (diagnostico culatazo, t352-culatazo-vida, seed 35700, n=5)",
-    "F329": "despachada t12 (t353-pelea-larga2, seed 35900, n=8, sin mods)"
+    "F329": "despachada t12 (t353-pelea-larga2, seed 35900, n=8, sin mods)",
+    "F332": "despachada 2-dic t14: t357-monst-suelo, seed 36200",
+    "F333": "despachada 2-dic t14: regresion, seed 36300"
   },
   "pendiente_fable": [
     "2-dic t13 (Opus): (a) culatazo F326+F328 2.o fallo -> regla 8: leer ScorchedGunsCompat.onJoin y goalSelector (blue.shots=0 con blueProj~400: las balas no salen de GunAmmo.Rationed); (b) pelea larga F327+F329: rr100 a una corrida (5/8 >= 60 s, 75 %); decidir 3.a variante (distancia 64-80 o 150 v 150) o cerrar",

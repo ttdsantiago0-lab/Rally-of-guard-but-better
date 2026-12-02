@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (39)
+## Vivas (41)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -67,6 +67,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F325]] | O9 | lanzada | 2026-12-02 | Escala: tope vigente sin mods con los defectos de hoy (350 / 400 / 450 por bando) |
+| [[F332]] | O5 | pendiente | 2026-12-02 | Jefes: el suelo contra Monstrosity (1 y 2 escudos netherita+) |
+| [[F333]] |  | pendiente | 2026-12-02 | Regresión tras 2 commits de Java que tocan `ScorchedGunsCompat` (sin Java, sin generador) |
 
 ## Cerradas recientes (20 de 303; todas en las notas de objetivo)
 
