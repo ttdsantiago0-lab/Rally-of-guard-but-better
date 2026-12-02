@@ -1308,3 +1308,14 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   Rally vale ≈ 1,15×. Contra 40 GV ya pierde casi siempre.
 - Con la composición mixta (mitad arcos, mitad espadas) la coordinación vale ~36 sueltos por 32 (1,12×): lo mismo que
   con espadas. Todas las medidas a 32 caen entre 1,12× y 1,17×.
+
+## Retirarse con 100 no está roto: era la forma de llegar (F311, n = 30 pareadas por tamaño; solo sim)
+
+- Con la orden RETIRARSE la unidad forma una columna de marcha **centrada en el refugio**: con 100 guardias mide ~47
+  bloques, así que un tercio queda lejos del refugio aunque obedezca. Por eso "solo llegaban" el 69 %.
+- Con la forma compacta (bloque apretado, solo en simulación) llegan el **98 %** con 100, igual que con 8, y antes
+  (~1,7 s menos). Nadie desobedecía.
+- Pero llegar no es quedarse: con el bloque, casi 3 de cada 4 vuelven a salir del refugio con la orden aún puesta, más
+  que con la columna. Y un refugio sin puerta no salva a nadie si el enemigo es igual de numeroso (casi todos mueren
+  con las dos formas). No cambia ninguna regla; qué forma debe tomar una retirada grande al llegar es una decisión
+  pendiente.

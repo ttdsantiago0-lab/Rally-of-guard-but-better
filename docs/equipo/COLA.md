@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (41)
+## Vivas (40)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -66,15 +66,13 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F302]] |  | cerrado | 2026-12-01 | Guardias contra guardias: ¿cuántos guardias vale la coordinación a 32? |
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F310]] | responsividad | lanzada | 2026-12-02 | MANTENER firme: volver al puesto bajo la orden (`hold:firm`) |
-| [[F311]] | O3 | lanzada | 2026-12-02 | RETIRARSE a 100: ¿"se rompe" o es la columna de 47 bloques contra un radio de 8? |
 | [[F312]] | O2 | lanzada | 2026-12-02 | Aldea dura: ¿cuántos guardias hacen falta contra 32 Pax? |
 | [[F313]] | O4 | lanzada | 2026-12-02 | Caballería mixta contra cuerpo a cuerpo: ¿montar paga contra vindicadores? |
 
-## Cerradas recientes (20 de 283; todas en las notas de objetivo)
+## Cerradas recientes (20 de 284; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F287]] | O3 | (en [[Turnos 2026-12-01]]) Decisión sobre la sordera. |
 | [[F288]] | O3 | (en [[Turnos 2026-12-01]]) [[F287]] NO CONFIRMA al límite → O3 1; [[F288]] CAPACIDAD FALTA → O3 2, y es el 3.er fallo del caído: sigue en |
 | [[F289]] | O7 | (en [[Turnos 2026-12-01]]) Veredictos e intentos. |
 | [[F290]] | O3 | (en [[Turnos 2026-12-01]]) Veredictos e intentos. |
@@ -94,6 +92,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F307]] | O6 | 6 BASTAN |
 | [[F308]] | O7 | VALE < 1,25× |
 | [[F309]] | O7 | VALE ≈ 1,12× |
+| [[F311]] | O3 | ERA LA FORMA |
 
 ## Objetivos
 
