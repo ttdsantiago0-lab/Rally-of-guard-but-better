@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (40)
+## Vivas (39)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -67,13 +67,11 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F322]] | O7 | lanzada | 2026-12-02 | MANTENER firme, 2.º lote: ¿la propina de `hold:firm` se repite? |
-| [[F323]] | O3 | lanzada | 2026-12-02 | RETIRARSE compacta, 2.º lote + no estorba a O3 |
 
-## Cerradas recientes (20 de 294; todas en las notas de objetivo)
+## Cerradas recientes (20 de 295; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F299]] | O2 | (en [[Turnos 2026-12-01]]) contra 12 vindicadores +0,62 vivos [[F283]] [[F285]]; aldea con pistoleros no confirmada [[F299]]. Rally contra GV sin |
 | [[F300]] | O3 | (en [[Turnos 2026-12-01]]) Veredictos e intentos. |
 | [[F301]] | O4 | (en [[Turnos 2026-12-01]]) Veredictos e intentos. |
 | [[F304]] | O4 | TECHO EN 144 |
@@ -93,6 +91,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F318]] | O2 | NO |
 | [[F319]] | O4 | SIRVE EN LOS DOS |
 | [[F321]] | O4 | UNIVERSAL HASTA EL TECHO |
+| [[F323]] | O3 | confirmado |
 
 ## Objetivos
 
