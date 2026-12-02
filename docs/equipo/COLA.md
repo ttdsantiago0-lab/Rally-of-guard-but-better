@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (38)
+## Vivas (37)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -65,13 +65,11 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F296]] | O4 | cerrado | 2026-12-01 | Caballería con espada en pelea pareja: ¿los golpes escalonados salvan jinetes? |
 | [[F302]] |  | cerrado | 2026-12-01 | Guardias contra guardias: ¿cuántos guardias vale la coordinación a 32? |
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
-| [[F313]] | O4 | lanzada | 2026-12-02 | Caballería mixta contra cuerpo a cuerpo: ¿montar paga contra vindicadores? |
 
-## Cerradas recientes (20 de 286; todas en las notas de objetivo)
+## Cerradas recientes (20 de 287; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F290]] | O3 | (en [[Turnos 2026-12-01]]) Veredictos e intentos. |
 | [[F291]] | O2 |  |
 | [[F292]] | O7 | (en [[Turnos 2026-12-01]]) Veredictos e intentos. |
 | [[F293]] |  |  |
@@ -91,6 +89,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F310]] | responsividad | PARCIAL |
 | [[F311]] | O3 | ERA LA FORMA |
 | [[F312]] | O2 | MÁS DE 12 |
+| [[F313]] | O4 | NEUTRO — y peor: montar CUESTA contra vindicadores |
 
 ## Objetivos
 
