@@ -1350,3 +1350,12 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
 - Contra 32 / 48 vindicadores, 4 arcos montados viven menos que a pie (3,6 / 2,0 frente a 3,9 / 3,0 de 4). Dejar los
   escudos a pie no lo arregla. Quitar el kiteo de los jinetes (`rider:off`) es mucho peor: dejan de tirar y caen todos
   en 10–15 s. El kiteo de jinetes (regla del juego desde la ronda 49) se queda; contra cuerpo a cuerpo, arcos a pie.
+
+## Ir a romper puertas lejanas no saca a los pistoleros de las casas y cuesta guardias (F315 + F318, n = 60 pareadas; solo sim)
+
+- Mandar al guardia a la puerta cerrada junto a un Pax hasta a 48 bloques (`door:far`) no gana más aldeas: el +30 pp
+  del primer lote a 8 guardias no se repite con otra semilla (unión +10 pp, ruido).
+- Sí cuesta: el que cruza la calle hacia la puerta recibe las balas. A 8 guardias contra 32 Pax quedan vivos un tercio
+  en vez de seis de cada diez; en la aldea del juego (16 Pax) se gana igual pero con menos vivos (69 % contra 87 %).
+- Los que no terminan siguen a ~50 bloques del último Pax: el problema es a quién buscan, no la puerta. No cambia
+  ninguna regla.
