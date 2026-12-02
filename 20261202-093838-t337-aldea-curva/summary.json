@@ -1,0 +1,192 @@
+{
+  "batch": "20261202-093838-t337-aldea-curva",
+  "preset": "t337-aldea-curva",
+  "tickrate": "sprint",
+  "runs": 91,
+  "scenarios": {
+    "t337-aldea32-s4a4": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.77,
+        "se": 0.05
+      },
+      "redWin": {
+        "mean": 0.23,
+        "se": 0.05
+      },
+      "blueSurvivors": {
+        "mean": 5.43,
+        "se": 0.28
+      },
+      "redSurvivors": {
+        "mean": 3.13,
+        "se": 0.74
+      },
+      "blueCasualties": {
+        "mean": 2.57,
+        "se": 0.28
+      },
+      "seconds": {
+        "mean": 132.81,
+        "se": 8.38
+      },
+      "blueDamage": {
+        "mean": 415.05,
+        "se": 13.56
+      },
+      "redDamage": {
+        "mean": 136.35,
+        "se": 5.02
+      },
+      "blueAccuracy": {
+        "mean": 0.12,
+        "se": 0.01
+      },
+      "meanEnemyDist": {
+        "mean": 36.14,
+        "se": 1.1
+      },
+      "cohesion": {
+        "mean": 21.36,
+        "se": 0.92
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.11,
+        "se": 0.0
+      },
+      "perfPeakMs": {
+        "mean": 2.82,
+        "se": 0.4
+      },
+      "stuck": 0,
+      "timeouts": 14
+    },
+    "t337-aldea32-s5a5": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.92,
+        "se": 0.03
+      },
+      "redWin": {
+        "mean": 0.08,
+        "se": 0.03
+      },
+      "blueSurvivors": {
+        "mean": 7.33,
+        "se": 0.29
+      },
+      "redSurvivors": {
+        "mean": 0.5,
+        "se": 0.25
+      },
+      "blueCasualties": {
+        "mean": 2.67,
+        "se": 0.29
+      },
+      "seconds": {
+        "mean": 100.8,
+        "se": 7.21
+      },
+      "blueDamage": {
+        "mean": 477.18,
+        "se": 9.75
+      },
+      "redDamage": {
+        "mean": 151.08,
+        "se": 6.38
+      },
+      "blueAccuracy": {
+        "mean": 0.11,
+        "se": 0.01
+      },
+      "meanEnemyDist": {
+        "mean": 33.82,
+        "se": 0.82
+      },
+      "cohesion": {
+        "mean": 23.65,
+        "se": 0.87
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.14,
+        "se": 0.0
+      },
+      "perfPeakMs": {
+        "mean": 3.06,
+        "se": 0.41
+      },
+      "stuck": 0,
+      "timeouts": 5
+    },
+    "t337-aldea32-s6a6": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.92,
+        "se": 0.03
+      },
+      "redWin": {
+        "mean": 0.08,
+        "se": 0.03
+      },
+      "blueSurvivors": {
+        "mean": 9.87,
+        "se": 0.29
+      },
+      "redSurvivors": {
+        "mean": 0.7,
+        "se": 0.4
+      },
+      "blueCasualties": {
+        "mean": 2.13,
+        "se": 0.29
+      },
+      "seconds": {
+        "mean": 88.38,
+        "se": 7.92
+      },
+      "blueDamage": {
+        "mean": 487.77,
+        "se": 10.43
+      },
+      "redDamage": {
+        "mean": 142.71,
+        "se": 6.41
+      },
+      "blueAccuracy": {
+        "mean": 0.11,
+        "se": 0.01
+      },
+      "meanEnemyDist": {
+        "mean": 32.2,
+        "se": 0.52
+      },
+      "cohesion": {
+        "mean": 25.17,
+        "se": 0.48
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.16,
+        "se": 0.0
+      },
+      "perfPeakMs": {
+        "mean": 3.16,
+        "se": 0.36
+      },
+      "stuck": 0,
+      "timeouts": 5
+    }
+  },
+  "findings": []
+}
