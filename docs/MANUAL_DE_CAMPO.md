@@ -1367,3 +1367,6 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   vindicadores (1,8 de 8 a 48) y todo a pie pierde contra Pax (4,2 de 8).
 - Contra Pax lo que salva es que los escudos vayan montados (viven 2,6 de 4 frente a 0,5 a pie); los arcos viven igual.
   Composición = elección del jugador; no cambia ninguna regla.
+- Repite con otra semilla y aguanta el techo (F321, seed 35100): contra 112 / 144 Pax viven 4,2 / 2,8 de 8 frente a
+  4,6 / 3,2 todo montado (87 % de victorias a 144 en los dos), y contra 48 vindicadores 3,2 frente a 3,5 a pie. Iguala
+  en todo, con un coste pequeño (~0,4 vivos) que no llega a medirse; no supera a la mejor de cada caso.
