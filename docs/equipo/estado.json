@@ -3,7 +3,7 @@
   "ultimo_turno": "2026-12-02T09:40:00Z",
   "dia": "2026-12-02",
   "turnos_hoy": {
-    "orquestador": 1,
+    "orquestador": 2,
     "ejecutor": 1,
     "analista": 1
   },
@@ -636,7 +636,7 @@
     "F306 (1-dic, analista Opus): COORDINACION A 8 NO PAGA: espejo cuerpo a cuerpo 8 contra 8, completo - individual Ē +0,9 ± 0,8 pp (gana 55 %), frente a +25 pp a 32 y 64 (factor 1,13x / 1,16x). A 8 el individual apenas golpea en i-frames (iframeHits ~1 vs 55-78 a 64): el reparto de golpes no tiene que corregir. Meta 'paga desde 8' (indicacion 16) abierta: que capa de grupo podria rendir a 8"
   ],
   "ultimo_por_rol": {
-    "orquestador": "2026-12-02T09:09:48Z",
+    "orquestador": "2026-12-02T09:31:08Z",
     "ejecutor": "2026-12-02T09:15:52Z",
     "analista": "2026-12-02T09:10:50Z"
   },
