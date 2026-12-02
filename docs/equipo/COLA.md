@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (39)
+## Vivas (40)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -67,6 +67,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F322]] | O7 | lanzada | 2026-12-02 | MANTENER firme, 2.º lote: ¿la propina de `hold:firm` se repite? |
+| [[F324]] |  | pendiente | 2026-12-02 | Arsenal, capacidad: ¿puede un guardia usar el clic secundario de un arma de Scorched Guns? |
 
 ## Cerradas recientes (20 de 295; todas en las notas de objetivo)
 
