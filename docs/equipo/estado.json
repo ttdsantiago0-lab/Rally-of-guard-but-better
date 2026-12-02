@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-02T10:05:00Z",
+  "ultimo_turno": "2026-12-02T10:30:00Z",
   "dia": "2026-12-02",
   "turnos_hoy": {
     "orquestador": 4,
@@ -331,7 +331,8 @@
     "2026-12-01 turno 11 (Opus): ejecutor F306+F307 (sin Java; seeds 33300/33400)",
     "2026-12-02 turno 1 (Fable): analista F304+F308+F309 (una sola llamada, run 46848368633) y ejecutor F310+F311 (una sola llamada; F310 Java solo-sim hold:firm seed 33700, F311 sin Java retreat:compact seed 33800)",
     "F312+F313 (2-dic t2 Opus, un solo ejecutor)",
-    "F314+F315+F316 (un solo turno de ejecutor; orquestador t3 2-dic, Opus)"
+    "F314+F315+F316 (un solo turno de ejecutor; orquestador t3 2-dic, Opus)",
+    "F317 (2-dic t4 Opus, un solo ejecutor; caballeria, sin Java)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -555,8 +556,9 @@
     "F313": "CERRADA: NEUTRO (montar cuesta contra vindicadores -0,73/-1,70 vivos); siguiente candidato: por que mueren los arcos montados / desmontar contra cuerpo a cuerpo",
     "F314": "despachada 2-dic t3",
     "F315": "despachada 2-dic t3",
-    "F316": "despachada 2-dic t3",
-    "F312": "CERRADA: MAS DE 12, sigue F315"
+    "F316": "CERRADA 2-dic: NO ES EL GIRO -> pendiente_fable",
+    "F312": "CERRADA: MAS DE 12, sigue F315",
+    "F317": "despachada 2-dic t4 (caballeria vs vindicadores: kiteo/escudos a pie, seed 34500)"
   },
   "pendiente_fable": [
     "HECHO 2-dic t1 (Fable): (1) regla 8 de MANTENER leida: F297 se leyo al reves (ordT90R/I = familias arco/cuerpo a cuerpo; I 'rapido' era -1 = nunca); la medida exige a los escudos no tener blanco aunque la orden da engage=true; y nada devuelve al guardia al puesto (UN postAndMove, RETURN_TO_SLOT pide rango >= 2 y sale 0 veces, correa 16+, kite y REPOSITION pisan el camino) -> F310 (hold:firm, solo sim, medida por posicion). (2) regla 8 de RETIRARSE a escala: geometria, no desobediencia: COLUMN centrada en el refugio = +-23,75 bloques a 100 contra radio 8 -> llegada esperada 0,67, medida 0,694 -> F311 (retreat:compact, sin Java). OJO analistas: en las claves ord*, R = Ranged, I = Infantry, -1 = nunca. SIGUEN para Fable: arcos sin amenaza a 8 (F289/F292: blanco del saqueador), mazmorras interior (F247/F251/F303), FLANQUEAR lento (F279), caballeria F104, O10 variable, AC MagnetUtil (F261), Shield Grid",
@@ -640,7 +642,8 @@
     "SHIELD GRID (29-nov t26, Opus): F259 NO PARA fuego de blaze (-1,9 +- 1,8 pp) ni creepers (+0,2 +- 2,1 pp) y F256 ESTORBA contra balas; contradice la lectura de F248. Leer el codigo de Shield Grid (que entidades/danos intercepta el campo) antes de otra ficha de arsenal con ese mod (indicacion 19 del 27: importante para David)",
     "F267 (29-nov, analista): freno por estado elige ~2/3 de los ticks de IA con R=8 y R=16 (tgtNone 0,81 en ctl) y parte la cadencia como el techo; O8 estancado por la regla 1. Para Fable: por que los que disparan no tienen getTarget() cerca en el tick de IA, o cerrar la via de IA",
     "F292 (1-dic, analista): ARCOS SIN AMENAZA OTRA VEZ. Con saqueadores detras o al flanco (position rear/flank) ningun arco azul muere en 120 corridas (F289: 0 en 120 con el rojo delante). Leer por que el saqueador de Minecraft nunca elige al arquero (eleccion de blanco: nearest/hurtBy) y si la sim pone de verdad al rojo detras (struct:dx/dz no lo mide). Sin esto no hay pelea mixta donde la capa de grupo pueda cubrir al tirador (D-0017 punto 2)",
-    "F306 (1-dic, analista Opus): COORDINACION A 8 NO PAGA: espejo cuerpo a cuerpo 8 contra 8, completo - individual Ē +0,9 ± 0,8 pp (gana 55 %), frente a +25 pp a 32 y 64 (factor 1,13x / 1,16x). A 8 el individual apenas golpea en i-frames (iframeHits ~1 vs 55-78 a 64): el reparto de golpes no tiene que corregir. Meta 'paga desde 8' (indicacion 16) abierta: que capa de grupo podria rendir a 8"
+    "F306 (1-dic, analista Opus): COORDINACION A 8 NO PAGA: espejo cuerpo a cuerpo 8 contra 8, completo - individual Ē +0,9 ± 0,8 pp (gana 55 %), frente a +25 pp a 32 y 64 (factor 1,13x / 1,16x). A 8 el individual apenas golpea en i-frames (iframeHits ~1 vs 55-78 a 64): el reparto de golpes no tiene que corregir. Meta 'paga desde 8' (indicacion 16) abierta: que capa de grupo podria rendir a 8",
+    "F316 (2-dic, analista): retreat:compact + retreat:deaf a 100 no bajan las salidas del refugio (73 -> 74); solo las de golpe (~15 %). Leer quien re-encamina al guardia ya llegado al refugio (causa RETREAT sube)"
   ],
   "ultimo_por_rol": {
     "orquestador": "2026-12-02T10:16:44Z",
