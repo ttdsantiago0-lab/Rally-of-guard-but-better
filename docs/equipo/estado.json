@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-02T11:30:00Z",
+  "ultimo_turno": "2026-12-02T12:00:00Z",
   "dia": "2026-12-02",
   "turnos_hoy": {
     "orquestador": 8,
@@ -336,7 +336,8 @@
     "F317 (2-dic t4 Opus, un solo ejecutor; caballeria, sin Java)",
     "F318 (ejecutor, 2-dic t5)",
     "F319 (2-dic t6 Opus, un solo ejecutor; caballeria, sin Java, seed 34700)",
-    "F320 (regresion tras 4 commits Java solo-sim)"
+    "F320 (regresion tras 4 commits Java solo-sim)",
+    "F321 (2-dic t8 Opus, un solo ejecutor; caballeria, sin Java, seed 35100)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -564,8 +565,9 @@
     "F312": "CERRADA: MAS DE 12, sigue F315",
     "F317": "despachada 2-dic t4 (caballeria vs vindicadores: kiteo/escudos a pie, seed 34500)",
     "F318": "CERRADA 2-dic: NO (door:far no confirma; estorba en O2) -> pendiente_fable",
-    "F319": "despachada t6 (t344-cab-reves, seed 34700, run 46867633586)",
-    "F320": "despachada 2-dic t7 (regresion, seed 35000, sin mods)"
+    "F319": "CERRADA 2-dic: SIRVE EN LOS DOS (escmont iguala a la mejor contra vindicadores y 48 Pax)",
+    "F320": "CERRADA 2-dic: VERDE (0 rojas de 68, base d1fd83f5)",
+    "F321": "despachada 2-dic t8 (escmont al techo 112/144 Pax + 2.a semilla v48, seed 35100, sin Java)"
   },
   "pendiente_fable": [
     "HECHO 2-dic t1 (Fable): (1) regla 8 de MANTENER leida: F297 se leyo al reves (ordT90R/I = familias arco/cuerpo a cuerpo; I 'rapido' era -1 = nunca); la medida exige a los escudos no tener blanco aunque la orden da engage=true; y nada devuelve al guardia al puesto (UN postAndMove, RETURN_TO_SLOT pide rango >= 2 y sale 0 veces, correa 16+, kite y REPOSITION pisan el camino) -> F310 (hold:firm, solo sim, medida por posicion). (2) regla 8 de RETIRARSE a escala: geometria, no desobediencia: COLUMN centrada en el refugio = +-23,75 bloques a 100 contra radio 8 -> llegada esperada 0,67, medida 0,694 -> F311 (retreat:compact, sin Java). OJO analistas: en las claves ord*, R = Ranged, I = Infantry, -1 = nunca. SIGUEN para Fable: arcos sin amenaza a 8 (F289/F292: blanco del saqueador), mazmorras interior (F247/F251/F303), FLANQUEAR lento (F279), caballeria F104, O10 variable, AC MagnetUtil (F261), Shield Grid",
