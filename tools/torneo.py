@@ -6090,6 +6090,18 @@ def gen_cabkite342(seeds=30):
             sc['note'] = sc['note'].replace('(control)', '(rider:kite -> rider:off)')
     save(d); print(','.join(presets))
 
+def gen_aldealejos343(seeds=30):
+    """F318 (O2): brecha lejana, 2.º lote. Copias tal cual de t340-aldea32-s4a4-{base,lejos} (8 contra 32 Pax) y de
+    t110-aldea-juego-sincob (aldea de O2, 16 Pax, off:cover): juego-base (control) · juego-lejos (+ door:far). Un preset
+    t343-aldea-lejos2, n = 30, mods=bestiario, seed 34600 pareada. Sin Java (door:far existe desde F315)."""
+    d = load()
+    rows = (('t343-aldea32-s4a4-base', 't340-aldea32-s4a4-base', {}),
+            ('t343-aldea32-s4a4-lejos', 't340-aldea32-s4a4-lejos', {}),
+            ('t343-juego-base', 't110-aldea-juego-sincob', {}),
+            ('t343-juego-lejos', 't110-aldea-juego-sincob', {'tags': ['door:far']}))
+    presets = _copies(d, rows, 't343-', 'F318', lambda sid: 't343-aldea-lejos2', seeds)
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -6102,7 +6114,7 @@ if __name__ == '__main__':
                    ('gen-retcompacta336', gen_retcompacta336), ('gen-aldeacurva337', gen_aldeacurva337),
                    ('gen-cabvindi338', gen_cabvindi338), ('gen-holdfirm339', gen_holdfirm339),
                    ('gen-aldealejos340', gen_aldealejos340), ('gen-retsorda341', gen_retsorda341),
-                   ('gen-cabkite342', gen_cabkite342)):
+                   ('gen-cabkite342', gen_cabkite342), ('gen-aldealejos343', gen_aldealejos343)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
