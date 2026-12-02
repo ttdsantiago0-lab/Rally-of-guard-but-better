@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (38)
+## Vivas (41)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -66,6 +66,9 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F302]] |  | cerrado | 2026-12-01 | Guardias contra guardias: ¿cuántos guardias vale la coordinación a 32? |
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
+| [[F325]] | O9 | pendiente | 2026-12-02 | Escala: tope vigente sin mods con los defectos de hoy (350 / 400 / 450 por bando) |
+| [[F326]] |  | pendiente | 2026-12-02 | Arsenal: culatazo propio de Rally para pistoleros (`gun:butt`) |
+| [[F327]] | O7 | pendiente | 2026-12-02 | Órdenes: un escenario de pelea pareja larga para medir la responsividad |
 
 ## Cerradas recientes (20 de 297; todas en las notas de objetivo)
 
