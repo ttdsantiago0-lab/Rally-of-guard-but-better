@@ -65,8 +65,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F296]] | O4 | cerrado | 2026-12-01 | Caballería con espada en pelea pareja: ¿los golpes escalonados salvan jinetes? |
 | [[F302]] |  | cerrado | 2026-12-01 | Guardias contra guardias: ¿cuántos guardias vale la coordinación a 32? |
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
-| [[F310]] | responsividad | pendiente | 2026-12-02 | MANTENER firme: volver al puesto bajo la orden (`hold:firm`) |
-| [[F311]] | O3 | pendiente | 2026-12-02 | RETIRARSE a 100: ¿"se rompe" o es la columna de 47 bloques contra un radio de 8? |
+| [[F310]] | responsividad | lanzada | 2026-12-02 | MANTENER firme: volver al puesto bajo la orden (`hold:firm`) |
+| [[F311]] | O3 | lanzada | 2026-12-02 | RETIRARSE a 100: ¿"se rompe" o es la columna de 47 bloques contra un radio de 8? |
 
 ## Cerradas recientes (20 de 283; todas en las notas de objetivo)
 
