@@ -66,8 +66,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F302]] |  | cerrado | 2026-12-01 | Guardias contra guardias: ¿cuántos guardias vale la coordinación a 32? |
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
-| [[F332]] | O5 | pendiente | 2026-12-02 | Jefes: el suelo contra Monstrosity (1 y 2 escudos netherita+) |
-| [[F333]] |  | pendiente | 2026-12-02 | Regresión tras 2 commits de Java que tocan `ScorchedGunsCompat` (sin Java, sin generador) |
+| [[F332]] | O5 | lanzada | 2026-12-02 | Jefes: el suelo contra Monstrosity (1 y 2 escudos netherita+) |
+| [[F333]] |  | lanzada | 2026-12-02 | Regresión tras 2 commits de Java que tocan `ScorchedGunsCompat` (sin Java, sin generador) |
 
 ## Cerradas recientes (20 de 304; todas en las notas de objetivo)
 
