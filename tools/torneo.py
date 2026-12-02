@@ -6102,6 +6102,17 @@ def gen_aldealejos343(seeds=30):
     presets = _copies(d, rows, 't343-', 'F318', lambda sid: 't343-aldea-lejos2', seeds)
     save(d); print(','.join(presets))
 
+def gen_cabreves344(seeds=30):
+    """F319 (O4): caballería al revés. Copias de t338-v{32,48}-cab (vindicadores) y t79-p48-cab-escudos (48 Pax):
+    cab (control) · pie (mix:shield=4,archer=4) · escmont (mix:shield@m=4,archer=4). Un preset t344-cab-reves,
+    n = 30, seed 34700 pareada, mods=bestiario. Sin Java."""
+    d = load()
+    arms = (('cab', {}), ('pie', {'role': 'mix:shield=4,archer=4'}), ('escmont', {'role': 'mix:shield@m=4,archer=4'}))
+    ctx = (('v32', 't338-v32-cab'), ('v48', 't338-v48-cab'), ('p48', 't79-p48-cab-escudos'))
+    rows = tuple((f't344-{c}-{arm}', base, ch) for c, base in ctx for arm, ch in arms)
+    presets = _copies(d, rows, 't344-', 'F319', lambda sid: 't344-cab-reves', seeds)
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -6114,7 +6125,8 @@ if __name__ == '__main__':
                    ('gen-retcompacta336', gen_retcompacta336), ('gen-aldeacurva337', gen_aldeacurva337),
                    ('gen-cabvindi338', gen_cabvindi338), ('gen-holdfirm339', gen_holdfirm339),
                    ('gen-aldealejos340', gen_aldealejos340), ('gen-retsorda341', gen_retsorda341),
-                   ('gen-cabkite342', gen_cabkite342), ('gen-aldealejos343', gen_aldealejos343)):
+                   ('gen-cabkite342', gen_cabkite342), ('gen-aldealejos343', gen_aldealejos343),
+                   ('gen-cabreves344', gen_cabreves344)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
