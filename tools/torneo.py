@@ -6075,6 +6075,21 @@ def gen_retsorda341(seeds=30):
     presets = _copies(d, rows, 't341-', 'F316', lambda sid: 't341-retirada-sorda', seeds)
     save(d); print(','.join(presets))
 
+def gen_cabkite342(seeds=30):
+    """F317 (O4): caballería contra vindicadores, ¿kiteo o ir montado? Copias de t338-v{32,48}-cab (misma base y
+    etiquetas que F313): cab (control) · nokite (rider:kite -> rider:off) · escpie (mix:shield=4,archer@m=4) ·
+    pie (mix:shield=4,archer=4). Un preset t342-cab-kite, n = 30, seed 34500 pareada, mods=bestiario. Sin Java."""
+    d = load()
+    arms = (('cab', {}), ('nokite', {}), ('escpie', {'role': 'mix:shield=4,archer@m=4'}),
+            ('pie', {'role': 'mix:shield=4,archer=4'}))
+    rows = tuple((f't342-v{n}-{arm}', f't338-v{n}-cab', ch) for n in (32, 48) for arm, ch in arms)
+    presets = _copies(d, rows, 't342-', 'F317', lambda sid: 't342-cab-kite', seeds)
+    for sc in d['scenarios']:
+        if sc['id'].startswith('t342-') and sc['id'].endswith('-nokite'):
+            sc['tags'] = ['rider:off' if t == 'rider:kite' else t for t in sc['tags']]
+            sc['note'] = sc['note'].replace('(control)', '(rider:kite -> rider:off)')
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -6086,7 +6101,8 @@ if __name__ == '__main__':
                    ('gen-equivale334', gen_equivale334), ('gen-holdfirm335', gen_holdfirm335),
                    ('gen-retcompacta336', gen_retcompacta336), ('gen-aldeacurva337', gen_aldeacurva337),
                    ('gen-cabvindi338', gen_cabvindi338), ('gen-holdfirm339', gen_holdfirm339),
-                   ('gen-aldealejos340', gen_aldealejos340), ('gen-retsorda341', gen_retsorda341)):
+                   ('gen-aldealejos340', gen_aldealejos340), ('gen-retsorda341', gen_retsorda341),
+                   ('gen-cabkite342', gen_cabkite342)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
