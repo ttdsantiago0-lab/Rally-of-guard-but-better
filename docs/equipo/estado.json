@@ -3,7 +3,7 @@
   "ultimo_turno": "2026-12-02T12:00:00Z",
   "dia": "2026-12-02",
   "turnos_hoy": {
-    "orquestador": 8,
+    "orquestador": 9,
     "ejecutor": 8,
     "analista": 12
   },
@@ -657,7 +657,7 @@
     "2-dic t7 (Opus, regla 8): limpiar casas falla dos veces en O2 (F315 SOLO A 8, F318 NO: door:far estorba, 13/15 agotadas a >= 45 bloques del blanco): leer por que los guardias no llegan al ultimo Pax antes de otra ficha de aldea"
   ],
   "ultimo_por_rol": {
-    "orquestador": "2026-12-02T11:46:22Z",
+    "orquestador": "2026-12-02T12:08:29Z",
     "ejecutor": "2026-12-02T11:48:15Z",
     "analista": "2026-12-02T11:31:42Z"
   },
