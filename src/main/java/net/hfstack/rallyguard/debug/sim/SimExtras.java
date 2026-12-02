@@ -196,6 +196,7 @@ public final class SimExtras {
         net.hfstack.rallyguard.combat.Breach.simOff = s.tags().contains("off:breach"); // F53 (door:breach is set by SimRunner)
         net.hfstack.rallyguard.combat.Breach.simNoClose = s.tags().contains("door:noclose"); // F53
         net.hfstack.rallyguard.combat.Breach.simMeleeFirst = s.tags().contains("door:meleeFirst"); // F64
+        net.hfstack.rallyguard.combat.Breach.simFar = s.tags().contains("door:far"); // F315
         BLUE_RANGED.clear(); // F64
         blueSide = null;
         deathProbe = s.tags().contains("probe:deaths"); // F66
@@ -2027,6 +2028,7 @@ public final class SimExtras {
             }
             EXTRA.put("aldea:doorsOpenEnd", (double) net.hfstack.rallyguard.combat.Breach.openRemembered());
             if (!net.hfstack.rallyguard.combat.Breach.simNoClose) EXTRA.putIfAbsent("act:breachClose", 0.0D);
+            if (net.hfstack.rallyguard.combat.Breach.simFar) EXTRA.putIfAbsent("act:breachFar", 0.0D); // F315
         }
         if (net.hfstack.rallyguard.combat.Breach.active() && blueSide != null && !BLUE_RANGED.isEmpty()) {
             // F64: blue alive at the end by the role each had at first sight (ranged weapon or not), and their starts
@@ -2060,6 +2062,7 @@ public final class SimExtras {
         BLUE_RANGED.clear();
         blueSide = null;
         net.hfstack.rallyguard.combat.Breach.simMeleeFirst = false; // F64
+        net.hfstack.rallyguard.combat.Breach.simFar = false; // F315
         net.hfstack.rallyguard.combat.Breach.reset(false); // F46: never outlives its run
         net.hfstack.rallyguard.combat.Breach.simOff = false; // F53
         net.hfstack.rallyguard.combat.Breach.simNoClose = false; // F53

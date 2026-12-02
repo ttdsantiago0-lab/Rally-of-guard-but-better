@@ -6041,6 +6041,40 @@ def gen_cabvindi338(seeds=30):
                           for t in sc['tags'] if t != 'redHand:scguns:pax']
     save(d); print(','.join(presets))
 
+def gen_holdfirm339(seeds=30):
+    """F314 (O7): MANTENER firme, 2.º lote. Copia de gen_holdfirm335 con dos brazos base · firme (hold:firm) y la
+    tercera fila b100-r2 (la de 100 con 200 vindicadores). Un preset t339-mantener-firme2, n = 30, sin mods,
+    seed 34300 pareada. Sin Java."""
+    d = load()
+    scen = (('b16-r4', 't256-mantener_linea-b16-r4', {}), ('b100-r4', 't256-mantener_linea-b100-r4', {}),
+            ('b100-r2', 't256-mantener_linea-b100-r4', {'red': 200}))
+    arms = (('base', []), ('firme', ['hold:firm']))
+    rows = tuple((f't339-{sn}-{arm}', base, dict(ch, **({'tags': t} if t else {})))
+                 for sn, base, ch in scen for arm, t in arms)
+    presets = _copies(d, rows, 't339-', 'F314', lambda sid: 't339-mantener-firme2', seeds)
+    save(d); print(','.join(presets))
+
+def gen_aldealejos340(seeds=30):
+    """F315 (O2): aldea dura, brecha a 48 bloques. Copias de t180-aldea32-s4a4 con 8 (s4a4) y 12 (s6a6, como F312)
+    x base · lejos (door:far, alcance de Breach 16 -> 48). Un preset t340-aldea-lejos, n = 30, mods=bestiario,
+    seed 34200 pareada. Java solo sim (door:far)."""
+    d = load()
+    arms = (('base', {}), ('lejos', {'tags': ['door:far']}))
+    rows = tuple((f't340-aldea32-s{k}a{k}-{arm}', 't180-aldea32-s4a4',
+                  dict({'blue': 2 * k, 'role': f'mix:scutum={k},archer={k}'}, **ch))
+                 for k in (4, 6) for arm, ch in arms)
+    presets = _copies(d, rows, 't340-', 'F315', lambda sid: 't340-aldea-lejos', seeds)
+    save(d); print(','.join(presets))
+
+def gen_retsorda341(seeds=30):
+    """F316 (O3): retirada compacta y sorda. Copias de t197-ret-b{8,100}: compacta (retreat:compact) · compacta-sorda
+    (retreat:compact, retreat:deaf). Un preset t341-retirada-sorda, n = 30, sin mods, seed 34400 pareada. Sin Java."""
+    d = load()
+    arms = (('compacta', {'tags': ['retreat:compact']}), ('compacta-sorda', {'tags': ['retreat:compact', 'retreat:deaf']}))
+    rows = tuple((f't341-b{n}-{arm}', f't197-ret-b{n}', ch) for n in (8, 100) for arm, ch in arms)
+    presets = _copies(d, rows, 't341-', 'F316', lambda sid: 't341-retirada-sorda', seeds)
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -6051,7 +6085,8 @@ if __name__ == '__main__':
                    ('gen-ignis332', gen_ignis332), ('gen-equivale333', gen_equivale333),
                    ('gen-equivale334', gen_equivale334), ('gen-holdfirm335', gen_holdfirm335),
                    ('gen-retcompacta336', gen_retcompacta336), ('gen-aldeacurva337', gen_aldeacurva337),
-                   ('gen-cabvindi338', gen_cabvindi338)):
+                   ('gen-cabvindi338', gen_cabvindi338), ('gen-holdfirm339', gen_holdfirm339),
+                   ('gen-aldealejos340', gen_aldealejos340), ('gen-retsorda341', gen_retsorda341)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':

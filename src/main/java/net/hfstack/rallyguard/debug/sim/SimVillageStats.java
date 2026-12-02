@@ -18,7 +18,8 @@ import java.util.List;
  *     (the rest), {@code aldea:redNoTarget} (no living target), {@code aldea:nnDist} (mean flat-plus-height distance
  *     to the nearest living guard, -1 if none);</li>
  *     <li>at the end, over the living guards: {@code aldea:blueNoTarget}, {@code aldea:blueNoLos} (a living target
- *     but no line of sight to it).</li>
+ *     but no line of sight to it), {@code aldea:tgtDistEnd} (F315: mean distance guard -> its living target over the
+ *     living guards that have one, -1 if none).</li>
  * </ul>
  * Roof is tested before indoors (a unit on a roof has nothing over it anyway).
  */
@@ -59,8 +60,8 @@ public final class SimVillageStats {
     /** In endRun, before the units are removed. */
     public static void end(SimArena arena, SimScenario s, List<Guard> blue, List<LivingEntity> red) {
         if (!on(arena, s)) return;
-        int in = 0, roof = 0, street = 0, redNoTarget = 0, blueNoTarget = 0, blueNoLos = 0, nnN = 0;
-        double nnSum = 0;
+        int in = 0, roof = 0, street = 0, redNoTarget = 0, blueNoTarget = 0, blueNoLos = 0, nnN = 0, tdN = 0;
+        double nnSum = 0, tdSum = 0;
         for (LivingEntity e : red) {
             if (!e.isAlive()) continue;
             int k = place(arena, e);
@@ -79,8 +80,13 @@ public final class SimVillageStats {
         for (Guard g : blue) {
             if (!g.isAlive()) continue;
             LivingEntity t = g.getTarget();
-            if (t == null || !t.isAlive()) blueNoTarget++;
-            else if (!g.hasLineOfSight(t)) blueNoLos++;
+            if (t == null || !t.isAlive()) {
+                blueNoTarget++;
+                continue;
+            }
+            tdSum += Math.sqrt(g.distanceToSqr(t)); // F315
+            tdN++;
+            if (!g.hasLineOfSight(t)) blueNoLos++;
         }
         SimExtras.put("aldea:redIn", in);
         SimExtras.put("aldea:redRoof", roof);
@@ -89,5 +95,6 @@ public final class SimVillageStats {
         SimExtras.put("aldea:blueNoTarget", blueNoTarget);
         SimExtras.put("aldea:blueNoLos", blueNoLos);
         SimExtras.put("aldea:nnDist", nnN == 0 ? -1 : Math.round(nnSum / nnN * 10) / 10.0D);
+        SimExtras.put("aldea:tgtDistEnd", tdN == 0 ? -1 : Math.round(tdSum / tdN * 10) / 10.0D); // F315
     }
 }

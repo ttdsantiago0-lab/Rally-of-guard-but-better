@@ -68,6 +68,13 @@ public final class Breach {
      * melee guard of the same owner stands within {@link #YIELD_RANGE} blocks of it. False in the game.
      */
     public static boolean simMeleeFirst;
+    /**
+     * F315 (2026-12-02): simulation only, tag {@code door:far} (set in SimExtras.begin, cleared in finish): the target
+     * range of the rule goes from {@link #TARGET_RANGE} to {@link #FAR_RANGE}; a step that only happens because of the
+     * longer range (target beyond 16 blocks) counts {@code act:breachFar}. False in the game.
+     */
+    public static boolean simFar;
+    private static final double FAR_RANGE = 48.0D;
     private static final double YIELD_RANGE = 16.0D;
     private static final long CLOSE_AFTER_TICKS = 100L;
     private static final double CLOSE_ENEMY_RANGE = 24.0D; // F53: 8 -> 24
@@ -114,7 +121,8 @@ public final class Breach {
     public static void step(ServerLevel level, Guard g) {
         LivingEntity target = g.getTarget();
         long now = level.getGameTime();
-        if (target == null || !target.isAlive() || g.isPassenger() || g.distanceToSqr(target) > TARGET_RANGE * TARGET_RANGE
+        double range = simFar ? FAR_RANGE : TARGET_RANGE; // F315
+        if (target == null || !target.isAlive() || g.isPassenger() || g.distanceToSqr(target) > range * range
                 || g.getSensing().hasLineOfSight(target)) {
             BLIND_SINCE.remove(g.getUUID());
             return;
@@ -125,6 +133,9 @@ public final class Breach {
 
         BlockPos door = closedDoorNear(level, target.blockPosition());
         if (door == null) return;
+        if (simFar && g.distanceToSqr(target) > TARGET_RANGE * TARGET_RANGE) {
+            net.hfstack.rallyguard.debug.SimProbe.count(g, "act:breachFar"); // F315: only because of the longer range
+        }
         boolean ranged = WeaponProfile.forGuard(g) != null; // F64
         if (simMeleeFirst && ranged && meleeNear(level, g, door)) {
             net.hfstack.rallyguard.debug.SimProbe.count(g, "act:breachYield");
