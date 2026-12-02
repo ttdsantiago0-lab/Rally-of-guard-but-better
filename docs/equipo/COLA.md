@@ -67,8 +67,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F332]] | O5 | lanzada | 2026-12-02 | Jefes: el suelo contra Monstrosity (1 y 2 escudos netherita+) |
-| [[F334]] | O9 | pendiente | 2026-12-02 | Escala: ¿el freno de IA (`lod:ai:2:0`) sube el tope sin mods a 450–500 por bando sin cambiar quién gana? |
-| [[F335]] | O7 | pendiente | 2026-12-02 | Coordinación en mixto a 16: ¿la capa de grupo paga en vivos entre 8 y 32? |
+| [[F334]] | O9 | lanzada | 2026-12-02 | Escala: ¿el freno de IA (`lod:ai:2:0`) sube el tope sin mods a 450–500 por bando sin cambiar quién gana? |
+| [[F335]] | O7 | lanzada | 2026-12-02 | Coordinación en mixto a 16: ¿la capa de grupo paga en vivos entre 8 y 32? |
 
 ## Cerradas recientes (20 de 305; todas en las notas de objetivo)
 
