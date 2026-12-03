@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (44)
+## Vivas (46)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -72,6 +72,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F358]] | O5 | lanzada | 2026-12-03 | Jefes: ¿ráfaga con arcos contra el Luxtructosaurus que se cura? |
 | [[F359]] | O7 | lanzada | 2026-12-03 | Guardias contra guardias: M\* cuerpo a cuerpo a 16 |
 | [[F360]] |  | lanzada | 2026-12-03 | Armas: ¿el culatazo crudo estorba a distancia contra 16 Pax pistoleros? |
+| [[F361]] | O5 | pendiente | 2026-12-03 | Jefes: ¿`meleeSync` causa los cortes `stuck` junto al Ancient Remnant? |
+| [[F362]] | O7 | pendiente | 2026-12-03 | Guardias contra guardias: M\* con arcos a 16 |
 
 ## Cerradas recientes (20 de 327; todas en las notas de objetivo)
 
