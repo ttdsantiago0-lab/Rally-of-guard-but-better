@@ -6379,6 +6379,39 @@ def gen_endersuelo366(seeds=30):
         p['minutes'] = 5
     save(d); print(','.join(presets))
 
+def gen_mixto16c_367(seeds=30):
+    """F343 (O7): 2.º lote de F341 fila 20. Copia exacta de las 2 filas 20 de gen_llano365 (t308-v12 / -solo con
+    blue 16, mix:shield=8,archer=8, guardians:minecraft:vindicator:20). Un preset t367-mixto16c, n = 30, seed 37500
+    pareada, mods iceandfire,uranus,jupiter,alexscaves,citadel. Sin Java."""
+    d = load()
+    rows = tuple((f't367-r20{solo}', f't308-v12{solo}', {'blue': 16, 'role': 'mix:shield=8,archer=8'})
+                 for solo in ('', '-solo'))
+    presets = _copies(d, rows, 't367-', 'F343', lambda sid: 't367-mixto16c', seeds)
+    for sc in d['scenarios']:
+        if sc['id'].startswith('t367-'):
+            sc['tags'] = ['guardians:minecraft:vindicator:20' if t == 'guardians:minecraft:vindicator:12' else t
+                          for t in sc['tags']]
+            sc['note'] += ', rojo = 20 vindicator'
+    save(d); print(','.join(presets))
+
+def gen_buttraw_368(seeds=30):
+    """F344: culatazo sin el goal propio (gun:buttRaw, Java solo-sim) junto al goal crudo de Scorched Guns. V = copias
+    de t350-v16-base como gen_armapropia2_363 (base, own-butt de referencia, buttraw). P = t350-v16-base con rojo = 8
+    pillager + redHand:scguns:pax (threat:pillager): base, buttraw. Un preset t368-culata-cruda, n = 30, seed 37600
+    pareada, mods=bestiario."""
+    d = load()
+    pax = {'redSpec': {'kind': 'pillager'}, 'red': 8}
+    rows = (('t368-v-base', 't350-v16-base', {}),
+            ('t368-v-own-butt', 't350-v16-base', {'tags': ['gun:own', 'gun:butt']}),
+            ('t368-v-buttraw', 't350-v16-base', {'tags': ['gun:buttRaw']}),
+            ('t368-p-base', 't350-v16-base', dict(pax, tags=['redHand:scguns:pax'])),
+            ('t368-p-buttraw', 't350-v16-base', dict(pax, tags=['gun:buttRaw', 'redHand:scguns:pax'])))
+    presets = _copies(d, rows, 't368-', 'F344', lambda sid: 't368-culata-cruda', seeds)
+    for sc in d['scenarios']:
+        if sc['id'].startswith('t368-p-'):
+            sc['tags'] = ['threat:pillager' if t == 'threat:vindicator' else t for t in sc['tags']]
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -6402,7 +6435,8 @@ if __name__ == '__main__':
                    ('gen-llano359', gen_llano359), ('gen-equivale360', gen_equivale360),
                    ('gen-endercurva361', gen_endercurva361), ('gen-armapropia362', gen_armapropia362),
                    ('gen-armapropia2-363', gen_armapropia2_363), ('gen-topelod364', gen_topelod364),
-                   ('gen-llano365', gen_llano365), ('gen-endersuelo366', gen_endersuelo366)):
+                   ('gen-llano365', gen_llano365), ('gen-endersuelo366', gen_endersuelo366),
+                   ('gen-mixto16c-367', gen_mixto16c_367), ('gen-buttraw-368', gen_buttraw_368)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':

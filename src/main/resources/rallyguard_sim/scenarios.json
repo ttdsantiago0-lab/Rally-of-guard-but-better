@@ -8083,6 +8083,25 @@
    ],
    "seeds": 30,
    "minutes": 5
+  },
+  "t367-mixto16c": {
+   "scenarios": [
+    "t367-r20",
+    "t367-r20-solo"
+   ],
+   "seeds": 30,
+   "minutes": 3
+  },
+  "t368-culata-cruda": {
+   "scenarios": [
+    "t368-v-base",
+    "t368-v-own-butt",
+    "t368-v-buttraw",
+    "t368-p-base",
+    "t368-p-buttraw"
+   ],
+   "seeds": 30,
+   "minutes": 3
   }
  },
  "checks": [
@@ -126220,6 +126239,211 @@
    "red": {
     "kind": "cataclysm:ender_guardian",
     "count": 1,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t367-r20",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "struct",
+    "guardians:minecraft:vindicator:20"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mix:shield=8,archer=8",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "minutes": 3,
+   "note": "F343: copia de t308-v12, blue = 16, role = mix:shield=8,archer=8, rojo = 20 vindicator"
+  },
+  {
+   "id": "t367-r20-solo",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "struct",
+    "guardians:minecraft:vindicator:20",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mix:shield=8,archer=8",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "minutes": 3,
+   "note": "F343: copia de t308-v12-solo, blue = 16, role = mix:shield=8,archer=8, rojo = 20 vindicator"
+  },
+  {
+   "id": "t368-v-base",
+   "terrain": "flat",
+   "distance": 24,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "off:morale",
+    "measuredist",
+    "gunItem:scguns:callwell"
+   ],
+   "note": "F344: copia de t350-v16-base (control)",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "gunner",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 16,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t368-v-own-butt",
+   "terrain": "flat",
+   "distance": 24,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "off:morale",
+    "measuredist",
+    "gunItem:scguns:callwell",
+    "gun:own",
+    "gun:butt"
+   ],
+   "note": "F344: copia de t350-v16-base, tags = ['gun:own', 'gun:butt']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "gunner",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 16,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t368-v-buttraw",
+   "terrain": "flat",
+   "distance": 24,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "off:morale",
+    "measuredist",
+    "gunItem:scguns:callwell",
+    "gun:buttRaw"
+   ],
+   "note": "F344: copia de t350-v16-base, tags = ['gun:buttRaw']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "gunner",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 16,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t368-p-base",
+   "terrain": "flat",
+   "distance": 24,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:pillager",
+    "off:morale",
+    "measuredist",
+    "gunItem:scguns:callwell",
+    "redHand:scguns:pax"
+   ],
+   "note": "F344: copia de t350-v16-base, redSpec = {'kind': 'pillager'}, red = 8, tags = ['redHand:scguns:pax']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "gunner",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t368-p-buttraw",
+   "terrain": "flat",
+   "distance": 24,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:pillager",
+    "off:morale",
+    "measuredist",
+    "gunItem:scguns:callwell",
+    "gun:buttRaw",
+    "redHand:scguns:pax"
+   ],
+   "note": "F344: copia de t350-v16-base, redSpec = {'kind': 'pillager'}, red = 8, tags = ['gun:buttRaw', 'redHand:scguns:pax']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "gunner",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 8,
     "role": "native",
     "rank": 0,
     "formation": "LINE",

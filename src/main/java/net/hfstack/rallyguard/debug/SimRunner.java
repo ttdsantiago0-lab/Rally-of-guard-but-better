@@ -2073,6 +2073,7 @@ public final class SimRunner {
         net.hfstack.rallyguard.command.InstructionRunner.simHoldNoKite = false; // F310
         net.hfstack.rallyguard.compat.ScorchedGunsCompat.simButt = false; // F326: never leaks into play
         net.hfstack.rallyguard.compat.ScorchedGunsCompat.simOwnGoal = false; // F338: never leaks into play
+        net.hfstack.rallyguard.compat.ScorchedGunsCompat.simButtRaw = false; // F344: never leaks into play
         net.hfstack.rallyguard.combat.MeleeWindows.simSpread = false; // F206
         net.hfstack.rallyguard.tactics.Tactics.simNoGroup = false; // F79: never leaks into play
         net.hfstack.rallyguard.tactics.Tactics.simNoGroupRed = false; // F85

@@ -140,6 +140,13 @@ public final class ScorchedGunsCompat {
      * it, so the combat gate is untouched). True = it struck (the gun goal skips this tick).
      */
     static boolean tryButt(Guard guard, GunAmmo.Rationed goal) {
+        if (!strike(guard, goal.lastButt)) return false;
+        goal.lastButt = guard.level().getGameTime();
+        return true;
+    }
+
+    /** F344: the stroke itself; the caller owns the cooldown clock ({@code lastButt}) and sets it when this is true. */
+    private static boolean strike(Guard guard, long lastButt) {
         // F328 (sim only, telemetry): one counter per early exit, so the runs say WHICH check stops every stroke
         net.hfstack.rallyguard.debug.SimProbe.count(guard, "butt:calls");
         if (guard.getOwnerId() == null) return buttExit(guard, "butt:noOwner");
@@ -147,12 +154,11 @@ public final class ScorchedGunsCompat {
         if (target == null || !target.isAlive()) return buttExit(guard, "butt:noTarget");
         if (target.hurtTime > 0) return buttExit(guard, "butt:hurt");
         long now = guard.level().getGameTime();
-        if (now - goal.lastButt < BUTT_COOLDOWN) return buttExit(guard, "butt:cool");
+        if (now - lastButt < BUTT_COOLDOWN) return buttExit(guard, "butt:cool");
         float[] stats = meleeStats(guard.getMainHandItem());
         if (stats == null || stats[0] <= 0) return buttExit(guard, "butt:stats");
         double reach = stats[1] > 0 ? stats[1] : BUTT_DEFAULT_REACH;
         if (guard.distanceTo(target) > reach) return buttExit(guard, "butt:far");
-        goal.lastButt = now;
         guard.getLookControl().setLookAt(target, 30.0F, 30.0F);
         guard.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
         float before = target.getHealth();
@@ -178,6 +184,60 @@ public final class ScorchedGunsCompat {
         return target != null && target.isAlive() && guard.distanceTo(target) <= BUTT_DEFAULT_REACH;
     }
 
+    /**
+     * F344 (2026-12-03, SIMULATION ONLY, tag {@code gun:buttRaw}; set by SimExtras.begin, cleared by
+     * SimRunner.finishBatch): the butt stroke as a separate piece, next to Scorched Guns' raw GunAttackGoal, which is
+     * neither removed nor wrapped. {@link ButtGoal} has NO flags, so it never blocks (nor is blocked by) the gun goal;
+     * it owns its own cooldown. The gun:own / gun:butt path is untouched. Never on outside the simulation.
+     */
+    public static boolean simButtRaw;
+
+    /** F344: flagless goal - while a gunner's target is within butt reach, try one stroke every tick. */
+    static final class ButtGoal extends Goal {
+        private final Guard guard;
+        private long lastButt = Long.MIN_VALUE / 2;
+
+        ButtGoal(Guard guard) {
+            this.guard = guard; // no setFlags: an empty flag set locks nothing in the GoalSelector
+        }
+
+        private boolean active() {
+            return simButtRaw && isGun(guard.getMainHandItem()) && buttNear(guard);
+        }
+
+        @Override
+        public boolean canUse() {
+            return active();
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return active();
+        }
+
+        @Override
+        public boolean requiresUpdateEveryTick() {
+            return true;
+        }
+
+        @Override
+        public void tick() {
+            if (strike(guard, lastButt)) lastButt = guard.level().getGameTime();
+        }
+    }
+
+    /** F344: adds the flagless butt goal once (only while the sim tag gun:buttRaw is on). */
+    private static void ensureButtGoal(Guard guard) {
+        if (!simButtRaw) return;
+        try {
+            boolean present = guard.goalSelector.getAvailableGoals().stream()
+                    .anyMatch(wrapped -> wrapped.getGoal() instanceof ButtGoal);
+            if (!present) guard.goalSelector.addGoal(0, new ButtGoal(guard));
+        } catch (RuntimeException | LinkageError e) {
+            LOGGER.warn("[rallyguard] gun:buttRaw could not add the butt goal ({})", e.toString());
+        }
+    }
+
     /** A guard hit by a bullet: the adaptive stand-off moves it further out (FieldManual). */
     @SubscribeEvent
     public void onBulletHit(net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post event) {
@@ -192,6 +252,7 @@ public final class ScorchedGunsCompat {
     public void onJoin(EntityJoinLevelEvent event) {
         if (event.getLevel().isClientSide() || !(event.getEntity() instanceof Guard guard)) return;
         ensureRationed(guard);
+        ensureButtGoal(guard); // F344 (sim only)
     }
 
     /** Gives the guard Rally's rationed gun goal (priority 2) if it doesn't have it yet. */
@@ -225,6 +286,10 @@ public final class ScorchedGunsCompat {
 
     @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOWEST)
     public void onEquipmentChange(net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent event) {
+        if (simButtRaw && event.getSlot() == net.minecraft.world.entity.EquipmentSlot.MAINHAND
+                && event.getEntity() instanceof Guard bg && !bg.level().isClientSide()) {
+            ensureButtGoal(bg); // F344 (sim only): never touches the raw gun goal
+        }
         if (!simOwnGoal || event.getSlot() != net.minecraft.world.entity.EquipmentSlot.MAINHAND) return;
         if (!(event.getEntity() instanceof Guard guard) || guard.level().isClientSide()) return;
         try {

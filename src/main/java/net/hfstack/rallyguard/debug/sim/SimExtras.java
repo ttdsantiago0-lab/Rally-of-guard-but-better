@@ -106,6 +106,7 @@ public final class SimExtras {
         net.hfstack.rallyguard.compat.ScorchedGunsCompat.simButt = s.tags().contains("gun:butt"); // F326 (sim only)
         buttTagged = s.tags().contains("gun:butt"); // F328
         net.hfstack.rallyguard.compat.ScorchedGunsCompat.simOwnGoal = s.tags().contains("gun:own"); // F338 (sim only)
+        net.hfstack.rallyguard.compat.ScorchedGunsCompat.simButtRaw = s.tags().contains("gun:buttRaw"); // F344 (sim only)
         GUN_GOAL_SEEN.clear(); // F338
         net.hfstack.rallyguard.tactics.Tactics.simRetreatRepath = s.tags().contains("retreat:repath") ? Boolean.TRUE : s.tags().contains("off:retreatRepath") ? Boolean.FALSE : null; // F266/F269: null = config key
         net.hfstack.rallyguard.tactics.Tactics.simRetreatDeaf = s.tags().contains("retreat:deaf"); // F266
