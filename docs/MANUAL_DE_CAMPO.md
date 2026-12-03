@@ -1432,6 +1432,14 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
 - A distancia no cuesta: contra 8 Pax pistoleros 7,10 → 6,90 vivos (z −0,4); no hay culatazos porque nadie llega cerca.
 - Tercera semilla a favor (F338, F339, F344). Sigue solo-sim; activarlo en el juego lo decide David.
 
+## Ronda 370 (F347): el culatazo se confirma con otra semilla (2026-12-03; `tools/torneo-data/t370/`)
+
+- Misma prueba que la ronda 368 con semilla 37900: contra 16 vindicadores 2,40 → 4,43 vivos de 8 y 63 → 87 % de
+  victorias. Juntando las dos semillas (n = 60 pareadas): +1,83 vivos (z 4,4), +27 pp de victorias.
+- A distancia contra 8 Pax pistoleros no hay culatazos, pero las dos semillas dan un pequeño coste: −0,55 vivos
+  (z −1,7, dentro de la regla), victoria 100 → 92 % (z −2,3), −8,6 de daño (z −2,8). Causa sin medir.
+- Sigue solo-sim; activarlo en el juego lo decide David.
+
 ## Ronda 369 (F345): el goal de armas de Rally no dispara peor a distancia (2026-12-03; `tools/torneo-data/t369/`)
 
 - 8 pistoleros contra 8 Pax pistoleros, crudo de Scorched Guns frente a `gun:own` (n = 30 pareadas): mismo daño
