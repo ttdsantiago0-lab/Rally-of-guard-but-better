@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-02T14:55:00Z",
+  "ultimo_turno": "2026-12-03T13:55:00Z",
   "dia": "2026-12-03",
   "turnos_hoy": {
     "orquestador": 1,
@@ -127,7 +127,9 @@
     "F290 (1-dic, solo sim, 3 semillas, n=150 pareadas): retreat:deaf (en la retirada el guardia no se vuelve contra quien le dispara si esta a mas de 3 bloques) sobre el re-encaminado por defecto: 'vuelven los 4 al refugio' contra 8 saqueadores +22,7 pp (3,9 EE; 36 % -> 59 %), dano recibido a la mitad, vivos igual. Coste: quedan +1,4 saqueadores vivos y el azul casi nunca gana la escaramuza. Ponerlo por defecto = David",
     "Informar a David (no bloquea, presupuesto suyo): el 1-dic a las 04:11Z se agotaron los 24 analistas del dia (el temporal de 60 caduco el 30-nov) y las filas de simulacion ya iban en 3174 de 3000. Los lotes de F304, F308 y F309 terminaron sin veredicto y el ciclo queda parado ~20 h hasta medianoche UTC. Con el ritmo actual (3-4 lotes por hora) 24 analistas duran ~5 h",
     "2-dic: MANTENER firme (hold:firm, F310+F314): gana siempre y 25-30 s antes, mismos vivos (+4 pp a 100 en la union, sin significacion), +50 % de coste por tick a 100; en el juego se ve volver al puesto. Defecto = decision de David",
-    "Pregunta a David (F310+F322, n=60): MANTENER firme (hold:firm) hace volver al puesto a los guardias bajo MANTENER; gana siempre, ~33 s antes y +6,5 pp vivos a 100 (4,7 EE). ¿Se activa en el juego? Si sí: clave de config + regresion"
+    "Pregunta a David (F310+F322, n=60): MANTENER firme (hold:firm) hace volver al puesto a los guardias bajo MANTENER; gana siempre, ~33 s antes y +6,5 pp vivos a 100 (4,7 EE). ¿Se activa en el juego? Si sí: clave de config + regresion",
+    "3-dic (pendiente de F338, no bloquea): leyendo codigo, el goal de armas de Scorched Guns (prioridad 1) tapa al de Rally (prioridad 2) en todo guardia con arma: en el juego la municion de pistoleros no se cobraria y la punteria seria 1 en vez de 4 + maestria. Si F338 lo confirma: ¿se quita el goal crudo en el juego (municion finita y mejor punteria, como se diseno en 3H.1)? Decision de David",
+    "Informar a David (presupuesto suyo, 2.a vez): el 2-dic los 24 analistas se agotaron a las 14:57Z y 5 lotes quedaron ~23 h sin leer"
   ],
   "despachadas": [
     "F15",
@@ -346,7 +348,8 @@
     "F330+F331 (2-dic t13 Opus, un solo ejecutor; sin Java; seeds 36000/36100)",
     "F332+F333 (2-dic t14, un solo ejecutor)",
     "F334+F335 (un solo turno de ejecutor; orquestador t15 2-dic)",
-    "F336+F337 (2-dic t16 Opus, un solo ejecutor; sin Java; seeds 36600/36700)"
+    "F336+F337 (2-dic t16 Opus, un solo ejecutor; sin Java; seeds 36600/36700)",
+    "3-dic t1 (Fable): ejecutor F338; analistas F332+F336+F337 y F334+F335 (re-despacho: sin presupuesto el 2-dic)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -585,14 +588,16 @@
     "F327": "CERRADA 2-dic: NO SIRVE (1.er fallo del escenario) -> F329",
     "F328": "despachada t12 (diagnostico culatazo, t352-culatazo-vida, seed 35700, n=5)",
     "F329": "despachada t12 (t353-pelea-larga2, seed 35900, n=8, sin mods)",
-    "F332": "despachada 2-dic t14: t357-monst-suelo, seed 36200",
+    "F332": "lote terminado el 2-dic sin analista (presupuesto 24/24); analista re-despachado 3-dic t1",
     "F333": "CERRADA: VERDE 0 rojas de 68",
-    "F334": "despachada t15 2-dic (escala O9, sin Java)",
-    "F335": "despachada t15 2-dic (O7 mixto a 16, sin Java)",
-    "F336": "despachada t16 2-dic (GvG M* cuerpo a cuerpo 34/36/38, sin Java)",
-    "F337": "despachada t16 2-dic (curva escudos contra Ender Guardian 2/3/4/6, sin Java)"
+    "F334": "lote terminado el 2-dic sin analista (presupuesto 24/24); analista re-despachado 3-dic t1",
+    "F335": "lote terminado el 2-dic sin analista (presupuesto 24/24); analista re-despachado 3-dic t1",
+    "F336": "lote terminado el 2-dic sin analista (presupuesto 24/24); analista re-despachado 3-dic t1",
+    "F337": "lote terminado el 2-dic sin analista (presupuesto 24/24); analista re-despachado 3-dic t1",
+    "F338": "despachada 3-dic t1 (Fable): t362-arma-propia seed 36800 n=30 + regresion seed 36900, Java solo-sim"
   },
   "pendiente_fable": [
+    "HECHO 3-dic t1 (Fable): culatazo regla 8 leido: Scorched Guns anade su GunAttackGoal crudo en prioridad 1 (GunnerMobSpawner.onLivingEquipmentChange/reassessWeaponGoal; hasGunAttackGoal no ve GunAmmo.Rationed) y tapa al de Rally (prioridad 2): ni culatazo, ni municion cobrada, ni punteria 4. Sin medir aun -> F338 (gun:own solo sim, prueba de vida). SIGUEN para Fable: pelea larga 3.a (F327+F329), casas door:far, refugio, coordinacion a 8 interior, mazmorras, FLANQUEAR lento, O10",
     "2-dic t13 (Opus): (a) culatazo F326+F328 2.o fallo -> regla 8: leer ScorchedGunsCompat.onJoin y goalSelector (blue.shots=0 con blueProj~400: las balas no salen de GunAmmo.Rationed); (b) pelea larga F327+F329: rr100 a una corrida (5/8 >= 60 s, 75 %); decidir 3.a variante (distancia 64-80 o 150 v 150) o cerrar",
     "HECHO 2-dic t1 (Fable): (1) regla 8 de MANTENER leida: F297 se leyo al reves (ordT90R/I = familias arco/cuerpo a cuerpo; I 'rapido' era -1 = nunca); la medida exige a los escudos no tener blanco aunque la orden da engage=true; y nada devuelve al guardia al puesto (UN postAndMove, RETURN_TO_SLOT pide rango >= 2 y sale 0 veces, correa 16+, kite y REPOSITION pisan el camino) -> F310 (hold:firm, solo sim, medida por posicion). (2) regla 8 de RETIRARSE a escala: geometria, no desobediencia: COLUMN centrada en el refugio = +-23,75 bloques a 100 contra radio 8 -> llegada esperada 0,67, medida 0,694 -> F311 (retreat:compact, sin Java). OJO analistas: en las claves ord*, R = Ranged, I = Infantry, -1 = nunca. SIGUEN para Fable: arcos sin amenaza a 8 (F289/F292: blanco del saqueador), mazmorras interior (F247/F251/F303), FLANQUEAR lento (F279), caballeria F104, O10 variable, AC MagnetUtil (F261), Shield Grid",
     "MAZMORRAS 2.o NEUTRO (1-dic t10, Opus): la capa de grupo no ahorra vivos en la cabana de AC ni con 8 (F247) ni con 16 vindicadores (F251 + F303, n=60, +0,17 +- 0,19); en llano solo acorta. Regla 8: leer por que el grupo no pinta en interior (foco/puestos/formacion en pasillos, melee cap) antes de otra ficha de mazmorra",

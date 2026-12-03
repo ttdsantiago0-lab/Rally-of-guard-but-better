@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (43)
+## Vivas (39)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -66,21 +66,12 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F302]] |  | cerrado | 2026-12-01 | Guardias contra guardias: ¿cuántos guardias vale la coordinación a 32? |
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
-| [[F332]] | O5 | lanzada | 2026-12-02 | Jefes: el suelo contra Monstrosity (1 y 2 escudos netherita+) |
-| [[F334]] | O9 | lanzada | 2026-12-02 | Escala: ¿el freno de IA (`lod:ai:2:0`) sube el tope sin mods a 450–500 por bando sin cambiar quién gana? |
-| [[F335]] | O7 | lanzada | 2026-12-02 | Coordinación en mixto a 16: ¿la capa de grupo paga en vivos entre 8 y 32? |
-| [[F336]] | O7 | lanzada | 2026-12-02 | Guardias contra guardias: fijar M* cuerpo a cuerpo a 32 sin interpolar |
-| [[F337]] | O5 | lanzada | 2026-12-02 | Jefes: ¿cuántos escudos netherita+ bastan contra el Ender Guardian? |
+| [[F338]] |  | pendiente | 2026-12-03 | Armas de fuego: ¿corre el goal de Rally o el de Scorched Guns? (quitar el goal crudo, etiqueta `gun:own`) |
 
-## Cerradas recientes (20 de 305; todas en las notas de objetivo)
+## Cerradas recientes (20 de 310; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F312]] | O2 | MÁS DE 12 |
-| [[F313]] | O4 | NEUTRO — y peor: montar CUESTA contra vindicadores |
-| [[F314]] | responsividad | SOLO TIEMPO |
-| [[F315]] | O2 | SOLO A 8 |
-| [[F316]] | O3 | NO ES EL GIRO |
 | [[F317]] | O4 | ES IR MONTADO |
 | [[F318]] | O2 | NO |
 | [[F319]] | O4 | SIRVE EN LOS DOS |
@@ -95,7 +86,12 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F329]] | O7 | (en [[Turnos 2026-12-02]]) 1. Veredictos F328 y F329 leídos; los dos a Fable (regla 8 / decisión de 3.ª); sin intentos ni issue. |
 | [[F330]] | O5 | 3 BASTAN |
 | [[F331]] | O7 | VALE ≈ 1,125× |
+| [[F332]] | O5 | (en [[Turnos 2026-12-03]]) Veredictos nuevos: ninguno. |
 | [[F333]] |  | VERDE |
+| [[F334]] | O9 | (en [[Turnos 2026-12-03]]) Veredictos nuevos: ninguno. |
+| [[F335]] | O7 | (en [[Turnos 2026-12-03]]) Veredictos nuevos: ninguno. |
+| [[F336]] | O7 | (en [[Turnos 2026-12-03]]) Veredictos nuevos: ninguno. |
+| [[F337]] | O5 | (en [[Turnos 2026-12-03]]) Veredictos nuevos: ninguno. |
 
 ## Objetivos
 
@@ -111,6 +107,6 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 
 ## Bitácora
 
-[[Turnos 2026-11-24]] · [[Turnos 2026-11-25]] · [[Turnos 2026-11-28]] · [[Turnos 2026-11-29]] · [[Turnos 2026-11-30]] · [[Turnos 2026-12-01]] · [[Turnos 2026-12-02]] (las anteriores en `docs/equipo/turnos/`)
+[[Turnos 2026-11-25]] · [[Turnos 2026-11-28]] · [[Turnos 2026-11-29]] · [[Turnos 2026-11-30]] · [[Turnos 2026-12-01]] · [[Turnos 2026-12-02]] · [[Turnos 2026-12-03]] (las anteriores en `docs/equipo/turnos/`)
 
 <!-- fin del índice: lo que se escriba debajo de esta línea se migra a notas con tools/cola_grafo.py -->
