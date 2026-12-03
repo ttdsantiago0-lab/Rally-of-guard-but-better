@@ -1407,3 +1407,9 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
 
 - Con los defectos de hoy, 400 v 400 sin mods cumple en 20/20 (p99 43,7 ms, 0,29 % de ticks lentos); 450 v 450 ya no
   (p99 52,1, 6/20). Rally sigue en ≈ 6 % del tick. Sin jugador cerca; peleas cortadas por `stuck` a ≈ 110 s.
+
+## Ronda 358 (F334): con el freno de IA el tope sin mods llega a 500 por bando (2026-12-03; `tools/torneo-data/t358/`)
+
+- `lod:ai:2:0` (todos los mobs piensan 1 de cada 2 ticks) baja el p99 del servidor ≈ 12 ms: 450 v 450 31,8 ms, 500 v 500
+  35,3 ms, 20/20 cumplen. Sin freno, 450 v 450 cumplió 19/20 en este runner (p99 43,8). Solo sim, sin jugador cerca.
+- Coste: las flechas caen a la mitad y el espejo se aparta de 0,5 con freno (a 500, E 0,473): no es neutro a gran escala.

@@ -88,8 +88,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F331]] | O7 | VALE ≈ 1,125× |
 | [[F332]] | O5 | (en [[Turnos 2026-12-03]]) Veredictos nuevos: ninguno. |
 | [[F333]] |  | VERDE |
-| [[F334]] | O9 | (en [[Turnos 2026-12-03]]) Veredictos nuevos: ninguno. |
-| [[F335]] | O7 | (en [[Turnos 2026-12-03]]) Veredictos nuevos: ninguno. |
+| [[F334]] | O9 | SUBE A 500 |
+| [[F335]] | O7 | NO DISCRIMINA |
 | [[F336]] | O7 | (en [[Turnos 2026-12-03]]) Veredictos nuevos: ninguno. |
 | [[F337]] | O5 | (en [[Turnos 2026-12-03]]) Veredictos nuevos: ninguno. |
 
