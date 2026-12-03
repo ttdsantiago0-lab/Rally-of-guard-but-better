@@ -1431,3 +1431,10 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   `gun:own` (4,87, diferencia no medible).
 - A distancia no cuesta: contra 8 Pax pistoleros 7,10 → 6,90 vivos (z −0,4); no hay culatazos porque nadie llega cerca.
 - Tercera semilla a favor (F338, F339, F344). Sigue solo-sim; activarlo en el juego lo decide David.
+
+## Ronda 369 (F345): el goal de armas de Rally no dispara peor a distancia (2026-12-03; `tools/torneo-data/t369/`)
+
+- 8 pistoleros contra 8 Pax pistoleros, crudo de Scorched Guns frente a `gun:own` (n = 30 pareadas): mismo daño
+  (186 / 188), misma distancia de tiro (17 bloques), algo más de aciertos por disparo (61 → 66 %) y de vivos
+  (6,53 → 7,53), ninguno a 2,5 EE. Con 16 Pax (suelo) tampoco hay diferencia: el −44 de F339 fue ruido.
+- Quitar el goal crudo en el juego sigue siendo decisión de David; a distancia no cuesta.
