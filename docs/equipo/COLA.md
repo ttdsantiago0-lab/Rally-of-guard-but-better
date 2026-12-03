@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (42)
+## Vivas (41)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -68,14 +68,12 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F340]] | O9 | lanzada | 2026-12-03 | Escala: ¿el freno de IA (`lod:ai:2:0`) llega a 600 por bando sin mods, y sesga? |
 | [[F343]] | O7 | lanzada | 2026-12-03 | Coordinación en mixto a 16 contra 20 vindicadores, 2.º lote: ¿paga juntando n = 60? |
-| [[F345]] |  | pendiente | 2026-12-03 | Armas: ¿por qué el goal propio (`gun:own`) hace menos daño a distancia? |
-| [[F346]] |  | pendiente | 2026-12-03 | Regresión: contar los atascos aparte de las olas |
+| [[F345]] |  | lanzada | 2026-12-03 | Armas: ¿por qué el goal propio (`gun:own`) hace menos daño a distancia? |
 
-## Cerradas recientes (20 de 315; todas en las notas de objetivo)
+## Cerradas recientes (20 de 316; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F323]] | O3 | CONFIRMA Y NO ESTORBA |
 | [[F324]] |  | Veredicto: EXIGE JUGADOR |
 | [[F325]] | O9 | SUBE: tope sin mods ≥ 400 por bando (400 cumple 20/20; 450 no, 6/20); Rally ≈ 6 % del tick. |
 | [[F326]] |  | CAPACIDAD FALTA |
@@ -95,6 +93,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F341]] | O7 | (en [[Turnos 2026-12-03]]) Veredictos nuevos (3): |
 | [[F342]] | O5 | (en [[Turnos 2026-12-03]]) Veredictos nuevos (3): |
 | [[F344]] |  | (en [[Turnos 2026-12-03]]) 1. Un veredicto nuevo (F344 APRUEBA, regresión verde); sin intentos ni issue. |
+| [[F346]] |  | Veredicto: SIRVE |
 
 ## Objetivos
 
