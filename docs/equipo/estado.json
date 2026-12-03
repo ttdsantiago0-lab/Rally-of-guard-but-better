@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-03T14:35:00Z",
+  "ultimo_turno": "2026-12-03T14:55:00Z",
   "dia": "2026-12-03",
   "turnos_hoy": {
     "orquestador": 4,
@@ -353,7 +353,8 @@
     "F336+F337 (2-dic t16 Opus, un solo ejecutor; sin Java; seeds 36600/36700)",
     "3-dic t1 (Fable): ejecutor F338; analistas F332+F336+F337 y F334+F335 (re-despacho: sin presupuesto el 2-dic)",
     "F339+F340+F341+F342 (3-dic t2 Opus, un solo ejecutor; sin Java; seeds 37000-37300)",
-    "F343+F344 (un solo turno de ejecutor; orquestador turno 3 del 3-dic)"
+    "F343+F344 (un solo turno de ejecutor; orquestador turno 3 del 3-dic)",
+    "F345+F346 (3-dic t4 Opus, un solo ejecutor)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -604,7 +605,9 @@
     "F341": "CERRADA: NEUTRO A 16; 2.o lote F343",
     "F342": "CERRADA: 1 NO BASTA",
     "F343": "despachada 3-dic t3",
-    "F344": "CERRADA: APRUEBA (V +1,63 z 2,8; P -0,20 z -0,4), a la lista de David; reg-olas seed 36900 pendiente"
+    "F344": "CERRADA: APRUEBA (V +1,63 z 2,8; P -0,20 z -0,4), regresion verde (reg-olas seed 36900); a la lista de David",
+    "F345": "despachada 3-dic t4 (diagnostico gun:own a distancia, 8 Pax, seed 37800)",
+    "F346": "despachada 3-dic t4 (regresion: stuck aparte de waves, solo tools/)"
   },
   "pendiente_fable": [
     "HECHO 3-dic t1 (Fable): culatazo regla 8 leido: Scorched Guns anade su GunAttackGoal crudo en prioridad 1 (GunnerMobSpawner.onLivingEquipmentChange/reassessWeaponGoal; hasGunAttackGoal no ve GunAmmo.Rationed) y tapa al de Rally (prioridad 2): ni culatazo, ni municion cobrada, ni punteria 4. Sin medir aun -> F338 (gun:own solo sim, prueba de vida). SIGUEN para Fable: pelea larga 3.a (F327+F329), casas door:far, refugio, coordinacion a 8 interior, mazmorras, FLANQUEAR lento, O10",
