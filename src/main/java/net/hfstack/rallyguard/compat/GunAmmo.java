@@ -133,6 +133,7 @@ public final class GunAmmo {
         if (after <= before) return;
         int rounds = after - before;
         int paid = Ammo.consume(guard, s -> s.is(ammo), rounds);
+        if (net.hfstack.rallyguard.debug.sim.SimExtras.running()) net.hfstack.rallyguard.debug.SimProbe.add(guard, "gun:paid", paid); // F338
         if (paid < rounds) setMagazine(gun, before + paid);
     }
 
@@ -231,6 +232,7 @@ public final class GunAmmo {
 
         @Override
         public void tick() {
+            if (net.hfstack.rallyguard.debug.sim.SimExtras.running()) net.hfstack.rallyguard.debug.SimProbe.count(guard, "gun:ownTicks"); // F338
             // F326 (simulation only, tag gun:butt): a gunner with the target in reach clubs it instead of shooting this tick
             if (ScorchedGunsCompat.simButt && ScorchedGunsCompat.buttNear(guard)) {
                 net.hfstack.rallyguard.debug.SimProbe.count(guard, "butt:near"); // F328: counted whether tryButt strikes or not

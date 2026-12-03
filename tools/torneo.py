@@ -6309,6 +6309,16 @@ def gen_endercurva361(seeds=30):
         p['minutes'] = 5
     save(d); print(','.join(presets))
 
+def gen_armapropia362(seeds=30):
+    """F338: ¿corre el goal de Rally o el de Scorched Guns? Copias exactas de t350-v16-base (8 pistoleros callwell
+    contra 16 vindicadores, llano, off:morale): base / own (gun:own, Java solo-sim: quita el GunAttackGoal crudo) /
+    own-butt (gun:own + gun:butt). Un preset t362-arma-propia, n = 30, seed 36800 pareada, mods=bestiario."""
+    d = load()
+    rows = (('t362-base', 't350-v16-base', {}), ('t362-own', 't350-v16-base', {'tags': ['gun:own']}),
+            ('t362-own-butt', 't350-v16-base', {'tags': ['gun:own', 'gun:butt']}))
+    presets = _copies(d, rows, 't362-', 'F338', lambda sid: 't362-arma-propia', seeds)
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -6330,7 +6340,7 @@ if __name__ == '__main__':
                    ('gen-monstcurva355', gen_monstcurva355), ('gen-equivalearcos356', gen_equivalearcos356),
                    ('gen-monstsuelo357', gen_monstsuelo357), ('gen-topelod358', gen_topelod358),
                    ('gen-llano359', gen_llano359), ('gen-equivale360', gen_equivale360),
-                   ('gen-endercurva361', gen_endercurva361)):
+                   ('gen-endercurva361', gen_endercurva361), ('gen-armapropia362', gen_armapropia362)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':

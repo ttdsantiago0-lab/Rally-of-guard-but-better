@@ -8035,6 +8035,15 @@
    ],
    "seeds": 30,
    "minutes": 5
+  },
+  "t362-arma-propia": {
+   "scenarios": [
+    "t362-base",
+    "t362-own",
+    "t362-own-butt"
+   ],
+   "seeds": 30,
+   "minutes": 3
   }
  },
  "checks": [
@@ -125653,6 +125662,99 @@
    "red": {
     "kind": "cataclysm:ender_guardian",
     "count": 1,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t362-base",
+   "terrain": "flat",
+   "distance": 24,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "off:morale",
+    "measuredist",
+    "gunItem:scguns:callwell"
+   ],
+   "note": "F338: copia de t350-v16-base (control)",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "gunner",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 16,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t362-own",
+   "terrain": "flat",
+   "distance": 24,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "off:morale",
+    "measuredist",
+    "gunItem:scguns:callwell",
+    "gun:own"
+   ],
+   "note": "F338: copia de t350-v16-base, tags = ['gun:own']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "gunner",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 16,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t362-own-butt",
+   "terrain": "flat",
+   "distance": 24,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "off:morale",
+    "measuredist",
+    "gunItem:scguns:callwell",
+    "gun:own",
+    "gun:butt"
+   ],
+   "note": "F338: copia de t350-v16-base, tags = ['gun:own', 'gun:butt']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "gunner",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 16,
     "role": "native",
     "rank": 0,
     "formation": "LINE",

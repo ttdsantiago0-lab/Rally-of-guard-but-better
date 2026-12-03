@@ -54,10 +54,13 @@ public final class ScorchedGunsCompat {
     private final Class<?> goalClass;
 
     private static Class<?> gunItemClass;
+    /** F338: Scorched Guns' raw GunAttackGoal class (null when the mod isn't usable), for the sim telemetry. */
+    private static Class<?> rawGoalClass;
 
     private ScorchedGunsCompat(Class<?> goalClass, Constructor<?> goalConstructor) {
         this.goalClass = goalClass;
         this.goalConstructor = goalConstructor;
+        rawGoalClass = goalClass;
     }
 
     /** Returns the listener to register, or null when Scorched Guns isn't usable. */
@@ -188,6 +191,11 @@ public final class ScorchedGunsCompat {
     @SubscribeEvent
     public void onJoin(EntityJoinLevelEvent event) {
         if (event.getLevel().isClientSide() || !(event.getEntity() instanceof Guard guard)) return;
+        ensureRationed(guard);
+    }
+
+    /** Gives the guard Rally's rationed gun goal (priority 2) if it doesn't have it yet. */
+    private void ensureRationed(Guard guard) {
         try {
             boolean present = guard.goalSelector.getAvailableGoals().stream()
                     .anyMatch(wrapped -> wrapped.getGoal() instanceof GunAmmo.Rationed);
@@ -202,5 +210,43 @@ public final class ScorchedGunsCompat {
             LOGGER.warn("[rallyguard] Could not give guard {} the Scorched Guns gun goal ({})",
                     guard.getUUID(), e.toString());
         }
+    }
+
+    /**
+     * F338 (2026-12-03, SIMULATION ONLY, tag {@code gun:own}; set by SimExtras.begin, cleared by SimRunner.finishBatch).
+     * Scorched Guns' {@code GunnerMobSpawner.onLivingEquipmentChange} gives every PathfinderMob that gets a gun in the
+     * main hand its own raw GunAttackGoal at PRIORITY 1 ({@code hasGunAttackGoal} only checks
+     * {@code instanceof GunAttackGoal}, so it never sees Rally's wrapper); with the same MOVE + LOOK flags it blocks
+     * Rally's rationed goal at priority 2. With the switch on, this listener runs after Scorched Guns' (LOWEST) and
+     * removes that raw goal from guards, so Rally's goal (finite ammo, aim 4 + mastery, butt stroke) is the one that
+     * runs. Never on outside the simulation: without the tag nothing changes.
+     */
+    public static boolean simOwnGoal;
+
+    @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOWEST)
+    public void onEquipmentChange(net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent event) {
+        if (!simOwnGoal || event.getSlot() != net.minecraft.world.entity.EquipmentSlot.MAINHAND) return;
+        if (!(event.getEntity() instanceof Guard guard) || guard.level().isClientSide()) return;
+        try {
+            java.util.List<Goal> raw = new java.util.ArrayList<>();
+            for (net.minecraft.world.entity.ai.goal.WrappedGoal wrapped : guard.goalSelector.getAvailableGoals()) {
+                if (goalClass.isInstance(wrapped.getGoal())) raw.add(wrapped.getGoal()); // never Rationed: not that class
+            }
+            for (Goal g : raw) guard.goalSelector.removeGoal(g);
+        } catch (RuntimeException | LinkageError e) {
+            LOGGER.warn("[rallyguard] gun:own could not remove the raw gun goal ({})", e.toString());
+        }
+        ensureRationed(guard);
+    }
+
+    /** F338 (sim telemetry): true = the guard has Scorched Guns' raw GunAttackGoal (outside Rally's wrapper). */
+    public static boolean hasRawGoal(Guard guard) {
+        if (rawGoalClass == null) return false;
+        return guard.goalSelector.getAvailableGoals().stream().anyMatch(w -> rawGoalClass.isInstance(w.getGoal()));
+    }
+
+    /** F338 (sim telemetry): true = the guard has Rally's rationed gun goal. */
+    public static boolean hasRationed(Guard guard) {
+        return guard.goalSelector.getAvailableGoals().stream().anyMatch(w -> w.getGoal() instanceof GunAmmo.Rationed);
     }
 }

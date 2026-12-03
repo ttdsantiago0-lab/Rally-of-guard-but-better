@@ -105,6 +105,8 @@ public final class SimExtras {
         net.hfstack.rallyguard.command.InstructionRunner.simHoldNoKite = s.tags().contains("hold:nokite"); // F310
         net.hfstack.rallyguard.compat.ScorchedGunsCompat.simButt = s.tags().contains("gun:butt"); // F326 (sim only)
         buttTagged = s.tags().contains("gun:butt"); // F328
+        net.hfstack.rallyguard.compat.ScorchedGunsCompat.simOwnGoal = s.tags().contains("gun:own"); // F338 (sim only)
+        GUN_GOAL_SEEN.clear(); // F338
         net.hfstack.rallyguard.tactics.Tactics.simRetreatRepath = s.tags().contains("retreat:repath") ? Boolean.TRUE : s.tags().contains("off:retreatRepath") ? Boolean.FALSE : null; // F266/F269: null = config key
         net.hfstack.rallyguard.tactics.Tactics.simRetreatDeaf = s.tags().contains("retreat:deaf"); // F266
         net.hfstack.rallyguard.tactics.Tactics.simFocusSeed = s.tags().contains("focus:seed"); // F126
@@ -589,6 +591,12 @@ public final class SimExtras {
         }
         if (scenario == null) return;
         samples++;
+        for (LivingEntity b : blue) { // F338: which gun goal each blue guard has, once, at its first second with a target
+            if (b instanceof Guard g && g.isAlive() && g.getTarget() != null && GUN_GOAL_SEEN.add(g.getUUID())) {
+                if (net.hfstack.rallyguard.compat.ScorchedGunsCompat.hasRawGoal(g)) net.hfstack.rallyguard.debug.SimProbe.count(g, "gun:rawGoal");
+                if (net.hfstack.rallyguard.compat.ScorchedGunsCompat.hasRationed(g)) net.hfstack.rallyguard.debug.SimProbe.count(g, "gun:rationed");
+            }
+        }
         if (splitProbe) splitTick(blue, red); // F161
         if (pendingInstruction != null) triggerTick(blue, red); // F69 (F129: also measures P in arms without a trigger)
         if (pendingInstruction != null && samples >= (Integer) pendingInstruction[6]) { // F5: the order comes mid-fight
@@ -908,6 +916,8 @@ public final class SimExtras {
     /** Named SimProbe counters copied for blue (E3B R1 and later blocks). */
     /** F328: the running scenario carries gun:butt (to report butt:flagOff if the switch is off at the end). */
     private static boolean buttTagged;
+    /** F338: blue guards whose gun goals were already counted this run. */
+    private static final java.util.Set<UUID> GUN_GOAL_SEEN = new java.util.HashSet<>();
     private static final String[] COUNTERS = {"terrainReads", "coreDecisions", "outnumberedRetreats", "rungChanges",
             "rallies", "pursuitDeaths", "morale_ROTO", "morale_DESTROZADO", "morale_VACILANTE",
             "fills", "reconSightings", "ambushSprung", "ambushDiscovered", "lanePassed", "laneTimedOut", "delaySteps", "pursuitLimited",
@@ -2091,7 +2101,7 @@ public final class SimExtras {
         // blocks), so a winning run can be described by its behaviour and not only by the response's label.
         if (buttTagged && !net.hfstack.rallyguard.compat.ScorchedGunsCompat.simButt) EXTRA.put("butt:flagOff", 1.0D); // F328
         buttTagged = false;
-        for (String pre : new String[]{"linkSkipped:", "linkStep:", "death:", "act:", "kit:", "uo:", "butt:"}) { // E3-COORD M2, F328
+        for (String pre : new String[]{"linkSkipped:", "linkStep:", "death:", "act:", "kit:", "uo:", "butt:", "gun:"}) { // E3-COORD M2, F328, F338
             for (Map.Entry<String, Long> e : net.hfstack.rallyguard.debug.SimProbe.countedWithPrefix(pre, 0).entrySet()) {
                 EXTRA.put(e.getKey(), (double) e.getValue());
             }
