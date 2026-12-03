@@ -1,0 +1,134 @@
+{
+  "batch": "20261203-153632-t372-harb-suelo",
+  "preset": "t372-harb-suelo",
+  "tickrate": "sprint",
+  "runs": 67,
+  "scenarios": {
+    "t372-harb-b1": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.73,
+        "se": 0.08
+      },
+      "redWin": {
+        "mean": 0.27,
+        "se": 0.08
+      },
+      "blueSurvivors": {
+        "mean": 0.73,
+        "se": 0.08
+      },
+      "redSurvivors": {
+        "mean": 0.27,
+        "se": 0.08
+      },
+      "blueCasualties": {
+        "mean": 0.27,
+        "se": 0.08
+      },
+      "seconds": {
+        "mean": 108.88,
+        "se": 5.14
+      },
+      "blueDamage": {
+        "mean": 574.41,
+        "se": 20.98
+      },
+      "redDamage": {
+        "mean": 55.23,
+        "se": 2.43
+      },
+      "blueAccuracy": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "meanEnemyDist": {
+        "mean": 4.4,
+        "se": 0.07
+      },
+      "cohesion": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.01,
+        "se": 0.0
+      },
+      "perfPeakMs": {
+        "mean": 0.83,
+        "se": 0.11
+      },
+      "stuck": 0,
+      "timeouts": 0
+    },
+    "t372-harb-b2": {
+      "n": 30,
+      "blueWin": {
+        "mean": 1.0,
+        "se": 0.0
+      },
+      "redWin": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "blueSurvivors": {
+        "mean": 2.0,
+        "se": 0.0
+      },
+      "redSurvivors": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "blueCasualties": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "seconds": {
+        "mean": 82.3,
+        "se": 2.42
+      },
+      "blueDamage": {
+        "mean": 550.67,
+        "se": 4.86
+      },
+      "redDamage": {
+        "mean": 46.58,
+        "se": 2.18
+      },
+      "blueAccuracy": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "meanEnemyDist": {
+        "mean": 5.95,
+        "se": 0.14
+      },
+      "cohesion": {
+        "mean": 2.85,
+        "se": 0.17
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.01,
+        "se": 0.0
+      },
+      "perfPeakMs": {
+        "mean": 0.56,
+        "se": 0.1
+      },
+      "stuck": 0,
+      "timeouts": 0
+    }
+  },
+  "findings": [
+    "SIN ENFRENTAMIENTO: t372-harb-b1 - 5 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)",
+    "t372-harb-b1: el ganador cambia entre sprint y velocidad normal con la misma semilla (la IA no es determinista; si se repite en varios lotes, revisar)"
+  ]
+}
