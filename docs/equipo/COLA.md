@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (42)
+## Vivas (41)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -67,15 +67,13 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F343]] | O7 | lanzada | 2026-12-03 | Coordinación en mixto a 16 contra 20 vindicadores, 2.º lote: ¿paga juntando n = 60? |
-| [[F351]] |  | lanzada | 2026-12-03 | Regresión tras 3 commits de Java solo-sim en `ScorchedGunsCompat` / `SimRunner` (sin Java, sin generador) |
 | [[F352]] | O5 | lanzada | 2026-12-03 | Jefes: ¿cuántos escudos netherita+ bastan contra el Luxtructosaurus? |
 | [[F353]] | O7 | lanzada | 2026-12-03 | Guardias contra guardias: ¿se mantiene el multiplicador cuerpo a cuerpo (M\*) a 64? |
 
-## Cerradas recientes (20 de 322; todas en las notas de objetivo)
+## Cerradas recientes (20 de 323; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F330]] | O5 | 3 BASTAN |
 | [[F331]] | O7 | VALE ≈ 1,125× |
 | [[F332]] | O5 | (en [[Turnos 2026-12-03]]) Veredictos nuevos (6): |
 | [[F333]] |  | VERDE |
@@ -95,6 +93,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F348]] | O5 | (en [[Turnos 2026-12-03]]) Veredictos nuevos (3): |
 | [[F349]] | O5 | 2 ES EL SUELO |
 | [[F350]] | O7 | M\* = 34–36 |
+| [[F351]] |  | VERDE |
 
 ## Objetivos
 
