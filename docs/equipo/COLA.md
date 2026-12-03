@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (40)
+## Vivas (42)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -67,13 +67,14 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F343]] | O7 | lanzada | 2026-12-03 | Coordinación en mixto a 16 contra 20 vindicadores, 2.º lote: ¿paga juntando n = 60? |
-| [[F353]] | O7 | lanzada | 2026-12-03 | Guardias contra guardias: ¿se mantiene el multiplicador cuerpo a cuerpo (M\*) a 64? |
+| [[F354]] | O7 | pendiente | 2026-12-03 | Guardias contra guardias: M\* en mixto a 64 (¿la dilución del mixto se nota en guardias?) |
+| [[F355]] | O9 | pendiente | 2026-12-03 | Escala sin freno: ¿dónde está el tope honesto, 500 o 550 por bando? |
+| [[F356]] | O5 | pendiente | 2026-12-03 | Jefes: ¿cuántos escudos netherita+ bastan contra el Ancient Remnant? |
 
-## Cerradas recientes (20 de 324; todas en las notas de objetivo)
+## Cerradas recientes (20 de 325; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F332]] | O5 | (en [[Turnos 2026-12-03]]) Veredictos nuevos (6): |
 | [[F333]] |  | VERDE |
 | [[F334]] | O9 | SUBE A 500 |
 | [[F335]] | O7 | NO DISCRIMINA |
@@ -93,6 +94,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F350]] | O7 | M\* = 34–36 |
 | [[F351]] |  | VERDE |
 | [[F352]] | O5 | MÁS DE 8 |
+| [[F353]] | O7 | (en [[Turnos 2026-12-03]]) Veredictos nuevos (2): |
 
 ## Objetivos
 
