@@ -8180,6 +8180,36 @@
    ],
    "seeds": 30,
    "minutes": 3
+  },
+  "t376-equivale-mix64": {
+   "scenarios": [
+    "t376-c64-s66",
+    "t376-c64-s68",
+    "t376-c64-s70",
+    "t376-s66-c64",
+    "t376-s68-c64",
+    "t376-s70-c64"
+   ],
+   "seeds": 30,
+   "minutes": 3
+  },
+  "t377-tope-ctl": {
+   "scenarios": [
+    "t377-500-ctl",
+    "t377-550-ctl"
+   ],
+   "seeds": 20,
+   "minutes": 3
+  },
+  "t378-remnant-curva": {
+   "scenarios": [
+    "t378-rem-b2",
+    "t378-rem-b4",
+    "t378-rem-b6",
+    "t378-rem-b8"
+   ],
+   "seeds": 30,
+   "minutes": 5
   }
  },
  "checks": [
@@ -127424,6 +127454,344 @@
    },
    "minutes": 3,
    "note": "F353: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'off:group'], blue = 76, red = 64"
+  },
+  {
+   "id": "t376-c64-s66",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 66,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F354: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'off:group:red'], blue = 64, red = 66, role = mixed, redSpec = {'role': 'mixed'}"
+  },
+  {
+   "id": "t376-c64-s68",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 68,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F354: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'off:group:red'], blue = 64, red = 68, role = mixed, redSpec = {'role': 'mixed'}"
+  },
+  {
+   "id": "t376-c64-s70",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 70,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F354: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'off:group:red'], blue = 64, red = 70, role = mixed, redSpec = {'role': 'mixed'}"
+  },
+  {
+   "id": "t376-s66-c64",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 66,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 64,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F354: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'off:group'], blue = 66, red = 64, role = mixed, redSpec = {'role': 'mixed'}"
+  },
+  {
+   "id": "t376-s68-c64",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 68,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 64,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F354: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'off:group'], blue = 68, red = 64, role = mixed, redSpec = {'role': 'mixed'}"
+  },
+  {
+   "id": "t376-s70-c64",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 70,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 64,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F354: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'off:group'], blue = 70, red = 64, role = mixed, redSpec = {'role': 'mixed'}"
+  },
+  {
+   "id": "t377-500-ctl",
+   "terrain": "flat",
+   "distance": 40,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "force",
+    "scale",
+    "unit:10",
+    "arena:160",
+    "maxSide:500"
+   ],
+   "minutes": 3,
+   "note": "F355: copia de t131-tope-350, blue = 500, tags = ['maxSide:500']",
+   "blue": {
+    "kind": "guard",
+    "count": 500,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {}
+  },
+  {
+   "id": "t377-550-ctl",
+   "terrain": "flat",
+   "distance": 40,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "force",
+    "scale",
+    "unit:10",
+    "arena:160",
+    "maxSide:550"
+   ],
+   "minutes": 3,
+   "note": "F355: copia de t131-tope-350, blue = 550, tags = ['maxSide:550']",
+   "blue": {
+    "kind": "guard",
+    "count": 550,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {}
+  },
+  {
+   "id": "t378-rem-b2",
+   "terrain": "flat",
+   "distance": 36,
+   "position": "front",
+   "minutes": 5,
+   "tags": [
+    "torneo",
+    "threat:cataclysm:ancient_remnant",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "tier:netherite+",
+    "melee:sync"
+   ],
+   "note": "F356: copia de t141-enderguardian-defecto, role = shield, blue = 2, minutes = 5, redSpec = {'kind': 'cataclysm:ancient_remnant'}, tags = ['melee:sync']",
+   "blue": {
+    "kind": "guard",
+    "count": 2,
+    "role": "shield",
+    "rank": 1
+   },
+   "red": {
+    "kind": "cataclysm:ancient_remnant",
+    "count": 1,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t378-rem-b4",
+   "terrain": "flat",
+   "distance": 36,
+   "position": "front",
+   "minutes": 5,
+   "tags": [
+    "torneo",
+    "threat:cataclysm:ancient_remnant",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "tier:netherite+",
+    "melee:sync"
+   ],
+   "note": "F356: copia de t141-enderguardian-defecto, role = shield, blue = 4, minutes = 5, redSpec = {'kind': 'cataclysm:ancient_remnant'}, tags = ['melee:sync']",
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "shield",
+    "rank": 1
+   },
+   "red": {
+    "kind": "cataclysm:ancient_remnant",
+    "count": 1,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t378-rem-b6",
+   "terrain": "flat",
+   "distance": 36,
+   "position": "front",
+   "minutes": 5,
+   "tags": [
+    "torneo",
+    "threat:cataclysm:ancient_remnant",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "tier:netherite+",
+    "melee:sync"
+   ],
+   "note": "F356: copia de t141-enderguardian-defecto, role = shield, blue = 6, minutes = 5, redSpec = {'kind': 'cataclysm:ancient_remnant'}, tags = ['melee:sync']",
+   "blue": {
+    "kind": "guard",
+    "count": 6,
+    "role": "shield",
+    "rank": 1
+   },
+   "red": {
+    "kind": "cataclysm:ancient_remnant",
+    "count": 1,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t378-rem-b8",
+   "terrain": "flat",
+   "distance": 36,
+   "position": "front",
+   "minutes": 5,
+   "tags": [
+    "torneo",
+    "threat:cataclysm:ancient_remnant",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "tier:netherite+",
+    "melee:sync"
+   ],
+   "note": "F356: copia de t141-enderguardian-defecto, role = shield, blue = 8, minutes = 5, redSpec = {'kind': 'cataclysm:ancient_remnant'}, tags = ['melee:sync']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "shield",
+    "rank": 1
+   },
+   "red": {
+    "kind": "cataclysm:ancient_remnant",
+    "count": 1,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
   }
  ]
 }

@@ -6525,6 +6525,52 @@ def gen_equivale64_375(seeds=30):
             sc['minutes'] = 3
     save(d); print(','.join(presets))
 
+def gen_equivalemix64_376(seeds=30):
+    """F354 (O7): M* mixto a 64. Copia exacta de gen_equivalemix373 (base t169-gvg-espejo-8 + off:lowRetreat +
+    melee:sync, role = mixed en los dos bandos, minutes 3, sentidos c-s y s-c) cambiando solo el bando completo a 64 y
+    M = 66/68/70. Un preset t376-equivale-mix64, n = 30, sin mods, seed 38600 pareada. Sin Java."""
+    d = load()
+    base, nr = 't169-gvg-espejo-8', ['off:lowRetreat', 'melee:sync']
+    mix = {'role': 'mixed', 'redSpec': {'role': 'mixed'}}
+    rows = tuple((f't376-c64-s{m}', base, dict({'tags': nr + ['off:group:red'], 'blue': 64, 'red': m}, **mix))
+                 for m in (66, 68, 70))
+    rows += tuple((f't376-s{m}-c64', base, dict({'tags': nr + ['off:group'], 'blue': m, 'red': 64}, **mix))
+                  for m in (66, 68, 70))
+    presets = _copies(d, rows, 't376-', 'F354', lambda sid: 't376-equivale-mix64', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    for sc in d['scenarios']:
+        if sc['id'].startswith('t376-'):
+            sc['minutes'] = 3
+    save(d); print(','.join(presets))
+
+def gen_topectl377(seeds=20):
+    """F355 (O9): tope sin freno entre 450 y 600. Copia exacta de la fila t364-600-ctl de gen_topelod364 (base
+    t131-tope-350, sin lod:ai) cambiando solo blue y maxSide a 500 y 550. Un preset t377-tope-ctl, n = 20, sin mods,
+    seed 38700 pareada. Sin Java."""
+    d = load()
+    rows = tuple((f't377-{n}-ctl', 't131-tope-350', {'blue': n, 'tags': [f'maxSide:{n}']}) for n in (500, 550))
+    presets = _copies(d, rows, 't377-', 'F355', lambda sid: 't377-tope-ctl', seeds)
+    save(d); print(','.join(presets))
+
+def gen_remnantcurva378(seeds=30):
+    """F356 (O5): ¿cuántos escudos netherita+ bastan contra el Ancient Remnant? Copia de gen_luxcurva374 cambiando
+    solo redSpec = cataclysm:ancient_remnant y la etiqueta threat:cataclysm:ancient_remnant; blue = 2/4/6/8. Un preset
+    t378-remnant-curva, n = 30, mods=bestiario, seed 38800 pareada. Sin Java."""
+    d = load()
+    rem = {'kind': 'cataclysm:ancient_remnant'}
+    rows = tuple((f't378-rem-b{n}', 't141-enderguardian-defecto',
+                  {'role': 'shield', 'blue': n, 'minutes': 5, 'redSpec': rem, 'tags': ['melee:sync']})
+                 for n in (2, 4, 6, 8))
+    presets = _copies(d, rows, 't378-', 'F356', lambda sid: 't378-remnant-curva', seeds)
+    for p in presets.values():
+        p['minutes'] = 5
+    for sc in d['scenarios']:
+        if sc['id'].startswith('t378-'):
+            sc['tags'] = ['threat:cataclysm:ancient_remnant' if t == 'threat:cataclysm:ender_guardian' else t
+                          for t in sc['tags']]
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -6553,7 +6599,9 @@ if __name__ == '__main__':
                    ('gen-gundist369', gen_gundist369), ('gen-buttraw2-370', gen_buttraw2_370),
                    ('gen-harbcurva371', gen_harbcurva371), ('gen-harbsuelo372', gen_harbsuelo372),
                    ('gen-equivalemix373', gen_equivalemix373),
-                   ('gen-luxcurva374', gen_luxcurva374), ('gen-equivale64-375', gen_equivale64_375)):
+                   ('gen-luxcurva374', gen_luxcurva374), ('gen-equivale64-375', gen_equivale64_375),
+                   ('gen-equivalemix64-376', gen_equivalemix64_376), ('gen-topectl377', gen_topectl377),
+                   ('gen-remnantcurva378', gen_remnantcurva378)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
