@@ -92,7 +92,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F339]] |  | V CONFIRMA; P en el suelo, `gun:own` ESTORBA a distancia |
 | [[F341]] | O7 | (en [[Turnos 2026-12-03]]) Veredictos nuevos (3): |
 | [[F342]] | O5 | (en [[Turnos 2026-12-03]]) Veredictos nuevos (3): |
-| [[F344]] |  | (en [[Turnos 2026-12-03]]) APRUEBA |
+| [[F344]] |  | (en [[Turnos 2026-12-03]]) 1cf187c4 fue la semilla (mismo Java). F344 queda APRUEBA con regresión verde; activarlo en juego sigue siendo de |
 
 ## Objetivos
 
