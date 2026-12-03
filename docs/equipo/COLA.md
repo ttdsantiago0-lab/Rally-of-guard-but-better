@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (39)
+## Vivas (38)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -66,13 +66,11 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F302]] |  | cerrado | 2026-12-01 | Guardias contra guardias: ¿cuántos guardias vale la coordinación a 32? |
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
-| [[F338]] |  | lanzada | 2026-12-03 | Armas de fuego: ¿corre el goal de Rally o el de Scorched Guns? (quitar el goal crudo, etiqueta `gun:own`) |
 
-## Cerradas recientes (20 de 310; todas en las notas de objetivo)
+## Cerradas recientes (20 de 311; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F317]] | O4 | ES IR MONTADO |
 | [[F318]] | O2 | NO |
 | [[F319]] | O4 | SIRVE EN LOS DOS |
 | [[F321]] | O4 | UNIVERSAL HASTA EL TECHO |
@@ -92,6 +90,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F335]] | O7 | NO DISCRIMINA |
 | [[F336]] | O7 | (en [[Turnos 2026-12-03]]) Veredictos nuevos: ninguno. |
 | [[F337]] | O5 | (en [[Turnos 2026-12-03]]) Veredictos nuevos: ninguno. |
+| [[F338]] |  | (en [[Turnos 2026-12-03]]) [[F338]] prueba de vida cumplida: el goal crudo de Scorched Guns tapa al de Rally (base `gun:ownTicks` 0, 8/8 crudos). |
 
 ## Objetivos
 

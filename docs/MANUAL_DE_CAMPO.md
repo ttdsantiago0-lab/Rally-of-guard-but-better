@@ -1413,3 +1413,11 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
 - `lod:ai:2:0` (todos los mobs piensan 1 de cada 2 ticks) baja el p99 del servidor ≈ 12 ms: 450 v 450 31,8 ms, 500 v 500
   35,3 ms, 20/20 cumplen. Sin freno, 450 v 450 cumplió 19/20 en este runner (p99 43,8). Solo sim, sin jugador cerca.
 - Coste: las flechas caen a la mitad y el espejo se aparta de 0,5 con freno (a 500, E 0,473): no es neutro a gran escala.
+
+## Ronda 362 (F338): el goal de armas de Rally no corría; con él, el culatazo salva (2026-12-03; `tools/torneo-data/t362/`)
+
+- Scorched Guns pone su `GunAttackGoal` crudo (prioridad 1) a cada guardia con arma; el de Rally (prioridad 2) nunca
+  arranca: 0 ticks propios en base. Quitando el crudo (`gun:own`, solo sim) corre y cobra ~26 rondas por pelea, pero
+  sin cambio medible (vivos −0,33, z −0,5; daño por bala igual).
+- Con el goal propio el culatazo por fin actúa: 8 pistoleros contra 16 vindicadores pasan de 2,10 a 5,23 vivos y de
+  47 a 97 % de victorias (n = 30 pareadas, z 4,85). Llevarlo al juego lo decide David.
