@@ -1396,7 +1396,9 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
 
 - Las flechas no le hacen daño (F110); la espada de netherita sí. 2 / 3 / 4 / 6 escudos con `melee:sync` ganan el
   94 / 97 / 100 / 100 % en 67–74 s; vuelven 0,76 / 0,86 / 0,90 / 0,92 de los guardias. Más escudos compran
-  supervivencia, no velocidad. Suelo con 1 sin medir.
+  supervivencia, no velocidad.
+- Con 1 escudo no basta (F342: 27 %, el jefe queda al 22 %). 2 repetidos ganan el 80 % (juntando F337+F342, 87 %):
+  2 es el suelo práctico; para ≥ 90 % fiable, lleva 3.
 
 ## Coordinación cuerpo a cuerpo = 4 guardias a 32 (F336, n = 30 pareadas; solo sim)
 
