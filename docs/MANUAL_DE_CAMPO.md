@@ -1475,3 +1475,10 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
 - 64 con Rally completo contra 68 / 72 / 76 con solo lo individual, los dos lados (n = 30 pareadas): a 68 y 72 gana
   claro (+45,8 / +20,5 pp), a 76 pierde (−17,3 pp). Empata hacia 74: vale ≈ 1,16×, algo más que a 32 (1,125×). La
   coordinación no se diluye al doblar el tamaño. Solo sim.
+
+## Ronda 374 (F352): el Luxtructosaurus se cura más rápido de lo que pegan 8 escudos (2026-12-03; `tools/torneo-data/t374/`)
+
+- 2 / 4 / 6 / 8 escudos netherita+ cuerpo a cuerpo (n = 30 pareadas): 0 victorias en todas las filas. El jefe recupera
+  ≈ 93 % del daño recibido y acaba siempre al 100 % (600). Más escudos solo aguantan más (vivos 20 → 65 %); el 24–29 %
+  de las bajas son por fuego. Doctrina: no se le gana a cuerpo a cuerpo con 8; queda por probar una ráfaga a distancia.
+  Solo sim.
