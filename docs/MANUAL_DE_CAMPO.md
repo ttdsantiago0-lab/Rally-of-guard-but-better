@@ -1400,6 +1400,13 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
 - Con 1 escudo no basta (F342: 27 %, el jefe queda al 22 %). 2 repetidos ganan el 80 % (juntando F337+F342, 87 %):
   2 es el suelo práctico; para ≥ 90 % fiable, lleva 3.
 
+## Harbinger: 2 escudos netherita+ bastan (F348, n = 30 pareadas por tamaño; solo sim)
+
+- Con espada de netherita + escudo y `melee:sync`, 2 / 3 / 4 / 6 escudos ganan el 94 / 100 / 94 / 86 % en 84 / 70 /
+  71 / 69 s y vuelven casi todos (1 baja en todo el lote, por wither). El jefe acaba a ≤ 1 % de media salvo con 6.
+- Las no-victorias son peleas cortadas tras ≈ 44 s sin golpes, con los guardias pegados al jefe y el escudo alzado
+  mientras se cura; con más escudos pasa más (6: 5 de 35). Causa sin diagnosticar. Lleva 2–3, no más.
+
 ## Coordinación cuerpo a cuerpo = 4 guardias a 32 (F336, n = 30 pareadas; solo sim)
 
 - 32 guardias con Rally completo empatan con 36 que solo pelean cada uno por su cuenta (Ē(36) = −0,4 ± 1,0 pp; a 34
