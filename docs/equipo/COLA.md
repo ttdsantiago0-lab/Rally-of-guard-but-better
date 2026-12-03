@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (40)
+## Vivas (39)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -67,13 +67,11 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F343]] | O7 | lanzada | 2026-12-03 | Coordinación en mixto a 16 contra 20 vindicadores, 2.º lote: ¿paga juntando n = 60? |
-| [[F350]] | O7 | lanzada | 2026-12-03 | Guardias contra guardias: M* en mixto a 32 (¿cuántos solo individuales vale la coordinación cuando la mitad di |
 
-## Cerradas recientes (20 de 321; todas en las notas de objetivo)
+## Cerradas recientes (20 de 322; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F329]] | O7 | (en [[Turnos 2026-12-02]]) 1. Veredictos F328 y F329 leídos; los dos a Fable (regla 8 / decisión de 3.ª); sin intentos ni issue. |
 | [[F330]] | O5 | 3 BASTAN |
 | [[F331]] | O7 | VALE ≈ 1,125× |
 | [[F332]] | O5 | (en [[Turnos 2026-12-03]]) Veredictos nuevos (6): |
@@ -93,6 +91,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F347]] |  | CONFIRMADO |
 | [[F348]] | O5 | (en [[Turnos 2026-12-03]]) Veredictos nuevos (3): |
 | [[F349]] | O5 | 2 ES EL SUELO |
+| [[F350]] | O7 | M\* = 34–36 |
 
 ## Objetivos
 
