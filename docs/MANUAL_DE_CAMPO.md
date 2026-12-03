@@ -1462,3 +1462,10 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   de ticks > 50 (0/20). 550 con freno: p99 45,1, 17/20.
 - Pero el freno cambia quién gana: con él el azul cae más que el rojo (E 0,474 frente a 0,498 sin freno, z −3,0), y el
   sesgo crece con la escala. No sirve aún como palanca; queda para un diagnóstico que lea el código.
+
+## Ronda 373 (F350): coordinación en mixto = 2–4 guardias a 32 (2026-12-03; `tools/torneo-data/t373/`)
+
+- 32 con Rally completo contra 34 / 36 / 38 con solo lo individual, mitad arcos y mitad espada, los dos lados
+  (n = 30 pareadas): empate a 34 (+1,8 pp, 1,5 EE) y a 36 (−0,3 pp); a 38 pierde claro (−18,5 pp). Vale 1,06–1,13×.
+- Los tres tipos (cuerpo a cuerpo 1,125×, arcos 1,17×, mixto 1,06–1,13×) dan ≈ 1,1× a 32. En mixto casi todas las
+  bajas son por flecha. Solo sim.
