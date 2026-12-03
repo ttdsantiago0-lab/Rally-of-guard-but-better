@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-03T16:19:00Z",
+  "ultimo_turno": "2026-12-03T16:50:00Z",
   "dia": "2026-12-03",
   "turnos_hoy": {
     "orquestador": 9,
@@ -358,7 +358,8 @@
     "F347+F348 (ejecutor, orquestador turno 5 del 3-dic)",
     "F349+F350 (3-dic t6 Opus, un solo ejecutor; sin Java; seeds 38100/38200)",
     "F351+F352+F353 (3-dic t7 Opus, un solo ejecutor, run 47144475034; sin Java; seeds 38300/38400/38500)",
-    "F354+F355+F356 (3-dic t8 Opus, un solo ejecutor, run 47149062146; sin Java; seeds 38600/38700/38800)"
+    "F354+F355+F356 (3-dic t8 Opus, un solo ejecutor, run 47149062146; sin Java; seeds 38600/38700/38800)",
+    "2026-12-03 turno 9 (Opus): ejecutor F357+F358 (sin Java; t379 sin mods seed 38900, t380 bestiario seed 39000)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -618,7 +619,9 @@
     "F350": "CERRADA 3-dic: M* = 34-36 (mixto 1,06-1,13x)",
     "F351": "despachada 3-dic t7 (regresion completa tras 8ce4aeec/1cf187c4/377bb8b0, seed 38300)",
     "F352": "despachada 3-dic t7 (curva escudos 2/4/6/8 vs Luxtructosaurus, seed 38400)",
-    "F353": "despachada 3-dic t7 (M* cuerpo a cuerpo a 64, filas 68/72/76, seed 38500)"
+    "F353": "despachada 3-dic t7 (M* cuerpo a cuerpo a 64, filas 68/72/76, seed 38500)",
+    "F357": "despachada turno 9 (3-dic): t379-equivale-arcos64, sin mods, seed 38900",
+    "F358": "despachada turno 9 (3-dic): t380-lux-arcos, bestiario, seed 39000"
   },
   "pendiente_fable": [
     "3-dic t6 (Opus): ESCALA, regla 8 de facto: el freno lod:ai sesga el espejo dos veces (F334 500 z -4,3; F340 600 z -3,0/-4,8; con freno el rojo dispara mas: 2233 vs 1824). Leer MobAiLodMixin / reparto de ticks salteados por bando antes de otra ficha de escala con freno. Tambien: empates stuck con escudo alzado junto al Harbinger (F348), sin causa",

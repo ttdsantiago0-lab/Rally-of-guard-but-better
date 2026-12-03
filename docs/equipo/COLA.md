@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (41)
+## Vivas (43)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -69,6 +69,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F343]] | O7 | lanzada | 2026-12-03 | Coordinación en mixto a 16 contra 20 vindicadores, 2.º lote: ¿paga juntando n = 60? |
 | [[F354]] | O7 | lanzada | 2026-12-03 | Guardias contra guardias: M\* en mixto a 64 (¿la dilución del mixto se nota en guardias?) |
 | [[F355]] | O9 | lanzada | 2026-12-03 | Escala sin freno: ¿dónde está el tope honesto, 500 o 550 por bando? |
+| [[F357]] | O7 | pendiente | 2026-12-03 | Guardias contra guardias: M\* con arcos a 64 |
+| [[F358]] | O5 | pendiente | 2026-12-03 | Jefes: ¿ráfaga con arcos contra el Luxtructosaurus que se cura? |
 
 ## Cerradas recientes (20 de 326; todas en las notas de objetivo)
 
