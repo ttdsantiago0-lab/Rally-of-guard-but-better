@@ -6426,6 +6426,33 @@ def gen_gundist369(seeds=30):
     presets['t369-gun-p16']['seeds'] = 15
     save(d); print(','.join(presets))
 
+def gen_buttraw2_370(seeds=30):
+    """F347: 2.º lote de gun:buttRaw. Copias exactas de t368-v-base, t368-v-buttraw, t368-p-base, t368-p-buttraw
+    (sin la fila own-butt). Un preset t370-culata-cruda2, n = 30, seed 37900 pareada, mods=bestiario. Sin Java."""
+    d = load()
+    rows = tuple((f't370-{r}', f't368-{r}', {}) for r in ('v-base', 'v-buttraw', 'p-base', 'p-buttraw'))
+    presets = _copies(d, rows, 't370-', 'F347', lambda sid: 't370-culata-cruda2', seeds)
+    save(d); print(','.join(presets))
+
+def gen_harbcurva371(seeds=30):
+    """F348 (O5): ¿cuántos escudos netherita+ bastan contra el Harbinger? Como gen_endercurva361: copias de
+    t141-enderguardian-defecto con red.kind = cataclysm:the_harbinger (id de t28-jefe-harbinger) y
+    threat:cataclysm:the_harbinger en vez de la del Ender Guardian; blue.role = shield, blue.count = 2/3/4/6,
+    minutes = 5, melee:sync. Un preset t371-harb-curva, n = 30, mods=bestiario, seed 38000 pareada. Sin Java."""
+    d = load()
+    harb = {'kind': 'cataclysm:the_harbinger'}
+    rows = tuple((f't371-harb-b{n}', 't141-enderguardian-defecto',
+                  {'role': 'shield', 'blue': n, 'minutes': 5, 'redSpec': harb, 'tags': ['melee:sync']})
+                 for n in (2, 3, 4, 6))
+    presets = _copies(d, rows, 't371-', 'F348', lambda sid: 't371-harb-curva', seeds)
+    for p in presets.values():
+        p['minutes'] = 5
+    for sc in d['scenarios']:
+        if sc['id'].startswith('t371-'):
+            sc['tags'] = ['threat:cataclysm:the_harbinger' if t == 'threat:cataclysm:ender_guardian' else t
+                          for t in sc['tags']]
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -6451,7 +6478,8 @@ if __name__ == '__main__':
                    ('gen-armapropia2-363', gen_armapropia2_363), ('gen-topelod364', gen_topelod364),
                    ('gen-llano365', gen_llano365), ('gen-endersuelo366', gen_endersuelo366),
                    ('gen-mixto16c-367', gen_mixto16c_367), ('gen-buttraw-368', gen_buttraw_368),
-                   ('gen-gundist369', gen_gundist369)):
+                   ('gen-gundist369', gen_gundist369), ('gen-buttraw2-370', gen_buttraw2_370),
+                   ('gen-harbcurva371', gen_harbcurva371)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
