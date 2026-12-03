@@ -1406,6 +1406,8 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   71 / 69 s y vuelven casi todos (1 baja en todo el lote, por wither). El jefe acaba a ≤ 1 % de media salvo con 6.
 - Las no-victorias son peleas cortadas tras ≈ 44 s sin golpes, con los guardias pegados al jefe y el escudo alzado
   mientras se cura; con más escudos pasa más (6: 5 de 35). Causa sin diagnosticar. Lleva 2–3, no más.
+- **Suelo = 2** (F349, otra semilla, n = 30): 1 escudo gana solo el 60 % (jefe al 10 % de media; muere por el láser o
+  se queda sin golpear); 2 vuelven a ganar el 100 % sin bajas. Unido con F348, 2 escudos: 97 % (59/61).
 
 ## Coordinación cuerpo a cuerpo = 4 guardias a 32 (F336, n = 30 pareadas; solo sim)
 
