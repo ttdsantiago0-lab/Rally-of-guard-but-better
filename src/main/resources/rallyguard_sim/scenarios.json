@@ -8102,6 +8102,22 @@
    ],
    "seeds": 30,
    "minutes": 3
+  },
+  "t369-gun-p8": {
+   "scenarios": [
+    "t369-p-base",
+    "t369-p-own"
+   ],
+   "seeds": 30,
+   "minutes": 3
+  },
+  "t369-gun-p16": {
+   "scenarios": [
+    "t369-p16-base",
+    "t369-p16-own"
+   ],
+   "seeds": 15,
+   "minutes": 3
   }
  },
  "checks": [
@@ -126444,6 +126460,132 @@
    "red": {
     "kind": "pillager",
     "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t369-p-base",
+   "terrain": "flat",
+   "distance": 24,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:pillager",
+    "off:morale",
+    "measuredist",
+    "gunItem:scguns:callwell",
+    "redHand:scguns:pax"
+   ],
+   "note": "F345: copia de t368-p-base (control)",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "gunner",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t369-p-own",
+   "terrain": "flat",
+   "distance": 24,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:pillager",
+    "off:morale",
+    "measuredist",
+    "gunItem:scguns:callwell",
+    "redHand:scguns:pax",
+    "gun:own"
+   ],
+   "note": "F345: copia de t368-p-base, tags = ['gun:own']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "gunner",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t369-p16-base",
+   "terrain": "flat",
+   "distance": 24,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:pillager",
+    "off:morale",
+    "measuredist",
+    "gunItem:scguns:callwell",
+    "redHand:scguns:pax"
+   ],
+   "note": "F345: copia de t363-p-base (control)",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "gunner",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 16,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t369-p16-own",
+   "terrain": "flat",
+   "distance": 24,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:pillager",
+    "off:morale",
+    "measuredist",
+    "gunItem:scguns:callwell",
+    "gun:own",
+    "redHand:scguns:pax"
+   ],
+   "note": "F345: copia de t363-p-own (control)",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "gunner",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 16,
     "role": "native",
     "rank": 0,
     "formation": "LINE",

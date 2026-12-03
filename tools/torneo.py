@@ -6412,6 +6412,20 @@ def gen_buttraw_368(seeds=30):
             sc['tags'] = ['threat:pillager' if t == 'threat:vindicator' else t for t in sc['tags']]
     save(d); print(','.join(presets))
 
+def gen_gundist369(seeds=30):
+    """F345: ¿por qué gun:own hace menos daño? Medida (Java solo-sim gun:shots/shotsAimed/shotDist/firstShotT/hits/
+    hitDmgX10). P8 = copias de t368-p-base (8 pillager + redHand:scguns:pax): base, own; preset t369-gun-p8, n = 30.
+    P16 = copias de t363-p-base / t363-p-own (16 Pax); preset t369-gun-p16, n = 15. Seed 37800 pareada,
+    mods=bestiario."""
+    d = load()
+    rows = (('t369-p-base', 't368-p-base', {}),
+            ('t369-p-own', 't368-p-base', {'tags': ['gun:own']}),
+            ('t369-p16-base', 't363-p-base', {}),
+            ('t369-p16-own', 't363-p-own', {}))
+    presets = _copies(d, rows, 't369-', 'F345', lambda sid: 't369-gun-p16' if '-p16-' in sid else 't369-gun-p8', seeds)
+    presets['t369-gun-p16']['seeds'] = 15
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -6436,7 +6450,8 @@ if __name__ == '__main__':
                    ('gen-endercurva361', gen_endercurva361), ('gen-armapropia362', gen_armapropia362),
                    ('gen-armapropia2-363', gen_armapropia2_363), ('gen-topelod364', gen_topelod364),
                    ('gen-llano365', gen_llano365), ('gen-endersuelo366', gen_endersuelo366),
-                   ('gen-mixto16c-367', gen_mixto16c_367), ('gen-buttraw-368', gen_buttraw_368)):
+                   ('gen-mixto16c-367', gen_mixto16c_367), ('gen-buttraw-368', gen_buttraw_368),
+                   ('gen-gundist369', gen_gundist369)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':

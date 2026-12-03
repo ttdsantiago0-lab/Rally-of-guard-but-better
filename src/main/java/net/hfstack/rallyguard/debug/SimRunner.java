@@ -2187,6 +2187,11 @@ public final class SimRunner {
             if (a == 0 && v == 1 && by instanceof Guard g && event.getSource().getDirectEntity() == by) // F244: melee blow
                 net.hfstack.rallyguard.debug.sim.SimArsenal.meleeHit(event.getEntity(),
                         event.getSource().is(net.minecraft.world.damagesource.DamageTypes.MOB_ATTACK) ? g : null, tick); // F270
+            if (a == 0 && v == 1 && by instanceof Guard && direct != null && direct != by
+                    && "scguns".equals(BuiltInRegistries.ENTITY_TYPE.getKey(direct.getType()).getNamespace())) { // F345: SG bullet hits on red
+                SimProbe.count(by, "gun:hits");
+                SimProbe.add(by, "gun:hitDmgX10", Math.round(event.getNewDamage() * 10.0D));
+            }
             if (a == 0 && v == 1 && by instanceof Guard && event.getSource().getDirectEntity() != null && event.getSource().getDirectEntity() != by) { // F77: blue projectile impacts (Rally or native GV)
                 net.hfstack.rallyguard.debug.sim.SimExtras.count("blueProjHit");
                 double prev = net.hfstack.rallyguard.debug.sim.SimExtras.get("blueProjDmg");
@@ -2295,6 +2300,15 @@ public final class SimRunner {
         else if ("scguns".equals(BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getNamespace())) owner = sgShooter(e);
         if (owner instanceof Guard && SimProbe.sideOf(owner) == 0) { // F76: every blue projectile, whoever fired it (Rally or native GV)
             net.hfstack.rallyguard.debug.sim.SimExtras.count("blueProj");
+            if ("scguns".equals(BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getNamespace())) { // F345: SG shots, either goal
+                SimProbe.count(owner, "gun:shots");
+                LivingEntity tgt = owner instanceof Guard sg ? sg.getTarget() : null;
+                if (tgt != null) {
+                    SimProbe.count(owner, "gun:shotsAimed");
+                    SimProbe.add(owner, "gun:shotDist", Math.round(owner.distanceTo(tgt)));
+                }
+                if (SimProbe.counted("gun:firstShotT", 0) == 0) SimProbe.add(owner, "gun:firstShotT", Math.max(1, tick));
+            }
             return;
         }
         if (owner == null || owner instanceof Guard || SimProbe.sideOf(owner) != 1) return;

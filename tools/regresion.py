@@ -14,6 +14,10 @@
 
 En la CI: preset "regresion" = los cuatro reg-* en paralelo. Una fila cae si empeora más que el ruido
 (2,5 errores estándar combinados) y más que el margen de la métrica (10 puntos; 1 ola; 25 % más daño recibido).
+F346: en las filas de olas, una corrida atascada (marca 'stuck' de la corrida; si no la trae, empate con todos los azules
+vivos y <= 1 rojo) no entra en 'waves' (ni en la referencia, que se rehace desde su lote sin atascos): se cuenta aparte
+como 'stuck' (a/n), margen absoluto 0,30 sobre la proporción del lote de referencia, y es roja solo si sube más que el
+margen en este lote Y en el lote anterior de la misma fila (dos seguidos: la semilla sola no pone rojo).
 """
 import json, math, os, re, subprocess, sys
 
@@ -60,11 +64,19 @@ def _vip(e):
     return 0.0 if any(k.startswith('vip') for k in e) else None
 
 
+def _stuck(r):
+    """F346: corrida atascada (no hubo daño en simulation.stuckSeconds). Marca 'stuck' si la trae; si no, empate con
+    todos los azules vivos y <= 1 rojo vivo."""
+    if 'stuck' in r:
+        return bool(r['stuck'])
+    return r['winner'] == 'draw' and r['blue']['survivors'] >= r['blue']['start'] and r['red']['survivors'] <= 1
+
+
 # métrica -> (extractor, mayor es mejor, margen absoluto o relativo)
 METRICS = {
     'win': (lambda r: 1.0 if r['winner'] == 'blue' else 0.5 if r['winner'] == 'draw' else 0.0, True, 0.10),
     'alive': (lambda r: r['blue']['survivors'] / max(1, r['blue']['start']), True, 0.10),
-    'waves': (lambda r: r.get('extra', {}).get('wavesCleared'), True, 1.0),
+    'waves': (lambda r: None if _stuck(r) else r.get('extra', {}).get('wavesCleared'), True, 1.0),  # F346
     'vip': (lambda r: _vip(r.get('extra', {})), True, 0.10),
     'taken': (lambda r: r['red']['damage'], False, 0.25),  # daño que nos hicieron; relativo
 }
@@ -184,9 +196,31 @@ def cmd_ref_metric(metric):
         f.write('\n')
 
 
+STUCK_TOL = 0.30  # F346: margen absoluto de la proporción de corridas atascadas
+
+
+def _batch_rows(batch, sid):
+    rs = [r for r in rows(batch) if r['scenario'] == sid] if batch else []
+    return rs or None
+
+
+def _previous(sid, batch, prefix=''):
+    """F346: corridas de la fila en el lote anterior (el más nuevo antes de 'batch' que la tiene)."""
+    for b in reversed([x for x in batches() if x < batch]):
+        rs = _batch_rows(b, prefix + sid)
+        if rs:
+            return b, rs
+    return None, None
+
+
+def _stuck_frac(rs):
+    return sum(_stuck(r) for r in rs) / len(rs) if rs else 0.0
+
+
 def cmd_check(pattern=r'-reg-', prefix=''):
     ref = json.load(open(REF, encoding='utf-8'))
     found = collect(pattern, prefix)
+    stuck_notes = []
     bad = 0
     print('| Fila | Métrica | Referencia | Ahora | |')
     print('|---|---|---|---|---|')
@@ -196,8 +230,11 @@ def cmd_check(pattern=r'-reg-', prefix=''):
                 print(f'| {sid} | — | — | sin datos | ? |')
                 continue
             rs = found[sid][1]
+            ref_rs = _batch_rows(ref[sid].get('batch'), sid) if 'waves' in metrics else None
             for m in metrics:
                 a, b = ref[sid].get(m), stats(rs, m)
+                if m == 'waves' and ref_rs:  # F346: la referencia también sin atascos
+                    a = stats(ref_rs, m) or a
                 if not a or not b:
                     continue
                 _, higher, tol = METRICS[m]
@@ -210,6 +247,23 @@ def cmd_check(pattern=r'-reg-', prefix=''):
                 fmt = (lambda x: f'{x:.0f}') if m == 'taken' else (lambda x: f'{x:.1f}') if m == 'waves' \
                     else (lambda x: f'{x:.0%}')
                 print(f"| {sid} | {m} | {fmt(a['mean'])} (n={a['n']}) | {fmt(b['mean'])} (n={b['n']}) | {flag} |")
+            if 'waves' in metrics:  # F346: atascos aparte
+                k = sum(_stuck(r) for r in rs)
+                rf = _stuck_frac(ref_rs) if ref_rs else 0.0
+                up = _stuck_frac(rs) - rf > STUCK_TOL
+                pb, prs = _previous(sid, found[sid][0], prefix) if up else (None, None)
+                prev_up = bool(prs) and _stuck_frac(prs) - rf > STUCK_TOL
+                flag = '✗' if up and prev_up else '✓'
+                bad += flag == '✗'
+                ref_txt = f'{sum(_stuck(r) for r in ref_rs)}/{len(ref_rs)}' if ref_rs else '—'
+                print(f'| {sid} | stuck | {ref_txt} | {k}/{len(rs)} | {flag} |')
+                if up:
+                    stuck_notes.append(f'{sid}: stuck {k}/{len(rs)} sube más de {STUCK_TOL:.0%} sobre la referencia; '
+                                       f'lote anterior {pb or "—"}: '
+                                       + (f'{sum(_stuck(r) for r in prs)}/{len(prs)}' if prs else 'sin datos')
+                                       + (' -> dos seguidos, roja' if prev_up else ' -> solo este lote, no es roja'))
+    for n in stuck_notes:
+        print('\n' + n)
     print(f'\n{bad} filas empeoran más que el ruido.' if bad else '\nNinguna fila empeora más que el ruido.')
     return bad
 
