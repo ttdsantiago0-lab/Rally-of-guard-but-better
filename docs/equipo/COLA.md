@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (42)
+## Vivas (41)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -66,16 +66,14 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F302]] |  | cerrado | 2026-12-01 | Guardias contra guardias: ¿cuántos guardias vale la coordinación a 32? |
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
-| [[F339]] |  | lanzada | 2026-12-03 | Armas: 2.º lote de `gun:own` + culatazo, otra semilla y contra Pax pistoleros |
 | [[F340]] | O9 | lanzada | 2026-12-03 | Escala: ¿el freno de IA (`lod:ai:2:0`) llega a 600 por bando sin mods, y sesga? |
 | [[F341]] | O7 | lanzada | 2026-12-03 | Coordinación en mixto a 16 contra 18 y 20 vindicadores: ¿paga la capa de grupo en vivos? |
 | [[F342]] | O5 | lanzada | 2026-12-03 | Jefes: ¿basta 1 escudo netherita+ contra el Ender Guardian? |
 
-## Cerradas recientes (20 de 311; todas en las notas de objetivo)
+## Cerradas recientes (20 de 312; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F318]] | O2 | NO |
 | [[F319]] | O4 | SIRVE EN LOS DOS |
 | [[F321]] | O4 | UNIVERSAL HASTA EL TECHO |
 | [[F322]] | O7 | CONFIRMA |
@@ -95,6 +93,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F336]] | O7 | (en [[Turnos 2026-12-03]]) van al manual. [[F336]] M* = 36 (1,125×): confirma la cifra de O7, sin avance. [[F335]] NO DISCRIMINA: escenario, no |
 | [[F337]] | O5 | (en [[Turnos 2026-12-03]]) Veredictos nuevos (6): |
 | [[F338]] |  | (en [[Turnos 2026-12-03]]) [[F338]] prueba de vida cumplida: el goal crudo de Scorched Guns tapa al de Rally (base `gun:ownTicks` 0, 8/8 crudos). |
+| [[F339]] |  | V CONFIRMA; P en el suelo, `gun:own` ESTORBA a distancia |
 
 ## Objetivos
 
