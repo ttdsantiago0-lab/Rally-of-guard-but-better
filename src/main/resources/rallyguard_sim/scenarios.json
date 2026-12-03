@@ -8210,6 +8210,28 @@
    ],
    "seeds": 30,
    "minutes": 5
+  },
+  "t379-equivale-arcos64": {
+   "scenarios": [
+    "t379-c64-s68",
+    "t379-c64-s72",
+    "t379-c64-s76",
+    "t379-s68-c64",
+    "t379-s72-c64",
+    "t379-s76-c64"
+   ],
+   "seeds": 30,
+   "minutes": 3
+  },
+  "t380-lux-arcos": {
+   "scenarios": [
+    "t380-lux-a4",
+    "t380-lux-a8",
+    "t380-lux-a12",
+    "t380-lux-a16"
+   ],
+   "seeds": 30,
+   "minutes": 5
   }
  },
  "checks": [
@@ -127785,6 +127807,298 @@
    },
    "red": {
     "kind": "cataclysm:ancient_remnant",
+    "count": 1,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t379-c64-s68",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "count": 68,
+    "role": "archer"
+   },
+   "minutes": 3,
+   "note": "F357: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'off:group:red'], blue = 64, red = 68, role = archer, redSpec = {'role': 'archer'}"
+  },
+  {
+   "id": "t379-c64-s72",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "count": 72,
+    "role": "archer"
+   },
+   "minutes": 3,
+   "note": "F357: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'off:group:red'], blue = 64, red = 72, role = archer, redSpec = {'role': 'archer'}"
+  },
+  {
+   "id": "t379-c64-s76",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "count": 76,
+    "role": "archer"
+   },
+   "minutes": 3,
+   "note": "F357: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'off:group:red'], blue = 64, red = 76, role = archer, redSpec = {'role': 'archer'}"
+  },
+  {
+   "id": "t379-s68-c64",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 68,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "count": 64,
+    "role": "archer"
+   },
+   "minutes": 3,
+   "note": "F357: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'off:group'], blue = 68, red = 64, role = archer, redSpec = {'role': 'archer'}"
+  },
+  {
+   "id": "t379-s72-c64",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 72,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "count": 64,
+    "role": "archer"
+   },
+   "minutes": 3,
+   "note": "F357: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'off:group'], blue = 72, red = 64, role = archer, redSpec = {'role': 'archer'}"
+  },
+  {
+   "id": "t379-s76-c64",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 76,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "count": 64,
+    "role": "archer"
+   },
+   "minutes": 3,
+   "note": "F357: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'off:group'], blue = 76, red = 64, role = archer, redSpec = {'role': 'archer'}"
+  },
+  {
+   "id": "t380-lux-a4",
+   "terrain": "flat",
+   "distance": 36,
+   "position": "front",
+   "minutes": 5,
+   "tags": [
+    "torneo",
+    "threat:alexscaves:luxtructosaurus",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "tier:netherite+",
+    "melee:sync"
+   ],
+   "note": "F358: copia de t141-enderguardian-defecto, role = archer, blue = 4, minutes = 5, redSpec = {'kind': 'alexscaves:luxtructosaurus'}, tags = ['melee:sync']",
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "kind": "alexscaves:luxtructosaurus",
+    "count": 1,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t380-lux-a8",
+   "terrain": "flat",
+   "distance": 36,
+   "position": "front",
+   "minutes": 5,
+   "tags": [
+    "torneo",
+    "threat:alexscaves:luxtructosaurus",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "tier:netherite+",
+    "melee:sync"
+   ],
+   "note": "F358: copia de t141-enderguardian-defecto, role = archer, blue = 8, minutes = 5, redSpec = {'kind': 'alexscaves:luxtructosaurus'}, tags = ['melee:sync']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "kind": "alexscaves:luxtructosaurus",
+    "count": 1,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t380-lux-a12",
+   "terrain": "flat",
+   "distance": 36,
+   "position": "front",
+   "minutes": 5,
+   "tags": [
+    "torneo",
+    "threat:alexscaves:luxtructosaurus",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "tier:netherite+",
+    "melee:sync"
+   ],
+   "note": "F358: copia de t141-enderguardian-defecto, role = archer, blue = 12, minutes = 5, redSpec = {'kind': 'alexscaves:luxtructosaurus'}, tags = ['melee:sync']",
+   "blue": {
+    "kind": "guard",
+    "count": 12,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "kind": "alexscaves:luxtructosaurus",
+    "count": 1,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t380-lux-a16",
+   "terrain": "flat",
+   "distance": 36,
+   "position": "front",
+   "minutes": 5,
+   "tags": [
+    "torneo",
+    "threat:alexscaves:luxtructosaurus",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "tier:netherite+",
+    "melee:sync"
+   ],
+   "note": "F358: copia de t141-enderguardian-defecto, role = archer, blue = 16, minutes = 5, redSpec = {'kind': 'alexscaves:luxtructosaurus'}, tags = ['melee:sync']",
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "kind": "alexscaves:luxtructosaurus",
     "count": 1,
     "role": "native",
     "rank": 0,

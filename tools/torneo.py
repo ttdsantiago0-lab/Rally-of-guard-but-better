@@ -6571,6 +6571,44 @@ def gen_remnantcurva378(seeds=30):
                           for t in sc['tags']]
     save(d); print(','.join(presets))
 
+def gen_equivalearcos64_379(seeds=30):
+    """F357 (O7): M* con arcos a 64. Copia exacta de gen_equivalearcos356 (base t169-gvg-espejo-8 + off:lowRetreat +
+    melee:sync, role = archer en los dos bandos, minutes 3, sentidos c-s y s-c) cambiando solo el bando completo a 64
+    y M = 68/72/76 (las filas de F353). Un preset t379-equivale-arcos64, n = 30, sin mods, seed 38900 pareada. Sin
+    Java."""
+    d = load()
+    base, nr = 't169-gvg-espejo-8', ['off:lowRetreat', 'melee:sync']
+    arc = {'role': 'archer', 'redSpec': {'role': 'archer'}}
+    rows = tuple((f't379-c64-s{m}', base, dict({'tags': nr + ['off:group:red'], 'blue': 64, 'red': m}, **arc))
+                 for m in (68, 72, 76))
+    rows += tuple((f't379-s{m}-c64', base, dict({'tags': nr + ['off:group'], 'blue': m, 'red': 64}, **arc))
+                  for m in (68, 72, 76))
+    presets = _copies(d, rows, 't379-', 'F357', lambda sid: 't379-equivale-arcos64', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    for sc in d['scenarios']:
+        if sc['id'].startswith('t379-'):
+            sc['minutes'] = 3
+    save(d); print(','.join(presets))
+
+def gen_luxarcos380(seeds=30):
+    """F358 (O5): ¿ráfaga con arcos contra el Luxtructosaurus? Copia exacta de gen_luxcurva374 cambiando solo
+    role = archer (en vez de shield) y blue = 4/8/12/16. Un preset t380-lux-arcos, n = 30, mods=bestiario, seed 39000
+    pareada. Sin Java."""
+    d = load()
+    lux = {'kind': 'alexscaves:luxtructosaurus'}
+    rows = tuple((f't380-lux-a{n}', 't141-enderguardian-defecto',
+                  {'role': 'archer', 'blue': n, 'minutes': 5, 'redSpec': lux, 'tags': ['melee:sync']})
+                 for n in (4, 8, 12, 16))
+    presets = _copies(d, rows, 't380-', 'F358', lambda sid: 't380-lux-arcos', seeds)
+    for p in presets.values():
+        p['minutes'] = 5
+    for sc in d['scenarios']:
+        if sc['id'].startswith('t380-'):
+            sc['tags'] = ['threat:alexscaves:luxtructosaurus' if t == 'threat:cataclysm:ender_guardian' else t
+                          for t in sc['tags']]
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -6601,7 +6639,8 @@ if __name__ == '__main__':
                    ('gen-equivalemix373', gen_equivalemix373),
                    ('gen-luxcurva374', gen_luxcurva374), ('gen-equivale64-375', gen_equivale64_375),
                    ('gen-equivalemix64-376', gen_equivalemix64_376), ('gen-topectl377', gen_topectl377),
-                   ('gen-remnantcurva378', gen_remnantcurva378)):
+                   ('gen-remnantcurva378', gen_remnantcurva378),
+                   ('gen-equivalearcos64-379', gen_equivalearcos64_379), ('gen-luxarcos380', gen_luxarcos380)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
