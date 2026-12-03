@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-03T16:50:00Z",
+  "ultimo_turno": "2026-12-03T17:15:00Z",
   "dia": "2026-12-03",
   "turnos_hoy": {
     "orquestador": 10,
@@ -359,7 +359,8 @@
     "F349+F350 (3-dic t6 Opus, un solo ejecutor; sin Java; seeds 38100/38200)",
     "F351+F352+F353 (3-dic t7 Opus, un solo ejecutor, run 47144475034; sin Java; seeds 38300/38400/38500)",
     "F354+F355+F356 (3-dic t8 Opus, un solo ejecutor, run 47149062146; sin Java; seeds 38600/38700/38800)",
-    "2026-12-03 turno 9 (Opus): ejecutor F357+F358 (sin Java; t379 sin mods seed 38900, t380 bestiario seed 39000)"
+    "2026-12-03 turno 9 (Opus): ejecutor F357+F358 (sin Java; t379 sin mods seed 38900, t380 bestiario seed 39000)",
+    "2026-12-03 turno 10 (Opus): ejecutor F359+F360 (sin Java; t381 sin mods seed 39100, t382 bestiario seed 39200); analista re-despachado para F343 (lote t367-mixto16c huerfano)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -609,7 +610,7 @@
     "F340": "CERRADA 3-dic: SESGA (600 lod2 cumple 19/20, dE z -3,0) -> pendiente_fable",
     "F341": "CERRADA: NEUTRO A 16; 2.o lote F343",
     "F342": "CERRADA: 1 NO BASTA",
-    "F343": "lote terminado (run 47126323448); analista en curso",
+    "F343": "lote 20261203-142756-t367-mixto16c sin leer; analista re-despachado turno 10",
     "F344": "CERRADA: APRUEBA (V +1,63 z 2,8; P -0,20 z -0,4), regresion verde (reg-olas seed 36900); a la lista de David",
     "F345": "despachada 3-dic t4 (diagnostico gun:own a distancia, 8 Pax, seed 37800)",
     "F346": "despachada 3-dic t4 (regresion: stuck aparte de waves, solo tools/)",
@@ -620,10 +621,11 @@
     "F351": "despachada 3-dic t7 (regresion completa tras 8ce4aeec/1cf187c4/377bb8b0, seed 38300)",
     "F352": "despachada 3-dic t7 (curva escudos 2/4/6/8 vs Luxtructosaurus, seed 38400)",
     "F353": "despachada 3-dic t7 (M* cuerpo a cuerpo a 64, filas 68/72/76, seed 38500)",
-    "F357": "despachada turno 9 (3-dic): t379-equivale-arcos64, sin mods, seed 38900",
+    "F357": "CERRADA: M* = 76 arcos a 64",
     "F358": "despachada turno 9 (3-dic): t380-lux-arcos, bestiario, seed 39000"
   },
   "pendiente_fable": [
+    "3-dic t10 (Opus): O7 a 64 cuerpo 1,16x, arcos 1,18x, mixto 1,03x (F353/F357/F354): la mezcla diluye. Leer como se reparten blancos/fuego entre familias en el mixto antes de otra ficha de cifra",
     "3-dic t6 (Opus): ESCALA, regla 8 de facto: el freno lod:ai sesga el espejo dos veces (F334 500 z -4,3; F340 600 z -3,0/-4,8; con freno el rojo dispara mas: 2233 vs 1824). Leer MobAiLodMixin / reparto de ticks salteados por bando antes de otra ficha de escala con freno. Tambien: empates stuck con escudo alzado junto al Harbinger (F348), sin causa",
     "HECHO 3-dic t1 (Fable): culatazo regla 8 leido: Scorched Guns anade su GunAttackGoal crudo en prioridad 1 (GunnerMobSpawner.onLivingEquipmentChange/reassessWeaponGoal; hasGunAttackGoal no ve GunAmmo.Rationed) y tapa al de Rally (prioridad 2): ni culatazo, ni municion cobrada, ni punteria 4. Sin medir aun -> F338 (gun:own solo sim, prueba de vida). SIGUEN para Fable: pelea larga 3.a (F327+F329), casas door:far, refugio, coordinacion a 8 interior, mazmorras, FLANQUEAR lento, O10",
     "2-dic t13 (Opus): (a) culatazo F326+F328 2.o fallo -> regla 8: leer ScorchedGunsCompat.onJoin y goalSelector (blue.shots=0 con blueProj~400: las balas no salen de GunAmmo.Rationed); (b) pelea larga F327+F329: rr100 a una corrida (5/8 >= 60 s, 75 %); decidir 3.a variante (distancia 64-80 o 150 v 150) o cerrar",
