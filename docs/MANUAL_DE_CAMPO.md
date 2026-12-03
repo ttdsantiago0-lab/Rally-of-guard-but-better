@@ -1483,6 +1483,13 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   (−23,7 pp). Vale ≈ 1,03×, menos que a 32 (1,06–1,13×): en mixto la coordinación se diluye al doblar el tamaño,
   al revés que cuerpo a cuerpo (1,16× a 64). Bajas ≥ 92 % por flecha. Solo sim.
 
+## Ronda 379 (F357): coordinación con arcos a 64 = ≈ 11–12 guardias (2026-12-03; `tools/torneo-data/t379/`)
+
+- 64 arqueros con Rally completo contra 68 / 72 / 76 arqueros con solo lo individual, los dos lados (n = 30 pareadas):
+  gana claro a 68 y 72 (+9,6 / +4,6 pp; 100/87 % y 70/73 % de victorias), empate a 76 (−2,3 pp, 2,4 EE). Vale
+  ≈ 1,17–1,19×, igual que a 32 (1,17×): con arcos la coordinación no se diluye al doblar el tamaño. La caída del
+  mixto a 64 (1,03×) viene de la mezcla, no de los arcos. Solo sim.
+
 ## Ronda 374 (F352): el Luxtructosaurus se cura más rápido de lo que pegan 8 escudos (2026-12-03; `tools/torneo-data/t374/`)
 
 - 2 / 4 / 6 / 8 escudos netherita+ cuerpo a cuerpo (n = 30 pareadas): 0 victorias en todas las filas. El jefe recupera
