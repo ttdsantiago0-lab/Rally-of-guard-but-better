@@ -66,10 +66,10 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F302]] |  | cerrado | 2026-12-01 | Guardias contra guardias: ¿cuántos guardias vale la coordinación a 32? |
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
-| [[F339]] |  | pendiente | 2026-12-03 | Armas: 2.º lote de `gun:own` + culatazo, otra semilla y contra Pax pistoleros |
-| [[F340]] | O9 | pendiente | 2026-12-03 | Escala: ¿el freno de IA (`lod:ai:2:0`) llega a 600 por bando sin mods, y sesga? |
-| [[F341]] | O7 | pendiente | 2026-12-03 | Coordinación en mixto a 16 contra 18 y 20 vindicadores: ¿paga la capa de grupo en vivos? |
-| [[F342]] | O5 | pendiente | 2026-12-03 | Jefes: ¿basta 1 escudo netherita+ contra el Ender Guardian? |
+| [[F339]] |  | lanzada | 2026-12-03 | Armas: 2.º lote de `gun:own` + culatazo, otra semilla y contra Pax pistoleros |
+| [[F340]] | O9 | lanzada | 2026-12-03 | Escala: ¿el freno de IA (`lod:ai:2:0`) llega a 600 por bando sin mods, y sesga? |
+| [[F341]] | O7 | lanzada | 2026-12-03 | Coordinación en mixto a 16 contra 18 y 20 vindicadores: ¿paga la capa de grupo en vivos? |
+| [[F342]] | O5 | lanzada | 2026-12-03 | Jefes: ¿basta 1 escudo netherita+ contra el Ender Guardian? |
 
 ## Cerradas recientes (20 de 311; todas en las notas de objetivo)
 
