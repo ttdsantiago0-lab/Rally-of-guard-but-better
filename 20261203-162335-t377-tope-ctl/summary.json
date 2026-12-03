@@ -1,0 +1,11 @@
+{
+  "batch": "20261203-162335-t377-tope-ctl",
+  "preset": "t377-tope-ctl",
+  "tickrate": "sprint",
+  "runs": 63,
+  "scenarios": {},
+  "findings": [
+    "SIN ENFRENTAMIENTO: t377-500-ctl - 32 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)",
+    "SIN ENFRENTAMIENTO: t377-550-ctl - 31 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)"
+  ]
+}
