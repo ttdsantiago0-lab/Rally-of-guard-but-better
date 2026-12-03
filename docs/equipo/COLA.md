@@ -67,9 +67,9 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F343]] | O7 | lanzada | 2026-12-03 | Coordinación en mixto a 16 contra 20 vindicadores, 2.º lote: ¿paga juntando n = 60? |
-| [[F354]] | O7 | pendiente | 2026-12-03 | Guardias contra guardias: M\* en mixto a 64 (¿la dilución del mixto se nota en guardias?) |
-| [[F355]] | O9 | pendiente | 2026-12-03 | Escala sin freno: ¿dónde está el tope honesto, 500 o 550 por bando? |
-| [[F356]] | O5 | pendiente | 2026-12-03 | Jefes: ¿cuántos escudos netherita+ bastan contra el Ancient Remnant? |
+| [[F354]] | O7 | lanzada | 2026-12-03 | Guardias contra guardias: M\* en mixto a 64 (¿la dilución del mixto se nota en guardias?) |
+| [[F355]] | O9 | lanzada | 2026-12-03 | Escala sin freno: ¿dónde está el tope honesto, 500 o 550 por bando? |
+| [[F356]] | O5 | lanzada | 2026-12-03 | Jefes: ¿cuántos escudos netherita+ bastan contra el Ancient Remnant? |
 
 ## Cerradas recientes (20 de 325; todas en las notas de objetivo)
 
