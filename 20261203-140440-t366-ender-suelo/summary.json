@@ -1,0 +1,133 @@
+{
+  "batch": "20261203-140440-t366-ender-suelo",
+  "preset": "t366-ender-suelo",
+  "tickrate": "sprint",
+  "runs": 63,
+  "scenarios": {
+    "t366-b1": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.27,
+        "se": 0.08
+      },
+      "redWin": {
+        "mean": 0.73,
+        "se": 0.08
+      },
+      "blueSurvivors": {
+        "mean": 0.27,
+        "se": 0.08
+      },
+      "redSurvivors": {
+        "mean": 0.73,
+        "se": 0.08
+      },
+      "blueCasualties": {
+        "mean": 0.73,
+        "se": 0.08
+      },
+      "seconds": {
+        "mean": 93.7,
+        "se": 4.75
+      },
+      "blueDamage": {
+        "mean": 263.63,
+        "se": 12.46
+      },
+      "redDamage": {
+        "mean": 73.24,
+        "se": 4.28
+      },
+      "blueAccuracy": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "meanEnemyDist": {
+        "mean": 5.42,
+        "se": 0.12
+      },
+      "cohesion": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.01,
+        "se": 0.0
+      },
+      "perfPeakMs": {
+        "mean": 0.95,
+        "se": 0.5
+      },
+      "stuck": 0,
+      "timeouts": 0
+    },
+    "t366-b2": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.8,
+        "se": 0.07
+      },
+      "redWin": {
+        "mean": 0.2,
+        "se": 0.07
+      },
+      "blueSurvivors": {
+        "mean": 1.37,
+        "se": 0.15
+      },
+      "redSurvivors": {
+        "mean": 0.2,
+        "se": 0.07
+      },
+      "blueCasualties": {
+        "mean": 0.63,
+        "se": 0.15
+      },
+      "seconds": {
+        "mean": 75.79,
+        "se": 1.75
+      },
+      "blueDamage": {
+        "mean": 329.37,
+        "se": 3.63
+      },
+      "redDamage": {
+        "mean": 91.89,
+        "se": 4.54
+      },
+      "blueAccuracy": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "meanEnemyDist": {
+        "mean": 5.83,
+        "se": 0.15
+      },
+      "cohesion": {
+        "mean": 2.39,
+        "se": 0.17
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.01,
+        "se": 0.0
+      },
+      "perfPeakMs": {
+        "mean": 0.5,
+        "se": 0.06
+      },
+      "stuck": 0,
+      "timeouts": 0
+    }
+  },
+  "findings": [
+    "SIN ENFRENTAMIENTO: t366-b1 - 2 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)"
+  ]
+}
