@@ -6609,6 +6609,31 @@ def gen_luxarcos380(seeds=30):
                           for t in sc['tags']]
     save(d); print(','.join(presets))
 
+def gen_equivale16_381(seeds=30):
+    """F359 (O7): M* cuerpo a cuerpo a 16. Copia exacta de gen_equivale360 / gen_equivale64_375 (base
+    t169-gvg-espejo-8 + off:lowRetreat + melee:sync, minutes 3, sentidos c-s y s-c) cambiando solo el bando completo
+    a 16 y M = 17/18/19/20. Un preset t381-equivale-c16, n = 30, sin mods, seed 39100 pareada. Sin Java."""
+    d = load()
+    base, nr = 't169-gvg-espejo-8', ['off:lowRetreat', 'melee:sync']
+    rows = tuple((f't381-c16-s{m}', base, {'tags': nr + ['off:group:red'], 'blue': 16, 'red': m}) for m in (17, 18, 19, 20))
+    rows += tuple((f't381-s{m}-c16', base, {'tags': nr + ['off:group'], 'blue': m, 'red': 16}) for m in (17, 18, 19, 20))
+    presets = _copies(d, rows, 't381-', 'F359', lambda sid: 't381-equivale-c16', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    for sc in d['scenarios']:
+        if sc['id'].startswith('t381-'):
+            sc['minutes'] = 3
+    save(d); print(','.join(presets))
+
+def gen_buttrawp16_382(seeds=30):
+    """F360: ¿gun:buttRaw estorba contra 16 Pax pistoleros? Copias exactas de t370-p-base y t370-p-buttraw cambiando
+    solo el rojo a 16 (pillager + redHand:scguns:pax). Un preset t382-culata-p16, n = 30, seed 39200 pareada,
+    mods=bestiario. Sin Java."""
+    d = load()
+    rows = (('t382-p16-base', 't370-p-base', {'red': 16}), ('t382-p16-buttraw', 't370-p-buttraw', {'red': 16}))
+    presets = _copies(d, rows, 't382-', 'F360', lambda sid: 't382-culata-p16', seeds)
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -6640,7 +6665,8 @@ if __name__ == '__main__':
                    ('gen-luxcurva374', gen_luxcurva374), ('gen-equivale64-375', gen_equivale64_375),
                    ('gen-equivalemix64-376', gen_equivalemix64_376), ('gen-topectl377', gen_topectl377),
                    ('gen-remnantcurva378', gen_remnantcurva378),
-                   ('gen-equivalearcos64-379', gen_equivalearcos64_379), ('gen-luxarcos380', gen_luxarcos380)):
+                   ('gen-equivalearcos64-379', gen_equivalearcos64_379), ('gen-luxarcos380', gen_luxarcos380),
+                   ('gen-equivale16-381', gen_equivale16_381), ('gen-buttrawp16-382', gen_buttrawp16_382)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
