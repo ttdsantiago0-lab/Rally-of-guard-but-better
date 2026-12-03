@@ -8044,6 +8044,45 @@
    ],
    "seeds": 30,
    "minutes": 3
+  },
+  "t363-arma-propia2": {
+   "scenarios": [
+    "t363-v-base",
+    "t363-v-own",
+    "t363-v-own-butt",
+    "t363-p-base",
+    "t363-p-own",
+    "t363-p-own-butt"
+   ],
+   "seeds": 30,
+   "minutes": 3
+  },
+  "t364-tope-lod": {
+   "scenarios": [
+    "t364-550-lod2",
+    "t364-600-lod2",
+    "t364-600-ctl"
+   ],
+   "seeds": 10,
+   "minutes": 3
+  },
+  "t365-mixto16b": {
+   "scenarios": [
+    "t365-r18",
+    "t365-r18-solo",
+    "t365-r20",
+    "t365-r20-solo"
+   ],
+   "seeds": 30,
+   "minutes": 3
+  },
+  "t366-ender-suelo": {
+   "scenarios": [
+    "t366-b1",
+    "t366-b2"
+   ],
+   "seeds": 30,
+   "minutes": 5
   }
  },
  "checks": [
@@ -125755,6 +125794,432 @@
    "red": {
     "kind": "vindicator",
     "count": 16,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t363-v-base",
+   "terrain": "flat",
+   "distance": 24,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "off:morale",
+    "measuredist",
+    "gunItem:scguns:callwell"
+   ],
+   "note": "F339: copia de t350-v16-base (control)",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "gunner",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 16,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t363-v-own",
+   "terrain": "flat",
+   "distance": 24,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "off:morale",
+    "measuredist",
+    "gunItem:scguns:callwell",
+    "gun:own"
+   ],
+   "note": "F339: copia de t350-v16-base, tags = ['gun:own']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "gunner",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 16,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t363-v-own-butt",
+   "terrain": "flat",
+   "distance": 24,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "off:morale",
+    "measuredist",
+    "gunItem:scguns:callwell",
+    "gun:own",
+    "gun:butt"
+   ],
+   "note": "F339: copia de t350-v16-base, tags = ['gun:own', 'gun:butt']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "gunner",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 16,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t363-p-base",
+   "terrain": "flat",
+   "distance": 24,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:pillager",
+    "off:morale",
+    "measuredist",
+    "gunItem:scguns:callwell",
+    "redHand:scguns:pax"
+   ],
+   "note": "F339: copia de t350-v16-base, redSpec = {'kind': 'pillager'}, tags = ['redHand:scguns:pax']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "gunner",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 16,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t363-p-own",
+   "terrain": "flat",
+   "distance": 24,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:pillager",
+    "off:morale",
+    "measuredist",
+    "gunItem:scguns:callwell",
+    "gun:own",
+    "redHand:scguns:pax"
+   ],
+   "note": "F339: copia de t350-v16-base, redSpec = {'kind': 'pillager'}, tags = ['gun:own', 'redHand:scguns:pax']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "gunner",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 16,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t363-p-own-butt",
+   "terrain": "flat",
+   "distance": 24,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:pillager",
+    "off:morale",
+    "measuredist",
+    "gunItem:scguns:callwell",
+    "gun:own",
+    "gun:butt",
+    "redHand:scguns:pax"
+   ],
+   "note": "F339: copia de t350-v16-base, redSpec = {'kind': 'pillager'}, tags = ['gun:own', 'gun:butt', 'redHand:scguns:pax']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "gunner",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 16,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t364-550-lod2",
+   "terrain": "flat",
+   "distance": 40,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "force",
+    "scale",
+    "unit:10",
+    "arena:160",
+    "maxSide:550",
+    "lod:ai:2:0"
+   ],
+   "minutes": 3,
+   "note": "F340: copia de t131-tope-350, blue = 550, tags = ['maxSide:550', 'lod:ai:2:0']",
+   "blue": {
+    "kind": "guard",
+    "count": 550,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {}
+  },
+  {
+   "id": "t364-600-lod2",
+   "terrain": "flat",
+   "distance": 40,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "force",
+    "scale",
+    "unit:10",
+    "arena:160",
+    "maxSide:600",
+    "lod:ai:2:0"
+   ],
+   "minutes": 3,
+   "note": "F340: copia de t131-tope-350, blue = 600, tags = ['maxSide:600', 'lod:ai:2:0']",
+   "blue": {
+    "kind": "guard",
+    "count": 600,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {}
+  },
+  {
+   "id": "t364-600-ctl",
+   "terrain": "flat",
+   "distance": 40,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "force",
+    "scale",
+    "unit:10",
+    "arena:160",
+    "maxSide:600"
+   ],
+   "minutes": 3,
+   "note": "F340: copia de t131-tope-350, blue = 600, tags = ['maxSide:600']",
+   "blue": {
+    "kind": "guard",
+    "count": 600,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {}
+  },
+  {
+   "id": "t365-r18",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "struct",
+    "guardians:minecraft:vindicator:18"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mix:shield=8,archer=8",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "minutes": 3,
+   "note": "F341: copia de t308-v12, blue = 16, role = mix:shield=8,archer=8, rojo = 18 vindicator"
+  },
+  {
+   "id": "t365-r18-solo",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "struct",
+    "guardians:minecraft:vindicator:18",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mix:shield=8,archer=8",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "minutes": 3,
+   "note": "F341: copia de t308-v12-solo, blue = 16, role = mix:shield=8,archer=8, rojo = 18 vindicator"
+  },
+  {
+   "id": "t365-r20",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "struct",
+    "guardians:minecraft:vindicator:20"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mix:shield=8,archer=8",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "minutes": 3,
+   "note": "F341: copia de t308-v12, blue = 16, role = mix:shield=8,archer=8, rojo = 20 vindicator"
+  },
+  {
+   "id": "t365-r20-solo",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "struct",
+    "guardians:minecraft:vindicator:20",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mix:shield=8,archer=8",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "minutes": 3,
+   "note": "F341: copia de t308-v12-solo, blue = 16, role = mix:shield=8,archer=8, rojo = 20 vindicator"
+  },
+  {
+   "id": "t366-b1",
+   "terrain": "flat",
+   "distance": 36,
+   "position": "front",
+   "minutes": 5,
+   "tags": [
+    "torneo",
+    "threat:cataclysm:ender_guardian",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "tier:netherite+",
+    "melee:sync"
+   ],
+   "note": "F342: copia de t141-enderguardian-defecto, role = shield, blue = 1, minutes = 5, tags = ['melee:sync']",
+   "blue": {
+    "kind": "guard",
+    "count": 1,
+    "role": "shield",
+    "rank": 1
+   },
+   "red": {
+    "kind": "cataclysm:ender_guardian",
+    "count": 1,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t366-b2",
+   "terrain": "flat",
+   "distance": 36,
+   "position": "front",
+   "minutes": 5,
+   "tags": [
+    "torneo",
+    "threat:cataclysm:ender_guardian",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "tier:netherite+",
+    "melee:sync"
+   ],
+   "note": "F342: copia de t141-enderguardian-defecto, role = shield, blue = 2, minutes = 5, tags = ['melee:sync']",
+   "blue": {
+    "kind": "guard",
+    "count": 2,
+    "role": "shield",
+    "rank": 1
+   },
+   "red": {
+    "kind": "cataclysm:ender_guardian",
+    "count": 1,
     "role": "native",
     "rank": 0,
     "formation": "LINE",

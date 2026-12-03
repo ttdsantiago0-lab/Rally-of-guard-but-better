@@ -6319,6 +6319,66 @@ def gen_armapropia362(seeds=30):
     presets = _copies(d, rows, 't362-', 'F338', lambda sid: 't362-arma-propia', seeds)
     save(d); print(','.join(presets))
 
+def gen_armapropia2_363(seeds=30):
+    """F339: 2.º lote de gun:own + culatazo. Contexto V = copias exactas de las 3 filas de gen_armapropia362 (base
+    t350-v16-base). Contexto P: no existe fila de 8 pistoleros contra 16 Pax, así que la base es t350-v16-base con el
+    rojo = 16 pillager + redHand:scguns:pax (threat:pillager); mismas 3 variantes. Un preset t363-arma-propia2, n = 30,
+    seed 37000 pareada, mods=bestiario. Sin Java."""
+    d = load()
+    pax = {'redSpec': {'kind': 'pillager'}}
+    rows = ()
+    for ctx, extra in (('v', {}), ('p', pax)):
+        for arm, tags in (('base', []), ('own', ['gun:own']), ('own-butt', ['gun:own', 'gun:butt'])):
+            ch = dict(extra)
+            t = tags + (['redHand:scguns:pax'] if ctx == 'p' else [])
+            if t:
+                ch['tags'] = t
+            rows += ((f't363-{ctx}-{arm}', 't350-v16-base', ch),)
+    presets = _copies(d, rows, 't363-', 'F339', lambda sid: 't363-arma-propia2', seeds)
+    for sc in d['scenarios']:
+        if sc['id'].startswith('t363-p-'):
+            sc['tags'] = ['threat:pillager' if t == 'threat:vindicator' else t for t in sc['tags']]
+    save(d); print(','.join(presets))
+
+def gen_topelod364(seeds=10):
+    """F340 (O9): ¿el freno lod:ai:2:0 llega a 600 por bando sin mods, y sesga? Copias de t131-tope-350 como
+    gen_topelod358: 550 + lod2, 600 + lod2, 600 control. Un preset t364-tope-lod, n = 10, seed 37100 pareada, sin
+    mods. Sin Java."""
+    d = load()
+    rows = (('t364-550-lod2', 't131-tope-350', {'blue': 550, 'tags': ['maxSide:550', 'lod:ai:2:0']}),
+            ('t364-600-lod2', 't131-tope-350', {'blue': 600, 'tags': ['maxSide:600', 'lod:ai:2:0']}),
+            ('t364-600-ctl', 't131-tope-350', {'blue': 600, 'tags': ['maxSide:600']}))
+    presets = _copies(d, rows, 't364-', 'F340', lambda sid: 't364-tope-lod', seeds)
+    save(d); print(','.join(presets))
+
+def gen_llano365(seeds=30):
+    """F341 (O7): mixto 16 contra 18 y 20 vindicadores. Copias exactas de gen_llano359 (t308-v12 / -solo con blue 16,
+    mix:shield=8,archer=8) con la etiqueta guardians:minecraft:vindicator:12 -> :18 / :20. Un preset t365-mixto16b,
+    n = 30, seed 37200 pareada, mods iceandfire,uranus,jupiter,alexscaves,citadel. Sin Java."""
+    d = load()
+    rows = tuple((f't365-r{r}{solo}', f't308-v12{solo}', {'blue': 16, 'role': 'mix:shield=8,archer=8'})
+                 for r in (18, 20) for solo in ('', '-solo'))
+    presets = _copies(d, rows, 't365-', 'F341', lambda sid: 't365-mixto16b', seeds)
+    for sc in d['scenarios']:
+        if sc['id'].startswith('t365-'):
+            r = sc['id'].split('-')[1][1:]
+            sc['tags'] = [f'guardians:minecraft:vindicator:{r}' if t == 'guardians:minecraft:vindicator:12' else t
+                          for t in sc['tags']]
+            sc['note'] += f', rojo = {r} vindicator'
+    save(d); print(','.join(presets))
+
+def gen_endersuelo366(seeds=30):
+    """F342 (O5): ¿basta 1 escudo netherita+ contra el Ender Guardian? Copias de las filas de gen_endercurva361
+    (t141-enderguardian-defecto, role shield, minutes 5, melee:sync) con blue = 1 y 2 (control de F337). Un preset
+    t366-ender-suelo, n = 30, mods=bestiario, seed 37300 pareada. Sin Java."""
+    d = load()
+    rows = tuple((f't366-b{n}', 't141-enderguardian-defecto',
+                  {'role': 'shield', 'blue': n, 'minutes': 5, 'tags': ['melee:sync']}) for n in (1, 2))
+    presets = _copies(d, rows, 't366-', 'F342', lambda sid: 't366-ender-suelo', seeds)
+    for p in presets.values():
+        p['minutes'] = 5
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -6340,7 +6400,9 @@ if __name__ == '__main__':
                    ('gen-monstcurva355', gen_monstcurva355), ('gen-equivalearcos356', gen_equivalearcos356),
                    ('gen-monstsuelo357', gen_monstsuelo357), ('gen-topelod358', gen_topelod358),
                    ('gen-llano359', gen_llano359), ('gen-equivale360', gen_equivale360),
-                   ('gen-endercurva361', gen_endercurva361), ('gen-armapropia362', gen_armapropia362)):
+                   ('gen-endercurva361', gen_endercurva361), ('gen-armapropia362', gen_armapropia362),
+                   ('gen-armapropia2-363', gen_armapropia2_363), ('gen-topelod364', gen_topelod364),
+                   ('gen-llano365', gen_llano365), ('gen-endersuelo366', gen_endersuelo366)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
