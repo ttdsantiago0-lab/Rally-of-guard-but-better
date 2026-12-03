@@ -1389,6 +1389,19 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   100 % y vuelven todos (6 escudos: 5,9 de 6). Lo único que compra cada escudo más es tiempo: 91 / 75 / 67 / 61 s.
 - Con 3 aún no se ha visto el límite. Comparado con Tremorzilla (10 escudos) e Ignis (6 arcos), Monstrosity es el jefe
   más barato. Composición = elección del jugador; no cambia ninguna regla.
+- Suelo (F332, n = 30): con 2 escudos se gana el 90 % (0,88 de los guardias vuelven); con 1 se pierde siempre (el jefe
+  queda a 1/3). **2 es el mínimo, 3 para no perder a nadie.**
+
+## Ender Guardian: 2 escudos netherita+ bastan (F337, n = 30 pareadas por tamaño; solo sim)
+
+- Las flechas no le hacen daño (F110); la espada de netherita sí. 2 / 3 / 4 / 6 escudos con `melee:sync` ganan el
+  94 / 97 / 100 / 100 % en 67–74 s; vuelven 0,76 / 0,86 / 0,90 / 0,92 de los guardias. Más escudos compran
+  supervivencia, no velocidad. Suelo con 1 sin medir.
+
+## Coordinación cuerpo a cuerpo = 4 guardias a 32 (F336, n = 30 pareadas; solo sim)
+
+- 32 guardias con Rally completo empatan con 36 que solo pelean cada uno por su cuenta (Ē(36) = −0,4 ± 1,0 pp; a 34
+  ganan, a 38 pierden). Factor 1,125×, el mismo que con arcos (1,17×) dentro de un guardia.
 
 ## Ronda 349 (F325): el tope sin mods sube a 400 por bando (2026-12-02; `tools/torneo-data/t349/`)
 
