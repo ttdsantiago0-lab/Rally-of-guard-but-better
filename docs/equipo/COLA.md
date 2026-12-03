@@ -92,7 +92,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F350]] | O7 | M\* = 34–36 |
 | [[F351]] |  | VERDE |
 | [[F352]] | O5 | MÁS DE 8 |
-| [[F353]] | O7 | (en [[Turnos 2026-12-03]]) Veredictos nuevos (2): |
+| [[F353]] | O7 | (en [[Turnos 2026-12-03]]) cumplida, 0 timeouts. El mixto se diluye a 64 (F350 a 32: 1,06–1,13×; F353 cuerpo a cuerpo a 64: 1,16×). Dato de O7, |
 | [[F356]] | O5 | 4 BASTAN |
 
 ## Objetivos
