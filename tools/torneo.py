@@ -6453,6 +6453,43 @@ def gen_harbcurva371(seeds=30):
                           for t in sc['tags']]
     save(d); print(','.join(presets))
 
+def gen_harbsuelo372(seeds=30):
+    """F349 (O5): ¿basta 1 escudo netherita+ contra el Harbinger? Copia exacta de gen_harbcurva371 cambiando solo
+    blue = 1 y 2 (la 2 se repite con semilla nueva para el par). Un preset t372-harb-suelo, n = 30, mods=bestiario,
+    seed 38100 pareada. Sin Java."""
+    d = load()
+    harb = {'kind': 'cataclysm:the_harbinger'}
+    rows = tuple((f't372-harb-b{n}', 't141-enderguardian-defecto',
+                  {'role': 'shield', 'blue': n, 'minutes': 5, 'redSpec': harb, 'tags': ['melee:sync']})
+                 for n in (1, 2))
+    presets = _copies(d, rows, 't372-', 'F349', lambda sid: 't372-harb-suelo', seeds)
+    for p in presets.values():
+        p['minutes'] = 5
+    for sc in d['scenarios']:
+        if sc['id'].startswith('t372-'):
+            sc['tags'] = ['threat:cataclysm:the_harbinger' if t == 'threat:cataclysm:ender_guardian' else t
+                          for t in sc['tags']]
+    save(d); print(','.join(presets))
+
+def gen_equivalemix373(seeds=30):
+    """F350 (O7): M* mixto a 32. Copia exacta de gen_equivale360 (base t169-gvg-espejo-8 + off:lowRetreat +
+    melee:sync, minutes 3, M = 34/36/38) añadiendo solo role = mixed en los dos bandos (como gen_duelomixto243). Un
+    preset t373-equivale-mix, n = 30, sin mods, seed 38200 pareada. Sin Java."""
+    d = load()
+    base, nr = 't169-gvg-espejo-8', ['off:lowRetreat', 'melee:sync']
+    mix = {'role': 'mixed', 'redSpec': {'role': 'mixed'}}
+    rows = tuple((f't373-c32-s{m}', base, dict({'tags': nr + ['off:group:red'], 'blue': 32, 'red': m}, **mix))
+                 for m in (34, 36, 38))
+    rows += tuple((f't373-s{m}-c32', base, dict({'tags': nr + ['off:group'], 'blue': m, 'red': 32}, **mix))
+                  for m in (34, 36, 38))
+    presets = _copies(d, rows, 't373-', 'F350', lambda sid: 't373-equivale-mix', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    for sc in d['scenarios']:
+        if sc['id'].startswith('t373-'):
+            sc['minutes'] = 3
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -6479,7 +6516,8 @@ if __name__ == '__main__':
                    ('gen-llano365', gen_llano365), ('gen-endersuelo366', gen_endersuelo366),
                    ('gen-mixto16c-367', gen_mixto16c_367), ('gen-buttraw-368', gen_buttraw_368),
                    ('gen-gundist369', gen_gundist369), ('gen-buttraw2-370', gen_buttraw2_370),
-                   ('gen-harbcurva371', gen_harbcurva371)):
+                   ('gen-harbcurva371', gen_harbcurva371), ('gen-harbsuelo372', gen_harbsuelo372),
+                   ('gen-equivalemix373', gen_equivalemix373)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
