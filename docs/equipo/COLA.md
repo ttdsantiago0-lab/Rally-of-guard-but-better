@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (41)
+## Vivas (40)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -66,15 +66,13 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F302]] |  | cerrado | 2026-12-01 | Guardias contra guardias: ¿cuántos guardias vale la coordinación a 32? |
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
-| [[F340]] | O9 | lanzada | 2026-12-03 | Escala: ¿el freno de IA (`lod:ai:2:0`) llega a 600 por bando sin mods, y sesga? |
 | [[F343]] | O7 | lanzada | 2026-12-03 | Coordinación en mixto a 16 contra 20 vindicadores, 2.º lote: ¿paga juntando n = 60? |
 | [[F348]] | O5 | lanzada | 2026-12-03 | Jefes: ¿cuántos escudos netherita+ bastan contra el Harbinger? |
 
-## Cerradas recientes (20 de 318; todas en las notas de objetivo)
+## Cerradas recientes (20 de 319; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F326]] |  | CAPACIDAD FALTA |
 | [[F327]] | O7 | (en [[Turnos 2026-12-02]]) 1. Veredictos F326 y F327 leídos; sin intentos ni estancados nuevos; sin issue. |
 | [[F328]] |  | CAUSA = el goal no corre |
 | [[F329]] | O7 | (en [[Turnos 2026-12-02]]) 1. Veredictos F328 y F329 leídos; los dos a Fable (regla 8 / decisión de 3.ª); sin intentos ni issue. |
@@ -88,6 +86,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F337]] | O5 | (en [[Turnos 2026-12-03]]) Veredictos nuevos (6): |
 | [[F338]] |  | (en [[Turnos 2026-12-03]]) [[F338]] prueba de vida cumplida: el goal crudo de Scorched Guns tapa al de Rally (base `gun:ownTicks` 0, 8/8 crudos). |
 | [[F339]] |  | V CONFIRMA; P en el suelo, `gun:own` ESTORBA a distancia |
+| [[F340]] | O9 | SESGA |
 | [[F341]] | O7 | (en [[Turnos 2026-12-03]]) Veredictos nuevos (3): |
 | [[F342]] | O5 | (en [[Turnos 2026-12-03]]) Veredictos nuevos (3): |
 | [[F344]] |  | (en [[Turnos 2026-12-03]]) 1. Un veredicto nuevo (F344 APRUEBA, regresión verde); sin intentos ni issue. |

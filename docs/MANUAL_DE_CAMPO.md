@@ -1453,3 +1453,10 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   (186 / 188), misma distancia de tiro (17 bloques), algo más de aciertos por disparo (61 → 66 %) y de vivos
   (6,53 → 7,53), ninguno a 2,5 EE. Con 16 Pax (suelo) tampoco hay diferencia: el −44 de F339 fue ruido.
 - Quitar el goal crudo en el juego sigue siendo decisión de David; a distancia no cuesta.
+
+## Ronda 364 (F340): con el freno de IA, 600 por bando cumple el tiempo pero el freno sesga (2026-12-03; `tools/torneo-data/t364/`)
+
+- Sin mods ni jugador: `lod:ai:2:0` deja 600 v 600 en p99 47,5 ms (19/20 cumplen); sin freno 600 v 600 da p99 71 y 45 %
+  de ticks > 50 (0/20). 550 con freno: p99 45,1, 17/20.
+- Pero el freno cambia quién gana: con él el azul cae más que el rojo (E 0,474 frente a 0,498 sin freno, z −3,0), y el
+  sesgo crece con la escala. No sirve aún como palanca; queda para un diagnóstico que lea el código.
