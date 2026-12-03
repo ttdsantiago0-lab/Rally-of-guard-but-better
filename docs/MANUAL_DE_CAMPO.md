@@ -1482,3 +1482,10 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   ≈ 93 % del daño recibido y acaba siempre al 100 % (600). Más escudos solo aguantan más (vivos 20 → 65 %); el 24–29 %
   de las bajas son por fuego. Doctrina: no se le gana a cuerpo a cuerpo con 8; queda por probar una ráfaga a distancia.
   Solo sim.
+
+## Ancient Remnant: 4 escudos netherita+ bastan (F356, n = 30 pareadas por tamaño; solo sim)
+
+- Con espada de netherita + escudo y `melee:sync`, 2 / 4 / 6 / 8 escudos ganan el 83 / 100 / 93 / 73 % y vuelven
+  0,78 / 0,95 / 0,98 / 0,97 de los guardias. Con 4 se gana siempre en ≈ 65 s; más escudos no lo acortan.
+- Con 2 se pierde 1 de cada 6 (mueren los dos; el jefe queda al 3 %). Con 6 u 8 hay peleas cortadas tras ≈ 45 s sin
+  golpes, con los guardias pegados al jefe (igual que con el Harbinger); causa sin diagnosticar. Lleva 4.

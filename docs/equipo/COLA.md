@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (42)
+## Vivas (41)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -69,13 +69,11 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F343]] | O7 | lanzada | 2026-12-03 | Coordinación en mixto a 16 contra 20 vindicadores, 2.º lote: ¿paga juntando n = 60? |
 | [[F354]] | O7 | lanzada | 2026-12-03 | Guardias contra guardias: M\* en mixto a 64 (¿la dilución del mixto se nota en guardias?) |
 | [[F355]] | O9 | lanzada | 2026-12-03 | Escala sin freno: ¿dónde está el tope honesto, 500 o 550 por bando? |
-| [[F356]] | O5 | lanzada | 2026-12-03 | Jefes: ¿cuántos escudos netherita+ bastan contra el Ancient Remnant? |
 
-## Cerradas recientes (20 de 325; todas en las notas de objetivo)
+## Cerradas recientes (20 de 326; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F333]] |  | VERDE |
 | [[F334]] | O9 | SUBE A 500 |
 | [[F335]] | O7 | NO DISCRIMINA |
 | [[F336]] | O7 | (en [[Turnos 2026-12-03]]) van al manual. [[F336]] M* = 36 (1,125×): confirma la cifra de O7, sin avance. [[F335]] NO DISCRIMINA: escenario, no |
@@ -95,6 +93,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F351]] |  | VERDE |
 | [[F352]] | O5 | MÁS DE 8 |
 | [[F353]] | O7 | (en [[Turnos 2026-12-03]]) Veredictos nuevos (2): |
+| [[F356]] | O5 | 4 BASTAN |
 
 ## Objetivos
 
