@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-03T13:55:00Z",
+  "ultimo_turno": "2026-12-03T14:05:00Z",
   "dia": "2026-12-03",
   "turnos_hoy": {
     "orquestador": 2,
@@ -51,7 +51,7 @@
       "estancado": true
     },
     "O9": {
-      "cifra": "F78 (22-nov): 200 v 200 (400 entidades, sin mods) cumple: p99 21/17/37 ms (mezcla/melee/arcos), <= 0,14 % ticks > 50. 400 v 400 sin medir tras los recortes de O8 (F58 antes: p99 51,7, 1,7 %). F80 = barrido 400/600/800 por bando con bestiario | F80 (22-nov, bestiario): 400/600/800 por bando = 167/262/237 ms por tick, 100 % ticks > 50; Rally 1-1,5 % del tick. Siguiente: mismo barrido sin mods | F88 (22-nov, turno 8): mismo barrido sin mods y techo de histograma 400 ms | F88 600 v 600 sin mods: 60,9 ms/tick, p99 94,5, Rally 5,4 % | F97 (turno 15): tope sin mods entre 200 y 400 (300 / 350 v, seed 10700) | F119 (23-nov, turno 14): tope con bestiario a 100/150/200/300 por bando (seed 10700) | F119 NO (23-nov): con bestiario ni 100 v 100 cumple (p99 51,0, 1,4 %); 150 v 150 95 % ticks > 50; Rally ~1 % del tick: el coste es de los mods | F123 (turno 17): biseccion de mods a 100 v 100 | F123 (23-nov): Alex's Caves = 94 % del exceso del bestiario a 100 v 100 (38,9 vs 4,7 ms); medida con causa, intentos 0. F124 = bestiario sin AC a 150/200/300 | F124 (23-nov): sin Alex's Caves el bestiario cumple a 150/200/300 por bando (300: p99 44,2, 0,67 % > 50), como sin mods; 400 v 400 no cumple ni sin mods (F88). Medida con cifra, intentos 0. Siguiente = palanca de IA por distancia al jugador (diseno Fable) | F127 (23-nov t22, Fable): 1.a ficha de la palanca; mide que parte del tick es IA de mob (mixin de medida solo-sim sobre Mob#serverAiStep) y si IA 1 de 4 a > 32 bloques deja 400 v 400 en meta | F127 PARCIAL (24-nov, n=24 pareadas): IA de mob ~60 % del tick a 400 v 400 (29,2 ms); IA 1 de 4 a todos -> 16,3 ms, p99 30,5, 24/24 cumplen pero -30/-40 % bajas; a >32 bloques no cumple y rompe el espejo (bando cercano gana 12/13). Siguiente: LOD simetrico o por tipo de goal (Fable) | F147 SIN DISCRIMINACION (lectura): todas stuck a ~108 s (ultimo dano ~63 s); F153 = mismo escenario con nostuck (pausa o separados) | F153 SEPARADOS (24-nov, n=20): sin stuck 20/20 timeout, +6 bajas en +131 s; la pelea se para sola ~63 s, distancia media 44 -> F161 sonda de supervivientes (probe:split) | F161 REBLANCO (24-nov): a 90 s todos sin blanco y apostados | 25-nov (Fable, codigo): la orden ATTACK del arnes caduca a los 60 s (playerOverrideSeconds) y la orden de unidad aposta a todos -> F167 (reorder:30) | F167 PARCIAL: congela uo:FORCE:FALLBACK -> F172 (noRule unit-fallback / morale) | 27-nov David: meta 6x100 con todo el modpack, Alex's Caves incluido | F201 (28-nov, Fable): muestreo de la pila del servidor para nombrar la pieza de Alex's Caves (38,9 vs 3,4 ms a 100 v 100) | F204 despachada (28-nov t7): contar ItemEntity + brazo noloot con AC | F204 NO ENTRA (28-nov): noloot deja 61-102 objetos; como dato tick 44,8 -> 9,2 ms (86 % del exceso de AC), r=0,996 items-ms | F210 despachada (t13): desglose por id + nodrop (suelo vacio de verdad) | F227 despachada (28-nov t29): 300 v 300 con AC, base vs nodrop, n=8 | F253 despachada (29-nov t19): AC con nodrop a 600/700/800 en el mismo lote (t273, n=8, seed 27300) | F253 NO REPRODUCE F227 (29-nov: 600 AC nodrop p99 85 vs 42,5; +15,6 ms p99 por 100 guardias) | F261 despachada (29-nov t25): con/sin off:meleeSync con seed 24900 + sin mods | F325 despachada (2-dic t11): tope sin mods con defectos de hoy 350/400/450, seed 35600 | F325 (2-dic): sin mods y sin jugador 400 v 400 cumple 20/20 (p99 43,7 / 0,29 %), 450 no (6/20); medida con cifra, intentos 0. Siguiente F334 (450/500 con lod:ai:2:0) | F334 SUBE A 500 (3-dic, n=20, seed 36400): lod:ai:2:0 450/500 cumplen 20/20 (p99 31,8/35,3); sin freno 450 cumple 19/20 en este runner (p99 43,8); dE 450 z -1,25; espejo con freno a 500 E 0,473 (z -4,3); medida, intentos 0",
+      "cifra": "F334 (3-dic): sin mods y sin jugador, tope >= 450 por bando sin freno (19/20) y >= 500 con lod:ai:2:0 (20/20, p99 35,3); el freno sesga el espejo a 500 (E 0,473, z -4,3). F340 mide 550/600. | F78 (22-nov): 200 v 200 (400 entidades, sin mods) cumple: p99 21/17/37 ms (mezcla/melee/arcos), <= 0,14 % ticks > 50. 400 v 400 sin medir tras los recortes de O8 (F58 antes: p99 51,7, 1,7 %). F80 = barrido 400/600/800 por bando con bestiario | F80 (22-nov, bestiario): 400/600/800 por bando = 167/262/237 ms por tick, 100 % ticks > 50; Rally 1-1,5 % del tick. Siguiente: mismo barrido sin mods | F88 (22-nov, turno 8): mismo barrido sin mods y techo de histograma 400 ms | F88 600 v 600 sin mods: 60,9 ms/tick, p99 94,5, Rally 5,4 % | F97 (turno 15): tope sin mods entre 200 y 400 (300 / 350 v, seed 10700) | F119 (23-nov, turno 14): tope con bestiario a 100/150/200/300 por bando (seed 10700) | F119 NO (23-nov): con bestiario ni 100 v 100 cumple (p99 51,0, 1,4 %); 150 v 150 95 % ticks > 50; Rally ~1 % del tick: el coste es de los mods | F123 (turno 17): biseccion de mods a 100 v 100 | F123 (23-nov): Alex's Caves = 94 % del exceso del bestiario a 100 v 100 (38,9 vs 4,7 ms); medida con causa, intentos 0. F124 = bestiario sin AC a 150/200/300 | F124 (23-nov): sin Alex's Caves el bestiario cumple a 150/200/300 por bando (300: p99 44,2, 0,67 % > 50), como sin mods; 400 v 400 no cumple ni sin mods (F88). Medida con cifra, intentos 0. Siguiente = palanca de IA por distancia al jugador (diseno Fable) | F127 (23-nov t22, Fable): 1.a ficha de la palanca; mide que parte del tick es IA de mob (mixin de medida solo-sim sobre Mob#serverAiStep) y si IA 1 de 4 a > 32 bloques deja 400 v 400 en meta | F127 PARCIAL (24-nov, n=24 pareadas): IA de mob ~60 % del tick a 400 v 400 (29,2 ms); IA 1 de 4 a todos -> 16,3 ms, p99 30,5, 24/24 cumplen pero -30/-40 % bajas; a >32 bloques no cumple y rompe el espejo (bando cercano gana 12/13). Siguiente: LOD simetrico o por tipo de goal (Fable) | F147 SIN DISCRIMINACION (lectura): todas stuck a ~108 s (ultimo dano ~63 s); F153 = mismo escenario con nostuck (pausa o separados) | F153 SEPARADOS (24-nov, n=20): sin stuck 20/20 timeout, +6 bajas en +131 s; la pelea se para sola ~63 s, distancia media 44 -> F161 sonda de supervivientes (probe:split) | F161 REBLANCO (24-nov): a 90 s todos sin blanco y apostados | 25-nov (Fable, codigo): la orden ATTACK del arnes caduca a los 60 s (playerOverrideSeconds) y la orden de unidad aposta a todos -> F167 (reorder:30) | F167 PARCIAL: congela uo:FORCE:FALLBACK -> F172 (noRule unit-fallback / morale) | 27-nov David: meta 6x100 con todo el modpack, Alex's Caves incluido | F201 (28-nov, Fable): muestreo de la pila del servidor para nombrar la pieza de Alex's Caves (38,9 vs 3,4 ms a 100 v 100) | F204 despachada (28-nov t7): contar ItemEntity + brazo noloot con AC | F204 NO ENTRA (28-nov): noloot deja 61-102 objetos; como dato tick 44,8 -> 9,2 ms (86 % del exceso de AC), r=0,996 items-ms | F210 despachada (t13): desglose por id + nodrop (suelo vacio de verdad) | F227 despachada (28-nov t29): 300 v 300 con AC, base vs nodrop, n=8 | F253 despachada (29-nov t19): AC con nodrop a 600/700/800 en el mismo lote (t273, n=8, seed 27300) | F253 NO REPRODUCE F227 (29-nov: 600 AC nodrop p99 85 vs 42,5; +15,6 ms p99 por 100 guardias) | F261 despachada (29-nov t25): con/sin off:meleeSync con seed 24900 + sin mods | F325 despachada (2-dic t11): tope sin mods con defectos de hoy 350/400/450, seed 35600 | F325 (2-dic): sin mods y sin jugador 400 v 400 cumple 20/20 (p99 43,7 / 0,29 %), 450 no (6/20); medida con cifra, intentos 0. Siguiente F334 (450/500 con lod:ai:2:0) | F334 SUBE A 500 (3-dic, n=20, seed 36400): lod:ai:2:0 450/500 cumplen 20/20 (p99 31,8/35,3); sin freno 450 cumple 19/20 en este runner (p99 43,8); dE 450 z -1,25; espejo con freno a 500 E 0,473 (z -4,3); medida, intentos 0",
       "intentos": 0,
       "estancado": false
     },
@@ -129,7 +129,8 @@
     "2-dic: MANTENER firme (hold:firm, F310+F314): gana siempre y 25-30 s antes, mismos vivos (+4 pp a 100 en la union, sin significacion), +50 % de coste por tick a 100; en el juego se ve volver al puesto. Defecto = decision de David",
     "Pregunta a David (F310+F322, n=60): MANTENER firme (hold:firm) hace volver al puesto a los guardias bajo MANTENER; gana siempre, ~33 s antes y +6,5 pp vivos a 100 (4,7 EE). ¿Se activa en el juego? Si sí: clave de config + regresion",
     "3-dic (pendiente de F338, no bloquea): leyendo codigo, el goal de armas de Scorched Guns (prioridad 1) tapa al de Rally (prioridad 2) en todo guardia con arma: en el juego la municion de pistoleros no se cobraria y la punteria seria 1 en vez de 4 + maestria. Si F338 lo confirma: ¿se quita el goal crudo en el juego (municion finita y mejor punteria, como se diseno en 3H.1)? Decision de David",
-    "Informar a David (presupuesto suyo, 2.a vez): el 2-dic los 24 analistas se agotaron a las 14:57Z y 5 lotes quedaron ~23 h sin leer"
+    "Informar a David (presupuesto suyo, 2.a vez): el 2-dic los 24 analistas se agotaron a las 14:57Z y 5 lotes quedaron ~23 h sin leer",
+    "Armas (F338, 3-dic): en el juego el GunAttackGoal crudo de Scorched Guns tapa al de Rally: la municion finita no se cobra y el culatazo no existe. Con gun:own + culatazo +3,13 vivos (z 4,85) contra vindicadores. Activarlo en el juego = David; F339 trae 2.a semilla y Pax pistoleros"
   ],
   "despachadas": [
     "F15",
@@ -349,7 +350,8 @@
     "F332+F333 (2-dic t14, un solo ejecutor)",
     "F334+F335 (un solo turno de ejecutor; orquestador t15 2-dic)",
     "F336+F337 (2-dic t16 Opus, un solo ejecutor; sin Java; seeds 36600/36700)",
-    "3-dic t1 (Fable): ejecutor F338; analistas F332+F336+F337 y F334+F335 (re-despacho: sin presupuesto el 2-dic)"
+    "3-dic t1 (Fable): ejecutor F338; analistas F332+F336+F337 y F334+F335 (re-despacho: sin presupuesto el 2-dic)",
+    "F339+F340+F341+F342 (3-dic t2 Opus, un solo ejecutor; sin Java; seeds 37000-37300)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -588,13 +590,17 @@
     "F327": "CERRADA 2-dic: NO SIRVE (1.er fallo del escenario) -> F329",
     "F328": "despachada t12 (diagnostico culatazo, t352-culatazo-vida, seed 35700, n=5)",
     "F329": "despachada t12 (t353-pelea-larga2, seed 35900, n=8, sin mods)",
-    "F332": "lote terminado el 2-dic sin analista (presupuesto 24/24); analista re-despachado 3-dic t1",
+    "F332": "CERRADA 3-dic: 2 ES EL SUELO",
     "F333": "CERRADA: VERDE 0 rojas de 68",
-    "F334": "lote terminado el 2-dic sin analista (presupuesto 24/24); analista re-despachado 3-dic t1",
-    "F335": "lote terminado el 2-dic sin analista (presupuesto 24/24); analista re-despachado 3-dic t1",
-    "F336": "lote terminado el 2-dic sin analista (presupuesto 24/24); analista re-despachado 3-dic t1",
-    "F337": "lote terminado el 2-dic sin analista (presupuesto 24/24); analista re-despachado 3-dic t1",
-    "F338": "despachada 3-dic t1 (Fable): t362-arma-propia seed 36800 n=30 + regresion seed 36900, Java solo-sim"
+    "F334": "CERRADA 3-dic: SUBE A 500 (sigue F340)",
+    "F335": "CERRADA 3-dic: NO DISCRIMINA (sigue F341)",
+    "F336": "CERRADA 3-dic: M* = 36, 1,125x",
+    "F337": "CERRADA 3-dic: 2 BASTAN (sigue F342)",
+    "F338": "CERRADA 3-dic: CORRE NEUTRO; culatazo SIRVE (sigue F339)",
+    "F339": "despachada 3-dic t2 (t363-arma-propia2, seed 37000, bestiario)",
+    "F340": "despachada 3-dic t2 (t364-tope-lod, seed 37100, sin mods)",
+    "F341": "despachada 3-dic t2 (t365-mixto16b, seed 37200)",
+    "F342": "despachada 3-dic t2 (t366-ender-suelo, seed 37300, bestiario)"
   },
   "pendiente_fable": [
     "HECHO 3-dic t1 (Fable): culatazo regla 8 leido: Scorched Guns anade su GunAttackGoal crudo en prioridad 1 (GunnerMobSpawner.onLivingEquipmentChange/reassessWeaponGoal; hasGunAttackGoal no ve GunAmmo.Rationed) y tapa al de Rally (prioridad 2): ni culatazo, ni municion cobrada, ni punteria 4. Sin medir aun -> F338 (gun:own solo sim, prueba de vida). SIGUEN para Fable: pelea larga 3.a (F327+F329), casas door:far, refugio, coordinacion a 8 interior, mazmorras, FLANQUEAR lento, O10",
