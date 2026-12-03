@@ -130,7 +130,8 @@
     "Pregunta a David (F310+F322, n=60): MANTENER firme (hold:firm) hace volver al puesto a los guardias bajo MANTENER; gana siempre, ~33 s antes y +6,5 pp vivos a 100 (4,7 EE). ¿Se activa en el juego? Si sí: clave de config + regresion",
     "3-dic (pendiente de F338, no bloquea): leyendo codigo, el goal de armas de Scorched Guns (prioridad 1) tapa al de Rally (prioridad 2) en todo guardia con arma: en el juego la municion de pistoleros no se cobraria y la punteria seria 1 en vez de 4 + maestria. Si F338 lo confirma: ¿se quita el goal crudo en el juego (municion finita y mejor punteria, como se diseno en 3H.1)? Decision de David",
     "Informar a David (presupuesto suyo, 2.a vez): el 2-dic los 24 analistas se agotaron a las 14:57Z y 5 lotes quedaron ~23 h sin leer",
-    "Armas (F338, 3-dic): en el juego el GunAttackGoal crudo de Scorched Guns tapa al de Rally: la municion finita no se cobra y el culatazo no existe. Con gun:own + culatazo +3,13 vivos (z 4,85) contra vindicadores. Activarlo en el juego = David; F339 trae 2.a semilla y Pax pistoleros"
+    "Armas (F338, 3-dic): en el juego el GunAttackGoal crudo de Scorched Guns tapa al de Rally: la municion finita no se cobra y el culatazo no existe. Con gun:own + culatazo +3,13 vivos (z 4,85) contra vindicadores. Activarlo en el juego = David; F339 trae 2.a semilla y Pax pistoleros",
+    "Armas (F338+F339+F344, 3-dic): culatazo como pieza aparte (goal sin banderas junto al GunAttackGoal crudo de Scorched Guns) contra 16 vindicadores +1,63 vivos de 8 (z 2,8; F338 +3,13 y F339 +2,20 sobre gun:own) y no estorba contra 8 Pax pistoleros (-0,20, z -0,4). Municion y punteria no cambian. ¿Se activa el culatazo en el juego? Si si: clave de config + regresion"
   ],
   "despachadas": [
     "F15",
@@ -603,7 +604,7 @@
     "F341": "CERRADA: NEUTRO A 16; 2.o lote F343",
     "F342": "CERRADA: 1 NO BASTA",
     "F343": "despachada 3-dic t3",
-    "F344": "despachada 3-dic t3"
+    "F344": "CERRADA: APRUEBA (V +1,63 z 2,8; P -0,20 z -0,4), a la lista de David; reg-olas seed 36900 pendiente"
   },
   "pendiente_fable": [
     "HECHO 3-dic t1 (Fable): culatazo regla 8 leido: Scorched Guns anade su GunAttackGoal crudo en prioridad 1 (GunnerMobSpawner.onLivingEquipmentChange/reassessWeaponGoal; hasGunAttackGoal no ve GunAmmo.Rationed) y tapa al de Rally (prioridad 2): ni culatazo, ni municion cobrada, ni punteria 4. Sin medir aun -> F338 (gun:own solo sim, prueba de vida). SIGUEN para Fable: pelea larga 3.a (F327+F329), casas door:far, refugio, coordinacion a 8 interior, mazmorras, FLANQUEAR lento, O10",

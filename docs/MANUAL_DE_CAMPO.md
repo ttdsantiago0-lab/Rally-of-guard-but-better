@@ -1423,3 +1423,11 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   sin cambio medible (vivos −0,33, z −0,5; daño por bala igual).
 - Con el goal propio el culatazo por fin actúa: 8 pistoleros contra 16 vindicadores pasan de 2,10 a 5,23 vivos y de
   47 a 97 % de victorias (n = 30 pareadas, z 4,85). Llevarlo al juego lo decide David.
+
+## Ronda 368 (F344): el culatazo funciona sin el goal propio de Rally (2026-12-03; `tools/torneo-data/f344/`)
+
+- El culatazo como goal aparte, sin banderas, junto al goal de disparo crudo de Scorched Guns: 8 pistoleros contra 16
+  vindicadores pasan de 2,83 a 4,47 vivos (z 2,8) y del 57 al 87 % de victorias; casi igual que montado sobre
+  `gun:own` (4,87, diferencia no medible).
+- A distancia no cuesta: contra 8 Pax pistoleros 7,10 → 6,90 vivos (z −0,4); no hay culatazos porque nadie llega cerca.
+- Tercera semilla a favor (F338, F339, F344). Sigue solo-sim; activarlo en el juego lo decide David.
