@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-03T14:05:00Z",
+  "ultimo_turno": "2026-12-03T14:35:00Z",
   "dia": "2026-12-03",
   "turnos_hoy": {
     "orquestador": 3,
@@ -351,7 +351,8 @@
     "F334+F335 (un solo turno de ejecutor; orquestador t15 2-dic)",
     "F336+F337 (2-dic t16 Opus, un solo ejecutor; sin Java; seeds 36600/36700)",
     "3-dic t1 (Fable): ejecutor F338; analistas F332+F336+F337 y F334+F335 (re-despacho: sin presupuesto el 2-dic)",
-    "F339+F340+F341+F342 (3-dic t2 Opus, un solo ejecutor; sin Java; seeds 37000-37300)"
+    "F339+F340+F341+F342 (3-dic t2 Opus, un solo ejecutor; sin Java; seeds 37000-37300)",
+    "F343+F344 (un solo turno de ejecutor; orquestador turno 3 del 3-dic)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -597,10 +598,12 @@
     "F336": "CERRADA 3-dic: M* = 36, 1,125x",
     "F337": "CERRADA 3-dic: 2 BASTAN (sigue F342)",
     "F338": "CERRADA 3-dic: CORRE NEUTRO; culatazo SIRVE (sigue F339)",
-    "F339": "despachada 3-dic t2 (t363-arma-propia2, seed 37000, bestiario)",
+    "F339": "CERRADA: V CONFIRMA, P suelo / gun:own estorba a distancia; sigue F344",
     "F340": "despachada 3-dic t2 (t364-tope-lod, seed 37100, sin mods)",
-    "F341": "despachada 3-dic t2 (t365-mixto16b, seed 37200)",
-    "F342": "despachada 3-dic t2 (t366-ender-suelo, seed 37300, bestiario)"
+    "F341": "CERRADA: NEUTRO A 16; 2.o lote F343",
+    "F342": "CERRADA: 1 NO BASTA",
+    "F343": "despachada 3-dic t3",
+    "F344": "despachada 3-dic t3"
   },
   "pendiente_fable": [
     "HECHO 3-dic t1 (Fable): culatazo regla 8 leido: Scorched Guns anade su GunAttackGoal crudo en prioridad 1 (GunnerMobSpawner.onLivingEquipmentChange/reassessWeaponGoal; hasGunAttackGoal no ve GunAmmo.Rationed) y tapa al de Rally (prioridad 2): ni culatazo, ni municion cobrada, ni punteria 4. Sin medir aun -> F338 (gun:own solo sim, prueba de vida). SIGUEN para Fable: pelea larga 3.a (F327+F329), casas door:far, refugio, coordinacion a 8 interior, mazmorras, FLANQUEAR lento, O10",
