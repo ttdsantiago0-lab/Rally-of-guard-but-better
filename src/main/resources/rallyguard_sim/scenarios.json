@@ -8158,6 +8158,28 @@
    ],
    "seeds": 30,
    "minutes": 3
+  },
+  "t374-lux-curva": {
+   "scenarios": [
+    "t374-lux-b2",
+    "t374-lux-b4",
+    "t374-lux-b6",
+    "t374-lux-b8"
+   ],
+   "seeds": 30,
+   "minutes": 5
+  },
+  "t375-equivale-c64": {
+   "scenarios": [
+    "t375-c64-s68",
+    "t375-c64-s72",
+    "t375-c64-s76",
+    "t375-s68-c64",
+    "t375-s72-c64",
+    "t375-s76-c64"
+   ],
+   "seeds": 30,
+   "minutes": 3
   }
  },
  "checks": [
@@ -127116,6 +127138,292 @@
    },
    "minutes": 3,
    "note": "F350: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'off:group'], blue = 38, red = 32, role = mixed, redSpec = {'role': 'mixed'}"
+  },
+  {
+   "id": "t374-lux-b2",
+   "terrain": "flat",
+   "distance": 36,
+   "position": "front",
+   "minutes": 5,
+   "tags": [
+    "torneo",
+    "threat:alexscaves:luxtructosaurus",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "tier:netherite+",
+    "melee:sync"
+   ],
+   "note": "F352: copia de t141-enderguardian-defecto, role = shield, blue = 2, minutes = 5, redSpec = {'kind': 'alexscaves:luxtructosaurus'}, tags = ['melee:sync']",
+   "blue": {
+    "kind": "guard",
+    "count": 2,
+    "role": "shield",
+    "rank": 1
+   },
+   "red": {
+    "kind": "alexscaves:luxtructosaurus",
+    "count": 1,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t374-lux-b4",
+   "terrain": "flat",
+   "distance": 36,
+   "position": "front",
+   "minutes": 5,
+   "tags": [
+    "torneo",
+    "threat:alexscaves:luxtructosaurus",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "tier:netherite+",
+    "melee:sync"
+   ],
+   "note": "F352: copia de t141-enderguardian-defecto, role = shield, blue = 4, minutes = 5, redSpec = {'kind': 'alexscaves:luxtructosaurus'}, tags = ['melee:sync']",
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "shield",
+    "rank": 1
+   },
+   "red": {
+    "kind": "alexscaves:luxtructosaurus",
+    "count": 1,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t374-lux-b6",
+   "terrain": "flat",
+   "distance": 36,
+   "position": "front",
+   "minutes": 5,
+   "tags": [
+    "torneo",
+    "threat:alexscaves:luxtructosaurus",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "tier:netherite+",
+    "melee:sync"
+   ],
+   "note": "F352: copia de t141-enderguardian-defecto, role = shield, blue = 6, minutes = 5, redSpec = {'kind': 'alexscaves:luxtructosaurus'}, tags = ['melee:sync']",
+   "blue": {
+    "kind": "guard",
+    "count": 6,
+    "role": "shield",
+    "rank": 1
+   },
+   "red": {
+    "kind": "alexscaves:luxtructosaurus",
+    "count": 1,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t374-lux-b8",
+   "terrain": "flat",
+   "distance": 36,
+   "position": "front",
+   "minutes": 5,
+   "tags": [
+    "torneo",
+    "threat:alexscaves:luxtructosaurus",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "tier:netherite+",
+    "melee:sync"
+   ],
+   "note": "F352: copia de t141-enderguardian-defecto, role = shield, blue = 8, minutes = 5, redSpec = {'kind': 'alexscaves:luxtructosaurus'}, tags = ['melee:sync']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "shield",
+    "rank": 1
+   },
+   "red": {
+    "kind": "alexscaves:luxtructosaurus",
+    "count": 1,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t375-c64-s68",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "count": 68
+   },
+   "minutes": 3,
+   "note": "F353: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'off:group:red'], blue = 64, red = 68"
+  },
+  {
+   "id": "t375-c64-s72",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "count": 72
+   },
+   "minutes": 3,
+   "note": "F353: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'off:group:red'], blue = 64, red = 72"
+  },
+  {
+   "id": "t375-c64-s76",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "count": 76
+   },
+   "minutes": 3,
+   "note": "F353: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'off:group:red'], blue = 64, red = 76"
+  },
+  {
+   "id": "t375-s68-c64",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 68,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "count": 64
+   },
+   "minutes": 3,
+   "note": "F353: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'off:group'], blue = 68, red = 64"
+  },
+  {
+   "id": "t375-s72-c64",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 72,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "count": 64
+   },
+   "minutes": 3,
+   "note": "F353: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'off:group'], blue = 72, red = 64"
+  },
+  {
+   "id": "t375-s76-c64",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 76,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "count": 64
+   },
+   "minutes": 3,
+   "note": "F353: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'off:group'], blue = 76, red = 64"
   }
  ]
 }

@@ -6490,6 +6490,41 @@ def gen_equivalemix373(seeds=30):
             sc['minutes'] = 3
     save(d); print(','.join(presets))
 
+def gen_luxcurva374(seeds=30):
+    """F352 (O5): ¿cuántos escudos netherita+ bastan contra el Luxtructosaurus? Copia exacta de gen_harbcurva371
+    cambiando solo redSpec = alexscaves:luxtructosaurus, la etiqueta threat:alexscaves:luxtructosaurus (en vez de la
+    del Ender Guardian) y blue = 2/4/6/8. Un preset t374-lux-curva, n = 30, mods=bestiario, seed 38400 pareada. Sin
+    Java."""
+    d = load()
+    lux = {'kind': 'alexscaves:luxtructosaurus'}
+    rows = tuple((f't374-lux-b{n}', 't141-enderguardian-defecto',
+                  {'role': 'shield', 'blue': n, 'minutes': 5, 'redSpec': lux, 'tags': ['melee:sync']})
+                 for n in (2, 4, 6, 8))
+    presets = _copies(d, rows, 't374-', 'F352', lambda sid: 't374-lux-curva', seeds)
+    for p in presets.values():
+        p['minutes'] = 5
+    for sc in d['scenarios']:
+        if sc['id'].startswith('t374-'):
+            sc['tags'] = ['threat:alexscaves:luxtructosaurus' if t == 'threat:cataclysm:ender_guardian' else t
+                          for t in sc['tags']]
+    save(d); print(','.join(presets))
+
+def gen_equivale64_375(seeds=30):
+    """F353 (O7): M* cuerpo a cuerpo a 64. Copia exacta de gen_equivale360 (base t169-gvg-espejo-8 + off:lowRetreat +
+    melee:sync, arena por defecto, minutes 3, sentidos c-s y s-c) cambiando solo el bando completo a 64 y
+    M = 68/72/76. Un preset t375-equivale-c64, n = 30, sin mods, seed 38500 pareada. Sin Java."""
+    d = load()
+    base, nr = 't169-gvg-espejo-8', ['off:lowRetreat', 'melee:sync']
+    rows = tuple((f't375-c64-s{m}', base, {'tags': nr + ['off:group:red'], 'blue': 64, 'red': m}) for m in (68, 72, 76))
+    rows += tuple((f't375-s{m}-c64', base, {'tags': nr + ['off:group'], 'blue': m, 'red': 64}) for m in (68, 72, 76))
+    presets = _copies(d, rows, 't375-', 'F353', lambda sid: 't375-equivale-c64', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    for sc in d['scenarios']:
+        if sc['id'].startswith('t375-'):
+            sc['minutes'] = 3
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -6517,7 +6552,8 @@ if __name__ == '__main__':
                    ('gen-mixto16c-367', gen_mixto16c_367), ('gen-buttraw-368', gen_buttraw_368),
                    ('gen-gundist369', gen_gundist369), ('gen-buttraw2-370', gen_buttraw2_370),
                    ('gen-harbcurva371', gen_harbcurva371), ('gen-harbsuelo372', gen_harbsuelo372),
-                   ('gen-equivalemix373', gen_equivalemix373)):
+                   ('gen-equivalemix373', gen_equivalemix373),
+                   ('gen-luxcurva374', gen_luxcurva374), ('gen-equivale64-375', gen_equivale64_375)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
