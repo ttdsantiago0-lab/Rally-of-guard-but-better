@@ -1,0 +1,12 @@
+{
+  "batch": "20261203-140424-t364-tope-lod",
+  "preset": "t364-tope-lod",
+  "tickrate": "sprint",
+  "runs": 62,
+  "scenarios": {},
+  "findings": [
+    "SIN ENFRENTAMIENTO: t364-550-lod2 - 20 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)",
+    "SIN ENFRENTAMIENTO: t364-600-lod2 - 20 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)",
+    "SIN ENFRENTAMIENTO: t364-600-ctl - 20 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)"
+  ]
+}
