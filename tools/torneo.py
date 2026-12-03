@@ -6634,6 +6634,43 @@ def gen_buttrawp16_382(seeds=30):
     presets = _copies(d, rows, 't382-', 'F360', lambda sid: 't382-culata-p16', seeds)
     save(d); print(','.join(presets))
 
+def gen_remnantsync383(seeds=30):
+    """F361 (O5): ¿meleeSync causa los cortes stuck junto al Ancient Remnant? Copia exacta de gen_remnantcurva378
+    con blue = 4/8 y, por cada N, dos filas: -sync (tag melee:sync, como F356) y -off (tag off:meleeSync en lugar de
+    melee:sync). Un preset t383-remnant-sync, n = 30, minutes 5, mods=bestiario, seed 39300 pareada. Sin Java."""
+    d = load()
+    rem = {'kind': 'cataclysm:ancient_remnant'}
+    rows = tuple((f't383-rem-b{n}-{arm}', 't141-enderguardian-defecto',
+                  {'role': 'shield', 'blue': n, 'minutes': 5, 'redSpec': rem, 'tags': [tag]})
+                 for n in (4, 8) for arm, tag in (('sync', 'melee:sync'), ('off', 'off:meleeSync')))
+    presets = _copies(d, rows, 't383-', 'F361', lambda sid: 't383-remnant-sync', seeds)
+    for p in presets.values():
+        p['minutes'] = 5
+    for sc in d['scenarios']:
+        if sc['id'].startswith('t383-'):
+            sc['tags'] = ['threat:cataclysm:ancient_remnant' if t == 'threat:cataclysm:ender_guardian' else t
+                          for t in sc['tags']]
+    save(d); print(','.join(presets))
+
+def gen_equivalearcos16_384(seeds=30):
+    """F362 (O7): M* con arcos a 16. Copia exacta de gen_equivale16_381 (F359) añadiendo solo role = archer en los
+    dos bandos (como gen_equivalearcos356); M = 17/18/19/20. Un preset t384-equivale-arcos16, n = 30, minutes 3, sin
+    mods, seed 39400 pareada. Sin Java."""
+    d = load()
+    base, nr = 't169-gvg-espejo-8', ['off:lowRetreat', 'melee:sync']
+    arc = {'role': 'archer', 'redSpec': {'role': 'archer'}}
+    rows = tuple((f't384-c16-s{m}', base, dict({'tags': nr + ['off:group:red'], 'blue': 16, 'red': m}, **arc))
+                 for m in (17, 18, 19, 20))
+    rows += tuple((f't384-s{m}-c16', base, dict({'tags': nr + ['off:group'], 'blue': m, 'red': 16}, **arc))
+                  for m in (17, 18, 19, 20))
+    presets = _copies(d, rows, 't384-', 'F362', lambda sid: 't384-equivale-arcos16', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    for sc in d['scenarios']:
+        if sc['id'].startswith('t384-'):
+            sc['minutes'] = 3
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -6666,7 +6703,8 @@ if __name__ == '__main__':
                    ('gen-equivalemix64-376', gen_equivalemix64_376), ('gen-topectl377', gen_topectl377),
                    ('gen-remnantcurva378', gen_remnantcurva378),
                    ('gen-equivalearcos64-379', gen_equivalearcos64_379), ('gen-luxarcos380', gen_luxarcos380),
-                   ('gen-equivale16-381', gen_equivale16_381), ('gen-buttrawp16-382', gen_buttrawp16_382)):
+                   ('gen-equivale16-381', gen_equivale16_381), ('gen-buttrawp16-382', gen_buttrawp16_382),
+                   ('gen-remnantsync383', gen_remnantsync383), ('gen-equivalearcos16-384', gen_equivalearcos16_384)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
