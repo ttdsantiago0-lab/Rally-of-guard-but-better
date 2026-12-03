@@ -1469,3 +1469,9 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   (n = 30 pareadas): empate a 34 (+1,8 pp, 1,5 EE) y a 36 (−0,3 pp); a 38 pierde claro (−18,5 pp). Vale 1,06–1,13×.
 - Los tres tipos (cuerpo a cuerpo 1,125×, arcos 1,17×, mixto 1,06–1,13×) dan ≈ 1,1× a 32. En mixto casi todas las
   bajas son por flecha. Solo sim.
+
+## Ronda 375 (F353): coordinación cuerpo a cuerpo a 64 = ≈ 10 guardias (2026-12-03; `tools/torneo-data/t375/`)
+
+- 64 con Rally completo contra 68 / 72 / 76 con solo lo individual, los dos lados (n = 30 pareadas): a 68 y 72 gana
+  claro (+45,8 / +20,5 pp), a 76 pierde (−17,3 pp). Empata hacia 74: vale ≈ 1,16×, algo más que a 32 (1,125×). La
+  coordinación no se diluye al doblar el tamaño. Solo sim.
