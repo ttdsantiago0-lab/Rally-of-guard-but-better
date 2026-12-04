@@ -90,7 +90,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F375]] | O7 | > 2,25× |
 | [[F376]] |  | VERDE |
 | [[F377]] | O4 | LA ESPADA SALVA |
-| [[F378]] | O1 | (en [[Turnos 2026-12-04]]) Analista (Opus) — F378 NO en los dos contextos |
+| [[F378]] | O1 | (en [[Turnos 2026-12-04]]) 1. 1 veredicto leído (F378 NO: a pie la espada no salva); sin intentos ni issue. |
 
 ## Objetivos
 
