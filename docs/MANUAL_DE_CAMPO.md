@@ -1307,6 +1307,8 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   A pie el mismo equipo pierde la mitad a 112 y casi siempre a 144; montar salva ~3-3,5 guardias de 8.
 - 32 guardias con Rally empatan con **~37 guardias de Guard Villagers sin Rally** (cuerpo a cuerpo, hierro, llano):
   Rally vale ≈ 1,15×. Contra 40 GV ya pierde casi siempre.
+- A escuadra de 8 (F369): 8 con Rally ganan el 87 % contra 8 GV, pero contra 10 GV pierden el 97 %; empatan con
+  **~8,8 GV** (≈ 1,10×). A 8 la ventaja vale menos de un guardia: no lleves 8 contra 10.
 - Con la composición mixta (mitad arcos, mitad espadas) la coordinación vale ~36 sueltos por 32 (1,12×): lo mismo que
   con espadas. Todas las medidas a 32 caen entre 1,12× y 1,17×.
 
