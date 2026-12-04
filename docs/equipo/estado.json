@@ -3,7 +3,7 @@
   "ultimo_turno": "2026-12-04T16:40:00Z",
   "dia": "2026-12-04",
   "turnos_hoy": {
-    "orquestador": 14,
+    "orquestador": 15,
     "ejecutor": 12,
     "analista": 22
   },
@@ -757,7 +757,7 @@
     "F358+F361 (4-dic, analista Opus): (a) Luxtructosaurus NI CON 16 arcos: se cura 96-99 % del dano; los impactos utiles se quedan en ~400/300 s con 4-16 arcos (84 % en i-frames a 16): tope por i-frames + cura; leer la cura de AC o probar fire:sync. (b) atasco stuck junto al Remnant NO ES meleeSync (off 71 % vs sync 54 % en b8, mismo retrato: a alcance, jefe de blanco, ~50 s sin golpe): la causa esta en otro sitio (jefe, alcance, camino)"
   ],
   "ultimo_por_rol": {
-    "orquestador": "2026-12-04T16:33:00Z",
+    "orquestador": "2026-12-04T16:54:32Z",
     "ejecutor": "2026-12-04T15:50:00Z",
     "analista": "2026-12-04T16:17:30Z"
   },
