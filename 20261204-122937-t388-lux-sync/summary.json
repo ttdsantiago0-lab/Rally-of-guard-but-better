@@ -1,0 +1,199 @@
+{
+  "batch": "20261204-122937-t388-lux-sync",
+  "preset": "t388-lux-sync",
+  "tickrate": "sprint",
+  "runs": 102,
+  "scenarios": {
+    "t388-lux-a16-def": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.5,
+        "se": 0.0
+      },
+      "redWin": {
+        "mean": 0.5,
+        "se": 0.0
+      },
+      "blueSurvivors": {
+        "mean": 13.2,
+        "se": 0.47
+      },
+      "redSurvivors": {
+        "mean": 1.0,
+        "se": 0.0
+      },
+      "blueCasualties": {
+        "mean": 2.8,
+        "se": 0.47
+      },
+      "seconds": {
+        "mean": 300.0,
+        "se": 0.0
+      },
+      "blueDamage": {
+        "mean": 1433.67,
+        "se": 22.31
+      },
+      "redDamage": {
+        "mean": 298.3,
+        "se": 25.81
+      },
+      "blueAccuracy": {
+        "mean": 0.67,
+        "se": 0.01
+      },
+      "meanEnemyDist": {
+        "mean": 21.23,
+        "se": 0.29
+      },
+      "cohesion": {
+        "mean": 11.41,
+        "se": 0.34
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.16,
+        "se": 0.01
+      },
+      "perfPeakMs": {
+        "mean": 6.53,
+        "se": 1.02
+      },
+      "stuck": 0,
+      "timeouts": 30
+    },
+    "t388-lux-a16-sync": {
+      "n": 28,
+      "blueWin": {
+        "mean": 0.5,
+        "se": 0.0
+      },
+      "redWin": {
+        "mean": 0.5,
+        "se": 0.0
+      },
+      "blueSurvivors": {
+        "mean": 12.43,
+        "se": 0.4
+      },
+      "redSurvivors": {
+        "mean": 1.0,
+        "se": 0.0
+      },
+      "blueCasualties": {
+        "mean": 3.57,
+        "se": 0.4
+      },
+      "seconds": {
+        "mean": 300.0,
+        "se": 0.0
+      },
+      "blueDamage": {
+        "mean": 1030.59,
+        "se": 20.7
+      },
+      "redDamage": {
+        "mean": 337.3,
+        "se": 27.75
+      },
+      "blueAccuracy": {
+        "mean": 0.61,
+        "se": 0.01
+      },
+      "meanEnemyDist": {
+        "mean": 21.47,
+        "se": 0.48
+      },
+      "cohesion": {
+        "mean": 11.47,
+        "se": 0.61
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.14,
+        "se": 0.0
+      },
+      "perfPeakMs": {
+        "mean": 7.56,
+        "se": 0.51
+      },
+      "stuck": 0,
+      "timeouts": 28
+    },
+    "t388-lux-a16-off": {
+      "n": 29,
+      "blueWin": {
+        "mean": 0.5,
+        "se": 0.0
+      },
+      "redWin": {
+        "mean": 0.5,
+        "se": 0.0
+      },
+      "blueSurvivors": {
+        "mean": 12.76,
+        "se": 0.51
+      },
+      "redSurvivors": {
+        "mean": 1.0,
+        "se": 0.0
+      },
+      "blueCasualties": {
+        "mean": 3.24,
+        "se": 0.51
+      },
+      "seconds": {
+        "mean": 300.0,
+        "se": 0.0
+      },
+      "blueDamage": {
+        "mean": 1451.65,
+        "se": 16.06
+      },
+      "redDamage": {
+        "mean": 327.78,
+        "se": 31.1
+      },
+      "blueAccuracy": {
+        "mean": 0.68,
+        "se": 0.01
+      },
+      "meanEnemyDist": {
+        "mean": 21.17,
+        "se": 0.26
+      },
+      "cohesion": {
+        "mean": 11.41,
+        "se": 0.39
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.15,
+        "se": 0.0
+      },
+      "perfPeakMs": {
+        "mean": 6.06,
+        "se": 0.2
+      },
+      "stuck": 0,
+      "timeouts": 29
+    }
+  },
+  "findings": [
+    "SIN ENFRENTAMIENTO: t388-lux-a16-off - 5 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)",
+    "SIN ENFRENTAMIENTO: t388-lux-a16-def - 3 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)",
+    "SIN ENFRENTAMIENTO: t388-lux-a16-sync - 6 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)",
+    "t388-lux-a16-def: 30/30 corridas llegaron al tope de tiempo",
+    "t388-lux-a16-sync: 28/28 corridas llegaron al tope de tiempo",
+    "t388-lux-a16-off: 29/29 corridas llegaron al tope de tiempo"
+  ]
+}
