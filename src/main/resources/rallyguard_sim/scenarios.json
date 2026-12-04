@@ -8350,6 +8350,24 @@
    ],
    "seeds": 30,
    "minutes": 3
+  },
+  "t392-equivale-gv8b": {
+   "scenarios": [
+    "t392-x-r8-gv8",
+    "t392-x-gv8-r8",
+    "t392-x-r8-gv10",
+    "t392-x-gv10-r8",
+    "t392-x-r8-gv12",
+    "t392-x-gv12-r8",
+    "t392-a-r8-gv8",
+    "t392-a-gv8-r8",
+    "t392-a-r8-gv10",
+    "t392-a-gv10-r8",
+    "t392-a-r8-gv12",
+    "t392-a-gv12-r8"
+   ],
+   "seeds": 30,
+   "minutes": 3
   }
  },
  "checks": [
@@ -129795,6 +129813,324 @@
    },
    "minutes": 3,
    "note": "F369: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'norally', 'norally:fight'], blue = 12, red = 8"
+  },
+  {
+   "id": "t392-x-r8-gv8",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "norally:red",
+    "off:lowRetreat",
+    "melee:sync"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 8,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F370: copia de t217-cac-sync, blue = 8, red = 8, role = mixed, redSpec = {'role': 'mixed'}"
+  },
+  {
+   "id": "t392-x-gv8-r8",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "norally",
+    "norally:fight"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 8,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F370: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'norally', 'norally:fight'], blue = 8, red = 8, role = mixed, redSpec = {'role': 'mixed'}"
+  },
+  {
+   "id": "t392-x-r8-gv10",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "norally:red",
+    "off:lowRetreat",
+    "melee:sync"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 10,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F370: copia de t217-cac-sync, blue = 8, red = 10, role = mixed, redSpec = {'role': 'mixed'}"
+  },
+  {
+   "id": "t392-x-gv10-r8",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "norally",
+    "norally:fight"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 10,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 8,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F370: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'norally', 'norally:fight'], blue = 10, red = 8, role = mixed, redSpec = {'role': 'mixed'}"
+  },
+  {
+   "id": "t392-x-r8-gv12",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "norally:red",
+    "off:lowRetreat",
+    "melee:sync"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 12,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F370: copia de t217-cac-sync, blue = 8, red = 12, role = mixed, redSpec = {'role': 'mixed'}"
+  },
+  {
+   "id": "t392-x-gv12-r8",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "norally",
+    "norally:fight"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 12,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 8,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F370: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'norally', 'norally:fight'], blue = 12, red = 8, role = mixed, redSpec = {'role': 'mixed'}"
+  },
+  {
+   "id": "t392-a-r8-gv8",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "norally:red",
+    "off:lowRetreat",
+    "melee:sync"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "count": 8,
+    "role": "archer"
+   },
+   "minutes": 3,
+   "note": "F370: copia de t217-cac-sync, blue = 8, red = 8, role = archer, redSpec = {'role': 'archer'}"
+  },
+  {
+   "id": "t392-a-gv8-r8",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "norally",
+    "norally:fight"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "count": 8,
+    "role": "archer"
+   },
+   "minutes": 3,
+   "note": "F370: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'norally', 'norally:fight'], blue = 8, red = 8, role = archer, redSpec = {'role': 'archer'}"
+  },
+  {
+   "id": "t392-a-r8-gv10",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "norally:red",
+    "off:lowRetreat",
+    "melee:sync"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "count": 10,
+    "role": "archer"
+   },
+   "minutes": 3,
+   "note": "F370: copia de t217-cac-sync, blue = 8, red = 10, role = archer, redSpec = {'role': 'archer'}"
+  },
+  {
+   "id": "t392-a-gv10-r8",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "norally",
+    "norally:fight"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 10,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "count": 8,
+    "role": "archer"
+   },
+   "minutes": 3,
+   "note": "F370: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'norally', 'norally:fight'], blue = 10, red = 8, role = archer, redSpec = {'role': 'archer'}"
+  },
+  {
+   "id": "t392-a-r8-gv12",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "norally:red",
+    "off:lowRetreat",
+    "melee:sync"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "count": 12,
+    "role": "archer"
+   },
+   "minutes": 3,
+   "note": "F370: copia de t217-cac-sync, blue = 8, red = 12, role = archer, redSpec = {'role': 'archer'}"
+  },
+  {
+   "id": "t392-a-gv12-r8",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "norally",
+    "norally:fight"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 12,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "count": 8,
+    "role": "archer"
+   },
+   "minutes": 3,
+   "note": "F370: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'norally', 'norally:fight'], blue = 12, red = 8, role = archer, redSpec = {'role': 'archer'}"
   }
  ]
 }

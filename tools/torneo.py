@@ -6771,6 +6771,28 @@ def gen_equivalegv8_391(seeds=30):
             sc['minutes'] = 3
     save(d); print(','.join(presets))
 
+def gen_equivalegv8b_392(seeds=30):
+    """F370 (O7): Rally 8 contra GV sin Rally M = 8/10/12, mixto y arcos. Copia exacta de gen_equivalegv8_391 (F369)
+    con un dict de rol en los dos bandos (como gen_equivale334): mixto (t392-x-*) y arcos (t392-a-*). Un preset
+    t392-equivale-gv8b, n = 30, minutes 3, sin mods, seed 40200 pareada. Sin Java."""
+    d = load()
+    nf = ['norally', 'norally:fight']
+    fams = (('x', {'role': 'mixed', 'redSpec': {'role': 'mixed'}}),
+            ('a', {'role': 'archer', 'redSpec': {'role': 'archer'}}))
+    rows = []
+    for f, rl in fams:
+        for m in (8, 10, 12):
+            rows += [(f't392-{f}-r8-gv{m}', 't217-cac-sync', dict({'blue': 8, 'red': m}, **rl)),
+                     (f't392-{f}-gv{m}-r8', 't169-gvg-espejo-8',
+                      dict({'tags': ['off:lowRetreat', 'melee:sync'] + nf, 'blue': m, 'red': 8}, **rl))]
+    presets = _copies(d, tuple(rows), 't392-', 'F370', lambda sid: 't392-equivale-gv8b', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    for sc in d['scenarios']:
+        if sc['id'].startswith('t392-'):
+            sc['minutes'] = 3
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -6808,7 +6830,8 @@ if __name__ == '__main__':
                    ('gen-topefase385', gen_topefase385),
                    ('gen-equivale16b-386', gen_equivale16b_386), ('gen-culatazomid-387', gen_culatazomid_387),
                    ('gen-luxsync388', gen_luxsync388), ('gen-equivale8-389', gen_equivale8_389),
-                   ('gen-equivalegv8-391', gen_equivalegv8_391)):
+                   ('gen-equivalegv8-391', gen_equivalegv8_391),
+                   ('gen-equivalegv8b-392', gen_equivalegv8b_392)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
