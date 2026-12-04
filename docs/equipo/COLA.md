@@ -68,7 +68,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F354]] | O7 | lanzada | 2026-12-03 | Guardias contra guardias: M\* en mixto a 64 (¿la dilución del mixto se nota en guardias?) |
 | [[F363]] | O9 | lanzada | 2026-12-04 | Escala: ¿el sesgo del freno de IA es la fase por bando? |
-| [[F366]] | O5 | lanzada | 2026-12-04 | Jefes: ¿las ventanas de fuego sincronizadas sacan daño útil al Luxtructosaurus? |
+| [[F366]] | O5 | pendiente | 2026-12-04 | Jefes: ¿las ventanas de fuego sincronizadas sacan daño útil al Luxtructosaurus? |
 
 ## Cerradas recientes (20 de 338; todas en las notas de objetivo)
 

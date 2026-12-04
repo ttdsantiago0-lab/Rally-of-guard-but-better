@@ -1546,3 +1546,12 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   Ninguna diferencia cruza el umbral, y contra pistoleros el culatazo no llega a darse nunca.
 - Doctrina: el culatazo es para pelear cuerpo a cuerpo (vindicadores, rondas 338-344). Contra pistoleros no aporta
   nada y en tres lotes deja un coste pequeño, siempre del mismo lado.
+
+## Ronda 388 (F366): ventanas de fuego contra el Luxtructosaurus con 16 arcos (2026-12-04; `tools/torneo-data/t388/`; solo sim)
+
+- Con fuego sincronizado (esperar a que el jefe salga de i-frames) los arqueros tiran 7 veces menos flechas y casi
+  ninguna se pierde en i-frames, pero aciertan un 28 % menos impactos útiles. El jefe se cura igual (96–99 %): nadie
+  le baja la vida en 5 minutos.
+- El reparto de fuego por defecto (SPREAD) no cambia nada contra un jefe solo frente a no repartir.
+- Doctrina: contra un jefe que se cura, sincronizar no es la palanca; solo sirve para ahorrar flechas (≈5× menos por
+  impacto útil).
