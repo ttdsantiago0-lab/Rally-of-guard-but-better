@@ -1580,3 +1580,10 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
 - A 8 queda cerrado: arcos aguantan hasta ≈ 13–14 GV (≈ 1,7×), mixto hasta ≈ 12 (≈ 1,5×; a 14 pierde casi siempre).
 - Factor contra GV sin sesgo de arco: cuerpo a cuerpo ≈ 1,1×; mixto ≈ 1,5×; arcos ≈ 1,7× a 8 y bastante más a 32.
   Rally dispara 3–7 veces más flechas por arquero que GV (cadencia y apuntado).
+
+## Ronda 396 (F374): Rally contra GV sin el freno de arco de GV (2026-12-04; `tools/torneo-data/396/`; solo sim)
+
+- El arquero de GV suelta la cuerda si ve un guardia (aunque sea enemigo) delante; en guardias contra guardias eso lo
+  callaba: a 32 tiraba ≈ 3 flechas por pelea. Con el freno apagado tira 7–8 (2,2–3,1×), igual que a 8.
+- Rally sigue ganando: 32 arqueros de Rally vencen a 48 de GV el 100 % (25 de 32 vivos, antes 29); mixto 32 contra 48
+  queda en tablas (47 %). Factor contra GV limpio: arcos ≥ 1,5× a 32 y ≈ 1,8× a 8; mixto ≈ 1,5×; cuerpo a cuerpo ≈ 1,1×.
