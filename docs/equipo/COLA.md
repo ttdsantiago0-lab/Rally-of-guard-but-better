@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (47)
+## Vivas (42)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -66,26 +66,17 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F302]] |  | cerrado | 2026-12-01 | Guardias contra guardias: ¿cuántos guardias vale la coordinación a 32? |
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
-| [[F343]] | O7 | pendiente | 2026-12-03 | Coordinación en mixto a 16 contra 20 vindicadores, 2.º lote: ¿paga juntando n = 60? |
 | [[F354]] | O7 | lanzada | 2026-12-03 | Guardias contra guardias: M\* en mixto a 64 (¿la dilución del mixto se nota en guardias?) |
-| [[F355]] | O9 | pendiente | 2026-12-03 | Escala sin freno: ¿dónde está el tope honesto, 500 o 550 por bando? |
-| [[F358]] | O5 | lanzada | 2026-12-03 | Jefes: ¿ráfaga con arcos contra el Luxtructosaurus que se cura? |
-| [[F359]] | O7 | pendiente | 2026-12-03 | Guardias contra guardias: M\* cuerpo a cuerpo a 16 |
-| [[F362]] | O7 | pendiente | 2026-12-03 | Guardias contra guardias: M\* con arcos a 16 |
 | [[F363]] | O9 | lanzada | 2026-12-04 | Escala: ¿el sesgo del freno de IA es la fase por bando? |
 | [[F364]] | O7 | pendiente | 2026-12-04 | Guardias contra guardias a 16: ¿la coordinación llega a 1× (espejo 16 contra 16)? |
 | [[F365]] |  | pendiente | 2026-12-04 | Culatazo crudo contra un rojo intermedio de Pax: ¿estorba en vivos? |
 
-## Cerradas recientes (20 de 329; todas en las notas de objetivo)
+## Cerradas recientes (20 de 334; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F337]] | O5 | (en [[Turnos 2026-12-03]]) Veredictos nuevos (6): |
-| [[F338]] |  | (en [[Turnos 2026-12-03]]) [[F338]] prueba de vida cumplida: el goal crudo de Scorched Guns tapa al de Rally (base `gun:ownTicks` 0, 8/8 crudos). |
-| [[F339]] |  | V CONFIRMA; P en el suelo, `gun:own` ESTORBA a distancia |
-| [[F340]] | O9 | SESGA |
-| [[F341]] | O7 | (en [[Turnos 2026-12-03]]) Veredictos nuevos (3): |
 | [[F342]] | O5 | (en [[Turnos 2026-12-03]]) Veredictos nuevos (3): |
+| [[F343]] | O7 | (en [[Turnos 2026-12-04]]) Veredictos nuevos (7, de los analistas A y B): |
 | [[F344]] |  | (en [[Turnos 2026-12-03]]) 1. Un veredicto nuevo (F344 APRUEBA, regresión verde); sin intentos ni issue. |
 | [[F345]] |  | (en [[Turnos 2026-12-03]]) 1. Dos veredictos leídos (F345 NO ESTORBA, F346 SIRVE); sin intentos ni issue. |
 | [[F346]] |  | Veredicto: SIRVE |
@@ -96,10 +87,14 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F351]] |  | VERDE |
 | [[F352]] | O5 | MÁS DE 8 |
 | [[F353]] | O7 | (en [[Turnos 2026-12-03]]) cumplida, 0 timeouts. El mixto se diluye a 64 (F350 a 32: 1,06–1,13×; F353 cuerpo a cuerpo a 64: 1,16×). Dato de O7, |
+| [[F355]] | O9 | (en [[Turnos 2026-12-04]]) Veredictos nuevos (7, de los analistas A y B): |
 | [[F356]] | O5 | 4 BASTAN |
 | [[F357]] | O7 | (en [[Turnos 2026-12-03]]) Veredicto nuevo (1): |
-| [[F360]] |  | (en [[Turnos 2026-12-04]]) F360 NO ESTORBA |
-| [[F361]] | O5 | (en [[Turnos 2026-12-04]]) F361 NO ES |
+| [[F358]] | O5 | (en [[Turnos 2026-12-04]]) 450, [[F358]] NI CON 16, [[F360]] NO ESTORBA (vivos sin discriminación), [[F361]] NO ES. Ninguno mueve la cifra de un |
+| [[F359]] | O7 | (en [[Turnos 2026-12-04]]) Veredictos nuevos (7, de los analistas A y B): |
+| [[F360]] |  | (en [[Turnos 2026-12-04]]) 450, [[F358]] NI CON 16, [[F360]] NO ESTORBA (vivos sin discriminación), [[F361]] NO ES. Ninguno mueve la cifra de un |
+| [[F361]] | O5 | (en [[Turnos 2026-12-04]]) 450, [[F358]] NI CON 16, [[F360]] NO ESTORBA (vivos sin discriminación), [[F361]] NO ES. Ninguno mueve la cifra de un |
+| [[F362]] | O7 | (en [[Turnos 2026-12-04]]) Veredictos nuevos (7, de los analistas A y B): |
 
 ## Objetivos
 
