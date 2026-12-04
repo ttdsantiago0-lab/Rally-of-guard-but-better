@@ -66,15 +66,15 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F302]] |  | cerrado | 2026-12-01 | Guardias contra guardias: ¿cuántos guardias vale la coordinación a 32? |
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
-| [[F354]] | O7 | lanzada | 2026-12-03 | Guardias contra guardias: M\* en mixto a 64 (¿la dilución del mixto se nota en guardias?) |
 | [[F373]] | O9 | lanzada | 2026-12-04 | Tope sin freno: ¿450 o 400? Las tres filas en un mismo lote |
+| [[F374]] | O7 | pendiente | 2026-12-04 | Rally contra GV: ¿los arqueros de GV callan por ver guardias enemigos? |
 
-## Cerradas recientes (20 de 344; todas en las notas de objetivo)
+## Cerradas recientes (20 de 345; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F352]] | O5 | MÁS DE 8 |
 | [[F353]] | O7 | (en [[Turnos 2026-12-03]]) cumplida, 0 timeouts. El mixto se diluye a 64 (F350 a 32: 1,06–1,13×; F353 cuerpo a cuerpo a 64: 1,16×). Dato de O7, |
+| [[F354]] | O7 |  |
 | [[F355]] | O9 | (en [[Turnos 2026-12-04]]) Veredictos nuevos (7, de los analistas A y B): |
 | [[F356]] | O5 | 4 BASTAN |
 | [[F357]] | O7 | (en [[Turnos 2026-12-03]]) Veredicto nuevo (1): |

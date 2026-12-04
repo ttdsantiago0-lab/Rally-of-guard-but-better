@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-04T14:17:00Z",
+  "ultimo_turno": "2026-12-04T14:41:00Z",
   "dia": "2026-12-04",
   "turnos_hoy": {
     "orquestador": 9,
@@ -371,7 +371,8 @@
     "2026-12-04 turno 5: ejecutor F369 (seed 40100, sin mods)",
     "2026-12-04 turno 6: ejecutor F370 (generador gen-equivalegv8b-392, seed 40200, sin mods)",
     "2026-12-04 turno 7 (Opus): ejecutor F371 (Java solo sim: etiqueta bow:gv en WeaponProfile/ArrowFactory/RangedFireGoal; generador gen-equivalegv8c-393, seed 40200, sin mods)",
-    "F372+F373 (un solo turno de ejecutor, 4-dic t8)"
+    "F372+F373 (un solo turno de ejecutor, 4-dic t8)",
+    "2026-12-04 turno 9 (Opus): ejecutor F374 (Java solo sim: etiqueta gv:noFriendlyCheck en SimGvConfig; gen-equivalegv32b-396, seed 40200, sin mods) | run 47356366083"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -647,10 +648,12 @@
     "F369": "CERRADA: VALE < 1,25x (1,10x a 8)",
     "F370": "CERRADA: VALE >= 1,5x CON SESGO de arco -> F371",
     "F371": "CERRADA 4-dic: arcos >= 1,5x sin sesgo, mixto al limite",
-    "F372": "despachada 4-dic t8 (Opus): t394-equivale-gv32, bow:gv, seed 40200, sin mods",
-    "F373": "despachada 4-dic t8 (Opus): t395-tope-ctl 400/450/500, n=20, seed 38700, sin mods"
+    "F372": "CERRADA: mixto ~1,5x a 8 y 32, arcos >>1,5x a 32 (posible freno de GV -> F374)",
+    "F373": "despachada 4-dic t8 (Opus): t395-tope-ctl 400/450/500, n=20, seed 38700, sin mods",
+    "F374": "despachada turno 9 (ejecutor run 47356366083)"
   },
   "pendiente_fable": [
+    "4-dic t9 (Opus): GV suelta el arco si ve cualquier 'guard' (tambien enemigos) en 6 bloques (friendlyInLineOfSight); F374 lo mide. Si ERA EL FRENO, revisar toda cifra contra GV con arcos",
     "4-dic t4 (Opus): O7 coordinacion neutra a 8 (F367) y 16 (F364), paga desde 32 (1,125-1,17x): que pieza de grupo falta en escuadra pequena (2.o turno de Fable de hoy)",
     "4-dic t1 (Fable, a medias): dilucion del mixto: Tactics forma el foco contando blancos de TODOS los aliados sin separar familias; en la sim el mixto es melee+archer (sin escudo). Falta hipotesis medible: leer con F343/F359/F362 ya con veredicto (2.o turno de Fable del 4-dic). Antes: O7 a 64 cuerpo 1,16x, arcos 1,18x, mixto 1,03x",
     "HECHO 4-dic t1 (Fable): freno lod:ai leido: mismos turnos por bando, pero fase de bando entero (ids azul,rojo,rojo,azul -> todo el azul hace el tick completo en 2 ticks del ciclo de 4 y el rojo en los otros 2; el bucle de postura, la cadencia y las ventanas van en multiplos de 4 del reloj) -> F363 (lod:ai:2:0:mix). Sigue sin causa: empates stuck con escudo alzado junto al Harbinger (F348)",
