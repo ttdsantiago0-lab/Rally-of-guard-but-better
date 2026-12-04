@@ -6915,6 +6915,20 @@ def gen_cabseca398(seeds=30):
     presets = _copies(d, rows, 't398-', 'F377', lambda sid: 't398-cab-seca', seeds)
     save(d); print(','.join(presets))
 
+def gen_pieseca399(seeds=30):
+    """F378 (O1, O2): arqueros a pie sin flechas, con o sin espada de repuesto (sigue a F377, que fue a caballo).
+    Copias exactas de t88-pax48 (abierto: 8 arcos contra 48 Pax, arena 160) y t110-aldea-juego-sincob (aldea: 4 escudos
+    + 4 arcos contra 16 Pax): lleno (control) · seco (+ ammo:2) · espada (+ ammo:2, sidearm:sword). Preset t399-pie-seca,
+    n = 30, mods=bestiario, seed 40500. Sin Java (etiqueta sidearm:sword de F377)."""
+    d = load()
+    rows = []
+    for ctx, base in (('o1', 't88-pax48'), ('o2', 't110-aldea-juego-sincob')):
+        rows += [(f't399-{ctx}-lleno', base, {}),
+                 (f't399-{ctx}-seco', base, {'tags': ['ammo:2']}),
+                 (f't399-{ctx}-espada', base, {'tags': ['ammo:2', 'sidearm:sword']})]
+    presets = _copies(d, tuple(rows), 't399-', 'F378', lambda sid: 't399-pie-seca', seeds)
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -6958,7 +6972,7 @@ if __name__ == '__main__':
                    ('gen-equivalegv32-394', gen_equivalegv32_394), ('gen-topectl395', gen_topectl395),
                    ('gen-equivalegv32b-396', gen_equivalegv32b_396),
                    ('gen-equivalegv32c-397', gen_equivalegv32c_397),
-                   ('gen-cabseca398', gen_cabseca398)):
+                   ('gen-cabseca398', gen_cabseca398), ('gen-pieseca399', gen_pieseca399)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
