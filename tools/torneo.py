@@ -6751,6 +6751,26 @@ def gen_equivale8_389(seeds=30):
             sc['minutes'] = 3
     save(d); print(','.join(presets))
 
+def gen_equivalegv8_391(seeds=30):
+    """F369 (O7): ¿cuántos guardias GV sin Rally empatan con 8 de Rally? Copia de gen_equivale333 (mismas bases y
+    etiquetas) con Rally 8 fijo y GV M = 8/10/12, Rally en azul (t217-cac-sync) y en rojo (t169-gvg-espejo-8 +
+    off:lowRetreat + melee:sync + norally + norally:fight). Un preset t391-equivale-gv8, n = 30, minutes 3, sin mods,
+    seed 40100 pareada. Sin Java."""
+    d = load()
+    nf = ['norally', 'norally:fight']
+    rows = []
+    for m in (8, 10, 12):
+        rows += [(f't391-r8-gv{m}', 't217-cac-sync', {'blue': 8, 'red': m}),
+                 (f't391-gv{m}-r8', 't169-gvg-espejo-8',
+                  {'tags': ['off:lowRetreat', 'melee:sync'] + nf, 'blue': m, 'red': 8})]
+    presets = _copies(d, tuple(rows), 't391-', 'F369', lambda sid: 't391-equivale-gv8', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    for sc in d['scenarios']:
+        if sc['id'].startswith('t391-'):
+            sc['minutes'] = 3
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -6787,7 +6807,8 @@ if __name__ == '__main__':
                    ('gen-remnantsync383', gen_remnantsync383), ('gen-equivalearcos16-384', gen_equivalearcos16_384),
                    ('gen-topefase385', gen_topefase385),
                    ('gen-equivale16b-386', gen_equivale16b_386), ('gen-culatazomid-387', gen_culatazomid_387),
-                   ('gen-luxsync388', gen_luxsync388), ('gen-equivale8-389', gen_equivale8_389)):
+                   ('gen-luxsync388', gen_luxsync388), ('gen-equivale8-389', gen_equivale8_389),
+                   ('gen-equivalegv8-391', gen_equivalegv8_391)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
