@@ -1557,3 +1557,10 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
 - El reparto de fuego por defecto (SPREAD) no cambia nada contra un jefe solo frente a no repartir.
 - Doctrina: contra un jefe que se cura, sincronizar no es la palanca; solo sirve para ahorrar flechas (≈5× menos por
   impacto útil).
+
+## Ronda 392 (F370): Rally 8 contra Guard Villagers nativo, mixto y arcos (2026-12-04; `tools/torneo-data/392/`; solo sim)
+
+- 8 de Rally ganan 360 de 360 contra 8, 10 y 12 GV con el mismo equipo, en mixto (escudos + arcos) y en solo arcos,
+  sin perder casi a nadie con arcos (7,98 de 8 vivos contra 12). En cuerpo a cuerpo (F369) el empate era ≈ 8,8 GV.
+- Con arcos la ventaja es de fuego: Rally hace ~6,5 de daño por impacto contra ~2,9 de GV y dispara 3–4 veces más.
+  Pendiente comprobar en código si es la velocidad de flecha; hasta entonces la cifra es "más de 1,5×", con reserva.
