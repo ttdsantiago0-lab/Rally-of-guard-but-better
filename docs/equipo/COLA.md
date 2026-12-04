@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (41)
+## Vivas (40)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -68,13 +68,11 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F354]] | O7 | lanzada | 2026-12-03 | Guardias contra guardias: M\* en mixto a 64 (¿la dilución del mixto se nota en guardias?) |
 | [[F363]] | O9 | lanzada | 2026-12-04 | Escala: ¿el sesgo del freno de IA es la fase por bando? |
-| [[F366]] | O5 | pendiente | 2026-12-04 | Jefes: ¿las ventanas de fuego sincronizadas sacan daño útil al Luxtructosaurus? |
 
-## Cerradas recientes (20 de 338; todas en las notas de objetivo)
+## Cerradas recientes (20 de 339; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F346]] |  | Veredicto: SIRVE |
 | [[F347]] |  | CONFIRMADO |
 | [[F348]] | O5 | (en [[Turnos 2026-12-03]]) Veredictos nuevos (3): |
 | [[F349]] | O5 | 2 ES EL SUELO |
@@ -92,6 +90,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F362]] | O7 | (en [[Turnos 2026-12-04]]) Veredictos nuevos (7, de los analistas A y B): |
 | [[F364]] | O7 | (en [[Turnos 2026-12-04]]) 1. 2 veredictos leídos (F364 NEUTRO A 16, F365 NO ESTORBA); sin intentos ni issue. |
 | [[F365]] |  | NO ESTORBA |
+| [[F366]] | O5 | SYNC RESTA |
 | [[F367]] | O7 | (en [[Turnos 2026-12-04]]) Veredicto nuevo (1): |
 | [[F368]] |  | VERDE |
 
