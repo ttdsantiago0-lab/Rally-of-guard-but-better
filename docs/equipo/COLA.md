@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (39)
+## Vivas (38)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -66,13 +66,11 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F302]] |  | cerrado | 2026-12-01 | Guardias contra guardias: ¿cuántos guardias vale la coordinación a 32? |
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
-| [[F378]] | O1 | lanzada | 2026-12-04 | Arqueros a pie sin flechas: ¿la espada de repuesto salva también en abierto y entre casas? |
 
-## Cerradas recientes (20 de 350; todas en las notas de objetivo)
+## Cerradas recientes (20 de 351; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F358]] | O5 | (en [[Turnos 2026-12-04]]) 450, [[F358]] NI CON 16, [[F360]] NO ESTORBA (vivos sin discriminación), [[F361]] NO ES. Ninguno mueve la cifra de un |
 | [[F359]] | O7 | (en [[Turnos 2026-12-04]]) Veredictos nuevos (7, de los analistas A y B): |
 | [[F360]] |  | (en [[Turnos 2026-12-04]]) 450, [[F358]] NI CON 16, [[F360]] NO ESTORBA (vivos sin discriminación), [[F361]] NO ES. Ninguno mueve la cifra de un |
 | [[F361]] | O5 | (en [[Turnos 2026-12-04]]) 450, [[F358]] NI CON 16, [[F360]] NO ESTORBA (vivos sin discriminación), [[F361]] NO ES. Ninguno mueve la cifra de un |
@@ -92,6 +90,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F375]] | O7 | > 2,25× |
 | [[F376]] |  | VERDE |
 | [[F377]] | O4 | LA ESPADA SALVA |
+| [[F378]] | O1 | (en [[Turnos 2026-12-04]]) Analista (Opus) — F378 NO en los dos contextos |
 
 ## Objetivos
 

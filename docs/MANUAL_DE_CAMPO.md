@@ -1603,6 +1603,16 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
 - Consejo para el jugador: un arquero montado lleva siempre un arma cuerpo a cuerpo en la mochila. Sin ella, sin
   flechas y sin HQ, se desengancha y la caballería pierde la mitad de la fuerza.
 
+## Ronda 399 (F378): el arquero a pie sin flechas y la espada de repuesto (2026-12-04; `tools/torneo-data/t399/`; solo sim)
+
+- Arqueros con 8 flechas (`ammo:2`) y espada en la mochila (`sidearm:sword`), n = 30 pareadas, seed 40500, bestiario.
+- Abierto (8 arcos contra 48 Pax): sin flechas mueren todos, con espada o sin ella (0 de 8; con flechas 4,47). La espada
+  mata 11 Pax más, pero los arqueros mueren corriendo hacia los pistoleros, 3,5 s antes.
+- Aldea (4 escudos + 4 arcos contra 16 Pax): mismos vivos (3,70 → 3,87, 0,3 EE; con flechas 6,90). Cambia quién vive:
+  −1,33 arqueros, +1,50 escudos; menos Pax vivos (2,8 → 0,3) y victoria estricta 63 → 90 %.
+- **Regla:** la espada de repuesto salva al arquero **montado** (ronda 398, recupera 78 %), no al arquero a pie. A pie, lo
+  que salva es llevar flechas (abierto +4,47 vivos, aldea +3,20).
+
 ## Ronda 395 (F373): tope sin freno de IA, 400/450/500 en un mismo lote (2026-12-04; `tools/torneo-data/t395/`; solo sim)
 
 - Sin mods, sin jugador, sin `lod:ai`, seed 38700, 27–28 corridas por fila. Cumplen (p99 ≤ 50 ms y ≤ 1 % de ticks

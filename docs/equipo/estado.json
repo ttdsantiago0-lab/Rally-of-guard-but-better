@@ -657,7 +657,7 @@
     "F375": "CERRADA: > 2,25x (arcos a 32 contra GV sin freno)",
     "F376": "despachada 4-dic t11 con F377: regresion tras Java de F371/F374/F377, seed 40300",
     "F377": "despachada 4-dic t11 con F376: t398-cab-seca, seed 40400, bestiario",
-    "F378": "lanzado t399-pie-seca (run 47369354880), en curso"
+    "F378": "NO en los dos contextos (4-dic analista, n=30): a pie la espada no cambia vivos (O1 0 vs 0; O2 +0,17, 0,3 EE); mata mas Pax pero los arqueros mueren corriendo; sin intento"
   },
   "pendiente_fable": [
     "HECHO 4-dic t10 (Opus): F374 ERA EL FRENO en parte (GV x2,2-3,1 flechas a 32 sin friendlyInLineOfSight); Rally sigue >=1,5x en arcos y ~1,5x en mixto; cifras contra GV con arcos ya citables con gv:noFriendlyCheck; F375 acota arcos a 32",
