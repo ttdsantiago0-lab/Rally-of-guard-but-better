@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (46)
+## Vivas (47)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -74,6 +74,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F360]] |  | lanzada | 2026-12-03 | Armas: ¿el culatazo crudo estorba a distancia contra 16 Pax pistoleros? |
 | [[F361]] | O5 | lanzada | 2026-12-03 | Jefes: ¿`meleeSync` causa los cortes `stuck` junto al Ancient Remnant? |
 | [[F362]] | O7 | lanzada | 2026-12-03 | Guardias contra guardias: M\* con arcos a 16 |
+| [[F363]] | O9 | pendiente | 2026-12-04 | Escala: ¿el sesgo del freno de IA es la fase por bando? |
 
 ## Cerradas recientes (20 de 327; todas en las notas de objetivo)
 
@@ -114,6 +115,6 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 
 ## Bitácora
 
-[[Turnos 2026-11-25]] · [[Turnos 2026-11-28]] · [[Turnos 2026-11-29]] · [[Turnos 2026-11-30]] · [[Turnos 2026-12-01]] · [[Turnos 2026-12-02]] · [[Turnos 2026-12-03]] (las anteriores en `docs/equipo/turnos/`)
+[[Turnos 2026-11-28]] · [[Turnos 2026-11-29]] · [[Turnos 2026-11-30]] · [[Turnos 2026-12-01]] · [[Turnos 2026-12-02]] · [[Turnos 2026-12-03]] · [[Turnos 2026-12-04]] (las anteriores en `docs/equipo/turnos/`)
 
 <!-- fin del índice: lo que se escriba debajo de esta línea se migra a notas con tools/cola_grafo.py -->
