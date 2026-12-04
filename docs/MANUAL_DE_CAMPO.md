@@ -1593,3 +1593,12 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
 - 32 arqueros de Rally vencen a 56, 64 y 72 arqueros de GV el 100 % (quedan 23,5 / 21 / 18 vivos). La ventaja baja
   en línea recta ≈ 5 pp cada 8 GV más, sin desplome: el factor con arcos a 32 es **> 2,25×** (extrapolado ≈ 3,4×).
 - Con su freno apagado GV pierde el 13–17 % de sus bajas por flechas propias: parte de la ventaja viene de ahí.
+
+## Ronda 398 (F377): el arquero montado sin flechas y la espada de repuesto (2026-12-04; `tools/torneo-data/t398/`; solo sim)
+
+- 4 escudos + 4 arcos montados contra 32 Pax (`redHand:scguns:pax`), arena 160, n = 30 pareadas por brazo.
+- Munición llena: 7,00 vivos de 8, gana 100 %. Con 8 flechas por arquero (`ammo:2`): 3,00 vivos, gana 43 %.
+- Con una espada en la mochila (`sidearm:sword`), al secarse el arco `GuardPack` la pasa a la mano y el arquero sigue
+  peleando a caballo (52 s montado frente a 5 s a pie de media): 6,13 vivos, gana 97 %. Recupera el 78 % de lo perdido.
+- Consejo para el jugador: un arquero montado lleva siempre un arma cuerpo a cuerpo en la mochila. Sin ella, sin
+  flechas y sin HQ, se desengancha y la caballería pierde la mitad de la fuerza.
