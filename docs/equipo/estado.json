@@ -132,7 +132,7 @@
     "Informar a David (presupuesto suyo, 2.a vez): el 2-dic los 24 analistas se agotaron a las 14:57Z y 5 lotes quedaron ~23 h sin leer",
     "Armas (F338, 3-dic): en el juego el GunAttackGoal crudo de Scorched Guns tapa al de Rally: la municion finita no se cobra y el culatazo no existe. Con gun:own + culatazo +3,13 vivos (z 4,85) contra vindicadores. Activarlo en el juego = David; F339 trae 2.a semilla y Pax pistoleros",
     "Armas (F338+F339+F344+F347, 3-dic): culatazo como pieza aparte (goal sin banderas junto al GunAttackGoal crudo de Scorched Guns), dos semillas unidas n=60 pareadas: contra 16 vindicadores +1,83 vivos de 8 (z 4,4), victoria +27 pp (z 3,8). Contra 8 Pax pistoleros -0,55 vivos (z -1,7, pasa la regla de no estorbar) pero con coste visible: victoria 100 -> 92 % (z -2,3) y -8,6 de dano azul (z -2,8), sin culatazos dados (act:gunButt = 0 en P). Municion y punteria no cambian. ¿Se activa el culatazo en el juego? Si si: clave de config + regresion",
-    "Armas (F360, 4-dic): contra 16 Pax pistoleros el culatazo crudo no cambia el dano azul (-6,3, z -0,45), pero la base pierde siempre (vivos 0 en los dos brazos), asi que en vivos no discrimina; el aviso de F347 ni se confirma ni se descarta. Haria falta rojo ~10-12 Pax si se quiere cerrar"
+    "Armas (F360+F365, 4-dic): contra Pax pistoleros el culatazo crudo no estorba por la regla en ninguna fila: 16 Pax dano -6,3 (z -0,45); 11 Pax (base 33 %) vivos -0,77 de 8 (z -1,9), dano -18,6 (z -1,3), victoria 33 -> 13 %; 13 Pax dano -13 (z -0,9). Nunca da un culatazo a pistoleros (act:gunButt = 0), pero el coste pequeno se repite (F347, F365). Si David lo activa: limitarlo a cuerpo a cuerpo es la opcion prudente"
   ],
   "despachadas": [
     "F15",

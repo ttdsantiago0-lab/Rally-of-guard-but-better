@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (42)
+## Vivas (41)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -69,13 +69,11 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F354]] | O7 | lanzada | 2026-12-03 | Guardias contra guardias: M\* en mixto a 64 (¿la dilución del mixto se nota en guardias?) |
 | [[F363]] | O9 | lanzada | 2026-12-04 | Escala: ¿el sesgo del freno de IA es la fase por bando? |
 | [[F364]] | O7 | lanzada | 2026-12-04 | Guardias contra guardias a 16: ¿la coordinación llega a 1× (espejo 16 contra 16)? |
-| [[F365]] |  | lanzada | 2026-12-04 | Culatazo crudo contra un rojo intermedio de Pax: ¿estorba en vivos? |
 
-## Cerradas recientes (20 de 334; todas en las notas de objetivo)
+## Cerradas recientes (20 de 335; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F342]] | O5 | (en [[Turnos 2026-12-03]]) Veredictos nuevos (3): |
 | [[F343]] | O7 | (en [[Turnos 2026-12-04]]) Veredictos nuevos (7, de los analistas A y B): |
 | [[F344]] |  | (en [[Turnos 2026-12-03]]) 1. Un veredicto nuevo (F344 APRUEBA, regresión verde); sin intentos ni issue. |
 | [[F345]] |  | (en [[Turnos 2026-12-03]]) 1. Dos veredictos leídos (F345 NO ESTORBA, F346 SIRVE); sin intentos ni issue. |
@@ -95,6 +93,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F360]] |  | (en [[Turnos 2026-12-04]]) 450, [[F358]] NI CON 16, [[F360]] NO ESTORBA (vivos sin discriminación), [[F361]] NO ES. Ninguno mueve la cifra de un |
 | [[F361]] | O5 | (en [[Turnos 2026-12-04]]) 450, [[F358]] NI CON 16, [[F360]] NO ESTORBA (vivos sin discriminación), [[F361]] NO ES. Ninguno mueve la cifra de un |
 | [[F362]] | O7 | (en [[Turnos 2026-12-04]]) Veredictos nuevos (7, de los analistas A y B): |
+| [[F365]] |  | NO ESTORBA |
 
 ## Objetivos
 

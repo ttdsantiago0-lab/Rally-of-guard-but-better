@@ -1539,3 +1539,10 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   arcos (empate estadístico). Con 15 enfrente se gana siempre; con 17, se pierde (rondas 381 y 384).
 - Doctrina: en escuadras pequeñas (≈ 16) la coordinación no sustituye a un solo guardia más; tampoco resta. Lleva
   uno más que el rival antes de confiar en la formación.
+
+## Ronda 387 (F365): culatazo crudo contra 11 y 13 Pax pistoleros (2026-12-04; `tools/torneo-data/t387/`; solo sim)
+
+- 8 contra 11 Pax pistoleros se gana un tercio de las veces; con el culatazo, un 13 %. Contra 13 se pierde siempre.
+  Ninguna diferencia cruza el umbral, y contra pistoleros el culatazo no llega a darse nunca.
+- Doctrina: el culatazo es para pelear cuerpo a cuerpo (vindicadores, rondas 338-344). Contra pistoleros no aporta
+  nada y en tres lotes deja un coste pequeño, siempre del mismo lado.
