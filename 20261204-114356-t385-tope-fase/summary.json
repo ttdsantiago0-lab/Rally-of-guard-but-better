@@ -1,0 +1,12 @@
+{
+  "batch": "20261204-114356-t385-tope-fase",
+  "preset": "t385-tope-fase",
+  "tickrate": "sprint",
+  "runs": 97,
+  "scenarios": {},
+  "findings": [
+    "SIN ENFRENTAMIENTO: t385-600-ctl - 33 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)",
+    "SIN ENFRENTAMIENTO: t385-600-lod2 - 32 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)",
+    "SIN ENFRENTAMIENTO: t385-600-mix - 32 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)"
+  ]
+}
