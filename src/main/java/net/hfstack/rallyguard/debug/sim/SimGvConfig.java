@@ -17,6 +17,10 @@ import java.util.List;
  *     in ronda 1 no guard ever shot or hit one. Rally's {@code CommandTargeting.wouldAccept} reads the same list.</li>
  *     <li>{@code gv:shieldAlways} - GV's "Have Guards raise their shield all the time?" ({@code GuardRaiseShield}):
  *     the shield stays up whenever the guard has a target, instead of only within 4 blocks.</li>
+ *     <li>{@code gv:noFriendlyCheck} - F374: GV's "Have guards attempt to avoid firing into other friendlies?"
+ *     ({@code FriendlyFire}, default true) off. With it on, a GV archer lets go of the string every tick a villager,
+ *     golem, its owner or ANY {@code guardvillagers:guard} that isn't its target stands in its line of fire - and in
+ *     guard-versus-guard runs the enemy Rally guards are guards too. Rally's archers don't read it.</li>
  *     <li>{@code clearance:<blocks>} - how far from the landing point a friend must be for an archer to shoot
  *     ({@code RangedFireGoal}, 5 by default). Friendly arrows already fly through our own side
  *     ({@code RallyFriendlyFireHandler}), and the first real-kit calibration showed archers declining 2-5 shots for
@@ -30,6 +34,7 @@ public final class SimGvConfig {
     private static final String CREEPER = "minecraft:creeper";
     private static List<String> savedBlackList;
     private static Boolean savedRaiseShield;
+    private static Boolean savedFriendlyFire;
     /** Archer friend clearance for this run, or NaN for the default. Read by {@code RangedFireGoal}. */
     private static double clearance = Double.NaN;
 
@@ -63,6 +68,16 @@ public final class SimGvConfig {
                 note.append(scenario.id()).append(": no se pudo activar GuardRaiseShield (").append(e).append(") ");
             }
         }
+        if (scenario.tags().contains("gv:noFriendlyCheck")) {
+            try {
+                savedFriendlyFire = GuardConfig.COMMON.FriendlyFire.get();
+                GuardConfig.COMMON.FriendlyFire.set(Boolean.FALSE);
+                GuardConfig.COMMON.FriendlyFire.clearCache();
+            } catch (RuntimeException e) {
+                savedFriendlyFire = null;
+                note.append(scenario.id()).append(": no se pudo apagar FriendlyFire de Guard Villagers (").append(e).append(") ");
+            }
+        }
         String c = scenario.tag("clearance");
         if (!c.isEmpty()) {
             try {
@@ -85,11 +100,16 @@ public final class SimGvConfig {
                 GuardConfig.COMMON.GuardRaiseShield.set(savedRaiseShield);
                 GuardConfig.COMMON.GuardRaiseShield.clearCache();
             }
+            if (savedFriendlyFire != null) {
+                GuardConfig.COMMON.FriendlyFire.set(savedFriendlyFire);
+                GuardConfig.COMMON.FriendlyFire.clearCache();
+            }
         } catch (RuntimeException ignored) {
             // the server is going down; nothing was written to disk anyway
         }
         savedBlackList = null;
         savedRaiseShield = null;
+        savedFriendlyFire = null;
         clearance = Double.NaN;
     }
 

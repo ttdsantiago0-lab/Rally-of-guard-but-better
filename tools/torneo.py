@@ -6852,6 +6852,34 @@ def gen_topectl395(seeds=20):
     presets = _copies(d, rows, 't395-', 'F373', lambda sid: 't395-tope-ctl', seeds)
     save(d); print(','.join(presets))
 
+def gen_equivalegv32b_396(seeds=30):
+    """F374 (O7): copia de gen_equivalegv32_394 (F372) con gv:noFriendlyCheck (GV FriendlyFire apagado: su arquero ya
+    no suelta la cuerda por tener un guard, aliado o enemigo, en la linea de tiro) en todas las filas. Solo arcos (a) y
+    mixto (x): a 32 Rally 32 contra GV M = 32/40/48 (t396-{x,a}-*), a 8 Rally 8 contra GV M = 12/14/16 (t396-{x,a}8-*),
+    las dos orientaciones -> 24 filas. Preset t396-equivale-gvff, n = 30, minutes 3, sin mods, seed 40200 (pareado con
+    t393 y t394). Prueba de vida t396-prueba: 2 filas de arcos a 32 (M = 32), 2 semillas; el analista la ignora."""
+    d = load()
+    nf = ['norally', 'norally:fight']
+    ff = ['bow:gv', 'gv:noFriendlyCheck']
+    fams = (('x', {'role': 'mixed', 'redSpec': {'role': 'mixed'}}),
+            ('a', {'role': 'archer', 'redSpec': {'role': 'archer'}}))
+    rows = []
+    for r, suf, ms in ((32, '', (32, 40, 48)), (8, '8', (12, 14, 16))):
+        for f, rl in fams:
+            for m in ms:
+                rows += [(f't396-{f}{suf}-r{r}-gv{m}', 't217-cac-sync',
+                          dict({'tags': list(ff), 'blue': r, 'red': m}, **rl)),
+                         (f't396-{f}{suf}-gv{m}-r{r}', 't169-gvg-espejo-8',
+                          dict({'tags': ['off:lowRetreat', 'melee:sync'] + nf + ff, 'blue': m, 'red': r}, **rl))]
+    presets = _copies(d, tuple(rows), 't396-', 'F374', lambda sid: 't396-equivale-gvff', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    for sc in d['scenarios']:
+        if sc['id'].startswith('t396-'):
+            sc['minutes'] = 3
+    d['presets']['t396-prueba'] = {'scenarios': ['t396-a-r32-gv32', 't396-a-gv32-r32'], 'seeds': 2, 'minutes': 3}
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -6892,7 +6920,8 @@ if __name__ == '__main__':
                    ('gen-equivalegv8-391', gen_equivalegv8_391),
                    ('gen-equivalegv8b-392', gen_equivalegv8b_392),
                    ('gen-equivalegv8c-393', gen_equivalegv8c_393),
-                   ('gen-equivalegv32-394', gen_equivalegv32_394), ('gen-topectl395', gen_topectl395)):
+                   ('gen-equivalegv32-394', gen_equivalegv32_394), ('gen-topectl395', gen_topectl395),
+                   ('gen-equivalegv32b-396', gen_equivalegv32b_396)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
