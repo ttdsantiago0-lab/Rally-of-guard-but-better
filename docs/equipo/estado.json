@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-04T11:40:00Z",
+  "ultimo_turno": "2026-12-04T12:05:00Z",
   "dia": "2026-12-04",
   "turnos_hoy": {
     "orquestador": 2,
@@ -363,7 +363,8 @@
     "2026-12-03 turno 9 (Opus): ejecutor F357+F358 (sin Java; t379 sin mods seed 38900, t380 bestiario seed 39000)",
     "2026-12-03 turno 10 (Opus): ejecutor F359+F360 (sin Java; t381 sin mods seed 39100, t382 bestiario seed 39200); analista re-despachado para F343 (lote t367-mixto16c huerfano)",
     "2026-12-03 turno 11 (Opus): ejecutor F361+F362 (run 47162690455; sin Java; t383 bestiario seed 39300, t384 sin mods seed 39400)",
-    "2026-12-04 turno 1 (Fable): ejecutor F363 (Java solo sim: SimAiLod; t385-tope-fase seed 39500); analista A lotes t367-mixto16c,t381-equivale-c16,t384-equivale-arcos16,t377-tope-ctl (F343,F359,F362,F355); analista B lotes t380-lux-arcos,t382-culata-p16,t383-remnant-sync (F358,F360,F361) | runs: analista A 47327200859, analista B 47327220040 (en cola), ejecutor 47327223435"
+    "2026-12-04 turno 1 (Fable): ejecutor F363 (Java solo sim: SimAiLod; t385-tope-fase seed 39500); analista A lotes t367-mixto16c,t381-equivale-c16,t384-equivale-arcos16,t377-tope-ctl (F343,F359,F362,F355); analista B lotes t380-lux-arcos,t382-culata-p16,t383-remnant-sync (F358,F360,F361) | runs: analista A 47327200859, analista B 47327220040 (en cola), ejecutor 47327223435",
+    "2026-12-04 turno 2 (Opus): ejecutor F364+F365 (sin Java; t386-equivale16b seed 39600, t387-culata-pmid seed 39700, mods=bestiario solo en t387)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -631,7 +632,9 @@
     "F361": "CERRADA 4-dic: NO ES (b8 stuck sync 54 % / off 71 %); meleeSync no causa el atasco",
     "F362": "lote t384-equivale-arcos16 terminado y SIN LEER; analista re-despachado el 4-dic t1 (si sigue sin veredicto, re-despachar)",
     "F355": "lote t377-tope-ctl terminado y SIN LEER; analista re-despachado el 4-dic t1 (si sigue sin veredicto, re-despachar)",
-    "F363": "despachada 4-dic t1 (ejecutor; t385-tope-fase, seed 39500)"
+    "F363": "lote t385-tope-fase en curso (build run 47327423347)",
+    "F364": "despachada 4-dic turno 2 con F365 (un ejecutor)",
+    "F365": "despachada 4-dic turno 2 con F364 (un ejecutor)"
   },
   "pendiente_fable": [
     "4-dic t1 (Fable, a medias): dilucion del mixto: Tactics forma el foco contando blancos de TODOS los aliados sin separar familias; en la sim el mixto es melee+archer (sin escudo). Falta hipotesis medible: leer con F343/F359/F362 ya con veredicto (2.o turno de Fable del 4-dic). Antes: O7 a 64 cuerpo 1,16x, arcos 1,18x, mixto 1,03x",

@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (45)
+## Vivas (47)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -73,6 +73,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F359]] | O7 | pendiente | 2026-12-03 | Guardias contra guardias: M\* cuerpo a cuerpo a 16 |
 | [[F362]] | O7 | pendiente | 2026-12-03 | Guardias contra guardias: M\* con arcos a 16 |
 | [[F363]] | O9 | lanzada | 2026-12-04 | Escala: ¿el sesgo del freno de IA es la fase por bando? |
+| [[F364]] | O7 | pendiente | 2026-12-04 | Guardias contra guardias a 16: ¿la coordinación llega a 1× (espejo 16 contra 16)? |
+| [[F365]] |  | pendiente | 2026-12-04 | Culatazo crudo contra un rojo intermedio de Pax: ¿estorba en vivos? |
 
 ## Cerradas recientes (20 de 329; todas en las notas de objetivo)
 
