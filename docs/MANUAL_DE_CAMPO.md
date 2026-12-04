@@ -1519,3 +1519,16 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
 ## Ronda 377 (F355): tope de escala sin freno = 450 por bando (sin mods, sin jugador; `tools/torneo-data/t377/`)
 
 - 500 por bando: p99 66 ms, 20 % de ticks > 50, cumple 0/32; 550: p99 75, 0/31. 450 cumplía 19/20 (F334). Solo sim.
+
+## Rondas 380 y 383 (F358, F361): Luxtructosaurus y Ancient Remnant (2026-12-04; `tools/torneo-data/t380/`, `t383/`; solo sim)
+
+- Luxtructosaurus: ni 16 arqueros netherita+ lo bajan (600/600 al final de 5 min, 0 victorias); se cura casi todo el
+  daño. Más arqueros no ayudan: los impactos que hacen daño se quedan en ≈ 400 por pelea con 4 o con 16 (el resto
+  pega en sus i-frames). Doctrina: hoy no hay composición que lo gane; no gastes guardias en él.
+- Ancient Remnant: los golpes escalonados (`meleeSync`, en el juego por defecto) ayudan: sin ellos 4 escudos ganan
+  12 s más tarde. Las peleas cortadas con 8 escudos pegados al jefe ocurren igual sin ellos; la causa es otra.
+
+## Ronda 382 (F360): culatazo crudo contra 16 Pax pistoleros (2026-12-04; `tools/torneo-data/t382/`; solo sim)
+
+- 8 contra 16 Pax pistoleros se pierde siempre en ≈ 7 s, con o sin culatazo; el culatazo no cambia el daño (−6, z
+  −0,45) y no llega a darse ni uno. No dice nada de vivos (0 en los dos).

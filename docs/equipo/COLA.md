@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (47)
+## Vivas (45)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -71,17 +71,13 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F355]] | O9 | pendiente | 2026-12-03 | Escala sin freno: ¿dónde está el tope honesto, 500 o 550 por bando? |
 | [[F358]] | O5 | lanzada | 2026-12-03 | Jefes: ¿ráfaga con arcos contra el Luxtructosaurus que se cura? |
 | [[F359]] | O7 | pendiente | 2026-12-03 | Guardias contra guardias: M\* cuerpo a cuerpo a 16 |
-| [[F360]] |  | lanzada | 2026-12-03 | Armas: ¿el culatazo crudo estorba a distancia contra 16 Pax pistoleros? |
-| [[F361]] | O5 | lanzada | 2026-12-03 | Jefes: ¿`meleeSync` causa los cortes `stuck` junto al Ancient Remnant? |
 | [[F362]] | O7 | pendiente | 2026-12-03 | Guardias contra guardias: M\* con arcos a 16 |
 | [[F363]] | O9 | lanzada | 2026-12-04 | Escala: ¿el sesgo del freno de IA es la fase por bando? |
 
-## Cerradas recientes (20 de 327; todas en las notas de objetivo)
+## Cerradas recientes (20 de 329; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F335]] | O7 | NO DISCRIMINA |
-| [[F336]] | O7 | (en [[Turnos 2026-12-03]]) van al manual. [[F336]] M* = 36 (1,125×): confirma la cifra de O7, sin avance. [[F335]] NO DISCRIMINA: escenario, no |
 | [[F337]] | O5 | (en [[Turnos 2026-12-03]]) Veredictos nuevos (6): |
 | [[F338]] |  | (en [[Turnos 2026-12-03]]) [[F338]] prueba de vida cumplida: el goal crudo de Scorched Guns tapa al de Rally (base `gun:ownTicks` 0, 8/8 crudos). |
 | [[F339]] |  | V CONFIRMA; P en el suelo, `gun:own` ESTORBA a distancia |
@@ -100,6 +96,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F353]] | O7 | (en [[Turnos 2026-12-03]]) cumplida, 0 timeouts. El mixto se diluye a 64 (F350 a 32: 1,06–1,13×; F353 cuerpo a cuerpo a 64: 1,16×). Dato de O7, |
 | [[F356]] | O5 | 4 BASTAN |
 | [[F357]] | O7 | (en [[Turnos 2026-12-03]]) Veredicto nuevo (1): |
+| [[F360]] |  | (en [[Turnos 2026-12-04]]) F360 NO ESTORBA |
+| [[F361]] | O5 | (en [[Turnos 2026-12-04]]) F361 NO ES |
 
 ## Objetivos
 

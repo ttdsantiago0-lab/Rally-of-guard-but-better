@@ -131,7 +131,8 @@
     "3-dic (pendiente de F338, no bloquea): leyendo codigo, el goal de armas de Scorched Guns (prioridad 1) tapa al de Rally (prioridad 2) en todo guardia con arma: en el juego la municion de pistoleros no se cobraria y la punteria seria 1 en vez de 4 + maestria. Si F338 lo confirma: ¿se quita el goal crudo en el juego (municion finita y mejor punteria, como se diseno en 3H.1)? Decision de David",
     "Informar a David (presupuesto suyo, 2.a vez): el 2-dic los 24 analistas se agotaron a las 14:57Z y 5 lotes quedaron ~23 h sin leer",
     "Armas (F338, 3-dic): en el juego el GunAttackGoal crudo de Scorched Guns tapa al de Rally: la municion finita no se cobra y el culatazo no existe. Con gun:own + culatazo +3,13 vivos (z 4,85) contra vindicadores. Activarlo en el juego = David; F339 trae 2.a semilla y Pax pistoleros",
-    "Armas (F338+F339+F344+F347, 3-dic): culatazo como pieza aparte (goal sin banderas junto al GunAttackGoal crudo de Scorched Guns), dos semillas unidas n=60 pareadas: contra 16 vindicadores +1,83 vivos de 8 (z 4,4), victoria +27 pp (z 3,8). Contra 8 Pax pistoleros -0,55 vivos (z -1,7, pasa la regla de no estorbar) pero con coste visible: victoria 100 -> 92 % (z -2,3) y -8,6 de dano azul (z -2,8), sin culatazos dados (act:gunButt = 0 en P). Municion y punteria no cambian. ¿Se activa el culatazo en el juego? Si si: clave de config + regresion"
+    "Armas (F338+F339+F344+F347, 3-dic): culatazo como pieza aparte (goal sin banderas junto al GunAttackGoal crudo de Scorched Guns), dos semillas unidas n=60 pareadas: contra 16 vindicadores +1,83 vivos de 8 (z 4,4), victoria +27 pp (z 3,8). Contra 8 Pax pistoleros -0,55 vivos (z -1,7, pasa la regla de no estorbar) pero con coste visible: victoria 100 -> 92 % (z -2,3) y -8,6 de dano azul (z -2,8), sin culatazos dados (act:gunButt = 0 en P). Municion y punteria no cambian. ¿Se activa el culatazo en el juego? Si si: clave de config + regresion",
+    "Armas (F360, 4-dic): contra 16 Pax pistoleros el culatazo crudo no cambia el dano azul (-6,3, z -0,45), pero la base pierde siempre (vivos 0 en los dos brazos), asi que en vivos no discrimina; el aviso de F347 ni se confirma ni se descarta. Haria falta rojo ~10-12 Pax si se quiere cerrar"
   ],
   "despachadas": [
     "F15",
@@ -624,16 +625,15 @@
     "F352": "despachada 3-dic t7 (curva escudos 2/4/6/8 vs Luxtructosaurus, seed 38400)",
     "F353": "despachada 3-dic t7 (M* cuerpo a cuerpo a 64, filas 68/72/76, seed 38500)",
     "F357": "CERRADA: M* = 76 arcos a 64",
-    "F358": "lote t380-lux-arcos terminado y SIN LEER; analista re-despachado el 4-dic t1 (si sigue sin veredicto, re-despachar)",
+    "F358": "CERRADA 4-dic: NI CON 16 (jefe 600/600; 84 % de impactos en i-frames) -> pendiente_fable",
     "F359": "lote t381-equivale-c16 terminado y SIN LEER; analista re-despachado el 4-dic t1 (si sigue sin veredicto, re-despachar)",
-    "F360": "lote t382-culata-p16 terminado y SIN LEER; analista re-despachado el 4-dic t1 (si sigue sin veredicto, re-despachar)",
-    "F361": "lote t383-remnant-sync terminado y SIN LEER; analista re-despachado el 4-dic t1 (si sigue sin veredicto, re-despachar)",
+    "F360": "CERRADA 4-dic: NO ESTORBA en dano (z -0,45); vivos en el suelo (base 0 %), sin discriminacion",
+    "F361": "CERRADA 4-dic: NO ES (b8 stuck sync 54 % / off 71 %); meleeSync no causa el atasco",
     "F362": "lote t384-equivale-arcos16 terminado y SIN LEER; analista re-despachado el 4-dic t1 (si sigue sin veredicto, re-despachar)",
     "F355": "lote t377-tope-ctl terminado y SIN LEER; analista re-despachado el 4-dic t1 (si sigue sin veredicto, re-despachar)",
     "F363": "despachada 4-dic t1 (ejecutor; t385-tope-fase, seed 39500)"
   },
   "pendiente_fable": [
-    "3-dic t11 (Opus): F361 es el brazo causal off:meleeSync contra el Remnant (cortes stuck de F348/F356); si sale CAUSA, leer GuardMeleeSyncMixin (meleeSync esta en el juego) y decidir tope de retencion",
     "4-dic t1 (Fable, a medias): dilucion del mixto: Tactics forma el foco contando blancos de TODOS los aliados sin separar familias; en la sim el mixto es melee+archer (sin escudo). Falta hipotesis medible: leer con F343/F359/F362 ya con veredicto (2.o turno de Fable del 4-dic). Antes: O7 a 64 cuerpo 1,16x, arcos 1,18x, mixto 1,03x",
     "HECHO 4-dic t1 (Fable): freno lod:ai leido: mismos turnos por bando, pero fase de bando entero (ids azul,rojo,rojo,azul -> todo el azul hace el tick completo en 2 ticks del ciclo de 4 y el rojo en los otros 2; el bucle de postura, la cadencia y las ventanas van en multiplos de 4 del reloj) -> F363 (lod:ai:2:0:mix). Sigue sin causa: empates stuck con escudo alzado junto al Harbinger (F348)",
     "HECHO 3-dic t1 (Fable): culatazo regla 8 leido: Scorched Guns anade su GunAttackGoal crudo en prioridad 1 (GunnerMobSpawner.onLivingEquipmentChange/reassessWeaponGoal; hasGunAttackGoal no ve GunAmmo.Rationed) y tapa al de Rally (prioridad 2): ni culatazo, ni municion cobrada, ni punteria 4. Sin medir aun -> F338 (gun:own solo sim, prueba de vida). SIGUEN para Fable: pelea larga 3.a (F327+F329), casas door:far, refugio, coordinacion a 8 interior, mazmorras, FLANQUEAR lento, O10",
@@ -724,7 +724,8 @@
     "2-dic t5 (Opus, regla 8): llegar al puesto de MANTENER en 10 s falla dos veces (F310 holdIn 0,39/0,29; F314 0,07-0,38, ordT90P mediana 36-49 s, meta 'bueno' p90 <= 3 s): leer por que el re-encaminado de hold:firm tarda (velocidad, correa, pathfinding) antes de otra ficha de ordenes",
     "2-dic t7 (Opus, regla 8): limpiar casas falla dos veces en O2 (F315 SOLO A 8, F318 NO: door:far estorba, 13/15 agotadas a >= 45 bloques del blanco): leer por que los guardias no llegan al ultimo Pax antes de otra ficha de aldea",
     "F323 CONFIRMA Y NO ESTORBA (2-dic, analista Opus): retreat:compact candidato a defecto con dos semillas (llegada a 100 +0,29, n=60, 72 EE; casa O3 vivos -0,3 EE, refugeBlueIn +0,9 EE). Para Fable/David: (1) si la retirada grande toma forma compacta en el juego (cambia lo que se ve = David); (2) por que a 100 ~4 de cada 5 vuelven a salir del refugio con causa RETREAT (F311/F316/F323), antes de pasarla a defecto",
-    "F352 (3-dic, analista): Luxtructosaurus MAS DE 8: se cura ~93 % del dano, 0 victorias con 2-8 escudos netherita+. Leer como se cura el jefe (Alex s Caves) antes de otra curva; alternativa rafaga con arcos"
+    "F352 (3-dic, analista): Luxtructosaurus MAS DE 8: se cura ~93 % del dano, 0 victorias con 2-8 escudos netherita+. Leer como se cura el jefe (Alex s Caves) antes de otra curva; alternativa rafaga con arcos",
+    "F358+F361 (4-dic, analista Opus): (a) Luxtructosaurus NI CON 16 arcos: se cura 96-99 % del dano; los impactos utiles se quedan en ~400/300 s con 4-16 arcos (84 % en i-frames a 16): tope por i-frames + cura; leer la cura de AC o probar fire:sync. (b) atasco stuck junto al Remnant NO ES meleeSync (off 71 % vs sync 54 % en b8, mismo retrato: a alcance, jefe de blanco, ~50 s sin golpe): la causa esta en otro sitio (jefe, alcance, camino)"
   ],
   "ultimo_por_rol": {
     "orquestador": "2026-12-04T11:34:59Z",
