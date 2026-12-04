@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-04T16:40:00Z",
+  "ultimo_turno": "2026-12-04T16:56:00Z",
   "dia": "2026-12-04",
   "turnos_hoy": {
     "orquestador": 15,
@@ -660,6 +660,7 @@
     "F378": "NO en los dos contextos (4-dic analista, n=30): a pie la espada no cambia vivos (O1 0 vs 0; O2 +0,17, 0,3 EE); mata mas Pax pero los arqueros mueren corriendo; sin intento"
   },
   "pendiente_fable": [
+    "4-dic t15 (Opus, 16:55): nada nuevo desde t14; el ultimo turno de orquestador de hoy (16/16) debe ser Fable (>= 19:35 UTC): O7 pieza de grupo 8-16 y dilucion del mixto",
     "4-dic t14 (Opus): sin lotes en vuelo y sin despacho; quedan 2 turnos de orquestador hoy: el siguiente deberia ser el de Fable (elegible desde 19:35 UTC) para disenar la pieza de grupo a 8-16 (O7) y la dilucion del mixto",
     "HECHO 4-dic t10 (Opus): F374 ERA EL FRENO en parte (GV x2,2-3,1 flechas a 32 sin friendlyInLineOfSight); Rally sigue >=1,5x en arcos y ~1,5x en mixto; cifras contra GV con arcos ya citables con gv:noFriendlyCheck; F375 acota arcos a 32",
     "4-dic t4 (Opus): O7 coordinacion neutra a 8 (F367) y 16 (F364), paga desde 32 (1,125-1,17x): que pieza de grupo falta en escuadra pequena (2.o turno de Fable de hoy)",
