@@ -67,7 +67,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F373]] | O9 | lanzada | 2026-12-04 | Tope sin freno: ¿450 o 400? Las tres filas en un mismo lote |
-| [[F378]] | O1 | pendiente | 2026-12-04 | Arqueros a pie sin flechas: ¿la espada de repuesto salva también en abierto y entre casas? |
+| [[F378]] | O1 | lanzada | 2026-12-04 | Arqueros a pie sin flechas: ¿la espada de repuesto salva también en abierto y entre casas? |
 
 ## Cerradas recientes (20 de 349; todas en las notas de objetivo)
 
