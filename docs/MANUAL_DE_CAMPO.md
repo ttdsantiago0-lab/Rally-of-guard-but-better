@@ -1572,3 +1572,11 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   a 10 y 12 GV la pelea queda casi pareja (62–65 % de victorias, diferencia no clara).
 - Lo que queda es fuego propio de Rally: con la misma flecha dispara unas 2,5 veces más por arquero (cadencia de 1 s y
   apuntado). Factor contra GV a 8: arcos > 1,5×; mixto ≈ 1,25–1,5×; cuerpo a cuerpo ≈ 1,10× (F369).
+
+## Ronda 394 (F372): Rally contra GV con la misma flecha, a 32 y cierre a 8 (2026-12-04; `tools/torneo-data/394/`; solo sim)
+
+- A 32, con la flecha de GV: 32 arqueros de Rally vencen a 48 de GV el 100 % de las veces perdiendo poco (29 de 32
+  vivos); en mixto 32 de Rally vencen a 48 GV el 63 % (vida neta +6 pp, justo clara).
+- A 8 queda cerrado: arcos aguantan hasta ≈ 13–14 GV (≈ 1,7×), mixto hasta ≈ 12 (≈ 1,5×; a 14 pierde casi siempre).
+- Factor contra GV sin sesgo de arco: cuerpo a cuerpo ≈ 1,1×; mixto ≈ 1,5×; arcos ≈ 1,7× a 8 y bastante más a 32.
+  Rally dispara 3–7 veces más flechas por arquero que GV (cadencia y apuntado).

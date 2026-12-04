@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (41)
+## Vivas (40)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -67,14 +67,12 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F354]] | O7 | lanzada | 2026-12-03 | Guardias contra guardias: M\* en mixto a 64 (¿la dilución del mixto se nota en guardias?) |
-| [[F372]] | O7 | lanzada | 2026-12-04 | Rally contra GV sin sesgo de arco a 32 (mixto y arcos) y cierre de M\* a 8 |
 | [[F373]] | O9 | lanzada | 2026-12-04 | Tope sin freno: ¿450 o 400? Las tres filas en un mismo lote |
 
-## Cerradas recientes (20 de 343; todas en las notas de objetivo)
+## Cerradas recientes (20 de 344; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F351]] |  | VERDE |
 | [[F352]] | O5 | MÁS DE 8 |
 | [[F353]] | O7 | (en [[Turnos 2026-12-03]]) cumplida, 0 timeouts. El mixto se diluye a 64 (F350 a 32: 1,06–1,13×; F353 cuerpo a cuerpo a 64: 1,16×). Dato de O7, |
 | [[F355]] | O9 | (en [[Turnos 2026-12-04]]) Veredictos nuevos (7, de los analistas A y B): |
@@ -94,6 +92,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F369]] | O7 | VALE < 1,25× |
 | [[F370]] | O7 | VALE ≥ 1,5× |
 | [[F371]] | O7 | VALE ≥ 1,5× SIN SESGO |
+| [[F372]] | O7 | ≥ 1,5× |
 
 ## Objetivos
 
