@@ -6817,6 +6817,41 @@ def gen_equivalegv8c_393(seeds=30):
     d['presets']['t393-prueba'] = {'scenarios': ['t393-a-r8-gv8', 't393-a-gv8-r8'], 'seeds': 2, 'minutes': 3}
     save(d); print(','.join(presets))
 
+def gen_equivalegv32_394(seeds=30):
+    """F372 (O7): copia de gen_equivalegv8c_393 (F371): bow:gv en todas las filas, rol en los dos bandos, Rally azul
+    (t217-cac-sync) y Rally rojo (t169-gvg-espejo-8 + off:lowRetreat + melee:sync + norally + norally:fight). Bloque
+    a 32: Rally 32 contra GV M = 32/40/48 (t394-x-*, t394-a-*); cierre a 8: Rally 8 contra GV M = 14/16 (t394-x8-*,
+    t394-a8-*). Un preset t394-equivale-gv32, 20 filas, n = 30, minutes 3, sin mods, seed 40200. Sin Java."""
+    d = load()
+    nf = ['norally', 'norally:fight']
+    fams = (('x', {'role': 'mixed', 'redSpec': {'role': 'mixed'}}),
+            ('a', {'role': 'archer', 'redSpec': {'role': 'archer'}}))
+    rows = []
+    for r, suf, ms in ((32, '', (32, 40, 48)), (8, '8', (14, 16))):
+        for f, rl in fams:
+            for m in ms:
+                rows += [(f't394-{f}{suf}-r{r}-gv{m}', 't217-cac-sync',
+                          dict({'tags': ['bow:gv'], 'blue': r, 'red': m}, **rl)),
+                         (f't394-{f}{suf}-gv{m}-r{r}', 't169-gvg-espejo-8',
+                          dict({'tags': ['off:lowRetreat', 'melee:sync'] + nf + ['bow:gv'], 'blue': m, 'red': r},
+                               **rl))]
+    presets = _copies(d, tuple(rows), 't394-', 'F372', lambda sid: 't394-equivale-gv32', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    for sc in d['scenarios']:
+        if sc['id'].startswith('t394-'):
+            sc['minutes'] = 3
+    save(d); print(','.join(presets))
+
+def gen_topectl395(seeds=20):
+    """F373 (O9): tope sin freno, 400/450/500 en el mismo lote. Copia exacta de gen_topectl377 (base t131-tope-350,
+    blue y maxSide:N, sin lod:ai) con N = 400/450/500. Un preset t395-tope-ctl, n = 20, sin mods, seed 38700 (la fila
+    500 se parea con t377). Sin Java."""
+    d = load()
+    rows = tuple((f't395-{n}-ctl', 't131-tope-350', {'blue': n, 'tags': [f'maxSide:{n}']}) for n in (400, 450, 500))
+    presets = _copies(d, rows, 't395-', 'F373', lambda sid: 't395-tope-ctl', seeds)
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -6856,7 +6891,8 @@ if __name__ == '__main__':
                    ('gen-luxsync388', gen_luxsync388), ('gen-equivale8-389', gen_equivale8_389),
                    ('gen-equivalegv8-391', gen_equivalegv8_391),
                    ('gen-equivalegv8b-392', gen_equivalegv8b_392),
-                   ('gen-equivalegv8c-393', gen_equivalegv8c_393)):
+                   ('gen-equivalegv8c-393', gen_equivalegv8c_393),
+                   ('gen-equivalegv32-394', gen_equivalegv32_394), ('gen-topectl395', gen_topectl395)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
