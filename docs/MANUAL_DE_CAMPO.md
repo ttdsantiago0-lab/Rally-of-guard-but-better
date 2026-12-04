@@ -1532,3 +1532,10 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
 
 - 8 contra 16 Pax pistoleros se pierde siempre en ≈ 7 s, con o sin culatazo; el culatazo no cambia el daño (−6, z
   −0,45) y no llega a darse ni uno. No dice nada de vivos (0 en los dos).
+
+## Ronda 386 (F364): guardias contra guardias 16 contra 16 (2026-12-04; `tools/torneo-data/t386/`; solo sim)
+
+- 16 Rally completos contra 16 guardias sin capa de grupo (mismo equipo): se gana la mitad, tanto con espadas como con
+  arcos (empate estadístico). Con 15 enfrente se gana siempre; con 17, se pierde (rondas 381 y 384).
+- Doctrina: en escuadras pequeñas (≈ 16) la coordinación no sustituye a un solo guardia más; tampoco resta. Lleva
+  uno más que el rival antes de confiar en la formación.
