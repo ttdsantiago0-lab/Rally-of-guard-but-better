@@ -1,0 +1,12 @@
+{
+  "batch": "20261204-142146-t395-tope-ctl",
+  "preset": "t395-tope-ctl",
+  "tickrate": "sprint",
+  "runs": 83,
+  "scenarios": {},
+  "findings": [
+    "SIN ENFRENTAMIENTO: t395-400-ctl - 28 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)",
+    "SIN ENFRENTAMIENTO: t395-450-ctl - 28 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)",
+    "SIN ENFRENTAMIENTO: t395-500-ctl - 27 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)"
+  ]
+}
