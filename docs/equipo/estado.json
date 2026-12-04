@@ -364,7 +364,7 @@
     "2026-12-03 turno 10 (Opus): ejecutor F359+F360 (sin Java; t381 sin mods seed 39100, t382 bestiario seed 39200); analista re-despachado para F343 (lote t367-mixto16c huerfano)",
     "2026-12-03 turno 11 (Opus): ejecutor F361+F362 (run 47162690455; sin Java; t383 bestiario seed 39300, t384 sin mods seed 39400)",
     "2026-12-04 turno 1 (Fable): ejecutor F363 (Java solo sim: SimAiLod; t385-tope-fase seed 39500); analista A lotes t367-mixto16c,t381-equivale-c16,t384-equivale-arcos16,t377-tope-ctl (F343,F359,F362,F355); analista B lotes t380-lux-arcos,t382-culata-p16,t383-remnant-sync (F358,F360,F361) | runs: analista A 47327200859, analista B 47327220040 (en cola), ejecutor 47327223435",
-    "2026-12-04 turno 2 (Opus): ejecutor F364+F365 (sin Java; t386-equivale16b seed 39600, t387-culata-pmid seed 39700, mods=bestiario solo en t387)"
+    "2026-12-04 turno 2 (Opus): ejecutor F364+F365 (sin Java; t386-equivale16b seed 39600, t387-culata-pmid seed 39700, mods=bestiario solo en t387) | run ejecutor 47330289248"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
