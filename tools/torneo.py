@@ -6682,6 +6682,36 @@ def gen_equivalearcos16_384(seeds=30):
             sc['minutes'] = 3
     save(d); print(','.join(presets))
 
+def gen_equivale16b_386(seeds=30):
+    """F364 (O7): espejo a 16. Copia exacta de gen_equivale16_381 (cuerpo a cuerpo) y gen_equivalearcos16_384
+    (arcos) cambiando solo M = 14/15/16. Un preset t386-equivale16b (12 filas), n = 30, minutes 3, sin mods, seed
+    39600 pareada. Sin Java."""
+    d = load()
+    base, nr = 't169-gvg-espejo-8', ['off:lowRetreat', 'melee:sync']
+    arc = {'role': 'archer', 'redSpec': {'role': 'archer'}}
+    ms = (14, 15, 16)
+    rows = tuple((f't386-c16-s{m}', base, {'tags': nr + ['off:group:red'], 'blue': 16, 'red': m}) for m in ms)
+    rows += tuple((f't386-s{m}-c16', base, {'tags': nr + ['off:group'], 'blue': m, 'red': 16}) for m in ms)
+    rows += tuple((f't386-a-c16-s{m}', base, dict({'tags': nr + ['off:group:red'], 'blue': 16, 'red': m}, **arc))
+                  for m in ms)
+    rows += tuple((f't386-a-s{m}-c16', base, dict({'tags': nr + ['off:group'], 'blue': m, 'red': 16}, **arc))
+                  for m in ms)
+    presets = _copies(d, rows, 't386-', 'F364', lambda sid: 't386-equivale16b', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    for sc in d['scenarios']:
+        if sc['id'].startswith('t386-'):
+            sc['minutes'] = 3
+    save(d); print(','.join(presets))
+
+def gen_culatazomid_387(seeds=30):
+    """F365: gun:buttRaw contra un rojo intermedio de Pax. Copia exacta de gen_buttrawp16_382 cambiando solo el rojo
+    a 11 y 13. Un preset t387-culata-pmid, n = 30, seed 39700 pareada, mods=bestiario. Sin Java."""
+    d = load()
+    rows = tuple((f't387-p{n}-{arm}', f't370-p-{arm}', {'red': n}) for n in (11, 13) for arm in ('base', 'buttraw'))
+    presets = _copies(d, rows, 't387-', 'F365', lambda sid: 't387-culata-pmid', seeds)
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -6716,7 +6746,8 @@ if __name__ == '__main__':
                    ('gen-equivalearcos64-379', gen_equivalearcos64_379), ('gen-luxarcos380', gen_luxarcos380),
                    ('gen-equivale16-381', gen_equivale16_381), ('gen-buttrawp16-382', gen_buttrawp16_382),
                    ('gen-remnantsync383', gen_remnantsync383), ('gen-equivalearcos16-384', gen_equivalearcos16_384),
-                   ('gen-topefase385', gen_topefase385)):
+                   ('gen-topefase385', gen_topefase385),
+                   ('gen-equivale16b-386', gen_equivale16b_386), ('gen-culatazomid-387', gen_culatazomid_387)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
