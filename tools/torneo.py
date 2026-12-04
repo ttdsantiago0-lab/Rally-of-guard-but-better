@@ -6903,6 +6903,18 @@ def gen_equivalegv32c_397(seeds=30):
             sc['minutes'] = 3
     save(d); print(','.join(presets))
 
+def gen_cabseca398(seeds=30):
+    """F377 (O4): el arquero montado sin flechas, con o sin espada de repuesto. Copias exactas de t79-cab-escudos
+    (4 escudos + 4 arcos montados contra 32 Pax, arena 160): lleno (control) · seco (+ ammo:2 = 8 disparos por arquero)
+    · espada (+ ammo:2, sidearm:sword = espada de hierro en la ranura 3 de la mochila). Preset t398-cab-seca, n = 30,
+    mods=bestiario, seed 40400. Java solo sim (SimRunner: sidearm:sword, act:swordMountedSec / act:swordFootSec)."""
+    d = load()
+    rows = (('t398-p32-lleno', 't79-cab-escudos', {}),
+            ('t398-p32-seco', 't79-cab-escudos', {'tags': ['ammo:2']}),
+            ('t398-p32-espada', 't79-cab-escudos', {'tags': ['ammo:2', 'sidearm:sword']}))
+    presets = _copies(d, rows, 't398-', 'F377', lambda sid: 't398-cab-seca', seeds)
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -6945,7 +6957,8 @@ if __name__ == '__main__':
                    ('gen-equivalegv8c-393', gen_equivalegv8c_393),
                    ('gen-equivalegv32-394', gen_equivalegv32_394), ('gen-topectl395', gen_topectl395),
                    ('gen-equivalegv32b-396', gen_equivalegv32b_396),
-                   ('gen-equivalegv32c-397', gen_equivalegv32c_397)):
+                   ('gen-equivalegv32c-397', gen_equivalegv32c_397),
+                   ('gen-cabseca398', gen_cabseca398)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':

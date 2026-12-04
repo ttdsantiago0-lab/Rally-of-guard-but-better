@@ -311,6 +311,13 @@ public final class SimRunner {
         net.hfstack.rallyguard.debug.sim.SimOracle.tick(level, tick, guardsOf(0), UNITS.get(1)); // sonda de techo
         net.hfstack.rallyguard.debug.sim.AttractionProbe.tick(level, tick, guardsOf(0), UNITS.get(1)); // F1
         net.hfstack.rallyguard.debug.sim.SimCombatStats.tick(tick, guardsOf(0), UNITS.get(1));
+        if (tick % 20 == 0 && scenario.tags().contains("sidearm:sword")) { // F377: dry archers back in the fight on horseback
+            for (Guard g : guardsOf(0)) {
+                if (!g.isAlive() || !(g.getMainHandItem().getItem() instanceof net.minecraft.world.item.SwordItem)) continue;
+                if (!bowInPack(g)) continue; // only archers that swapped (their bow went into the pack)
+                SimProbe.count(g, g.isPassenger() ? "act:swordMountedSec" : "act:swordFootSec");
+            }
+        }
         net.hfstack.rallyguard.debug.sim.SimArsenal.tick(tick); // F244: fx:* one tick after each blue melee hit
         if (net.hfstack.rallyguard.debug.sim.SimDowned.active()) { // F234: wound:K:P / downed / carry
             java.util.function.Predicate<LivingEntity> inRefuge = null;
@@ -1029,6 +1036,15 @@ public final class SimRunner {
         if (e != null) LEADERS.get(side).add(e.getUUID());
     }
 
+    /** F377: true when the guard's Rally pack holds a ranged weapon (a dry archer's bow after the sword swap). */
+    private static boolean bowInPack(Guard g) {
+        net.minecraft.world.SimpleContainer pack = PackRegistry.get(level).peek(g.getUUID());
+        if (pack == null) return false;
+        for (int i = 0; i < pack.getContainerSize(); i++)
+            if (pack.getItem(i).getItem() instanceof net.minecraft.world.item.ProjectileWeaponItem) return true;
+        return false;
+    }
+
     /** F120: the scenario tag "ammo:N" (blue only) = N ammo items in the pack (slot 0), slot 1 empty; -1 = no tag. */
     private static int simAmmoItems() {
         for (String t : scenario.tags()) {
@@ -1112,6 +1128,11 @@ public final class SimRunner {
             if (side == 0) applyBlueHand(g); // F244: arsenal lab (after the tier, so the tier never replaces it)
             if (side == 0 && scenario.tags().contains("food:pack")) {
                 GuardPack.of(level, g.getUUID()).setItem(2, new ItemStack(Items.BREAD, 16));
+            }
+            // F377: "sidearm:sword" = blue archers carry an iron sword in pack slot 3 (0-1 ammo, 2 food:pack bread), so a
+            // dry archer swaps to it through GuardPack#swapForAmmo (counted in weaponSwaps). No tag: nothing changes.
+            if (side == 0 && ammo != null && scenario.tags().contains("sidearm:sword")) {
+                GuardPack.of(level, g.getUUID()).setItem(3, new ItemStack(Items.IRON_SWORD));
             }
             unit = g;
             }
