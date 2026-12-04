@@ -67,7 +67,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F373]] | O9 | lanzada | 2026-12-04 | Tope sin freno: ¿450 o 400? Las tres filas en un mismo lote |
-| [[F375]] | O7 | pendiente | 2026-12-04 | Rally contra GV sin freno: acotar M\* de arcos a 32 |
+| [[F375]] | O7 | lanzada | 2026-12-04 | Rally contra GV sin freno: acotar M\* de arcos a 32 |
 
 ## Cerradas recientes (20 de 346; todas en las notas de objetivo)
 
