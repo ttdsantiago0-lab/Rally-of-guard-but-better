@@ -1602,3 +1602,10 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   peleando a caballo (52 s montado frente a 5 s a pie de media): 6,13 vivos, gana 97 %. Recupera el 78 % de lo perdido.
 - Consejo para el jugador: un arquero montado lleva siempre un arma cuerpo a cuerpo en la mochila. Sin ella, sin
   flechas y sin HQ, se desengancha y la caballería pierde la mitad de la fuerza.
+
+## Ronda 395 (F373): tope sin freno de IA, 400/450/500 en un mismo lote (2026-12-04; `tools/torneo-data/t395/`; solo sim)
+
+- Sin mods, sin jugador, sin `lod:ai`, seed 38700, 27–28 corridas por fila. Cumplen (p99 ≤ 50 ms y ≤ 1 % de ticks
+  > 50 ms): 400 → 23/28 (p99 48,7, al borde), 450 → 0/28 (57,6), 500 → 0/27 (66,4).
+- **Tope sin freno = 400 por bando** con el commit de hoy. La fila 500 repite el lote de F355 casi exacto, así que
+  dos lotes del mismo runner sí se comparan; el 450 que cumplió en F334 no se repite.
