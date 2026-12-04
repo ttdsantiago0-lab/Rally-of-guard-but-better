@@ -1587,3 +1587,9 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   callaba: a 32 tiraba ≈ 3 flechas por pelea. Con el freno apagado tira 7–8 (2,2–3,1×), igual que a 8.
 - Rally sigue ganando: 32 arqueros de Rally vencen a 48 de GV el 100 % (25 de 32 vivos, antes 29); mixto 32 contra 48
   queda en tablas (47 %). Factor contra GV limpio: arcos ≥ 1,5× a 32 y ≈ 1,8× a 8; mixto ≈ 1,5×; cuerpo a cuerpo ≈ 1,1×.
+
+## Ronda 397 (F375): arcos a 32 contra GV sin freno, más GV (2026-12-04; `tools/torneo-data/397/`; solo sim)
+
+- 32 arqueros de Rally vencen a 56, 64 y 72 arqueros de GV el 100 % (quedan 23,5 / 21 / 18 vivos). La ventaja baja
+  en línea recta ≈ 5 pp cada 8 GV más, sin desplome: el factor con arcos a 32 es **> 2,25×** (extrapolado ≈ 3,4×).
+- Con su freno apagado GV pierde el 13–17 % de sus bajas por flechas propias: parte de la ventaja viene de ahí.
