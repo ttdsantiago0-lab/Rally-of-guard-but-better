@@ -2064,6 +2064,7 @@ public final class SimRunner {
         net.hfstack.rallyguard.debug.sim.SimGround.restore(); // F204: drop rules never outlive the batch (stop / error)
         net.hfstack.rallyguard.combat.FieldManual.simNoClearance = false; // field manual: back to the real rules
         net.hfstack.rallyguard.debug.sim.SimOracle.reset();
+        net.hfstack.rallyguard.combat.WeaponProfile.simGvBow = false; // F371: never leaks into play
         net.hfstack.rallyguard.combat.FireWindows.reset(null);
         net.hfstack.rallyguard.combat.MeleeWindows.simSync = null; // F193/F232: never leaks into play (null = config key)
         net.hfstack.rallyguard.command.SlotQueue.simKeep = null; // F268

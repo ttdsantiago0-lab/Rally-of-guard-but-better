@@ -213,6 +213,7 @@ public final class SimExtras {
         net.hfstack.rallyguard.force.UnitOrders.simUnitIndex = !s.tags().contains("off:unitIndex"); // F62, F74: ON unless off:unitIndex
         InstructionRunner.SIM_FLANK_SIDE.clear();
         AttractionProbe.begin(s); // F1
+        net.hfstack.rallyguard.combat.WeaponProfile.simGvBow = s.tags().contains("bow:gv"); // F371
         SimOracle.begin(s); // sonda de techo: oracle:aim|cadence|target|kite|all
         SimCombatStats.begin();
         SimArsenal.begin(); // F244

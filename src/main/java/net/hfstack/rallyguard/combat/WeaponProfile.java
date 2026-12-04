@@ -31,6 +31,13 @@ public record WeaponProfile(Kind kind, double maxRange, double optimalRange, dou
     public enum Kind { BOW, CROSSBOW, GUN }
 
     /**
+     * F371 (simulation only, tag {@code bow:gv}): Rally's bows shoot Guard Villagers' own arrow - speed 1.6 (GV
+     * {@code Guard#performRangedAttack}) instead of 3.0, and no forced critical ({@link ArrowFactory}). Set by
+     * {@code SimExtras} at the start of a run, cleared by {@code SimRunner#finishBatch}; always false in play.
+     */
+    public static boolean simGvBow = false;
+
+    /**
      * E3A F3: how far a volley reaches - the furthest the weapon physically throws an arrow
      * ({@link Ballistics#maxRange}, 5 % short), never less than {@link #maxRange}. Guns don't volley.
      */
@@ -42,7 +49,7 @@ public record WeaponProfile(Kind kind, double maxRange, double optimalRange, dou
     public static WeaponProfile of(ItemStack weapon) {
         if (weapon.getItem() instanceof BowItem) {
             return new WeaponProfile(Kind.BOW, RallyConfig.i(RallyConfig.BOW_MAX, 40),
-                    RallyConfig.i(RallyConfig.BOW_OPTIMAL, 15), RallyConfig.i(RallyConfig.BOW_MIN, 5), 15.0D, 3.0F);
+                    RallyConfig.i(RallyConfig.BOW_OPTIMAL, 15), RallyConfig.i(RallyConfig.BOW_MIN, 5), 15.0D, simGvBow ? 1.6F : 3.0F);
         }
         if (weapon.getItem() instanceof CrossbowItem) {
             double direct;

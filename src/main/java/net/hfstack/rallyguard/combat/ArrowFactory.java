@@ -49,7 +49,8 @@ public final class ArrowFactory {
         ArrowItem arrowItem = round.getItem() instanceof ArrowItem a ? a : (ArrowItem) Items.ARROW;
         AbstractArrow arrow = arrowItem.createArrow(level, round, guard, weapon);
         if (weapon.getItem() instanceof BowItem bow) arrow = bow.customArrow(arrow, round, weapon); // as Guard Villagers does
-        arrow.setCritArrow(true);
+        // F371 (simulation only, tag bow:gv): a Guard Villagers bow shot is never critical.
+        if (!(WeaponProfile.simGvBow && weapon.getItem() instanceof BowItem)) arrow.setCritArrow(true);
 
         int flame = level(level, Enchantments.FLAME, weapon);
         if (flame > 0) arrow.igniteForSeconds(100.0F);
