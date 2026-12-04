@@ -19,6 +19,12 @@ import net.minecraft.world.entity.Mob;
  * F267 (O8): {@code lod:ai:N:state:R} keys the skip on the mob's STATE instead of the distance: a mob is eligible
  * ("idle") only if it has no target or its target is more than R blocks away, AND {@code hurtTime == 0} AND its last
  * hurt-by-mob is more than 40 ticks old. Counters {@code lod:idle}, {@code lod:idleBlue}, {@code lod:idleRed}.
+ * <p>
+ * F363 (O9): suffix {@code lod:ai:N:D:mix} offsets each mob's AI turn by {@code h = (uuid.hashCode() & 0x7fffffff) % N}
+ * (fixed per mob, unrelated to its side): turn = {@code (((tickCount + id) / 2) + h) % N == 0}. Without {@code mix}
+ * h = 0 and the formula is unchanged. Extras: {@code lod:mix}; per side {@code lod:ranBlue/Red},
+ * {@code lod:skippedBlue/Red}; and once per mob (first call) its phase class against the world clock
+ * {@code c = floorMod(gameTime - tickCount - id - 2h, 4)} into {@code lod:gphBlue0..3} / {@code lod:gphRed0..3}.
  */
 public final class SimAiLod {
     private SimAiLod() {
@@ -39,6 +45,12 @@ public final class SimAiLod {
     private static long idleBlue, idleRed;
     /** F267: a hurt-by-mob more recent than this many ticks makes the mob "fighting". */
     private static final int HURT_RECENT_TICKS = 40;
+    /** F363: per-mob phase offset on ({@code :mix}); per-side counters; phase histogram (one entry per mob). */
+    private static boolean mix;
+    private static long ranBlue, ranRed, skippedBlue, skippedRed;
+    private static final IntOpenHashSet SEEN = new IntOpenHashSet();
+    private static final long[] GPH_BLUE = new long[4];
+    private static final long[] GPH_RED = new long[4];
 
     /** Start of a run: reads {@code lod:ai:N:D}; observer = (x, z). Always resets the previous run's state. */
     public static void begin(SimScenario s, double x, double z) {
@@ -57,6 +69,7 @@ public final class SimAiLod {
             } else {
                 double d = p.length > 1 ? Double.parseDouble(p[1]) : 0.0D;
                 distSq = d <= 0 ? -1.0D : d * d;
+                mix = p.length > 2 && "mix".equals(p[2]); // F363
             }
         } catch (NumberFormatException e) {
             SimExtras.put("lod:bad", 1.0D);
@@ -66,6 +79,7 @@ public final class SimAiLod {
         oz = z;
         SimExtras.put("lod:n", n);
         SimExtras.put("lod:d", distSq < 0 ? 0.0D : Math.sqrt(distSq));
+        SimExtras.put("lod:mix", mix ? 1.0D : 0.0D);
         active = true;
     }
 
@@ -92,20 +106,31 @@ public final class SimAiLod {
     /** Called from the mixin: true = skip this tick's AI step. */
     public static boolean skip(Mob mob) {
         if (!IDS.contains(mob.getId()) || mob.level().isClientSide()) return false;
+        boolean red = RED.contains(mob.getId());
+        int h = mix ? (mob.getUUID().hashCode() & 0x7fffffff) % n : 0; // F363
+        if (SEEN.add(mob.getId())) { // F363: phase class against the world clock, once per mob
+            int c = (int) Math.floorMod(mob.level().getGameTime() - mob.tickCount - mob.getId() - 2L * h, 4L);
+            if (red) GPH_RED[c]++;
+            else GPH_BLUE[c]++;
+        }
         if (state) {
             if (!idle(mob)) return false;
-            if (RED.contains(mob.getId())) idleRed++;
+            if (red) idleRed++;
             else idleBlue++;
         } else if (distSq >= 0) {
             double dx = mob.getX() - ox, dz = mob.getZ() - oz;
             if (dx * dx + dz * dz <= distSq) return false;
         }
         far++;
-        if (((mob.tickCount + mob.getId()) / 2) % n == 0) {
+        if ((((mob.tickCount + mob.getId()) / 2) + h) % n == 0) {
             ran++;
+            if (red) ranRed++;
+            else ranBlue++;
             return false;
         }
         skipped++;
+        if (red) skippedRed++;
+        else skippedBlue++;
         return true;
     }
 
@@ -117,6 +142,14 @@ public final class SimAiLod {
         SimExtras.put("lod:idle", idleBlue + idleRed);
         SimExtras.put("lod:idleBlue", idleBlue);
         SimExtras.put("lod:idleRed", idleRed);
+        SimExtras.put("lod:ranBlue", ranBlue); // F363
+        SimExtras.put("lod:ranRed", ranRed);
+        SimExtras.put("lod:skippedBlue", skippedBlue);
+        SimExtras.put("lod:skippedRed", skippedRed);
+        for (int i = 0; i < 4; i++) {
+            SimExtras.put("lod:gphBlue" + i, GPH_BLUE[i]);
+            SimExtras.put("lod:gphRed" + i, GPH_RED[i]);
+        }
         active = false;
     }
 
@@ -130,5 +163,10 @@ public final class SimAiLod {
         n = 1;
         distSq = -1.0D;
         skipped = ran = far = 0;
+        mix = false; // F363
+        ranBlue = ranRed = skippedBlue = skippedRed = 0;
+        SEEN.clear();
+        java.util.Arrays.fill(GPH_BLUE, 0L);
+        java.util.Arrays.fill(GPH_RED, 0L);
     }
 }

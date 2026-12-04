@@ -8278,6 +8278,15 @@
    ],
    "seeds": 30,
    "minutes": 3
+  },
+  "t385-tope-fase": {
+   "scenarios": [
+    "t385-600-ctl",
+    "t385-600-lod2",
+    "t385-600-mix"
+   ],
+   "seeds": 20,
+   "minutes": 3
   }
  },
  "checks": [
@@ -128759,6 +128768,77 @@
    },
    "minutes": 3,
    "note": "F362: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'off:group'], blue = 20, red = 16, role = archer, redSpec = {'role': 'archer'}"
+  },
+  {
+   "id": "t385-600-ctl",
+   "terrain": "flat",
+   "distance": 40,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "force",
+    "scale",
+    "unit:10",
+    "arena:160",
+    "maxSide:600"
+   ],
+   "minutes": 3,
+   "note": "F363: copia de t131-tope-350, blue = 600, tags = ['maxSide:600']",
+   "blue": {
+    "kind": "guard",
+    "count": 600,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {}
+  },
+  {
+   "id": "t385-600-lod2",
+   "terrain": "flat",
+   "distance": 40,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "force",
+    "scale",
+    "unit:10",
+    "arena:160",
+    "maxSide:600",
+    "lod:ai:2:0"
+   ],
+   "minutes": 3,
+   "note": "F363: copia de t131-tope-350, blue = 600, tags = ['maxSide:600', 'lod:ai:2:0']",
+   "blue": {
+    "kind": "guard",
+    "count": 600,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {}
+  },
+  {
+   "id": "t385-600-mix",
+   "terrain": "flat",
+   "distance": 40,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "force",
+    "scale",
+    "unit:10",
+    "arena:160",
+    "maxSide:600",
+    "lod:ai:2:0:mix"
+   ],
+   "minutes": 3,
+   "note": "F363: copia de t131-tope-350, blue = 600, tags = ['maxSide:600', 'lod:ai:2:0:mix']",
+   "blue": {
+    "kind": "guard",
+    "count": 600,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {}
   }
  ]
 }

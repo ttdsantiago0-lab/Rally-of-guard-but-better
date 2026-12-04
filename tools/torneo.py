@@ -6351,6 +6351,17 @@ def gen_topelod364(seeds=10):
     presets = _copies(d, rows, 't364-', 'F340', lambda sid: 't364-tope-lod', seeds)
     save(d); print(','.join(presets))
 
+def gen_topefase385(seeds=20):
+    """F363 (O9): ¿el sesgo del freno lod:ai:2:0 es la fase por bando? Copia de gen_topelod364 con tres filas a 600
+    por bando: control, lod2 y lod2 con fase por guardia (:mix). Un preset t385-tope-fase, n = 20, seed 39500
+    pareada, sin mods. Java solo sim (SimAiLod)."""
+    d = load()
+    rows = (('t385-600-ctl', 't131-tope-350', {'blue': 600, 'tags': ['maxSide:600']}),
+            ('t385-600-lod2', 't131-tope-350', {'blue': 600, 'tags': ['maxSide:600', 'lod:ai:2:0']}),
+            ('t385-600-mix', 't131-tope-350', {'blue': 600, 'tags': ['maxSide:600', 'lod:ai:2:0:mix']}))
+    presets = _copies(d, rows, 't385-', 'F363', lambda sid: 't385-tope-fase', seeds)
+    save(d); print(','.join(presets))
+
 def gen_llano365(seeds=30):
     """F341 (O7): mixto 16 contra 18 y 20 vindicadores. Copias exactas de gen_llano359 (t308-v12 / -solo con blue 16,
     mix:shield=8,archer=8) con la etiqueta guardians:minecraft:vindicator:12 -> :18 / :20. Un preset t365-mixto16b,
@@ -6704,7 +6715,8 @@ if __name__ == '__main__':
                    ('gen-remnantcurva378', gen_remnantcurva378),
                    ('gen-equivalearcos64-379', gen_equivalearcos64_379), ('gen-luxarcos380', gen_luxarcos380),
                    ('gen-equivale16-381', gen_equivale16_381), ('gen-buttrawp16-382', gen_buttrawp16_382),
-                   ('gen-remnantsync383', gen_remnantsync383), ('gen-equivalearcos16-384', gen_equivalearcos16_384)):
+                   ('gen-remnantsync383', gen_remnantsync383), ('gen-equivalearcos16-384', gen_equivalearcos16_384),
+                   ('gen-topefase385', gen_topefase385)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
