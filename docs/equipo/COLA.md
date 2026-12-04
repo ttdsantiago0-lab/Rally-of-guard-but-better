@@ -68,8 +68,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F354]] | O7 | lanzada | 2026-12-03 | Guardias contra guardias: M\* en mixto a 64 (¿la dilución del mixto se nota en guardias?) |
 | [[F363]] | O9 | lanzada | 2026-12-04 | Escala: ¿el sesgo del freno de IA es la fase por bando? |
-| [[F364]] | O7 | pendiente | 2026-12-04 | Guardias contra guardias a 16: ¿la coordinación llega a 1× (espejo 16 contra 16)? |
-| [[F365]] |  | pendiente | 2026-12-04 | Culatazo crudo contra un rojo intermedio de Pax: ¿estorba en vivos? |
+| [[F364]] | O7 | lanzada | 2026-12-04 | Guardias contra guardias a 16: ¿la coordinación llega a 1× (espejo 16 contra 16)? |
+| [[F365]] |  | lanzada | 2026-12-04 | Culatazo crudo contra un rojo intermedio de Pax: ¿estorba en vivos? |
 
 ## Cerradas recientes (20 de 334; todas en las notas de objetivo)
 
