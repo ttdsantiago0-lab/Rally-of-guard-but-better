@@ -69,13 +69,12 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F354]] | O7 | lanzada | 2026-12-03 | Guardias contra guardias: M\* en mixto a 64 (¿la dilución del mixto se nota en guardias?) |
 | [[F363]] | O9 | lanzada | 2026-12-04 | Escala: ¿el sesgo del freno de IA es la fase por bando? |
 | [[F366]] | O5 | lanzada | 2026-12-04 | Jefes: ¿las ventanas de fuego sincronizadas sacan daño útil al Luxtructosaurus? |
-| [[F367]] | O7 | lanzada | 2026-12-04 | Guardias contra guardias a 8: ¿la capa de grupo estorba a escuadra de jugador? |
+| [[F368]] |  | pendiente | 2026-12-04 | Regresión tras el Java de F363 en `SimAiLod` (sin Java, sin generador) |
 
-## Cerradas recientes (20 de 336; todas en las notas de objetivo)
+## Cerradas recientes (20 de 337; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F344]] |  | (en [[Turnos 2026-12-03]]) 1. Un veredicto nuevo (F344 APRUEBA, regresión verde); sin intentos ni issue. |
 | [[F345]] |  | (en [[Turnos 2026-12-03]]) 1. Dos veredictos leídos (F345 NO ESTORBA, F346 SIRVE); sin intentos ni issue. |
 | [[F346]] |  | Veredicto: SIRVE |
 | [[F347]] |  | CONFIRMADO |
@@ -95,6 +94,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F362]] | O7 | (en [[Turnos 2026-12-04]]) Veredictos nuevos (7, de los analistas A y B): |
 | [[F364]] | O7 | (en [[Turnos 2026-12-04]]) 1. 2 veredictos leídos (F364 NEUTRO A 16, F365 NO ESTORBA); sin intentos ni issue. |
 | [[F365]] |  | NO ESTORBA |
+| [[F367]] | O7 | (en [[Turnos 2026-12-04]]) Veredicto nuevo (1): |
 
 ## Objetivos
 
