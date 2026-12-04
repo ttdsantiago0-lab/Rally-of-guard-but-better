@@ -1564,3 +1564,11 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   sin perder casi a nadie con arcos (7,98 de 8 vivos contra 12). En cuerpo a cuerpo (F369) el empate era ≈ 8,8 GV.
 - Con arcos la ventaja es de fuego: Rally hace ~6,5 de daño por impacto contra ~2,9 de GV y dispara 3–4 veces más.
   Pendiente comprobar en código si es la velocidad de flecha; hasta entonces la cifra es "más de 1,5×", con reserva.
+
+## Ronda 393 (F371): Rally 8 contra GV con la misma flecha (2026-12-04; `tools/torneo-data/393/`; solo sim)
+
+- Con la flecha de GV (velocidad 1,6, sin crítico) Rally pierde mucha ventaja (23–58 pp de vida neta menos que en la
+  ronda 392), pero sigue ganando: con arcos, 8 de Rally vencen a 12 GV el 77 % (vida neta +12 pp, claro); en mixto
+  a 10 y 12 GV la pelea queda casi pareja (62–65 % de victorias, diferencia no clara).
+- Lo que queda es fuego propio de Rally: con la misma flecha dispara unas 2,5 veces más por arquero (cadencia de 1 s y
+  apuntado). Factor contra GV a 8: arcos > 1,5×; mixto ≈ 1,25–1,5×; cuerpo a cuerpo ≈ 1,10× (F369).
