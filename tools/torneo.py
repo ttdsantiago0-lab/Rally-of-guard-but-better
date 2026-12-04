@@ -6880,6 +6880,29 @@ def gen_equivalegv32b_396(seeds=30):
     d['presets']['t396-prueba'] = {'scenarios': ['t396-a-r32-gv32', 't396-a-gv32-r32'], 'seeds': 2, 'minutes': 3}
     save(d); print(','.join(presets))
 
+def gen_equivalegv32c_397(seeds=30):
+    """F375 (O7): copia exacta de gen_equivalegv32b_396 (F374): bow:gv + gv:noFriendlyCheck en todas las filas, mismas
+    bases (Rally azul t217-cac-sync; Rally rojo t169-gvg-espejo-8 + off:lowRetreat + melee:sync + norally +
+    norally:fight), sin el bloque a 8 ni el mixto: solo arcos, Rally 32 contra GV M = 56/64/72, las dos orientaciones
+    -> 6 filas t397-a-*. Preset t397-equivale-gvff-arcos, n = 30, minutes 3, sin mods, seed 40200 (pareado con t396 y
+    t394). Sin Java."""
+    d = load()
+    nf = ['norally', 'norally:fight']
+    ff = ['bow:gv', 'gv:noFriendlyCheck']
+    rl = {'role': 'archer', 'redSpec': {'role': 'archer'}}
+    rows = []
+    for m in (56, 64, 72):
+        rows += [(f't397-a-r32-gv{m}', 't217-cac-sync', dict({'tags': list(ff), 'blue': 32, 'red': m}, **rl)),
+                 (f't397-a-gv{m}-r32', 't169-gvg-espejo-8',
+                  dict({'tags': ['off:lowRetreat', 'melee:sync'] + nf + ff, 'blue': m, 'red': 32}, **rl))]
+    presets = _copies(d, tuple(rows), 't397-', 'F375', lambda sid: 't397-equivale-gvff-arcos', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    for sc in d['scenarios']:
+        if sc['id'].startswith('t397-'):
+            sc['minutes'] = 3
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -6921,7 +6944,8 @@ if __name__ == '__main__':
                    ('gen-equivalegv8b-392', gen_equivalegv8b_392),
                    ('gen-equivalegv8c-393', gen_equivalegv8c_393),
                    ('gen-equivalegv32-394', gen_equivalegv32_394), ('gen-topectl395', gen_topectl395),
-                   ('gen-equivalegv32b-396', gen_equivalegv32b_396)):
+                   ('gen-equivalegv32b-396', gen_equivalegv32b_396),
+                   ('gen-equivalegv32c-397', gen_equivalegv32c_397)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
