@@ -66,14 +66,14 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F302]] |  | cerrado | 2026-12-01 | Guardias contra guardias: ¿cuántos guardias vale la coordinación a 32? |
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
-| [[F343]] | O7 | lanzada | 2026-12-03 | Coordinación en mixto a 16 contra 20 vindicadores, 2.º lote: ¿paga juntando n = 60? |
+| [[F343]] | O7 | pendiente | 2026-12-03 | Coordinación en mixto a 16 contra 20 vindicadores, 2.º lote: ¿paga juntando n = 60? |
 | [[F354]] | O7 | lanzada | 2026-12-03 | Guardias contra guardias: M\* en mixto a 64 (¿la dilución del mixto se nota en guardias?) |
-| [[F355]] | O9 | lanzada | 2026-12-03 | Escala sin freno: ¿dónde está el tope honesto, 500 o 550 por bando? |
+| [[F355]] | O9 | pendiente | 2026-12-03 | Escala sin freno: ¿dónde está el tope honesto, 500 o 550 por bando? |
 | [[F358]] | O5 | lanzada | 2026-12-03 | Jefes: ¿ráfaga con arcos contra el Luxtructosaurus que se cura? |
-| [[F359]] | O7 | lanzada | 2026-12-03 | Guardias contra guardias: M\* cuerpo a cuerpo a 16 |
+| [[F359]] | O7 | pendiente | 2026-12-03 | Guardias contra guardias: M\* cuerpo a cuerpo a 16 |
 | [[F360]] |  | lanzada | 2026-12-03 | Armas: ¿el culatazo crudo estorba a distancia contra 16 Pax pistoleros? |
 | [[F361]] | O5 | lanzada | 2026-12-03 | Jefes: ¿`meleeSync` causa los cortes `stuck` junto al Ancient Remnant? |
-| [[F362]] | O7 | lanzada | 2026-12-03 | Guardias contra guardias: M\* con arcos a 16 |
+| [[F362]] | O7 | pendiente | 2026-12-03 | Guardias contra guardias: M\* con arcos a 16 |
 | [[F363]] | O9 | lanzada | 2026-12-04 | Escala: ¿el sesgo del freno de IA es la fase por bando? |
 
 ## Cerradas recientes (20 de 327; todas en las notas de objetivo)

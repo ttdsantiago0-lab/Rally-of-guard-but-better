@@ -1503,3 +1503,19 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   0,78 / 0,95 / 0,98 / 0,97 de los guardias. Con 4 se gana siempre en ≈ 65 s; más escudos no lo acortan.
 - Con 2 se pierde 1 de cada 6 (mueren los dos; el jefe queda al 3 %). Con 6 u 8 hay peleas cortadas tras ≈ 45 s sin
   golpes, con los guardias pegados al jefe (igual que con el Harbinger); causa sin diagnosticar. Lleva 4.
+
+## Rondas 381 y 384 (F359, F362): a escuadra de 16 la coordinación no vale un guardia (2026-12-04; `tools/torneo-data/t381/`, `t384/`)
+
+- 16 con Rally completo contra 17 / 18 / 19 / 20 con solo lo individual, los dos lados (n = 30 pareadas): cuerpo a
+  cuerpo pierde ya contra 17 (−33 pp, gana 10–20 %); arcos pierde contra 17 por poco (−10 pp, gana 33–37 %). Las dos
+  valen menos de 1,06×. La curva: cuerpo a cuerpo < 1,06× / 1,125× / 1,16× a 16 / 32 / 64; arcos < 1,06× / 1,17× /
+  1,17–1,19×. La ventaja de coordinar crece con el tamaño; a escuadra de jugador es pequeña. Solo sim.
+
+## Ronda 367 (F343): mixto a 16 contra 20 vindicadores, la capa de grupo no ahorra bajas (2026-12-04; `tools/torneo-data/t367/`)
+
+- Con F341 juntos (60 parejas): +0,43 vivos de 16 (z 1,4, ruido). Sí gana ≈ 0,7 s antes y gasta ≈ 30 flechas menos
+  (un tercio). Eficiencia sí, vidas no. Solo sim.
+
+## Ronda 377 (F355): tope de escala sin freno = 450 por bando (sin mods, sin jugador; `tools/torneo-data/t377/`)
+
+- 500 por bando: p99 66 ms, 20 % de ticks > 50, cumple 0/32; 550: p99 75, 0/31. 450 cumplía 19/20 (F334). Solo sim.
