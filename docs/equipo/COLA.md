@@ -74,7 +74,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F360]] |  | lanzada | 2026-12-03 | Armas: ¿el culatazo crudo estorba a distancia contra 16 Pax pistoleros? |
 | [[F361]] | O5 | lanzada | 2026-12-03 | Jefes: ¿`meleeSync` causa los cortes `stuck` junto al Ancient Remnant? |
 | [[F362]] | O7 | lanzada | 2026-12-03 | Guardias contra guardias: M\* con arcos a 16 |
-| [[F363]] | O9 | pendiente | 2026-12-04 | Escala: ¿el sesgo del freno de IA es la fase por bando? |
+| [[F363]] | O9 | lanzada | 2026-12-04 | Escala: ¿el sesgo del freno de IA es la fase por bando? |
 
 ## Cerradas recientes (20 de 327; todas en las notas de objetivo)
 
