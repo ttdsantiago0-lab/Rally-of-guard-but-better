@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (41)
+## Vivas (40)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -67,14 +67,12 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F373]] | O9 | lanzada | 2026-12-04 | Tope sin freno: ¿450 o 400? Las tres filas en un mismo lote |
-| [[F376]] |  | lanzada | 2026-12-04 | Regresión tras el Java de F371, F374 y F377 (sin Java propio, sin generador) |
 | [[F377]] | O4 | lanzada | 2026-12-04 | Caballería: el arquero montado sin flechas, ¿sirve si lleva espada de repuesto? |
 
-## Cerradas recientes (20 de 347; todas en las notas de objetivo)
+## Cerradas recientes (20 de 348; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F355]] | O9 | (en [[Turnos 2026-12-04]]) Veredictos nuevos (7, de los analistas A y B): |
 | [[F356]] | O5 | 4 BASTAN |
 | [[F357]] | O7 | (en [[Turnos 2026-12-03]]) Veredicto nuevo (1): |
 | [[F358]] | O5 | (en [[Turnos 2026-12-04]]) 450, [[F358]] NI CON 16, [[F360]] NO ESTORBA (vivos sin discriminación), [[F361]] NO ES. Ninguno mueve la cifra de un |
@@ -94,6 +92,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F372]] | O7 | ≥ 1,5× |
 | [[F374]] | O7 | ERA EL FRENO |
 | [[F375]] | O7 | > 2,25× |
+| [[F376]] |  | VERDE |
 
 ## Objetivos
 
