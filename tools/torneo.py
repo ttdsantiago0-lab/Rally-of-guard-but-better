@@ -6712,6 +6712,45 @@ def gen_culatazomid_387(seeds=30):
     presets = _copies(d, rows, 't387-', 'F365', lambda sid: 't387-culata-pmid', seeds)
     save(d); print(','.join(presets))
 
+def gen_luxsync388(seeds=30):
+    """F366 (O5): ¿fire:sync saca daño útil al Luxtructosaurus? Copia exacta de gen_luxarcos380 con solo blue = 16 y
+    tres brazos de etiqueta: def (fuego por defecto), sync (+ fire:sync), off (+ fire:off). Un preset t388-lux-sync,
+    n = 30, minutes 5, mods=bestiario, seed 39800 pareada. Sin Java."""
+    d = load()
+    lux = {'kind': 'alexscaves:luxtructosaurus'}
+    rows = tuple((f't388-lux-a16-{arm}', 't141-enderguardian-defecto',
+                  {'role': 'archer', 'blue': 16, 'minutes': 5, 'redSpec': lux, 'tags': ['melee:sync'] + extra})
+                 for arm, extra in (('def', []), ('sync', ['fire:sync']), ('off', ['fire:off'])))
+    presets = _copies(d, rows, 't388-', 'F366', lambda sid: 't388-lux-sync', seeds)
+    for p in presets.values():
+        p['minutes'] = 5
+    for sc in d['scenarios']:
+        if sc['id'].startswith('t388-'):
+            sc['tags'] = ['threat:alexscaves:luxtructosaurus' if t == 'threat:cataclysm:ender_guardian' else t
+                          for t in sc['tags']]
+    save(d); print(','.join(presets))
+
+def gen_equivale8_389(seeds=30):
+    """F367 (O7): espejo a 8. Copia exacta de gen_equivale16b_386 cambiando solo el completo a 8 y M = 7/8. Un preset
+    t389-equivale8 (8 filas), n = 30, minutes 3, sin mods, seed 39900 pareada. Sin Java."""
+    d = load()
+    base, nr = 't169-gvg-espejo-8', ['off:lowRetreat', 'melee:sync']
+    arc = {'role': 'archer', 'redSpec': {'role': 'archer'}}
+    ms = (7, 8)
+    rows = tuple((f't389-c8-s{m}', base, {'tags': nr + ['off:group:red'], 'blue': 8, 'red': m}) for m in ms)
+    rows += tuple((f't389-s{m}-c8', base, {'tags': nr + ['off:group'], 'blue': m, 'red': 8}) for m in ms)
+    rows += tuple((f't389-a-c8-s{m}', base, dict({'tags': nr + ['off:group:red'], 'blue': 8, 'red': m}, **arc))
+                  for m in ms)
+    rows += tuple((f't389-a-s{m}-c8', base, dict({'tags': nr + ['off:group'], 'blue': m, 'red': 8}, **arc))
+                  for m in ms)
+    presets = _copies(d, rows, 't389-', 'F367', lambda sid: 't389-equivale8', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    for sc in d['scenarios']:
+        if sc['id'].startswith('t389-'):
+            sc['minutes'] = 3
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -6747,7 +6786,8 @@ if __name__ == '__main__':
                    ('gen-equivale16-381', gen_equivale16_381), ('gen-buttrawp16-382', gen_buttrawp16_382),
                    ('gen-remnantsync383', gen_remnantsync383), ('gen-equivalearcos16-384', gen_equivalearcos16_384),
                    ('gen-topefase385', gen_topefase385),
-                   ('gen-equivale16b-386', gen_equivale16b_386), ('gen-culatazomid-387', gen_culatazomid_387)):
+                   ('gen-equivale16b-386', gen_equivale16b_386), ('gen-culatazomid-387', gen_culatazomid_387),
+                   ('gen-luxsync388', gen_luxsync388), ('gen-equivale8-389', gen_equivale8_389)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
