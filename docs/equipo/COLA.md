@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (40)
+## Vivas (38)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -66,15 +66,11 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F302]] |  | cerrado | 2026-12-01 | Guardias contra guardias: ¿cuántos guardias vale la coordinación a 32? |
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
-| [[F383]] | O2 | lanzada | 2026-12-05 | O2 duro con `quickRetarget` por defecto: ¿sube la aldea de 32 Pax? |
-| [[F384]] | O4 | lanzada | 2026-12-05 | Caballería mixta en el techo con `quickRetarget` por defecto: ¿sube 112 y 144 Pax? |
 
-## Cerradas recientes (20 de 355; todas en las notas de objetivo)
+## Cerradas recientes (20 de 357; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F363]] | O9 | NO ES LA FASE |
-| [[F364]] | O7 | (en [[Turnos 2026-12-04]]) 1. 2 veredictos leídos (F364 NEUTRO A 16, F365 NO ESTORBA); sin intentos ni issue. |
 | [[F365]] |  | NO ESTORBA |
 | [[F366]] | O5 | SYNC RESTA |
 | [[F367]] | O7 | (en [[Turnos 2026-12-04]]) Veredicto nuevo (1): |
@@ -93,6 +89,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F380]] | O7 | NO MIDE |
 | [[F381]] | O7 | CONFIRMA |
 | [[F382]] | O7 | POR DEFECTO |
+| [[F383]] | O2 | NEUTRO |
+| [[F384]] | O4 | (en [[Turnos 2026-12-05]]) estancados: O8, O2; no toca issue). Sin cambio de código ni MANUAL (nada confirmado). F384 (`t404-qr-cab`) sigue en curso. |
 
 ## Objetivos
 
