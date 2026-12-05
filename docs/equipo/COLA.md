@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (41)
+## Vivas (40)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -67,14 +67,12 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F385]] | O9 | lanzada | 2026-12-05 | ¿Cuesta tick `quickRetarget` por defecto en el tope de 400? |
-| [[F396]] | O7 | lanzada | 2026-12-05 | Arcos a 64, Rally completo contra solo individual: escalera M\* con los defectos de hoy |
 | [[F397]] | O9 | lanzada | 2026-12-05 | Tope sin freno con los defectos de hoy: ¿350 cumple? y ¿derivó la base de 400? |
 
-## Cerradas recientes (20 de 367; todas en las notas de objetivo)
+## Cerradas recientes (20 de 368; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F375]] | O7 | > 2,25× |
 | [[F376]] |  | VERDE |
 | [[F377]] | O4 | LA ESPADA SALVA |
 | [[F378]] | O1 | (en [[Turnos 2026-12-05]]) pie ([[F378]] NO), responsividad (3.ª variante de pelea larga reservada a Fable). |
@@ -94,6 +92,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F393]] | O7 | M\* ≈ 41 (≈ 1,28×) |
 | [[F394]] | O7 | M\* ≈ 31 (≈ 1,92×) |
 | [[F395]] | O7 | ≥ 3,25× (cota) |
+| [[F396]] | O7 | M\* ≈ 81 (≈ 1,27×) |
 
 ## Objetivos
 
