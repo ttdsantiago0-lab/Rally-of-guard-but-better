@@ -69,8 +69,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F385]] | O9 | lanzada | 2026-12-05 | ¿Cuesta tick `quickRetarget` por defecto en el tope de 400? |
 | [[F397]] | O9 | lanzada | 2026-12-05 | Tope sin freno con los defectos de hoy: ¿350 cumple? y ¿derivó la base de 400? |
 | [[F401]] | O7 | lanzada | 2026-12-05 | Mazmorras con rojo duro: ¿paga la capa de grupo en la cabaña con 24 vindicadores y los defectos de hoy? |
-| [[F402]] | O4 | pendiente | 2026-12-05 | Caballería seca contra 48 Pax: ¿la espada de repuesto sigue salvando? |
-| [[F403]] | O7 | pendiente | 2026-12-05 | Rally contra GV sin sesgos, mixto a 64: ¿sigue subiendo el multiplicador? |
+| [[F402]] | O4 | lanzada | 2026-12-05 | Caballería seca contra 48 Pax: ¿la espada de repuesto sigue salvando? |
+| [[F403]] | O7 | lanzada | 2026-12-05 | Rally contra GV sin sesgos, mixto a 64: ¿sigue subiendo el multiplicador? |
 
 ## Cerradas recientes (20 de 371; todas en las notas de objetivo)
 
