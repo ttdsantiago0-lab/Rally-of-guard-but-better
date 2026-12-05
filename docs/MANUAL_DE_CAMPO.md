@@ -1657,3 +1657,6 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   ganan a 36 individuales el 100 % (antes 78 %) y a 40 el 65 % (antes 10 %): `quickRetarget` sube Ē 7–11 pp y lleva
   M\* de ≈ 37,5 a ≥ 40 (≥ 1,25×). A 16 contra 16 la pelea dura 9 s sin golpes en i-frames y el cambio rápido de blanco
   casi no salta: sigue ≈ 1,0×.
+- **Arcos a 32, dónde cruza (F393, ronda 413, seed 42900; `tools/torneo-data/t413/`)**: contra 44 individuales el
+  completo pierde el 93 % (Ē −9,7) y contra 48 siempre (Ē −21,2). Con Ē(40) +3,4 el cruce queda en ≈ 41 → arcos de Rally
+  completo a 32 valen ≈ 1,28× (cada arquero rival de más resta ~3 pp).
