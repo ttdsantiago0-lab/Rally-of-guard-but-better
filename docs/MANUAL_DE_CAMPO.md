@@ -1663,6 +1663,10 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
 - **Arcos a 16 contra Guard Villagers (F394, ronda 414, seed 40200; `tools/torneo-data/t414/`)**: 16 arqueros de Rally
   ganan siempre a 24 arqueros de GV y el 90 % a 28; a 32 pierden el 75 % (Ē −4,2). Cruce ≈ 31 → ≈ 1,92× (≈ 1,8× a 8,
   más de 2,25× a 32). Rally dispara ~2× más flechas por arquero (17–20 frente a 8–9).
+- **Arcos a 32 contra Guard Villagers (F395, ronda 415, seed 40200; `tools/torneo-data/t415/`)**: con los defectos de
+  hoy 32 arqueros de Rally ganan siempre a 72, 88 y 104 arqueros de GV (Ē(104) +15,3 pp, 13 de 32 vivos) → **≥ 3,25×**
+  (cota; la recta cruzaría hacia 137). Frente a t397, `quickRetarget` suma +7,8 pp a 72. Parte de la ventaja es fuego
+  amigo de GV (14–21 % de sus bajas).
 
 ## Ronda 405 (F385): el cambio rápido de blanco cuesta tick a 400 v 400 (2026-12-05; `tools/torneo-data/t405/`; solo sim)
 
