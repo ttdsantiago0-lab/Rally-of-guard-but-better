@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-05T06:10:00Z",
+  "ultimo_turno": "2026-12-05T05:35:00Z",
   "dia": "2026-12-05",
   "turnos_hoy": {
     "orquestador": 4,
@@ -664,7 +664,7 @@
     "F379": "despachada 5-dic t1 con F380: t400-quick + t400-quick-o1, seed 40600",
     "F380": "despachada 5-dic t1 con F379: t401-parejas, seed 40700",
     "F381": "CONFIRMA (analista 5-dic)",
-    "F382": "ejecutor despachado 5-dic t4"
+    "F382": "ejecutor despachado 5-dic t4 (run 47484660328)"
   },
   "pendiente_fable": [
     "5-dic (Opus analista): F380 NO MIDE: pairShare del completo 53-54 % a 8 y 34-38 % a 16 (meta 60 %); pair:assign 13-33, pair:refused 6-21 (63 en v12). Leer MeleePairs: por que solo la mitad queda en pareja (voraz a <=6 bloques al contacto, impares al final, pairShare acumulado)",
