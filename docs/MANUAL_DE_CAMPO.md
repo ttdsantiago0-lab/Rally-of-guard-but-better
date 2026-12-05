@@ -1644,6 +1644,9 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
 - **Escalera del mixto a 16 con el defecto (F389, ronda 409, seed 42900; `tools/torneo-data/t409/`)**: Ē(16) +18,5,
   Ē(18) −4,6 (−2,7 EE), Ē(20) −7,6, Ē(22) −38,7; monótona pero en escalón. M\* ≈ 17,6 (≈ 1,10×): a 16 el completo
   gana casi siempre en espejo, pero dos individuales más ya lo superan. Vale menos que a 32 (1,25×).
+- **Escalera del mixto a 8 con el defecto (F399, ronda 419, seed 42900; `tools/torneo-data/t419/`)**: Ē(8) +19,0
+  (15,7 EE, gana 93–97 %), Ē(9) −17,0, Ē(10) −24,8; monótona. M\* ≈ 8,5 (≈ 1,07×, provisional: la fila 9 pasa la
+  prueba de vida en 77 %). A 8 la coordinación paga a igualdad, pero un guardia más la borra.
 - **Contra GV sin sesgos con el defecto (F388, ronda 408, seed 40200; `tools/torneo-data/t408/`)**: el mixto a 32
   contra 48 GV pasa de empate (Ē −0,6) a ganar 77 % (Ē +10,7; +11,4 pp a 4,7 EE); contra 56 ya pierde (Ē −19,5).
   M\* ≈ 51 → mixto contra GV ≈ 1,6× a 32 (antes ≈ 1,5×; contra Rally individual 1,25×).

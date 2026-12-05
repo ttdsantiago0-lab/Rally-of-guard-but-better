@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (42)
+## Vivas (41)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -69,13 +69,11 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F385]] | O9 | lanzada | 2026-12-05 | ¿Cuesta tick `quickRetarget` por defecto en el tope de 400? |
 | [[F397]] | O9 | lanzada | 2026-12-05 | Tope sin freno con los defectos de hoy: ¿350 cumple? y ¿derivó la base de 400? |
 | [[F398]] | O7 | lanzada | 2026-12-05 | Rally contra GV sin sesgos, arcos a 32: subir a M = 120/136/152 para medir el cruce |
-| [[F399]] | O7 | lanzada | 2026-12-05 | Mixto a 8, Rally completo contra solo individual: escalera M = 8/9/10 |
 
-## Cerradas recientes (20 de 368; todas en las notas de objetivo)
+## Cerradas recientes (20 de 369; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F376]] |  | VERDE |
 | [[F377]] | O4 | LA ESPADA SALVA |
 | [[F378]] | O1 | (en [[Turnos 2026-12-05]]) pie ([[F378]] NO), responsividad (3.ª variante de pelea larga reservada a Fable). |
 | [[F379]] | O7 | (en [[Turnos 2026-12-05]]) Veredicto nuevo (1). |
@@ -95,6 +93,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F394]] | O7 | M\* ≈ 31 (≈ 1,92×) |
 | [[F395]] | O7 | ≥ 3,25× (cota) |
 | [[F396]] | O7 | M\* ≈ 81 (≈ 1,27×) |
+| [[F399]] | O7 | PAGA A 8 en mixto: M\* ≈ 8,5 (≈ 1,07×) por cruce interpolado 8–9 |
 
 ## Objetivos
 
