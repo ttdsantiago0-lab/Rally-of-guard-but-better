@@ -66,8 +66,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F302]] |  | cerrado | 2026-12-01 | Guardias contra guardias: ¿cuántos guardias vale la coordinación a 32? |
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
-| [[F379]] | O7 | pendiente | 2026-12-05 | Dilución del mixto: el cambio de blanco por ventana cuesta medio ciclo de tiro (`fire:quickRetarget`) |
-| [[F380]] | O7 | pendiente | 2026-12-05 | La pieza de grupo para escuadras de 8–16: parejas cuerpo a cuerpo (`melee:pair`) |
+| [[F379]] | O7 | lanzada | 2026-12-05 | Dilución del mixto: el cambio de blanco por ventana cuesta medio ciclo de tiro (`fire:quickRetarget`) |
+| [[F380]] | O7 | lanzada | 2026-12-05 | La pieza de grupo para escuadras de 8–16: parejas cuerpo a cuerpo (`melee:pair`) |
 
 ## Cerradas recientes (20 de 351; todas en las notas de objetivo)
 
