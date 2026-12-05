@@ -1638,3 +1638,6 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   32 contra 36 +13,6 pp (7,6 EE), mixto 16 contra 16 +9,0 (4,2 EE); unión con F379 (n = 60): a 32 Ē −1,6 → +12,7
   (el completo gana ~90 %, vivos ×3–4), a 16 +10,0 → +18,0. Con los defectos de hoy el mixto a 32 vale más de 36
   solo individuales (≥ 1,125×; la escalera está por medir) y a 16 ya no es neutro.
+- **Escalera del mixto a 32 con el defecto (F387, ronda 407, seed 42900; `tools/torneo-data/t407/`)**: Ē(40) +2,2
+  (2,2 EE, empate), Ē(44) −10,6, Ē(48) −23,8; monótona. M\* = 40 (1,25×; cruce interpolado ≈ 40,7). 32 guardias
+  completos valen ~40 solo individuales.
