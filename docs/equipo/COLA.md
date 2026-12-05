@@ -66,7 +66,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F302]] |  | cerrado | 2026-12-01 | Guardias contra guardias: ¿cuántos guardias vale la coordinación a 32? |
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
-| [[F381]] | O7 | pendiente | 2026-12-05 | `fire:quickRetarget`: 2.º lote, escalera M\* del mixto 64 y regresión |
+| [[F381]] | O7 | lanzada | 2026-12-05 | `fire:quickRetarget`: 2.º lote, escalera M\* del mixto 64 y regresión |
 
 ## Cerradas recientes (20 de 353; todas en las notas de objetivo)
 
