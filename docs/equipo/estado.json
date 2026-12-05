@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-05T08:45:00Z",
+  "ultimo_turno": "2026-12-05T09:10:00Z",
   "dia": "2026-12-05",
   "turnos_hoy": {
     "orquestador": 13,
@@ -385,7 +385,8 @@
     "F391+F392 (5-dic t9, un ejecutor; Opus)",
     "F393+F394 (5-dic t10, un ejecutor; Opus)",
     "F395+F396+F397 (un solo turno de ejecutor, orquestador t11 5-dic)",
-    "F398+F399 (un solo turno de ejecutor, 5-dic t12)"
+    "F398+F399 (un solo turno de ejecutor, 5-dic t12)",
+    "F400+F401 (un solo turno de ejecutor, 5-dic t13 Opus; gen-qrmixto420 seed 44000, gen-dung421 seed 44200 mods mazmorra)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -683,7 +684,9 @@
     "F391": "CERRADA 5-dic: SUBE A 32 (M* >= 40), a 16 NO MIDE",
     "F392": "CERRADA 5-dic: M* ~25 (~1,55x) mixto a 16 contra GV",
     "F393": "despachada 5-dic t10 (t413-qr-arcos32, seed 42900)",
-    "F394": "despachada 5-dic t10 (t414-qr-gvarcos16, seed 40200)"
+    "F394": "despachada 5-dic t10 (t414-qr-gvarcos16, seed 40200)",
+    "F400": "despachada 5-dic t13: mixto a 8 2.o lote, t420-qr-mixto8b, seed 44000",
+    "F401": "despachada 5-dic t13: cabana con 24 vindicadores, t421-dung-v24, seed 44200"
   },
   "pendiente_fable": [
     "5-dic t11 (Opus): F385 CUESTA (quickRetarget +5,5 ms p99 a 400, +27 % flechas; tope sin freno hoy < 400). Decidir si quickRetarget se frena a escala (p. ej. solo bajo N guardias); F397 dira el tope hoy y si la base derivo por codigo",
