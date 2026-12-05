@@ -7024,6 +7024,23 @@ def gen_qrdefecto403(seeds=30):
         p['minutes'] = 3
     save(d); print(','.join(presets))
 
+def gen_qr404(seeds=30):
+    """F383 (O2) + F384 (O4): quickRetarget por defecto en la aldea de 32 Pax y en el techo de caballería. Copias
+    exactas (brazo defecto, sin etiqueta) y las mismas con off:quickRetarget (brazo -off). Preset t404-qr-aldea:
+    t324-e4a4 / t324-s4a4. Preset t404-qr-cab: t329-p112-cab / t329-p144-cab. n = 30, minutes 3, seed 42200
+    pareada, mods=bestiario. Sin Java."""
+    d = load()
+    rows, pre = [], {}
+    for name, base, preset in (('e4a4', 't324-e4a4', 't404-qr-aldea'), ('s4a4', 't324-s4a4', 't404-qr-aldea'),
+                               ('p112-cab', 't329-p112-cab', 't404-qr-cab'),
+                               ('p144-cab', 't329-p144-cab', 't404-qr-cab')):
+        for suf, ch in (('', {}), ('-off', {'tags': ['off:quickRetarget']})):
+            rows.append((f't404-{name}{suf}', base, ch)); pre[f't404-{name}{suf}'] = preset
+    presets = _copies(d, tuple(rows), 't404-', 'F383/F384', lambda sid: pre[sid], seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -7069,7 +7086,8 @@ if __name__ == '__main__':
                    ('gen-equivalegv32c-397', gen_equivalegv32c_397),
                    ('gen-cabseca398', gen_cabseca398), ('gen-pieseca399', gen_pieseca399),
                    ('gen-quick400', gen_quick400), ('gen-parejas401', gen_parejas401),
-                   ('gen-quick402', gen_quick402), ('gen-qrdefecto403', gen_qrdefecto403)):
+                   ('gen-quick402', gen_quick402), ('gen-qrdefecto403', gen_qrdefecto403),
+                   ('gen-qr404', gen_qr404)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
