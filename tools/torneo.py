@@ -7197,6 +7197,49 @@ def gen_qrgv412(seeds=30):
             sc['minutes'] = 3
     save(d); print(','.join(presets))
 
+def gen_qrarcos413(seeds=30):
+    """F393 (O7): arcos a 32 con quickRetarget por defecto, M = 44/48. Copia exacta de las filas a 32 del brazo defecto
+    de gen_qrarcos411 (base t169-gvg-espejo-8 + off:lowRetreat + melee:sync, role/redSpec.role = archer; c-s con
+    off:group:red, s-c con off:group; sin off:quickRetarget) -> t413-a32-c32-s{M} / t413-a32-s{M}-c32. 4 filas,
+    preset t413-qr-arcos32, n = 30, minutes 3, sin mods, seed 42900 pareada con t411. Sin Java."""
+    d = load()
+    base, nr = 't169-gvg-espejo-8', ['off:lowRetreat', 'melee:sync']
+    arc = {'role': 'archer', 'redSpec': {'role': 'archer'}}
+    rows = []
+    for m in (44, 48):
+        rows += [(f't413-a32-c32-s{m}', base, dict({'tags': nr + ['off:group:red'], 'blue': 32, 'red': m}, **arc)),
+                 (f't413-a32-s{m}-c32', base, dict({'tags': nr + ['off:group'], 'blue': m, 'red': 32}, **arc))]
+    presets = _copies(d, tuple(rows), 't413-', 'F393', lambda sid: 't413-qr-arcos32', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    for sc in d['scenarios']:
+        if sc['id'].startswith('t413-'):
+            sc['minutes'] = 3
+    save(d); print(','.join(presets))
+
+def gen_qrgv414(seeds=30):
+    """F394 (O7): Rally contra GV sin sesgos, arcos a 16 con los defectos de hoy. Copia exacta de las filas de arcos de
+    gen_equivalegv32c_397 (Rally azul t217-cac-sync; Rally rojo t169-gvg-espejo-8 + off:lowRetreat + melee:sync +
+    norally + norally:fight; bow:gv + gv:noFriendlyCheck en todas; role y redSpec.role = archer) con Rally = 16 y
+    GV = M = 24/28/32/36/40, solo defecto (t414-a-r16-gv{M} / t414-a-gv{M}-r16). 10 filas, preset t414-qr-gvarcos16,
+    n = 30, minutes 3, sin mods, seed 40200 pareada. Sin Java."""
+    d = load()
+    nf = ['norally', 'norally:fight']
+    ff = ['bow:gv', 'gv:noFriendlyCheck']
+    rl = {'role': 'archer', 'redSpec': {'role': 'archer'}}
+    rows = []
+    for m in (24, 28, 32, 36, 40):
+        rows += [(f't414-a-r16-gv{m}', 't217-cac-sync', dict({'tags': list(ff), 'blue': 16, 'red': m}, **rl)),
+                 (f't414-a-gv{m}-r16', 't169-gvg-espejo-8',
+                  dict({'tags': ['off:lowRetreat', 'melee:sync'] + nf + ff, 'blue': m, 'red': 16}, **rl))]
+    presets = _copies(d, tuple(rows), 't414-', 'F394', lambda sid: 't414-qr-gvarcos16', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    for sc in d['scenarios']:
+        if sc['id'].startswith('t414-'):
+            sc['minutes'] = 3
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -7247,7 +7290,8 @@ if __name__ == '__main__':
                    ('gen-qr406', gen_qr406), ('gen-qrescalera407', gen_qrescalera407),
                    ('gen-qrgv408', gen_qrgv408), ('gen-qrescalera409', gen_qrescalera409),
                    ('gen-qrgv410', gen_qrgv410), ('gen-qrarcos411', gen_qrarcos411),
-                   ('gen-qrgv412', gen_qrgv412)):
+                   ('gen-qrgv412', gen_qrgv412), ('gen-qrarcos413', gen_qrarcos413),
+                   ('gen-qrgv414', gen_qrgv414)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
