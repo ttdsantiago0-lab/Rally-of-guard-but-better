@@ -1641,6 +1641,9 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
 - **Escalera del mixto a 32 con el defecto (F387, ronda 407, seed 42900; `tools/torneo-data/t407/`)**: Ē(40) +2,2
   (2,2 EE, empate), Ē(44) −10,6, Ē(48) −23,8; monótona. M\* = 40 (1,25×; cruce interpolado ≈ 40,7). 32 guardias
   completos valen ~40 solo individuales.
+- **Escalera del mixto a 16 con el defecto (F389, ronda 409, seed 42900; `tools/torneo-data/t409/`)**: Ē(16) +18,5,
+  Ē(18) −4,6 (−2,7 EE), Ē(20) −7,6, Ē(22) −38,7; monótona pero en escalón. M\* ≈ 17,6 (≈ 1,10×): a 16 el completo
+  gana casi siempre en espejo, pero dos individuales más ya lo superan. Vale menos que a 32 (1,25×).
 - **Contra GV sin sesgos con el defecto (F388, ronda 408, seed 40200; `tools/torneo-data/t408/`)**: el mixto a 32
   contra 48 GV pasa de empate (Ē −0,6) a ganar 77 % (Ē +10,7; +11,4 pp a 4,7 EE); contra 56 ya pierde (Ē −19,5).
   M\* ≈ 51 → mixto contra GV ≈ 1,6× a 32 (antes ≈ 1,5×; contra Rally individual 1,25×).
