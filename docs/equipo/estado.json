@@ -3,7 +3,7 @@
   "ultimo_turno": "2026-12-05T05:35:00Z",
   "dia": "2026-12-05",
   "turnos_hoy": {
-    "orquestador": 4,
+    "orquestador": 5,
     "ejecutor": 3,
     "analista": 7
   },
@@ -764,7 +764,7 @@
     "5-dic (Opus analista): F379 ERA EL COSTE con efecto enorme (mixto 64 dE +30 pp, 20 EE; tambien arcos 64 +11 y m16 +7). Antes de defecto (regla 3): 2.o lote otra semilla + regresion, y nueva escalera M* del mixto 64 con la etiqueta (Ebar(70) ya +20). Revisar si cooldown 2 tras iframeRetarget es solo 'no perder el tiro' o ademas gana cadencia (tiros del completo suben +23 % pero siguen bajo el individual en base)"
   ],
   "ultimo_por_rol": {
-    "orquestador": "2026-12-05T05:34:39Z",
+    "orquestador": "2026-12-05T05:56:48Z",
     "ejecutor": "2026-12-05T05:36:15Z",
     "analista": "2026-12-05T05:46:22Z"
   },
