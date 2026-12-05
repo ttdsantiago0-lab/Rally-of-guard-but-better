@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (43)
+## Vivas (40)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -68,17 +68,11 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F385]] | O9 | lanzada | 2026-12-05 | ¿Cuesta tick `quickRetarget` por defecto en el tope de 400? |
 | [[F397]] | O9 | lanzada | 2026-12-05 | Tope sin freno con los defectos de hoy: ¿350 cumple? y ¿derivó la base de 400? |
-| [[F401]] | O7 | lanzada | 2026-12-05 | Mazmorras con rojo duro: ¿paga la capa de grupo en la cabaña con 24 vindicadores y los defectos de hoy? |
-| [[F402]] | O4 | lanzada | 2026-12-05 | Caballería seca contra 48 Pax: ¿la espada de repuesto sigue salvando? |
-| [[F403]] | O7 | lanzada | 2026-12-05 | Rally contra GV sin sesgos, mixto a 64: ¿sigue subiendo el multiplicador? |
 
-## Cerradas recientes (20 de 371; todas en las notas de objetivo)
+## Cerradas recientes (20 de 374; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F379]] | O7 | (en [[Turnos 2026-12-05]]) Veredicto nuevo (1). |
-| [[F380]] | O7 | NO MIDE |
-| [[F381]] | O7 | CONFIRMA |
 | [[F382]] | O7 | POR DEFECTO |
 | [[F383]] | O2 | NEUTRO |
 | [[F384]] | O4 | NEUTRO |
@@ -96,6 +90,9 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F398]] | O7 | ≥ 4,75× (cota) |
 | [[F399]] | O7 | PAGA A 8 en mixto: M\* ≈ 8,5 (≈ 1,07×) por cruce interpolado 8–9 |
 | [[F400]] | O7 | CONFIRMA M\* ≈ 8,5 (≈ 1,07×) |
+| [[F401]] | O7 | (en [[Turnos 2026-12-05]]) Veredictos nuevos: ninguno. |
+| [[F402]] | O4 | (en [[Turnos 2026-12-05]]) Veredictos nuevos: ninguno. |
+| [[F403]] | O7 | (en [[Turnos 2026-12-05]]) Veredictos nuevos: ninguno. |
 
 ## Objetivos
 
