@@ -1630,3 +1630,7 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   del ejecutor: clave de config).
 - Multiplicador del mixto a 64 con la etiqueta: M\* ≥ 74 (≈ 1,16–1,19×; antes ≈ 1,03×). La escalera no es monótona a
   82 (causa sin medir): el cruce a 76 es provisional.
+- **Por defecto desde F382 (ronda 403, seed 41800)**: clave `[combat] quickRetarget` = true (en el juego también;
+  `off:quickRetarget` lo apaga en la sim). Sin etiqueta rinde igual que con ella (Ē(66) +29,7 vs +29,3; 0,5 EE) y
+  apagado vuelve al empate (−2,4; diferencia 23,8 EE). Regresión sin rojas. Escalera con otra semilla: M\* ≥ 76
+  (≥ 1,19×), con la misma caída en 78 que en F381 (no monótona, causa sin medir).

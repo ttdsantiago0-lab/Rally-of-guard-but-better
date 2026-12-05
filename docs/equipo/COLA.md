@@ -90,7 +90,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F379]] | O7 | (en [[Turnos 2026-12-05]]) Veredicto nuevo (1). |
 | [[F380]] | O7 | NO MIDE |
 | [[F381]] | O7 | CONFIRMA |
-| [[F382]] | O7 | VERDE, falta (b) |
+| [[F382]] | O7 | POR DEFECTO |
 
 ## Objetivos
 
