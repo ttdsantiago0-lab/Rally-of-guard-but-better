@@ -7041,6 +7041,34 @@ def gen_qr404(seeds=30):
         p['minutes'] = 3
     save(d); print(','.join(presets))
 
+def gen_topeqr405(seeds=20):
+    """F385 (O9): ¿cuesta tick quickRetarget por defecto en el tope de 400? t405-400-def = copia exacta de t395-400-ctl
+    (base t131-tope-350, blue 400, maxSide:400, sin lod:ai) y t405-400-off = la misma con off:quickRetarget. Preset
+    t405-tope-qr, n = 20, sin mods, seed 42600 pareada. Sin Java."""
+    d = load()
+    t = ['maxSide:400']
+    rows = (('t405-400-def', 't131-tope-350', {'blue': 400, 'tags': t}),
+            ('t405-400-off', 't131-tope-350', {'blue': 400, 'tags': t + ['off:quickRetarget']}))
+    presets = _copies(d, rows, 't405-', 'F385', lambda sid: 't405-tope-qr', seeds)
+    save(d); print(','.join(presets))
+
+def gen_qr406(seeds=30):
+    """F386 (O7): 2.a semilla del mixto a 32 y a 16 con quickRetarget por defecto. Copias exactas de las familias
+    m32-c32-s36, m32-s36-c32, m16-c16-s16, m16-s16-c16 de gen_quick400 en dos brazos: t406-<fam> (sin etiqueta =
+    defecto) y t406-<fam>-off (off:quickRetarget). Preset t406-qr-mixto, n = 30, minutes 3, sin mods, seed 42900
+    pareada. Sin Java."""
+    d = load()
+    fams = (('m32-c32-s36', 't373-c32-s36', {}), ('m32-s36-c32', 't373-s36-c32', {}),
+            ('m16-c16-s16', 't373-c32-s36', {'blue': 16, 'red': 16}),
+            ('m16-s16-c16', 't373-s36-c32', {'blue': 16, 'red': 16}))
+    rows = []
+    for name, base, ch in fams:
+        rows += [(f't406-{name}', base, dict(ch)), (f't406-{name}-off', base, dict(ch, tags=['off:quickRetarget']))]
+    presets = _copies(d, tuple(rows), 't406-', 'F386', lambda sid: 't406-qr-mixto', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -7087,7 +7115,8 @@ if __name__ == '__main__':
                    ('gen-cabseca398', gen_cabseca398), ('gen-pieseca399', gen_pieseca399),
                    ('gen-quick400', gen_quick400), ('gen-parejas401', gen_parejas401),
                    ('gen-quick402', gen_quick402), ('gen-qrdefecto403', gen_qrdefecto403),
-                   ('gen-qr404', gen_qr404)):
+                   ('gen-qr404', gen_qr404), ('gen-topeqr405', gen_topeqr405),
+                   ('gen-qr406', gen_qr406)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
