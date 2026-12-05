@@ -8500,6 +8500,68 @@
    ],
    "seeds": 30,
    "minutes": 3
+  },
+  "t400-quick": {
+   "scenarios": [
+    "t400-m64-c64-s66",
+    "t400-m64-c64-s66-q",
+    "t400-m64-s66-c64",
+    "t400-m64-s66-c64-q",
+    "t400-m64-c64-s70",
+    "t400-m64-c64-s70-q",
+    "t400-m64-s70-c64",
+    "t400-m64-s70-c64-q",
+    "t400-m32-c32-s36",
+    "t400-m32-c32-s36-q",
+    "t400-m32-s36-c32",
+    "t400-m32-s36-c32-q",
+    "t400-a64-c64-s76",
+    "t400-a64-c64-s76-q",
+    "t400-a64-s76-c64",
+    "t400-a64-s76-c64-q",
+    "t400-m16-c16-s16",
+    "t400-m16-c16-s16-q",
+    "t400-m16-s16-c16",
+    "t400-m16-s16-c16-q"
+   ],
+   "seeds": 30,
+   "minutes": 3
+  },
+  "t400-quick-o1": {
+   "scenarios": [
+    "t400-o1-pax48",
+    "t400-o1-pax48-q"
+   ],
+   "seeds": 30,
+   "minutes": 3
+  },
+  "t401-parejas": {
+   "scenarios": [
+    "t401-c8-s8",
+    "t401-c8-s8-p",
+    "t401-s8-c8",
+    "t401-s8-c8-p",
+    "t401-c8-s9",
+    "t401-c8-s9-p",
+    "t401-s9-c8",
+    "t401-s9-c8-p",
+    "t401-c16-s16",
+    "t401-c16-s16-p",
+    "t401-s16-c16",
+    "t401-s16-c16-p",
+    "t401-c16-s17",
+    "t401-c16-s17-p",
+    "t401-s17-c16",
+    "t401-s17-c16-p",
+    "t401-c16-s18",
+    "t401-c16-s18-p",
+    "t401-s18-c16",
+    "t401-s18-c16-p",
+    "t401-v12",
+    "t401-v12-p"
+   ],
+   "seeds": 30,
+   "minutes": 3
   }
  },
  "checks": [
@@ -132400,6 +132462,1166 @@
     "fireMode": "NORMAL",
     "mounted": false
    }
+  },
+  {
+   "id": "t400-m64-c64-s66",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 66,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F379: copia de t376-c64-s66 (control)"
+  },
+  {
+   "id": "t400-m64-c64-s66-q",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red",
+    "fire:quickRetarget"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 66,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F379: copia de t376-c64-s66, tags = ['fire:quickRetarget']"
+  },
+  {
+   "id": "t400-m64-s66-c64",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 66,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 64,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F379: copia de t376-s66-c64 (control)"
+  },
+  {
+   "id": "t400-m64-s66-c64-q",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group",
+    "fire:quickRetarget"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 66,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 64,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F379: copia de t376-s66-c64, tags = ['fire:quickRetarget']"
+  },
+  {
+   "id": "t400-m64-c64-s70",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 70,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F379: copia de t376-c64-s70 (control)"
+  },
+  {
+   "id": "t400-m64-c64-s70-q",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red",
+    "fire:quickRetarget"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 70,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F379: copia de t376-c64-s70, tags = ['fire:quickRetarget']"
+  },
+  {
+   "id": "t400-m64-s70-c64",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 70,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 64,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F379: copia de t376-s70-c64 (control)"
+  },
+  {
+   "id": "t400-m64-s70-c64-q",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group",
+    "fire:quickRetarget"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 70,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 64,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F379: copia de t376-s70-c64, tags = ['fire:quickRetarget']"
+  },
+  {
+   "id": "t400-m32-c32-s36",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 32,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 36,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F379: copia de t373-c32-s36 (control)"
+  },
+  {
+   "id": "t400-m32-c32-s36-q",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red",
+    "fire:quickRetarget"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 32,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 36,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F379: copia de t373-c32-s36, tags = ['fire:quickRetarget']"
+  },
+  {
+   "id": "t400-m32-s36-c32",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 36,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 32,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F379: copia de t373-s36-c32 (control)"
+  },
+  {
+   "id": "t400-m32-s36-c32-q",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group",
+    "fire:quickRetarget"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 36,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 32,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F379: copia de t373-s36-c32, tags = ['fire:quickRetarget']"
+  },
+  {
+   "id": "t400-a64-c64-s76",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "count": 76,
+    "role": "archer"
+   },
+   "minutes": 3,
+   "note": "F379: copia de t379-c64-s76 (control)"
+  },
+  {
+   "id": "t400-a64-c64-s76-q",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red",
+    "fire:quickRetarget"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "count": 76,
+    "role": "archer"
+   },
+   "minutes": 3,
+   "note": "F379: copia de t379-c64-s76, tags = ['fire:quickRetarget']"
+  },
+  {
+   "id": "t400-a64-s76-c64",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 76,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "count": 64,
+    "role": "archer"
+   },
+   "minutes": 3,
+   "note": "F379: copia de t379-s76-c64 (control)"
+  },
+  {
+   "id": "t400-a64-s76-c64-q",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group",
+    "fire:quickRetarget"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 76,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "count": 64,
+    "role": "archer"
+   },
+   "minutes": 3,
+   "note": "F379: copia de t379-s76-c64, tags = ['fire:quickRetarget']"
+  },
+  {
+   "id": "t400-m16-c16-s16",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 16,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F379: copia de t373-c32-s36, blue = 16, red = 16"
+  },
+  {
+   "id": "t400-m16-c16-s16-q",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red",
+    "fire:quickRetarget"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 16,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F379: copia de t373-c32-s36, blue = 16, red = 16, tags = ['fire:quickRetarget']"
+  },
+  {
+   "id": "t400-m16-s16-c16",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 16,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F379: copia de t373-s36-c32, blue = 16, red = 16"
+  },
+  {
+   "id": "t400-m16-s16-c16-q",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group",
+    "fire:quickRetarget"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 16,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F379: copia de t373-s36-c32, blue = 16, red = 16, tags = ['fire:quickRetarget']"
+  },
+  {
+   "id": "t400-o1-pax48",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:pillager",
+    "comp:arco",
+    "food:pack",
+    "off:morale",
+    "lab:C",
+    "family:fuego",
+    "redHand:scguns:pax",
+    "measuredist",
+    "arena:160"
+   ],
+   "note": "F379: copia de t88-pax48 (control)",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 48,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t400-o1-pax48-q",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:pillager",
+    "comp:arco",
+    "food:pack",
+    "off:morale",
+    "lab:C",
+    "family:fuego",
+    "redHand:scguns:pax",
+    "measuredist",
+    "arena:160",
+    "fire:quickRetarget"
+   ],
+   "note": "F379: copia de t88-pax48, tags = ['fire:quickRetarget']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 48,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t401-c8-s8",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "count": 8
+   },
+   "minutes": 3,
+   "note": "F380: copia de t389-c8-s8 (control)"
+  },
+  {
+   "id": "t401-c8-s8-p",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red",
+    "melee:pair"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "count": 8
+   },
+   "minutes": 3,
+   "note": "F380: copia de t389-c8-s8, tags = ['melee:pair']"
+  },
+  {
+   "id": "t401-s8-c8",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "count": 8
+   },
+   "minutes": 3,
+   "note": "F380: copia de t389-s8-c8 (control)"
+  },
+  {
+   "id": "t401-s8-c8-p",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group",
+    "melee:pair"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "count": 8
+   },
+   "minutes": 3,
+   "note": "F380: copia de t389-s8-c8, tags = ['melee:pair']"
+  },
+  {
+   "id": "t401-c8-s9",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "count": 9
+   },
+   "minutes": 3,
+   "note": "F380: copia de t389-c8-s8, red = 9"
+  },
+  {
+   "id": "t401-c8-s9-p",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red",
+    "melee:pair"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "count": 9
+   },
+   "minutes": 3,
+   "note": "F380: copia de t389-c8-s8, red = 9, tags = ['melee:pair']"
+  },
+  {
+   "id": "t401-s9-c8",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 9,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "count": 8
+   },
+   "minutes": 3,
+   "note": "F380: copia de t389-s8-c8, blue = 9"
+  },
+  {
+   "id": "t401-s9-c8-p",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group",
+    "melee:pair"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 9,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "count": 8
+   },
+   "minutes": 3,
+   "note": "F380: copia de t389-s8-c8, blue = 9, tags = ['melee:pair']"
+  },
+  {
+   "id": "t401-c16-s16",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "count": 16
+   },
+   "minutes": 3,
+   "note": "F380: copia de t386-c16-s16 (control)"
+  },
+  {
+   "id": "t401-c16-s16-p",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red",
+    "melee:pair"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "count": 16
+   },
+   "minutes": 3,
+   "note": "F380: copia de t386-c16-s16, tags = ['melee:pair']"
+  },
+  {
+   "id": "t401-s16-c16",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "count": 16
+   },
+   "minutes": 3,
+   "note": "F380: copia de t386-s16-c16 (control)"
+  },
+  {
+   "id": "t401-s16-c16-p",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group",
+    "melee:pair"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "count": 16
+   },
+   "minutes": 3,
+   "note": "F380: copia de t386-s16-c16, tags = ['melee:pair']"
+  },
+  {
+   "id": "t401-c16-s17",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "count": 17
+   },
+   "minutes": 3,
+   "note": "F380: copia de t386-c16-s16, red = 17"
+  },
+  {
+   "id": "t401-c16-s17-p",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red",
+    "melee:pair"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "count": 17
+   },
+   "minutes": 3,
+   "note": "F380: copia de t386-c16-s16, red = 17, tags = ['melee:pair']"
+  },
+  {
+   "id": "t401-s17-c16",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 17,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "count": 16
+   },
+   "minutes": 3,
+   "note": "F380: copia de t386-s16-c16, blue = 17"
+  },
+  {
+   "id": "t401-s17-c16-p",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group",
+    "melee:pair"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 17,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "count": 16
+   },
+   "minutes": 3,
+   "note": "F380: copia de t386-s16-c16, blue = 17, tags = ['melee:pair']"
+  },
+  {
+   "id": "t401-c16-s18",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "count": 18
+   },
+   "minutes": 3,
+   "note": "F380: copia de t386-c16-s16, red = 18"
+  },
+  {
+   "id": "t401-c16-s18-p",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red",
+    "melee:pair"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "count": 18
+   },
+   "minutes": 3,
+   "note": "F380: copia de t386-c16-s16, red = 18, tags = ['melee:pair']"
+  },
+  {
+   "id": "t401-s18-c16",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 18,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "count": 16
+   },
+   "minutes": 3,
+   "note": "F380: copia de t386-s16-c16, blue = 18"
+  },
+  {
+   "id": "t401-s18-c16-p",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group",
+    "melee:pair"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 18,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "count": 16
+   },
+   "minutes": 3,
+   "note": "F380: copia de t386-s16-c16, blue = 18, tags = ['melee:pair']"
+  },
+  {
+   "id": "t401-v12",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "struct",
+    "guardians:minecraft:vindicator:12"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "minutes": 3,
+   "note": "F380: copia de t308-v12 (control)"
+  },
+  {
+   "id": "t401-v12-p",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "struct",
+    "guardians:minecraft:vindicator:12",
+    "melee:pair"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "minutes": 3,
+   "note": "F380: copia de t308-v12, tags = ['melee:pair']"
   }
  ]
 }

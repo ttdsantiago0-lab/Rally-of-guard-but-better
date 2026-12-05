@@ -67,6 +67,8 @@ public final class RangedFireGoal extends Goal {
 
     private final Guard guard;
     private int cooldown;
+    /** F379: the last {@link #fire} call switched target on an i-frame conflict instead of shooting. */
+    private boolean retargeted;
     private int repath;
     /** F189: game time of the last timedPlan() and its result (null too); only used while simPlanMemo is on. */
     private long memoTick = Long.MIN_VALUE;
@@ -183,10 +185,15 @@ public final class RangedFireGoal extends Goal {
         long tf = net.hfstack.rallyguard.debug.Perf.t0();
         try {
             int ruleTicks = net.hfstack.rallyguard.debug.sim.SimOracle.cadence ? 20 : RallyConfig.i(RallyConfig.RANGED_COOLDOWN_TICKS, 30);
+            retargeted = false;
             boolean fired = fire(p);
             if (fired) net.hfstack.rallyguard.debug.Perf.shot(); // F195: arrows per tick (measure only)
             cooldown = fired ? (int) Math.max(5, Math.round(ruleTicks
                     * MasteryEffects.cooldownFactor(guard, guard.getMainHandItem()))) : 10; // E3A A8: cadence/reload
+            if (!fired && retargeted && FireWindows.simQuickRetarget) { // F379 (sim only, tag fire:quickRetarget)
+                cooldown = 2;
+                net.hfstack.rallyguard.debug.SimProbe.count(guard, "act:quickRetarget");
+            }
         } finally {
             net.hfstack.rallyguard.debug.Perf.add(net.hfstack.rallyguard.debug.Perf.Sys.RG_FIRE, tf);
         }
@@ -314,6 +321,7 @@ public final class RangedFireGoal extends Goal {
                 LivingEntity alt = FireWindows.alternative(guard, target, p.dist() + 16.0D, now, speed);
                 if (alt != null) {
                     guard.setTarget(alt);
+                    retargeted = true; // F379: the caller may shorten the wait (fire:quickRetarget)
                     return noShot("iframeRetarget");
                 }
                 if (FireWindows.mode() == FireWindows.Mode.SYNC) return noShot("iframeHold");

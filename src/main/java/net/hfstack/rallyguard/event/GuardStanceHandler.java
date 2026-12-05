@@ -191,6 +191,10 @@ public final class GuardStanceHandler {
             return;
         }
         if (CommandTargeting.isIssuing()) return;         // 2. the commander's explicit order
+        if (net.hfstack.rallyguard.combat.MeleePairs.refuses(guard, newTarget)) { // F380 (sim only, melee:pair)
+            event.setCanceled(true);                      // pair discipline: stay on the pair target
+            return;
+        }
         if (net.hfstack.rallyguard.tactics.Tactics.isRetreating(guard) && newTarget != guard.getLastHurtByMob()) {
             event.setCanceled(true);                      // E2A: falling back (self-defence still allowed)
             return;

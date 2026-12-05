@@ -6929,6 +6929,50 @@ def gen_pieseca399(seeds=30):
     presets = _copies(d, tuple(rows), 't399-', 'F378', lambda sid: 't399-pie-seca', seeds)
     save(d); print(','.join(presets))
 
+def gen_quick400(seeds=30):
+    """F379 (O7, O1): ¿la dilución del mixto es el medio ciclo perdido al cambiar de blanco? Copias exactas + la
+    misma fila con fire:quickRetarget (tras un noShot iframeRetarget el arquero espera 2 ticks, no 10). Preset
+    t400-quick (sin mods, 20 filas): mixto 64 (t376-c64-s66/s66-c64/c64-s70/s70-c64), mixto 32 (t373-c32-s36/s36-c32),
+    arcos 64 (t379-c64-s76/s76-c64) y mixto 16 contra 16 (t373-c32-s36 / t373-s36-c32 con 16 por bando). Preset
+    t400-quick-o1 (mods=bestiario): t88-pax48 base y con la etiqueta. n = 30, seed 40600 pareada. Java solo-sim."""
+    d = load()
+    q = ['fire:quickRetarget']
+    fams = (('m64-c64-s66', 't376-c64-s66', {}), ('m64-s66-c64', 't376-s66-c64', {}),
+            ('m64-c64-s70', 't376-c64-s70', {}), ('m64-s70-c64', 't376-s70-c64', {}),
+            ('m32-c32-s36', 't373-c32-s36', {}), ('m32-s36-c32', 't373-s36-c32', {}),
+            ('a64-c64-s76', 't379-c64-s76', {}), ('a64-s76-c64', 't379-s76-c64', {}),
+            ('m16-c16-s16', 't373-c32-s36', {'blue': 16, 'red': 16}),
+            ('m16-s16-c16', 't373-s36-c32', {'blue': 16, 'red': 16}),
+            ('o1-pax48', 't88-pax48', {}))
+    rows = []
+    for name, base, ch in fams:
+        rows += [(f't400-{name}', base, dict(ch)), (f't400-{name}-q', base, dict(ch, tags=q))]
+    presets = _copies(d, tuple(rows), 't400-', 'F379',
+                      lambda sid: 't400-quick-o1' if sid.startswith('t400-o1-') else 't400-quick', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    save(d); print(','.join(presets))
+
+def gen_parejas401(seeds=30):
+    """F380 (O7): parejas cuerpo a cuerpo (melee:pair). Copias exactas + la misma fila con melee:pair. Preset
+    t401-parejas (sin mods, 22 filas): a 8 t389-c8-s8 / t389-s8-c8 y las mismas con el individual en 9; a 16
+    t386-c16-s16 / t386-s16-c16 y las mismas con el individual en 17 y 18; contra mobs t308-v12. n = 30, seed 40700
+    pareada. Java solo-sim."""
+    d = load()
+    fams = [('c8-s8', 't389-c8-s8', {}), ('s8-c8', 't389-s8-c8', {}),
+            ('c8-s9', 't389-c8-s8', {'red': 9}), ('s9-c8', 't389-s8-c8', {'blue': 9})]
+    fams += [('c16-s16', 't386-c16-s16', {}), ('s16-c16', 't386-s16-c16', {})]
+    for m in (17, 18):
+        fams += [(f'c16-s{m}', 't386-c16-s16', {'red': m}), (f's{m}-c16', 't386-s16-c16', {'blue': m})]
+    fams += [('v12', 't308-v12', {})]
+    rows = []
+    for name, base, ch in fams:
+        rows += [(f't401-{name}', base, dict(ch)), (f't401-{name}-p', base, dict(ch, tags=['melee:pair']))]
+    presets = _copies(d, tuple(rows), 't401-', 'F380', lambda sid: 't401-parejas', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -6972,7 +7016,8 @@ if __name__ == '__main__':
                    ('gen-equivalegv32-394', gen_equivalegv32_394), ('gen-topectl395', gen_topectl395),
                    ('gen-equivalegv32b-396', gen_equivalegv32b_396),
                    ('gen-equivalegv32c-397', gen_equivalegv32c_397),
-                   ('gen-cabseca398', gen_cabseca398), ('gen-pieseca399', gen_pieseca399)):
+                   ('gen-cabseca398', gen_cabseca398), ('gen-pieseca399', gen_pieseca399),
+                   ('gen-quick400', gen_quick400), ('gen-parejas401', gen_parejas401)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':

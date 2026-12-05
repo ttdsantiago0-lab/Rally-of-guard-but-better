@@ -43,11 +43,14 @@ public final class FireWindows {
     public static boolean simOffBlue = false, simOffRed = false;
     /** F199 (sim only, tag fire:stagger): RangedFireGoal.start spreads the first cooldown by entity id. Off by default. */
     public static boolean simStagger = false;
+    /** F379 (sim only, tag fire:quickRetarget): after an iframeRetarget no-shot the archer waits 2 ticks, not 10. */
+    public static boolean simQuickRetarget = false;
 
     public static void reset(Mode m) {
         simMode = m;
         simOffBlue = simOffRed = false;
         simStagger = false;
+        simQuickRetarget = false;
         LANDING.clear();
         MeleeWindows.resetSpread(); // F206
     }

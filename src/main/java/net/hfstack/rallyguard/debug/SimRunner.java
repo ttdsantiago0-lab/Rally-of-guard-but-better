@@ -311,6 +311,7 @@ public final class SimRunner {
         net.hfstack.rallyguard.debug.sim.SimOracle.tick(level, tick, guardsOf(0), UNITS.get(1)); // sonda de techo
         net.hfstack.rallyguard.debug.sim.AttractionProbe.tick(level, tick, guardsOf(0), UNITS.get(1)); // F1
         net.hfstack.rallyguard.debug.sim.SimCombatStats.tick(tick, guardsOf(0), UNITS.get(1));
+        net.hfstack.rallyguard.combat.MeleePairs.tick(tick, UNITS.get(0), UNITS.get(1)); // F380: melee:pair + pairShare
         if (tick % 20 == 0 && scenario.tags().contains("sidearm:sword")) { // F377: dry archers back in the fight on horseback
             for (Guard g : guardsOf(0)) {
                 if (!g.isAlive() || !(g.getMainHandItem().getItem() instanceof net.minecraft.world.item.SwordItem)) continue;
@@ -2097,6 +2098,7 @@ public final class SimRunner {
         net.hfstack.rallyguard.compat.ScorchedGunsCompat.simOwnGoal = false; // F338: never leaks into play
         net.hfstack.rallyguard.compat.ScorchedGunsCompat.simButtRaw = false; // F344: never leaks into play
         net.hfstack.rallyguard.combat.MeleeWindows.simSpread = false; // F206
+        net.hfstack.rallyguard.combat.MeleePairs.begin(false); // F380: never leaks into play
         net.hfstack.rallyguard.tactics.Tactics.simNoGroup = false; // F79: never leaks into play
         net.hfstack.rallyguard.tactics.Tactics.simNoGroupRed = false; // F85
         net.hfstack.rallyguard.tactics.Tactics.simFocusOpen = false; // F103
