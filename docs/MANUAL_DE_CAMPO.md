@@ -1653,3 +1653,7 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
 - **Contra GV a 16 con el defecto (F392, ronda 412, seed 40200; `tools/torneo-data/t412/`)**: 16 de Rally mixto
   contra 16/20 GV gana 98–100 %; contra 24 empata (57 %, Ē +6,3); contra 28 pierde 92 % (Ē −24,6). M\* ≈ 25 → mixto
   contra GV ≈ 1,55× a 16 (≈ 1,5× a 8, ≈ 1,6× a 32; contra Rally individual a 16 solo 1,10×).
+- **Arcos a 32 con el defecto (F391, ronda 411, seed 42900; `tools/torneo-data/t411/`)**: 32 arqueros de Rally completo
+  ganan a 36 individuales el 100 % (antes 78 %) y a 40 el 65 % (antes 10 %): `quickRetarget` sube Ē 7–11 pp y lleva
+  M\* de ≈ 37,5 a ≥ 40 (≥ 1,25×). A 16 contra 16 la pelea dura 9 s sin golpes en i-frames y el cambio rápido de blanco
+  casi no salta: sigue ≈ 1,0×.

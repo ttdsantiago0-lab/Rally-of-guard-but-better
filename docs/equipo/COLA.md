@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (40)
+## Vivas (39)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -67,13 +67,11 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F385]] | O9 | lanzada | 2026-12-05 | ¿Cuesta tick `quickRetarget` por defecto en el tope de 400? |
-| [[F391]] | O7 | lanzada | 2026-12-05 | Arcos a 16 y a 32 con `quickRetarget` por defecto: ¿sube la coordinación de los arqueros? |
 
-## Cerradas recientes (20 de 363; todas en las notas de objetivo)
+## Cerradas recientes (20 de 364; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F371]] | O7 | VALE ≥ 1,5× SIN SESGO |
 | [[F372]] | O7 | ≥ 1,5× |
 | [[F373]] | O9 | (en [[Turnos 2026-12-04]]) Veredicto nuevo (1): |
 | [[F374]] | O7 | ERA EL FRENO |
@@ -92,6 +90,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F388]] | O7 | SUBE |
 | [[F389]] | O7 | M\* ≈ 17,6 (≈ 1,10×) por cruce interpolado 16–18 |
 | [[F390]] | O7 | IGUAL |
+| [[F391]] | O7 | SUBE A 32 |
 | [[F392]] | O7 | M\* ≈ 25 (≈ 1,55×) |
 
 ## Objetivos
