@@ -1660,3 +1660,6 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
 - **Arcos a 32, dónde cruza (F393, ronda 413, seed 42900; `tools/torneo-data/t413/`)**: contra 44 individuales el
   completo pierde el 93 % (Ē −9,7) y contra 48 siempre (Ē −21,2). Con Ē(40) +3,4 el cruce queda en ≈ 41 → arcos de Rally
   completo a 32 valen ≈ 1,28× (cada arquero rival de más resta ~3 pp).
+- **Arcos a 16 contra Guard Villagers (F394, ronda 414, seed 40200; `tools/torneo-data/t414/`)**: 16 arqueros de Rally
+  ganan siempre a 24 arqueros de GV y el 90 % a 28; a 32 pierden el 75 % (Ē −4,2). Cruce ≈ 31 → ≈ 1,92× (≈ 1,8× a 8,
+  más de 2,25× a 32). Rally dispara ~2× más flechas por arquero (17–20 frente a 8–9).
