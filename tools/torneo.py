@@ -7346,6 +7346,38 @@ def gen_dung421(seeds=30):
                 (('ac-v24', ['placeTpl:alexscaves:underground_cabin_3', 'guardians:minecraft:vindicator:24']),
                  ('nada-v24', ['struct', 'guardians:minecraft:vindicator:24'])), seeds, 'F401')
 
+def gen_cabseca422(seeds=30):
+    """F402 (O4): como gen_cabseca398 pero contra 48 Pax (base t79-p48-cab-escudos: 4 escudos + 4 arcos montados,
+    arena 160): lleno (control) · seco (+ ammo:2) · espada (+ ammo:2, sidearm:sword). Preset t422-cab-seca48, n = 30,
+    mods=bestiario, seed 45200. Sin Java (etiquetas de F377)."""
+    d = load()
+    rows = (('t422-p48-lleno', 't79-p48-cab-escudos', {}),
+            ('t422-p48-seco', 't79-p48-cab-escudos', {'tags': ['ammo:2']}),
+            ('t422-p48-espada', 't79-p48-cab-escudos', {'tags': ['ammo:2', 'sidearm:sword']}))
+    presets = _copies(d, rows, 't422-', 'F402', lambda sid: 't422-cab-seca48', seeds)
+    save(d); print(','.join(presets))
+
+def gen_qrgv423(seeds=30):
+    """F403 (O7): copia exacta de las filas de gen_qrgv412 con Rally = 64 y GV = M = 96/104/112/120, solo defecto
+    (t423-r64-gv{M} / t423-gv{M}-r64). 8 filas, preset t423-qr-gv64, n = 30, minutes 3, sin mods, seed 40200
+    pareada. Sin Java."""
+    d = load()
+    nf = ['norally', 'norally:fight']
+    ff = ['bow:gv', 'gv:noFriendlyCheck']
+    rl = {'role': 'mixed', 'redSpec': {'role': 'mixed'}}
+    rows = []
+    for m in (96, 104, 112, 120):
+        rows += [(f't423-r64-gv{m}', 't217-cac-sync', dict({'tags': list(ff), 'blue': 64, 'red': m}, **rl)),
+                 (f't423-gv{m}-r64', 't169-gvg-espejo-8',
+                  dict({'tags': ['off:lowRetreat', 'melee:sync'] + nf + ff, 'blue': m, 'red': 64}, **rl))]
+    presets = _copies(d, tuple(rows), 't423-', 'F403', lambda sid: 't423-qr-gv64', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    for sc in d['scenarios']:
+        if sc['id'].startswith('t423-'):
+            sc['minutes'] = 3
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -7400,7 +7432,8 @@ if __name__ == '__main__':
                    ('gen-qrgv414', gen_qrgv414), ('gen-qrgv415', gen_qrgv415),
                    ('gen-qrarcos416', gen_qrarcos416), ('gen-tope417', gen_tope417),
                    ('gen-qrgv418', gen_qrgv418), ('gen-qrmixto419', gen_qrmixto419),
-                   ('gen-qrmixto420', gen_qrmixto420), ('gen-dung421', gen_dung421)):
+                   ('gen-qrmixto420', gen_qrmixto420), ('gen-dung421', gen_dung421),
+                   ('gen-cabseca422', gen_cabseca422), ('gen-qrgv423', gen_qrgv423)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
