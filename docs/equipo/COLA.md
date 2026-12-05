@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (38)
+## Vivas (40)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -66,6 +66,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F302]] |  | cerrado | 2026-12-01 | Guardias contra guardias: ¿cuántos guardias vale la coordinación a 32? |
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
+| [[F379]] | O7 | pendiente | 2026-12-05 | Dilución del mixto: el cambio de blanco por ventana cuesta medio ciclo de tiro (`fire:quickRetarget`) |
+| [[F380]] | O7 | pendiente | 2026-12-05 | La pieza de grupo para escuadras de 8–16: parejas cuerpo a cuerpo (`melee:pair`) |
 
 ## Cerradas recientes (20 de 351; todas en las notas de objetivo)
 
@@ -106,6 +108,6 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 
 ## Bitácora
 
-[[Turnos 2026-11-28]] · [[Turnos 2026-11-29]] · [[Turnos 2026-11-30]] · [[Turnos 2026-12-01]] · [[Turnos 2026-12-02]] · [[Turnos 2026-12-03]] · [[Turnos 2026-12-04]] (las anteriores en `docs/equipo/turnos/`)
+[[Turnos 2026-11-29]] · [[Turnos 2026-11-30]] · [[Turnos 2026-12-01]] · [[Turnos 2026-12-02]] · [[Turnos 2026-12-03]] · [[Turnos 2026-12-04]] · [[Turnos 2026-12-05]] (las anteriores en `docs/equipo/turnos/`)
 
 <!-- fin del índice: lo que se escriba debajo de esta línea se migra a notas con tools/cola_grafo.py -->
