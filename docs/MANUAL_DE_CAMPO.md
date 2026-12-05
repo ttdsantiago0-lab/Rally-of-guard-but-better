@@ -1650,3 +1650,6 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
 - **Contra GV a 8 con el defecto (F390, ronda 410, seed 40200; `tools/torneo-data/t410/`)**: 8 de Rally mixto contra
   12 GV pasa de 43 a 62 % de victorias con `quickRetarget` (Ē −2,0 → +7,4), pero a 1,6 EE no se separa del ruido; contra
   14 pierde 90 %. Sigue ≈ 1,5× (a 32 ≈ 1,6×): a 8 el cambio rápido de blanco no se nota con n = 30.
+- **Contra GV a 16 con el defecto (F392, ronda 412, seed 40200; `tools/torneo-data/t412/`)**: 16 de Rally mixto
+  contra 16/20 GV gana 98–100 %; contra 24 empata (57 %, Ē +6,3); contra 28 pierde 92 % (Ē −24,6). M\* ≈ 25 → mixto
+  contra GV ≈ 1,55× a 16 (≈ 1,5× a 8, ≈ 1,6× a 32; contra Rally individual a 16 solo 1,10×).
