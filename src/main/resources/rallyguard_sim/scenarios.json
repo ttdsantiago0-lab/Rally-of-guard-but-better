@@ -8562,6 +8562,100 @@
    ],
    "seeds": 30,
    "minutes": 3
+  },
+  "t402-quick": {
+   "scenarios": [
+    "t402-m64-c64-s66",
+    "t402-m64-c64-s66-q",
+    "t402-m64-s66-c64",
+    "t402-m64-s66-c64-q",
+    "t402-m64-c64-s70",
+    "t402-m64-c64-s70-q",
+    "t402-m64-s70-c64",
+    "t402-m64-s70-c64-q",
+    "t402-m32-c32-s36",
+    "t402-m32-c32-s36-q",
+    "t402-m32-s36-c32",
+    "t402-m32-s36-c32-q",
+    "t402-a64-c64-s76",
+    "t402-a64-c64-s76-q",
+    "t402-a64-s76-c64",
+    "t402-a64-s76-c64-q"
+   ],
+   "seeds": 30,
+   "minutes": 3
+  },
+  "t402-escalera": {
+   "scenarios": [
+    "t402-m64-c64-s74-q",
+    "t402-m64-s74-c64-q",
+    "t402-m64-c64-s78-q",
+    "t402-m64-s78-c64-q",
+    "t402-m64-c64-s82-q",
+    "t402-m64-s82-c64-q"
+   ],
+   "seeds": 30,
+   "minutes": 3
+  },
+  "t402-reg-cuerpo": {
+   "scenarios": [
+    "t402-q-t5-final-zombie-mele-base",
+    "t402-q-t5-final-zombie-escudo-base",
+    "t402-q-t5-final-zombie-arco-base",
+    "t402-q-t5-final-zombie-linea-base",
+    "t402-q-t5-final-zombie-cab-base",
+    "t402-q-t5-final-skeleton-mele-base",
+    "t402-q-t5-final-skeleton-escudo-base",
+    "t402-q-t5-final-skeleton-arco-base",
+    "t402-q-t5-final-skeleton-linea-base",
+    "t402-q-t5-final-skeleton-cab-base",
+    "t402-q-t5-final-creeper-mele-base",
+    "t402-q-t5-final-creeper-escudo-base",
+    "t402-q-t5-final-creeper-arco-base",
+    "t402-q-t5-final-creeper-linea-base",
+    "t402-q-t5-final-creeper-cab-base",
+    "t402-q-t11-skeleton-cab-base",
+    "t402-q-t11-creeper-cab-base"
+   ],
+   "seeds": 8,
+   "minutes": 12
+  },
+  "t402-reg-olas": {
+   "scenarios": [
+    "t402-q-t8-waves-mixta-linea-comida-base",
+    "t402-q-t8-waves-mixta-arco-comida-base",
+    "t402-q-t8-waves-mixta-escudo-comida-base",
+    "t402-q-t16-moral-linea-nueva",
+    "t402-q-t16-moral-r0-nueva"
+   ],
+   "seeds": 8,
+   "minutes": 12
+  },
+  "t402-reg-escolta": {
+   "scenarios": [
+    "t402-q-t17-escolta-zombis-linea-defender",
+    "t402-q-t17-escolta-esqueletos-linea-defender",
+    "t402-q-t17-escolta-mezcla-linea-defender",
+    "t402-q-t17-escolta-esqueletos-escudo-defender",
+    "t402-q-t19-testudo-esqueletos-escudo-testudocarga",
+    "t402-q-t19-testudo-mezcla-escudo-testudocarga",
+    "t402-q-t20-amenaza-blaze-escudo-base-r6",
+    "t402-q-t20-amenaza-blaze-escudo-base-r10"
+   ],
+   "seeds": 8,
+   "minutes": 12
+  },
+  "t402-reg-vanilla": {
+   "scenarios": [
+    "t402-q-t25-vanilla-hordas-husk-base-r40",
+    "t402-q-t25-vanilla-raros-wither_skeleton-base-r12",
+    "t402-q-t25-vanilla-tiradores-drowned-base-r24",
+    "t402-q-t25-vanilla-raros-vindicator-base-r6",
+    "t402-q-t25-vanilla-hordas-spider-base-r24",
+    "t402-q-t25-vanilla-tiradores-stray-base-r32"
+   ],
+   "seeds": 8,
+   "minutes": 12
   }
  },
  "checks": [
@@ -133622,6 +133716,1734 @@
    },
    "minutes": 3,
    "note": "F380: copia de t308-v12, tags = ['melee:pair']"
+  },
+  {
+   "id": "t402-m64-c64-s66",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 66,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F381: copia de t376-c64-s66 (control)"
+  },
+  {
+   "id": "t402-m64-c64-s66-q",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red",
+    "fire:quickRetarget"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 66,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F381: copia de t376-c64-s66, tags = ['fire:quickRetarget']"
+  },
+  {
+   "id": "t402-m64-s66-c64",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 66,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 64,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F381: copia de t376-s66-c64 (control)"
+  },
+  {
+   "id": "t402-m64-s66-c64-q",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group",
+    "fire:quickRetarget"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 66,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 64,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F381: copia de t376-s66-c64, tags = ['fire:quickRetarget']"
+  },
+  {
+   "id": "t402-m64-c64-s70",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 70,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F381: copia de t376-c64-s70 (control)"
+  },
+  {
+   "id": "t402-m64-c64-s70-q",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red",
+    "fire:quickRetarget"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 70,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F381: copia de t376-c64-s70, tags = ['fire:quickRetarget']"
+  },
+  {
+   "id": "t402-m64-s70-c64",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 70,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 64,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F381: copia de t376-s70-c64 (control)"
+  },
+  {
+   "id": "t402-m64-s70-c64-q",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group",
+    "fire:quickRetarget"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 70,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 64,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F381: copia de t376-s70-c64, tags = ['fire:quickRetarget']"
+  },
+  {
+   "id": "t402-m32-c32-s36",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 32,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 36,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F381: copia de t373-c32-s36 (control)"
+  },
+  {
+   "id": "t402-m32-c32-s36-q",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red",
+    "fire:quickRetarget"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 32,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 36,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F381: copia de t373-c32-s36, tags = ['fire:quickRetarget']"
+  },
+  {
+   "id": "t402-m32-s36-c32",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 36,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 32,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F381: copia de t373-s36-c32 (control)"
+  },
+  {
+   "id": "t402-m32-s36-c32-q",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group",
+    "fire:quickRetarget"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 36,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 32,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F381: copia de t373-s36-c32, tags = ['fire:quickRetarget']"
+  },
+  {
+   "id": "t402-a64-c64-s76",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "count": 76,
+    "role": "archer"
+   },
+   "minutes": 3,
+   "note": "F381: copia de t379-c64-s76 (control)"
+  },
+  {
+   "id": "t402-a64-c64-s76-q",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red",
+    "fire:quickRetarget"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "count": 76,
+    "role": "archer"
+   },
+   "minutes": 3,
+   "note": "F381: copia de t379-c64-s76, tags = ['fire:quickRetarget']"
+  },
+  {
+   "id": "t402-a64-s76-c64",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 76,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "count": 64,
+    "role": "archer"
+   },
+   "minutes": 3,
+   "note": "F381: copia de t379-s76-c64 (control)"
+  },
+  {
+   "id": "t402-a64-s76-c64-q",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group",
+    "fire:quickRetarget"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 76,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "count": 64,
+    "role": "archer"
+   },
+   "minutes": 3,
+   "note": "F381: copia de t379-s76-c64, tags = ['fire:quickRetarget']"
+  },
+  {
+   "id": "t402-m64-c64-s74-q",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red",
+    "fire:quickRetarget"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 74,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F381: copia de t376-c64-s70, red = 74, tags = ['fire:quickRetarget']"
+  },
+  {
+   "id": "t402-m64-s74-c64-q",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group",
+    "fire:quickRetarget"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 74,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 64,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F381: copia de t376-s70-c64, blue = 74, tags = ['fire:quickRetarget']"
+  },
+  {
+   "id": "t402-m64-c64-s78-q",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red",
+    "fire:quickRetarget"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 78,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F381: copia de t376-c64-s70, red = 78, tags = ['fire:quickRetarget']"
+  },
+  {
+   "id": "t402-m64-s78-c64-q",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group",
+    "fire:quickRetarget"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 78,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 64,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F381: copia de t376-s70-c64, blue = 78, tags = ['fire:quickRetarget']"
+  },
+  {
+   "id": "t402-m64-c64-s82-q",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red",
+    "fire:quickRetarget"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 82,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F381: copia de t376-c64-s70, red = 82, tags = ['fire:quickRetarget']"
+  },
+  {
+   "id": "t402-m64-s82-c64-q",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group",
+    "fire:quickRetarget"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 82,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 64,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F381: copia de t376-s70-c64, blue = 82, tags = ['fire:quickRetarget']"
+  },
+  {
+   "id": "t402-q-t5-final-zombie-mele-base",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:zombie",
+    "comp:mele",
+    "resp:base",
+    "fire:quickRetarget"
+   ],
+   "note": "F381: copia de t5-final-zombie-mele-base, tags = ['fire:quickRetarget']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 24,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t402-q-t5-final-zombie-escudo-base",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:zombie",
+    "comp:escudo",
+    "resp:base",
+    "fire:quickRetarget"
+   ],
+   "note": "F381: copia de t5-final-zombie-escudo-base, tags = ['fire:quickRetarget']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "shield",
+    "rank": 1
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 30,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t402-q-t5-final-zombie-arco-base",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:zombie",
+    "comp:arco",
+    "resp:base",
+    "fire:quickRetarget"
+   ],
+   "note": "F381: copia de t5-final-zombie-arco-base, tags = ['fire:quickRetarget']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 13,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t402-q-t5-final-zombie-linea-base",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:zombie",
+    "comp:linea",
+    "resp:base",
+    "fire:quickRetarget"
+   ],
+   "note": "F381: copia de t5-final-zombie-linea-base, tags = ['fire:quickRetarget']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 21,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t402-q-t5-final-zombie-cab-base",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:zombie",
+    "comp:cab",
+    "resp:base",
+    "fire:quickRetarget"
+   ],
+   "note": "F381: copia de t5-final-zombie-cab-base, tags = ['fire:quickRetarget']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:melee@m=4,archer@m=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 12,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t402-q-t5-final-skeleton-mele-base",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:skeleton",
+    "comp:mele",
+    "resp:base",
+    "fire:quickRetarget"
+   ],
+   "note": "F381: copia de t5-final-skeleton-mele-base, tags = ['fire:quickRetarget']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "kind": "skeleton",
+    "count": 28,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t402-q-t5-final-skeleton-escudo-base",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:skeleton",
+    "comp:escudo",
+    "resp:base",
+    "fire:quickRetarget"
+   ],
+   "note": "F381: copia de t5-final-skeleton-escudo-base, tags = ['fire:quickRetarget']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "shield",
+    "rank": 1
+   },
+   "red": {
+    "kind": "skeleton",
+    "count": 28,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t402-q-t5-final-skeleton-arco-base",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:skeleton",
+    "comp:arco",
+    "resp:base",
+    "fire:quickRetarget"
+   ],
+   "note": "F381: copia de t5-final-skeleton-arco-base, tags = ['fire:quickRetarget']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "kind": "skeleton",
+    "count": 46,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t402-q-t5-final-skeleton-linea-base",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:skeleton",
+    "comp:linea",
+    "resp:base",
+    "fire:quickRetarget"
+   ],
+   "note": "F381: copia de t5-final-skeleton-linea-base, tags = ['fire:quickRetarget']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "skeleton",
+    "count": 34,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t402-q-t5-final-skeleton-cab-base",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:skeleton",
+    "comp:cab",
+    "resp:base",
+    "fire:quickRetarget"
+   ],
+   "note": "F381: copia de t5-final-skeleton-cab-base, tags = ['fire:quickRetarget']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:melee@m=4,archer@m=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "skeleton",
+    "count": 40,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t402-q-t5-final-creeper-mele-base",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:creeper",
+    "comp:mele",
+    "resp:base",
+    "fire:quickRetarget"
+   ],
+   "note": "F381: copia de t5-final-creeper-mele-base, tags = ['fire:quickRetarget']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "kind": "creeper",
+    "count": 24,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t402-q-t5-final-creeper-escudo-base",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:creeper",
+    "comp:escudo",
+    "resp:base",
+    "fire:quickRetarget"
+   ],
+   "note": "F381: copia de t5-final-creeper-escudo-base, tags = ['fire:quickRetarget']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "shield",
+    "rank": 1
+   },
+   "red": {
+    "kind": "creeper",
+    "count": 24,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t402-q-t5-final-creeper-arco-base",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:creeper",
+    "comp:arco",
+    "resp:base",
+    "fire:quickRetarget"
+   ],
+   "note": "F381: copia de t5-final-creeper-arco-base, tags = ['fire:quickRetarget']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "kind": "creeper",
+    "count": 24,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t402-q-t5-final-creeper-linea-base",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:creeper",
+    "comp:linea",
+    "resp:base",
+    "fire:quickRetarget"
+   ],
+   "note": "F381: copia de t5-final-creeper-linea-base, tags = ['fire:quickRetarget']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "creeper",
+    "count": 24,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t402-q-t5-final-creeper-cab-base",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:creeper",
+    "comp:cab",
+    "resp:base",
+    "fire:quickRetarget"
+   ],
+   "note": "F381: copia de t5-final-creeper-cab-base, tags = ['fire:quickRetarget']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:melee@m=4,archer@m=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "creeper",
+    "count": 24,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t402-q-t11-skeleton-cab-base",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:skeleton",
+    "comp:cab",
+    "resp:base",
+    "fire:quickRetarget"
+   ],
+   "note": "F381: copia de t11-skeleton-cab-base, tags = ['fire:quickRetarget']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:melee@m=4,archer@m=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "skeleton",
+    "count": 40,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t402-q-t11-creeper-cab-base",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:creeper",
+    "comp:cab",
+    "resp:base",
+    "fire:quickRetarget"
+   ],
+   "note": "F381: copia de t11-creeper-cab-base, tags = ['fire:quickRetarget']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:melee@m=4,archer@m=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "creeper",
+    "count": 24,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t402-q-t8-waves-mixta-linea-comida-base",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 12,
+   "tags": [
+    "torneo",
+    "threat:zombie",
+    "comp:linea",
+    "waves:10",
+    "wavePause:20",
+    "waves",
+    "waveKinds:zombie,skeleton,creeper",
+    "food:pack",
+    "resp:base",
+    "fire:quickRetarget"
+   ],
+   "note": "F381: copia de t8-waves-mixta-linea-comida-base, tags = ['fire:quickRetarget']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 10,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t402-q-t8-waves-mixta-arco-comida-base",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 12,
+   "tags": [
+    "torneo",
+    "threat:zombie",
+    "comp:arco",
+    "waves:10",
+    "wavePause:20",
+    "waves",
+    "waveKinds:zombie,skeleton,creeper",
+    "food:pack",
+    "resp:base",
+    "fire:quickRetarget"
+   ],
+   "note": "F381: copia de t8-waves-mixta-arco-comida-base, tags = ['fire:quickRetarget']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 10,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t402-q-t8-waves-mixta-escudo-comida-base",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 12,
+   "tags": [
+    "torneo",
+    "threat:zombie",
+    "comp:escudo",
+    "waves:10",
+    "wavePause:20",
+    "waves",
+    "waveKinds:zombie,skeleton,creeper",
+    "food:pack",
+    "resp:base",
+    "fire:quickRetarget"
+   ],
+   "note": "F381: copia de t8-waves-mixta-escudo-comida-base, tags = ['fire:quickRetarget']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "shield",
+    "rank": 1
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 10,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t402-q-t16-moral-linea-nueva",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 12,
+   "tags": [
+    "torneo",
+    "threat:zombie",
+    "comp:linea",
+    "waves:10",
+    "wavePause:20",
+    "waves",
+    "waveKinds:zombie,skeleton,creeper",
+    "food:pack",
+    "resp:nueva",
+    "fire:quickRetarget"
+   ],
+   "note": "F381: copia de t16-moral-linea-nueva, tags = ['fire:quickRetarget']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 22,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t402-q-t16-moral-r0-nueva",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 12,
+   "tags": [
+    "torneo",
+    "threat:zombie",
+    "comp:linea",
+    "waves:10",
+    "wavePause:20",
+    "waves",
+    "waveKinds:zombie,skeleton,creeper",
+    "food:pack",
+    "resp:nueva",
+    "fire:quickRetarget"
+   ],
+   "note": "F381: copia de t16-moral-r0-nueva, tags = ['fire:quickRetarget']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 0
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 22,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t402-q-t17-escolta-zombis-linea-defender",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 4,
+   "tags": [
+    "torneo",
+    "threat:zombie",
+    "comp:linea",
+    "resp:base",
+    "escort:defend",
+    "waves:3",
+    "wavePause:3",
+    "food:pack",
+    "fire:quickRetarget"
+   ],
+   "note": "F381: copia de t17-escolta-zombis-linea-defender, tags = ['fire:quickRetarget']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 16,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t402-q-t17-escolta-esqueletos-linea-defender",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 4,
+   "tags": [
+    "torneo",
+    "threat:skeleton",
+    "comp:linea",
+    "resp:base",
+    "escort:defend",
+    "waves:3",
+    "wavePause:3",
+    "food:pack",
+    "fire:quickRetarget"
+   ],
+   "note": "F381: copia de t17-escolta-esqueletos-linea-defender, tags = ['fire:quickRetarget']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "skeleton",
+    "count": 10,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t402-q-t17-escolta-mezcla-linea-defender",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 4,
+   "tags": [
+    "torneo",
+    "threat:zombie",
+    "comp:linea",
+    "resp:base",
+    "escort:defend",
+    "waves:3",
+    "wavePause:3",
+    "food:pack",
+    "waveKinds:zombie,skeleton,creeper",
+    "fire:quickRetarget"
+   ],
+   "note": "F381: copia de t17-escolta-mezcla-linea-defender, tags = ['fire:quickRetarget']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 12,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t402-q-t17-escolta-esqueletos-escudo-defender",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 4,
+   "tags": [
+    "torneo",
+    "threat:skeleton",
+    "comp:escudo",
+    "resp:base",
+    "escort:defend",
+    "waves:3",
+    "wavePause:3",
+    "food:pack",
+    "fire:quickRetarget"
+   ],
+   "note": "F381: copia de t17-escolta-esqueletos-escudo-defender, tags = ['fire:quickRetarget']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "shield",
+    "rank": 1
+   },
+   "red": {
+    "kind": "skeleton",
+    "count": 10,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t402-q-t19-testudo-esqueletos-escudo-testudocarga",
+   "terrain": "flat",
+   "distance": 44,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:skeleton",
+    "comp:escudo",
+    "resp:base",
+    "march:TESTUDO",
+    "marchCharge:6",
+    "fire:quickRetarget"
+   ],
+   "note": "F381: copia de t19-testudo-esqueletos-escudo-testudocarga, tags = ['fire:quickRetarget']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "shield",
+    "rank": 1
+   },
+   "red": {
+    "kind": "skeleton",
+    "count": 40,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t402-q-t19-testudo-mezcla-escudo-testudocarga",
+   "terrain": "flat",
+   "distance": 44,
+   "position": "front",
+   "minutes": 6,
+   "tags": [
+    "torneo",
+    "threat:zombie",
+    "comp:escudo",
+    "resp:base",
+    "march:TESTUDO",
+    "marchCharge:6",
+    "waves:3",
+    "wavePause:10",
+    "food:pack",
+    "waveKinds:zombie,skeleton,creeper",
+    "fire:quickRetarget"
+   ],
+   "note": "F381: copia de t19-testudo-mezcla-escudo-testudocarga, tags = ['fire:quickRetarget']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "shield",
+    "rank": 1
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 20,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t402-q-t20-amenaza-blaze-escudo-base-r6",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:blaze",
+    "comp:escudo",
+    "resp:base",
+    "fire:quickRetarget"
+   ],
+   "note": "F381: copia de t20-amenaza-blaze-escudo-base-r6, tags = ['fire:quickRetarget']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "shield",
+    "rank": 1
+   },
+   "red": {
+    "kind": "blaze",
+    "count": 6,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t402-q-t20-amenaza-blaze-escudo-base-r10",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:blaze",
+    "comp:escudo",
+    "resp:base",
+    "fire:quickRetarget"
+   ],
+   "note": "F381: copia de t20-amenaza-blaze-escudo-base-r10, tags = ['fire:quickRetarget']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "shield",
+    "rank": 1
+   },
+   "red": {
+    "kind": "blaze",
+    "count": 10,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t402-q-t25-vanilla-hordas-husk-base-r40",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:minecraft:husk",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "family:hordas",
+    "fire:quickRetarget"
+   ],
+   "note": "F381: copia de t25-vanilla-hordas-husk-base-r40, tags = ['fire:quickRetarget']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:husk",
+    "count": 40,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t402-q-t25-vanilla-raros-wither_skeleton-base-r12",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:minecraft:wither_skeleton",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "family:raros",
+    "fire:quickRetarget"
+   ],
+   "note": "F381: copia de t25-vanilla-raros-wither_skeleton-base-r12, tags = ['fire:quickRetarget']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:wither_skeleton",
+    "count": 12,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t402-q-t25-vanilla-tiradores-drowned-base-r24",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:minecraft:drowned",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "family:tiradores",
+    "fire:quickRetarget"
+   ],
+   "note": "F381: copia de t25-vanilla-tiradores-drowned-base-r24, tags = ['fire:quickRetarget']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:drowned",
+    "count": 24,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t402-q-t25-vanilla-raros-vindicator-base-r6",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:minecraft:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "family:raros",
+    "fire:quickRetarget"
+   ],
+   "note": "F381: copia de t25-vanilla-raros-vindicator-base-r6, tags = ['fire:quickRetarget']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:vindicator",
+    "count": 6,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t402-q-t25-vanilla-hordas-spider-base-r24",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:minecraft:spider",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "family:hordas",
+    "fire:quickRetarget"
+   ],
+   "note": "F381: copia de t25-vanilla-hordas-spider-base-r24, tags = ['fire:quickRetarget']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:spider",
+    "count": 24,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t402-q-t25-vanilla-tiradores-stray-base-r32",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:minecraft:stray",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "family:tiradores",
+    "fire:quickRetarget"
+   ],
+   "note": "F381: copia de t25-vanilla-tiradores-stray-base-r32, tags = ['fire:quickRetarget']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:stray",
+    "count": 32,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
   }
  ]
 }

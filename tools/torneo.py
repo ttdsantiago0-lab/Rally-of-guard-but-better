@@ -6973,6 +6973,38 @@ def gen_parejas401(seeds=30):
         p['minutes'] = 3
     save(d); print(','.join(presets))
 
+def gen_quick402(seeds=30):
+    """F381 (O7): 2.º lote de fire:quickRetarget (F379), seed 41200 pareada. Preset t402-quick (sin mods, 16 filas):
+    réplica de gen_quick400 sin m16 ni o1, base y -q. Preset t402-escalera (6 filas, solo con la etiqueta): copias de
+    t376-c64-s70 / t376-s70-c64 con el individual en 74, 78 y 82. Presets t402-reg-* : por cada preset de
+    tools/regresion.py copias t402-q-<id> con solo fire:quickRetarget añadida, semillas regresion.SEEDS, minutes 12
+    (`python3 tools/regresion.py check t402-reg- t402-q-`). Sin Java."""
+    d = load()
+    q = ['fire:quickRetarget']
+    fams = (('m64-c64-s66', 't376-c64-s66'), ('m64-s66-c64', 't376-s66-c64'),
+            ('m64-c64-s70', 't376-c64-s70'), ('m64-s70-c64', 't376-s70-c64'),
+            ('m32-c32-s36', 't373-c32-s36'), ('m32-s36-c32', 't373-s36-c32'),
+            ('a64-c64-s76', 't379-c64-s76'), ('a64-s76-c64', 't379-s76-c64'))
+    rows, pre = [], {}
+    for name, base in fams:
+        for sid, ch in ((f't402-{name}', {}), (f't402-{name}-q', {'tags': q})):
+            rows.append((sid, base, ch)); pre[sid] = 't402-quick'
+    for m in (74, 78, 82):
+        for sid, base, ch in ((f't402-m64-c64-s{m}-q', 't376-c64-s70', {'red': m, 'tags': q}),
+                              (f't402-m64-s{m}-c64-q', 't376-s70-c64', {'blue': m, 'tags': q})):
+            rows.append((sid, base, ch)); pre[sid] = 't402-escalera'
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import regresion
+    for name, group in regresion.SUITE.items():
+        for sid, _ in group:
+            rows.append((f't402-q-{sid}', sid, {'tags': q})); pre[f't402-q-{sid}'] = 't402-' + name
+    presets = _copies(d, tuple(rows), 't402-', 'F381', lambda sid: pre[sid], seeds)
+    for k in ('t402-quick', 't402-escalera'):
+        presets[k]['minutes'] = 3
+    for name in regresion.SUITE:
+        presets['t402-' + name].update(seeds=regresion.SEEDS, minutes=12)
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -7017,7 +7049,8 @@ if __name__ == '__main__':
                    ('gen-equivalegv32b-396', gen_equivalegv32b_396),
                    ('gen-equivalegv32c-397', gen_equivalegv32c_397),
                    ('gen-cabseca398', gen_cabseca398), ('gen-pieseca399', gen_pieseca399),
-                   ('gen-quick400', gen_quick400), ('gen-parejas401', gen_parejas401)):
+                   ('gen-quick400', gen_quick400), ('gen-parejas401', gen_parejas401),
+                   ('gen-quick402', gen_quick402)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
