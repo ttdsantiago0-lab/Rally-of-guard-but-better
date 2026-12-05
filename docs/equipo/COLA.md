@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (39)
+## Vivas (41)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -67,6 +67,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F385]] | O9 | lanzada | 2026-12-05 | ¿Cuesta tick `quickRetarget` por defecto en el tope de 400? |
+| [[F391]] | O7 | pendiente | 2026-12-05 | Arcos a 16 y a 32 con `quickRetarget` por defecto: ¿sube la coordinación de los arqueros? |
+| [[F392]] | O7 | pendiente | 2026-12-05 | Rally contra GV sin sesgos, mixto a 16 con `quickRetarget` por defecto: ¿cuántos GV vale? |
 
 ## Cerradas recientes (20 de 362; todas en las notas de objetivo)
 
@@ -80,7 +82,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F375]] | O7 | > 2,25× |
 | [[F376]] |  | VERDE |
 | [[F377]] | O4 | LA ESPADA SALVA |
-| [[F378]] | O1 | (en [[Turnos 2026-12-04]]) 1. 1 veredicto leído (F378 NO: a pie la espada no salva); sin intentos ni issue. |
+| [[F378]] | O1 | (en [[Turnos 2026-12-05]]) pie ([[F378]] NO), responsividad (3.ª variante de pelea larga reservada a Fable). |
 | [[F379]] | O7 | (en [[Turnos 2026-12-05]]) Veredicto nuevo (1). |
 | [[F380]] | O7 | NO MIDE |
 | [[F381]] | O7 | CONFIRMA |
