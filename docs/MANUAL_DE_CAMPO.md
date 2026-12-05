@@ -1619,3 +1619,14 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   > 50 ms): 400 → 23/28 (p99 48,7, al borde), 450 → 0/28 (57,6), 500 → 0/27 (66,4).
 - **Tope sin freno = 400 por bando** con el commit de hoy. La fila 500 repite el lote de F355 casi exacto, así que
   dos lotes del mismo runner sí se comparan; el 450 que cumplió en F334 no se repite.
+
+## Rondas 400 y 402 (F379, F381): el arquero que cambia de blanco no espera el ciclo entero (2026-12-05; `tools/torneo-data/t400/`, `t402/`; solo sim)
+
+- Con `fire:quickRetarget` (tras no disparar porque el blanco está en invulnerabilidad y cambiar de blanco, el arquero
+  espera 2 ticks, no 10) el mixto coordinado a 64 pasa de empatar a ganar siempre: Ē contra 66 −2 → +30 pp, dos
+  semillas (40600, 41200), n = 60, +31,1 pp a 31,7 EE; también a 32 (+14,6) y arcos a 64 (+10,6). Tiros por arquero
+  +25 %. Contra Pax (O1) es inerte (el rebote es raro).
+- **Confirmado** en dos semillas y sin rojas en la regresión con la etiqueta: listo para ir por defecto (pendiente
+  del ejecutor: clave de config).
+- Multiplicador del mixto a 64 con la etiqueta: M\* ≥ 74 (≈ 1,16–1,19×; antes ≈ 1,03×). La escalera no es monótona a
+  82 (causa sin medir): el cruce a 76 es provisional.
