@@ -8891,6 +8891,26 @@
    ],
    "seeds": 30,
    "minutes": 3
+  },
+  "t420-qr-mixto8b": {
+   "scenarios": [
+    "t420-c8-s8",
+    "t420-s8-c8",
+    "t420-c8-s9",
+    "t420-s9-c8"
+   ],
+   "seeds": 30,
+   "minutes": 3
+  },
+  "t421-dung-v24": {
+   "scenarios": [
+    "t421-dung-ac-v24",
+    "t421-dung-ac-v24-solo",
+    "t421-dung-nada-v24",
+    "t421-dung-nada-v24-solo"
+   ],
+   "seeds": 30,
+   "minutes": 3
   }
  },
  "checks": [
@@ -139029,6 +139049,208 @@
    },
    "minutes": 3,
    "note": "F399: copia de t373-s36-c32, blue = 10, red = 8"
+  },
+  {
+   "id": "t420-c8-s8",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 8,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F400: copia de t373-c32-s36, blue = 8, red = 8"
+  },
+  {
+   "id": "t420-s8-c8",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 8,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F400: copia de t373-s36-c32, blue = 8, red = 8"
+  },
+  {
+   "id": "t420-c8-s9",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 9,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F400: copia de t373-c32-s36, blue = 8, red = 9"
+  },
+  {
+   "id": "t420-s9-c8",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 9,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 8,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F400: copia de t373-s36-c32, blue = 9, red = 8"
+  },
+  {
+   "id": "t421-dung-ac-v24",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "placeTpl:alexscaves:underground_cabin_3",
+    "guardians:minecraft:vindicator:24"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "minutes": 3,
+   "note": "F401: mazmorra/llano con/sin capa de grupo (placeTpl:alexscaves:underground_cabin_3, guardians:minecraft:vindicator:24)"
+  },
+  {
+   "id": "t421-dung-ac-v24-solo",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "placeTpl:alexscaves:underground_cabin_3",
+    "guardians:minecraft:vindicator:24",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "minutes": 3,
+   "note": "F401: mazmorra/llano con/sin capa de grupo (placeTpl:alexscaves:underground_cabin_3, guardians:minecraft:vindicator:24, off:group)"
+  },
+  {
+   "id": "t421-dung-nada-v24",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "struct",
+    "guardians:minecraft:vindicator:24"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "minutes": 3,
+   "note": "F401: mazmorra/llano con/sin capa de grupo (struct, guardians:minecraft:vindicator:24)"
+  },
+  {
+   "id": "t421-dung-nada-v24-solo",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "struct",
+    "guardians:minecraft:vindicator:24",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "minutes": 3,
+   "note": "F401: mazmorra/llano con/sin capa de grupo (struct, guardians:minecraft:vindicator:24, off:group)"
   }
  ]
 }

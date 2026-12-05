@@ -7325,6 +7325,27 @@ def gen_qrmixto419(seeds=30):
         p['minutes'] = 3
     save(d); print(','.join(presets))
 
+def gen_qrmixto420(seeds=30):
+    """F400 (O7): mixto a 8, 2.a semilla de F399. Copia exacta de gen_qrmixto419 con M = 8 y 9 solamente ->
+    t420-c8-s{M} / t420-s{M}-c8, 4 filas, preset t420-qr-mixto8b, n = 30, minutes 3, sin mods, seed 44000. Sin Java."""
+    d = load()
+    rows = []
+    for m in (8, 9):
+        rows += [(f't420-c8-s{m}', 't373-c32-s36', {'blue': 8, 'red': m}),
+                 (f't420-s{m}-c8', 't373-s36-c32', {'blue': m, 'red': 8})]
+    presets = _copies(d, tuple(rows), 't420-', 'F400', lambda sid: 't420-qr-mixto8b', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    save(d); print(','.join(presets))
+
+def gen_dung421(seeds=30):
+    """F401 (O7): copia de gen_dung328 cambiando solo guardians:minecraft:vindicator:16 -> :24 (cabaña ac-v24 y
+    llano nada-v24, con y sin capa de grupo). Un preset t421-dung-v24, n = 30, seed 44200 pareada, mods
+    iceandfire,uranus,jupiter,alexscaves,citadel. Sin Java."""
+    _dung_grupo(421, 'dung', 't421-dung-v24',
+                (('ac-v24', ['placeTpl:alexscaves:underground_cabin_3', 'guardians:minecraft:vindicator:24']),
+                 ('nada-v24', ['struct', 'guardians:minecraft:vindicator:24'])), seeds, 'F401')
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -7378,7 +7399,8 @@ if __name__ == '__main__':
                    ('gen-qrgv412', gen_qrgv412), ('gen-qrarcos413', gen_qrarcos413),
                    ('gen-qrgv414', gen_qrgv414), ('gen-qrgv415', gen_qrgv415),
                    ('gen-qrarcos416', gen_qrarcos416), ('gen-tope417', gen_tope417),
-                   ('gen-qrgv418', gen_qrgv418), ('gen-qrmixto419', gen_qrmixto419)):
+                   ('gen-qrgv418', gen_qrgv418), ('gen-qrmixto419', gen_qrmixto419),
+                   ('gen-qrmixto420', gen_qrmixto420), ('gen-dung421', gen_dung421)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
