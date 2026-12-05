@@ -67,8 +67,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F385]] | O9 | lanzada | 2026-12-05 | ¿Cuesta tick `quickRetarget` por defecto en el tope de 400? |
-| [[F387]] | O7 | pendiente | 2026-12-05 | Escalera M\* del mixto a 32 con `quickRetarget` por defecto |
-| [[F388]] | O7 | pendiente | 2026-12-05 | Rally contra GV sin sesgos, mixto a 32 con `quickRetarget` por defecto: ¿sube del 1,5×? |
+| [[F387]] | O7 | lanzada | 2026-12-05 | Escalera M\* del mixto a 32 con `quickRetarget` por defecto |
+| [[F388]] | O7 | lanzada | 2026-12-05 | Rally contra GV sin sesgos, mixto a 32 con `quickRetarget` por defecto: ¿sube del 1,5×? |
 
 ## Cerradas recientes (20 de 358; todas en las notas de objetivo)
 
