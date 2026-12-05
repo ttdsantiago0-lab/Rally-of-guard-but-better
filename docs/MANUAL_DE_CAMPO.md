@@ -1670,6 +1670,10 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   hoy 32 arqueros de Rally ganan siempre a 72, 88 y 104 arqueros de GV (Ē(104) +15,3 pp, 13 de 32 vivos) → **≥ 3,25×**
   (cota; la recta cruzaría hacia 137). Frente a t397, `quickRetarget` suma +7,8 pp a 72. Parte de la ventaja es fuego
   amigo de GV (14–21 % de sus bajas).
+- **Arcos a 32 contra GV, la escalera alta (F398, ronda 418, seed 40200; `tools/torneo-data/t418/`)**: Ē(120) +9,5,
+  Ē(136) +4,0, Ē(152) +0,3 ± 0,5 (empate en vida); Rally gana 98 / 67 / 38 %. Por la regla dicha antes **≥ 4,75×** (cota),
+  pero en la práctica el empate en vida está en M ≈ 152 (≈ 4,75×) y en victorias hacia 145 (≈ 4,5×). La caída se aplana
+  (−5,8 / −5,5 / −3,7 pp por 16 GV) mientras el fuego amigo de GV sube a 26 / 32 / 35 % de sus bajas: dato de GV.
 - **Arcos a 64, dónde cruza (F396, ronda 416, seed 41200; `tools/torneo-data/t416/`)**: con los defectos de hoy 64
   arqueros de Rally completo ganan el 85 % a 76 individuales (Ē +9,9), empatan a 80 (Ē +2,0) y pierden el 90 % a 84
   (Ē −5,6). Cruce ≈ 81 → **≈ 1,27×**, igual que a 32 (≈ 1,28×). La fila 88 sale rara en una sola orientación (el completo
