@@ -1,0 +1,11 @@
+{
+  "batch": "20261205-062500-t405-tope-qr",
+  "preset": "t405-tope-qr",
+  "tickrate": "sprint",
+  "runs": 82,
+  "scenarios": {},
+  "findings": [
+    "SIN ENFRENTAMIENTO: t405-400-def - 40 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)",
+    "SIN ENFRENTAMIENTO: t405-400-off - 40 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)"
+  ]
+}
