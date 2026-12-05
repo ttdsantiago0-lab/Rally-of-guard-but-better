@@ -68,8 +68,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F385]] | O9 | lanzada | 2026-12-05 | ¿Cuesta tick `quickRetarget` por defecto en el tope de 400? |
 | [[F397]] | O9 | lanzada | 2026-12-05 | Tope sin freno con los defectos de hoy: ¿350 cumple? y ¿derivó la base de 400? |
-| [[F400]] | O7 | pendiente | 2026-12-05 | Mixto a 8, 2.ª semilla: ¿se confirma "paga desde 8" (M\* ≈ 8,5)? |
-| [[F401]] | O7 | pendiente | 2026-12-05 | Mazmorras con rojo duro: ¿paga la capa de grupo en la cabaña con 24 vindicadores y los defectos de hoy? |
+| [[F400]] | O7 | lanzada | 2026-12-05 | Mixto a 8, 2.ª semilla: ¿se confirma "paga desde 8" (M\* ≈ 8,5)? |
+| [[F401]] | O7 | lanzada | 2026-12-05 | Mazmorras con rojo duro: ¿paga la capa de grupo en la cabaña con 24 vindicadores y los defectos de hoy? |
 
 ## Cerradas recientes (20 de 370; todas en las notas de objetivo)
 
