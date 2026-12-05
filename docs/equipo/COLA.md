@@ -90,7 +90,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F381]] | O7 | CONFIRMA |
 | [[F382]] | O7 | POR DEFECTO |
 | [[F383]] | O2 | NEUTRO |
-| [[F384]] | O4 | (en [[Turnos 2026-12-05]]) estancados: O8, O2; no toca issue). Sin cambio de código ni MANUAL (nada confirmado). F384 (`t404-qr-cab`) sigue en curso. |
+| [[F384]] | O4 | NEUTRO |
 | [[F386]] | O7 | CONFIRMA |
 
 ## Objetivos
