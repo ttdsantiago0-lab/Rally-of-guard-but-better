@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-05T08:00:00Z",
+  "ultimo_turno": "2026-12-05T08:30:00Z",
   "dia": "2026-12-05",
   "turnos_hoy": {
     "orquestador": 11,
@@ -383,7 +383,8 @@
     "F387+F388 (un solo turno de ejecutor, 5-dic t7)",
     "F389+F390 (un solo turno de ejecutor, 5-dic t8 Opus)",
     "F391+F392 (5-dic t9, un ejecutor; Opus)",
-    "F393+F394 (5-dic t10, un ejecutor; Opus)"
+    "F393+F394 (5-dic t10, un ejecutor; Opus)",
+    "F395+F396+F397 (un solo turno de ejecutor, orquestador t11 5-dic)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -684,6 +685,7 @@
     "F394": "despachada 5-dic t10 (t414-qr-gvarcos16, seed 40200)"
   },
   "pendiente_fable": [
+    "5-dic t11 (Opus): F385 CUESTA (quickRetarget +5,5 ms p99 a 400, +27 % flechas; tope sin freno hoy < 400). Decidir si quickRetarget se frena a escala (p. ej. solo bajo N guardias); F397 dira el tope hoy y si la base derivo por codigo",
     "5-dic (Opus analista): F380 NO MIDE: pairShare del completo 53-54 % a 8 y 34-38 % a 16 (meta 60 %); pair:assign 13-33, pair:refused 6-21 (63 en v12). Leer MeleePairs: por que solo la mitad queda en pareja (voraz a <=6 bloques al contacto, impares al final, pairShare acumulado)",
     "HECHO 5-dic t1 (Fable): dilucion del mixto leida (iframeRetarget cuesta cooldown 10; tiros por arquero -34 % en mixto 64) -> F379; pieza de grupo 8-16 = parejas -> F380. SIGUEN: 3.a variante de pelea larga (F327+F329), O10 v2, revisar la compuerta si F380 paga",
     "HECHO 4-dic t10 (Opus): F374 ERA EL FRENO en parte (GV x2,2-3,1 flechas a 32 sin friendlyInLineOfSight); Rally sigue >=1,5x en arcos y ~1,5x en mixto; cifras contra GV con arcos ya citables con gv:noFriendlyCheck; F375 acota arcos a 32",
