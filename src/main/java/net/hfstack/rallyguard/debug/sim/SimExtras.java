@@ -182,6 +182,7 @@ public final class SimExtras {
         net.hfstack.rallyguard.order.MountDriver.simMelee = s.tag("melee"); // F2c: "" | hitrun
         net.hfstack.rallyguard.combat.FieldManual.resetStandOff();
         net.hfstack.rallyguard.combat.FieldManual.simLosRelease = s.tags().contains("standoff:losRelease");
+        net.hfstack.rallyguard.combat.FieldManual.simStaleRelease = s.tags().contains("standoff:stale"); // F404
         net.hfstack.rallyguard.combat.FieldManual.simCover = s.tags().contains("standoff:cover"); // F68
         net.hfstack.rallyguard.combat.FieldManual.simCoverOff = s.tags().contains("off:cover"); // F73
         net.hfstack.rallyguard.combat.FieldManual.simKiteBig = kiteBig(s.tag("kite")); // F34: kite:big=<near>-<far>

@@ -479,22 +479,51 @@ public final class FieldManual {
 
     public static void resetStandOff() {
         ADAPT.clear();
+        LAST_SIGHT.clear();
     }
 
     /** F9 (2026-11-12), simulation tag {@code standoff:losRelease}: with no line of sight to the gunner the stand-off lets go,
      *  so the guard closes in to find one (in a village the rule kept everyone alive but nobody finished the gunners). */
     public static boolean simLosRelease;
 
+    /** F404 (2026-12-05), simulation tag {@code standoff:stale}: the stand-off lets go only when the siege has stalled -
+     *  200 ticks without line of sight to the gunner AND 200 ticks without being hurt by a mob. Sight or a hit brings it back.
+     *  Off without the tag; outside the simulation it does not exist. */
+    public static boolean simStaleRelease;
+    private static final long STALE_TICKS = 200L;
+    private static final java.util.Map<java.util.UUID, Long> LAST_SIGHT = new java.util.HashMap<>(); // last tick with sight
+
+    private static boolean staleSiege(Guard g, LivingEntity t) {
+        long now = g.level().getGameTime();
+        if (LAST_SIGHT.size() > 512) LAST_SIGHT.clear();
+        Long last = LAST_SIGHT.putIfAbsent(g.getUUID(), now);
+        if (last == null) return false;
+        if (g.getSensing().hasLineOfSight(t)) {
+            LAST_SIGHT.put(g.getUUID(), now);
+            return false;
+        }
+        return now - last >= STALE_TICKS && g.tickCount - g.getLastHurtByMobTimestamp() >= STALE_TICKS;
+    }
+
     private static boolean standOffActive(Guard g) {
+        return standOffActive(g, false);
+    }
+
+    /** @param step true only from the 5-tick stand-off step, so {@code act:staleRelease} counts once per step. */
+    private static boolean standOffActive(Guard g, boolean step) {
         if (simNoStandOff || !RallyConfig.on(RallyConfig.STAND_OFF_VS_GUNS) || g.isPassenger()) return false;
         if (GuardOwnership.getOwner(g) == null || !shooter(g) || net.hfstack.rallyguard.combat.Testudo.member(g)) return false;
         LivingEntity t = g.getTarget();
         if (t == null || !t.isAlive() || !gunner(t)) return false;
+        if (simStaleRelease && staleSiege(g, t)) {
+            if (step) net.hfstack.rallyguard.debug.SimProbe.count(g, "act:staleRelease");
+            return false;
+        }
         return !simLosRelease || g.hasLineOfSight(t);
     }
 
     private static void standOff(ServerLevel level, Guard g) {
-        if (!standOffActive(g)) return;
+        if (!standOffActive(g, true)) return;
         LivingEntity t = g.getTarget();
         double d = g.distanceTo(t), keep = standOffDistance(g);
         if (d >= keep) return;

@@ -7378,6 +7378,33 @@ def gen_qrgv423(seeds=30):
             sc['minutes'] = 3
     save(d); print(','.join(presets))
 
+def gen_asedio424(seeds=30):
+    """F404 (O2): asedio parado. Copias exactas de t324-e4a4, t324-s4a4 (O2 duro, 32 Pax), t110-aldea-juego-sincob
+    (O2 del juego, 16 Pax) y t88-pax48 (abierto, control) x 3 brazos: base, -los (+standoff:losRelease), -stale
+    (+standoff:stale). 12 filas, preset t424-asedio, n = 30, mods bestiario, seed 45600 pareada. Java solo-sim."""
+    d = load()
+    rows = []
+    for name, base in (('e4a4', 't324-e4a4'), ('s4a4', 't324-s4a4'), ('juego', 't110-aldea-juego-sincob'),
+                       ('pax48', 't88-pax48')):
+        rows += [(f't424-{name}', base, {}),
+                 (f't424-{name}-los', base, {'tags': ['standoff:losRelease']}),
+                 (f't424-{name}-stale', base, {'tags': ['standoff:stale']})]
+    presets = _copies(d, tuple(rows), 't424-', 'F404', lambda sid: 't424-asedio', seeds)
+    save(d); print(','.join(presets))
+
+def gen_parejas425(seeds=30):
+    """F405 (O7): parejas v2 (melee:pair por cercanía). Copias exactas de las filas t401-* base y -p de c8-s8,
+    s8-c8, c16-s16, s16-c16, c16-s17, s17-c16 y v12 -> t425-*. 14 filas, preset t425-parejas2, n = 30, minutes 3,
+    sin mods, seed 40700 (la de F380). Java solo-sim."""
+    d = load()
+    rows = []
+    for name in ('c8-s8', 's8-c8', 'c16-s16', 's16-c16', 'c16-s17', 's17-c16', 'v12'):
+        rows += [(f't425-{name}', f't401-{name}', {}), (f't425-{name}-p', f't401-{name}-p', {})]
+    presets = _copies(d, tuple(rows), 't425-', 'F405', lambda sid: 't425-parejas2', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -7433,7 +7460,8 @@ if __name__ == '__main__':
                    ('gen-qrarcos416', gen_qrarcos416), ('gen-tope417', gen_tope417),
                    ('gen-qrgv418', gen_qrgv418), ('gen-qrmixto419', gen_qrmixto419),
                    ('gen-qrmixto420', gen_qrmixto420), ('gen-dung421', gen_dung421),
-                   ('gen-cabseca422', gen_cabseca422), ('gen-qrgv423', gen_qrgv423)):
+                   ('gen-cabseca422', gen_cabseca422), ('gen-qrgv423', gen_qrgv423),
+                   ('gen-asedio424', gen_asedio424), ('gen-parejas425', gen_parejas425)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':

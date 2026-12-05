@@ -27,15 +27,20 @@ import java.util.UUID;
  *     stand within 6 blocks of one of them;</li>
  *     <li>pairs still valid are kept (target alive and the guard within 8 blocks of it; a member that fails leaves,
  *     the other stays and the slot is refilled);</li>
- *     <li>the rest, greedy: enemies by health ascending (tie: id), each gets the nearest unassigned guards within 6
- *     blocks until it has 2 (1 if only one is left). {@code setTarget} goes through the combat gate, after
- *     {@link Engagement#tryEngage}.</li>
+ *     <li>F405 (v2, by proximity): repeat - among the candidate enemies that can be COMPLETED (1 held and a free guard
+ *     within 6 blocks, or 0 held and two free guards within 6), take the one whose farthest needed guard is nearest
+ *     (tie: health, then id) and give it those guards; until none can be completed. A guard left without a partner is
+ *     not assigned (no discipline, its own target): a lone pair member is released at the end of the step.
+ *     {@code setTarget} goes through the combat gate, after {@link Engagement#tryEngage}.</li>
  * </ol>
  * Pair discipline: while its pair target lives and is within 8 blocks, the gate
  * ({@code GuardStanceHandler#gate}) refuses any other non-null target, the attacker at its back included (null always
  * passes; explicit commander orders pass). Counters: {@code pair:assign}, {@code pair:refused}; in every run (tag or
  * not) {@code pairShareBlue} / {@code pairShareRed} = melee guards whose target has at least 2 of their side on it,
- * over melee guards with a target, sampled once a second. Nothing of this exists outside a simulation run.
+ * over melee guards with a target, sampled once a second; F405: {@code pairShareContactBlue} / {@code pairShareContactRed}
+ * = the same, only in samples with at least 4 melee guards of the side on a target and one of them within 6 blocks of
+ * it; {@code pairAssignDist} = mean guard -> target distance at a fresh assignment. Nothing of this exists outside a
+ * simulation run.
  */
 public final class MeleePairs {
     private MeleePairs() {
@@ -48,6 +53,10 @@ public final class MeleePairs {
     private static final Map<UUID, LivingEntity> PAIR = new HashMap<>();
     /** pairShare sums: [blue num, blue den, red num, red den]. */
     private static final long[] SHARE = new long[4];
+    /** F405: contact-only pairShare sums, same layout. */
+    private static final long[] CONTACT = new long[4];
+    /** F405: {sum of distances, fresh assignments}. */
+    private static final double[] ASSIGN_D = new double[2];
 
     /** Per run (SimExtras.begin) and at batch end (SimRunner.finishBatch, with false). */
     public static void begin(boolean tag) {
@@ -55,6 +64,8 @@ public final class MeleePairs {
         assigning = false;
         PAIR.clear();
         java.util.Arrays.fill(SHARE, 0L);
+        java.util.Arrays.fill(CONTACT, 0L);
+        java.util.Arrays.fill(ASSIGN_D, 0.0D);
     }
 
     /** Sim fight tick: once a second, pairs (only with the tag) and the pairShare sample (always). */
@@ -118,28 +129,46 @@ public final class MeleePairs {
             }
             if (near) cands.add(e);
         }
-        // 3. greedy: weakest first, the nearest free guards within 6 blocks, up to 2 per enemy
-        cands.sort(Comparator.comparingDouble(LivingEntity::getHealth).thenComparingInt(LivingEntity::getId));
-        for (LivingEntity e : cands) {
-            int need = 2 - held.getOrDefault(e, 0);
-            while (need > 0) {
-                Guard best = null;
-                double bestD = SEEK;
+        // 3. F405: by proximity - complete the cheapest completable enemy, repeat until none can be completed
+        while (true) {
+            LivingEntity bestE = null;
+            List<Guard> bestPick = null;
+            double bestCost = Double.MAX_VALUE;
+            for (LivingEntity e : cands) {
+                int need = 2 - held.getOrDefault(e, 0);
+                if (need <= 0) continue;
+                List<Guard> free = new ArrayList<>();
                 for (Guard g : guards) {
-                    if (assigned.contains(g.getUUID())) continue;
-                    double d = g.distanceTo(e);
-                    if (d <= bestD) {
-                        best = g;
-                        bestD = d;
-                    }
+                    if (!assigned.contains(g.getUUID()) && g.distanceTo(e) <= SEEK) free.add(g);
                 }
-                if (best == null) break;
-                assigned.add(best.getUUID()); // tried once this second, taken or not
-                if (assign(best, e, true)) {
-                    held.merge(e, 1, Integer::sum);
-                    need--;
+                if (free.size() < need) continue;
+                free.sort(Comparator.comparingDouble((Guard g) -> g.distanceTo(e)));
+                List<Guard> pick = new ArrayList<>(free.subList(0, need));
+                double cost = pick.get(need - 1).distanceTo(e);
+                if (bestE == null || cost < bestCost
+                        || (cost == bestCost && (e.getHealth() < bestE.getHealth()
+                        || (e.getHealth() == bestE.getHealth() && e.getId() < bestE.getId())))) {
+                    bestE = e;
+                    bestPick = pick;
+                    bestCost = cost;
                 }
             }
+            if (bestE == null) break;
+            for (Guard g : bestPick) {
+                assigned.add(g.getUUID()); // tried once this second, taken or not
+                double d = g.distanceTo(bestE);
+                if (assign(g, bestE, true)) {
+                    held.merge(bestE, 1, Integer::sum);
+                    ASSIGN_D[0] += d;
+                    ASSIGN_D[1] += 1.0D;
+                }
+            }
+        }
+        if (ASSIGN_D[1] > 0) SimExtras.put("pairAssignDist", ASSIGN_D[0] / ASSIGN_D[1]);
+        // a guard left without a partner keeps its target but has no pair discipline
+        for (Guard g : guards) {
+            LivingEntity t = PAIR.get(g.getUUID());
+            if (t != null && held.getOrDefault(t, 0) < 2) PAIR.remove(g.getUUID());
         }
     }
 
@@ -175,15 +204,23 @@ public final class MeleePairs {
             if (t != null && t.isAlive()) onIt.merge(t, 1, Integer::sum);
         }
         long num = 0, den = 0;
+        boolean contact = false;
         for (Guard g : guards) {
             LivingEntity t = g.getTarget();
             if (t == null || !t.isAlive()) continue;
             den++;
             if (onIt.getOrDefault(t, 0) >= 2) num++;
+            if (!contact && g.distanceTo(t) <= SEEK) contact = true;
         }
         SHARE[side * 2] += num;
         SHARE[side * 2 + 1] += den;
         if (SHARE[side * 2 + 1] > 0) SimExtras.put(side == 0 ? "pairShareBlue" : "pairShareRed",
                 (double) SHARE[side * 2] / SHARE[side * 2 + 1]);
+        if (contact && den >= 4) { // F405: only samples in contact
+            CONTACT[side * 2] += num;
+            CONTACT[side * 2 + 1] += den;
+            SimExtras.put(side == 0 ? "pairShareContactBlue" : "pairShareContactRed",
+                    (double) CONTACT[side * 2] / CONTACT[side * 2 + 1]);
+        }
     }
 }
