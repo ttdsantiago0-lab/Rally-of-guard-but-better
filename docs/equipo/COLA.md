@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (39)
+## Vivas (38)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -66,13 +66,11 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F302]] |  | cerrado | 2026-12-01 | Guardias contra guardias: ¿cuántos guardias vale la coordinación a 32? |
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
-| [[F379]] | O7 | lanzada | 2026-12-05 | Dilución del mixto: el cambio de blanco por ventana cuesta medio ciclo de tiro (`fire:quickRetarget`) |
 
-## Cerradas recientes (20 de 352; todas en las notas de objetivo)
+## Cerradas recientes (20 de 353; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F360]] |  | (en [[Turnos 2026-12-04]]) 450, [[F358]] NI CON 16, [[F360]] NO ESTORBA (vivos sin discriminación), [[F361]] NO ES. Ninguno mueve la cifra de un |
 | [[F361]] | O5 | (en [[Turnos 2026-12-04]]) 450, [[F358]] NI CON 16, [[F360]] NO ESTORBA (vivos sin discriminación), [[F361]] NO ES. Ninguno mueve la cifra de un |
 | [[F362]] | O7 | (en [[Turnos 2026-12-04]]) Veredictos nuevos (7, de los analistas A y B): |
 | [[F363]] | O9 | NO ES LA FASE |
@@ -91,6 +89,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F376]] |  | VERDE |
 | [[F377]] | O4 | LA ESPADA SALVA |
 | [[F378]] | O1 | (en [[Turnos 2026-12-04]]) 1. 1 veredicto leído (F378 NO: a pie la espada no salva); sin intentos ni issue. |
+| [[F379]] | O7 | (en [[Turnos 2026-12-05]]) 1. 2 veredictos leídos (F380 NO MIDE, F379(b) NO ESTORBA); intentos sin cambios, sin issue. |
 | [[F380]] | O7 | NO MIDE |
 
 ## Objetivos
