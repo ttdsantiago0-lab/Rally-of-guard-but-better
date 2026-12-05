@@ -672,7 +672,7 @@
     "F382": "ejecutor despachado 5-dic t4 (run 47484660328)",
     "F383": "CERRADA: NEUTRO (t404-qr-aldea, 20261205-060239); O2 estancado",
     "F384": "en curso (t404-qr-cab, run 47486589055)",
-    "F385": "despachada 5-dic t6 (t405-tope-qr, seed 42600)",
+    "F385": "CERRADA 5-dic: CUESTA, quickRetarget +5,5 ms p99 a 400 v 400 (def 0/40 cumplen)",
     "F386": "despachada 5-dic t6 (t406-qr-mixto, seed 42900)",
     "F387": "CERRADA 5-dic: M* ACOTADO = 40 (1,25x) mixto a 32",
     "F388": "CERRADA 5-dic: SUBE, mixto a 32 contra GV ~1,6x (M* ~51)",

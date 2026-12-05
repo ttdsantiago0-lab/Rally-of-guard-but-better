@@ -1663,3 +1663,10 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
 - **Arcos a 16 contra Guard Villagers (F394, ronda 414, seed 40200; `tools/torneo-data/t414/`)**: 16 arqueros de Rally
   ganan siempre a 24 arqueros de GV y el 90 % a 28; a 32 pierden el 75 % (Ē −4,2). Cruce ≈ 31 → ≈ 1,92× (≈ 1,8× a 8,
   más de 2,25× a 32). Rally dispara ~2× más flechas por arquero (17–20 frente a 8–9).
+
+## Ronda 405 (F385): el cambio rápido de blanco cuesta tick a 400 v 400 (2026-12-05; `tools/torneo-data/t405/`; solo sim)
+
+- `quickRetarget` por defecto contra `off`, 400 v 400 sin freno de IA, sin mods, 40 semillas pareadas: srv p99
+  56,9 contra 51,4 ms (+5,5, 6,1 EE); ticks > 50 ms 4,6 % contra 1,5 %; ninguna corrida `def` cumple (off 15/40).
+- El coste es del servidor, no de Rally (Rally ms/tick igual): más flechas en vuelo (+27 % las azules).
+- Consecuencia: con los defectos de hoy el tope sin freno baja de 400. Nada cambia sin decisión.
