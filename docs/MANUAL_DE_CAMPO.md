@@ -1634,3 +1634,7 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   `off:quickRetarget` lo apaga en la sim). Sin etiqueta rinde igual que con ella (Ē(66) +29,7 vs +29,3; 0,5 EE) y
   apagado vuelve al empate (−2,4; diferencia 23,8 EE). Regresión sin rojas. Escalera con otra semilla: M\* ≥ 76
   (≥ 1,19×), con la misma caída en 78 que en F381 (no monótona, causa sin medir).
+- **A 32 y a 16 con el defecto (F386, ronda 406, seed 42900; `tools/torneo-data/t406/`)**: defecto − apagado, mixto
+  32 contra 36 +13,6 pp (7,6 EE), mixto 16 contra 16 +9,0 (4,2 EE); unión con F379 (n = 60): a 32 Ē −1,6 → +12,7
+  (el completo gana ~90 %, vivos ×3–4), a 16 +10,0 → +18,0. Con los defectos de hoy el mixto a 32 vale más de 36
+  solo individuales (≥ 1,125×; la escalera está por medir) y a 16 ya no es neutro.
