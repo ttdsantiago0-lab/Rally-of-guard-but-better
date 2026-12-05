@@ -7240,6 +7240,55 @@ def gen_qrgv414(seeds=30):
             sc['minutes'] = 3
     save(d); print(','.join(presets))
 
+def gen_qrgv415(seeds=30):
+    """F395 (O7): Rally contra GV sin sesgos, arcos a 32 con los defectos de hoy. Copia exacta de
+    gen_equivalegv32c_397 (F375: Rally azul t217-cac-sync; Rally rojo t169-gvg-espejo-8 + off:lowRetreat + melee:sync +
+    norally + norally:fight; bow:gv + gv:noFriendlyCheck en todas; role y redSpec.role = archer) con Rally = 32 y
+    GV = M = 72/88/104, solo defecto (t415-a-r32-gv{M} / t415-a-gv{M}-r32). 6 filas, preset t415-qr-gvarcos32,
+    n = 30, minutes 3, sin mods, seed 40200 pareada con t397. Sin Java."""
+    d = load()
+    nf = ['norally', 'norally:fight']
+    ff = ['bow:gv', 'gv:noFriendlyCheck']
+    rl = {'role': 'archer', 'redSpec': {'role': 'archer'}}
+    rows = []
+    for m in (72, 88, 104):
+        rows += [(f't415-a-r32-gv{m}', 't217-cac-sync', dict({'tags': list(ff), 'blue': 32, 'red': m}, **rl)),
+                 (f't415-a-gv{m}-r32', 't169-gvg-espejo-8',
+                  dict({'tags': ['off:lowRetreat', 'melee:sync'] + nf + ff, 'blue': m, 'red': 32}, **rl))]
+    presets = _copies(d, tuple(rows), 't415-', 'F395', lambda sid: 't415-qr-gvarcos32', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    for sc in d['scenarios']:
+        if sc['id'].startswith('t415-'):
+            sc['minutes'] = 3
+    save(d); print(','.join(presets))
+
+def gen_qrarcos416(seeds=30):
+    """F396 (O7): arcos a 64, Rally completo contra solo individual, escalera con los defectos de hoy. Copias exactas
+    de t379-c64-s76 / t379-s76-c64 (bases de la familia a64 de gen_quick402) sin etiqueta (= defecto, quickRetarget
+    incluido) con el individual en M = 76/80/84/88 (red en c-s, blue en s-c) -> t416-a64-c64-s{M} / t416-a64-s{M}-c64.
+    8 filas, preset t416-qr-arcos64, n = 30, minutes 3, sin mods, seed 41200 pareada con t402. Sin Java."""
+    d = load()
+    rows = []
+    for m in (76, 80, 84, 88):
+        rows += [(f't416-a64-c64-s{m}', 't379-c64-s76', {'red': m}),
+                 (f't416-a64-s{m}-c64', 't379-s76-c64', {'blue': m})]
+    presets = _copies(d, tuple(rows), 't416-', 'F396', lambda sid: 't416-qr-arcos64', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    save(d); print(','.join(presets))
+
+def gen_tope417(seeds=20):
+    """F397 (O9): tope sin freno con los defectos de hoy. Copias exactas de t405-400-def / t405-400-off (base
+    t131-tope-350, maxSide:N, sin lod:ai): t417-350-def (blue 350, maxSide:350), t417-400-def (blue 400, maxSide:400),
+    t417-400-off (+ off:quickRetarget). Preset t417-tope-hoy, n = 20, sin mods, seed 38700 pareada con t395. Sin Java."""
+    d = load()
+    rows = (('t417-350-def', 't131-tope-350', {'blue': 350, 'tags': ['maxSide:350']}),
+            ('t417-400-def', 't131-tope-350', {'blue': 400, 'tags': ['maxSide:400']}),
+            ('t417-400-off', 't131-tope-350', {'blue': 400, 'tags': ['maxSide:400', 'off:quickRetarget']}))
+    presets = _copies(d, rows, 't417-', 'F397', lambda sid: 't417-tope-hoy', seeds)
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -7291,7 +7340,8 @@ if __name__ == '__main__':
                    ('gen-qrgv408', gen_qrgv408), ('gen-qrescalera409', gen_qrescalera409),
                    ('gen-qrgv410', gen_qrgv410), ('gen-qrarcos411', gen_qrarcos411),
                    ('gen-qrgv412', gen_qrgv412), ('gen-qrarcos413', gen_qrarcos413),
-                   ('gen-qrgv414', gen_qrgv414)):
+                   ('gen-qrgv414', gen_qrgv414), ('gen-qrgv415', gen_qrgv415),
+                   ('gen-qrarcos416', gen_qrarcos416), ('gen-tope417', gen_tope417)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':

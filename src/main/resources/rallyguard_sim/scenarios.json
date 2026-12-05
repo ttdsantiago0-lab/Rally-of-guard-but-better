@@ -8832,6 +8832,41 @@
    ],
    "seeds": 30,
    "minutes": 3
+  },
+  "t415-qr-gvarcos32": {
+   "scenarios": [
+    "t415-a-r32-gv72",
+    "t415-a-gv72-r32",
+    "t415-a-r32-gv88",
+    "t415-a-gv88-r32",
+    "t415-a-r32-gv104",
+    "t415-a-gv104-r32"
+   ],
+   "seeds": 30,
+   "minutes": 3
+  },
+  "t416-qr-arcos64": {
+   "scenarios": [
+    "t416-a64-c64-s76",
+    "t416-a64-s76-c64",
+    "t416-a64-c64-s80",
+    "t416-a64-s80-c64",
+    "t416-a64-c64-s84",
+    "t416-a64-s84-c64",
+    "t416-a64-c64-s88",
+    "t416-a64-s88-c64"
+   ],
+   "seeds": 30,
+   "minutes": 3
+  },
+  "t417-tope-hoy": {
+   "scenarios": [
+    "t417-350-def",
+    "t417-400-def",
+    "t417-400-off"
+   ],
+   "seeds": 20,
+   "minutes": 3
   }
  },
  "checks": [
@@ -138194,6 +138229,455 @@
    },
    "minutes": 3,
    "note": "F394: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'norally', 'norally:fight', 'bow:gv', 'gv:noFriendlyCheck'], blue = 40, red = 16, role = archer, redSpec = {'role': 'archer'}"
+  },
+  {
+   "id": "t415-a-r32-gv72",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "norally:red",
+    "off:lowRetreat",
+    "melee:sync",
+    "bow:gv",
+    "gv:noFriendlyCheck"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 32,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "count": 72,
+    "role": "archer"
+   },
+   "minutes": 3,
+   "note": "F395: copia de t217-cac-sync, tags = ['bow:gv', 'gv:noFriendlyCheck'], blue = 32, red = 72, role = archer, redSpec = {'role': 'archer'}"
+  },
+  {
+   "id": "t415-a-gv72-r32",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "norally",
+    "norally:fight",
+    "bow:gv",
+    "gv:noFriendlyCheck"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 72,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "count": 32,
+    "role": "archer"
+   },
+   "minutes": 3,
+   "note": "F395: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'norally', 'norally:fight', 'bow:gv', 'gv:noFriendlyCheck'], blue = 72, red = 32, role = archer, redSpec = {'role': 'archer'}"
+  },
+  {
+   "id": "t415-a-r32-gv88",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "norally:red",
+    "off:lowRetreat",
+    "melee:sync",
+    "bow:gv",
+    "gv:noFriendlyCheck"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 32,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "count": 88,
+    "role": "archer"
+   },
+   "minutes": 3,
+   "note": "F395: copia de t217-cac-sync, tags = ['bow:gv', 'gv:noFriendlyCheck'], blue = 32, red = 88, role = archer, redSpec = {'role': 'archer'}"
+  },
+  {
+   "id": "t415-a-gv88-r32",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "norally",
+    "norally:fight",
+    "bow:gv",
+    "gv:noFriendlyCheck"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 88,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "count": 32,
+    "role": "archer"
+   },
+   "minutes": 3,
+   "note": "F395: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'norally', 'norally:fight', 'bow:gv', 'gv:noFriendlyCheck'], blue = 88, red = 32, role = archer, redSpec = {'role': 'archer'}"
+  },
+  {
+   "id": "t415-a-r32-gv104",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "norally:red",
+    "off:lowRetreat",
+    "melee:sync",
+    "bow:gv",
+    "gv:noFriendlyCheck"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 32,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "count": 104,
+    "role": "archer"
+   },
+   "minutes": 3,
+   "note": "F395: copia de t217-cac-sync, tags = ['bow:gv', 'gv:noFriendlyCheck'], blue = 32, red = 104, role = archer, redSpec = {'role': 'archer'}"
+  },
+  {
+   "id": "t415-a-gv104-r32",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "norally",
+    "norally:fight",
+    "bow:gv",
+    "gv:noFriendlyCheck"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 104,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "count": 32,
+    "role": "archer"
+   },
+   "minutes": 3,
+   "note": "F395: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'norally', 'norally:fight', 'bow:gv', 'gv:noFriendlyCheck'], blue = 104, red = 32, role = archer, redSpec = {'role': 'archer'}"
+  },
+  {
+   "id": "t416-a64-c64-s76",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "count": 76,
+    "role": "archer"
+   },
+   "minutes": 3,
+   "note": "F396: copia de t379-c64-s76, red = 76"
+  },
+  {
+   "id": "t416-a64-s76-c64",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 76,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "count": 64,
+    "role": "archer"
+   },
+   "minutes": 3,
+   "note": "F396: copia de t379-s76-c64, blue = 76"
+  },
+  {
+   "id": "t416-a64-c64-s80",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "count": 80,
+    "role": "archer"
+   },
+   "minutes": 3,
+   "note": "F396: copia de t379-c64-s76, red = 80"
+  },
+  {
+   "id": "t416-a64-s80-c64",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 80,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "count": 64,
+    "role": "archer"
+   },
+   "minutes": 3,
+   "note": "F396: copia de t379-s76-c64, blue = 80"
+  },
+  {
+   "id": "t416-a64-c64-s84",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "count": 84,
+    "role": "archer"
+   },
+   "minutes": 3,
+   "note": "F396: copia de t379-c64-s76, red = 84"
+  },
+  {
+   "id": "t416-a64-s84-c64",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 84,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "count": 64,
+    "role": "archer"
+   },
+   "minutes": 3,
+   "note": "F396: copia de t379-s76-c64, blue = 84"
+  },
+  {
+   "id": "t416-a64-c64-s88",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "count": 88,
+    "role": "archer"
+   },
+   "minutes": 3,
+   "note": "F396: copia de t379-c64-s76, red = 88"
+  },
+  {
+   "id": "t416-a64-s88-c64",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 88,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "count": 64,
+    "role": "archer"
+   },
+   "minutes": 3,
+   "note": "F396: copia de t379-s76-c64, blue = 88"
+  },
+  {
+   "id": "t417-350-def",
+   "terrain": "flat",
+   "distance": 40,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "force",
+    "scale",
+    "unit:10",
+    "arena:160",
+    "maxSide:350"
+   ],
+   "minutes": 3,
+   "note": "F397: copia de t131-tope-350, blue = 350, tags = ['maxSide:350']",
+   "blue": {
+    "kind": "guard",
+    "count": 350,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {}
+  },
+  {
+   "id": "t417-400-def",
+   "terrain": "flat",
+   "distance": 40,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "force",
+    "scale",
+    "unit:10",
+    "arena:160",
+    "maxSide:400"
+   ],
+   "minutes": 3,
+   "note": "F397: copia de t131-tope-350, blue = 400, tags = ['maxSide:400']",
+   "blue": {
+    "kind": "guard",
+    "count": 400,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {}
+  },
+  {
+   "id": "t417-400-off",
+   "terrain": "flat",
+   "distance": 40,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "force",
+    "scale",
+    "unit:10",
+    "arena:160",
+    "maxSide:400",
+    "off:quickRetarget"
+   ],
+   "minutes": 3,
+   "note": "F397: copia de t131-tope-350, blue = 400, tags = ['maxSide:400', 'off:quickRetarget']",
+   "blue": {
+    "kind": "guard",
+    "count": 400,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {}
   }
  ]
 }
