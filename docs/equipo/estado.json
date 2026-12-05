@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-05T06:50:00Z",
+  "ultimo_turno": "2026-12-05T07:30:00Z",
   "dia": "2026-12-05",
   "turnos_hoy": {
     "orquestador": 8,
@@ -380,7 +380,8 @@
     "F381 (5-dic t3: 2.o lote fire:quickRetarget + escalera M* + regresion; run 47482746299)",
     "F382 (5-dic t4 Opus: quickRetarget por defecto, Java + regresion + t403-qr-defecto + t403-escalera, seed 41800)",
     "F385+F386 (5-dic t6, un solo turno de ejecutor)",
-    "F387+F388 (un solo turno de ejecutor, 5-dic t7)"
+    "F387+F388 (un solo turno de ejecutor, 5-dic t7)",
+    "F389+F390 (un solo turno de ejecutor, 5-dic t8 Opus)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -671,8 +672,10 @@
     "F384": "en curso (t404-qr-cab, run 47486589055)",
     "F385": "despachada 5-dic t6 (t405-tope-qr, seed 42600)",
     "F386": "despachada 5-dic t6 (t406-qr-mixto, seed 42900)",
-    "F387": "despachada 5-dic t7",
-    "F388": "despachada 5-dic t7"
+    "F387": "CERRADA 5-dic: M* ACOTADO = 40 (1,25x) mixto a 32",
+    "F388": "CERRADA 5-dic: SUBE, mixto a 32 contra GV ~1,6x (M* ~51)",
+    "F389": "despachada 5-dic t8 (t409-qr-escalera16, seed 42900)",
+    "F390": "despachada 5-dic t8 (t410-qr-gv8, seed 40200)"
   },
   "pendiente_fable": [
     "5-dic (Opus analista): F380 NO MIDE: pairShare del completo 53-54 % a 8 y 34-38 % a 16 (meta 60 %); pair:assign 13-33, pair:refused 6-21 (63 en v12). Leer MeleePairs: por que solo la mitad queda en pareja (voraz a <=6 bloques al contacto, impares al final, pairShare acumulado)",
