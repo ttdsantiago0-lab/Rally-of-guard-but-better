@@ -3,7 +3,7 @@
   "ultimo_turno": "2026-12-05T09:50:00Z",
   "dia": "2026-12-05",
   "turnos_hoy": {
-    "orquestador": 15,
+    "orquestador": 16,
     "ejecutor": 13,
     "analista": 24
   },
@@ -793,11 +793,11 @@
     "5-dic t6 (Opus): O2 duro ESTANCADO (F318, F299, F383): leer por que los guardias no llegan al ultimo Pax entre casas (regla 8; ya pedido el 2-dic t7) antes de cualquier ficha de aldea"
   ],
   "ultimo_por_rol": {
-    "orquestador": "2026-12-05T09:43:05Z",
+    "orquestador": "2026-12-05T19:24:29Z",
     "ejecutor": "2026-12-05T09:22:45Z",
     "analista": "2026-12-05T09:03:55Z"
   },
   "fable_dia": "2026-12-05",
-  "fable_hoy": 1,
-  "ultimo_fable": "2026-12-05T04:30:22Z"
+  "fable_hoy": 2,
+  "ultimo_fable": "2026-12-05T19:24:29Z"
 }
