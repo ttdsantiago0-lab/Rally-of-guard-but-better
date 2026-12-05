@@ -127,7 +127,7 @@ public final class SimExtras {
         net.hfstack.rallyguard.combat.MeleeWindows.simSync = s.tags().contains("melee:sync") ? Boolean.TRUE : s.tags().contains("off:meleeSync") ? Boolean.FALSE : null; // F193/F232: null = config key
         net.hfstack.rallyguard.combat.MeleeWindows.simSpread = s.tags().contains("melee:spread"); // F206 (acts only with melee:sync)
         net.hfstack.rallyguard.combat.FireWindows.simStagger = s.tags().contains("fire:stagger"); // F199
-        net.hfstack.rallyguard.combat.FireWindows.simQuickRetarget = s.tags().contains("fire:quickRetarget"); // F379
+        net.hfstack.rallyguard.combat.FireWindows.simQuickRetarget = s.tags().contains("fire:quickRetarget") ? Boolean.TRUE : s.tags().contains("off:quickRetarget") ? Boolean.FALSE : null; // F379/F382: null = config key
         net.hfstack.rallyguard.combat.MeleePairs.begin(s.tags().contains("melee:pair")); // F380
         net.hfstack.rallyguard.debug.sim.SimSampler.start(s); // F201: tag sample:<ms>, measure only
         net.hfstack.rallyguard.combat.FieldManual.simAdaptive = s.tags().contains("standoff:adaptive") ? Boolean.TRUE

@@ -21,6 +21,8 @@ public final class RallyConfig {
     public static final ModConfigSpec.BooleanValue FINITE_ARROWS;
     /** F232 (O7): staggered melee blows (combat/MeleeWindows + mixin/sim/GuardMeleeSyncMixin). */
     public static final ModConfigSpec.BooleanValue MELEE_SYNC;
+    /** F382 (O7): an archer that switches target on an i-frame conflict shoots after 2 ticks, not 10 (combat/FireWindows). */
+    public static final ModConfigSpec.BooleanValue QUICK_RETARGET;
     /** F275 (O7): an archer with a fresh post far away keeps walking instead of repositioning to shoot. */
     public static final ModConfigSpec.BooleanValue BOW_WALK;
     public static final ModConfigSpec.BooleanValue SLOT_KEEP_TURN, RETREAT_REPATH;
@@ -164,6 +166,9 @@ public final class RallyConfig {
         MELEE_SYNC = b.comment("The owned guard waits up to half a second instead of striking a target that has just been hit",
                         "(the blow would be wasted on its invulnerability window). Off = Guard Villagers' plain melee")
                 .define("meleeSync", true);
+        QUICK_RETARGET = b.comment("F382: if the archer's target is in its half second of invulnerability and the archer switches to another,",
+                        "it shoots right away instead of waiting half a cycle. Off = the old 10-tick wait")
+                .define("quickRetarget", true);
         BOW_WALK = b.comment("F275: an archer given a new post (order) more than 2 blocks away less than 10 s ago keeps walking there",
                         "instead of stepping to its shooting distance; it still shoots. Default on since F277. Off = the old behaviour")
                 .define("bowWalk", true);

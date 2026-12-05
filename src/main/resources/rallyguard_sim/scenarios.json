@@ -8656,6 +8656,30 @@
    ],
    "seeds": 8,
    "minutes": 12
+  },
+  "t403-qr-defecto": {
+   "scenarios": [
+    "t403-m64-c64-s66",
+    "t403-m64-c64-s66-q",
+    "t403-m64-c64-s66-off",
+    "t403-m64-s66-c64",
+    "t403-m64-s66-c64-q",
+    "t403-m64-s66-c64-off"
+   ],
+   "seeds": 30,
+   "minutes": 3
+  },
+  "t403-escalera": {
+   "scenarios": [
+    "t403-m64-c64-s76",
+    "t403-m64-s76-c64",
+    "t403-m64-c64-s78",
+    "t403-m64-s78-c64",
+    "t403-m64-c64-s82",
+    "t403-m64-s82-c64"
+   ],
+   "seeds": 30,
+   "minutes": 3
   }
  },
  "checks": [
@@ -135444,6 +135468,322 @@
     "fireMode": "NORMAL",
     "mounted": false
    }
+  },
+  {
+   "id": "t403-m64-c64-s66",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 66,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F382: copia de t376-c64-s66 (control)"
+  },
+  {
+   "id": "t403-m64-c64-s66-q",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red",
+    "fire:quickRetarget"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 66,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F382: copia de t376-c64-s66, tags = ['fire:quickRetarget']"
+  },
+  {
+   "id": "t403-m64-c64-s66-off",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red",
+    "off:quickRetarget"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 66,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F382: copia de t376-c64-s66, tags = ['off:quickRetarget']"
+  },
+  {
+   "id": "t403-m64-s66-c64",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 66,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 64,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F382: copia de t376-s66-c64 (control)"
+  },
+  {
+   "id": "t403-m64-s66-c64-q",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group",
+    "fire:quickRetarget"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 66,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 64,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F382: copia de t376-s66-c64, tags = ['fire:quickRetarget']"
+  },
+  {
+   "id": "t403-m64-s66-c64-off",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group",
+    "off:quickRetarget"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 66,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 64,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F382: copia de t376-s66-c64, tags = ['off:quickRetarget']"
+  },
+  {
+   "id": "t403-m64-c64-s76",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 76,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F382: copia de t376-c64-s70, red = 76"
+  },
+  {
+   "id": "t403-m64-s76-c64",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 76,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 64,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F382: copia de t376-s70-c64, blue = 76"
+  },
+  {
+   "id": "t403-m64-c64-s78",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 78,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F382: copia de t376-c64-s70, red = 78"
+  },
+  {
+   "id": "t403-m64-s78-c64",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 78,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 64,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F382: copia de t376-s70-c64, blue = 78"
+  },
+  {
+   "id": "t403-m64-c64-s82",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 82,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F382: copia de t376-c64-s70, red = 82"
+  },
+  {
+   "id": "t403-m64-s82-c64",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 82,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 64,
+    "role": "mixed"
+   },
+   "minutes": 3,
+   "note": "F382: copia de t376-s70-c64, blue = 82"
   }
  ]
 }

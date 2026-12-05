@@ -43,14 +43,22 @@ public final class FireWindows {
     public static boolean simOffBlue = false, simOffRed = false;
     /** F199 (sim only, tag fire:stagger): RangedFireGoal.start spreads the first cooldown by entity id. Off by default. */
     public static boolean simStagger = false;
-    /** F379 (sim only, tag fire:quickRetarget): after an iframeRetarget no-shot the archer waits 2 ticks, not 10. */
-    public static boolean simQuickRetarget = false;
+    /** F379/F382: after an iframeRetarget no-shot the archer waits 2 ticks, not 10. A game default since F382 (config
+     *  {@code [combat] quickRetarget}, true). Set by SimExtras.begin: TRUE = tag {@code fire:quickRetarget}, FALSE = tag
+     *  {@code off:quickRetarget}, null = config key. */
+    public static Boolean simQuickRetarget = null;
+
+    /** F382: quick retarget on (the sim's forced value, else the config key). */
+    public static boolean quickRetarget() {
+        if (simQuickRetarget != null) return simQuickRetarget;
+        return net.hfstack.rallyguard.config.RallyConfig.on(net.hfstack.rallyguard.config.RallyConfig.QUICK_RETARGET);
+    }
 
     public static void reset(Mode m) {
         simMode = m;
         simOffBlue = simOffRed = false;
         simStagger = false;
-        simQuickRetarget = false;
+        simQuickRetarget = null;
         LANDING.clear();
         MeleeWindows.resetSpread(); // F206
     }

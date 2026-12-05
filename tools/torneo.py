@@ -7005,6 +7005,25 @@ def gen_quick402(seeds=30):
         presets['t402-' + name].update(seeds=regresion.SEEDS, minutes=12)
     save(d); print(','.join(presets))
 
+def gen_qrdefecto403(seeds=30):
+    """F382 (O7): fire:quickRetarget pasa a valor por defecto (clave [combat] quickRetarget). Preset t403-qr-defecto
+    (sin mods, 6 filas): t376-c64-s66 / t376-s66-c64 con tres brazos: defecto (sin etiqueta), -q (fire:quickRetarget),
+    -off (off:quickRetarget). Preset t403-escalera (6 filas, sin etiqueta = defecto): t376-c64-s70 / t376-s70-c64 con el
+    individual en 76, 78 y 82. n = 30, minutes 3, seed 41800 pareada. Regresion: preset regresion tal cual."""
+    d = load()
+    rows, pre = [], {}
+    for name, base in (('m64-c64-s66', 't376-c64-s66'), ('m64-s66-c64', 't376-s66-c64')):
+        for suf, ch in (('', {}), ('-q', {'tags': ['fire:quickRetarget']}), ('-off', {'tags': ['off:quickRetarget']})):
+            rows.append((f't403-{name}{suf}', base, ch)); pre[f't403-{name}{suf}'] = 't403-qr-defecto'
+    for m in (76, 78, 82):
+        for sid, base, ch in ((f't403-m64-c64-s{m}', 't376-c64-s70', {'red': m}),
+                              (f't403-m64-s{m}-c64', 't376-s70-c64', {'blue': m})):
+            rows.append((sid, base, ch)); pre[sid] = 't403-escalera'
+    presets = _copies(d, tuple(rows), 't403-', 'F382', lambda sid: pre[sid], seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -7050,7 +7069,7 @@ if __name__ == '__main__':
                    ('gen-equivalegv32c-397', gen_equivalegv32c_397),
                    ('gen-cabseca398', gen_cabseca398), ('gen-pieseca399', gen_pieseca399),
                    ('gen-quick400', gen_quick400), ('gen-parejas401', gen_parejas401),
-                   ('gen-quick402', gen_quick402)):
+                   ('gen-quick402', gen_quick402), ('gen-qrdefecto403', gen_qrdefecto403)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
