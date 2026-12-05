@@ -7289,6 +7289,42 @@ def gen_tope417(seeds=20):
     presets = _copies(d, rows, 't417-', 'F397', lambda sid: 't417-tope-hoy', seeds)
     save(d); print(','.join(presets))
 
+def gen_qrgv418(seeds=30):
+    """F398 (O7): Rally contra GV sin sesgos, arcos a 32, escalera alta. Copia exacta de gen_qrgv415 con GV = M =
+    120/136/152 (t418-a-r32-gv{M} / t418-a-gv{M}-r32). 6 filas, preset t418-qr-gvarcos32b, n = 30, minutes 3, sin mods,
+    seed 40200 pareada con t415/t397. Sin Java."""
+    d = load()
+    nf = ['norally', 'norally:fight']
+    ff = ['bow:gv', 'gv:noFriendlyCheck']
+    rl = {'role': 'archer', 'redSpec': {'role': 'archer'}}
+    rows = []
+    for m in (120, 136, 152):
+        rows += [(f't418-a-r32-gv{m}', 't217-cac-sync', dict({'tags': list(ff), 'blue': 32, 'red': m}, **rl)),
+                 (f't418-a-gv{m}-r32', 't169-gvg-espejo-8',
+                  dict({'tags': ['off:lowRetreat', 'melee:sync'] + nf + ff, 'blue': m, 'red': 32}, **rl))]
+    presets = _copies(d, tuple(rows), 't418-', 'F398', lambda sid: 't418-qr-gvarcos32b', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    for sc in d['scenarios']:
+        if sc['id'].startswith('t418-'):
+            sc['minutes'] = 3
+    save(d); print(','.join(presets))
+
+def gen_qrmixto419(seeds=30):
+    """F399 (O7): mixto a 8, Rally completo contra solo individual, escalera M = 8/9/10. Como gen_qrescalera409:
+    copias de t373-c32-s36 (blue 8, red M) -> t419-c8-s{M} y de t373-s36-c32 (blue M, red 8) -> t419-s{M}-c8, sin
+    etiqueta (= defecto, quickRetarget incluido). 6 filas, preset t419-qr-mixto8, n = 30, minutes 3, sin mods, seed
+    42900 pareada con t406/t409. Sin Java."""
+    d = load()
+    rows = []
+    for m in (8, 9, 10):
+        rows += [(f't419-c8-s{m}', 't373-c32-s36', {'blue': 8, 'red': m}),
+                 (f't419-s{m}-c8', 't373-s36-c32', {'blue': m, 'red': 8})]
+    presets = _copies(d, tuple(rows), 't419-', 'F399', lambda sid: 't419-qr-mixto8', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -7341,7 +7377,8 @@ if __name__ == '__main__':
                    ('gen-qrgv410', gen_qrgv410), ('gen-qrarcos411', gen_qrarcos411),
                    ('gen-qrgv412', gen_qrgv412), ('gen-qrarcos413', gen_qrarcos413),
                    ('gen-qrgv414', gen_qrgv414), ('gen-qrgv415', gen_qrgv415),
-                   ('gen-qrarcos416', gen_qrarcos416), ('gen-tope417', gen_tope417)):
+                   ('gen-qrarcos416', gen_qrarcos416), ('gen-tope417', gen_tope417),
+                   ('gen-qrgv418', gen_qrgv418), ('gen-qrmixto419', gen_qrmixto419)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
