@@ -135,7 +135,8 @@
     "Armas (F360+F365, 4-dic): contra Pax pistoleros el culatazo crudo no estorba por la regla en ninguna fila: 16 Pax dano -6,3 (z -0,45); 11 Pax (base 33 %) vivos -0,77 de 8 (z -1,9), dano -18,6 (z -1,3), victoria 33 -> 13 %; 13 Pax dano -13 (z -0,9). Nunca da un culatazo a pistoleros (act:gunButt = 0), pero el coste pequeno se repite (F347, F365). Si David lo activa: limitarlo a cuerpo a cuerpo es la opcion prudente",
     "Informar a David (no bloquea, 4-dic): el arco de Rally dispara a 3,0 con critico forzado y el de GV a 1,6 sin critico (~2x dano por impacto, F370/F371). Es potencia del arma que el jugador nota; decidir si se queda",
     "5-dic t15 (Opus): el analista agoto su presupuesto (24/24) a las 09:04 UTC; F401, F402 y F403 quedan sin leer ~15 h (hasta 00:00 UTC). Subir el tope del analista o repartirlo en el dia = presupuesto de David (no bloquea)",
-    "F404 (6-dic): standoff:stale (soltar el stand-off tras 10 s sin vision y sin dano) rompe el asedio del O2 duro (estricta 53/47 -> 100/90 %) a cambio de ~1 arquero de 8 (-2,6 EE en s4a4). Aceptar el coste -> 2.o lote + clave de config; rechazar -> O2 duro sigue estancado"
+    "F404 (6-dic): standoff:stale (soltar el stand-off tras 10 s sin vision y sin dano) rompe el asedio del O2 duro (estricta 53/47 -> 100/90 %) a cambio de ~1 arquero de 8 (-2,6 EE en s4a4). Aceptar el coste -> 2.o lote + clave de config; rechazar -> O2 duro sigue estancado",
+    "F408 (6-dic): 2.o lote confirma standoff:stale (seed 46200): O2 duro estricta 47/40 -> 87/83 % (union F404+F408 n=60: +43/+43 pp, +6,0/+5,4 EE) a cambio de ~1,1 arquero de 8 (vivos -1,15/-1,13, -3,5 EE, mueren por bala cruzando la calle). Esperar 20 s (stale:400) no abarata de forma medible (+0,4 vivos, 0,7 EE) y pierde victorias en e4a4 (+1,7 EE solo). En la aldea del juego no cuesta. Aceptar -> clave de config + regresion; rechazar -> O2 duro sigue estancado"
   ],
   "despachadas": [
     "F15",

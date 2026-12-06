@@ -1716,6 +1716,9 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
 - `standoff:stale` (soltar la distancia tras 10 s sin ver el blanco y sin recibir daño): estricta 53 → 100 % y
   47 → 90 %, a cambio de ~1 arquero de 8 que muere por bala al cruzar la calle. Soltar en seguida (`losRelease`) es peor
   en todo. En la aldea del juego y en campo abierto no cuesta nada. Pendiente de David.
+- Ronda 428 (F408, seed 46200): **confirmado (solo sim)** — estricta 47 → 87 % y 40 → 83 % (unión n = 60: +43 pp,
+  +6,0 / +5,4 EE), coste estable ≈ 1,1 arquero de 8. Esperar 20 s en vez de 10 no abarata de forma medible y deja
+  peleas sin terminar. Sigue pendiente de David.
 
 ## Ronda 427 (F407): el despliegue por arma en el mixto (2026-12-06; `tools/torneo-data/t427/`; solo sim)
 
