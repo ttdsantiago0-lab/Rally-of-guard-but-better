@@ -67,9 +67,9 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F385]] | O9 | lanzada | 2026-12-05 | ¿Cuesta tick `quickRetarget` por defecto en el tope de 400? |
-| [[F416]] | O9 | pendiente | 2026-12-06 | Escala: 2.º lote de `arrows:ttl:20` a 400 / 450 / 500 |
-| [[F417]] | O7 | pendiente | 2026-12-06 | Cuerpo a cuerpo a 32: escalera fina 32–40, 2.ª semilla y defectos de hoy |
-| [[F418]] | O7 | pendiente | 2026-12-06 | Guardias contra guardias: Rally 32 cuerpo a cuerpo contra GV, malla fina 32–44 y 2.ª semilla |
+| [[F416]] | O9 | lanzada | 2026-12-06 | Escala: 2.º lote de `arrows:ttl:20` a 400 / 450 / 500 |
+| [[F417]] | O7 | lanzada | 2026-12-06 | Cuerpo a cuerpo a 32: escalera fina 32–40, 2.ª semilla y defectos de hoy |
+| [[F418]] | O7 | lanzada | 2026-12-06 | Guardias contra guardias: Rally 32 cuerpo a cuerpo contra GV, malla fina 32–44 y 2.ª semilla |
 
 ## Cerradas recientes (20 de 387; todas en las notas de objetivo)
 
