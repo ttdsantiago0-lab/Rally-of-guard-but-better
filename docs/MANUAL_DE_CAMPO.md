@@ -1737,6 +1737,14 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   contra 64) el completo gana siempre con ~18 vivos. **Confirmado (solo sim): la capa de grupo en mixto a 64 vale
   ≈ 1,19× con el mejor despliegue en los dos bandos.**
 
+## Ronda 447 (F427): el mixto a 16 con despliegue fijo (2026-12-06; `tools/torneo-data/t447/`; solo sim)
+
+- Con ajedrezado en los dos bandos, 16 guardias con Rally completo (8 arcos, 8 espadas) empatan con ~18 que solo tienen
+  la parte individual (**≈ 1,10×**); la escalera 16–22 es recta. A igualdad (16 contra 16) el completo gana el 93 % con
+  ~5 vivos (+18 pp de vida); a 18 ya pierde algo más de la mitad; a 20 pierde siempre.
+- Igual que la cifra de F389: aquí el despliegue solo inflaba la fila de 20. **Confirmado (solo sim): la capa de grupo
+  en mixto vale ≈ 1,10× a 16, ≈ 1,12× a 32 y ≈ 1,18× a 64.**
+
 ## Ronda 431 (F411): el mixto a 32 con despliegue fijo (2026-12-06; `tools/torneo-data/t431/`; solo sim)
 
 - Con ajedrezado en los dos bandos, la escalera a 32 también es recta: cada guardia de más del bando sin capa de grupo
