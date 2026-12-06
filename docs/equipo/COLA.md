@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (41)
+## Vivas (43)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -69,6 +69,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F385]] | O9 | lanzada | 2026-12-05 | ¿Cuesta tick `quickRetarget` por defecto en el tope de 400? |
 | [[F424]] | O9 | lanzada | 2026-12-06 | Escala: ¿con `arrows:ttl:20` deja de costar `quickRetarget` a 400? |
 | [[F425]] | O4 | lanzada | 2026-12-06 | Caballería mixta a 112 / 144 Pax con los defectos de hoy: ¿`quickRetarget` mueve la cifra de O4? |
+| [[F428]] | O7 | pendiente | 2026-12-06 | Mixto a 16 con ajedrezado: 2.ª semilla de la escalera M\* |
+| [[F429]] | O7 | pendiente | 2026-12-06 | Guardias contra guardias: Rally 16 mixto contra GV con ajedrezado |
 
 ## Cerradas recientes (20 de 397; todas en las notas de objetivo)
 
