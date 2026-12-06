@@ -1,0 +1,197 @@
+{
+  "batch": "20261206-090514-t452-cab-comp144",
+  "preset": "t452-cab-comp144",
+  "tickrate": "sprint",
+  "runs": 111,
+  "scenarios": {
+    "t452-e4a4": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.8,
+        "se": 0.07
+      },
+      "redWin": {
+        "mean": 0.2,
+        "se": 0.07
+      },
+      "blueSurvivors": {
+        "mean": 2.67,
+        "se": 0.29
+      },
+      "redSurvivors": {
+        "mean": 2.43,
+        "se": 1.04
+      },
+      "blueCasualties": {
+        "mean": 5.33,
+        "se": 0.29
+      },
+      "seconds": {
+        "mean": 58.83,
+        "se": 2.52
+      },
+      "blueDamage": {
+        "mean": 766.75,
+        "se": 27.13
+      },
+      "redDamage": {
+        "mean": 143.04,
+        "se": 7.94
+      },
+      "blueAccuracy": {
+        "mean": 0.64,
+        "se": 0.01
+      },
+      "meanEnemyDist": {
+        "mean": 42.57,
+        "se": 0.57
+      },
+      "cohesion": {
+        "mean": 19.06,
+        "se": 1.73
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.19,
+        "se": 0.01
+      },
+      "perfPeakMs": {
+        "mean": 2.4,
+        "se": 0.16
+      },
+      "stuck": 0,
+      "timeouts": 0
+    },
+    "t452-e2a6": {
+      "n": 28,
+      "blueWin": {
+        "mean": 0.36,
+        "se": 0.09
+      },
+      "redWin": {
+        "mean": 0.64,
+        "se": 0.09
+      },
+      "blueSurvivors": {
+        "mean": 1.57,
+        "se": 0.44
+      },
+      "redSurvivors": {
+        "mean": 28.46,
+        "se": 5.67
+      },
+      "blueCasualties": {
+        "mean": 6.43,
+        "se": 0.44
+      },
+      "seconds": {
+        "mean": 56.08,
+        "se": 2.4
+      },
+      "blueDamage": {
+        "mean": 1273.77,
+        "se": 36.56
+      },
+      "redDamage": {
+        "mean": 188.82,
+        "se": 11.53
+      },
+      "blueAccuracy": {
+        "mean": 0.79,
+        "se": 0.02
+      },
+      "meanEnemyDist": {
+        "mean": 42.3,
+        "se": 0.63
+      },
+      "cohesion": {
+        "mean": 19.98,
+        "se": 1.71
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.26,
+        "se": 0.01
+      },
+      "perfPeakMs": {
+        "mean": 2.33,
+        "se": 0.06
+      },
+      "stuck": 0,
+      "timeouts": 0
+    },
+    "t452-a8": {
+      "n": 24,
+      "blueWin": {
+        "mean": 0.1,
+        "se": 0.04
+      },
+      "redWin": {
+        "mean": 0.9,
+        "se": 0.04
+      },
+      "blueSurvivors": {
+        "mean": 0.42,
+        "se": 0.19
+      },
+      "redSurvivors": {
+        "mean": 63.67,
+        "se": 6.46
+      },
+      "blueCasualties": {
+        "mean": 7.58,
+        "se": 0.19
+      },
+      "seconds": {
+        "mean": 76.98,
+        "se": 11.13
+      },
+      "blueDamage": {
+        "mean": 1656.16,
+        "se": 60.42
+      },
+      "redDamage": {
+        "mean": 231.49,
+        "se": 8.21
+      },
+      "blueAccuracy": {
+        "mean": 0.88,
+        "se": 0.01
+      },
+      "meanEnemyDist": {
+        "mean": 38.93,
+        "se": 0.89
+      },
+      "cohesion": {
+        "mean": 22.7,
+        "se": 2.27
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.26,
+        "se": 0.02
+      },
+      "perfPeakMs": {
+        "mean": 2.53,
+        "se": 0.16
+      },
+      "stuck": 0,
+      "timeouts": 5
+    }
+  },
+  "findings": [
+    "SIN ENFRENTAMIENTO: t452-a8 - 21 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)",
+    "SIN ENFRENTAMIENTO: t452-e2a6 - 6 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)",
+    "SIN ENFRENTAMIENTO: t452-e4a4 - 1 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)",
+    "t452-e4a4: el ganador cambia entre sprint y velocidad normal con la misma semilla (la IA no es determinista; si se repite en varios lotes, revisar)"
+  ]
+}
