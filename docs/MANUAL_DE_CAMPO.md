@@ -1833,3 +1833,10 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   parte individual (cruce 74,1; F422 74,4; unión 74,3). A 68 ganan siempre con +17 pp de vida; a 74 es una moneda; a 78
   pierden el 97 %. **Confirmado (solo sim, 2 semillas: F422, F423): la capa de grupo cuerpo a cuerpo a 64 vale
   ≈ 1,16×** (a 32 ≈ 1,13×): no se diluye al doblar el tamaño, pero crece mucho menos que en arcos (≈ 1,26×).
+
+## Ronda 445 (F425): caballería mixta contra 112 / 144 Pax con los defectos de hoy (2026-12-06; `tools/torneo-data/t445/`; solo sim)
+
+- 4 jinetes con espada y 4 arqueros montados ganan siempre a 112 Pax y vuelven con 4,6 de 8 (F304, antes de
+  `quickRetarget`: 4,7). A 144 ganan el 87 % pero quedan 3,1 vivos, y casi ningún espadachín (0,03 de 4).
+  **Confirmado (solo sim, n = 30): la cifra "aguanta 112" sigue en pie; `quickRetarget` no cambia nada en caballería**
+  (vivos +0,2 ± 0,3 a 112, 0 a 144).
