@@ -1760,3 +1760,9 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   22 de 32 vivos.
 - Cifras contra GV con el mismo despliegue: mixto 32 ≈ 1,49×, mixto 64 ≈ 1,73× (ronda 430); cuerpo a cuerpo 32 ≈ 1,15×.
   **Confirmado (solo sim, una semilla): Rally mixto a 32 vale ≈ 1,5× contra GV.**
+
+## Ronda 432 (F412): la escalera del mixto a 64, otra semilla (2026-12-06; `tools/torneo-data/t432/`; solo sim)
+
+- Misma escalera que la ronda 429 con otra semilla: fila a fila sale igual (diferencias < 1 pp) y M\* cae en ≈ 75,6.
+  **Confirmado (solo sim, 2 semillas, n = 60): la capa de grupo en mixto a 64 vale ≈ 1,18× (M\* ≈ 75,8)**; a igualdad
+  el completo gana el 100 % con ~18 de 64 vivos (+20,7 pp de vida).
