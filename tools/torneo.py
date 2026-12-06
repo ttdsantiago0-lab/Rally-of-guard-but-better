@@ -7480,6 +7480,55 @@ def gen_despliegue427(seeds=30):
         p['minutes'] = 3
     save(d); print(','.join(presets))
 
+def _aj_seq(m, width=16):
+    """F409: ajedrezado de m guardias en LINE (ancho 16 para m <= 85). Filas de 16; la última (r = m mod 16) centrada,
+    su guardia j en la columna j + (16 - r)/2. Arma de (fila k, columna c) = espada si k + c es par (periodo 32 de F407);
+    así ninguna columna repite arma en dos filas seguidas, también en la fila incompleta."""
+    seq, k = [], 0
+    while len(seq) < m:
+        n = min(width, m - len(seq))
+        off = (width - n) // 2
+        seq += ['melee' if (k + j + off) % 2 == 0 else 'archer' for j in range(n)]
+        k += 1
+    return seq
+
+def _aj_check(m, seq, width=16):
+    """F409: comprueba columnas sin arma repetida en filas seguidas y m/2 espadas, m/2 arcos."""
+    grid, i, k = {}, 0, 0
+    while i < m:
+        n = min(width, m - i)
+        off = (width - n) // 2
+        for j in range(n):
+            grid[(k, j + off)] = seq[i + j]
+        i += n; k += 1
+    ok_cols = all(grid[(r, c)] != grid[(r - 1, c)] for (r, c) in grid if r > 0 and (r - 1, c) in grid)
+    ok_n = seq.count('melee') == m // 2 and seq.count('archer') == m // 2 and m % 2 == 0
+    print(f'F409 aj({m}): filas {k}, última {m - (k - 1) * width}, columnas ok {ok_cols}, '
+          f'espadas {seq.count("melee")}, arcos {seq.count("archer")}')
+    return ok_cols and ok_n
+
+def gen_escaleraaj429(seeds=30):
+    """F409 (O7): escalera M* del mixto a 64 con despliegue fijo: ajedrezado (aj) en los dos bandos, también la fila
+    incompleta cruzada. Copias de t376-c64-s70 / t376-s70-c64 (como gen_despliegue427): completo 64 en aj(64),
+    individual M = 64..84 en aj(M). 12 filas, preset t429-escalera-aj, n = 30, minutes 3, sin mods, seed 41800 pareada
+    con F407 / F382. Sin Java."""
+    d = load()
+    cs, sc = 't376-c64-s70', 't376-s70-c64'
+    aj64 = _aj_seq(64)
+    if not _aj_check(64, aj64):
+        raise SystemExit('F409: aj(64) no pasa la comprobación; no se guarda nada')
+    rows = []
+    for m in (64, 68, 72, 76, 80, 84):
+        s = _aj_seq(m)
+        if not _aj_check(m, s):
+            print(f'F409: aj({m}) falla; fila omitida'); continue
+        rows.append((f't429-c64-s{m}', cs, {'red': m, 'redSpec': {'role': _mix(s)}, 'role': _mix(aj64)}))
+        rows.append((f't429-s{m}-c64', sc, {'blue': m, 'role': _mix(s), 'redSpec': {'role': _mix(aj64)}}))
+    presets = _copies(d, tuple(rows), 't429-', 'F409', lambda sid: 't429-escalera-aj', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -7538,7 +7587,7 @@ if __name__ == '__main__':
                    ('gen-cabseca422', gen_cabseca422), ('gen-qrgv423', gen_qrgv423),
                    ('gen-asedio424', gen_asedio424), ('gen-parejas425', gen_parejas425),
                    ('gen-flechas426', gen_flechas426), ('gen-despliegue427', gen_despliegue427),
-                   ('gen-asedio428', gen_asedio428)):
+                   ('gen-asedio428', gen_asedio428), ('gen-escaleraaj429', gen_escaleraaj429)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
