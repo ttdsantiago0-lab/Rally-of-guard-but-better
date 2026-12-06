@@ -7963,6 +7963,66 @@ def gen_qrgvaj449(seeds=30):
             sc['minutes'] = 3
     save(d); print(','.join(presets))
 
+def gen_qrarcos450(seeds=30):
+    """F430 (O7): 2.ª semilla de la escalera M* de arcos a 32. Copia exacta del brazo defecto de gen_qrarcos411 /
+    gen_qrarcos413 (base t169-gvg-espejo-8 + off:lowRetreat + melee:sync, role/redSpec.role = archer; c-s con
+    off:group:red, s-c con off:group; sin off:quickRetarget) con completo 32 y M = 36/40/44/48 ->
+    t450-a32-c32-s{M} / t450-a32-s{M}-c32. 8 filas, preset t450-arcos32-2, n = 30, minutes 3, sin mods,
+    seed 51900 (nueva, pareada entre filas). Sin Java."""
+    d = load()
+    base, nr = 't169-gvg-espejo-8', ['off:lowRetreat', 'melee:sync']
+    arc = {'role': 'archer', 'redSpec': {'role': 'archer'}}
+    rows = []
+    for m in (36, 40, 44, 48):
+        rows += [(f't450-a32-c32-s{m}', base, dict({'tags': nr + ['off:group:red'], 'blue': 32, 'red': m}, **arc)),
+                 (f't450-a32-s{m}-c32', base, dict({'tags': nr + ['off:group'], 'blue': m, 'red': 32}, **arc))]
+    presets = _copies(d, tuple(rows), 't450-', 'F430', lambda sid: 't450-arcos32-2', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    for sc in d['scenarios']:
+        if sc['id'].startswith('t450-'):
+            sc['minutes'] = 3
+    save(d); print(','.join(presets))
+
+def gen_qrgvaj451(seeds=30):
+    """F431 (O7): 2.ª semilla de gen_qrgvaj449: copia exacta (bases t217-cac-sync / t169-gvg-espejo-8, mismas
+    etiquetas, Rally 16 en aj(16) contra GV M = 16/20/24/28/32 en aj(M)) con prefijo t451- y preset t451-qr-gv16aj2.
+    10 filas, n = 30, minutes 3, sin mods, seed 51500 (nueva, pareada entre filas). Sin Java."""
+    d = load()
+    nf = ['norally', 'norally:fight']
+    ff = ['bow:gv', 'gv:noFriendlyCheck']
+    r16 = _ajw_seq(16)
+    if not _ajw_check(16, r16):
+        raise SystemExit('F431: aj(16) no pasa la comprobación; no se guarda nada')
+    rows = []
+    for m in (16, 20, 24, 28, 32):
+        g = _ajw_seq(m)
+        if not _ajw_check(m, g):
+            raise SystemExit(f'F431: aj({m}) no pasa la comprobación; no se guarda nada')
+        rows += [(f't451-r16-gv{m}', 't217-cac-sync',
+                  {'tags': list(ff), 'blue': 16, 'red': m, 'role': _mix(r16), 'redSpec': {'role': _mix(g)}}),
+                 (f't451-gv{m}-r16', 't169-gvg-espejo-8',
+                  {'tags': ['off:lowRetreat', 'melee:sync'] + nf + ff, 'blue': m, 'red': 16,
+                   'role': _mix(g), 'redSpec': {'role': _mix(r16)}})]
+    presets = _copies(d, tuple(rows), 't451-', 'F431', lambda sid: 't451-qr-gv16aj2', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    for sc in d['scenarios']:
+        if sc['id'].startswith('t451-'):
+            sc['minutes'] = 3
+    save(d); print(','.join(presets))
+
+def gen_cabcomp452(seeds=30):
+    """F432 (O4): caballería a 144 Pax por composición. Copias exactas de t79-p48-cab-escudos con red = 144 (como
+    t445-p144-def) cambiando solo el rol azul: t452-e4a4 = mix:shield@m=4,archer@m=4 (control), t452-e2a6 =
+    mix:shield@m=2,archer@m=6, t452-a8 = mix:archer@m=8. 3 filas, preset t452-cab-comp144, n = 30,
+    mods=bestiario, seed 51700 pareada. Sin Java."""
+    d = load()
+    rows = tuple((f't452-{k}', 't79-p48-cab-escudos', {'red': 144, 'role': r}) for k, r in (
+        ('e4a4', 'mix:shield@m=4,archer@m=4'), ('e2a6', 'mix:shield@m=2,archer@m=6'), ('a8', 'mix:archer@m=8')))
+    presets = _copies(d, rows, 't452-', 'F432', lambda sid: 't452-cab-comp144', seeds)
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -8031,7 +8091,8 @@ if __name__ == '__main__':
                    ('gen-equivale442', gen_equivale442), ('gen-equivale443', gen_equivale443),
                    ('gen-qrttl444', gen_qrttl444), ('gen-cabhoy445', gen_cabhoy445),
                    ('gen-escaleraaj447', gen_escaleraaj447), ('gen-escaleraaj448', gen_escaleraaj448),
-                   ('gen-qrgvaj449', gen_qrgvaj449)):
+                   ('gen-qrgvaj449', gen_qrgvaj449), ('gen-qrarcos450', gen_qrarcos450),
+                   ('gen-qrgvaj451', gen_qrgvaj451), ('gen-cabcomp452', gen_cabcomp452)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
