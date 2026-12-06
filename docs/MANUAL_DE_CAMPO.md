@@ -1847,3 +1847,10 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   `quickRetarget`: 4,7). A 144 ganan el 87 % pero quedan 3,1 vivos, y casi ningún espadachín (0,03 de 4).
   **Confirmado (solo sim, n = 30): la cifra "aguanta 112" sigue en pie; `quickRetarget` no cambia nada en caballería**
   (vivos +0,2 ± 0,3 a 112, 0 a 144).
+
+## Ronda 449 (F429): 16 guardias Rally contra guardias GV, con ajedrezado (2026-12-06; `tools/torneo-data/t449/`; solo sim)
+
+- 16 guardias Rally mixtos (8 arcos, 8 espadas) empatan con **≈ 23 guardias GV** también mixtos (≈ 1,43×; antes del
+  ajedrezado, F392 daba 25). A igualdad ganan siempre con 13 vivos; contra 20 ganan el 93 % con 8 vivos; contra 24
+  pierden 3 de cada 4.
+- Serie con ajedrezado (solo sim): **16 → ≈ 1,43×, 32 → ≈ 1,49×, 64 → ≈ 1,73×**; la de 16 con una sola semilla.
