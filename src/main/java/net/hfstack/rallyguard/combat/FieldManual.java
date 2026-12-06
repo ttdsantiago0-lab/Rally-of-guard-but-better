@@ -399,6 +399,9 @@ public final class FieldManual {
     private static final java.util.Map<java.util.UUID, Long> KITE_UNTIL = new java.util.HashMap<>();
     /** Simulation only: no stepping back (tag {@code off:kite}). */
     public static boolean simNoKite;
+    /** F433 (2026-12-06), simulation only, tag {@code kite:los}: step back only from a melee enemy the archer can see
+     *  (indoors the old rule stepped back from vindicators behind a wall, forever). Off everywhere else. */
+    public static boolean simKiteLos;
     /** F34 (2026-11-18), simulation tag {@code kite:big=<near>-<far>}: against an enemy with max health >= 200 the
      *  step back starts at {@code near} and goes to {@code far} (centre to centre). Null = the game's rule (F48: config
      *  {@code kiteBig}, 14-22 by default since 2026-11-19). */
@@ -650,17 +653,25 @@ public final class FieldManual {
         double radius = big == null || (simKiteLazy && !bigNear(level)) ? KITE_NEAR : Math.max(KITE_NEAR, big[0]); // F134
         LivingEntity near = null;
         double best = Double.MAX_VALUE;
+        boolean skippedNoLos = false; // F433
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, g.getBoundingBox().inflate(radius),
                 e -> e.isAlive() && (e instanceof Enemy || hostileBig(e, g)) && !(e instanceof RangedAttackMob)
                         && !e.isNoGravity() && !(e instanceof net.minecraft.world.entity.FlyingMob))) {
             double d = e.distanceToSqr(g);
             double reach = big != null && e.getMaxHealth() >= KITE_BIG_HEALTH ? big[0] : KITE_NEAR;
             if (d < reach * reach && d < best) {
+                if (simKiteLos && !g.getSensing().hasLineOfSight(e)) { // F433: a wall in between, no step back
+                    skippedNoLos = true;
+                    continue;
+                }
                 best = d;
                 near = e;
             }
         }
-        if (near == null) return;
+        if (near == null) {
+            if (skippedNoLos) net.hfstack.rallyguard.debug.SimProbe.count(g, "act:kiteNoLos"); // F433
+            return;
+        }
         if (net.hfstack.rallyguard.command.InstructionRunner.simHoldNoKite // F310 (sim only): no step back under HOLD
                 && net.hfstack.rallyguard.command.InstructionRunner.holdFirm(g.getUUID())) {
             net.hfstack.rallyguard.debug.SimProbe.count(g, "act:holdNoKite");

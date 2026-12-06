@@ -7346,6 +7346,49 @@ def gen_dung421(seeds=30):
                 (('ac-v24', ['placeTpl:alexscaves:underground_cabin_3', 'guardians:minecraft:vindicator:24']),
                  ('nada-v24', ['struct', 'guardians:minecraft:vindicator:24'])), seeds, 'F401')
 
+def gen_dungkl453(seeds=30):
+    """F433 (O7): el arquero no retrocede de un enemigo que no ve. Filas de gen_dung421 SIN -solo (capa de grupo
+    puesta): ac-v24 / nada-v24 (control) y ac-v24-kl / nada-v24-kl (+ kite:los, Java F433). Un preset t453-dung-kl,
+    n = 30, 3 min, seed 52100 pareada, mods iceandfire,uranus,jupiter,alexscaves,citadel."""
+    d = load()
+    base = (('ac-v24', ['placeTpl:alexscaves:underground_cabin_3', 'guardians:minecraft:vindicator:24']),
+            ('nada-v24', ['struct', 'guardians:minecraft:vindicator:24']))
+    arms = []
+    for arm, extra in base:
+        arms += [(arm, extra), (arm + '-kl', extra + ['kite:los'])]
+    new, presets = [], {}
+    for arm, extra in arms:
+        sid = f't453-dung-{arm}'
+        new.append({'id': sid, 'terrain': 'flat', 'distance': 20, 'position': 'front',
+                    'tags': ['off:morale', 'nostuck'] + extra,
+                    'blue': {'kind': 'guard', 'count': 8, 'role': 'mix:shield=4,archer=4', 'rank': 1},
+                    'red': {'kind': 'guard', 'count': 0}, 'minutes': 3,
+                    'note': 'F433: mazmorra/llano con/sin kite:los (' + ', '.join(extra) + ')'})
+        presets.setdefault('t453-dung-kl', {'scenarios': [], 'seeds': seeds, 'minutes': 3})['scenarios'].append(sid)
+    replace_round(d, 't453-', new, presets); save(d)
+    print(','.join(presets))
+
+def gen_dungrango454(seeds=30):
+    """F434 (O7): mazmorras con una medida que se mueve: cabaña alexscaves con 10 / 12 / 14 vindicadores, todas con
+    kite:los (F433), con y sin capa de grupo (-solo = + off:group). Un preset t454-dung-rango, n = 30, 3 min,
+    seed 52300 pareada, mods iceandfire,uranus,jupiter,alexscaves,citadel. Sin Java."""
+    _dung_grupo(454, 'dung', 't454-dung-rango',
+                tuple((f'ac-v{n}', ['placeTpl:alexscaves:underground_cabin_3', f'guardians:minecraft:vindicator:{n}',
+                                    'kite:los']) for n in (10, 12, 14)), seeds, 'F434')
+
+def gen_ordespejo455(seeds=30):
+    """F435 (O7): órdenes en plena pelea pareja. Copias de t353-rr100 (espejo Rally contra Rally, 100 v 100,
+    distancia 48, 4 min) con las etiquetas de F235: instruction:<I>, instructionAt:10, ordResp, nostuck, refuge:24
+    para AVANZAR / MANTENER_LINEA / RETIRARSE / FLANQUEAR, y nada = solo ordResp + nostuck (control). Un preset
+    t455-ord-espejo, n = 30, sin mods, seed 52500 pareada. Sin Java."""
+    d = load()
+    rows = tuple((f't455-rr100-{ins.lower()}', 't353-rr100',
+                  {'tags': [f'instruction:{ins}', 'instructionAt:10', 'ordResp', 'nostuck', 'refuge:24']})
+                 for ins in ('AVANZAR', 'MANTENER_LINEA', 'RETIRARSE', 'FLANQUEAR'))
+    rows += (('t455-rr100-nada', 't353-rr100', {'tags': ['ordResp', 'nostuck']}),)
+    presets = _copies(d, rows, 't455-', 'F435', lambda sid: 't455-ord-espejo', seeds)
+    save(d); print(','.join(presets))
+
 def gen_cabseca422(seeds=30):
     """F402 (O4): como gen_cabseca398 pero contra 48 Pax (base t79-p48-cab-escudos: 4 escudos + 4 arcos montados,
     arena 160): lleno (control) · seco (+ ammo:2) · espada (+ ammo:2, sidearm:sword). Preset t422-cab-seca48, n = 30,
@@ -8092,7 +8135,9 @@ if __name__ == '__main__':
                    ('gen-qrttl444', gen_qrttl444), ('gen-cabhoy445', gen_cabhoy445),
                    ('gen-escaleraaj447', gen_escaleraaj447), ('gen-escaleraaj448', gen_escaleraaj448),
                    ('gen-qrgvaj449', gen_qrgvaj449), ('gen-qrarcos450', gen_qrarcos450),
-                   ('gen-qrgvaj451', gen_qrgvaj451), ('gen-cabcomp452', gen_cabcomp452)):
+                   ('gen-qrgvaj451', gen_qrgvaj451), ('gen-cabcomp452', gen_cabcomp452),
+                   ('gen-dungkl453', gen_dungkl453), ('gen-dungrango454', gen_dungrango454),
+                   ('gen-ordespejo455', gen_ordespejo455)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':

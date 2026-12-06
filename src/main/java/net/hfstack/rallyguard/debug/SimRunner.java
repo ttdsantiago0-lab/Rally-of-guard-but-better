@@ -960,6 +960,29 @@ public final class SimRunner {
             n++;
         }
         net.hfstack.rallyguard.debug.sim.SimExtras.put("struct:blueDist", n == 0 ? -1 : Math.round(10.0D * sum / n) / 10.0D);
+        // F433: are the reds left sealed away? redLeft = living reds, redSeen = of those, seen by >= 1 living blue mob,
+        // redNearBlue = mean distance of each living red to its nearest living blue (-1 without reds or blues)
+        int redLeft = 0, redSeen = 0, pairs = 0;
+        double near = 0;
+        for (LivingEntity r : UNITS.get(1)) {
+            if (!r.isAlive()) continue;
+            redLeft++;
+            boolean seen = false;
+            double best = Double.MAX_VALUE;
+            for (LivingEntity b : UNITS.get(0)) {
+                if (!b.isAlive()) continue;
+                best = Math.min(best, b.distanceTo(r));
+                if (!seen && b instanceof net.minecraft.world.entity.Mob m && m.getSensing().hasLineOfSight(r)) seen = true;
+            }
+            if (seen) redSeen++;
+            if (best < Double.MAX_VALUE) {
+                near += best;
+                pairs++;
+            }
+        }
+        net.hfstack.rallyguard.debug.sim.SimExtras.put("struct:redLeft", redLeft);
+        net.hfstack.rallyguard.debug.sim.SimExtras.put("struct:redSeen", redSeen);
+        net.hfstack.rallyguard.debug.sim.SimExtras.put("struct:redNearBlue", pairs == 0 ? -1 : Math.round(10.0D * near / pairs) / 10.0D);
     }
 
     /**

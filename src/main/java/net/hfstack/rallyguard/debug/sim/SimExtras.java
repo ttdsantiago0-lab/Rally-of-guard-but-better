@@ -197,6 +197,7 @@ public final class SimExtras {
         net.hfstack.rallyguard.combat.FieldManual.simKiteBigOff = "big=off".equals(s.tag("kite")); // F48: the old 6-11 rule
         net.hfstack.rallyguard.combat.FieldManual.simHostileBig = s.tags().contains("kite:hostileBig"); // F117
         net.hfstack.rallyguard.combat.FieldManual.simKiteLazy = s.tags().contains("perf:kiteLazy"); // F134
+        net.hfstack.rallyguard.combat.FieldManual.simKiteLos = s.tags().contains("kite:los"); // F433
         net.hfstack.rallyguard.tactics.Tactics.simCloserReuse = s.tags().contains("perf:closerReuse"); // F144
         net.hfstack.rallyguard.tactics.Tactics.simCloserYield = !s.tags().contains("off:closerYield"); // F158, F166, F176: ON unless off:closerYield
         net.hfstack.rallyguard.combat.RangedFireGoal.simNoHighAbove = s.tags().contains("fire:noHighAbove"); // F118
@@ -2041,6 +2042,7 @@ public final class SimExtras {
         resetPursuit();
         net.hfstack.rallyguard.combat.FieldManual.simKiteBig = null; // F34: never outlives its run
         net.hfstack.rallyguard.combat.FieldManual.simKiteBigOff = false; // F48
+        net.hfstack.rallyguard.combat.FieldManual.simKiteLos = false; // F433: never outlives its run
         net.hfstack.rallyguard.order.Engagement.simBigCap = 0; // F43: never outlives its run
         net.hfstack.rallyguard.force.SituationReports.simSliceReports = false; // F60: never outlives its run
         net.hfstack.rallyguard.force.Leadership.simOnePassUnitXp = true; // F61, F74: back to the default outlives its run
