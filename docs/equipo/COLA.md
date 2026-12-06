@@ -68,15 +68,13 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F385]] | O9 | lanzada | 2026-12-05 | ¿Cuesta tick `quickRetarget` por defecto en el tope de 400? |
 | [[F416]] | O9 | lanzada | 2026-12-06 | Escala: 2.º lote de `arrows:ttl:20` a 400 / 450 / 500 |
-| [[F417]] | O7 | lanzada | 2026-12-06 | Cuerpo a cuerpo a 32: escalera fina 32–40, 2.ª semilla y defectos de hoy |
-| [[F418]] | O7 | lanzada | 2026-12-06 | Guardias contra guardias: Rally 32 cuerpo a cuerpo contra GV, malla fina 32–44 y 2.ª semilla |
+| [[F419]] | O7 | pendiente | 2026-12-06 | Arcos a 64: 2.ª semilla de la escalera M\* en malla fina 76–84 |
+| [[F420]] | O7 | pendiente | 2026-12-06 | Guardias contra guardias: Rally 64 cuerpo a cuerpo contra GV, escalera 64–84 |
 
-## Cerradas recientes (20 de 387; todas en las notas de objetivo)
+## Cerradas recientes (20 de 389; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F396]] | O7 | M\* ≈ 81 (≈ 1,27×) |
-| [[F397]] | O9 | TOPE HOY 350 |
 | [[F398]] | O7 | ≥ 4,75× (cota) |
 | [[F399]] | O7 | PAGA A 8 en mixto: M\* ≈ 8,5 (≈ 1,07×) por cruce interpolado 8–9 |
 | [[F400]] | O7 | CONFIRMA M\* ≈ 8,5 (≈ 1,07×) |
@@ -95,6 +93,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F413]] | O7 | MONÓTONO, M\* ≈ 47,7 (≈ 1,49×) |
 | [[F414]] | O7 | Veredicto: **CONFIRMA, M\* ≈ 35,9 (≈ 1,12×); unión F411 + F414 n = 60: M\* ≈ 35,8 (≈ 1,12×), confirmada con 2 |
 | [[F415]] | O7 | Veredicto: **CONFIRMA, M\* ≈ 47,5 (≈ 1,48×); unión F413 + F415 n = 60: M\* ≈ 47,6 (≈ 1,49×), confirmada con 2 |
+| [[F417]] | O7 | (en [[Turnos 2026-12-06]]) Veredictos nuevos: [[F417]] |
+| [[F418]] | O7 | (en [[Turnos 2026-12-06]]) Veredictos nuevos: [[F417]] |
 
 ## Objetivos
 
