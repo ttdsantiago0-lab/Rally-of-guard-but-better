@@ -1815,3 +1815,10 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   F420 73,0; unión 73,1). A igualdad ganan siempre con +22 pp de vida; a 72 ganan el 68 %; a 76 pierden el 87 %.
   **Confirmado (solo sim, 2 semillas: F420, F421): contra GV, Rally cuerpo a cuerpo a 64 vale ≈ 1,14×**, igual que a 32
   (≈ 1,15×): en cuerpo a cuerpo la ventaja no crece con el tamaño; en mixto sí (1,49× → 1,73×).
+
+## Ronda 443 (F423): coordinación cuerpo a cuerpo a 64, otra semilla (2026-12-06; `tools/torneo-data/t443/`; solo sim)
+
+- Con otra semilla y malla de 2 en 2 (68–78), 64 espadachines con Rally completo empatan con ~74 que solo tienen la
+  parte individual (cruce 74,1; F422 74,4; unión 74,3). A 68 ganan siempre con +17 pp de vida; a 74 es una moneda; a 78
+  pierden el 97 %. **Confirmado (solo sim, 2 semillas: F422, F423): la capa de grupo cuerpo a cuerpo a 64 vale
+  ≈ 1,16×** (a 32 ≈ 1,13×): no se diluye al doblar el tamaño, pero crece mucho menos que en arcos (≈ 1,26×).
