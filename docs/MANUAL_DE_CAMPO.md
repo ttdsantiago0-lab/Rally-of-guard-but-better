@@ -1801,3 +1801,10 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   ~37 de Guard Villagers nativo (cruce 36,7, igual que F308). A igualdad ganan siempre con +24 pp de vida; a 36 ganan
   el 70 %; a 40 pierden el 97 %. **Confirmado (solo sim, 2 semillas: F308, F418): contra GV, Rally cuerpo a cuerpo a
   32 vale ≈ 1,15×** (frente a ≈ 1,49× del mixto: la ventaja contra GV está sobre todo en el fuego).
+
+## Ronda 439 (F419): cuánto vale la coordinación de arcos a 64, otra semilla (2026-12-06; `tools/torneo-data/t439/`; solo sim)
+
+- Con otra semilla y malla de 2 en 2 (76–84), la escalera baja recta y cruza en 80,9 (antes 81,0): 64 arqueros con
+  Rally completo empatan con ~81 que solo tienen la parte individual; a 76 ganan el 90 % con +8 pp de vida, a 84 pierden
+  el 92 %. **Confirmado (solo sim, 2 semillas: F396, F419): la capa de grupo en arcos a 64 vale ≈ 1,26×** (igual que a
+  32, ≈ 1,28×).
