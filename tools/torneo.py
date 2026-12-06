@@ -7839,6 +7839,23 @@ def gen_equivale442(seeds=30):
             sc['minutes'] = 3
     save(d); print(','.join(presets))
 
+def gen_equivale443(seeds=30):
+    """F423 (O7): 2.a semilla de F422. Copia exacta de gen_equivale442 cambiando solo la malla
+    M = 68/70/72/74/76/78 (t443-c64-s{M} con off:group:red / t443-s{M}-c64 con off:group).
+    Preset t443-equivale-cac64-2, 12 filas, n = 30, minutes 3, sin mods, seed 50300 pareada. Sin Java."""
+    d = load()
+    ms = (68, 70, 72, 74, 76, 78)
+    base, nr = 't169-gvg-espejo-8', ['off:lowRetreat', 'melee:sync']
+    rows = tuple((f't443-c64-s{m}', base, {'tags': nr + ['off:group:red'], 'blue': 64, 'red': m}) for m in ms)
+    rows += tuple((f't443-s{m}-c64', base, {'tags': nr + ['off:group'], 'blue': m, 'red': 64}) for m in ms)
+    presets = _copies(d, rows, 't443-', 'F423', lambda sid: 't443-equivale-cac64-2', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    for sc in d['scenarios']:
+        if sc['id'].startswith('t443-'):
+            sc['minutes'] = 3
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -7904,7 +7921,7 @@ if __name__ == '__main__':
                    ('gen-flechas436', gen_flechas436), ('gen-equivale437', gen_equivale437),
                    ('gen-equivalegv438', gen_equivalegv438), ('gen-qrarcos439', gen_qrarcos439),
                    ('gen-equivalegv440', gen_equivalegv440), ('gen-equivalegv441', gen_equivalegv441),
-                   ('gen-equivale442', gen_equivale442)):
+                   ('gen-equivale442', gen_equivale442), ('gen-equivale443', gen_equivale443)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
