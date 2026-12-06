@@ -9072,6 +9072,40 @@
    ],
    "seeds": 30,
    "minutes": 3
+  },
+  "t432-escalera-aj2": {
+   "scenarios": [
+    "t432-c64-s64",
+    "t432-s64-c64",
+    "t432-c64-s68",
+    "t432-s68-c64",
+    "t432-c64-s72",
+    "t432-s72-c64",
+    "t432-c64-s76",
+    "t432-s76-c64",
+    "t432-c64-s80",
+    "t432-s80-c64",
+    "t432-c64-s84",
+    "t432-s84-c64"
+   ],
+   "seeds": 30,
+   "minutes": 3
+  },
+  "t433-qr-gv32aj": {
+   "scenarios": [
+    "t433-r32-gv32",
+    "t433-gv32-r32",
+    "t433-r32-gv40",
+    "t433-gv40-r32",
+    "t433-r32-gv48",
+    "t433-gv48-r32",
+    "t433-r32-gv56",
+    "t433-gv56-r32",
+    "t433-r32-gv64",
+    "t433-gv64-r32"
+   ],
+   "seeds": 30,
+   "minutes": 3
   }
  },
  "checks": [
@@ -142334,6 +142368,603 @@
    },
    "minutes": 3,
    "note": "F411: copia de t373-s36-c32, blue = 48, role = mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1, redSpec = {'role': 'mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1'}"
+  },
+  {
+   "id": "t432-c64-s64",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1",
+    "rank": 1
+   },
+   "red": {
+    "count": 64,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1"
+   },
+   "minutes": 3,
+   "note": "F412: copia de t376-c64-s70, red = 64, redSpec = {'role': 'mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1'}, role = mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1"
+  },
+  {
+   "id": "t432-s64-c64",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1",
+    "rank": 1
+   },
+   "red": {
+    "count": 64,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1"
+   },
+   "minutes": 3,
+   "note": "F412: copia de t376-s70-c64, blue = 64, role = mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1, redSpec = {'role': 'mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1'}"
+  },
+  {
+   "id": "t432-c64-s68",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1",
+    "rank": 1
+   },
+   "red": {
+    "count": 68,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1"
+   },
+   "minutes": 3,
+   "note": "F412: copia de t376-c64-s70, red = 68, redSpec = {'role': 'mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1'}, role = mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1"
+  },
+  {
+   "id": "t432-s68-c64",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 68,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1",
+    "rank": 1
+   },
+   "red": {
+    "count": 64,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1"
+   },
+   "minutes": 3,
+   "note": "F412: copia de t376-s70-c64, blue = 68, role = mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1, redSpec = {'role': 'mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1'}"
+  },
+  {
+   "id": "t432-c64-s72",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1",
+    "rank": 1
+   },
+   "red": {
+    "count": 72,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1"
+   },
+   "minutes": 3,
+   "note": "F412: copia de t376-c64-s70, red = 72, redSpec = {'role': 'mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1'}, role = mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1"
+  },
+  {
+   "id": "t432-s72-c64",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 72,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1",
+    "rank": 1
+   },
+   "red": {
+    "count": 64,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1"
+   },
+   "minutes": 3,
+   "note": "F412: copia de t376-s70-c64, blue = 72, role = mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1, redSpec = {'role': 'mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1'}"
+  },
+  {
+   "id": "t432-c64-s76",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1",
+    "rank": 1
+   },
+   "red": {
+    "count": 76,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1"
+   },
+   "minutes": 3,
+   "note": "F412: copia de t376-c64-s70, red = 76, redSpec = {'role': 'mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1'}, role = mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1"
+  },
+  {
+   "id": "t432-s76-c64",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 76,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1",
+    "rank": 1
+   },
+   "red": {
+    "count": 64,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1"
+   },
+   "minutes": 3,
+   "note": "F412: copia de t376-s70-c64, blue = 76, role = mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1, redSpec = {'role': 'mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1'}"
+  },
+  {
+   "id": "t432-c64-s80",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1",
+    "rank": 1
+   },
+   "red": {
+    "count": 80,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1"
+   },
+   "minutes": 3,
+   "note": "F412: copia de t376-c64-s70, red = 80, redSpec = {'role': 'mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1'}, role = mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1"
+  },
+  {
+   "id": "t432-s80-c64",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 80,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1",
+    "rank": 1
+   },
+   "red": {
+    "count": 64,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1"
+   },
+   "minutes": 3,
+   "note": "F412: copia de t376-s70-c64, blue = 80, role = mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1, redSpec = {'role': 'mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1'}"
+  },
+  {
+   "id": "t432-c64-s84",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1",
+    "rank": 1
+   },
+   "red": {
+    "count": 84,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1"
+   },
+   "minutes": 3,
+   "note": "F412: copia de t376-c64-s70, red = 84, redSpec = {'role': 'mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1'}, role = mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1"
+  },
+  {
+   "id": "t432-s84-c64",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 84,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1",
+    "rank": 1
+   },
+   "red": {
+    "count": 64,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1"
+   },
+   "minutes": 3,
+   "note": "F412: copia de t376-s70-c64, blue = 84, role = mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1, redSpec = {'role': 'mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1'}"
+  },
+  {
+   "id": "t433-r32-gv32",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "norally:red",
+    "off:lowRetreat",
+    "melee:sync",
+    "bow:gv",
+    "gv:noFriendlyCheck"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 32,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1",
+    "rank": 1
+   },
+   "red": {
+    "count": 32,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1"
+   },
+   "minutes": 3,
+   "note": "F413: copia de t217-cac-sync, tags = ['bow:gv', 'gv:noFriendlyCheck'], blue = 32, red = 32, role = mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1, redSpec = {'role': 'mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1'}"
+  },
+  {
+   "id": "t433-gv32-r32",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "norally",
+    "norally:fight",
+    "bow:gv",
+    "gv:noFriendlyCheck"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 32,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1",
+    "rank": 1
+   },
+   "red": {
+    "count": 32,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1"
+   },
+   "minutes": 3,
+   "note": "F413: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'norally', 'norally:fight', 'bow:gv', 'gv:noFriendlyCheck'], blue = 32, red = 32, role = mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1, redSpec = {'role': 'mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1'}"
+  },
+  {
+   "id": "t433-r32-gv40",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "norally:red",
+    "off:lowRetreat",
+    "melee:sync",
+    "bow:gv",
+    "gv:noFriendlyCheck"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 32,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1",
+    "rank": 1
+   },
+   "red": {
+    "count": 40,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1"
+   },
+   "minutes": 3,
+   "note": "F413: copia de t217-cac-sync, tags = ['bow:gv', 'gv:noFriendlyCheck'], blue = 32, red = 40, role = mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1, redSpec = {'role': 'mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1'}"
+  },
+  {
+   "id": "t433-gv40-r32",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "norally",
+    "norally:fight",
+    "bow:gv",
+    "gv:noFriendlyCheck"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 40,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1",
+    "rank": 1
+   },
+   "red": {
+    "count": 32,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1"
+   },
+   "minutes": 3,
+   "note": "F413: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'norally', 'norally:fight', 'bow:gv', 'gv:noFriendlyCheck'], blue = 40, red = 32, role = mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1, redSpec = {'role': 'mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1'}"
+  },
+  {
+   "id": "t433-r32-gv48",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "norally:red",
+    "off:lowRetreat",
+    "melee:sync",
+    "bow:gv",
+    "gv:noFriendlyCheck"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 32,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1",
+    "rank": 1
+   },
+   "red": {
+    "count": 48,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1"
+   },
+   "minutes": 3,
+   "note": "F413: copia de t217-cac-sync, tags = ['bow:gv', 'gv:noFriendlyCheck'], blue = 32, red = 48, role = mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1, redSpec = {'role': 'mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1'}"
+  },
+  {
+   "id": "t433-gv48-r32",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "norally",
+    "norally:fight",
+    "bow:gv",
+    "gv:noFriendlyCheck"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 48,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1",
+    "rank": 1
+   },
+   "red": {
+    "count": 32,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1"
+   },
+   "minutes": 3,
+   "note": "F413: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'norally', 'norally:fight', 'bow:gv', 'gv:noFriendlyCheck'], blue = 48, red = 32, role = mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1, redSpec = {'role': 'mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1'}"
+  },
+  {
+   "id": "t433-r32-gv56",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "norally:red",
+    "off:lowRetreat",
+    "melee:sync",
+    "bow:gv",
+    "gv:noFriendlyCheck"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 32,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1",
+    "rank": 1
+   },
+   "red": {
+    "count": 56,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1"
+   },
+   "minutes": 3,
+   "note": "F413: copia de t217-cac-sync, tags = ['bow:gv', 'gv:noFriendlyCheck'], blue = 32, red = 56, role = mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1, redSpec = {'role': 'mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1'}"
+  },
+  {
+   "id": "t433-gv56-r32",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "norally",
+    "norally:fight",
+    "bow:gv",
+    "gv:noFriendlyCheck"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 56,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1",
+    "rank": 1
+   },
+   "red": {
+    "count": 32,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1"
+   },
+   "minutes": 3,
+   "note": "F413: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'norally', 'norally:fight', 'bow:gv', 'gv:noFriendlyCheck'], blue = 56, red = 32, role = mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1, redSpec = {'role': 'mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1'}"
+  },
+  {
+   "id": "t433-r32-gv64",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "norally:red",
+    "off:lowRetreat",
+    "melee:sync",
+    "bow:gv",
+    "gv:noFriendlyCheck"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 32,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1",
+    "rank": 1
+   },
+   "red": {
+    "count": 64,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1"
+   },
+   "minutes": 3,
+   "note": "F413: copia de t217-cac-sync, tags = ['bow:gv', 'gv:noFriendlyCheck'], blue = 32, red = 64, role = mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1, redSpec = {'role': 'mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1'}"
+  },
+  {
+   "id": "t433-gv64-r32",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "norally",
+    "norally:fight",
+    "bow:gv",
+    "gv:noFriendlyCheck"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1",
+    "rank": 1
+   },
+   "red": {
+    "count": 32,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1"
+   },
+   "minutes": 3,
+   "note": "F413: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'norally', 'norally:fight', 'bow:gv', 'gv:noFriendlyCheck'], blue = 64, red = 32, role = mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1, redSpec = {'role': 'mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1'}"
   }
  ]
 }
