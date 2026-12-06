@@ -1,0 +1,13 @@
+{
+  "batch": "20261206-041438-t426-flechas",
+  "preset": "t426-flechas",
+  "tickrate": "sprint",
+  "runs": 114,
+  "scenarios": {},
+  "findings": [
+    "SIN ENFRENTAMIENTO: t426-400-def - 30 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)",
+    "SIN ENFRENTAMIENTO: t426-400-ttl100 - 28 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)",
+    "SIN ENFRENTAMIENTO: t426-400-ttl20 - 28 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)",
+    "SIN ENFRENTAMIENTO: t426-400-off - 28 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)"
+  ]
+}
