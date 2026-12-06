@@ -1794,3 +1794,10 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   32–40 baja recta y cruza en 36,2: 32 espadachines con Rally completo empatan con ~36 que solo tienen la parte
   individual, y a igualdad ganan siempre con +24 pp de vida. A 38 ya pierden el 93 %. **Confirmado (solo sim, 3
   semillas: F302, F336, F417): la capa de grupo cuerpo a cuerpo a 32 vale ≈ 1,13×.**
+
+## Ronda 438 (F418): Rally cuerpo a cuerpo contra Guard Villagers a 32, otra semilla (2026-12-06; `tools/torneo-data/t438/`; solo sim)
+
+- Con la escalera fina 32–44, fila 32 propia y el golpe sincronizado en juego, 32 espadachines con Rally empatan con
+  ~37 de Guard Villagers nativo (cruce 36,7, igual que F308). A igualdad ganan siempre con +24 pp de vida; a 36 ganan
+  el 70 %; a 40 pierden el 97 %. **Confirmado (solo sim, 2 semillas: F308, F418): contra GV, Rally cuerpo a cuerpo a
+  32 vale ≈ 1,15×** (frente a ≈ 1,49× del mixto: la ventaja contra GV está sobre todo en el fuego).
