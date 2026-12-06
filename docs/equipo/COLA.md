@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (40)
+## Vivas (39)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -67,13 +67,11 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F385]] | O9 | lanzada | 2026-12-05 | ¿Cuesta tick `quickRetarget` por defecto en el tope de 400? |
-| [[F415]] | O7 | lanzada | 2026-12-06 | Guardias contra guardias: Rally 32 mixto contra GV con ajedrezado, 2.º lote |
 
-## Cerradas recientes (20 de 386; todas en las notas de objetivo)
+## Cerradas recientes (20 de 387; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F395]] | O7 | ≥ 3,25× (cota) |
 | [[F396]] | O7 | M\* ≈ 81 (≈ 1,27×) |
 | [[F397]] | O9 | TOPE HOY 350 |
 | [[F398]] | O7 | ≥ 4,75× (cota) |
@@ -93,6 +91,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F412]] | O7 | CONFIRMA, M\* ≈ 75,6 (unión F409 + F412: M\* ≈ 75,8, ≈ 1,18×, confirmada con 2 semillas) |
 | [[F413]] | O7 | MONÓTONO, M\* ≈ 47,7 (≈ 1,49×) |
 | [[F414]] | O7 | Veredicto: **CONFIRMA, M\* ≈ 35,9 (≈ 1,12×); unión F411 + F414 n = 60: M\* ≈ 35,8 (≈ 1,12×), confirmada con 2 |
+| [[F415]] | O7 | Veredicto: **CONFIRMA, M\* ≈ 47,5 (≈ 1,48×); unión F413 + F415 n = 60: M\* ≈ 47,6 (≈ 1,49×), confirmada con 2 |
 
 ## Objetivos
 

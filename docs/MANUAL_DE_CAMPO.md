@@ -1780,3 +1780,10 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   juntas (60 peleas por fila): 32 con Rally completo empatan con ~36 guardias que solo tienen la parte individual, y a
   igualdad ganan siempre con +11,6 pp de vida. **Confirmado (solo sim, 2 semillas): la capa de grupo en mixto a 32
   vale ≈ 1,12×.**
+
+## Ronda 435 (F415): Rally mixto a 32 contra Guard Villagers, otra semilla (2026-12-06; `tools/torneo-data/t435/`; solo sim)
+
+- Con otra semilla la escalera vuelve a ser recta y cruza en el mismo sitio (47,5 frente a 47,7). Con las dos semillas
+  juntas (60 peleas por fila): 32 guardias Rally mixtos (16 espadas, 16 arcos, ajedrezado) empatan con ~48 guardias de
+  Guard Villagers con el mismo despliegue, y a igualdad ganan siempre con +49 pp de vida. **Confirmado (solo sim, 2
+  semillas): contra GV, el mixto a 32 vale ≈ 1,49×.** El fuego amigo de GV crece con su número (≈ 25 % de sus bajas a 56–64).
