@@ -1736,3 +1736,12 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
 - 64 con Rally completo empatan con ~76 guardias que solo tienen la parte individual (**≈ 1,19×**); a igualdad (64
   contra 64) el completo gana siempre con ~18 vivos. **Confirmado (solo sim): la capa de grupo en mixto a 64 vale
   ≈ 1,19× con el mejor despliegue en los dos bandos.**
+
+## Ronda 431 (F411): el mixto a 32 con despliegue fijo (2026-12-06; `tools/torneo-data/t431/`; solo sim)
+
+- Con ajedrezado en los dos bandos, la escalera a 32 también es recta: cada guardia de más del bando sin capa de grupo
+  le quita ~2–3,5 pp al completo, sin saltos.
+- 32 con Rally completo empatan con ~36 guardias que solo tienen la parte individual (**≈ 1,12×**); a igualdad (32
+  contra 32) el completo gana siempre con ~7 vivos (+12 pp de vida). La cifra vieja de 1,25× venía de que el
+  individual luchaba en columnas de la misma arma. **Confirmado (solo sim): la capa de grupo en mixto a 32 vale
+  ≈ 1,12×, menos que a 64 (≈ 1,19×).**
