@@ -67,9 +67,9 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F385]] | O9 | lanzada | 2026-12-05 | ¿Cuesta tick `quickRetarget` por defecto en el tope de 400? |
-| [[F433]] | O7 | pendiente | 2026-12-06 | Mazmorras: el arquero no retrocede de un enemigo que no ve (`kite:los`) |
-| [[F434]] | O7 | pendiente | 2026-12-06 | Mazmorras con una medida que se mueve: 10 / 12 / 14 vindicadores, con y sin capa de grupo |
-| [[F435]] | O7 | pendiente | 2026-12-06 | Órdenes en plena pelea pareja: las cuatro instrucciones en el espejo Rally 100 v 100 |
+| [[F433]] | O7 | lanzada | 2026-12-06 | Mazmorras: el arquero no retrocede de un enemigo que no ve (`kite:los`) |
+| [[F434]] | O7 | lanzada | 2026-12-06 | Mazmorras con una medida que se mueve: 10 / 12 / 14 vindicadores, con y sin capa de grupo |
+| [[F435]] | O7 | lanzada | 2026-12-06 | Órdenes en plena pelea pareja: las cuatro instrucciones en el espejo Rally 100 v 100 |
 
 ## Cerradas recientes (20 de 404; todas en las notas de objetivo)
 
