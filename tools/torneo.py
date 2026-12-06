@@ -7886,6 +7886,31 @@ def gen_cabhoy445(seeds=30):
     presets = _copies(d, tuple(rows), 't445-', 'F425', lambda sid: 't445-cab-hoy', seeds)
     save(d); print(','.join(presets))
 
+def gen_escaleraaj447(seeds=30):
+    """F427 (O7): escalera M* del mixto a 16 con ajedrezado en los dos bandos. Copia de gen_escaleraaj431 (bases
+    t373-c32-s36 / t373-s36-c32) cambiando solo los tamaños: completo 16 en aj(16), individual M = 16/18/20/22 en
+    aj(M) (ancho 16). Se fijan los dos tamaños (las bases traen 32 / 36). 8 filas, preset t447-escalera16-aj, n = 30,
+    minutes 3, sin mods, seed 42900 pareada con F389. Sin Java."""
+    d = load()
+    cs, sc = 't373-c32-s36', 't373-s36-c32'
+    aj16 = _ajw_seq(16)
+    if not _ajw_check(16, aj16):
+        raise SystemExit('F427: aj(16) no pasa la comprobación; no se guarda nada')
+    rows = []
+    for m in (16, 18, 20, 22):
+        s = _ajw_seq(m)
+        if not _ajw_check(m, s):
+            raise SystemExit(f'F427: aj({m}) no pasa la comprobación; no se guarda nada')
+        rows.append((f't447-c16-s{m}', cs, {'blue': 16, 'red': m, 'redSpec': {'role': _mix(s)}, 'role': _mix(aj16)}))
+        rows.append((f't447-s{m}-c16', sc, {'blue': m, 'red': 16, 'role': _mix(s), 'redSpec': {'role': _mix(aj16)}}))
+    presets = _copies(d, tuple(rows), 't447-', 'F427', lambda sid: 't447-escalera16-aj', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    for sc_ in d['scenarios']:
+        if sc_['id'].startswith('t447-'):
+            sc_['minutes'] = 3
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -7952,7 +7977,8 @@ if __name__ == '__main__':
                    ('gen-equivalegv438', gen_equivalegv438), ('gen-qrarcos439', gen_qrarcos439),
                    ('gen-equivalegv440', gen_equivalegv440), ('gen-equivalegv441', gen_equivalegv441),
                    ('gen-equivale442', gen_equivale442), ('gen-equivale443', gen_equivale443),
-                   ('gen-qrttl444', gen_qrttl444), ('gen-cabhoy445', gen_cabhoy445)):
+                   ('gen-qrttl444', gen_qrttl444), ('gen-cabhoy445', gen_cabhoy445),
+                   ('gen-escaleraaj447', gen_escaleraaj447)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
