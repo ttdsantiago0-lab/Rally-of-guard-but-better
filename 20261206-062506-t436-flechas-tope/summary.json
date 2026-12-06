@@ -1,0 +1,15 @@
+{
+  "batch": "20261206-062506-t436-flechas-tope",
+  "preset": "t436-flechas-tope",
+  "tickrate": "sprint",
+  "runs": 84,
+  "scenarios": {},
+  "findings": [
+    "SIN ENFRENTAMIENTO: t436-400-def - 14 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)",
+    "SIN ENFRENTAMIENTO: t436-400-ttl20 - 14 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)",
+    "SIN ENFRENTAMIENTO: t436-450-def - 14 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)",
+    "SIN ENFRENTAMIENTO: t436-450-ttl20 - 14 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)",
+    "SIN ENFRENTAMIENTO: t436-500-def - 14 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)",
+    "SIN ENFRENTAMIENTO: t436-500-ttl20 - 14 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)"
+  ]
+}
