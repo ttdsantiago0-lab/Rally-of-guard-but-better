@@ -1773,3 +1773,10 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   hasta el despawn vanilla. Cada 1000 cuestan ≈ 5 ms de p99 del servidor. Quitarlas a 1–2 s (`arrows:ttl:20`) baja el
   p99 de 53,0 a 42,9 ms y 400 pasa de cumplir 6/28 a 28/28, sin cambiar la pelea. **Confirmado solo en sim**; en el
   juego no existe hasta que David decida (se vería: las flechas clavadas desaparecen antes).
+
+## Ronda 434 (F414): la escalera del mixto a 32, otra semilla (2026-12-06; `tools/torneo-data/t434/`; solo sim)
+
+- Con otra semilla la escalera vuelve a ser recta y cruza en el mismo sitio (35,9 frente a 35,7). Con las dos semillas
+  juntas (60 peleas por fila): 32 con Rally completo empatan con ~36 guardias que solo tienen la parte individual, y a
+  igualdad ganan siempre con +11,6 pp de vida. **Confirmado (solo sim, 2 semillas): la capa de grupo en mixto a 32
+  vale ≈ 1,12×.**
