@@ -3,7 +3,7 @@
   "ultimo_turno": "2026-12-06T09:30:00Z",
   "dia": "2026-12-06",
   "turnos_hoy": {
-    "orquestador": 15,
+    "orquestador": 16,
     "ejecutor": 14,
     "analista": 24
   },
@@ -843,11 +843,11 @@
     "6-dic analista: F405 parejas v2 ESTORBA con la prueba de vida cumplida (-26 a -31 pp de E a 8 y 16): 2.o resultado sin ventaja de MeleePairs (regla 8). F397: quickRetarget a 400 cumple 38 % frente a 88 % sin la regla (coste a escala). F401: la cabana con 24 no mide (vivos clavado en 4, tope 37-40 %)"
   ],
   "ultimo_por_rol": {
-    "orquestador": "2026-12-06T09:20:54Z",
+    "orquestador": "2026-12-06T19:23:55Z",
     "ejecutor": "2026-12-06T09:00:38Z",
     "analista": "2026-12-06T08:44:11Z"
   },
   "fable_dia": "2026-12-06",
-  "fable_hoy": 1,
-  "ultimo_fable": "2026-12-06T04:03:18Z"
+  "fable_hoy": 2,
+  "ultimo_fable": "2026-12-06T19:23:55Z"
 }
