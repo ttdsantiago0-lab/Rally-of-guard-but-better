@@ -1,0 +1,255 @@
+{
+  "batch": "20261206-193356-t453-dung-kl",
+  "preset": "t453-dung-kl",
+  "tickrate": "sprint",
+  "runs": 121,
+  "scenarios": {
+    "t453-dung-ac-v24": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.9,
+        "se": 0.04
+      },
+      "redWin": {
+        "mean": 0.1,
+        "se": 0.04
+      },
+      "blueSurvivors": {
+        "mean": 4.0,
+        "se": 0.0
+      },
+      "redSurvivors": {
+        "mean": 0.33,
+        "se": 0.13
+      },
+      "blueCasualties": {
+        "mean": 4.0,
+        "se": 0.0
+      },
+      "seconds": {
+        "mean": 68.04,
+        "se": 10.94
+      },
+      "blueDamage": {
+        "mean": 629.6,
+        "se": 4.09
+      },
+      "redDamage": {
+        "mean": 103.77,
+        "se": 0.56
+      },
+      "blueAccuracy": {
+        "mean": 0.82,
+        "se": 0.01
+      },
+      "meanEnemyDist": {
+        "mean": 11.87,
+        "se": 0.41
+      },
+      "cohesion": {
+        "mean": 8.82,
+        "se": 0.64
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.08,
+        "se": 0.01
+      },
+      "perfPeakMs": {
+        "mean": 1.48,
+        "se": 0.16
+      },
+      "stuck": 0,
+      "timeouts": 6
+    },
+    "t453-dung-ac-v24-kl": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.93,
+        "se": 0.03
+      },
+      "redWin": {
+        "mean": 0.07,
+        "se": 0.03
+      },
+      "blueSurvivors": {
+        "mean": 3.9,
+        "se": 0.06
+      },
+      "redSurvivors": {
+        "mean": 0.23,
+        "se": 0.12
+      },
+      "blueCasualties": {
+        "mean": 4.1,
+        "se": 0.06
+      },
+      "seconds": {
+        "mean": 62.54,
+        "se": 10.28
+      },
+      "blueDamage": {
+        "mean": 631.23,
+        "se": 4.08
+      },
+      "redDamage": {
+        "mean": 107.83,
+        "se": 1.81
+      },
+      "blueAccuracy": {
+        "mean": 0.82,
+        "se": 0.01
+      },
+      "meanEnemyDist": {
+        "mean": 10.35,
+        "se": 0.84
+      },
+      "cohesion": {
+        "mean": 8.94,
+        "se": 0.84
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.09,
+        "se": 0.01
+      },
+      "perfPeakMs": {
+        "mean": 1.61,
+        "se": 0.09
+      },
+      "stuck": 0,
+      "timeouts": 4
+    },
+    "t453-dung-nada-v24": {
+      "n": 30,
+      "blueWin": {
+        "mean": 1.0,
+        "se": 0.0
+      },
+      "redWin": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "blueSurvivors": {
+        "mean": 4.0,
+        "se": 0.0
+      },
+      "redSurvivors": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "blueCasualties": {
+        "mean": 4.0,
+        "se": 0.0
+      },
+      "seconds": {
+        "mean": 21.98,
+        "se": 0.42
+      },
+      "blueDamage": {
+        "mean": 659.27,
+        "se": 2.38
+      },
+      "redDamage": {
+        "mean": 102.96,
+        "se": 0.0
+      },
+      "blueAccuracy": {
+        "mean": 0.93,
+        "se": 0.01
+      },
+      "meanEnemyDist": {
+        "mean": 10.4,
+        "se": 0.3
+      },
+      "cohesion": {
+        "mean": 10.48,
+        "se": 0.39
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.05,
+        "se": 0.0
+      },
+      "perfPeakMs": {
+        "mean": 0.7,
+        "se": 0.05
+      },
+      "stuck": 0,
+      "timeouts": 0
+    },
+    "t453-dung-nada-v24-kl": {
+      "n": 30,
+      "blueWin": {
+        "mean": 1.0,
+        "se": 0.0
+      },
+      "redWin": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "blueSurvivors": {
+        "mean": 4.0,
+        "se": 0.0
+      },
+      "redSurvivors": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "blueCasualties": {
+        "mean": 4.0,
+        "se": 0.0
+      },
+      "seconds": {
+        "mean": 21.48,
+        "se": 0.3
+      },
+      "blueDamage": {
+        "mean": 658.27,
+        "se": 2.44
+      },
+      "redDamage": {
+        "mean": 103.37,
+        "se": 0.41
+      },
+      "blueAccuracy": {
+        "mean": 0.93,
+        "se": 0.01
+      },
+      "meanEnemyDist": {
+        "mean": 10.09,
+        "se": 0.39
+      },
+      "cohesion": {
+        "mean": 10.21,
+        "se": 0.46
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.05,
+        "se": 0.0
+      },
+      "perfPeakMs": {
+        "mean": 0.69,
+        "se": 0.04
+      },
+      "stuck": 0,
+      "timeouts": 0
+    }
+  },
+  "findings": [
+    "t453-dung-ac-v24: el ganador cambia entre sprint y velocidad normal con la misma semilla (la IA no es determinista; si se repite en varios lotes, revisar)"
+  ]
+}
