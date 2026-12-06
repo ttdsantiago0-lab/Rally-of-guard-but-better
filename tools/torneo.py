@@ -7770,6 +7770,39 @@ def gen_equivalegv438(seeds=30):
             sc['minutes'] = 3
     save(d); print(','.join(presets))
 
+def gen_qrarcos439(seeds=30):
+    """F419 (O7): arcos a 64, 2.a semilla de la escalera M* en malla fina. Copia exacta de gen_qrarcos416 (bases
+    t379-c64-s76 / t379-s76-c64, sin etiqueta = defectos de hoy) con M = 76/78/80/82/84 -> t439-a64-c64-s{M} /
+    t439-a64-s{M}-c64. 10 filas, preset t439-arcos64-2, n = 30, minutes 3, sin mods, seed 49500 pareada. Sin Java."""
+    d = load()
+    rows = []
+    for m in (76, 78, 80, 82, 84):
+        rows += [(f't439-a64-c64-s{m}', 't379-c64-s76', {'red': m}),
+                 (f't439-a64-s{m}-c64', 't379-s76-c64', {'blue': m})]
+    presets = _copies(d, tuple(rows), 't439-', 'F419', lambda sid: 't439-arcos64-2', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    save(d); print(','.join(presets))
+
+def gen_equivalegv440(seeds=30):
+    """F420 (O7): Rally 64 cuerpo a cuerpo contra GV, escalera 64-84. Copia de gen_equivalegv438 (mismas bases y
+    etiquetas) con Rally 64 y GV M = 64/68/72/76/80/84 (t440-r64-gv{M} / t440-gv{M}-r64). Preset
+    t440-equivale-gv-cac64, 12 filas, n = 30, minutes 3, sin mods, seed 49700 pareada. Sin Java."""
+    d = load()
+    nf = ['norally', 'norally:fight']
+    rows = []
+    for m in (64, 68, 72, 76, 80, 84):
+        rows += [(f't440-r64-gv{m}', 't217-cac-sync', {'blue': 64, 'red': m}),
+                 (f't440-gv{m}-r64', 't169-gvg-espejo-8',
+                  {'tags': ['off:lowRetreat', 'melee:sync'] + nf, 'blue': m, 'red': 64})]
+    presets = _copies(d, tuple(rows), 't440-', 'F420', lambda sid: 't440-equivale-gv-cac64', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    for sc in d['scenarios']:
+        if sc['id'].startswith('t440-'):
+            sc['minutes'] = 3
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -7833,7 +7866,8 @@ if __name__ == '__main__':
                    ('gen-escaleraaj432', gen_escaleraaj432), ('gen-qrgvaj433', gen_qrgvaj433),
                    ('gen-escaleraaj434', gen_escaleraaj434), ('gen-qrgvaj435', gen_qrgvaj435),
                    ('gen-flechas436', gen_flechas436), ('gen-equivale437', gen_equivale437),
-                   ('gen-equivalegv438', gen_equivalegv438)):
+                   ('gen-equivalegv438', gen_equivalegv438), ('gen-qrarcos439', gen_qrarcos439),
+                   ('gen-equivalegv440', gen_equivalegv440)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
