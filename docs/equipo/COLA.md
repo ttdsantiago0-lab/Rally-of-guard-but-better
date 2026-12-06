@@ -67,15 +67,13 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F385]] | O9 | lanzada | 2026-12-05 | ¿Cuesta tick `quickRetarget` por defecto en el tope de 400? |
-| [[F404]] | O2 | lanzada | 2026-12-05 | Aldea dura: el asedio parado (arqueros a 50 bloques de Pax bajo techo) |
 | [[F405]] | O7 | lanzada | 2026-12-05 | Parejas cuerpo a cuerpo v2: reparto por cercanía, no por id |
+| [[F407]] | O7 | pendiente | 2026-12-06 | Escaleras no monótonas: ¿es el despliegue (qué arma queda detrás de cuál)? |
 
-## Cerradas recientes (20 de 375; todas en las notas de objetivo)
+## Cerradas recientes (20 de 377; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F383]] | O2 | NEUTRO |
-| [[F384]] | O4 | NEUTRO |
 | [[F386]] | O7 | CONFIRMA |
 | [[F387]] | O7 | M\* ACOTADO = 40 (1,25×) |
 | [[F388]] | O7 | SUBE |
@@ -87,13 +85,15 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F394]] | O7 | M\* ≈ 31 (≈ 1,92×) |
 | [[F395]] | O7 | ≥ 3,25× (cota) |
 | [[F396]] | O7 | M\* ≈ 81 (≈ 1,27×) |
-| [[F397]] | O9 | (en [[Turnos 2026-12-05]]) Veredictos nuevos: ninguno |
+| [[F397]] | O9 | (en [[Turnos 2026-12-06]]) Veredictos nuevos: ninguno. |
 | [[F398]] | O7 | ≥ 4,75× (cota) |
 | [[F399]] | O7 | PAGA A 8 en mixto: M\* ≈ 8,5 (≈ 1,07×) por cruce interpolado 8–9 |
 | [[F400]] | O7 | CONFIRMA M\* ≈ 8,5 (≈ 1,07×) |
-| [[F401]] | O7 | (en [[Turnos 2026-12-05]]) Veredictos nuevos: ninguno |
-| [[F402]] | O4 | (en [[Turnos 2026-12-05]]) Veredictos nuevos: ninguno |
-| [[F403]] | O7 | (en [[Turnos 2026-12-05]]) Veredictos nuevos: ninguno. |
+| [[F401]] | O7 | (en [[Turnos 2026-12-06]]) Veredictos nuevos: ninguno. |
+| [[F402]] | O4 | (en [[Turnos 2026-12-06]]) Veredictos nuevos: ninguno. |
+| [[F403]] | O7 | (en [[Turnos 2026-12-06]]) Veredictos nuevos: ninguno. |
+| [[F404]] | O2 | (en [[Turnos 2026-12-06]]) Veredictos nuevos: ninguno. |
+| [[F406]] | O9 | (en [[Turnos 2026-12-06]]) tamaño solo si F406 dice NO ES EL SUELO. |
 
 ## Objetivos
 
@@ -109,6 +109,6 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 
 ## Bitácora
 
-[[Turnos 2026-11-29]] · [[Turnos 2026-11-30]] · [[Turnos 2026-12-01]] · [[Turnos 2026-12-02]] · [[Turnos 2026-12-03]] · [[Turnos 2026-12-04]] · [[Turnos 2026-12-05]] (las anteriores en `docs/equipo/turnos/`)
+[[Turnos 2026-11-30]] · [[Turnos 2026-12-01]] · [[Turnos 2026-12-02]] · [[Turnos 2026-12-03]] · [[Turnos 2026-12-04]] · [[Turnos 2026-12-05]] · [[Turnos 2026-12-06]] (las anteriores en `docs/equipo/turnos/`)
 
 <!-- fin del índice: lo que se escriba debajo de esta línea se migra a notas con tools/cola_grafo.py -->
