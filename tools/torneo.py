@@ -7911,6 +7911,58 @@ def gen_escaleraaj447(seeds=30):
             sc_['minutes'] = 3
     save(d); print(','.join(presets))
 
+def gen_escaleraaj448(seeds=30):
+    """F428 (O7): 2.ª semilla de la escalera M* del mixto a 16 con ajedrezado: copia exacta de gen_escaleraaj447
+    (mismas bases t373-c32-s36 / t373-s36-c32, aj(16) y aj(M), M = 16/18/20/22, blue y red fijados) con prefijo t448- y
+    preset t448-escalera16-aj2. 8 filas, n = 30, minutes 3, sin mods, seed 51100 (nueva, pareada entre filas). Sin Java."""
+    d = load()
+    cs, sc = 't373-c32-s36', 't373-s36-c32'
+    aj16 = _ajw_seq(16)
+    if not _ajw_check(16, aj16):
+        raise SystemExit('F428: aj(16) no pasa la comprobación; no se guarda nada')
+    rows = []
+    for m in (16, 18, 20, 22):
+        s = _ajw_seq(m)
+        if not _ajw_check(m, s):
+            raise SystemExit(f'F428: aj({m}) no pasa la comprobación; no se guarda nada')
+        rows.append((f't448-c16-s{m}', cs, {'blue': 16, 'red': m, 'redSpec': {'role': _mix(s)}, 'role': _mix(aj16)}))
+        rows.append((f't448-s{m}-c16', sc, {'blue': m, 'red': 16, 'role': _mix(s), 'redSpec': {'role': _mix(aj16)}}))
+    presets = _copies(d, tuple(rows), 't448-', 'F428', lambda sid: 't448-escalera16-aj2', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    for sc_ in d['scenarios']:
+        if sc_['id'].startswith('t448-'):
+            sc_['minutes'] = 3
+    save(d); print(','.join(presets))
+
+def gen_qrgvaj449(seeds=30):
+    """F429 (O7): copia de gen_qrgvaj433 con Rally 16 (aj(16)) contra GV M = 16/20/24/28/32 (aj(M), ancho 16). Mismas
+    bases y etiquetas. Filas t449-r16-gv{M} / t449-gv{M}-r16, preset t449-qr-gv16aj, n = 30, minutes 3, sin mods,
+    seed 51300 (nueva, pareada entre filas). Sin Java."""
+    d = load()
+    nf = ['norally', 'norally:fight']
+    ff = ['bow:gv', 'gv:noFriendlyCheck']
+    r16 = _ajw_seq(16)
+    if not _ajw_check(16, r16):
+        raise SystemExit('F429: aj(16) no pasa la comprobación; no se guarda nada')
+    rows = []
+    for m in (16, 20, 24, 28, 32):
+        g = _ajw_seq(m)
+        if not _ajw_check(m, g):
+            raise SystemExit(f'F429: aj({m}) no pasa la comprobación; no se guarda nada')
+        rows += [(f't449-r16-gv{m}', 't217-cac-sync',
+                  {'tags': list(ff), 'blue': 16, 'red': m, 'role': _mix(r16), 'redSpec': {'role': _mix(g)}}),
+                 (f't449-gv{m}-r16', 't169-gvg-espejo-8',
+                  {'tags': ['off:lowRetreat', 'melee:sync'] + nf + ff, 'blue': m, 'red': 16,
+                   'role': _mix(g), 'redSpec': {'role': _mix(r16)}})]
+    presets = _copies(d, tuple(rows), 't449-', 'F429', lambda sid: 't449-qr-gv16aj', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    for sc in d['scenarios']:
+        if sc['id'].startswith('t449-'):
+            sc['minutes'] = 3
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -7978,7 +8030,8 @@ if __name__ == '__main__':
                    ('gen-equivalegv440', gen_equivalegv440), ('gen-equivalegv441', gen_equivalegv441),
                    ('gen-equivale442', gen_equivale442), ('gen-equivale443', gen_equivale443),
                    ('gen-qrttl444', gen_qrttl444), ('gen-cabhoy445', gen_cabhoy445),
-                   ('gen-escaleraaj447', gen_escaleraaj447)):
+                   ('gen-escaleraaj447', gen_escaleraaj447), ('gen-escaleraaj448', gen_escaleraaj448),
+                   ('gen-qrgvaj449', gen_qrgvaj449)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
