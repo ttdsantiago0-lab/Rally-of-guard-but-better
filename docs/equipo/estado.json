@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-06T06:05:00Z",
+  "ultimo_turno": "2026-12-06T06:40:00Z",
   "dia": "2026-12-06",
   "turnos_hoy": {
     "orquestador": 7,
@@ -136,7 +136,8 @@
     "Informar a David (no bloquea, 4-dic): el arco de Rally dispara a 3,0 con critico forzado y el de GV a 1,6 sin critico (~2x dano por impacto, F370/F371). Es potencia del arma que el jugador nota; decidir si se queda",
     "5-dic t15 (Opus): el analista agoto su presupuesto (24/24) a las 09:04 UTC; F401, F402 y F403 quedan sin leer ~15 h (hasta 00:00 UTC). Subir el tope del analista o repartirlo en el dia = presupuesto de David (no bloquea)",
     "F404 (6-dic): standoff:stale (soltar el stand-off tras 10 s sin vision y sin dano) rompe el asedio del O2 duro (estricta 53/47 -> 100/90 %) a cambio de ~1 arquero de 8 (-2,6 EE en s4a4). Aceptar el coste -> 2.o lote + clave de config; rechazar -> O2 duro sigue estancado",
-    "F408 (6-dic): 2.o lote confirma standoff:stale (seed 46200): O2 duro estricta 47/40 -> 87/83 % (union F404+F408 n=60: +43/+43 pp, +6,0/+5,4 EE) a cambio de ~1,1 arquero de 8 (vivos -1,15/-1,13, -3,5 EE, mueren por bala cruzando la calle). Esperar 20 s (stale:400) no abarata de forma medible (+0,4 vivos, 0,7 EE) y pierde victorias en e4a4 (+1,7 EE solo). En la aldea del juego no cuesta. Aceptar -> clave de config + regresion; rechazar -> O2 duro sigue estancado"
+    "F408 (6-dic): 2.o lote confirma standoff:stale (seed 46200): O2 duro estricta 47/40 -> 87/83 % (union F404+F408 n=60: +43/+43 pp, +6,0/+5,4 EE) a cambio de ~1,1 arquero de 8 (vivos -1,15/-1,13, -3,5 EE, mueren por bala cruzando la calle). Esperar 20 s (stale:400) no abarata de forma medible (+0,4 vivos, 0,7 EE) y pierde victorias en e4a4 (+1,7 EE solo). En la aldea del juego no cuesta. Aceptar -> clave de config + regresion; rechazar -> O2 duro sigue estancado",
+    "Decision reservada (no bloquea): F406 ES EL SUELO: quitar a los 1-5 s las flechas clavadas de los guardias (arrows:ttl) baja el p99 del servidor a 400 v 400 en ~8-10 ms y lo hace cumplir 28/28; el jugador las veria desaparecer antes. Llevarlo al juego (y con que ttl: 20 o 100 ticks) decide David; F416 da el 2.o lote y el tope"
   ],
   "despachadas": [
     "F15",
@@ -397,7 +398,8 @@
     "F409 (6-dic t3, Opus): escalera M* mixto a 64 con aj en los dos bandos, sin Java, t429-escalera-aj, seed 41800, sin mods",
     "F410+F411 (6-dic t4, Opus): rehacer con ajedrezado el mixto contra GV a 64 y la escalera del mixto a 32",
     "F412+F413 (un solo turno de ejecutor, 6-dic t6)",
-    "F414+F415 (un solo turno de ejecutor, 6-dic t7, Opus): 2.os lotes mixto 32 aj (seed 48100) y Rally 32 vs GV aj (seed 48300)"
+    "F414+F415 (un solo turno de ejecutor, 6-dic t7, Opus): 2.os lotes mixto 32 aj (seed 48100) y Rally 32 vs GV aj (seed 48300)",
+    "F416+F417+F418 (un solo turno de ejecutor, 6-dic t8 Opus): ttl20 a 400/450/500 seed 48900; cuerpo a cuerpo 32 escalera fina seed 49100; Rally 32 cac vs GV malla fina seed 49300"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -703,16 +705,21 @@
     "F404": "lote t424-asedio terminado; analista despachado 6-dic t1 (run 47606371613) con los seis lotes",
     "F405": "lote t425-parejas2 terminado; analista despachado 6-dic t1 (run 47606371613) con los seis lotes",
     "F397": "lote t417-tope-hoy terminado; analista despachado 6-dic t1 (run 47606371613) con los seis lotes",
-    "F406": "despachada al ejecutor 6-dic t1 (t426-flechas, seed 42600)",
+    "F406": "CERRADA: ES EL SUELO (ttl20 -10,1 ms p99, 28/28 cumplen); 2.o lote F416; ttl al juego = David",
     "F407": "CERRADA 6-dic: ES EL DESPLIEGUE / EL DESPLIEGUE PAGA (aj +9,2 pp al completo)",
     "F408": "despachada al ejecutor 6-dic t2 (t428-asedio2, seed 46200)",
     "F409": "despachada al ejecutor 6-dic t3 (t429-escalera-aj, seed 41800)",
     "F410": "despachada 6-dic t4",
-    "F411": "despachada 6-dic t4"
+    "F411": "despachada 6-dic t4",
+    "F414": "CERRADA: CONFIRMA mixto 32 aj, union M* 35,8 (1,12x)",
+    "F415": "CERRADA: CONFIRMA Rally 32 mixto vs GV aj, union M* 47,6 (1,49x)",
+    "F416": "despachada 6-dic orquestador t8 (un solo ejecutor F416+F417+F418)",
+    "F417": "despachada 6-dic orquestador t8 (un solo ejecutor F416+F417+F418)",
+    "F418": "despachada 6-dic orquestador t8 (un solo ejecutor F416+F417+F418)"
   },
   "pendiente_fable": [
     "6-dic t2 (Opus): mazmorras sin senal de la capa de grupo 3 veces (F251, F303, F401 NO MIDE: 4 escudos mueren siempre) -> que pieza de grupo falla dentro de una estructura y con que metrica medirla (regla 8)",
-    "HECHO 6-dic t1 (Fable): coste de flechas a escala leido = flecha fallada queda clavada 60 s (DISALLOWED, sin contar) -> F406 (arrowsStuck + arrows:ttl); escaleras no monotonas leidas = LINE filas de 16 con resto centrado + mixed por paridad: ultima fila alineada (76, 82) o cruzada (74, 78) por arma -> F407. SIGUEN: O10 v2, forma de la retirada grande, quickRetarget por tamano solo si F406 = NO ES EL SUELO",
+    "HECHO 6-dic t1 (Fable): coste de flechas a escala leido = flecha fallada queda clavada 60 s (DISALLOWED, sin contar) -> F406 (arrowsStuck + arrows:ttl); escaleras no monotonas leidas = LINE filas de 16 con resto centrado + mixed por paridad: ultima fila alineada (76, 82) o cruzada (74, 78) por arma -> F407. SIGUEN: O10 v2, forma de la retirada grande, quickRetarget por tamano DESCARTADO (F406 = ES EL SUELO)",
     "HECHO 5-dic t16 (Fable): O2 duro leido = asedio parado (stand-off 48-56 sin vision, brecha solo a <=16; 22/22 no estrictas son empate con arqueros a 50 bloques de Pax bajo techo) -> F404; MeleePairs leido = reparto por id hasta 6 bloques rompe la fila -> F405. SIGUEN: escaleras no monotonas a 64, quickRetarget a escala (tras F397), O10 v2, forma de la retirada grande",
     "5-dic t14 (Opus): escaleras no monotonas en dos familias (mixto 64 fila 78 en F381+F382, 2 semillas; arcos 64 fila 88 en F396; mixto 8 fila 9 asimetrica >40 pp en F399+F400): 2.o fallo de la medida M* a 64 -> leer despliegue/geometria del individual por tamano antes de otra escalera",
     "5-dic t11 (Opus): F385 CUESTA (quickRetarget +5,5 ms p99 a 400, +27 % flechas; tope sin freno hoy < 400). Decidir si quickRetarget se frena a escala (p. ej. solo bajo N guardias); F397 dira el tope hoy y si la base derivo por codigo",
