@@ -7714,6 +7714,62 @@ def gen_qrgvaj435(seeds=30):
             sc['minutes'] = 3
     save(d); print(','.join(presets))
 
+def gen_flechas436(seeds=20):
+    """F416 (O9): 2.o lote de arrows:ttl:20 a 400 / 450 / 500. Copias exactas de t405-400-def cambiando solo
+    blue.count y maxSide:N (se quita la maxSide:400 de la base), cada tamaño con y sin arrows:ttl:20. Rojo espejo.
+    Preset t436-flechas-tope, 6 filas, n = 20, minutes 3, sin mods, seed 48900 pareada. Sin Java."""
+    d = load()
+    rows = []
+    for n in (400, 450, 500):
+        rows += [(f't436-{n}-def', 't405-400-def', {'blue': n}),
+                 (f't436-{n}-ttl20', 't405-400-def', {'blue': n, 'tags': ['arrows:ttl:20']})]
+    presets = _copies(d, tuple(rows), 't436-', 'F416', lambda sid: 't436-flechas-tope', seeds)
+    for sc in d['scenarios']:
+        if sc['id'].startswith('t436-'):
+            n = sc['blue']['count']
+            sc['tags'] = [t for t in sc['tags'] if not t.startswith('maxSide:')]
+            sc['tags'].insert(len(sc['tags']) - ('arrows:ttl:20' in sc['tags']), f'maxSide:{n}')
+            sc['note'] += f', maxSide:{n} (sin maxSide:400)'
+            if sc['red']:
+                raise SystemExit('F416: el rojo dejó de ser espejo; no se guarda nada')
+    save(d); print(','.join(presets))
+
+def gen_equivale437(seeds=30):
+    """F417 (O7): cuerpo a cuerpo a 32, escalera fina 32-40, 2.a semilla con los defectos de hoy. Copia de
+    gen_equivale327 cambiando solo los tamaños: completo 32 contra M = 32/34/36/38/40, en azul (off:group:red) y en
+    rojo (off:group). Preset t437-equivale-cac, 10 filas, n = 30, minutes 3, sin mods, seed 49100 pareada. Sin Java."""
+    d = load()
+    ms = (32, 34, 36, 38, 40)
+    base, nr = 't169-gvg-espejo-8', ['off:lowRetreat', 'melee:sync']
+    rows = tuple((f't437-c32-s{m}', base, {'tags': nr + ['off:group:red'], 'blue': 32, 'red': m}) for m in ms)
+    rows += tuple((f't437-s{m}-c32', base, {'tags': nr + ['off:group'], 'blue': m, 'red': 32}) for m in ms)
+    presets = _copies(d, rows, 't437-', 'F417', lambda sid: 't437-equivale-cac', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    for sc in d['scenarios']:
+        if sc['id'].startswith('t437-'):
+            sc['minutes'] = 3
+    save(d); print(','.join(presets))
+
+def gen_equivalegv438(seeds=30):
+    """F418 (O7): Rally 32 cuerpo a cuerpo contra GV, malla fina 32-44, 2.a semilla. Copia de gen_equivale333 (mismas
+    bases y etiquetas) con GV M = 32/36/40/44 (t438-r32-gv{M} / t438-gv{M}-r32). Preset t438-equivale-gv-cac, 8 filas,
+    n = 30, minutes 3, sin mods, seed 49300 pareada. Sin Java."""
+    d = load()
+    nf = ['norally', 'norally:fight']
+    rows = []
+    for m in (32, 36, 40, 44):
+        rows += [(f't438-r32-gv{m}', 't217-cac-sync', {'blue': 32, 'red': m}),
+                 (f't438-gv{m}-r32', 't169-gvg-espejo-8',
+                  {'tags': ['off:lowRetreat', 'melee:sync'] + nf, 'blue': m, 'red': 32})]
+    presets = _copies(d, tuple(rows), 't438-', 'F418', lambda sid: 't438-equivale-gv-cac', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    for sc in d['scenarios']:
+        if sc['id'].startswith('t438-'):
+            sc['minutes'] = 3
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -7775,7 +7831,9 @@ if __name__ == '__main__':
                    ('gen-asedio428', gen_asedio428), ('gen-escaleraaj429', gen_escaleraaj429),
                    ('gen-qrgvaj430', gen_qrgvaj430), ('gen-escaleraaj431', gen_escaleraaj431),
                    ('gen-escaleraaj432', gen_escaleraaj432), ('gen-qrgvaj433', gen_qrgvaj433),
-                   ('gen-escaleraaj434', gen_escaleraaj434), ('gen-qrgvaj435', gen_qrgvaj435)):
+                   ('gen-escaleraaj434', gen_escaleraaj434), ('gen-qrgvaj435', gen_qrgvaj435),
+                   ('gen-flechas436', gen_flechas436), ('gen-equivale437', gen_equivale437),
+                   ('gen-equivalegv438', gen_equivalegv438)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
