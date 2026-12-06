@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-06T09:30:00Z",
+  "ultimo_turno": "2026-12-06T19:45:00Z",
   "dia": "2026-12-06",
   "turnos_hoy": {
     "orquestador": 16,
@@ -406,7 +406,8 @@
     "F424+F425+F426 (un solo turno de ejecutor, 6-dic t12 Opus): qr x ttl20 a 400 seed 50500; O4 112/144 con defectos de hoy y off:quickRetarget seed 50700 bestiario; regresion seed 50900",
     "F427 (6-dic t13, Opus): escalera mixto 16 aj, un solo ejecutor",
     "F428+F429 (6-dic t14, un solo ejecutor)",
-    "F430+F431+F432 (un solo turno de ejecutor, 6-dic t15 Opus): arcos 32 2.a semilla seed 51900; Rally 16 mixto vs GV aj 2.a semilla seed 51500; caballeria 144 por composicion e4a4/e2a6/a8 seed 51700 bestiario"
+    "F430+F431+F432 (un solo turno de ejecutor, 6-dic t15 Opus): arcos 32 2.a semilla seed 51900; Rally 16 mixto vs GV aj 2.a semilla seed 51500; caballeria 144 por composicion e4a4/e2a6/a8 seed 51700 bestiario",
+    "F433+F434+F435 (un solo ejecutor, 6-dic t17 Fable): kite:los en la cabana v24 seed 52100 (Java solo-sim); cabana 10/12/14 con/sin off:group seed 52300; ordenes en el espejo rr100 seed 52500"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -728,7 +729,7 @@
     "F421": "CERRADA: CONFIRMA Rally 64 cac vs GV, union M* 73,1 (1,14x)",
     "F422": "CERRADA: MONOTONO M* 74,4 (1,16x), 1 semilla; 2.o lote F423",
     "F423": "CERRADA: CONFIRMA cac 64, union M* 74,3 (1,16x), 2 semillas",
-    "F424": "en vuelo (run 47625027620); idem",
+    "F424": "lote terminado; sin leer (analista 24/24), leer tras 00:00 UTC",
     "F425": "CERRADA: SE MANTIENE (112, 4,63 vivos) y QR NEUTRO",
     "F426": "CERRADA: VERDE (0 rojas, seed 50900, base ac89d12c)",
     "F427": "despachada 6-dic t13 (t447-escalera16-aj, seed 42900)",
@@ -736,10 +737,13 @@
     "F429": "CERRADA: MONOTONO, Rally 16 mixto vs GV aj M* 22,9 (1,43x), 1 semilla; 2.a semilla F431",
     "F430": "lote t450 terminado 09:07 (run 47630901239); analista rechazado por presupuesto 24/24, leer tras 00:00 UTC",
     "F431": "lote t451 terminado 09:07 (run 47630903441); analista rechazado por presupuesto 24/24, leer tras 00:00 UTC",
-    "F432": "en vuelo (run 47630905557); si termina hoy, su analista tambien queda para tras 00:00 UTC"
+    "F432": "lote t452 terminado (run 47630905557); sin leer (analista 24/24), leer tras 00:00 UTC",
+    "F433": "despachada 6-dic t17 (t453-dung-kl, seed 52100)",
+    "F434": "despachada 6-dic t17 (t454-dung-rango, seed 52300)",
+    "F435": "despachada 6-dic t17 (t455-ord-espejo, seed 52500)"
   },
   "pendiente_fable": [
-    "6-dic t2 (Opus): mazmorras sin senal de la capa de grupo 3 veces (F251, F303, F401 NO MIDE: 4 escudos mueren siempre) -> que pieza de grupo falla dentro de una estructura y con que metrica medirla (regla 8)",
+    "HECHO 6-dic t17 (Fable): mazmorras regla 8 leida = (1) atasco: kiteFromMelee retrocede de un vindicador tras la pared (sin linea de vision) y RangedFireGoal.move no camina mientras dura -> F433 (kite:los); (2) metrica clavada (escudos 4 o 0) -> F434 (10/12/14, escudos vivos). Pelea larga 3.a variante DESCARTADA: rr100 sirve con orden en el s 10 -> F435. SIGUEN: O10 v2, forma de la retirada grande, peor celda de F435",
     "HECHO 6-dic t1 (Fable): coste de flechas a escala leido = flecha fallada queda clavada 60 s (DISALLOWED, sin contar) -> F406 (arrowsStuck + arrows:ttl); escaleras no monotonas leidas = LINE filas de 16 con resto centrado + mixed por paridad: ultima fila alineada (76, 82) o cruzada (74, 78) por arma -> F407. SIGUEN: O10 v2, forma de la retirada grande, quickRetarget por tamano DESCARTADO (F406 = ES EL SUELO)",
     "HECHO 5-dic t16 (Fable): O2 duro leido = asedio parado (stand-off 48-56 sin vision, brecha solo a <=16; 22/22 no estrictas son empate con arqueros a 50 bloques de Pax bajo techo) -> F404; MeleePairs leido = reparto por id hasta 6 bloques rompe la fila -> F405. SIGUEN: escaleras no monotonas a 64, quickRetarget a escala (tras F397), O10 v2, forma de la retirada grande",
     "5-dic t14 (Opus): escaleras no monotonas en dos familias (mixto 64 fila 78 en F381+F382, 2 semillas; arcos 64 fila 88 en F396; mixto 8 fila 9 asimetrica >40 pp en F399+F400): 2.o fallo de la medida M* a 64 -> leer despliegue/geometria del individual por tamano antes de otra escalera",
