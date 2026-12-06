@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (43)
+## Vivas (41)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -68,16 +68,12 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F385]] | O9 | lanzada | 2026-12-05 | ¿Cuesta tick `quickRetarget` por defecto en el tope de 400? |
 | [[F424]] | O9 | lanzada | 2026-12-06 | Escala: ¿con `arrows:ttl:20` deja de costar `quickRetarget` a 400? |
-| [[F430]] | O7 | lanzada | 2026-12-06 | Arcos a 32: 2.ª semilla de la escalera M\* |
-| [[F431]] | O7 | lanzada | 2026-12-06 | Rally 16 mixto contra GV con ajedrezado: 2.ª semilla |
 | [[F432]] | O4 | lanzada | 2026-12-06 | Caballería a 144 Pax: ¿más arcos montados suben el techo? |
 
-## Cerradas recientes (20 de 400; todas en las notas de objetivo)
+## Cerradas recientes (20 de 402; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F409]] | O7 | MONÓTONO, M\* ≈ 75,9 (≈ 1,19×) |
-| [[F410]] | O7 | IGUAL, M\* ≈ 110,8 (≈ 1,73×) |
 | [[F411]] | O7 | MONÓTONO, M\* ≈ 35,7 (≈ 1,12×) |
 | [[F412]] | O7 | CONFIRMA, M\* ≈ 75,6 (unión F409 + F412: M\* ≈ 75,8, ≈ 1,18×, confirmada con 2 semillas) |
 | [[F413]] | O7 | MONÓTONO, M\* ≈ 47,7 (≈ 1,49×) |
@@ -96,6 +92,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F427]] | O7 | MONÓTONO, M\* ≈ 17,7 (≈ 1,10×) |
 | [[F428]] | O7 | CONFIRMA, M\* ≈ 18,0 (≈ 1,12×); unión con [[F427]] n = 60, 2 semillas: M\* ≈ 17,8 (≈ 1,11×) |
 | [[F429]] | O7 | MONÓTONO, M\* ≈ 22,9 (≈ 1,43×) |
+| [[F430]] | O7 | (en [[Turnos 2026-12-06]]) Veredictos nuevos: ninguno. |
+| [[F431]] | O7 | (en [[Turnos 2026-12-06]]) Veredictos nuevos: ninguno. |
 
 ## Objetivos
 

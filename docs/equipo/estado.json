@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-06T09:10:00Z",
+  "ultimo_turno": "2026-12-06T09:30:00Z",
   "dia": "2026-12-06",
   "turnos_hoy": {
     "orquestador": 15,
@@ -137,7 +137,8 @@
     "5-dic t15 (Opus): el analista agoto su presupuesto (24/24) a las 09:04 UTC; F401, F402 y F403 quedan sin leer ~15 h (hasta 00:00 UTC). Subir el tope del analista o repartirlo en el dia = presupuesto de David (no bloquea)",
     "F404 (6-dic): standoff:stale (soltar el stand-off tras 10 s sin vision y sin dano) rompe el asedio del O2 duro (estricta 53/47 -> 100/90 %) a cambio de ~1 arquero de 8 (-2,6 EE en s4a4). Aceptar el coste -> 2.o lote + clave de config; rechazar -> O2 duro sigue estancado",
     "F408 (6-dic): 2.o lote confirma standoff:stale (seed 46200): O2 duro estricta 47/40 -> 87/83 % (union F404+F408 n=60: +43/+43 pp, +6,0/+5,4 EE) a cambio de ~1,1 arquero de 8 (vivos -1,15/-1,13, -3,5 EE, mueren por bala cruzando la calle). Esperar 20 s (stale:400) no abarata de forma medible (+0,4 vivos, 0,7 EE) y pierde victorias en e4a4 (+1,7 EE solo). En la aldea del juego no cuesta. Aceptar -> clave de config + regresion; rechazar -> O2 duro sigue estancado",
-    "Decision reservada (no bloquea): F406 ES EL SUELO: quitar a los 1-5 s las flechas clavadas de los guardias (arrows:ttl) baja el p99 del servidor a 400 v 400 en ~8-10 ms y lo hace cumplir 28/28; el jugador las veria desaparecer antes. Llevarlo al juego (y con que ttl: 20 o 100 ticks) decide David; F416 da el 2.o lote y el tope"
+    "Decision reservada (no bloquea): F406 ES EL SUELO: quitar a los 1-5 s las flechas clavadas de los guardias (arrows:ttl) baja el p99 del servidor a 400 v 400 en ~8-10 ms y lo hace cumplir 28/28; el jugador las veria desaparecer antes. Llevarlo al juego (y con que ttl: 20 o 100 ticks) decide David; F416 da el 2.o lote y el tope",
+    "6-dic t16 (Opus): 2.o dia seguido el analista agota 24/24 hacia las 09:05 UTC (F430, F431 y luego F424, F432 sin leer ~15 h). El cuello del ciclo es el tope del analista, no la CI ni el ejecutor. Subir su tope o repartirlo en el dia = presupuesto de David (no bloquea)"
   ],
   "despachadas": [
     "F15",
@@ -727,15 +728,15 @@
     "F421": "CERRADA: CONFIRMA Rally 64 cac vs GV, union M* 73,1 (1,14x)",
     "F422": "CERRADA: MONOTONO M* 74,4 (1,16x), 1 semilla; 2.o lote F423",
     "F423": "CERRADA: CONFIRMA cac 64, union M* 74,3 (1,16x), 2 semillas",
-    "F424": "despachada 6-dic t12 (un ejecutor con F424+F425+F426)",
+    "F424": "en vuelo (run 47625027620); idem",
     "F425": "CERRADA: SE MANTIENE (112, 4,63 vivos) y QR NEUTRO",
     "F426": "CERRADA: VERDE (0 rojas, seed 50900, base ac89d12c)",
     "F427": "despachada 6-dic t13 (t447-escalera16-aj, seed 42900)",
     "F428": "CERRADA: CONFIRMA mixto 16 aj, union M* 17,8 (1,11x), 2 semillas",
     "F429": "CERRADA: MONOTONO, Rally 16 mixto vs GV aj M* 22,9 (1,43x), 1 semilla; 2.a semilla F431",
-    "F430": "despachada 6-dic t15 (un ejecutor con F430+F431+F432)",
-    "F431": "despachada 6-dic t15 (un ejecutor con F430+F431+F432)",
-    "F432": "despachada 6-dic t15 (un ejecutor con F430+F431+F432)"
+    "F430": "lote t450 terminado 09:07 (run 47630901239); analista rechazado por presupuesto 24/24, leer tras 00:00 UTC",
+    "F431": "lote t451 terminado 09:07 (run 47630903441); analista rechazado por presupuesto 24/24, leer tras 00:00 UTC",
+    "F432": "en vuelo (run 47630905557); si termina hoy, su analista tambien queda para tras 00:00 UTC"
   },
   "pendiente_fable": [
     "6-dic t2 (Opus): mazmorras sin senal de la capa de grupo 3 veces (F251, F303, F401 NO MIDE: 4 escudos mueren siempre) -> que pieza de grupo falla dentro de una estructura y con que metrica medirla (regla 8)",
