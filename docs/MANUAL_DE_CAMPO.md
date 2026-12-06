@@ -1808,3 +1808,10 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   Rally completo empatan con ~81 que solo tienen la parte individual; a 76 ganan el 90 % con +8 pp de vida, a 84 pierden
   el 92 %. **Confirmado (solo sim, 2 semillas: F396, F419): la capa de grupo en arcos a 64 vale ≈ 1,26×** (igual que a
   32, ≈ 1,28×).
+
+## Ronda 441 (F421): Rally cuerpo a cuerpo contra Guard Villagers a 64, otra semilla (2026-12-06; `tools/torneo-data/t441/`; solo sim)
+
+- Con otra semilla y malla fina 64–76, 64 espadachines con Rally empatan con ~73 de Guard Villagers nativo (cruce 72,9;
+  F420 73,0; unión 73,1). A igualdad ganan siempre con +22 pp de vida; a 72 ganan el 68 %; a 76 pierden el 87 %.
+  **Confirmado (solo sim, 2 semillas: F420, F421): contra GV, Rally cuerpo a cuerpo a 64 vale ≈ 1,14×**, igual que a 32
+  (≈ 1,15×): en cuerpo a cuerpo la ventaja no crece con el tamaño; en mixto sí (1,49× → 1,73×).
