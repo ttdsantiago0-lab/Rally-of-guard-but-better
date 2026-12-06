@@ -9214,6 +9214,40 @@
    ],
    "seeds": 30,
    "minutes": 3
+  },
+  "t441-equivale-gv-cac64-2": {
+   "scenarios": [
+    "t441-r64-gv64",
+    "t441-gv64-r64",
+    "t441-r64-gv68",
+    "t441-gv68-r64",
+    "t441-r64-gv70",
+    "t441-gv70-r64",
+    "t441-r64-gv72",
+    "t441-gv72-r64",
+    "t441-r64-gv74",
+    "t441-gv74-r64",
+    "t441-r64-gv76",
+    "t441-gv76-r64"
+   ],
+   "seeds": 30,
+   "minutes": 3
+  },
+  "t442-equivale-cac64": {
+   "scenarios": [
+    "t442-c64-s64",
+    "t442-c64-s68",
+    "t442-c64-s72",
+    "t442-c64-s76",
+    "t442-c64-s80",
+    "t442-s64-c64",
+    "t442-s68-c64",
+    "t442-s72-c64",
+    "t442-s76-c64",
+    "t442-s80-c64"
+   ],
+   "seeds": 30,
+   "minutes": 3
   }
  },
  "checks": [
@@ -144779,6 +144813,562 @@
    },
    "minutes": 3,
    "note": "F420: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'norally', 'norally:fight'], blue = 84, red = 64"
+  },
+  {
+   "id": "t441-r64-gv64",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "norally:red",
+    "off:lowRetreat",
+    "melee:sync"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "count": 64
+   },
+   "minutes": 3,
+   "note": "F421: copia de t217-cac-sync, blue = 64, red = 64"
+  },
+  {
+   "id": "t441-gv64-r64",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "norally",
+    "norally:fight"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "count": 64
+   },
+   "minutes": 3,
+   "note": "F421: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'norally', 'norally:fight'], blue = 64, red = 64"
+  },
+  {
+   "id": "t441-r64-gv68",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "norally:red",
+    "off:lowRetreat",
+    "melee:sync"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "count": 68
+   },
+   "minutes": 3,
+   "note": "F421: copia de t217-cac-sync, blue = 64, red = 68"
+  },
+  {
+   "id": "t441-gv68-r64",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "norally",
+    "norally:fight"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 68,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "count": 64
+   },
+   "minutes": 3,
+   "note": "F421: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'norally', 'norally:fight'], blue = 68, red = 64"
+  },
+  {
+   "id": "t441-r64-gv70",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "norally:red",
+    "off:lowRetreat",
+    "melee:sync"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "count": 70
+   },
+   "minutes": 3,
+   "note": "F421: copia de t217-cac-sync, blue = 64, red = 70"
+  },
+  {
+   "id": "t441-gv70-r64",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "norally",
+    "norally:fight"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 70,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "count": 64
+   },
+   "minutes": 3,
+   "note": "F421: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'norally', 'norally:fight'], blue = 70, red = 64"
+  },
+  {
+   "id": "t441-r64-gv72",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "norally:red",
+    "off:lowRetreat",
+    "melee:sync"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "count": 72
+   },
+   "minutes": 3,
+   "note": "F421: copia de t217-cac-sync, blue = 64, red = 72"
+  },
+  {
+   "id": "t441-gv72-r64",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "norally",
+    "norally:fight"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 72,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "count": 64
+   },
+   "minutes": 3,
+   "note": "F421: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'norally', 'norally:fight'], blue = 72, red = 64"
+  },
+  {
+   "id": "t441-r64-gv74",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "norally:red",
+    "off:lowRetreat",
+    "melee:sync"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "count": 74
+   },
+   "minutes": 3,
+   "note": "F421: copia de t217-cac-sync, blue = 64, red = 74"
+  },
+  {
+   "id": "t441-gv74-r64",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "norally",
+    "norally:fight"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 74,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "count": 64
+   },
+   "minutes": 3,
+   "note": "F421: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'norally', 'norally:fight'], blue = 74, red = 64"
+  },
+  {
+   "id": "t441-r64-gv76",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "norally:red",
+    "off:lowRetreat",
+    "melee:sync"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "count": 76
+   },
+   "minutes": 3,
+   "note": "F421: copia de t217-cac-sync, blue = 64, red = 76"
+  },
+  {
+   "id": "t441-gv76-r64",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "norally",
+    "norally:fight"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 76,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "count": 64
+   },
+   "minutes": 3,
+   "note": "F421: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'norally', 'norally:fight'], blue = 76, red = 64"
+  },
+  {
+   "id": "t442-c64-s64",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "count": 64
+   },
+   "minutes": 3,
+   "note": "F422: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'off:group:red'], blue = 64, red = 64"
+  },
+  {
+   "id": "t442-c64-s68",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "count": 68
+   },
+   "minutes": 3,
+   "note": "F422: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'off:group:red'], blue = 64, red = 68"
+  },
+  {
+   "id": "t442-c64-s72",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "count": 72
+   },
+   "minutes": 3,
+   "note": "F422: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'off:group:red'], blue = 64, red = 72"
+  },
+  {
+   "id": "t442-c64-s76",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "count": 76
+   },
+   "minutes": 3,
+   "note": "F422: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'off:group:red'], blue = 64, red = 76"
+  },
+  {
+   "id": "t442-c64-s80",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "count": 80
+   },
+   "minutes": 3,
+   "note": "F422: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'off:group:red'], blue = 64, red = 80"
+  },
+  {
+   "id": "t442-s64-c64",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "count": 64
+   },
+   "minutes": 3,
+   "note": "F422: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'off:group'], blue = 64, red = 64"
+  },
+  {
+   "id": "t442-s68-c64",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 68,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "count": 64
+   },
+   "minutes": 3,
+   "note": "F422: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'off:group'], blue = 68, red = 64"
+  },
+  {
+   "id": "t442-s72-c64",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 72,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "count": 64
+   },
+   "minutes": 3,
+   "note": "F422: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'off:group'], blue = 72, red = 64"
+  },
+  {
+   "id": "t442-s76-c64",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 76,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "count": 64
+   },
+   "minutes": 3,
+   "note": "F422: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'off:group'], blue = 76, red = 64"
+  },
+  {
+   "id": "t442-s80-c64",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 80,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "count": 64
+   },
+   "minutes": 3,
+   "note": "F422: copia de t169-gvg-espejo-8, tags = ['off:lowRetreat', 'melee:sync', 'off:group'], blue = 80, red = 64"
   }
  ]
 }

@@ -7803,6 +7803,42 @@ def gen_equivalegv440(seeds=30):
             sc['minutes'] = 3
     save(d); print(','.join(presets))
 
+def gen_equivalegv441(seeds=30):
+    """F421 (O7): Rally 64 cuerpo a cuerpo contra GV, 2.a semilla, malla 64-76. Copia exacta de gen_equivalegv440
+    (mismas bases y etiquetas) con GV M = 64/68/70/72/74/76 (t441-r64-gv{M} / t441-gv{M}-r64). Preset
+    t441-equivale-gv-cac64-2, 12 filas, n = 30, minutes 3, sin mods, seed 49900 pareada. Sin Java."""
+    d = load()
+    nf = ['norally', 'norally:fight']
+    rows = []
+    for m in (64, 68, 70, 72, 74, 76):
+        rows += [(f't441-r64-gv{m}', 't217-cac-sync', {'blue': 64, 'red': m}),
+                 (f't441-gv{m}-r64', 't169-gvg-espejo-8',
+                  {'tags': ['off:lowRetreat', 'melee:sync'] + nf, 'blue': m, 'red': 64})]
+    presets = _copies(d, tuple(rows), 't441-', 'F421', lambda sid: 't441-equivale-gv-cac64-2', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    for sc in d['scenarios']:
+        if sc['id'].startswith('t441-'):
+            sc['minutes'] = 3
+    save(d); print(','.join(presets))
+
+def gen_equivale442(seeds=30):
+    """F422 (O7): cuerpo a cuerpo a 64, completo 64 contra solo individual M = 64/68/72/76/80. Copia de
+    gen_equivale437 cambiando solo los tamaños (t442-c64-s{M} con off:group:red / t442-s{M}-c64 con off:group).
+    Preset t442-equivale-cac64, 10 filas, n = 30, minutes 3, sin mods, seed 50100 pareada. Sin Java."""
+    d = load()
+    ms = (64, 68, 72, 76, 80)
+    base, nr = 't169-gvg-espejo-8', ['off:lowRetreat', 'melee:sync']
+    rows = tuple((f't442-c64-s{m}', base, {'tags': nr + ['off:group:red'], 'blue': 64, 'red': m}) for m in ms)
+    rows += tuple((f't442-s{m}-c64', base, {'tags': nr + ['off:group'], 'blue': m, 'red': 64}) for m in ms)
+    presets = _copies(d, rows, 't442-', 'F422', lambda sid: 't442-equivale-cac64', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    for sc in d['scenarios']:
+        if sc['id'].startswith('t442-'):
+            sc['minutes'] = 3
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -7867,7 +7903,8 @@ if __name__ == '__main__':
                    ('gen-escaleraaj434', gen_escaleraaj434), ('gen-qrgvaj435', gen_qrgvaj435),
                    ('gen-flechas436', gen_flechas436), ('gen-equivale437', gen_equivale437),
                    ('gen-equivalegv438', gen_equivalegv438), ('gen-qrarcos439', gen_qrarcos439),
-                   ('gen-equivalegv440', gen_equivalegv440)):
+                   ('gen-equivalegv440', gen_equivalegv440), ('gen-equivalegv441', gen_equivalegv441),
+                   ('gen-equivale442', gen_equivale442)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
