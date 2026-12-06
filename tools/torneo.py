@@ -7856,6 +7856,36 @@ def gen_equivale443(seeds=30):
             sc['minutes'] = 3
     save(d); print(','.join(presets))
 
+def gen_qrttl444(seeds=20):
+    """F424 (O9): ¿con arrows:ttl:20 deja de costar quickRetarget a 400? Copias exactas de t417-400-def /
+    t417-400-off, cada una con y sin arrows:ttl:20 (al final de las etiquetas, como en gen_flechas436). 4 filas,
+    preset t444-qr-ttl, n = 20, minutes 3, sin mods, seed 50500 pareada. Rojo espejo. Sin Java."""
+    d = load()
+    t = {'tags': ['arrows:ttl:20']}
+    rows = (('t444-def', 't417-400-def', {}), ('t444-off', 't417-400-off', {}),
+            ('t444-def-ttl20', 't417-400-def', t), ('t444-off-ttl20', 't417-400-off', t))
+    presets = _copies(d, rows, 't444-', 'F424', lambda sid: 't444-qr-ttl', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    for sc in d['scenarios']:
+        if sc['id'].startswith('t444-'):
+            sc['minutes'] = 3
+            if sc['red']:
+                raise SystemExit('F424: el rojo dejó de ser espejo; no se guarda nada')
+    save(d); print(','.join(presets))
+
+def gen_cabhoy445(seeds=30):
+    """F425 (O4): caballería mixta a 112 / 144 Pax con los defectos de hoy. Copia exacta de las filas cab de
+    gen_cabdura329 (base t79-p48-cab-escudos, red 112 / 144), tal cual (def) y con off:quickRetarget (off).
+    4 filas, preset t445-cab-hoy, n = 30, mods=bestiario, seed 50700 pareada. Sin Java."""
+    d = load()
+    rows = []
+    for n in (112, 144):
+        rows += [(f't445-p{n}-def', 't79-p48-cab-escudos', {'red': n}),
+                 (f't445-p{n}-off', 't79-p48-cab-escudos', {'red': n, 'tags': ['off:quickRetarget']})]
+    presets = _copies(d, tuple(rows), 't445-', 'F425', lambda sid: 't445-cab-hoy', seeds)
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -7921,7 +7951,8 @@ if __name__ == '__main__':
                    ('gen-flechas436', gen_flechas436), ('gen-equivale437', gen_equivale437),
                    ('gen-equivalegv438', gen_equivalegv438), ('gen-qrarcos439', gen_qrarcos439),
                    ('gen-equivalegv440', gen_equivalegv440), ('gen-equivalegv441', gen_equivalegv441),
-                   ('gen-equivale442', gen_equivale442), ('gen-equivale443', gen_equivale443)):
+                   ('gen-equivale442', gen_equivale442), ('gen-equivale443', gen_equivale443),
+                   ('gen-qrttl444', gen_qrttl444), ('gen-cabhoy445', gen_cabhoy445)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
