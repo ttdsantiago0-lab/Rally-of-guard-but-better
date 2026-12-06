@@ -7405,6 +7405,68 @@ def gen_parejas425(seeds=30):
         p['minutes'] = 3
     save(d); print(','.join(presets))
 
+def gen_flechas426(seeds=20):
+    """F406 (O9): ¿el coste de las flechas a escala es la flecha clavada? Copias exactas de t405-400-def (control),
+    la misma con arrows:ttl:100 y con arrows:ttl:20, y t405-400-off (referencia de quickRetarget). Preset
+    t426-flechas, 4 filas, n = 20, sin mods, seed 42600 pareada con F385. Java solo-sim (debug/sim/SimArrows)."""
+    d = load()
+    rows = (('t426-400-def', 't405-400-def', {}),
+            ('t426-400-ttl100', 't405-400-def', {'tags': ['arrows:ttl:100']}),
+            ('t426-400-ttl20', 't405-400-def', {'tags': ['arrows:ttl:20']}),
+            ('t426-400-off', 't405-400-off', {}))
+    presets = _copies(d, rows, 't426-', 'F406', lambda sid: 't426-flechas', seeds)
+    save(d); print(','.join(presets))
+
+def _mix(seq):
+    """F407: rol mix: que da a cada índice el arma de seq (una entrada por guardia; periodo = len(seq))."""
+    return 'mix:' + ','.join(f'{r}=1' for r in seq)
+
+def gen_despliegue427(seeds=30):
+    """F407 (O7): ¿la escalera del mixto a 64 es el despliegue (qué arma queda detrás de cuál)? Copias exactas de
+    t376-c64-s70 / t376-s70-c64 (las bases de t403-m64-*) cambiando el número y solo el rol del bando indicado.
+    A: réplica 76/78 + c64-s78-rep (mix:melee=1,archer=1 = mixed). B: 78 con la última fila alineada (al) y 76 con la
+    última fila cruzada (cr). C: individual 64 en columnas (col), ajedrezado (aj) y espadas delante (ed). D: el
+    completo en aj / ed contra individual en columnas. 19 filas, preset t427-despliegue, n = 30, minutes 3, sin mods,
+    seed 41800 pareada con t403-escalera. Sin Java."""
+    d = load()
+    ma, am = ['melee', 'archer'], ['archer', 'melee']
+    rep = 'mix:melee=1,archer=1'
+    al78 = _mix(ma * 32 + am * 7)       # 64 alternando espada, arco; los 14 últimos arco, espada
+    cr76 = _mix(ma * 32 + am * 6)       # 64 alternando espada, arco; los 12 últimos arco, espada
+    aj = _mix(ma * 8 + am * 8)          # filas 1 y 3 espada-arco, filas 2 y 4 arco-espada (periodo 32)
+    ed = 'mix:melee=32,archer=32'       # espadas delante
+    cs, sc = 't376-c64-s70', 't376-s70-c64'   # c-s: azul completo, rojo individual; s-c al revés
+
+    def ind_red(m, role=None):
+        ch = {'red': m}
+        if role: ch['redSpec'] = {'role': role}
+        return ch
+
+    def ind_blue(m, role=None):
+        ch = {'blue': m}
+        if role: ch['role'] = role
+        return ch
+    rows = [
+        # A
+        ('t427-c64-s76', cs, ind_red(76)), ('t427-s76-c64', sc, ind_blue(76)),
+        ('t427-c64-s78', cs, ind_red(78)), ('t427-s78-c64', sc, ind_blue(78)),
+        ('t427-c64-s78-rep', cs, ind_red(78, rep)),
+        # B
+        ('t427-c64-s78al', cs, ind_red(78, al78)), ('t427-s78al-c64', sc, ind_blue(78, al78)),
+        ('t427-c64-s76cr', cs, ind_red(76, cr76)), ('t427-s76cr-c64', sc, ind_blue(76, cr76)),
+        # C
+        ('t427-c64-s64col', cs, ind_red(64)), ('t427-s64col-c64', sc, ind_blue(64)),
+        ('t427-c64-s64aj', cs, ind_red(64, aj)), ('t427-s64aj-c64', sc, ind_blue(64, aj)),
+        ('t427-c64-s64ed', cs, ind_red(64, ed)), ('t427-s64ed-c64', sc, ind_blue(64, ed)),
+        # D: el completo desplegado (azul en c-s, rojo en s-c), el individual en columnas
+        ('t427-c64aj-s64', cs, {'red': 64, 'role': aj}), ('t427-s64-c64aj', sc, {'blue': 64, 'redSpec': {'role': aj}}),
+        ('t427-c64ed-s64', cs, {'red': 64, 'role': ed}), ('t427-s64-c64ed', sc, {'blue': 64, 'redSpec': {'role': ed}}),
+    ]
+    presets = _copies(d, tuple(rows), 't427-', 'F407', lambda sid: 't427-despliegue', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -7461,7 +7523,8 @@ if __name__ == '__main__':
                    ('gen-qrgv418', gen_qrgv418), ('gen-qrmixto419', gen_qrmixto419),
                    ('gen-qrmixto420', gen_qrmixto420), ('gen-dung421', gen_dung421),
                    ('gen-cabseca422', gen_cabseca422), ('gen-qrgv423', gen_qrgv423),
-                   ('gen-asedio424', gen_asedio424), ('gen-parejas425', gen_parejas425)):
+                   ('gen-asedio424', gen_asedio424), ('gen-parejas425', gen_parejas425),
+                   ('gen-flechas426', gen_flechas426), ('gen-despliegue427', gen_despliegue427)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':

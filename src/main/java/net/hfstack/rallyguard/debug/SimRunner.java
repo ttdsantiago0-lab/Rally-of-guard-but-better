@@ -637,6 +637,7 @@ public final class SimRunner {
         SimProbe.begin();
         net.hfstack.rallyguard.debug.sim.SimExtras.begin(scenario); // E3B block S
         net.hfstack.rallyguard.debug.sim.SimGround.begin(level, scenario); // F204: item count; tag noloot
+        net.hfstack.rallyguard.debug.sim.SimArrows.begin(scenario); // F406: arrow count; tag arrows:ttl:N
         SimProbe.allowXp = scenario.pace(); // E3A V8: only pace scenarios earn XP
         String gvNote = net.hfstack.rallyguard.debug.sim.SimGvConfig.apply(scenario); // torneo: gv:creepers
         if (!gvNote.isEmpty() && !NOTES.contains(gvNote)) NOTES.add(gvNote);
@@ -1835,6 +1836,7 @@ public final class SimRunner {
     private static void sample() {
         if (arena != null) { // F204: living items on the arena, once a second (measure only)
             net.hfstack.rallyguard.debug.sim.SimGround.sample(level, groundBox());
+            net.hfstack.rallyguard.debug.sim.SimArrows.sample(level, groundBox()); // F406
         }
         List<LivingEntity> blue = new ArrayList<>();
         for (LivingEntity e : UNITS.get(0)) if (e.isAlive()) blue.add(e);
@@ -1981,6 +1983,7 @@ public final class SimRunner {
         net.hfstack.rallyguard.debug.sim.SimCombatStats.end();
         net.hfstack.rallyguard.debug.sim.SimAiLod.report(); // F127: counters, and the skip off before cleanup
         net.hfstack.rallyguard.debug.sim.SimGround.finish(); // F204: items* keys, drop rules back (before finish copies extra)
+        net.hfstack.rallyguard.debug.sim.SimArrows.finish(); // F406: arrows* keys, culling off
         net.hfstack.rallyguard.debug.sim.SimExtras.finish(r); // E3B block S
         net.hfstack.rallyguard.debug.sim.SimGvConfig.restore(); // torneo: GV's own config back as it was
 
@@ -2084,6 +2087,7 @@ public final class SimRunner {
 
     private static void finishBatch() {
         net.hfstack.rallyguard.debug.sim.SimGround.restore(); // F204: drop rules never outlive the batch (stop / error)
+        net.hfstack.rallyguard.debug.sim.SimArrows.restore(); // F406: culling never outlives the batch
         net.hfstack.rallyguard.combat.FieldManual.simNoClearance = false; // field manual: back to the real rules
         net.hfstack.rallyguard.debug.sim.SimOracle.reset();
         net.hfstack.rallyguard.combat.WeaponProfile.simGvBow = false; // F371: never leaks into play
