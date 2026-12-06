@@ -1787,3 +1787,10 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   juntas (60 peleas por fila): 32 guardias Rally mixtos (16 espadas, 16 arcos, ajedrezado) empatan con ~48 guardias de
   Guard Villagers con el mismo despliegue, y a igualdad ganan siempre con +49 pp de vida. **Confirmado (solo sim, 2
   semillas): contra GV, el mixto a 32 vale ≈ 1,49×.** El fuego amigo de GV crece con su número (≈ 25 % de sus bajas a 56–64).
+
+## Ronda 437 (F417): cuánto vale la coordinación cuerpo a cuerpo a 32, otra semilla (2026-12-06; `tools/torneo-data/t437/`; solo sim)
+
+- Con los valores por defecto de hoy (golpe sincronizado, cambio rápido de blanco) y otra semilla, la escalera fina
+  32–40 baja recta y cruza en 36,2: 32 espadachines con Rally completo empatan con ~36 que solo tienen la parte
+  individual, y a igualdad ganan siempre con +24 pp de vida. A 38 ya pierden el 93 %. **Confirmado (solo sim, 3
+  semillas: F302, F336, F417): la capa de grupo cuerpo a cuerpo a 32 vale ≈ 1,13×.**
