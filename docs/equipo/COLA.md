@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (41)
+## Vivas (40)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -68,13 +68,11 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F385]] | O9 | lanzada | 2026-12-05 | ¿Cuesta tick `quickRetarget` por defecto en el tope de 400? |
 | [[F408]] | O2 | lanzada | 2026-12-06 | Asedio parado: 2.º lote de `standoff:stale` y espera de 20 s |
-| [[F409]] | O7 | lanzada | 2026-12-06 | Mixto a 64: escalera M\* con ajedrezado en los dos bandos |
 
-## Cerradas recientes (20 de 379; todas en las notas de objetivo)
+## Cerradas recientes (20 de 380; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F388]] | O7 | SUBE |
 | [[F389]] | O7 | M\* ≈ 17,6 (≈ 1,10×) por cruce interpolado 16–18 |
 | [[F390]] | O7 | IGUAL |
 | [[F391]] | O7 | SUBE A 32 |
@@ -94,6 +92,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F405]] | O7 | ESTORBA |
 | [[F406]] | O9 | (en [[Turnos 2026-12-06]]) tamaño solo si F406 dice NO ES EL SUELO. |
 | [[F407]] | O7 | ES EL DESPLIEGUE |
+| [[F409]] | O7 | MONÓTONO, M\* ≈ 75,9 (≈ 1,19×) |
 
 ## Objetivos
 

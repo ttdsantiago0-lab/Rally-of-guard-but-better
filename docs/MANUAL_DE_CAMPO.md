@@ -1725,3 +1725,11 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
 - Las columnas de la misma arma son el peor despliegue: ajedrezado (espada detrás de arco) o espadas delante valen
   ~15 pp al bando sin capa de grupo y +9 / +5 pp al completo. **Confirmado (solo sim): en un grupo mixto, no apilar
   la misma arma en columna; ajedrezado es lo mejor medido.**
+
+## Ronda 429 (F409): el mixto a 64 con despliegue fijo (2026-12-06; `tools/torneo-data/t429/`; solo sim)
+
+- Con ajedrezado en los dos bandos (también la última fila), la escalera es recta: cada guardia de más del bando sin
+  capa de grupo le quita ~1,7 pp al completo, sin saltos.
+- 64 con Rally completo empatan con ~76 guardias que solo tienen la parte individual (**≈ 1,19×**); a igualdad (64
+  contra 64) el completo gana siempre con ~18 vivos. **Confirmado (solo sim): la capa de grupo en mixto a 64 vale
+  ≈ 1,19× con el mejor despliegue en los dos bandos.**
