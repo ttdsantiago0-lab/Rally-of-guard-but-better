@@ -1,0 +1,13 @@
+{
+  "batch": "20261206-075547-t444-qr-ttl",
+  "preset": "t444-qr-ttl",
+  "tickrate": "sprint",
+  "runs": 129,
+  "scenarios": {},
+  "findings": [
+    "SIN ENFRENTAMIENTO: t444-def - 33 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)",
+    "SIN ENFRENTAMIENTO: t444-off - 32 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)",
+    "SIN ENFRENTAMIENTO: t444-def-ttl20 - 32 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)",
+    "SIN ENFRENTAMIENTO: t444-off-ttl20 - 32 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)"
+  ]
+}
