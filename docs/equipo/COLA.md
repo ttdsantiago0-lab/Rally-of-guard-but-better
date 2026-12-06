@@ -68,8 +68,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F385]] | O9 | lanzada | 2026-12-05 | ¿Cuesta tick `quickRetarget` por defecto en el tope de 400? |
 | [[F416]] | O9 | lanzada | 2026-12-06 | Escala: 2.º lote de `arrows:ttl:20` a 400 / 450 / 500 |
-| [[F421]] | O7 | pendiente | 2026-12-06 | Guardias contra guardias: 2.ª semilla de Rally 64 cuerpo a cuerpo contra GV, malla 64–78 |
-| [[F422]] | O7 | pendiente | 2026-12-06 | Coordinación cuerpo a cuerpo a 64: Rally completo contra solo individual, escalera 64–80 |
+| [[F421]] | O7 | lanzada | 2026-12-06 | Guardias contra guardias: 2.ª semilla de Rally 64 cuerpo a cuerpo contra GV, malla 64–78 |
+| [[F422]] | O7 | lanzada | 2026-12-06 | Coordinación cuerpo a cuerpo a 64: Rally completo contra solo individual, escalera 64–80 |
 
 ## Cerradas recientes (20 de 391; todas en las notas de objetivo)
 
