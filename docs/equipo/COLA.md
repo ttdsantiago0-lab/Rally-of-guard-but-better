@@ -69,7 +69,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F385]] | O9 | lanzada | 2026-12-05 | ¿Cuesta tick `quickRetarget` por defecto en el tope de 400? |
 | [[F416]] | O9 | lanzada | 2026-12-06 | Escala: 2.º lote de `arrows:ttl:20` a 400 / 450 / 500 |
 | [[F422]] | O7 | lanzada | 2026-12-06 | Coordinación cuerpo a cuerpo a 64: Rally completo contra solo individual, escalera 64–80 |
-| [[F423]] | O7 | pendiente | 2026-12-06 | Coordinación cuerpo a cuerpo a 64: 2.ª semilla, malla 68–78 |
+| [[F423]] | O7 | lanzada | 2026-12-06 | Coordinación cuerpo a cuerpo a 64: 2.ª semilla, malla 68–78 |
 
 ## Cerradas recientes (20 de 392; todas en las notas de objetivo)
 
