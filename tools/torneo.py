@@ -7417,6 +7417,19 @@ def gen_flechas426(seeds=20):
     presets = _copies(d, rows, 't426-', 'F406', lambda sid: 't426-flechas', seeds)
     save(d); print(','.join(presets))
 
+def gen_asedio428(seeds=30):
+    """F408 (O2): 2.o lote de standoff:stale y espera de 400 ticks. Copias exactas de t324-e4a4, t324-s4a4 (O2 duro,
+    32 Pax) y t110-aldea-juego-sincob (16 Pax) x 3 brazos: base, -stale (+standoff:stale, 200), -stale400
+    (+standoff:stale:400). 9 filas, preset t428-asedio2, n = 30, mods bestiario, seed 46200 pareada. Java solo-sim."""
+    d = load()
+    rows = []
+    for name, base in (('e4a4', 't324-e4a4'), ('s4a4', 't324-s4a4'), ('juego', 't110-aldea-juego-sincob')):
+        rows += [(f't428-{name}', base, {}),
+                 (f't428-{name}-stale', base, {'tags': ['standoff:stale']}),
+                 (f't428-{name}-stale400', base, {'tags': ['standoff:stale:400']})]
+    presets = _copies(d, tuple(rows), 't428-', 'F408', lambda sid: 't428-asedio2', seeds)
+    save(d); print(','.join(presets))
+
 def _mix(seq):
     """F407: rol mix: que da a cada índice el arma de seq (una entrada por guardia; periodo = len(seq))."""
     return 'mix:' + ','.join(f'{r}=1' for r in seq)
@@ -7524,7 +7537,8 @@ if __name__ == '__main__':
                    ('gen-qrmixto420', gen_qrmixto420), ('gen-dung421', gen_dung421),
                    ('gen-cabseca422', gen_cabseca422), ('gen-qrgv423', gen_qrgv423),
                    ('gen-asedio424', gen_asedio424), ('gen-parejas425', gen_parejas425),
-                   ('gen-flechas426', gen_flechas426), ('gen-despliegue427', gen_despliegue427)):
+                   ('gen-flechas426', gen_flechas426), ('gen-despliegue427', gen_despliegue427),
+                   ('gen-asedio428', gen_asedio428)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':

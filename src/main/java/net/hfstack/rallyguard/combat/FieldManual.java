@@ -490,7 +490,8 @@ public final class FieldManual {
      *  200 ticks without line of sight to the gunner AND 200 ticks without being hurt by a mob. Sight or a hit brings it back.
      *  Off without the tag; outside the simulation it does not exist. */
     public static boolean simStaleRelease;
-    private static final long STALE_TICKS = 200L;
+    /** F408 (2026-12-06): wait in ticks, set per run by SimExtras from {@code standoff:stale:N} (200 with the bare tag). */
+    public static long STALE_TICKS = 200L;
     private static final java.util.Map<java.util.UUID, Long> LAST_SIGHT = new java.util.HashMap<>(); // last tick with sight
 
     private static boolean staleSiege(Guard g, LivingEntity t) {
