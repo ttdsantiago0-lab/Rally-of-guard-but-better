@@ -1737,6 +1737,13 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   contra 64) el completo gana siempre con ~18 vivos. **Confirmado (solo sim): la capa de grupo en mixto a 64 vale
   ≈ 1,19× con el mejor despliegue en los dos bandos.**
 
+## Ronda 448 (F428): el mixto a 16, segunda semilla (2026-12-06; `tools/torneo-data/t448/`; solo sim)
+
+- Otra semilla, mismo resultado: 16 guardias con Rally completo empatan con ~18 que solo tienen la parte individual
+  (este lote 18,0; con F427, 60 peleas por fila y 2 semillas, **≈ 17,8, ≈ 1,11×**). A igualdad el completo gana el
+  97 % con ~5 vivos; a 18 la pelea es una moneda; a 20 pierde siempre.
+- **Confirmado con 2 semillas (solo sim): la capa de grupo en mixto vale ≈ 1,11× a 16, ≈ 1,12× a 32 y ≈ 1,18× a 64.**
+
 ## Ronda 447 (F427): el mixto a 16 con despliegue fijo (2026-12-06; `tools/torneo-data/t447/`; solo sim)
 
 - Con ajedrezado en los dos bandos, 16 guardias con Rally completo (8 arcos, 8 espadas) empatan con ~18 que solo tienen
