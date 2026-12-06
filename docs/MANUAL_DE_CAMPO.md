@@ -1688,3 +1688,31 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   56,9 contra 51,4 ms (+5,5, 6,1 EE); ticks > 50 ms 4,6 % contra 1,5 %; ninguna corrida `def` cumple (off 15/40).
 - El coste es del servidor, no de Rally (Rally ms/tick igual): más flechas en vuelo (+27 % las azules).
 - Consecuencia: con los defectos de hoy el tope sin freno baja de 400. Nada cambia sin decisión.
+
+## Ronda 417 (F397): tope sin freno con los defectos de hoy (2026-12-06; `tools/torneo-data/t417/`; solo sim)
+
+- Sin mods, sin jugador, sin `lod:ai`, seed 38700. Cumplen (p99 ≤ 50 ms y ≤ 1 % de ticks > 50): 350 → 34/35 (p99 43,6);
+  400 → 13/34 (50,9); 400 con `off:quickRetarget` → 30/34 (46,6).
+- **Tope sin freno hoy = 350 por bando.** El 400 sin la regla repite t395 (sin deriva de código); la caída de F385 fue
+  del runner. El coste de `quickRetarget` a 400 se repite: +4,3 ms de p99, todo en el servidor (más flechas).
+
+## Ronda 422 (F402): la espada de repuesto también salva contra 48 Pax (2026-12-06; `tools/torneo-data/t422/`; solo sim)
+
+- 4 escudos + 4 arcos montados contra 48 Pax, arena 160, n = 30 pareadas, seed 45200, bestiario.
+- Llenos 6,90 vivos de 8; con 8 flechas por arquero 1,37 (gana 20 %); con espada en la mochila 5,03 (gana 87 %).
+  Recupera el 66 % de lo perdido (ronda 398: 78 % contra 32).
+- **Confirmado en dos contextos:** el arquero montado lleva siempre un arma cuerpo a cuerpo en la mochila.
+
+## Ronda 423 (F403): Rally mixto contra Guard Villagers a 64 (2026-12-06; `tools/torneo-data/t423/`; solo sim)
+
+- 64 de Rally (32 arcos + 32 espadas) contra 96/104/112/120 de GV sin sesgos, n = 30, seed 40200.
+- Empate en vida hacia 109 GV: **≈ 1,70×** (a 8 ≈ 1,5×, a 16 ≈ 1,55×, a 32 ≈ 1,6×). GV pierde el 17–21 % de sus
+  bajas por flechas propias cerca del empate.
+
+## Ronda 424 (F404): el asedio parado en la aldea dura (2026-12-06; `tools/torneo-data/t424/`; solo sim, no en el juego)
+
+- 8 guardias contra 32 Pax en la aldea; sin regla la mitad de las peleas acaban en empate con los arqueros a 50 bloques
+  de Pax bajo techo.
+- `standoff:stale` (soltar la distancia tras 10 s sin ver el blanco y sin recibir daño): estricta 53 → 100 % y
+  47 → 90 %, a cambio de ~1 arquero de 8 que muere por bala al cruzar la calle. Soltar en seguida (`losRelease`) es peor
+  en todo. En la aldea del juego y en campo abierto no cuesta nada. Pendiente de David.
