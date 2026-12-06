@@ -1766,3 +1766,10 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
 - Misma escalera que la ronda 429 con otra semilla: fila a fila sale igual (diferencias < 1 pp) y M\* cae en ≈ 75,6.
   **Confirmado (solo sim, 2 semillas, n = 60): la capa de grupo en mixto a 64 vale ≈ 1,18× (M\* ≈ 75,8)**; a igualdad
   el completo gana el 100 % con ~18 de 64 vivos (+20,7 pp de vida).
+
+## Ronda 426 (F406): las flechas clavadas cuestan el tope de 400 (2026-12-06; `tools/torneo-data/t426/`; solo sim)
+
+- A 400 v 400 hay ≈ 2000 flechas clavadas en el suelo de media (máx ≈ 3600): las de guardia no se recogen y viven
+  hasta el despawn vanilla. Cada 1000 cuestan ≈ 5 ms de p99 del servidor. Quitarlas a 1–2 s (`arrows:ttl:20`) baja el
+  p99 de 53,0 a 42,9 ms y 400 pasa de cumplir 6/28 a 28/28, sin cambiar la pelea. **Confirmado solo en sim**; en el
+  juego no existe hasta que David decida (se vería: las flechas clavadas desaparecen antes).
