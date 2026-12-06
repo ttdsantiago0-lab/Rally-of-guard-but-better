@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (41)
+## Vivas (40)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -68,13 +68,11 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F385]] | O9 | lanzada | 2026-12-05 | ¿Cuesta tick `quickRetarget` por defecto en el tope de 400? |
 | [[F412]] | O7 | lanzada | 2026-12-06 | Mixto a 64 con ajedrezado: 2.º lote de la escalera M\* |
-| [[F413]] | O7 | lanzada | 2026-12-06 | Guardias contra guardias: Rally 32 mixto contra GV con ajedrezado |
 
-## Cerradas recientes (20 de 383; todas en las notas de objetivo)
+## Cerradas recientes (20 de 384; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F392]] | O7 | M\* ≈ 25 (≈ 1,55×) |
 | [[F393]] | O7 | M\* ≈ 41 (≈ 1,28×) |
 | [[F394]] | O7 | M\* ≈ 31 (≈ 1,92×) |
 | [[F395]] | O7 | ≥ 3,25× (cota) |
@@ -94,6 +92,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F409]] | O7 | MONÓTONO, M\* ≈ 75,9 (≈ 1,19×) |
 | [[F410]] | O7 | IGUAL, M\* ≈ 110,8 (≈ 1,73×) |
 | [[F411]] | O7 | MONÓTONO, M\* ≈ 35,7 (≈ 1,12×) |
+| [[F413]] | O7 | MONÓTONO, M\* ≈ 47,7 (≈ 1,49×) |
 
 ## Objetivos
 

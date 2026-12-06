@@ -1752,3 +1752,11 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   (**≈ 1,73×**); la escalera 100–120 es recta y cae de golpe entre 108 y 116.
 - Frente al despliegue en columnas ([[F403]], mismas semillas) la diferencia no se mide (≤ 3 pp, < 2 EE): a 64 contra
   GV el despliegue no infla la cifra. **Confirmado (solo sim): Rally mixto a 64 vale ≈ 1,7× contra GV.**
+
+## Ronda 433 (F413): Rally 32 mixto contra GV con despliegue fijo (2026-12-06; `tools/torneo-data/t433/`; solo sim)
+
+- Con ajedrezado en los dos bandos, 32 guardias Rally en mixto (16 arcos, 16 espadas) empatan con ~48 guardias de Guard
+  Villagers sin Rally (**≈ 1,49×**); la escalera 32–64 es recta. A igualdad (32 contra 32) Rally gana el 100 % con
+  22 de 32 vivos.
+- Cifras contra GV con el mismo despliegue: mixto 32 ≈ 1,49×, mixto 64 ≈ 1,73× (ronda 430); cuerpo a cuerpo 32 ≈ 1,15×.
+  **Confirmado (solo sim, una semilla): Rally mixto a 32 vale ≈ 1,5× contra GV.**
