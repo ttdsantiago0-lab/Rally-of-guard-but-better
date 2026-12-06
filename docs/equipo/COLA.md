@@ -68,7 +68,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F385]] | O9 | lanzada | 2026-12-05 | ¿Cuesta tick `quickRetarget` por defecto en el tope de 400? |
 | [[F408]] | O2 | lanzada | 2026-12-06 | Asedio parado: 2.º lote de `standoff:stale` y espera de 20 s |
-| [[F409]] | O7 | pendiente | 2026-12-06 | Mixto a 64: escalera M\* con ajedrezado en los dos bandos |
+| [[F409]] | O7 | lanzada | 2026-12-06 | Mixto a 64: escalera M\* con ajedrezado en los dos bandos |
 
 ## Cerradas recientes (20 de 379; todas en las notas de objetivo)
 
