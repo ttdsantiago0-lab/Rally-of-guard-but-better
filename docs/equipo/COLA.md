@@ -67,15 +67,14 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F385]] | O9 | lanzada | 2026-12-05 | ¿Cuesta tick `quickRetarget` por defecto en el tope de 400? |
-| [[F416]] | O9 | lanzada | 2026-12-06 | Escala: 2.º lote de `arrows:ttl:20` a 400 / 450 / 500 |
 | [[F424]] | O9 | lanzada | 2026-12-06 | Escala: ¿con `arrows:ttl:20` deja de costar `quickRetarget` a 400? |
 | [[F425]] | O4 | lanzada | 2026-12-06 | Caballería mixta a 112 / 144 Pax con los defectos de hoy: ¿`quickRetarget` mueve la cifra de O4? |
+| [[F427]] | O7 | pendiente | 2026-12-06 | Mixto a 16: escalera M\* con ajedrezado en los dos bandos |
 
-## Cerradas recientes (20 de 395; todas en las notas de objetivo)
+## Cerradas recientes (20 de 396; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F404]] | O2 | A COSTE |
 | [[F405]] | O7 | ESTORBA |
 | [[F406]] | O9 | (en [[Turnos 2026-12-06]]) Veredictos nuevos: [[F406]] |
 | [[F407]] | O7 | ES EL DESPLIEGUE |
@@ -87,6 +86,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F413]] | O7 | MONÓTONO, M\* ≈ 47,7 (≈ 1,49×) |
 | [[F414]] | O7 | Veredicto: **CONFIRMA, M\* ≈ 35,9 (≈ 1,12×); unión F411 + F414 n = 60: M\* ≈ 35,8 (≈ 1,12×), confirmada con 2 |
 | [[F415]] | O7 | Veredicto: **CONFIRMA, M\* ≈ 47,5 (≈ 1,48×); unión F413 + F415 n = 60: M\* ≈ 47,6 (≈ 1,49×), confirmada con 2 |
+| [[F416]] | O9 | (en [[Turnos 2026-12-06]]) Veredictos nuevos: [[F416]] |
 | [[F417]] | O7 | (en [[Turnos 2026-12-06]]) Veredictos nuevos: [[F417]] |
 | [[F418]] | O7 | (en [[Turnos 2026-12-06]]) Veredictos nuevos: [[F417]] |
 | [[F419]] | O7 | (en [[Turnos 2026-12-06]]) Veredictos nuevos: [[F419]] |
