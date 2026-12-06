@@ -1716,3 +1716,12 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
 - `standoff:stale` (soltar la distancia tras 10 s sin ver el blanco y sin recibir daño): estricta 53 → 100 % y
   47 → 90 %, a cambio de ~1 arquero de 8 que muere por bala al cruzar la calle. Soltar en seguida (`losRelease`) es peor
   en todo. En la aldea del juego y en campo abierto no cuesta nada. Pendiente de David.
+
+## Ronda 427 (F407): el despliegue por arma en el mixto (2026-12-06; `tools/torneo-data/t427/`; solo sim)
+
+- Mixto de 64 (espada y arco alternos) en `LINE`: con ancho 16 las filas quedan en columnas de la misma arma.
+- Cruzar o alinear solo la última fila (12–14 guardias) mueve ~22 pp de vida: la escalera rara del mixto (F382) era el
+  despliegue, no el número de guardias.
+- Las columnas de la misma arma son el peor despliegue: ajedrezado (espada detrás de arco) o espadas delante valen
+  ~15 pp al bando sin capa de grupo y +9 / +5 pp al completo. **Confirmado (solo sim): en un grupo mixto, no apilar
+  la misma arma en columna; ajedrezado es lo mejor medido.**

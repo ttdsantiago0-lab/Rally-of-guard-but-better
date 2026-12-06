@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (41)
+## Vivas (40)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -67,14 +67,12 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F385]] | O9 | lanzada | 2026-12-05 | ¿Cuesta tick `quickRetarget` por defecto en el tope de 400? |
-| [[F407]] | O7 | lanzada | 2026-12-06 | Escaleras no monótonas: ¿es el despliegue (qué arma queda detrás de cuál)? |
 | [[F408]] | O2 | lanzada | 2026-12-06 | Asedio parado: 2.º lote de `standoff:stale` y espera de 20 s |
 
-## Cerradas recientes (20 de 378; todas en las notas de objetivo)
+## Cerradas recientes (20 de 379; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F387]] | O7 | M\* ACOTADO = 40 (1,25×) |
 | [[F388]] | O7 | SUBE |
 | [[F389]] | O7 | M\* ≈ 17,6 (≈ 1,10×) por cruce interpolado 16–18 |
 | [[F390]] | O7 | IGUAL |
@@ -94,6 +92,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F404]] | O2 | A COSTE |
 | [[F405]] | O7 | ESTORBA |
 | [[F406]] | O9 | (en [[Turnos 2026-12-06]]) tamaño solo si F406 dice NO ES EL SUELO. |
+| [[F407]] | O7 | ES EL DESPLIEGUE |
 
 ## Objetivos
 
