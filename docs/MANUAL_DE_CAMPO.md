@@ -1773,6 +1773,9 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   hasta el despawn vanilla. Cada 1000 cuestan ≈ 5 ms de p99 del servidor. Quitarlas a 1–2 s (`arrows:ttl:20`) baja el
   p99 de 53,0 a 42,9 ms y 400 pasa de cumplir 6/28 a 28/28, sin cambiar la pelea. **Confirmado solo en sim**; en el
   juego no existe hasta que David decida (se vería: las flechas clavadas desaparecen antes).
+- 2.º lote (ronda 436, F416, seed 48900, 14 pares): el ahorro repite a 400 (p99 −10,5 ms, 4,2 EE; ≈ 5,5 ms/tick por
+  cada 1000 clavadas), pero con `ttl:20` solo 400 entra, y al borde (9/14 aquí, 37/42 con F406); 450 (p99 55,5) y 500
+  (66,8) no cumplen en ninguna corrida. Quitar las flechas clavadas sostiene 400, no sube el tope.
 
 ## Ronda 434 (F414): la escalera del mixto a 32, otra semilla (2026-12-06; `tools/torneo-data/t434/`; solo sim)
 
