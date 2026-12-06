@@ -68,7 +68,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F385]] | O9 | lanzada | 2026-12-05 | ¿Cuesta tick `quickRetarget` por defecto en el tope de 400? |
 | [[F407]] | O7 | lanzada | 2026-12-06 | Escaleras no monótonas: ¿es el despliegue (qué arma queda detrás de cuál)? |
-| [[F408]] | O2 | pendiente | 2026-12-06 | Asedio parado: 2.º lote de `standoff:stale` y espera de 20 s |
+| [[F408]] | O2 | lanzada | 2026-12-06 | Asedio parado: 2.º lote de `standoff:stale` y espera de 20 s |
 
 ## Cerradas recientes (20 de 378; todas en las notas de objetivo)
 
