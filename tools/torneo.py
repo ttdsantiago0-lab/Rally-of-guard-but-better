@@ -7529,6 +7529,91 @@ def gen_escaleraaj429(seeds=30):
         p['minutes'] = 3
     save(d); print(','.join(presets))
 
+def _line_w(m):
+    """F410: ancho real de LINE (formation/FormationShape.java): max(16, ceil(sqrt(3m)))."""
+    return max(16, math.ceil(math.sqrt(m * 3.0)))
+
+def _ajw_seq(m):
+    """F410: ajedrezado de m guardias con el ancho real de LINE. Filas de w; la última (n) centrada, desfase (w - n)/2.
+    Espada si k + columna es par; si el desfase es medio bloque, se alterna empezando por la espada si k es par."""
+    w = _line_w(m)
+    seq, k = [], 0
+    while len(seq) < m:
+        n = min(w, m - len(seq))
+        off = (w - n) // 2 if (w - n) % 2 == 0 else 0
+        seq += ['melee' if (k + j + off) % 2 == 0 else 'archer' for j in range(n)]
+        k += 1
+    return seq
+
+def _ajw_check(m, seq):
+    """F410: columnas sin arma repetida en filas seguidas (solo filas con desfase entero) y m/2 espadas, m/2 arcos."""
+    w = _line_w(m)
+    grid, i, k = {}, 0, 0
+    while i < m:
+        n = min(w, m - i)
+        if (w - n) % 2 == 0:
+            off = (w - n) // 2
+            for j in range(n):
+                grid[(k, j + off)] = seq[i + j]
+        i += n; k += 1
+    ok_cols = all(grid[(r, c)] != grid[(r - 1, c)] for (r, c) in grid if r > 0 and (r - 1, c) in grid)
+    ok_n = seq.count('melee') == m // 2 and seq.count('archer') == m // 2 and m % 2 == 0
+    print(f'F410 aj({m}): ancho {w}, filas {k}, última {m - (k - 1) * w}, columnas ok {ok_cols}, '
+          f'espadas {seq.count("melee")}, arcos {seq.count("archer")}')
+    return ok_cols and ok_n
+
+def gen_qrgvaj430(seeds=30):
+    """F410 (O7): copia exacta de las filas de gen_qrgv423 (Rally 64 contra GV M) con ajedrezado en los dos bandos:
+    Rally = mix(aj(64)), GV = mix(aj(M)) con el ancho real de LINE. M = 100/104/108/116/120 (t430-r64-gv{M} /
+    t430-gv{M}-r64). 10 filas, preset t430-qr-gv64aj, n = 30, minutes 3, sin mods, seed 40200 pareada. Sin Java."""
+    d = load()
+    nf = ['norally', 'norally:fight']
+    ff = ['bow:gv', 'gv:noFriendlyCheck']
+    r64 = _ajw_seq(64)
+    if not _ajw_check(64, r64):
+        raise SystemExit('F410: aj(64) no pasa la comprobación; no se guarda nada')
+    rows = []
+    for m in (100, 104, 108, 116, 120):
+        g = _ajw_seq(m)
+        if not _ajw_check(m, g):
+            raise SystemExit(f'F410: aj({m}) no pasa la comprobación; no se guarda nada')
+        rows += [(f't430-r64-gv{m}', 't217-cac-sync',
+                  {'tags': list(ff), 'blue': 64, 'red': m, 'role': _mix(r64), 'redSpec': {'role': _mix(g)}}),
+                 (f't430-gv{m}-r64', 't169-gvg-espejo-8',
+                  {'tags': ['off:lowRetreat', 'melee:sync'] + nf + ff, 'blue': m, 'red': 64,
+                   'role': _mix(g), 'redSpec': {'role': _mix(r64)}})]
+    presets = _copies(d, tuple(rows), 't430-', 'F410', lambda sid: 't430-qr-gv64aj', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    for sc in d['scenarios']:
+        if sc['id'].startswith('t430-'):
+            sc['minutes'] = 3
+    save(d); print(','.join(presets))
+
+def gen_escaleraaj431(seeds=30):
+    """F411 (O7): escalera M* del mixto a 32 con ajedrezado en los dos bandos. Copias de t373-c32-s36 / t373-s36-c32
+    (bases de F387): completo 32 en aj(32), individual M = 32..48 en aj(M) (ancho 16). 10 filas, preset
+    t431-escalera32-aj, n = 30, minutes 3, sin mods, seed 42900 pareada con F387. Sin Java."""
+    d = load()
+    cs, sc = 't373-c32-s36', 't373-s36-c32'
+    aj32 = _ajw_seq(32)
+    if not _ajw_check(32, aj32):
+        raise SystemExit('F411: aj(32) no pasa la comprobación; no se guarda nada')
+    rows = []
+    for m in (32, 36, 40, 44, 48):
+        s = _ajw_seq(m)
+        if not _ajw_check(m, s):
+            raise SystemExit(f'F411: aj({m}) no pasa la comprobación; no se guarda nada')
+        rows.append((f't431-c32-s{m}', cs, {'red': m, 'redSpec': {'role': _mix(s)}, 'role': _mix(aj32)}))
+        rows.append((f't431-s{m}-c32', sc, {'blue': m, 'role': _mix(s), 'redSpec': {'role': _mix(aj32)}}))
+    presets = _copies(d, tuple(rows), 't431-', 'F411', lambda sid: 't431-escalera32-aj', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    for sc_ in d['scenarios']:
+        if sc_['id'].startswith('t431-'):
+            sc_['minutes'] = 3
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -7587,7 +7672,8 @@ if __name__ == '__main__':
                    ('gen-cabseca422', gen_cabseca422), ('gen-qrgv423', gen_qrgv423),
                    ('gen-asedio424', gen_asedio424), ('gen-parejas425', gen_parejas425),
                    ('gen-flechas426', gen_flechas426), ('gen-despliegue427', gen_despliegue427),
-                   ('gen-asedio428', gen_asedio428), ('gen-escaleraaj429', gen_escaleraaj429)):
+                   ('gen-asedio428', gen_asedio428), ('gen-escaleraaj429', gen_escaleraaj429),
+                   ('gen-qrgvaj430', gen_qrgvaj430), ('gen-escaleraaj431', gen_escaleraaj431)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
