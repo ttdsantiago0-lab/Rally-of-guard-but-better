@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (42)
+## Vivas (43)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -68,15 +68,14 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F385]] | O9 | lanzada | 2026-12-05 | ¿Cuesta tick `quickRetarget` por defecto en el tope de 400? |
 | [[F416]] | O9 | lanzada | 2026-12-06 | Escala: 2.º lote de `arrows:ttl:20` a 400 / 450 / 500 |
-| [[F422]] | O7 | lanzada | 2026-12-06 | Coordinación cuerpo a cuerpo a 64: Rally completo contra solo individual, escalera 64–80 |
-| [[F423]] | O7 | lanzada | 2026-12-06 | Coordinación cuerpo a cuerpo a 64: 2.ª semilla, malla 68–78 |
+| [[F424]] | O9 | pendiente | 2026-12-06 | Escala: ¿con `arrows:ttl:20` deja de costar `quickRetarget` a 400? |
+| [[F425]] | O4 | pendiente | 2026-12-06 | Caballería mixta a 112 / 144 Pax con los defectos de hoy: ¿`quickRetarget` mueve la cifra de O4? |
+| [[F426]] |  | pendiente | 2026-12-06 | Regresión tras 3 commits de Java solo-sim (sin Java, sin generador) |
 
-## Cerradas recientes (20 de 392; todas en las notas de objetivo)
+## Cerradas recientes (20 de 394; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F401]] | O7 | NO MIDE |
-| [[F402]] | O4 | LA ESPADA SALVA (2 contextos) |
 | [[F403]] | O7 | SUBE |
 | [[F404]] | O2 | A COSTE |
 | [[F405]] | O7 | ESTORBA |
@@ -95,6 +94,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F419]] | O7 | (en [[Turnos 2026-12-06]]) Veredictos nuevos: [[F419]] |
 | [[F420]] | O7 | (en [[Turnos 2026-12-06]]) Veredictos nuevos: [[F419]] |
 | [[F421]] | O7 | (en [[Turnos 2026-12-06]]) Veredictos nuevos: [[F421]] |
+| [[F422]] | O7 | (en [[Turnos 2026-12-06]]) Veredictos nuevos: [[F423]] |
+| [[F423]] | O7 | (en [[Turnos 2026-12-06]]) Veredictos nuevos: [[F423]] |
 
 ## Objetivos
 

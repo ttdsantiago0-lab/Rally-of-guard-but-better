@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-06T07:40:00Z",
+  "ultimo_turno": "2026-12-06T07:58:00Z",
   "dia": "2026-12-06",
   "turnos_hoy": {
     "orquestador": 11,
@@ -401,7 +401,8 @@
     "F414+F415 (un solo turno de ejecutor, 6-dic t7, Opus): 2.os lotes mixto 32 aj (seed 48100) y Rally 32 vs GV aj (seed 48300)",
     "F416+F417+F418 (un solo turno de ejecutor, 6-dic t8 Opus): ttl20 a 400/450/500 seed 48900; cuerpo a cuerpo 32 escalera fina seed 49100; Rally 32 cac vs GV malla fina seed 49300",
     "F419+F420 (un solo turno de ejecutor, 6-dic t9 Opus): arcos 64 2.a semilla malla 76-84 seed 49500; Rally 64 cac vs GV 64-84 seed 49700",
-    "F423 (6-dic t11, Opus): 2.a semilla de F422 (cac 64 completo vs solo), malla 68-78, seed 50300"
+    "F423 (6-dic t11, Opus): 2.a semilla de F422 (cac 64 completo vs solo), malla 68-78, seed 50300",
+    "F424+F425+F426 (un solo turno de ejecutor, 6-dic t12 Opus): qr x ttl20 a 400 seed 50500; O4 112/144 con defectos de hoy y off:quickRetarget seed 50700 bestiario; regresion seed 50900"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -722,7 +723,10 @@
     "F420": "despachada 6-dic t9 con F419 (un ejecutor)",
     "F421": "CERRADA: CONFIRMA Rally 64 cac vs GV, union M* 73,1 (1,14x)",
     "F422": "CERRADA: MONOTONO M* 74,4 (1,16x), 1 semilla; 2.o lote F423",
-    "F423": "despachada 6-dic t11"
+    "F423": "CERRADA: CONFIRMA cac 64, union M* 74,3 (1,16x), 2 semillas",
+    "F424": "despachada 6-dic t12 (un ejecutor con F424+F425+F426)",
+    "F425": "despachada 6-dic t12 (un ejecutor con F424+F425+F426)",
+    "F426": "despachada 6-dic t12 (un ejecutor con F424+F425+F426)"
   },
   "pendiente_fable": [
     "6-dic t2 (Opus): mazmorras sin senal de la capa de grupo 3 veces (F251, F303, F401 NO MIDE: 4 escudos mueren siempre) -> que pieza de grupo falla dentro de una estructura y con que metrica medirla (regla 8)",
