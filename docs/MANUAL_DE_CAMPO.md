@@ -1745,3 +1745,10 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   contra 32) el completo gana siempre con ~7 vivos (+12 pp de vida). La cifra vieja de 1,25× venía de que el
   individual luchaba en columnas de la misma arma. **Confirmado (solo sim): la capa de grupo en mixto a 32 vale
   ≈ 1,12×, menos que a 64 (≈ 1,19×).**
+
+## Ronda 430 (F410): Rally 64 contra GV con despliegue fijo (2026-12-06; `tools/torneo-data/t430/`; solo sim)
+
+- Con ajedrezado en los dos bandos, 64 guardias Rally en mixto empatan con ~111 guardias de Guard Villagers sin Rally
+  (**≈ 1,73×**); la escalera 100–120 es recta y cae de golpe entre 108 y 116.
+- Frente al despliegue en columnas ([[F403]], mismas semillas) la diferencia no se mide (≤ 3 pp, < 2 EE): a 64 contra
+  GV el despliegue no infla la cifra. **Confirmado (solo sim): Rally mixto a 64 vale ≈ 1,7× contra GV.**
