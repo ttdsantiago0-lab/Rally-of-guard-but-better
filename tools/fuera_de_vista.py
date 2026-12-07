@@ -16,6 +16,7 @@ Uso: python3 tools/fuera_de_vista.py            -> escribe tools/torneo-data/fue
                                                     por clase; descomposición del hueco por celda; vivos bimodales)
      python3 tools/fuera_de_vista.py --v3c      -> v0 + v1 + v2 + sección F448 (v3c: la v2 con una ordenada al origen b_c
                                                     por clase bc×rc, contraída hacia la b global; sin la v3)
+     python3 tools/fuera_de_vista.py --v3c --v3d -> lo mismo + sección F450 (v3d: ordenada por clase × aldea/resto)
 Solo biblioteca estándar.
 """
 import collections
@@ -951,6 +952,128 @@ def v3c_section(train, test, params, laws, small, big, sparams, shared, v2):
     return L
 
 
+# ---- F450 (v3d): la v3c con la ordenada por clase × terreno T ∈ {aldea, resto}. Solo con --v3d. ----
+# b_{c,T} por (bc×rc, T) con ≥ 300 filas de ajuste, b̂ por Brier (d, k fijos), contraída hacia la b_c de la v3c:
+# (n·b̂ + 300·b_c)/(n + 300); grupos con < 300 filas usan la b_c de la v3c (y esta la b global si su clase no llega).
+# T sale de la clave (el terreno es el 6.º campo de la clave y de la clave sin nº rojo): aldea = terrain == 'village'.
+
+def v3d_T(c, life=False):
+    return 'resto' if life or c['key'][5] != 'village' else 'aldea'
+
+
+def v3d_fit_bct(cells, ms, k, b, bc, life=False, shrink=V3C_MIN):
+    nrows = collections.Counter()
+    for c in cells:
+        nrows[(c['cls'], v3d_T(c, life))] += c['n']
+    bct, raw = {}, {}
+    for ct, n in nrows.items():
+        if n < V3C_MIN:
+            continue
+        sub = [(c, m) for c, m in zip(cells, ms) if (c['cls'], v3d_T(c, life)) == ct]
+        sc, sm = [c for c, _ in sub], [m for _, m in sub]
+        raw[ct] = argmin_1d(lambda x: v3c_brier(sc, sm, k, lambda c: x), -8.0, 8.0)
+        base = bc.get(ct[0], b)
+        bct[ct] = (n * raw[ct] + shrink * base) / (n + shrink)
+    return bct, raw, nrows
+
+
+def v3d_run(Mtr, Mte, Msm, Mbg, life=False):
+    """v2 (γ = 0), v3c y v3d en las mismas celdas. -> dict con los números de la meta, en total, aldea y resto."""
+    _, _, d, k, b = v3_fit_a(Mtr, gamma=0.0)
+    mtr, mte = Mtr.at(d), Mte.at(d)
+    bc, _, _ = v3c_fit_bc(Mtr.cells, mtr, k, b)
+    bct, raw, nrows = v3d_fit_bct(Mtr.cells, mtr, k, b, bc, life)
+    _, _, ds, ks, bs = v3_fit_a(Msm, gamma=0.0)
+    msm, mbg = Msm.at(ds), Mbg.at(ds)
+    bcs, _, _ = v3c_fit_bc(Msm.cells, msm, ks, bs)
+    bcts, _, _ = v3d_fit_bct(Msm.cells, msm, ks, bs, bcs, life)
+    arms = {'v2': lambda c: b, 'v3c': lambda c: bc.get(c['cls'], b),
+            'v3d': lambda c: bct.get((c['cls'], v3d_T(c, life)), bc.get(c['cls'], b))}
+    sarms = {'v2': lambda c: bs, 'v3c': lambda c: bcs.get(c['cls'], bs),
+             'v3d': lambda c: bcts.get((c['cls'], v3d_T(c, life)), bcs.get(c['cls'], bs))}
+    R = {'d': d, 'k': k, 'b': b, 'bc': bc, 'bct': bct, 'raw': raw, 'nrows': nrows, 'mte': mte, 'arms': arms,
+         'ntr': sum(c['n'] for c in Mtr.cells), 'nte': sum(c['n'] for c in Mte.cells),
+         'nsm': sum(c['n'] for c in Msm.cells), 'nbg': sum(c['n'] for c in Mbg.cells)}
+    for T in ('aldea', 'resto'):
+        R['nte_' + T] = sum(c['n'] for c in Mte.cells if v3d_T(c, life) == T)
+    for a, bof in arms.items():
+        R[a + '_out'] = v3c_brier(Mte.cells, mte, k, bof)
+        R[a + '_worst'] = v3_worst(v3c_pairs(Mte.cells, mte, k, bof))
+        R[a + '_size'] = v3c_brier(Mbg.cells, mbg, ks, sarms[a])
+        for T in ('aldea', 'resto'):
+            sub = [(c, m) for c, m in zip(Mte.cells, mte) if v3d_T(c, life) == T]
+            R[f'{a}_{T}'] = v3c_brier([c for c, _ in sub], [m for _, m in sub], k, bof)
+    return R
+
+
+def v3d_section(train, test, params, laws, small, big, sparams, shared, v2):
+    t0 = time.time()
+    key = lambda r: r['key']
+    skey = lambda r: r['skey']
+    sm = [r for r in small if r['skey'] in shared]
+    bg = [r for r in big if r['skey'] in shared]
+    Ms = (V3Margins(v3_cells(train, params, laws, key), params, laws),
+          V3Margins(v3_cells(test, params, laws, key), params, laws),
+          V3Margins(v3_cells(sm, sparams, laws, skey), sparams, laws),
+          V3Margins(v3_cells(bg, sparams, laws, skey), sparams, laws))
+    R = v3d_run(*Ms)
+    Rl = v3d_run(*Ms, life=True)  # prueba de vida: T = resto para todas las filas
+    life_ok = abs(Rl['v3d_out'] - R['v3c_out']) <= 0.001
+    o, sz, w = R['v3d_out'], R['v3d_size'], R['v3d_worst']
+    c_o, c_sz = R['v3c_out'], R['v3c_size']
+    if o <= 0.110 and sz <= 0.176 and sz - c_sz <= 0.005 and w <= 0.08:
+        verdict = 'CUMPLE O10 (1.er lote; falta el 2.º con las semillas cambiadas de lado)'
+    elif c_o - o >= 0.004 and sz - c_sz <= 0.005:
+        verdict = 'MEJORA SIN LLEGAR'
+    else:
+        verdict = 'NO'
+    fmt = lambda x: f'{x:.4f}' if x == x else '—'
+    L = ['', '# F450 · fuera de vista v3d (ordenada al origen por clase × terreno aldea/resto, contraída)\n',
+         'La v3c de F448 tal cual (mismas filas, claves, particiones, a, b, d, k, b, b_c) con una sola cosa distinta: la '
+         f'ordenada es b_(c,T) con c = bc×rc y T = aldea (`terrain == village`) o resto. Grupos (c, T) con ≥ {V3C_MIN} '
+         f'filas de ajuste: b̂ por Brier en pares (d, k fijos), contraída b_(c,T) = (n·b̂ + {V3C_MIN}·b_c)/(n + {V3C_MIN}) '
+         'hacia la b_c de la v3c; con menos filas, la b_c de la v3c. Lectura del ejecutor: el umbral de 300 filas por grupo '
+         'es «la misma contracción» de la v3c.\n',
+         f'Filas: ajuste {R["ntr"]}, prueba {R["nte"]} (aldea {R["nte_aldea"]}, resto {R["nte_resto"]}); deja fuera un '
+         f'tamaño: ajuste {R["nsm"]}, prueba {R["nbg"]}.\n',
+         f'Prueba de vida (T = resto para todas): v3d fuera {Rl["v3d_out"]:.4f} frente a v3c {c_o:.4f} → '
+         f'**{"VÁLIDA" if life_ok else "NO VÁLIDA"}** (±0,001).\n',
+         f'd = {R["d"]:.3f}, k = {R["k"]:.3f}, b = {R["b"]:+.3f}. b_(c,T) (b̂ sin contraer; b_c de la v3c; filas): '
+         + (', '.join(f'`{c}/{T}` {R["bct"][(c, T)]:+.3f} ({R["raw"][(c, T)]:+.3f}; {R["bc"].get(c, R["b"]):+.3f}; '
+                      f'{R["nrows"][(c, T)]})' for c, T in sorted(R['bct'])) or 'ninguno con ≥ 300')
+         + '; con < 300: ' + (', '.join(f'`{c}/{T}` ({n})' for (c, T), n in sorted(R['nrows'].items())
+                                        if (c, T) not in R['bct']) or '—') + '.\n',
+         '| medida | v2 hoy | v2 (celdas) | v3c | v3d | meta O10 |',
+         '|---|---|---|---|---|---|',
+         f'| Brier fuera (pares → impares), todas | {v2["brier_out"]:.4f} | {fmt(R["v2_out"])} | {fmt(c_o)} | {fmt(o)} | ≤ 0,11 |',
+         f'| Brier dejando fuera un tamaño | {v2["brier_size"]:.4f} | {fmt(R["v2_size"])} | {fmt(c_sz)} | {fmt(sz)} | ≤ 0,176 |',
+         f'| peor tramo de calibración n ≥ 50 | {v2["worst"]:.3f} | {R["v2_worst"]:.3f} | {R["v3c_worst"]:.3f} | {w:.3f} | ≤ 0,08 |',
+         f'| Brier fuera, solo aldea | — | {fmt(R["v2_aldea"])} | {fmt(R["v3c_aldea"])} | {fmt(R["v3d_aldea"])} | — |',
+         f'| Brier fuera, solo resto | — | {fmt(R["v2_resto"])} | {fmt(R["v3c_resto"])} | {fmt(R["v3d_resto"])} | — |',
+         '',
+         '## Exceso por celda con la v3d (prueba, las 10 peores; f = frecuencia del emparejamiento en el ajuste)\n',
+         '| celda (emparejamiento) | n | P v3d | f ajuste | f prueba | Brier v3d | f(1−f) | exceso | exceso × n |',
+         '|---|---|---|---|---|---|---|---|---|']
+    freq = {k_: sum(won(r) for r in rs) / len(rs) for k_, rs in grouped([r for r in train if key(r) in params], key).items()}
+    dec = []
+    for c, m in zip(Ms[1].cells, R['mte']):
+        if c['key'] not in freq:
+            continue
+        p = logistic2(R['k'], R['arms']['v3d'](c), m)
+        bcell = (c['n'] * p * p - 2.0 * p * c['w'] + c['w']) / c['n']
+        f = freq[c['key']]
+        dec.append((bcell - f * (1.0 - f), c, p, f, bcell))
+    for e, c, p, f, bcell in sorted(dec, key=lambda x: -x[0] * x[1]['n'])[:10]:
+        L.append(f"| {fmt_key(c['key'])} | {c['n']} | {p:.2f} | {f:.2f} | {c['w'] / c['n']:.2f} | {bcell:.3f} | "
+                 f"{f * (1 - f):.3f} | {e:+.3f} | {e * c['n']:+.1f} |")
+    L += ['', f'Aporte b_(c,T) (v3c → v3d) {c_o - o:+.4f}; dejando fuera un tamaño frente a v3c {sz - c_sz:+.4f}. '
+          f'Generado en {time.time() - t0:.0f} s.\n',
+          f'Veredicto (regla de F450): **{verdict}** — v3d fuera {o:.4f} (CUMPLE ≤ 0,110; MEJORA si baja ≥ 0,004 frente a '
+          f'v3c {c_o:.4f}), dejando fuera un tamaño {sz:.4f} (≤ 0,176 y no peor que v3c {c_sz:.4f} + 0,005), peor tramo '
+          f'{w:.3f} (≤ 0,08).\n']
+    return L
+
+
 def main():
     t0 = time.time()
     scen = {s['id']: s for s in json.load(open(SCEN, encoding='utf-8'))['scenarios']}
@@ -1068,12 +1191,12 @@ def main():
             n = len(es)
             L.append(f"| {fmt_key(es[0]['r']['skey'])} | {es[0]['r']['R0']} | {n} | "
                      f"{100 * sum(e['ok'] for e in es) / n:.0f} % | {sum(abs(e['eA']) for e in es) / n:.2f} |")
-    if any(o in sys.argv[1:] for o in ('--v1', '--v2', '--v3', '--v3c')):
+    if any(o in sys.argv[1:] for o in ('--v1', '--v2', '--v3', '--v3c', '--v3d')):
         V, res = v1_section(train, test, params, laws, small, big, sparams, shared, ev_out, ev_size)
         L.extend(V)
         print('\n'.join(V))
         print(f"v1 total {time.time() - t0:.0f} s")
-        if any(o in sys.argv[1:] for o in ('--v2', '--v3', '--v3c')):
+        if any(o in sys.argv[1:] for o in ('--v2', '--v3', '--v3c', '--v3d')):
             V2, res2 = v2_section(train, test, params, laws, small, big, sparams, shared, res)
             L.extend(V2)
             print('\n'.join(V2))
@@ -1088,6 +1211,11 @@ def main():
                 L.extend(V3C)
                 print('\n'.join(V3C))
                 print(f"v3c total {time.time() - t0:.0f} s")
+            if '--v3d' in sys.argv[1:]:
+                V3D = v3d_section(train, test, params, laws, small, big, sparams, shared, res2)
+                L.extend(V3D)
+                print('\n'.join(V3D))
+                print(f"v3d total {time.time() - t0:.0f} s")
     out = os.path.join(DATA, 'fuera_de_vista.md')
     with open(out, 'w', encoding='utf-8') as fh:
         fh.write('\n'.join(L) + '\n')

@@ -1,12 +1,12 @@
 # F83 · modelo sin entidades v0 (Lanchester por emparejamiento)
 
-Generado por `tools/fuera_de_vista.py` en 19 s. Filas leídas 53578; usadas 10986 en 122 emparejamientos.
+Generado por `tools/fuera_de_vista.py` en 11 s. Filas leídas 53673; usadas 10986 en 122 emparejamientos.
 
 Modelo: dA/dt = −b·R·A^(2−p), dR/dt = −a·A·R^(2−q); p, q = ley del arma del que dispara (1 lineal, 2 cuadrada), pasos de 1 s hasta un bando a 0 o `capSeconds` (empate). a, b por emparejamiento (rejilla log); clave = Rally/GV, kit azul (fracciones de `extra.kit:*`), tier, nº azul, enemigo (+arma), terreno, nº rojo.
 
 Leyes ajustadas: `arco` = 1.25, `cuerpo` = 1.5, `mixto` = 1.25, `r:cuerpo` = 1.25, `r:pistola` = 1.25, `r:tiro` = 1.5
 
-Excluidas (no campo abierto o jefes): espejo guardia v guardia 22192, refugio 6202, jefes 3481, estructura 2129, montados 2118, unidades 799, aldea 600, instrucción 510, fuerzas 402, escolta 156, oleadas 115, rejilla de escudos 60, marcha 44, cebo 30; ignoradas: control/stuck/retried 3745, bando vacío 9
+Excluidas (no campo abierto o jefes): espejo guardia v guardia 22192, refugio 6202, jefes 3481, montados 2204, estructura 2129, unidades 799, aldea 600, instrucción 510, fuerzas 402, escolta 156, oleadas 115, rejilla de escudos 60, marcha 44, cebo 30; ignoradas: control/stuck/retried 3754, bando vacío 9
 
 ## Totales
 
@@ -271,7 +271,45 @@ Sin village: filas ajuste 3935, prueba 3925 (d, k, b, b_c reajustados; a, b de l
 | gv 24 [bow=0.5,ironLegs=0.5,iron_sword=0.5,shield=0.5] v 32 pillager[scguns:pax] · forest | 15 | 0.39 | 0.80 | 1.00 | 0.369 | 0.160 | +0.209 | +3.1 |
 | rally 8 [iron_sword=1.0] v 24 creeper · flat | 9 | 0.72 | 0.00 | 0.44 | 0.321 | 0.000 | +0.321 | +2.9 |
 
-Aporte b_c (v2 celdas → v3c) +0.0099; dejando fuera un tamaño frente a v2 hoy +0.0010. Generado en 2 s.
+Aporte b_c (v2 celdas → v3c) +0.0099; dejando fuera un tamaño frente a v2 hoy +0.0010. Generado en 1 s.
 
 Veredicto (regla de F448): **MEJORA SIN LLEGAR** — v3c fuera 0.1271 (APRUEBA ≤ 0,1104; MEJORA si baja ≥ 0,004 frente a v2 0.1371), dejando fuera un tamaño 0.1688 (no empeorar > 0,005 frente a 0.1679), peor tramo 0.064.
+
+
+# F450 · fuera de vista v3d (ordenada al origen por clase × terreno aldea/resto, contraída)
+
+La v3c de F448 tal cual (mismas filas, claves, particiones, a, b, d, k, b, b_c) con una sola cosa distinta: la ordenada es b_(c,T) con c = bc×rc y T = aldea (`terrain == village`) o resto. Grupos (c, T) con ≥ 300 filas de ajuste: b̂ por Brier en pares (d, k fijos), contraída b_(c,T) = (n·b̂ + 300·b_c)/(n + 300) hacia la b_c de la v3c; con menos filas, la b_c de la v3c. Lectura del ejecutor: el umbral de 300 filas por grupo es «la misma contracción» de la v3c.
+
+Filas: ajuste 5496, prueba 5487 (aldea 1562, resto 3925); deja fuera un tamaño: ajuste 1109, prueba 1770.
+
+Prueba de vida (T = resto para todas): v3d fuera 0.1266 frente a v3c 0.1271 → **VÁLIDA** (±0,001).
+
+d = 0.894, k = 2.906, b = -0.201. b_(c,T) (b̂ sin contraer; b_c de la v3c; filas): `arco×pistola/resto` +0.073 (+0.109; -0.042; 958), `cuerpo×cuerpo/resto` +0.048 (+0.060; +0.003; 1135), `mixto×cuerpo/resto` +1.078 (+1.170; +0.814; 855), `mixto×pistola/aldea` -1.046 (-1.103; -0.802; 1306), `mixto×pistola/resto` -0.290 (+0.090; -0.802; 405); con < 300: `arco×cuerpo/resto` (24), `arco×pistola/aldea` (30), `arco×tiro/resto` (27), `cuerpo×cuerpo/aldea` (30), `cuerpo×pistola/aldea` (195), `cuerpo×pistola/resto` (255), `cuerpo×tiro/resto` (48), `mixto×tiro/resto` (228).
+
+| medida | v2 hoy | v2 (celdas) | v3c | v3d | meta O10 |
+|---|---|---|---|---|---|
+| Brier fuera (pares → impares), todas | 0.1371 | 0.1371 | 0.1271 | 0.1240 | ≤ 0,11 |
+| Brier dejando fuera un tamaño | 0.1679 | 0.1682 | 0.1688 | 0.1692 | ≤ 0,176 |
+| peor tramo de calibración n ≥ 50 | 0.056 | 0.056 | 0.064 | 0.055 | ≤ 0,08 |
+| Brier fuera, solo aldea | — | 0.2358 | 0.2116 | 0.2076 | — |
+| Brier fuera, solo resto | — | 0.0978 | 0.0935 | 0.0908 | — |
+
+## Exceso por celda con la v3d (prueba, las 10 peores; f = frecuencia del emparejamiento en el ajuste)
+
+| celda (emparejamiento) | n | P v3d | f ajuste | f prueba | Brier v3d | f(1−f) | exceso | exceso × n |
+|---|---|---|---|---|---|---|---|---|
+| rally 8 [bow=1.0] v 48 pillager[scguns:pax] · flat | 660 | 0.75 | 0.79 | 0.75 | 0.189 | 0.167 | +0.022 | +14.5 |
+| rally 8 [bow=0.8,ironLegs=0.2,iron_sword=0.2,shield=0.2] v 32 pillager[scguns:pax] · village | 30 | 0.70 | 0.17 | 0.17 | 0.424 | 0.139 | +0.285 | +8.6 |
+| rally 8 [primitive_club=1.0] v 8 ravager · flat | 60 | 0.15 | 0.40 | 0.48 | 0.364 | 0.240 | +0.124 | +7.4 |
+| rally 8 [bow=0.5,ironLegs=0.5,iron_sword=0.5,shield=0.5] v 16 pillager[scguns:pax] · village | 477 | 0.76 | 0.86 | 0.86 | 0.133 | 0.118 | +0.014 | +6.9 |
+| rally 8 [callwell=1.0] v 16 vindicator · flat | 199 | 0.76 | 0.75 | 0.70 | 0.215 | 0.189 | +0.025 | +5.1 |
+| rally 8 [bow=0.5,ironLegs=0.5,iron_sword=0.5,scutum=0.5] v 32 pillager[scguns:pax] · village | 345 | 0.63 | 0.54 | 0.52 | 0.260 | 0.249 | +0.012 | +4.0 |
+| rally 8 [iron_sword=1.0] v 24 creeper · flat | 9 | 0.73 | 0.00 | 0.44 | 0.326 | 0.000 | +0.326 | +2.9 |
+| rally 8 [primitive_club=1.0] v 4 ravager · flat | 30 | 0.80 | 0.67 | 0.53 | 0.319 | 0.222 | +0.096 | +2.9 |
+| rally 8 [bow=0.5,ironLegs=0.5,iron_sword=0.5,shield=0.5] v 32 pillager[scguns:pax] · forest | 180 | 0.88 | 1.00 | 1.00 | 0.014 | 0.000 | +0.014 | +2.5 |
+| rally 8 [void_forge=1.0] v 4 ravager · flat | 30 | 0.80 | 1.00 | 0.93 | 0.079 | 0.000 | +0.079 | +2.4 |
+
+Aporte b_(c,T) (v3c → v3d) +0.0031; dejando fuera un tamaño frente a v3c +0.0003. Generado en 1 s.
+
+Veredicto (regla de F450): **NO** — v3d fuera 0.1240 (CUMPLE ≤ 0,110; MEJORA si baja ≥ 0,004 frente a v3c 0.1271), dejando fuera un tamaño 0.1692 (≤ 0,176 y no peor que v3c 0.1688 + 0,005), peor tramo 0.055 (≤ 0,08).
 
