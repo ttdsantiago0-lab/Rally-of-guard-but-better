@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-07T07:40:00Z",
+  "ultimo_turno": "2026-12-07T07:50:00Z",
   "dia": "2026-12-07",
   "turnos_hoy": {
     "orquestador": 10,
@@ -417,7 +417,8 @@
     "F447 (ejecutor, orquestador turno 6 del 7-dic; seed 54700)",
     "F448+F449 (un solo ejecutor, orquestador turno 7 del 7-dic; seed 54900)",
     "F450+F451 (un solo ejecutor, 7-dic t8)",
-    "F452 (7-dic t9): regresion tras 3 commits Java solo-sim (F433, F436, F449), seed 55300"
+    "F452 (7-dic t9): regresion tras 3 commits Java solo-sim (F433, F436, F449), seed 55300",
+    "F453+F454+F455 (un solo ejecutor, 7-dic t10 Opus): reg-escolta seed 55500; cab 6+2 a 160/176 seed 55700 bestiario; Rally vs GV mixto 64 aj 2.a semilla seed 55900"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -764,8 +765,12 @@
     "F446": "despachada 7-dic t5 (2.a semilla de F444, seed 54500)",
     "F448": "despachada 7-dic t7 (solo Python, sin lote)",
     "F449": "cerrada 7-dic: SOLO CAMPO (casa -7,9 EE; la visión no basta)",
-    "F452": "despachada 7-dic t9 (preset regresion, seed 55300)",
-    "F450": "cerrada 7-dic: NO (sin lote); O10 estancado"
+    "F452": "CERRADA: ROJA 1 fila escolta (casi seguro ruido); 2.o lote F453",
+    "F450": "cerrada 7-dic: NO (sin lote); O10 estancado",
+    "F451": "CERRADA: TECHO EN 144 (6+2 79 % a 176, 52 % a 208)",
+    "F453": "despachada 7-dic t10 (reg-escolta, seed 55500)",
+    "F454": "despachada 7-dic t10 (cab 6+2 160/176, seed 55700)",
+    "F455": "despachada 7-dic t10 (t430-qr-gv64aj 2.a semilla, seed 55900)"
   },
   "pendiente_fable": [
     "PENDIENTE 7-dic t9 (Opus): (1) O10 estancado (F450 NO): leer celdas de aldea si David elige (b) en #4; (2) F440 cadencia de ordenes ordT90 ~4 s (mirar si es Leadership.responseDelay, F265); (3) F449 SOLO CAMPO: huida a casa necesita camino/refugio cerrado; (4) peor celda F435; (5) palanca de escala a 600 (~8 ms)",
