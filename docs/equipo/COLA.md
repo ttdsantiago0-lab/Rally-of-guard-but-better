@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (41)
+## Vivas (40)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -68,13 +68,11 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F385]] | O9 | lanzada | 2026-12-05 | ¿Cuesta tick `quickRetarget` por defecto en el tope de 400? |
 | [[F439]] | O9 | lanzada | 2026-12-07 | Escala: dos palancas juntas (`lod:ai:2:0` + `arrows:ttl:20`), ¿llega el espejo a 600 por bando? |
-| [[F445]] | O4 | lanzada | 2026-12-07 | Caballería a 144 Pax: ¿más escudos montados suben el techo? |
 
-## Cerradas recientes (20 de 416; todas en las notas de objetivo)
+## Cerradas recientes (20 de 417; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F425]] | O4 | SE MANTIENE |
 | [[F426]] |  | VERDE |
 | [[F427]] | O7 | MONÓTONO, M\* ≈ 17,7 (≈ 1,10×) |
 | [[F428]] | O7 | CONFIRMA, M\* ≈ 18,0 (≈ 1,12×); unión con [[F427]] n = 60, 2 semillas: M\* ≈ 17,8 (≈ 1,11×) |
@@ -93,6 +91,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F442]] | O7 | FIRME EN v14 |
 | [[F443]] | O7 | CONFIRMA, paga desde 8: M\* ≈ 8,7 (≈ 1,09×) con 2 semillas |
 | [[F444]] | O7 | MONÓTONO, M\* ≈ 11,9 (≈ 1,49×) |
+| [[F445]] | O4 | 4 + 4 ES EL ÓPTIMO |
 | [[F446]] | O7 | CONFIRMA, M\* ≈ 11,7 (≈ 1,47×); unión con [[F444]] n = 60, 2 semillas: M\* ≈ 11,8 (≈ 1,48×) |
 
 ## Objetivos

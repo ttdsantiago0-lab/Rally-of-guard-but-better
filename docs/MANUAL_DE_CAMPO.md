@@ -1931,3 +1931,10 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
 - Con otra semilla sale lo mismo: gana el 98 % a 8 de GV, el 82 % a 10, empata a 12 (48 %) y pierde a 14. Empate en
   ~11,7; con las dos semillas juntas (n = 60) **≈ 11,8 GV por cada 8 de Rally: ≈ 1,48×, confirmado**. La serie contra
   GV queda 8 → 1,48×, 16 → 1,46×, 32 → 1,49×, 64 → 1,73×.
+
+## Ronda 465 (F445): más jinetes de escudo contra 144 Pax (2026-12-07; `tools/torneo-data/t465/`; solo sim)
+
+- Con 6 escudos y 2 arcos montados se gana el 100 % (4 + 4: 80 %) y en 38 s en vez de 57, con los mismos vivos
+  (3,2 frente a 2,7 de 8: empate). Con 8 escudos y ningún arco se gana el 27 % y mueren todas las monturas.
+  **Confirmado (solo sim, n = 30): hace falta algún arquero montado; entre 4 + 4 y 6 + 2 da igual en vivos, y 6 + 2
+  remata antes.** Contra 144 ninguna composición deja la mitad viva.
