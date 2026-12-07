@@ -1883,3 +1883,10 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   (flanquear es la más lenta, por los arqueros). Obedecen siempre; lo que cuesta es la decisión: **mantener la línea
   o retirarse a los 10 s de empezar contra un rival igual pierde la pelea entera (30 de 30)**; avanzar salva 12
   guardias más que no dar ninguna orden.
+
+## Ronda 456 (F436): retirada grande sin refugio con puerta (2026-12-07; `tools/torneo-data/t456/`; solo sim)
+
+- Retirar 100 guardias contra 100 vindicadores a un punto abierto es una ejecución: quedan 3 vivos (8 de 8: 0,3),
+  porque la orden de no pelear seguía viva al llegar. Si al llegar con el enemigo encima la unidad se planta
+  (`retreat:arriveHold`, solo sim), ganan siempre con 89,6 vivos; pelear desde el principio deja 93,4. **Sin casa con
+  puerta, no retirarse: pelear.** Plantarse al llegar solo reduce el daño de una retirada ya dada.
