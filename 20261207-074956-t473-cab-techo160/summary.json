@@ -1,0 +1,134 @@
+{
+  "batch": "20261207-074956-t473-cab-techo160",
+  "preset": "t473-cab-techo160",
+  "tickrate": "sprint",
+  "runs": 62,
+  "scenarios": {
+    "t473-e6a2-160": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.93,
+        "se": 0.05
+      },
+      "redWin": {
+        "mean": 0.07,
+        "se": 0.05
+      },
+      "blueSurvivors": {
+        "mean": 2.7,
+        "se": 0.28
+      },
+      "redSurvivors": {
+        "mean": 0.2,
+        "se": 0.17
+      },
+      "blueCasualties": {
+        "mean": 5.3,
+        "se": 0.28
+      },
+      "seconds": {
+        "mean": 41.01,
+        "se": 1.58
+      },
+      "blueDamage": {
+        "mean": 367.45,
+        "se": 11.3
+      },
+      "redDamage": {
+        "mean": 147.57,
+        "se": 5.52
+      },
+      "blueAccuracy": {
+        "mean": 0.62,
+        "se": 0.01
+      },
+      "meanEnemyDist": {
+        "mean": 28.57,
+        "se": 0.74
+      },
+      "cohesion": {
+        "mean": 16.11,
+        "se": 0.79
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.13,
+        "se": 0.01
+      },
+      "perfPeakMs": {
+        "mean": 2.31,
+        "se": 0.32
+      },
+      "stuck": 0,
+      "timeouts": 0
+    },
+    "t473-e6a2-176": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.87,
+        "se": 0.06
+      },
+      "redWin": {
+        "mean": 0.13,
+        "se": 0.06
+      },
+      "blueSurvivors": {
+        "mean": 1.87,
+        "se": 0.19
+      },
+      "redSurvivors": {
+        "mean": 1.0,
+        "se": 0.6
+      },
+      "blueCasualties": {
+        "mean": 6.13,
+        "se": 0.19
+      },
+      "seconds": {
+        "mean": 47.74,
+        "se": 1.86
+      },
+      "blueDamage": {
+        "mean": 409.69,
+        "se": 14.02
+      },
+      "redDamage": {
+        "mean": 159.28,
+        "se": 3.19
+      },
+      "blueAccuracy": {
+        "mean": 0.64,
+        "se": 0.01
+      },
+      "meanEnemyDist": {
+        "mean": 30.78,
+        "se": 0.75
+      },
+      "cohesion": {
+        "mean": 15.92,
+        "se": 1.12
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.12,
+        "se": 0.0
+      },
+      "perfPeakMs": {
+        "mean": 2.06,
+        "se": 0.09
+      },
+      "stuck": 0,
+      "timeouts": 0
+    }
+  },
+  "findings": [
+    "SIN ENFRENTAMIENTO: t473-e6a2-160 - 1 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)",
+    "t473-e6a2-160: el ganador cambia entre sprint y velocidad normal con la misma semilla (la IA no es determinista; si se repite en varios lotes, revisar)"
+  ]
+}
