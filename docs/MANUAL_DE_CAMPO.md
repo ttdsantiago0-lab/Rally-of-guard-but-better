@@ -1893,3 +1893,10 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
 - Con casa con puerta (t456b), plantarse al llegar es un error: los guardias ven a los vindicadores a través de la
   pared, salen a buscarlos, la puerta queda abierta y entran: 1,77 vivos de 8 frente a 5,43 quedándose quietos dentro.
   **Dentro de un refugio cerrado, la retirada debe seguir siendo no pelear.**
+
+## Ronda 460 (F440): el retraso de las órdenes no depende del tamaño (2026-12-07; `tools/torneo-data/t460/`; solo sim)
+
+- Con 16, 64 o 100 guardias por bando, el 90 % cumple la instrucción en unos 4 s (3,9–4,8 s) y la mitad en ~3,3 s.
+  El retraso es fijo, no crece con el ejército: viene de cómo arranca la orden, no de cuántos la reciben.
+- En espejos pequeños (16 y 64) ninguna de las tres instrucciones dadas a los 10 s mejora no dar orden; retirarse
+  pierde casi siempre.
