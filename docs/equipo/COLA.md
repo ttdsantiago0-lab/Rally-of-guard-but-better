@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (42)
+## Vivas (41)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -69,13 +69,11 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F385]] | O9 | lanzada | 2026-12-05 | ¿Cuesta tick `quickRetarget` por defecto en el tope de 400? |
 | [[F439]] | O9 | lanzada | 2026-12-07 | Escala: dos palancas juntas (`lod:ai:2:0` + `arrows:ttl:20`), ¿llega el espejo a 600 por bando? |
 | [[F445]] | O4 | lanzada | 2026-12-07 | Caballería a 144 Pax: ¿más escudos montados suben el techo? |
-| [[F446]] | O7 | lanzada | 2026-12-07 | Rally 8 mixto contra GV con ajedrezado, 2.ª semilla |
 
-## Cerradas recientes (20 de 415; todas en las notas de objetivo)
+## Cerradas recientes (20 de 416; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F424]] | O9 | ES EL SUELO |
 | [[F425]] | O4 | SE MANTIENE |
 | [[F426]] |  | VERDE |
 | [[F427]] | O7 | MONÓTONO, M\* ≈ 17,7 (≈ 1,10×) |
@@ -95,6 +93,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F442]] | O7 | FIRME EN v14 |
 | [[F443]] | O7 | CONFIRMA, paga desde 8: M\* ≈ 8,7 (≈ 1,09×) con 2 semillas |
 | [[F444]] | O7 | MONÓTONO, M\* ≈ 11,9 (≈ 1,49×) |
+| [[F446]] | O7 | CONFIRMA, M\* ≈ 11,7 (≈ 1,47×); unión con [[F444]] n = 60, 2 semillas: M\* ≈ 11,8 (≈ 1,48×) |
 
 ## Objetivos
 

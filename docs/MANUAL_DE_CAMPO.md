@@ -1925,3 +1925,9 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
 - 8 con Rally ganan siempre a 8 de GV (+49 pp de vida), el 77 % a 10, empatan a 12 y pierden a 14. Empate en ~11,9:
   **≈ 1,49×**, igual que a 16 y 32. Una semilla. Frente a 8 individuales con la misma IA la ventaja es solo 1,09×
   (ronda 463): a 8, lo que gana es sobre todo que los arqueros de GV disparan la mitad.
+
+## Ronda 466 (F446): 2.ª semilla de la ronda 464 (2026-12-07; `tools/torneo-data/t466/`; solo sim)
+
+- Con otra semilla sale lo mismo: gana el 98 % a 8 de GV, el 82 % a 10, empata a 12 (48 %) y pierde a 14. Empate en
+  ~11,7; con las dos semillas juntas (n = 60) **≈ 11,8 GV por cada 8 de Rally: ≈ 1,48×, confirmado**. La serie contra
+  GV queda 8 → 1,48×, 16 → 1,46×, 32 → 1,49×, 64 → 1,73×.
