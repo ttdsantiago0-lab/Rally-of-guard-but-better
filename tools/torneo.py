@@ -7447,6 +7447,39 @@ def gen_ordtam460(seeds=30):
     presets = _copies(d, rows, 't460-', 'F440', lambda sid: 't460-ord-tam', seeds)
     save(d); print(','.join(presets))
 
+def gen_escaleraaj461(seeds=30):
+    """F441 (O7): escalera M* del mixto a 8 con ajedrezado en los dos bandos. Copia de gen_escaleraaj447 (bases
+    t373-c32-s36 / t373-s36-c32) cambiando solo los tamaños: completo 8 en aj(8), individual M = 8/10/12/14 en aj(M)
+    (ancho 16, una fila). Se fijan blue y red. 8 filas, preset t461-escalera8-aj, n = 30, minutes 3, sin mods,
+    seed 53500 pareada. Sin Java."""
+    d = load()
+    cs, sc = 't373-c32-s36', 't373-s36-c32'
+    aj8 = _ajw_seq(8)
+    if not _ajw_check(8, aj8):
+        raise SystemExit('F441: aj(8) no pasa la comprobación; no se guarda nada')
+    rows = []
+    for m in (8, 10, 12, 14):
+        s = _ajw_seq(m)
+        if not _ajw_check(m, s):
+            raise SystemExit(f'F441: aj({m}) no pasa la comprobación; no se guarda nada')
+        rows.append((f't461-c8-s{m}', cs, {'blue': 8, 'red': m, 'redSpec': {'role': _mix(s)}, 'role': _mix(aj8)}))
+        rows.append((f't461-s{m}-c8', sc, {'blue': m, 'red': 8, 'role': _mix(s), 'redSpec': {'role': _mix(aj8)}}))
+    presets = _copies(d, tuple(rows), 't461-', 'F441', lambda sid: 't461-escalera8-aj', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    for sc_ in d['scenarios']:
+        if sc_['id'].startswith('t461-'):
+            sc_['minutes'] = 3
+    save(d); print(','.join(presets))
+
+def gen_dungrango3_462(seeds=30):
+    """F442 (O7): copia de gen_dungrango2_458 con n = 14 / 16 (cabaña alexscaves, kite:los), con y sin capa de grupo
+    (-solo = + off:group). Un preset t462-dung-rango3, n = 30, 3 min, seed 53700 pareada, mods
+    iceandfire,uranus,jupiter,alexscaves,citadel. Sin Java."""
+    _dung_grupo(462, 'dung', 't462-dung-rango3',
+                tuple((f'ac-v{n}', ['placeTpl:alexscaves:underground_cabin_3', f'guardians:minecraft:vindicator:{n}',
+                                    'kite:los']) for n in (14, 16)), seeds, 'F442')
+
 def gen_cabseca422(seeds=30):
     """F402 (O4): como gen_cabseca398 pero contra 48 Pax (base t79-p48-cab-escudos: 4 escudos + 4 arcos montados,
     arena 160): lleno (control) · seco (+ ammo:2) · espada (+ ammo:2, sidearm:sword). Preset t422-cab-seca48, n = 30,
@@ -8197,7 +8230,8 @@ if __name__ == '__main__':
                    ('gen-dungkl453', gen_dungkl453), ('gen-dungrango454', gen_dungrango454),
                    ('gen-ordespejo455', gen_ordespejo455), ('gen-retplantarse456', gen_retplantarse456),
                    ('gen-dungrango2_458', gen_dungrango2_458), ('gen-topedos459', gen_topedos459),
-                   ('gen-ordtam460', gen_ordtam460)):
+                   ('gen-ordtam460', gen_ordtam460), ('gen-escaleraaj461', gen_escaleraaj461),
+                   ('gen-dungrango3_462', gen_dungrango3_462)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
