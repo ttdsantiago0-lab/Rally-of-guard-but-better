@@ -91,7 +91,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F444]] | O7 | MONÓTONO, M\* ≈ 11,9 (≈ 1,49×) |
 | [[F445]] | O4 | 4 + 4 ES EL ÓPTIMO |
 | [[F446]] | O7 | CONFIRMA, M\* ≈ 11,7 (≈ 1,47×); unión con [[F444]] n = 60, 2 semillas: M\* ≈ 11,8 (≈ 1,48×) |
-| [[F447]] | O4 | (en [[Turnos 2026-12-07]]) NO SUBE |
+| [[F447]] | O4 | 6 + 2 GANA SIEMPRE |
 | [[F448]] | O10 | (en [[Turnos 2026-12-07]]) 3. [[F448]] prueba si el exceso de la v2 es un sesgo por emparejamiento (3.º intento de O10 si sale NO). |
 
 ## Objetivos

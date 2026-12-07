@@ -1938,3 +1938,10 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   (3,2 frente a 2,7 de 8: empate). Con 8 escudos y ningún arco se gana el 27 % y mueren todas las monturas.
   **Confirmado (solo sim, n = 30): hace falta algún arquero montado; entre 4 + 4 y 6 + 2 da igual en vivos, y 6 + 2
   remata antes.** Contra 144 ninguna composición deja la mitad viva.
+
+## Ronda 467 (F447): 6 escudos + 2 arcos montados contra 144 Pax, 2.ª semilla (2026-12-07; `tools/torneo-data/t467/`; solo sim)
+
+- **A 144 Pax, 8 jinetes: 6 escudos + 2 arcos ganan siempre** (60 de 60 en dos semillas, frente a 50 de 60 con 4 + 4;
+  +3,4 EE) y terminan unos 14 s antes (−6,7 EE). Los vivos no cambian (≈ 3 de 8 con cualquier mezcla 4+4 a 6+2): con
+  6 escudos sobrevive uno de ellos y dos arqueros; con 4 escudos, casi solo los arqueros.
+- 5 + 3 cae en medio sin destacar: no hay un pico entre 4 + 4 y 6 + 2. Todo escudos (8 + 0, F445) sigue siendo peor.
