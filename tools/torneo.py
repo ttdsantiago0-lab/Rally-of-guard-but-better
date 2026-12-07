@@ -8219,6 +8219,17 @@ def gen_cabcomp465(seeds=30):
     presets = _copies(d, rows, 't465-', 'F445', lambda sid: 't465-cab-comp144b', seeds)
     save(d); print(','.join(presets))
 
+def gen_cabcomp467(seeds=30):
+    """F447 (O4): 2.ª semilla de F445; copia exacta de gen_cabcomp465 cambiando solo las filas:
+    t467-e4a4 (control), t467-e5a3 = mix:shield@m=5,archer@m=3, t467-e6a2 = mix:shield@m=6,archer@m=2. 3 filas,
+    preset t467-cab-comp144c, n = 30, mods=bestiario, seed 54700 pareada. Sin Java."""
+    d = load()
+    rows = tuple((f't467-{k}', 't79-p48-cab-escudos', {'red': 144, 'role': r}) for k, r in (
+        ('e4a4', 'mix:shield@m=4,archer@m=4'), ('e5a3', 'mix:shield@m=5,archer@m=3'),
+        ('e6a2', 'mix:shield@m=6,archer@m=2')))
+    presets = _copies(d, rows, 't467-', 'F447', lambda sid: 't467-cab-comp144c', seeds)
+    save(d); print(','.join(presets))
+
 def gen_qrgvaj466(seeds=30):
     """F446 (O7): 2.ª semilla de F444; copia exacta de gen_qrgvaj464 con GV M = 8/10/12/14 (sin la fila 16):
     t466-r8-gv{M} / t466-gv{M}-r8. 8 filas, preset t466-qr-gv8aj2, n = 30, minutes 3, sin mods, seed 54500
@@ -8323,7 +8334,8 @@ if __name__ == '__main__':
                    ('gen-ordtam460', gen_ordtam460), ('gen-escaleraaj461', gen_escaleraaj461),
                    ('gen-dungrango3_462', gen_dungrango3_462),
                    ('gen-escaleraaj463', gen_escaleraaj463), ('gen-qrgvaj464', gen_qrgvaj464),
-                   ('gen-cabcomp465', gen_cabcomp465), ('gen-qrgvaj466', gen_qrgvaj466)):
+                   ('gen-cabcomp465', gen_cabcomp465), ('gen-qrgvaj466', gen_qrgvaj466),
+                   ('gen-cabcomp467', gen_cabcomp467)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
