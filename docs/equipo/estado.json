@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-07T05:40:00Z",
+  "ultimo_turno": "2026-12-07T05:55:00Z",
   "dia": "2026-12-07",
   "turnos_hoy": {
     "orquestador": 5,
@@ -411,7 +411,8 @@
     "2026-12-07 turno 1 (Fable): analista F424,F430,F431,F432,F433,F434,F435 (run 47748771748) y ejecutor F436+F437 (una sola llamada, seed 52700)",
     "2026-12-07 turno 2 (Opus): ejecutor F438+F439+F440 (una sola llamada; seeds 52900/53100/53300)",
     "F441+F442 (7-dic t3, un solo ejecutor; seeds 53500 / 53700)",
-    "F443+F444+F445 (un solo turno de ejecutor, 7-dic t4)"
+    "F443+F444+F445 (un solo turno de ejecutor, 7-dic t4)",
+    "F446 (ejecutor, orquestador turno 5 del 7-dic)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -754,7 +755,8 @@
     "F442": "CERRADA: FIRME EN v14, TECHO A 16",
     "F443": "despachada 7-dic t4 (t463-escalera8-aj2, seed 53900)",
     "F444": "despachada 7-dic t4 (t464-qr-gv8aj, seed 54100)",
-    "F445": "despachada 7-dic t4 (t465-cab-comp144b, seed 54300)"
+    "F445": "despachada 7-dic t4 (t465-cab-comp144b, seed 54300)",
+    "F446": "despachada 7-dic t5 (2.a semilla de F444, seed 54500)"
   },
   "pendiente_fable": [
     "PENDIENTE 7-dic t3 (Opus): (1) O10 meta 0,11 por debajo del suelo f(1-f) 0,1124 (F437) -> revisar meta o celdas (2 intentos sin avance); (2) F440 CONSTANTE: ordT90 ~4 s no depende de N -> leer cadencia y arranque de la orden (meta buena p90 <= 3 s); (3) F436: plantarse cierra 96 % de la brecha sin mods pero en la casa salen tras los vindicadores -> disenar huida que no pelea antes de llegar y refugio cerrado",
