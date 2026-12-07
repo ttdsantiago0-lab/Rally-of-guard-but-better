@@ -1958,3 +1958,9 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
 - Con otra semilla sale lo mismo: 64 de Rally ganan el 95 % a 100 de GV, el 68 % a 108, el 22 % a 116 y el 7 % a 120.
   Empate en ~111; con las dos semillas juntas (n = 60) **≈ 111 GV por cada 64 de Rally: ≈ 1,73×, confirmado**. Toda la
   serie contra GV tiene ya 2 semillas: 8 → 1,48×, 16 → 1,46×, 32 → 1,49×, 64 → 1,73×.
+
+## Ronda 473 (F454): 6 escudos + 2 arcos montados contra 160 y 176 Pax (2026-12-07; `tools/torneo-data/t473/`; solo sim)
+
+- **8 jinetes 6 + 2 ganan ≥ 80 % hasta 176 Pax** (2 semillas): 93 % a 160, 83 % a 176 (n = 59; 77 % si los atascos
+  cuentan como derrota, así que 176 es el borde). Corrige la ronda 471: el techo en victorias de 6 + 2 es 176, no 144.
+- Curva completa: 100 % (144) → 93 % (160) → 83 % (176) → 52 % (208). En vivos quedan 2,6 de 8 a 160 y 1,9 a 176.
