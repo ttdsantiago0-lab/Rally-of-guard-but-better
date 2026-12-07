@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (41)
+## Vivas (40)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -68,13 +68,11 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F385]] | O9 | lanzada | 2026-12-05 | ¿Cuesta tick `quickRetarget` por defecto en el tope de 400? |
 | [[F451]] | O4 | lanzada | 2026-12-07 | Caballería: ¿dónde se rompe 6 + 2, a 176 o a 208 Pax? |
-| [[F452]] |  | lanzada | 2026-12-07 | Regresión tras 3 commits de Java solo-sim (sin Java, sin generador) |
 
-## Cerradas recientes (20 de 422; todas en las notas de objetivo)
+## Cerradas recientes (20 de 423; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F431]] | O7 | CONFIRMA, M\* ≈ 23,4 (≈ 1,46×) |
 | [[F432]] | O4 | NO |
 | [[F433]] | O7 | NO DESATASCA · ENCERRADOS |
 | [[F434]] | O7 | PAGA EN MAZMORRA |
@@ -94,6 +92,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F448]] | O10 | (en [[Turnos 2026-12-07]]) Veredictos nuevos. |
 | [[F449]] | O3 | (en [[Turnos 2026-12-07]]) Veredictos nuevos. |
 | [[F450]] | O10 | NO |
+| [[F452]] |  | ROJA (1 fila, casi seguro ruido) |
 
 ## Objetivos
 
