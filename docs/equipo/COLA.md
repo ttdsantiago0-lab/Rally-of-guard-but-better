@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (40)
+## Vivas (42)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -68,6 +68,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F385]] | O9 | lanzada | 2026-12-05 | ¿Cuesta tick `quickRetarget` por defecto en el tope de 400? |
 | [[F449]] | O3 | lanzada | 2026-12-07 | Plantarse al llegar solo si el enemigo se ve (`retreat:arriveHold:los`) |
+| [[F450]] | O10 | pendiente | 2026-12-07 | Fuera de vista v3d: la aldea con su propia ordenada al origen |
+| [[F451]] | O4 | pendiente | 2026-12-07 | Caballería: ¿dónde se rompe 6 + 2, a 176 o a 208 Pax? |
 
 ## Cerradas recientes (20 de 420; todas en las notas de objetivo)
 
@@ -92,7 +94,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F445]] | O4 | 4 + 4 ES EL ÓPTIMO |
 | [[F446]] | O7 | CONFIRMA, M\* ≈ 11,7 (≈ 1,47×); unión con [[F444]] n = 60, 2 semillas: M\* ≈ 11,8 (≈ 1,48×) |
 | [[F447]] | O4 | 6 + 2 GANA SIEMPRE |
-| [[F448]] | O10 | (en [[Turnos 2026-12-07]]) 3. [[F448]] prueba si el exceso de la v2 es un sesgo por emparejamiento (3.º intento de O10 si sale NO). |
+| [[F448]] | O10 | (en [[Turnos 2026-12-07]]) Veredictos nuevos. |
 
 ## Objetivos
 
