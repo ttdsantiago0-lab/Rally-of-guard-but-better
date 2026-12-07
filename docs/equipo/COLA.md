@@ -91,7 +91,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F433]] | O7 | NO DESATASCA · ENCERRADOS |
 | [[F434]] | O7 | PAGA EN MAZMORRA |
 | [[F435]] | O7 | LENTA en las cuatro celdas |
-| [[F436]] | O3 | (en [[Turnos 2026-12-07]]) Retirada ([[F436]]) espera a la parte de la casa; caballería (O4 en 112, [[F432]] NO) sin ficha clara hoy. |
+| [[F436]] | O3 | HUIR ES PEOR QUE PELEAR |
 | [[F437]] | O10 | NO |
 | [[F438]] | O7 | SE DEBILITA |
 

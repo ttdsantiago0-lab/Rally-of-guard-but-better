@@ -1890,3 +1890,6 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   porque la orden de no pelear seguía viva al llegar. Si al llegar con el enemigo encima la unidad se planta
   (`retreat:arriveHold`, solo sim), ganan siempre con 89,6 vivos; pelear desde el principio deja 93,4. **Sin casa con
   puerta, no retirarse: pelear.** Plantarse al llegar solo reduce el daño de una retirada ya dada.
+- Con casa con puerta (t456b), plantarse al llegar es un error: los guardias ven a los vindicadores a través de la
+  pared, salen a buscarlos, la puerta queda abierta y entran: 1,77 vivos de 8 frente a 5,43 quedándose quietos dentro.
+  **Dentro de un refugio cerrado, la retirada debe seguir siendo no pelear.**
