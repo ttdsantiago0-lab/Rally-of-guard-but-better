@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (41)
+## Vivas (43)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -69,6 +69,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F385]] | O9 | lanzada | 2026-12-05 | ¿Cuesta tick `quickRetarget` por defecto en el tope de 400? |
 | [[F453]] |  | lanzada | 2026-12-07 | Regresión: ¿la fila roja de escolta de F452 es ruido? (reg-escolta con otra semilla) |
 | [[F454]] | O4 | lanzada | 2026-12-07 | Caballería: punto exacto del techo de 6 + 2 (160) y 2.ª semilla a 176 |
+| [[F456]] |  | pendiente | 2026-12-07 | Regresión: ¿la fila de escolta con escudo cambió por el código o por la semilla? (reg-escolta en HEAD con la s |
+| [[F457]] | O7 | pendiente | 2026-12-07 | Órdenes en el espejo 100 v 100: ¿quitar las esperas de F265 lleva las cuatro instrucciones a ≤ 3 s? |
 
 ## Cerradas recientes (20 de 425; todas en las notas de objetivo)
 

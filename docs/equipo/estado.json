@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-07T07:50:00Z",
+  "ultimo_turno": "2026-12-07T08:40:00Z",
   "dia": "2026-12-07",
   "turnos_hoy": {
     "orquestador": 11,
@@ -8,7 +8,7 @@
     "analista": 19
   },
   "dias_sin_avance": 0,
-  "fallos_duros_seguidos": 0,
+  "fallos_duros_seguidos": 1,
   "objetivos": {
     "O1": {
       "cifra": "CUMPLIDO POR DEFECTO (spreadFire): 8 arcos vs 48 Pax 90 % / 4,39 vivos frente a SYNC 80 % / 3,20 (F48, n=30; con etiqueta 95 / 61, n=60); regresion sin mods en verde. 2.o lote F51 confirmado (n=60, regresion 0 rojas). CERRADO | F378 despachada (4-dic t12): arqueros a pie ammo:2 con/sin sidearm:sword en t88-pax48 y aldea O2, seed 40500",
@@ -418,7 +418,8 @@
     "F448+F449 (un solo ejecutor, orquestador turno 7 del 7-dic; seed 54900)",
     "F450+F451 (un solo ejecutor, 7-dic t8)",
     "F452 (7-dic t9): regresion tras 3 commits Java solo-sim (F433, F436, F449), seed 55300",
-    "F453+F454+F455 (un solo ejecutor, 7-dic t10 Opus): reg-escolta seed 55500; cab 6+2 a 160/176 seed 55700 bestiario; Rally vs GV mixto 64 aj 2.a semilla seed 55900"
+    "F453+F454+F455 (un solo ejecutor, 7-dic t10 Opus): reg-escolta seed 55500; cab 6+2 a 160/176 seed 55700 bestiario; Rally vs GV mixto 64 aj 2.a semilla seed 55900",
+    "F456+F457 (7-dic t11 Opus, un solo ejecutor): reg-escolta HEAD seed 50900 + 56100; espejo 100v100 ord:now+nodelay+keep seed 56300"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -768,11 +769,14 @@
     "F452": "CERRADA: ROJA 1 fila escolta (casi seguro ruido); 2.o lote F453",
     "F450": "cerrada 7-dic: NO (sin lote); O10 estancado",
     "F451": "CERRADA: TECHO EN 144 (6+2 79 % a 176, 52 % a 208)",
-    "F453": "despachada 7-dic t10 (reg-escolta, seed 55500)",
+    "F453": "CERRADA: ROJA OTRA VEZ (vip 0/16 con F452); control de semilla = F456",
     "F454": "despachada 7-dic t10 (cab 6+2 160/176, seed 55700)",
-    "F455": "despachada 7-dic t10 (t430-qr-gv64aj 2.a semilla, seed 55900)"
+    "F455": "CERRADA: CONFIRMA 1,73x a 64 (2 semillas)",
+    "F456": "despachada 7-dic t11 (reg-escolta, seeds 50900 y 56100)",
+    "F457": "despachada 7-dic t11 (t457-ord-rapido, seed 56300)"
   },
   "pendiente_fable": [
+    "PENDIENTE 7-dic t11 (Opus): (1) SI F456 dice CAMBIO EL CODIGO: leer el rango ac89d12c..e9d41eac para la fila t17-escolta-esqueletos-escudo-defender (regla 8, 2.o rojo); (2) F457 dira si las esperas de F265 explican la lentitud en el espejo (sustituye la lectura de F440 si sale SON LAS ESPERAS); (3) casa de O3 (F449: falta camino/refugio cerrado); (4) palanca de escala a 600",
     "PENDIENTE 7-dic t9 (Opus): (1) O10 estancado (F450 NO): leer celdas de aldea si David elige (b) en #4; (2) F440 cadencia de ordenes ordT90 ~4 s (mirar si es Leadership.responseDelay, F265); (3) F449 SOLO CAMPO: huida a casa necesita camino/refugio cerrado; (4) peor celda F435; (5) palanca de escala a 600 (~8 ms)",
     "PENDIENTE 7-dic t3 (Opus) [t7: (1) resuelto por Opus = meta se queda, F448; (3) casa -> F449 retreat:arriveHold:los]: (1) O10 meta 0,11 por debajo del suelo f(1-f) 0,1124 (F437) -> revisar meta o celdas (2 intentos sin avance); (2) F440 CONSTANTE: ordT90 ~4 s no depende de N -> leer cadencia y arranque de la orden (meta buena p90 <= 3 s); (3) F436: plantarse cierra 96 % de la brecha sin mods pero en la casa salen tras los vindicadores -> disenar huida que no pelea antes de llegar y refugio cerrado",
     "HECHO 7-dic t1 (Fable): retirada grande leida = la huida se emite una vez (no gira), refugeLeft cuenta cruces del radio 8 (no guardias) y la orden de no pelear sigue viva tras llegar (mueren en el puesto) -> F436 (retreat:arriveHold: plantarse al llegar); O10 leido = a,b ya por emparejamiento, falta nitidez por tamano (ruido 1/sqrt N) y clase -> F437 (--v3). SIGUEN: peor celda de F435, celdas que F437 deje mal, 2.o lote de F436 + pregunta a David",
