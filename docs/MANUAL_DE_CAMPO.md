@@ -1919,3 +1919,9 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
 
 - Se repite con otra semilla: 8 con Rally completo ganan a 8 individuales el 80–90 % (+16 pp de vida, igual que la
   ronda 461) y pierden siempre contra 10. Con las dos semillas (n = 60): empate en ~8,7, **≈ 1,09×. Confirmado.**
+
+## Ronda 464 (F444): 8 guardias Rally contra guardias GV, con ajedrezado (2026-12-07; `tools/torneo-data/t464/`; solo sim)
+
+- 8 con Rally ganan siempre a 8 de GV (+49 pp de vida), el 77 % a 10, empatan a 12 y pierden a 14. Empate en ~11,9:
+  **≈ 1,49×**, igual que a 16 y 32. Una semilla. Frente a 8 individuales con la misma IA la ventaja es solo 1,09×
+  (ronda 463): a 8, lo que gana es sobre todo que los arqueros de GV disparan la mitad.
