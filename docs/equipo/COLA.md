@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (41)
+## Vivas (40)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -67,16 +67,12 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F385]] | O9 | lanzada | 2026-12-05 | ¿Cuesta tick `quickRetarget` por defecto en el tope de 400? |
-| [[F439]] | O9 | lanzada | 2026-12-07 | Escala: dos palancas juntas (`lod:ai:2:0` + `arrows:ttl:20`), ¿llega el espejo a 600 por bando? |
-| [[F447]] | O4 | lanzada | 2026-12-07 | Caballería a 144 Pax: 2.ª semilla de 6 + 2 contra 4 + 4, y 5 + 3 |
+| [[F449]] | O3 | pendiente | 2026-12-07 | Plantarse al llegar solo si el enemigo se ve (`retreat:arriveHold:los`) |
 
-## Cerradas recientes (20 de 417; todas en las notas de objetivo)
+## Cerradas recientes (20 de 420; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F426]] |  | VERDE |
-| [[F427]] | O7 | MONÓTONO, M\* ≈ 17,7 (≈ 1,10×) |
-| [[F428]] | O7 | CONFIRMA, M\* ≈ 18,0 (≈ 1,12×); unión con [[F427]] n = 60, 2 semillas: M\* ≈ 17,8 (≈ 1,11×) |
 | [[F429]] | O7 | MONÓTONO, M\* ≈ 22,9 (≈ 1,43×) |
 | [[F430]] | O7 | CONFIRMA, M\* ≈ 40,7 (≈ 1,27×) |
 | [[F431]] | O7 | CONFIRMA, M\* ≈ 23,4 (≈ 1,46×) |
@@ -87,6 +83,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F436]] | O3 | HUIR ES PEOR QUE PELEAR |
 | [[F437]] | O10 | NO |
 | [[F438]] | O7 | SE DEBILITA |
+| [[F439]] | O9 | (en [[Turnos 2026-12-07]]) 1. [[F439]] NO SUBE (tope 500 con dos palancas); O2 y O8 siguen estancados, sin issue. |
 | [[F440]] | O7 | CONSTANTE |
 | [[F441]] | O7 | PAGA A 8, M\* ≈ 8,7 (≈ 1,09×) |
 | [[F442]] | O7 | FIRME EN v14 |
@@ -94,6 +91,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F444]] | O7 | MONÓTONO, M\* ≈ 11,9 (≈ 1,49×) |
 | [[F445]] | O4 | 4 + 4 ES EL ÓPTIMO |
 | [[F446]] | O7 | CONFIRMA, M\* ≈ 11,7 (≈ 1,47×); unión con [[F444]] n = 60, 2 semillas: M\* ≈ 11,8 (≈ 1,48×) |
+| [[F447]] | O4 | (en [[Turnos 2026-12-07]]) NO SUBE |
+| [[F448]] | O10 | (en [[Turnos 2026-12-07]]) 3. [[F448]] prueba si el exceso de la v2 es un sesgo por emparejamiento (3.º intento de O10 si sale NO). |
 
 ## Objetivos
 

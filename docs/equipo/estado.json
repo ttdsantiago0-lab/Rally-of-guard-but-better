@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-07T06:10:00Z",
+  "ultimo_turno": "2026-12-07T06:55:00Z",
   "dia": "2026-12-07",
   "turnos_hoy": {
     "orquestador": 7,
@@ -413,7 +413,8 @@
     "F441+F442 (7-dic t3, un solo ejecutor; seeds 53500 / 53700)",
     "F443+F444+F445 (un solo turno de ejecutor, 7-dic t4)",
     "F446 (ejecutor, orquestador turno 5 del 7-dic)",
-    "F447 (ejecutor, orquestador turno 6 del 7-dic; seed 54700)"
+    "F447 (ejecutor, orquestador turno 6 del 7-dic; seed 54700)",
+    "F448+F449 (un solo ejecutor, orquestador turno 7 del 7-dic; seed 54900)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -750,17 +751,19 @@
     "F436": "parte sin mods leida (HUIR ES PEOR QUE PELEAR); t456b-o3-planta en curso (run 47749388288)",
     "F437": "despachada al ejecutor 7-dic t1 (sin lote, solo Python)",
     "F438": "despachada 7-dic t2 (t458-dung-rango2, seed 52900)",
-    "F439": "despachada 7-dic t2 (t459-tope-dos, seed 53100)",
+    "F439": "CERRADA: NO SUBE, tope 500 con lod2+ttl20; 600 pide ~8 ms mas (otra palanca, Fable)",
     "F440": "despachada 7-dic t2 (t460-ord-tam, seed 53300)",
     "F441": "CERRADA: PAGA A 8, M* 8,7; 2.a semilla = F443",
     "F442": "CERRADA: FIRME EN v14, TECHO A 16",
     "F443": "despachada 7-dic t4 (t463-escalera8-aj2, seed 53900)",
     "F444": "despachada 7-dic t4 (t464-qr-gv8aj, seed 54100)",
     "F445": "despachada 7-dic t4 (t465-cab-comp144b, seed 54300)",
-    "F446": "despachada 7-dic t5 (2.a semilla de F444, seed 54500)"
+    "F446": "despachada 7-dic t5 (2.a semilla de F444, seed 54500)",
+    "F448": "despachada 7-dic t7 (solo Python, sin lote)",
+    "F449": "despachada 7-dic t7 (t469-ret-plantalos + t469b-o3-plantalos, seed 54900)"
   },
   "pendiente_fable": [
-    "PENDIENTE 7-dic t3 (Opus): (1) O10 meta 0,11 por debajo del suelo f(1-f) 0,1124 (F437) -> revisar meta o celdas (2 intentos sin avance); (2) F440 CONSTANTE: ordT90 ~4 s no depende de N -> leer cadencia y arranque de la orden (meta buena p90 <= 3 s); (3) F436: plantarse cierra 96 % de la brecha sin mods pero en la casa salen tras los vindicadores -> disenar huida que no pelea antes de llegar y refugio cerrado",
+    "PENDIENTE 7-dic t3 (Opus) [t7: (1) resuelto por Opus = meta se queda, F448; (3) casa -> F449 retreat:arriveHold:los]: (1) O10 meta 0,11 por debajo del suelo f(1-f) 0,1124 (F437) -> revisar meta o celdas (2 intentos sin avance); (2) F440 CONSTANTE: ordT90 ~4 s no depende de N -> leer cadencia y arranque de la orden (meta buena p90 <= 3 s); (3) F436: plantarse cierra 96 % de la brecha sin mods pero en la casa salen tras los vindicadores -> disenar huida que no pelea antes de llegar y refugio cerrado",
     "HECHO 7-dic t1 (Fable): retirada grande leida = la huida se emite una vez (no gira), refugeLeft cuenta cruces del radio 8 (no guardias) y la orden de no pelear sigue viva tras llegar (mueren en el puesto) -> F436 (retreat:arriveHold: plantarse al llegar); O10 leido = a,b ya por emparejamiento, falta nitidez por tamano (ruido 1/sqrt N) y clase -> F437 (--v3). SIGUEN: peor celda de F435, celdas que F437 deje mal, 2.o lote de F436 + pregunta a David",
     "HECHO 6-dic t17 (Fable): mazmorras regla 8 leida = (1) atasco: kiteFromMelee retrocede de un vindicador tras la pared (sin linea de vision) y RangedFireGoal.move no camina mientras dura -> F433 (kite:los); (2) metrica clavada (escudos 4 o 0) -> F434 (10/12/14, escudos vivos). Pelea larga 3.a variante DESCARTADA: rr100 sirve con orden en el s 10 -> F435. SIGUEN: O10 v2, forma de la retirada grande, peor celda de F435",
     "HECHO 6-dic t1 (Fable): coste de flechas a escala leido = flecha fallada queda clavada 60 s (DISALLOWED, sin contar) -> F406 (arrowsStuck + arrows:ttl); escaleras no monotonas leidas = LINE filas de 16 con resto centrado + mixed por paridad: ultima fila alineada (76, 82) o cruzada (74, 78) por arma -> F407. SIGUEN: O10 v2, forma de la retirada grande, quickRetarget por tamano DESCARTADO (F406 = ES EL SUELO)",
