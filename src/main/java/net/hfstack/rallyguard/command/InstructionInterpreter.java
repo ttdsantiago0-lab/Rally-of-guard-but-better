@@ -119,6 +119,10 @@ public final class InstructionInterpreter {
     /** F436, simulation only (tag {@code retreat:arriveHold}): a RETREAT_TO_POINT unit that arrives with the enemy within
      *  24 blocks of the point plants itself there (HOLD, free fire) instead of keeping the no-fight FALLBACK. */
     public static boolean simArriveHold;
+    /** F449, simulation only (tag {@code retreat:arriveHold:los}, which also sets {@link #simArriveHold}): the unit only
+     *  plants itself when the enemy centre is visible from the point (block ray at eye height); otherwise it keeps the
+     *  FALLBACK that tick and looks again on the next ones. */
+    public static boolean simArriveHoldLos;
 
     /** Before 2026-11-11: shields and riders stopped fighting while they withdrew (round 39: worse than fighting). */
     static Map<GroupProfile.Family, Behavior> oldRetreat() {

@@ -433,8 +433,15 @@ public final class InstructionRunner {
                 // FALLBACK, not MOVE: it becomes a squad RETREAT directive, which the decision ladder obeys first.
                 // With MOVE (round 52) the ladder's SEEK_TARGET pulled the guards back to the enemy and only 10-40 %
                 // reached the refuge.
-                if (InstructionInterpreter.simArriveHold && !u.arriveHold && enemy != null
-                        && horizontal(to, enemy.centre) <= 24.0D && arrived(members, centre, to)) {
+                boolean arriveContact = InstructionInterpreter.simArriveHold && !u.arriveHold && enemy != null
+                        && horizontal(to, enemy.centre) <= 24.0D && arrived(members, centre, to);
+                if (arriveContact && InstructionInterpreter.simArriveHoldLos && !sees(level, to, enemy.centre)) {
+                    // F449 (sim only, tag retreat:arriveHold:los): the enemy is near but not in sight (e.g. behind the
+                    // refuge's wall) - keep the FALLBACK this tick and look again on the next ones.
+                    arriveContact = false;
+                    net.hfstack.rallyguard.debug.sim.SimExtras.count("act:arriveHoldBlocked");
+                }
+                if (arriveContact) {
                     // F436 (sim only, tag retreat:arriveHold): arriving ends the flight. With the enemy still in contact the
                     // unit plants itself at the point (HOLD, facing the enemy, free fire) and stops "only answering whoever
                     // hits" (HOLD_BACK), for the rest of the fight. Without the tag this branch never runs.
@@ -617,6 +624,14 @@ public final class InstructionRunner {
     // ==== Helpers ====
 
     record Enemy(Vec3 centre, int count) {
+    }
+
+    /** F449: whether {@code target} is visible from {@code from} - a block ray (colliders, no fluids) at eye height. */
+    private static boolean sees(ServerLevel level, Vec3 from, Vec3 target) {
+        Vec3 a = from.add(0.0D, 1.6D, 0.0D), b = target.add(0.0D, 1.6D, 0.0D);
+        return level.clip(new net.minecraft.world.level.ClipContext(a, b, net.minecraft.world.level.ClipContext.Block.COLLIDER,
+                net.minecraft.world.level.ClipContext.Fluid.NONE, net.minecraft.world.phys.shapes.CollisionContext.empty()))
+                .getType() != net.minecraft.world.phys.HitResult.Type.BLOCK;
     }
 
     /** One query per subgroup and second: the real enemies within 40 blocks of its centre. */

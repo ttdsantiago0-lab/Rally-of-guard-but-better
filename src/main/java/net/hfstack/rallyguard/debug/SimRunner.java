@@ -680,7 +680,9 @@ public final class SimRunner {
         placeStructure(bx, bz); // F237/F242: tags place: / placeTpl: / guardians: (a mod's structure, its guards); off without them
         placeShieldGrid(bx, bz); // F249: tag shieldgrid:<tier> (Shield Grid's energy shield over blue); off without it
         net.hfstack.rallyguard.command.InstructionInterpreter.simFleeCompact = scenario.tags().contains("retreat:compact"); // F54
-        net.hfstack.rallyguard.command.InstructionInterpreter.simArriveHold = scenario.tags().contains("retreat:arriveHold"); // F436
+        net.hfstack.rallyguard.command.InstructionInterpreter.simArriveHoldLos = scenario.tags().contains("retreat:arriveHold:los"); // F449
+        net.hfstack.rallyguard.command.InstructionInterpreter.simArriveHold = scenario.tags().contains("retreat:arriveHold")
+                || net.hfstack.rallyguard.command.InstructionInterpreter.simArriveHoldLos; // F436
         if (arena.terrainBlocks() > 0) net.hfstack.rallyguard.debug.sim.SimExtras.put("terrainBlocks", arena.terrainBlocks());
 
         Vec3 lodBack = Vec3.directionFromRotation(0, blueYaw + 180.0F).multiply(1, 0, 1).normalize(); // F127: observer
@@ -2141,6 +2143,7 @@ public final class SimRunner {
         net.hfstack.rallyguard.command.InstructionInterpreter.simFlee = false;
         net.hfstack.rallyguard.command.InstructionInterpreter.simFleeCompact = false; // F54
         net.hfstack.rallyguard.command.InstructionInterpreter.simArriveHold = false; // F436
+        net.hfstack.rallyguard.command.InstructionInterpreter.simArriveHoldLos = false; // F449
         net.hfstack.rallyguard.combat.FieldManual.simNoCreepers = false;
         net.hfstack.rallyguard.combat.FieldManual.simNoShieldUp = false;
         net.hfstack.rallyguard.combat.FieldManual.simNoLeftHand = false;

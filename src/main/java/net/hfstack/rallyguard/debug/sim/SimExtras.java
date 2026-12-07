@@ -2018,6 +2018,7 @@ public final class SimExtras {
         EXTRA.putIfAbsent("refugeLeftUnique", 0.0D);
         EXTRA.putIfAbsent("refugeLeftFar", 0.0D);
         if (net.hfstack.rallyguard.command.InstructionInterpreter.simArriveHold) EXTRA.putIfAbsent("act:arriveHold", 0.0D);
+        if (net.hfstack.rallyguard.command.InstructionInterpreter.simArriveHoldLos) EXTRA.putIfAbsent("act:arriveHoldBlocked", 0.0D); // F449
         if (!RELAYS.isEmpty()) { // F15: always written with relays, so 0 is visible
             EXTRA.putIfAbsent("relayMounted", 0.0D);
             EXTRA.putIfAbsent("refugeLeft", 0.0D);
