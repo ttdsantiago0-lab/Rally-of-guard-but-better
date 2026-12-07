@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (41)
+## Vivas (40)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -68,13 +68,11 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F385]] | O9 | lanzada | 2026-12-05 | ¿Cuesta tick `quickRetarget` por defecto en el tope de 400? |
 | [[F439]] | O9 | lanzada | 2026-12-07 | Escala: dos palancas juntas (`lod:ai:2:0` + `arrows:ttl:20`), ¿llega el espejo a 600 por bando? |
-| [[F442]] | O7 | lanzada | 2026-12-07 | Mazmorras: ¿la ganancia de la capa de grupo sigue creciendo con la presión (v16) y se firma en v14? |
 
-## Cerradas recientes (20 de 412; todas en las notas de objetivo)
+## Cerradas recientes (20 de 413; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F421]] | O7 | (en [[Turnos 2026-12-06]]) Veredictos nuevos: [[F421]] |
 | [[F422]] | O7 | (en [[Turnos 2026-12-06]]) Veredictos nuevos: [[F423]] |
 | [[F423]] | O7 | (en [[Turnos 2026-12-06]]) Veredictos nuevos: [[F423]] |
 | [[F424]] | O9 | ES EL SUELO |
@@ -94,6 +92,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F438]] | O7 | SE DEBILITA |
 | [[F440]] | O7 | CONSTANTE |
 | [[F441]] | O7 | PAGA A 8, M\* ≈ 8,7 (≈ 1,09×) |
+| [[F442]] | O7 | FIRME EN v14 |
 
 ## Objetivos
 

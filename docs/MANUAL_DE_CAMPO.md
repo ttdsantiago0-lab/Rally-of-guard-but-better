@@ -1907,3 +1907,10 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   parte individual el 80 % de las veces (+16 pp de vida), pero ya pierden siempre contra 10. Empatan con ~8,7
   (**≈ 1,09×**, una semilla; entre 8 y 10 seguro).
 - La capa de grupo paga desde 8 guardias, poco: la serie mixta queda ≈ 1,09× a 8, 1,10× a 16, 1,12× a 32, 1,18× a 64.
+
+## Ronda 462 (F442): la capa de grupo en mazmorra, cifra firme y techo (2026-12-07; `tools/torneo-data/t462/`; solo sim)
+
+- Cabaña subterránea contra 14 vindicadores, tres semillas (n = 90): con la coordinación de grupo vuelven 1,2 escudos
+  más de 4 y 17 puntos más de vida. **Firme.**
+- Contra 16 casi no vuelve ningún escudo en ningún brazo (0,9 frente a 0,5): la capa de grupo ya no los salva, pero
+  termina la pelea 27 s antes y sin atascos. La ganancia en supervivencia toca techo hacia 14–16.
