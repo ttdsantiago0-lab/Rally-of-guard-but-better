@@ -12,6 +12,8 @@ Uso: python3 tools/fuera_de_vista.py            -> escribe tools/torneo-data/fue
                                                     final de la v0, una pendiente global ajustada en semillas pares)
      python3 tools/fuera_de_vista.py --v2       -> v0 + v1 + sección F113 (v2: término independiente b y un factor de
                                                     daño azul d; vivos v2 = escala global s sobre los vivos de la v0)
+     python3 tools/fuera_de_vista.py --v3       -> v0 + v1 + v2 + sección F437 (v3: nitidez por tamaño (A0+R0)^γ y k
+                                                    por clase; descomposición del hueco por celda; vivos bimodales)
 Solo biblioteca estándar.
 """
 import collections
@@ -497,6 +499,278 @@ def v2_section(train, test, params, laws, small, big, sparams, shared, v1):
     L.append(f'Veredicto (regla de F113): **{verdict}** — Brier fuera {bo:.4f} (≤ 0,11 aprueba, ≥ 0,115 NO), dejando '
              f'fuera un tamaño {bsz:.4f} (≤ 0,176), peor tramo n ≥ 50 {worst:.3f} (≤ 0,08). '
              f'**VIVOS {"APRUEBA" if e2 <= 0.12 else "NO APRUEBA"}** — error de vivos v2 fuera {e2:.3f} (≤ 0,12).\n')
+    return L, {'brier_out': bo, 'brier_size': bsz, 'worst': worst, 'e2': e2, 'e2s': e2s, 'd': d, 'k': k, 'b': b}
+
+
+# ---- F437 (v3): nitidez por tamaño y por clase. Solo se usa con --v3; v0, v1 y v2 no cambian. ----
+# P = 1/(1+e^(−(k_c · m · (S/16)^γ + b))), m = margen de la v0 con el ritmo azul × d (como la v2), S = A0 + R0.
+# Las filas se agrupan en celdas (emparejamiento, A0, R0, tope): dentro de una celda el margen es el mismo, así que el
+# Brier se cuenta por celda (n, victorias) y el ajuste es exacto y rápido. γ = 0 con k global es la v2.
+
+V3_SREF = 16.0
+V3_TRAMOS = ((0, 16, '≤ 16'), (17, 40, '17–40'), (41, 100, '41–100'), (101, 10 ** 9, '> 100'))
+
+
+def v3_cells(rows, params, laws, keyf):
+    g = collections.OrderedDict()
+    for r in rows:
+        k = keyf(r)
+        if k not in params:
+            continue
+        ck = (k, r['A0'], r['R0'], r['cap'], r['bc'], r['rc'])
+        c = g.get(ck)
+        if c is None:
+            c = g[ck] = {'key': k, 'A0': r['A0'], 'R0': r['R0'], 'cap': r['cap'], 'bc': r['bc'], 'rc': r['rc'],
+                         'cls': f"{r['bc']}×{r['rc']}", 'S': (r['A0'] + r['R0']) / V3_SREF, 'n': 0, 'w': 0.0,
+                         'obs': [], 'ys': []}
+        c['n'] += 1
+        c['w'] += won(r)
+        c['ys'].append(won(r))
+        c['obs'].append(r['A'] / max(1, r['A0']))
+    cells = list(g.values())
+    for c in cells:  # vivos de la v0 (d = 1) en fracción, una vez por celda
+        a, b, _ = params[c['key']]
+        A, _, _, _ = simulate(c['A0'], c['R0'], a, b, laws[c['bc']], laws['r:' + c['rc']], c['cap'])
+        c['f0'] = A / max(1, c['A0'])
+    return cells
+
+
+class V3Margins:
+    """Margen por celda para un d dado (caché por d)."""
+    def __init__(self, cells, params, laws):
+        self.cells, self.params, self.laws, self.cache = cells, params, laws, {}
+
+    def at(self, d):
+        kd = round(d, 12)
+        if kd not in self.cache:
+            out = []
+            for c in self.cells:
+                a, b, _ = self.params[c['key']]
+                A, R, _, _ = simulate(c['A0'], c['R0'], a * d, b, self.laws[c['bc']], self.laws['r:' + c['rc']], c['cap'])
+                out.append(A / max(1, c['A0']) - R / max(1, c['R0']))
+            self.cache[kd] = out
+        return self.cache[kd]
+
+
+def v3_p(c, m, g, k, b):
+    return logistic2(k, b, m * (c['S'] ** g))
+
+
+def v3_brier(cells, ms, g, kof, b):
+    """kof(c) -> k de la celda. Brier por celdas: sum(n·p² − 2·p·w + w) / sum(n)."""
+    s = n = 0.0
+    for c, m in zip(cells, ms):
+        p = v3_p(c, m, g, kof(c), b)
+        s += c['n'] * p * p - 2.0 * p * c['w'] + c['w']
+        n += c['n']
+    return s / n if n else float('nan')
+
+
+def v3_fit_kb(cells, ms, g, rounds=4):
+    lk, b = math.log(3.0), 0.0
+    for _ in range(rounds):
+        lk = argmin_1d(lambda x: v3_brier(cells, ms, g, lambda c: math.exp(x), b), math.log(0.01), math.log(1000.0))
+        b = argmin_1d(lambda x: v3_brier(cells, ms, g, lambda c: math.exp(lk), x), -6.0, 6.0)
+    return math.exp(lk), b
+
+
+def v3_fit_a(M, gamma=None):
+    """γ (rejilla −0,5..1,5 + áurea; o fijo), d (rejilla log 1/4..4 + áurea), k y b reajustados. -> (brier, γ, d, k, b)."""
+    cells = M.cells
+    memo = {}
+
+    def inner(g):
+        g = round(g, 12)
+        if g in memo:
+            return memo[g]
+        sc = {}
+
+        def score(ld):
+            if ld not in sc:
+                ms = M.at(math.exp(ld))
+                k, b = v3_fit_kb(cells, ms, g)
+                sc[ld] = (v3_brier(cells, ms, g, lambda c: k, b), math.exp(ld), k, b)
+            return sc[ld][0]
+        score(argmin_1d(score, math.log(0.25), math.log(4.0), scan=8, it=12))
+        best = min(sc.values())
+        memo[g] = (best[0], g, best[1], best[2], best[3])
+        return memo[g]
+    if gamma is not None:
+        return inner(gamma)
+    inner(argmin_1d(lambda g: inner(g)[0], -0.5, 1.5, scan=8, it=10))
+    return min(memo.values())
+
+
+def v3_fit_kc(cells, ms, g, kglob, b, minrows=300):
+    """v3b: k por clase bc×rc con ≥ minrows filas de ajuste (γ, d, b de la v3a); el resto, el k global."""
+    kc, nrows = {}, collections.Counter()
+    for c in cells:
+        nrows[c['cls']] += c['n']
+    for cls, n in nrows.items():
+        if n < minrows:
+            continue
+        sub = [(c, m) for c, m in zip(cells, ms) if c['cls'] == cls]
+        sc, sm = [c for c, _ in sub], [m for _, m in sub]
+        kc[cls] = math.exp(argmin_1d(lambda x: v3_brier(sc, sm, g, lambda c: math.exp(x), b),
+                                     math.log(0.01), math.log(1000.0)))
+    return kc, nrows
+
+
+def v3_pairs(cells, ms, g, kof, b):
+    out = []
+    for c, m in zip(cells, ms):
+        p = v3_p(c, m, g, kof(c), b)
+        out.extend((p, y) for y in c['ys'])
+    return out
+
+
+def v3_alive_err(cells, ms, g, kof, b, s, cfloor):
+    """E[vivos] = P · max(s · vivos v0, c). Error medio absoluto por fila."""
+    t = n = 0.0
+    for c, m in zip(cells, ms):
+        p = v3_p(c, m, g, kof(c), b)
+        e = p * max(s * c['f0'], cfloor)
+        t += sum(abs(e - o) for o in c['obs'])
+        n += c['n']
+    return t / n if n else float('nan')
+
+
+def v3_fit_alive(cells, ms, g, kof, b):
+    s, cf = 1.0, 0.0
+    for _ in range(3):
+        s = argmin_1d(lambda x: v3_alive_err(cells, ms, g, kof, b, x, cf), 0.0, 2.0)
+        cf = argmin_1d(lambda x: v3_alive_err(cells, ms, g, kof, b, s, x), 0.0, 1.0)
+    return s, cf
+
+
+def v3_worst(pairs):
+    return max((abs(c[3] - c[4]) for c in calibration(pairs) if c[2] >= 50), default=float('nan'))
+
+
+def v3_section(train, test, params, laws, small, big, sparams, shared, v2):
+    t0 = time.time()
+    key = lambda r: r['key']
+    skey = lambda r: r['skey']
+    Mtr = V3Margins(v3_cells(train, params, laws, key), params, laws)
+    Mte = V3Margins(v3_cells(test, params, laws, key), params, laws)
+    sm = [r for r in small if r['skey'] in shared]
+    bg = [r for r in big if r['skey'] in shared]
+    Msm = V3Margins(v3_cells(sm, sparams, laws, skey), sparams, laws)
+    Mbg = V3Margins(v3_cells(bg, sparams, laws, skey), sparams, laws)
+    ntr, nte = sum(c['n'] for c in Mtr.cells), sum(c['n'] for c in Mte.cells)
+
+    # 1. descomposición del hueco con la v2 de hoy (sus d, k, b): exceso = Brier de la celda − f(1−f)
+    freq = {k: sum(won(r) for r in rs) / len(rs) for k, rs in grouped([r for r in train if key(r) in params], key).items()}
+    msv2 = Mte.at(v2['d'])
+    dec = []
+    for c, m in zip(Mte.cells, msv2):
+        if c['key'] not in freq:
+            continue
+        p = v3_p(c, m, 0.0, v2['k'], v2['b'])
+        bc_ = (c['n'] * p * p - 2.0 * p * c['w'] + c['w']) / c['n']
+        f = freq[c['key']]
+        dec.append((bc_ - f * (1.0 - f), c, p, f, bc_))
+    ndec = sum(c['n'] for _, c, _, _, _ in dec)
+    tot_ex = sum(e * c['n'] for e, c, _, _, _ in dec) / max(1, ndec)
+    floor = sum(f * (1 - f) * c['n'] for _, c, _, f, _ in dec) / max(1, ndec)
+
+    # 2-3. v3a (γ global) y v3b (k por clase); prueba de vida: γ = 0 con k global = la v2
+    life = v3_fit_a(Mtr, gamma=0.0)
+    _, _, dl, kl, bl = life
+    life_out = v3_brier(Mte.cells, Mte.at(dl), 0.0, lambda c: kl, bl)
+    life_ok = abs(life_out - v2['brier_out']) <= 0.001
+    _, g, d, k, b = v3_fit_a(Mtr)
+    msa_tr, msa_te = Mtr.at(d), Mte.at(d)
+    a_out = v3_brier(Mte.cells, msa_te, g, lambda c: k, b)
+    a_pairs = v3_pairs(Mte.cells, msa_te, g, lambda c: k, b)
+    kc, nrows = v3_fit_kc(Mtr.cells, msa_tr, g, k, b)
+    kofb = lambda c: kc.get(c['cls'], k)
+    b_out = v3_brier(Mte.cells, msa_te, g, kofb, b)
+    b_pairs = v3_pairs(Mte.cells, msa_te, g, kofb, b)
+    # 5. dejando fuera un tamaño: los mismos ajustes en rojos ≤ 32, prueba en ≥ 48
+    _, gs, ds, ks, bs = v3_fit_a(Msm)
+    mss_tr, mss_te = Msm.at(ds), Mbg.at(ds)
+    a_size = v3_brier(Mbg.cells, mss_te, gs, lambda c: ks, bs)
+    kcs, _ = v3_fit_kc(Msm.cells, mss_tr, gs, ks, bs)
+    b_size = v3_brier(Mbg.cells, mss_te, gs, lambda c: kcs.get(c['cls'], ks), bs)
+    # 4. vivos v3 (con la variante de menor Brier fuera)
+    use_b = b_out < a_out
+    kofv = kofb if use_b else (lambda c: k)
+    sv, cv = v3_fit_alive(Mtr.cells, msa_tr, g, kofv, b)
+    e_out = v3_alive_err(Mte.cells, msa_te, g, kofv, b, sv, cv)
+    kofvs = (lambda c: kcs.get(c['cls'], ks)) if use_b else (lambda c: ks)
+    svs, cvs = v3_fit_alive(Msm.cells, mss_tr, gs, kofvs, bs)
+    e_size = v3_alive_err(Mbg.cells, mss_te, gs, kofvs, bs, svs, cvs)
+
+    wa, wb = v3_worst(a_pairs), v3_worst(b_pairs)
+    meets = lambda bo, bsz, w: bo <= 0.11 and bsz <= 0.176 and w <= 0.08
+    v2bo, v2bs = v2['brier_out'], v2['brier_size']
+    best_out, best_size = (b_out, b_size) if use_b else (a_out, a_size)
+    if meets(a_out, a_size, wa) or meets(b_out, b_size, wb):
+        verdict = 'APRUEBA (' + ('v3a' if meets(a_out, a_size, wa) else 'v3b') + ')'
+    elif v2bo - best_out < 0.004 or best_size - v2bs > 0.005:
+        verdict = 'NO'
+    else:
+        verdict = 'ERA LA CLASE' if (a_out - b_out) > (v2bo - a_out) else 'ERA EL TAMAÑO'
+    L = ['', '# F437 · fuera de vista v3 (nitidez por tamaño y por clase; vivos bimodales)\n',
+         'Mismas filas, claves, particiones y a, b que v0/v1/v2. P = 1/(1+e^(−(k_c·m·(S/16)^γ + b))), m = margen v0 con '
+         'el ritmo azul × d, S = A0 + R0. v3a: γ, d, k, b globales (γ por rejilla −0,5..1,5 + áurea; para cada γ, d por '
+         'rejilla log 1/4..4 + áurea y k (log 0,01..1000), b por descenso por coordenadas), todo en semillas pares. '
+         'v3b: v3a + k por clase bc×rc con ≥ 300 filas de ajuste (γ, d, b de la v3a). Vivos v3 = P · max(s · vivos v0, c). '
+         'El Brier se cuenta por celda (emparejamiento, A0, R0, tope), que es exacto: dentro de una celda el margen es el mismo.\n',
+         f'Filas: ajuste {ntr} ({len(Mtr.cells)} celdas), prueba {nte} ({len(Mte.cells)} celdas); deja fuera un tamaño: '
+         f'ajuste {sum(c["n"] for c in Msm.cells)}, prueba {sum(c["n"] for c in Mbg.cells)}.\n',
+         f'Prueba de vida (γ = 0, k global, d/k/b reajustados: d = {dl:.3f}, k = {kl:.3f}, b = {bl:+.3f}): Brier fuera '
+         f'{life_out:.4f} frente a v2 {v2bo:.4f} → **{"VÁLIDA" if life_ok else "NO VÁLIDA"}** (±0,001).\n',
+         '## 1. Descomposición del hueco de la v2 (prueba, por celda)\n',
+         f'Exceso = Brier v2 de la celda − f(1−f), f = frecuencia de victoria del emparejamiento en el ajuste. Filas con '
+         f'emparejamiento en el ajuste: {ndec}. Brier v2 medio {tot_ex + floor:.4f} = suelo f(1−f) {floor:.4f} + exceso '
+         f'{tot_ex:.4f}.\n',
+         '| celda (emparejamiento) | n | P v2 | f ajuste | f prueba | Brier v2 | f(1−f) | exceso | exceso × n |',
+         '|---|---|---|---|---|---|---|---|---|']
+    for e, c, p, f, bc_ in sorted(dec, key=lambda x: -x[0] * x[1]['n'])[:10]:
+        L.append(f"| {fmt_key(c['key'])} | {c['n']} | {p:.2f} | {f:.2f} | {c['w'] / c['n']:.2f} | {bc_:.3f} | "
+                 f"{f * (1 - f):.3f} | {e:+.3f} | {e * c['n']:+.1f} |")
+    L.append('')
+    L.append('| tramo A0 + R0 | n | exceso medio | exceso × n / N total |')
+    L.append('|---|---|---|---|')
+    for lo, hi, name in V3_TRAMOS:
+        sub = [(e, c) for e, c, _, _, _ in dec if lo <= c['A0'] + c['R0'] <= hi]
+        n = sum(c['n'] for _, c in sub)
+        if n:
+            ex = sum(e * c['n'] for e, c in sub)
+            L.append(f'| {name} | {n} | {ex / n:+.4f} | {ex / ndec:+.4f} |')
+    L.append('')
+    L.append('| clase bc×rc | n | exceso medio | exceso × n / N total |')
+    L.append('|---|---|---|---|')
+    bycls = collections.defaultdict(list)
+    for e, c, _, _, _ in dec:
+        bycls[c['cls']].append((e, c))
+    for cls, sub in sorted(bycls.items(), key=lambda kv: -sum(e * c['n'] for e, c in kv[1])):
+        n = sum(c['n'] for _, c in sub)
+        ex = sum(e * c['n'] for e, c in sub)
+        L.append(f'| {cls} | {n} | {ex / n:+.4f} | {ex / ndec:+.4f} |')
+    L += ['', '## 2-5. Ajustes v3\n',
+          f'v3a: γ = {g:.3f}, d = {d:.3f}, k = {k:.3f}, b = {b:+.3f} (deja fuera un tamaño: γ = {gs:.3f}, d = {ds:.3f}, '
+          f'k = {ks:.3f}, b = {bs:+.3f}).\n',
+          'v3b, k por clase (filas de ajuste): ' + (', '.join(f'`{c}` {kc[c]:.3f} ({nrows[c]})' for c in sorted(kc))
+                                                  or 'ninguna clase con ≥ 300') +
+          '; con < 300 (k global): ' + (', '.join(f'`{c}` ({n})' for c, n in sorted(nrows.items()) if c not in kc) or '—')
+          + '.\n',
+          f'Vivos v3 (con {"v3b" if use_b else "v3a"}): s = {sv:.3f}, c = {cv:.3f} (deja fuera un tamaño: s = {svs:.3f}, '
+          f'c = {cvs:.3f}).\n',
+          '| medida | v2 hoy | v3a | v3b | meta O10 |',
+          '|---|---|---|---|---|',
+          f'| Brier fuera (pares → impares) | {v2bo:.4f} | {a_out:.4f} | {b_out:.4f} | ≤ 0,11 |',
+          f'| Brier dejando fuera un tamaño (rojos ≤ 32 → ≥ 48) | {v2bs:.4f} | {a_size:.4f} | {b_size:.4f} | ≤ 0,176 |',
+          f'| peor tramo de calibración n ≥ 50 | {v2["worst"]:.3f} | {wa:.3f} | {wb:.3f} | ≤ 0,08 |',
+          f'| error de vivos fuera | {v2["e2"]:.3f} | {e_out:.3f} ({"v3b" if use_b else "v3a"}) | — | ≤ 0,12 |',
+          f'| error de vivos dejando fuera un tamaño | {v2["e2s"]:.3f} | {e_size:.3f} | — | — |',
+          '',
+          f'Aporte: tamaño (v2 → v3a) {v2bo - a_out:+.4f}; clase (v3a → v3b) {a_out - b_out:+.4f}. Generado en '
+          f'{time.time() - t0:.0f} s.\n',
+          f'Veredicto (regla de F437): **{verdict}**. **VIVOS {"APRUEBA" if e_out <= 0.12 else "NO APRUEBA"}** '
+          f'(error de vivos v3 fuera {e_out:.3f}, ≤ 0,12).\n']
     return L
 
 
@@ -617,16 +891,21 @@ def main():
             n = len(es)
             L.append(f"| {fmt_key(es[0]['r']['skey'])} | {es[0]['r']['R0']} | {n} | "
                      f"{100 * sum(e['ok'] for e in es) / n:.0f} % | {sum(abs(e['eA']) for e in es) / n:.2f} |")
-    if '--v1' in sys.argv[1:] or '--v2' in sys.argv[1:]:
+    if any(o in sys.argv[1:] for o in ('--v1', '--v2', '--v3')):
         V, res = v1_section(train, test, params, laws, small, big, sparams, shared, ev_out, ev_size)
         L.extend(V)
         print('\n'.join(V))
         print(f"v1 total {time.time() - t0:.0f} s")
-        if '--v2' in sys.argv[1:]:
-            V2 = v2_section(train, test, params, laws, small, big, sparams, shared, res)
+        if '--v2' in sys.argv[1:] or '--v3' in sys.argv[1:]:
+            V2, res2 = v2_section(train, test, params, laws, small, big, sparams, shared, res)
             L.extend(V2)
             print('\n'.join(V2))
             print(f"v2 total {time.time() - t0:.0f} s")
+            if '--v3' in sys.argv[1:]:
+                V3 = v3_section(train, test, params, laws, small, big, sparams, shared, res2)
+                L.extend(V3)
+                print('\n'.join(V3))
+                print(f"v3 total {time.time() - t0:.0f} s")
     out = os.path.join(DATA, 'fuera_de_vista.md')
     with open(out, 'w', encoding='utf-8') as fh:
         fh.write('\n'.join(L) + '\n')
