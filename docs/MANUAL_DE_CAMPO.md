@@ -1854,3 +1854,32 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   ajedrezado, F392 daba 25). A igualdad ganan siempre con 13 vivos; contra 20 ganan el 93 % con 8 vivos; contra 24
   pierden 3 de cada 4.
 - Serie con ajedrezado (solo sim): **16 → ≈ 1,43×, 32 → ≈ 1,49×, 64 → ≈ 1,73×**; la de 16 con una sola semilla.
+
+## Ronda 444 (F424): flechas clavadas y cambio rápido de blanco a 400 por bando (2026-12-07; `tools/torneo-data/t444/`; solo sim)
+
+- A 400 contra 400, el cambio rápido de blanco hace tirar ≈ 20 % más flechas y eso cuesta ≈ 2,6 ms de p99 de servidor.
+  Si las flechas clavadas desaparecen al segundo (`arrows:ttl:20`), ese coste baja a 0,8 ms y 32 de 32 corridas
+  cumplen el umbral. **Confirmado (solo sim): el coste era de las flechas clavadas, no de la regla.**
+
+## Rondas 450 y 451 (F430, F431): segundas semillas de las escaleras (2026-12-07; solo sim)
+
+- 32 arqueros coordinados empatan con **≈ 41 arqueros individuales (≈ 1,28×)**; 16 guardias Rally mixtos empatan con
+  **≈ 23 guardias GV (≈ 1,45×)**. **Confirmado con dos semillas (n = 60 por punto).**
+
+## Ronda 452 (F432): composición de la caballería contra 144 Pax (2026-12-07; `tools/torneo-data/t452/`; solo sim)
+
+- Cambiar jinetes de escudo por arqueros montados no ayuda: con 2 escudos y 6 arcos se gana el 33 % (4 + 4: 80 %);
+  con 8 arcos, 0 %. Los de escudo mueren casi todos, pero protegen a los arqueros. **Confirmado (solo sim, n = 30):
+  la caballería mixta 4 + 4 es la recomendada.**
+
+## Ronda 454 (F434): la capa de grupo dentro de una mazmorra (2026-12-07; `tools/torneo-data/t454/`; solo sim)
+
+- En la cabaña subterránea contra 12 vindicadores, con la coordinación de grupo vuelven 3,1 de 4 escudos (sin ella
+  2,2) y con más vida; contra 10 y 14 pasa lo mismo. Una semilla; falta la segunda antes de darlo por firme.
+
+## Ronda 455 (F435): cuánto tardan en obedecer en plena pelea pareja (2026-12-07; `tools/torneo-data/t455/`; solo sim)
+
+- En un espejo 100 contra 100, el 90 % de los guardias cumple cualquiera de las cuatro instrucciones en 3,8–4,7 s
+  (flanquear es la más lenta, por los arqueros). Obedecen siempre; lo que cuesta es la decisión: **mantener la línea
+  o retirarse a los 10 s de empezar contra un rival igual pierde la pelea entera (30 de 30)**; avanzar salva 12
+  guardias más que no dar ninguna orden.
