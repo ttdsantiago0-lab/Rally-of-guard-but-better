@@ -9422,6 +9422,40 @@
    ],
    "seeds": 30,
    "minutes": 2
+  },
+  "t458-dung-rango2": {
+   "scenarios": [
+    "t458-dung-ac-v12",
+    "t458-dung-ac-v12-solo",
+    "t458-dung-ac-v14",
+    "t458-dung-ac-v14-solo"
+   ],
+   "seeds": 30,
+   "minutes": 3
+  },
+  "t459-tope-dos": {
+   "scenarios": [
+    "t459-500-lod2",
+    "t459-500-lod2ttl",
+    "t459-550-lod2ttl",
+    "t459-600-lod2ttl"
+   ],
+   "seeds": 14,
+   "minutes": 3
+  },
+  "t460-ord-tam": {
+   "scenarios": [
+    "t460-rr16-nada",
+    "t460-rr16-avanzar",
+    "t460-rr16-retirarse",
+    "t460-rr16-flanquear",
+    "t460-rr64-nada",
+    "t460-rr64-avanzar",
+    "t460-rr64-retirarse",
+    "t460-rr64-flanquear"
+   ],
+   "seeds": 30,
+   "minutes": 4
   }
  },
  "checks": [
@@ -148092,6 +148126,417 @@
     "fireMode": "NORMAL",
     "mounted": false
    }
+  },
+  {
+   "id": "t458-dung-ac-v12",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "placeTpl:alexscaves:underground_cabin_3",
+    "guardians:minecraft:vindicator:12",
+    "kite:los"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "minutes": 3,
+   "note": "F438: mazmorra/llano con/sin capa de grupo (placeTpl:alexscaves:underground_cabin_3, guardians:minecraft:vindicator:12, kite:los)"
+  },
+  {
+   "id": "t458-dung-ac-v12-solo",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "placeTpl:alexscaves:underground_cabin_3",
+    "guardians:minecraft:vindicator:12",
+    "kite:los",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "minutes": 3,
+   "note": "F438: mazmorra/llano con/sin capa de grupo (placeTpl:alexscaves:underground_cabin_3, guardians:minecraft:vindicator:12, kite:los, off:group)"
+  },
+  {
+   "id": "t458-dung-ac-v14",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "placeTpl:alexscaves:underground_cabin_3",
+    "guardians:minecraft:vindicator:14",
+    "kite:los"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "minutes": 3,
+   "note": "F438: mazmorra/llano con/sin capa de grupo (placeTpl:alexscaves:underground_cabin_3, guardians:minecraft:vindicator:14, kite:los)"
+  },
+  {
+   "id": "t458-dung-ac-v14-solo",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "placeTpl:alexscaves:underground_cabin_3",
+    "guardians:minecraft:vindicator:14",
+    "kite:los",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "minutes": 3,
+   "note": "F438: mazmorra/llano con/sin capa de grupo (placeTpl:alexscaves:underground_cabin_3, guardians:minecraft:vindicator:14, kite:los, off:group)"
+  },
+  {
+   "id": "t459-500-lod2",
+   "terrain": "flat",
+   "distance": 40,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "force",
+    "scale",
+    "unit:10",
+    "arena:160",
+    "maxSide:500",
+    "lod:ai:2:0"
+   ],
+   "minutes": 3,
+   "note": "F439: copia de t358-500-lod2 (control)",
+   "blue": {
+    "kind": "guard",
+    "count": 500,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {}
+  },
+  {
+   "id": "t459-500-lod2ttl",
+   "terrain": "flat",
+   "distance": 40,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "force",
+    "scale",
+    "unit:10",
+    "arena:160",
+    "maxSide:500",
+    "lod:ai:2:0",
+    "arrows:ttl:20"
+   ],
+   "minutes": 3,
+   "note": "F439: copia de t358-500-lod2, tags = ['arrows:ttl:20']",
+   "blue": {
+    "kind": "guard",
+    "count": 500,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {}
+  },
+  {
+   "id": "t459-550-lod2ttl",
+   "terrain": "flat",
+   "distance": 40,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "force",
+    "scale",
+    "unit:10",
+    "arena:160",
+    "maxSide:550",
+    "lod:ai:2:0",
+    "arrows:ttl:20"
+   ],
+   "minutes": 3,
+   "note": "F439: copia de t358-500-lod2, blue = 550, tags = ['arrows:ttl:20']",
+   "blue": {
+    "kind": "guard",
+    "count": 550,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {}
+  },
+  {
+   "id": "t459-600-lod2ttl",
+   "terrain": "flat",
+   "distance": 40,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "force",
+    "scale",
+    "unit:10",
+    "arena:160",
+    "maxSide:600",
+    "lod:ai:2:0",
+    "arrows:ttl:20"
+   ],
+   "minutes": 3,
+   "note": "F439: copia de t358-500-lod2, blue = 600, tags = ['arrows:ttl:20']",
+   "blue": {
+    "kind": "guard",
+    "count": 600,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {}
+  },
+  {
+   "id": "t460-rr16-nada",
+   "terrain": "flat",
+   "distance": 48,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "ordResp",
+    "nostuck"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 16
+   },
+   "minutes": 4,
+   "note": "F440: copia de t353-rr16, tags = ['ordResp', 'nostuck']"
+  },
+  {
+   "id": "t460-rr16-avanzar",
+   "terrain": "flat",
+   "distance": 48,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "instruction:AVANZAR",
+    "instructionAt:10",
+    "ordResp",
+    "nostuck",
+    "refuge:24"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 16
+   },
+   "minutes": 4,
+   "note": "F440: copia de t353-rr16, tags = ['instruction:AVANZAR', 'instructionAt:10', 'ordResp', 'nostuck', 'refuge:24']"
+  },
+  {
+   "id": "t460-rr16-retirarse",
+   "terrain": "flat",
+   "distance": 48,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "instruction:RETIRARSE",
+    "instructionAt:10",
+    "ordResp",
+    "nostuck",
+    "refuge:24"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 16
+   },
+   "minutes": 4,
+   "note": "F440: copia de t353-rr16, tags = ['instruction:RETIRARSE', 'instructionAt:10', 'ordResp', 'nostuck', 'refuge:24']"
+  },
+  {
+   "id": "t460-rr16-flanquear",
+   "terrain": "flat",
+   "distance": 48,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "instruction:FLANQUEAR",
+    "instructionAt:10",
+    "ordResp",
+    "nostuck",
+    "refuge:24"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 16
+   },
+   "minutes": 4,
+   "note": "F440: copia de t353-rr16, tags = ['instruction:FLANQUEAR', 'instructionAt:10', 'ordResp', 'nostuck', 'refuge:24']"
+  },
+  {
+   "id": "t460-rr64-nada",
+   "terrain": "flat",
+   "distance": 48,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "ordResp",
+    "nostuck"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 64
+   },
+   "minutes": 4,
+   "note": "F440: copia de t353-rr100, blue = 64, red = 64, tags = ['ordResp', 'nostuck']"
+  },
+  {
+   "id": "t460-rr64-avanzar",
+   "terrain": "flat",
+   "distance": 48,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "instruction:AVANZAR",
+    "instructionAt:10",
+    "ordResp",
+    "nostuck",
+    "refuge:24"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 64
+   },
+   "minutes": 4,
+   "note": "F440: copia de t353-rr100, blue = 64, red = 64, tags = ['instruction:AVANZAR', 'instructionAt:10', 'ordResp', 'nostuck', 'refuge:24']"
+  },
+  {
+   "id": "t460-rr64-retirarse",
+   "terrain": "flat",
+   "distance": 48,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "instruction:RETIRARSE",
+    "instructionAt:10",
+    "ordResp",
+    "nostuck",
+    "refuge:24"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 64
+   },
+   "minutes": 4,
+   "note": "F440: copia de t353-rr100, blue = 64, red = 64, tags = ['instruction:RETIRARSE', 'instructionAt:10', 'ordResp', 'nostuck', 'refuge:24']"
+  },
+  {
+   "id": "t460-rr64-flanquear",
+   "terrain": "flat",
+   "distance": 48,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "instruction:FLANQUEAR",
+    "instructionAt:10",
+    "ordResp",
+    "nostuck",
+    "refuge:24"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 64
+   },
+   "minutes": 4,
+   "note": "F440: copia de t353-rr100, blue = 64, red = 64, tags = ['instruction:FLANQUEAR', 'instructionAt:10', 'ordResp', 'nostuck', 'refuge:24']"
   }
  ]
 }

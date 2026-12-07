@@ -7407,6 +7407,46 @@ def gen_retplantarse456(seeds=30):
     presets.update(_copies(d, rows, 't456b-', 'F436', lambda sid: 't456b-o3-planta', seeds))
     save(d); print(','.join(presets))
 
+def gen_dungrango2_458(seeds=30):
+    """F438 (O7): 2.o lote de F434. Filas ac-v12 / ac-v14 de gen_dungrango454 idénticas (cabaña alexscaves,
+    kite:los), con y sin capa de grupo (-solo = + off:group). Un preset t458-dung-rango2, n = 30, 3 min,
+    seed 52900 pareada, mods iceandfire,uranus,jupiter,alexscaves,citadel. Sin Java."""
+    _dung_grupo(458, 'dung', 't458-dung-rango2',
+                tuple((f'ac-v{n}', ['placeTpl:alexscaves:underground_cabin_3', f'guardians:minecraft:vindicator:{n}',
+                                    'kite:los']) for n in (12, 14)), seeds, 'F438')
+
+def gen_topedos459(seeds=14):
+    """F439 (O9): dos palancas juntas. Copias de t358-500-lod2 (F334): t459-500-lod2 (control), t459-500-lod2ttl
+    (+ arrows:ttl:20), t459-550-lod2ttl y t459-600-lod2ttl (blue.count y maxSide:N acordes). Rojo espejo. Preset
+    t459-tope-dos, n = 14, minutes 3, sin mods, seed 53100 pareada. Sin Java."""
+    d = load()
+    t = {'tags': ['arrows:ttl:20']}
+    rows = (('t459-500-lod2', 't358-500-lod2', {}), ('t459-500-lod2ttl', 't358-500-lod2', t),
+            ('t459-550-lod2ttl', 't358-500-lod2', {'blue': 550, 'tags': ['arrows:ttl:20']}),
+            ('t459-600-lod2ttl', 't358-500-lod2', {'blue': 600, 'tags': ['arrows:ttl:20']}))
+    presets = _copies(d, rows, 't459-', 'F439', lambda sid: 't459-tope-dos', seeds)
+    for sc in d['scenarios']:
+        if sc['id'].startswith('t459-'):
+            n = sc['blue']['count']
+            sc['tags'] = [f'maxSide:{n}' if x.startswith('maxSide:') else x for x in sc['tags']]
+            if sc['red']:
+                raise SystemExit('F439: el rojo dejó de ser espejo; no se guarda nada')
+    save(d); print(','.join(presets))
+
+def gen_ordtam460(seeds=30):
+    """F440 (O7): ¿ordT90 crece con N? Como gen_ordespejo455 sobre t353-rr16 y una copia de t353-rr100 con 64 por
+    bando: t460-rr{16,64}-{nada,avanzar,retirarse,flanquear} (instruction:<I>, instructionAt:10, ordResp, nostuck,
+    refuge:24; nada = ordResp + nostuck). Preset t460-ord-tam, n = 30, 4 min, sin mods, seed 53300 pareada. Sin Java."""
+    d = load()
+    rows = ()
+    for n, base, size in ((16, 't353-rr16', {}), (64, 't353-rr100', {'blue': 64, 'red': 64})):
+        rows += ((f't460-rr{n}-nada', base, dict(size, tags=['ordResp', 'nostuck'])),)
+        rows += tuple((f't460-rr{n}-{ins.lower()}', base,
+                       dict(size, tags=[f'instruction:{ins}', 'instructionAt:10', 'ordResp', 'nostuck', 'refuge:24']))
+                      for ins in ('AVANZAR', 'RETIRARSE', 'FLANQUEAR'))
+    presets = _copies(d, rows, 't460-', 'F440', lambda sid: 't460-ord-tam', seeds)
+    save(d); print(','.join(presets))
+
 def gen_cabseca422(seeds=30):
     """F402 (O4): como gen_cabseca398 pero contra 48 Pax (base t79-p48-cab-escudos: 4 escudos + 4 arcos montados,
     arena 160): lleno (control) · seco (+ ammo:2) · espada (+ ammo:2, sidearm:sword). Preset t422-cab-seca48, n = 30,
@@ -8155,7 +8195,9 @@ if __name__ == '__main__':
                    ('gen-qrgvaj449', gen_qrgvaj449), ('gen-qrarcos450', gen_qrarcos450),
                    ('gen-qrgvaj451', gen_qrgvaj451), ('gen-cabcomp452', gen_cabcomp452),
                    ('gen-dungkl453', gen_dungkl453), ('gen-dungrango454', gen_dungrango454),
-                   ('gen-ordespejo455', gen_ordespejo455), ('gen-retplantarse456', gen_retplantarse456)):
+                   ('gen-ordespejo455', gen_ordespejo455), ('gen-retplantarse456', gen_retplantarse456),
+                   ('gen-dungrango2_458', gen_dungrango2_458), ('gen-topedos459', gen_topedos459),
+                   ('gen-ordtam460', gen_ordtam460)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
