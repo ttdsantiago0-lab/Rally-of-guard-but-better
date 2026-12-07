@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (42)
+## Vivas (41)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -69,13 +69,11 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F385]] | O9 | lanzada | 2026-12-05 | ¿Cuesta tick `quickRetarget` por defecto en el tope de 400? |
 | [[F453]] |  | lanzada | 2026-12-07 | Regresión: ¿la fila roja de escolta de F452 es ruido? (reg-escolta con otra semilla) |
 | [[F454]] | O4 | lanzada | 2026-12-07 | Caballería: punto exacto del techo de 6 + 2 (160) y 2.ª semilla a 176 |
-| [[F455]] | O7 | lanzada | 2026-12-07 | Rally contra GV, mixto a 64 con ajedrezado: 2.ª semilla |
 
-## Cerradas recientes (20 de 424; todas en las notas de objetivo)
+## Cerradas recientes (20 de 425; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F433]] | O7 | NO DESATASCA · ENCERRADOS |
 | [[F434]] | O7 | PAGA EN MAZMORRA |
 | [[F435]] | O7 | LENTA en las cuatro celdas |
 | [[F436]] | O3 | HUIR ES PEOR QUE PELEAR |
@@ -95,6 +93,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F450]] | O10 | NO |
 | [[F451]] | O4 | TECHO EN 144 |
 | [[F452]] |  | ROJA (1 fila, casi seguro ruido) |
+| [[F455]] | O7 | CONFIRMA, M\* ≈ 111,2 (≈ 1,74×); unión con F410 (n = 60, 2 semillas) M\* ≈ 111,0 (≈ 1,73×) |
 
 ## Objetivos
 

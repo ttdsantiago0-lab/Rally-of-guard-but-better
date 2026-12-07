@@ -1952,3 +1952,9 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   (n = 29 decisivas por fila). El techo en victorias sigue en 144 con cualquier composición probada.
 - A 176, cuando gana, 6 + 2 termina antes que 4 + 4 y deja muchos menos Pax en pie; la diferencia en victorias no es
   significativa (control con 26 % de atascos, no mide).
+
+## Ronda 430b (F455): 2.ª semilla de Rally 64 mixto contra GV con ajedrezado (2026-12-07; `tools/torneo-data/t430b/`; solo sim)
+
+- Con otra semilla sale lo mismo: 64 de Rally ganan el 95 % a 100 de GV, el 68 % a 108, el 22 % a 116 y el 7 % a 120.
+  Empate en ~111; con las dos semillas juntas (n = 60) **≈ 111 GV por cada 64 de Rally: ≈ 1,73×, confirmado**. Toda la
+  serie contra GV tiene ya 2 semillas: 8 → 1,48×, 16 → 1,46×, 32 → 1,49×, 64 → 1,73×.
