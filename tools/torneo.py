@@ -7389,6 +7389,20 @@ def gen_ordespejo455(seeds=30):
     presets = _copies(d, rows, 't455-', 'F435', lambda sid: 't455-ord-espejo', seeds)
     save(d); print(','.join(presets))
 
+def gen_ordespejo457(seeds=30):
+    """F457 (O7): ¿quitar las esperas de F265 en el espejo 100 v 100? Copia de gen_ordespejo455 con dos brazos por
+    instrucción: t457-rr100-<i>-base (etiquetas de F435 tal cual) y t457-rr100-<i>-rapido (+ ord:now, ord:nodelay,
+    ord:keep), para AVANZAR / MANTENER_LINEA / RETIRARSE / FLANQUEAR. Sin fila nada. Preset t457-ord-rapido, n = 30,
+    4 min, sin mods, seed 56300 pareada. Sin Java."""
+    d = load()
+    rows = ()
+    for ins in ('AVANZAR', 'MANTENER_LINEA', 'RETIRARSE', 'FLANQUEAR'):
+        tags = [f'instruction:{ins}', 'instructionAt:10', 'ordResp', 'nostuck', 'refuge:24']
+        rows += ((f't457-rr100-{ins.lower()}-base', 't353-rr100', {'tags': tags}),
+                 (f't457-rr100-{ins.lower()}-rapido', 't353-rr100', {'tags': tags + ['ord:now', 'ord:nodelay', 'ord:keep']}))
+    presets = _copies(d, rows, 't457-', 'F457', lambda sid: 't457-ord-rapido', seeds)
+    save(d); print(','.join(presets))
+
 def gen_retplantarse456(seeds=30):
     """F436 (O3): retirada grande, al llegar con el enemigo encima plantarse (retreat:arriveHold, Java solo sim).
     t456-ret-plantarse (sin mods) = copias de t348-b{8,100}-compacta: huye (tal cual) · planta (+ retreat:arriveHold) ·
@@ -8366,7 +8380,7 @@ if __name__ == '__main__':
                    ('gen-qrgvaj449', gen_qrgvaj449), ('gen-qrarcos450', gen_qrarcos450),
                    ('gen-qrgvaj451', gen_qrgvaj451), ('gen-cabcomp452', gen_cabcomp452),
                    ('gen-dungkl453', gen_dungkl453), ('gen-dungrango454', gen_dungrango454),
-                   ('gen-ordespejo455', gen_ordespejo455), ('gen-retplantarse456', gen_retplantarse456), ('gen-retplantalos449', gen_retplantalos449),
+                   ('gen-ordespejo455', gen_ordespejo455), ('gen-ordespejo457', gen_ordespejo457), ('gen-retplantarse456', gen_retplantarse456), ('gen-retplantalos449', gen_retplantalos449),
                    ('gen-dungrango2_458', gen_dungrango2_458), ('gen-topedos459', gen_topedos459),
                    ('gen-ordtam460', gen_ordtam460), ('gen-escaleraaj461', gen_escaleraaj461),
                    ('gen-dungrango3_462', gen_dungrango3_462),

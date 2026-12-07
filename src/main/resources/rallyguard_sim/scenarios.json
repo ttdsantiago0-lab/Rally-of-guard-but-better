@@ -9575,6 +9575,20 @@
    ],
    "seeds": 30,
    "minutes": 3
+  },
+  "t457-ord-rapido": {
+   "scenarios": [
+    "t457-rr100-avanzar-base",
+    "t457-rr100-avanzar-rapido",
+    "t457-rr100-mantener_linea-base",
+    "t457-rr100-mantener_linea-rapido",
+    "t457-rr100-retirarse-base",
+    "t457-rr100-retirarse-rapido",
+    "t457-rr100-flanquear-base",
+    "t457-rr100-flanquear-rapido"
+   ],
+   "seeds": 30,
+   "minutes": 4
   }
  },
  "checks": [
@@ -150289,6 +150303,234 @@
     "fireMode": "NORMAL",
     "mounted": false
    }
+  },
+  {
+   "id": "t457-rr100-avanzar-base",
+   "terrain": "flat",
+   "distance": 48,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "instruction:AVANZAR",
+    "instructionAt:10",
+    "ordResp",
+    "nostuck",
+    "refuge:24"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 100,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 100
+   },
+   "minutes": 4,
+   "note": "F457: copia de t353-rr100, tags = ['instruction:AVANZAR', 'instructionAt:10', 'ordResp', 'nostuck', 'refuge:24']"
+  },
+  {
+   "id": "t457-rr100-avanzar-rapido",
+   "terrain": "flat",
+   "distance": 48,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "instruction:AVANZAR",
+    "instructionAt:10",
+    "ordResp",
+    "nostuck",
+    "refuge:24",
+    "ord:now",
+    "ord:nodelay",
+    "ord:keep"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 100,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 100
+   },
+   "minutes": 4,
+   "note": "F457: copia de t353-rr100, tags = ['instruction:AVANZAR', 'instructionAt:10', 'ordResp', 'nostuck', 'refuge:24', 'ord:now', 'ord:nodelay', 'ord:keep']"
+  },
+  {
+   "id": "t457-rr100-mantener_linea-base",
+   "terrain": "flat",
+   "distance": 48,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "instruction:MANTENER_LINEA",
+    "instructionAt:10",
+    "ordResp",
+    "nostuck",
+    "refuge:24"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 100,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 100
+   },
+   "minutes": 4,
+   "note": "F457: copia de t353-rr100, tags = ['instruction:MANTENER_LINEA', 'instructionAt:10', 'ordResp', 'nostuck', 'refuge:24']"
+  },
+  {
+   "id": "t457-rr100-mantener_linea-rapido",
+   "terrain": "flat",
+   "distance": 48,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "instruction:MANTENER_LINEA",
+    "instructionAt:10",
+    "ordResp",
+    "nostuck",
+    "refuge:24",
+    "ord:now",
+    "ord:nodelay",
+    "ord:keep"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 100,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 100
+   },
+   "minutes": 4,
+   "note": "F457: copia de t353-rr100, tags = ['instruction:MANTENER_LINEA', 'instructionAt:10', 'ordResp', 'nostuck', 'refuge:24', 'ord:now', 'ord:nodelay', 'ord:keep']"
+  },
+  {
+   "id": "t457-rr100-retirarse-base",
+   "terrain": "flat",
+   "distance": 48,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "instruction:RETIRARSE",
+    "instructionAt:10",
+    "ordResp",
+    "nostuck",
+    "refuge:24"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 100,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 100
+   },
+   "minutes": 4,
+   "note": "F457: copia de t353-rr100, tags = ['instruction:RETIRARSE', 'instructionAt:10', 'ordResp', 'nostuck', 'refuge:24']"
+  },
+  {
+   "id": "t457-rr100-retirarse-rapido",
+   "terrain": "flat",
+   "distance": 48,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "instruction:RETIRARSE",
+    "instructionAt:10",
+    "ordResp",
+    "nostuck",
+    "refuge:24",
+    "ord:now",
+    "ord:nodelay",
+    "ord:keep"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 100,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 100
+   },
+   "minutes": 4,
+   "note": "F457: copia de t353-rr100, tags = ['instruction:RETIRARSE', 'instructionAt:10', 'ordResp', 'nostuck', 'refuge:24', 'ord:now', 'ord:nodelay', 'ord:keep']"
+  },
+  {
+   "id": "t457-rr100-flanquear-base",
+   "terrain": "flat",
+   "distance": 48,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "instruction:FLANQUEAR",
+    "instructionAt:10",
+    "ordResp",
+    "nostuck",
+    "refuge:24"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 100,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 100
+   },
+   "minutes": 4,
+   "note": "F457: copia de t353-rr100, tags = ['instruction:FLANQUEAR', 'instructionAt:10', 'ordResp', 'nostuck', 'refuge:24']"
+  },
+  {
+   "id": "t457-rr100-flanquear-rapido",
+   "terrain": "flat",
+   "distance": 48,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "instruction:FLANQUEAR",
+    "instructionAt:10",
+    "ordResp",
+    "nostuck",
+    "refuge:24",
+    "ord:now",
+    "ord:nodelay",
+    "ord:keep"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 100,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 100
+   },
+   "minutes": 4,
+   "note": "F457: copia de t353-rr100, tags = ['instruction:FLANQUEAR', 'instructionAt:10', 'ordResp', 'nostuck', 'refuge:24', 'ord:now', 'ord:nodelay', 'ord:keep']"
   }
  ]
 }
