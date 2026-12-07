@@ -1,0 +1,13 @@
+{
+  "batch": "20261207-044932-t459-tope-dos",
+  "preset": "t459-tope-dos",
+  "tickrate": "sprint",
+  "runs": 95,
+  "scenarios": {},
+  "findings": [
+    "SIN ENFRENTAMIENTO: t459-500-lod2 - 24 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)",
+    "SIN ENFRENTAMIENTO: t459-500-lod2ttl - 24 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)",
+    "SIN ENFRENTAMIENTO: t459-550-lod2ttl - 24 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)",
+    "SIN ENFRENTAMIENTO: t459-600-lod2ttl - 23 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)"
+  ]
+}
