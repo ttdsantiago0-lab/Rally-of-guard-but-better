@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (42)
+## Vivas (43)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -67,15 +67,15 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F385]] | O9 | lanzada | 2026-12-05 | ¿Cuesta tick `quickRetarget` por defecto en el tope de 400? |
-| [[F433]] | O7 | lanzada | 2026-12-06 | Mazmorras: el arquero no retrocede de un enemigo que no ve (`kite:los`) |
 | [[F434]] | O7 | lanzada | 2026-12-06 | Mazmorras con una medida que se mueve: 10 / 12 / 14 vindicadores, con y sin capa de grupo |
 | [[F435]] | O7 | lanzada | 2026-12-06 | Órdenes en plena pelea pareja: las cuatro instrucciones en el espejo Rally 100 v 100 |
+| [[F436]] | O3 | pendiente | 2026-12-07 | Retirada grande: al llegar con el enemigo encima, plantarse (`retreat:arriveHold`) |
+| [[F437]] | O10 | pendiente | 2026-12-07 | Fuera de vista v3: la nitidez depende del tamaño y de la clase |
 
-## Cerradas recientes (20 de 404; todas en las notas de objetivo)
+## Cerradas recientes (20 de 405; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F413]] | O7 | MONÓTONO, M\* ≈ 47,7 (≈ 1,49×) |
 | [[F414]] | O7 | Veredicto: **CONFIRMA, M\* ≈ 35,9 (≈ 1,12×); unión F411 + F414 n = 60: M\* ≈ 35,8 (≈ 1,12×), confirmada con 2 |
 | [[F415]] | O7 | Veredicto: **CONFIRMA, M\* ≈ 47,5 (≈ 1,48×); unión F413 + F415 n = 60: M\* ≈ 47,6 (≈ 1,49×), confirmada con 2 |
 | [[F416]] | O9 | (en [[Turnos 2026-12-06]]) Veredictos nuevos: [[F416]] |
@@ -86,15 +86,16 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F421]] | O7 | (en [[Turnos 2026-12-06]]) Veredictos nuevos: [[F421]] |
 | [[F422]] | O7 | (en [[Turnos 2026-12-06]]) Veredictos nuevos: [[F423]] |
 | [[F423]] | O7 | (en [[Turnos 2026-12-06]]) Veredictos nuevos: [[F423]] |
-| [[F424]] | O9 | (en [[Turnos 2026-12-06]]) Veredictos nuevos: ninguno. |
+| [[F424]] | O9 | (en [[Turnos 2026-12-07]]) Veredictos nuevos: ninguno. |
 | [[F425]] | O4 | SE MANTIENE |
 | [[F426]] |  | VERDE |
 | [[F427]] | O7 | MONÓTONO, M\* ≈ 17,7 (≈ 1,10×) |
 | [[F428]] | O7 | CONFIRMA, M\* ≈ 18,0 (≈ 1,12×); unión con [[F427]] n = 60, 2 semillas: M\* ≈ 17,8 (≈ 1,11×) |
 | [[F429]] | O7 | MONÓTONO, M\* ≈ 22,9 (≈ 1,43×) |
-| [[F430]] | O7 | (en [[Turnos 2026-12-06]]) Veredictos nuevos: ninguno. |
-| [[F431]] | O7 | (en [[Turnos 2026-12-06]]) Veredictos nuevos: ninguno. |
-| [[F432]] | O4 | (en [[Turnos 2026-12-06]]) Veredictos nuevos: ninguno. |
+| [[F430]] | O7 | (en [[Turnos 2026-12-07]]) Veredictos nuevos: ninguno. |
+| [[F431]] | O7 | (en [[Turnos 2026-12-07]]) Veredictos nuevos: ninguno. |
+| [[F432]] | O4 | (en [[Turnos 2026-12-07]]) Veredictos nuevos: ninguno. |
+| [[F433]] | O7 | (en [[Turnos 2026-12-07]]) Veredictos nuevos: ninguno. |
 
 ## Objetivos
 
@@ -110,6 +111,6 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 
 ## Bitácora
 
-[[Turnos 2026-11-30]] · [[Turnos 2026-12-01]] · [[Turnos 2026-12-02]] · [[Turnos 2026-12-03]] · [[Turnos 2026-12-04]] · [[Turnos 2026-12-05]] · [[Turnos 2026-12-06]] (las anteriores en `docs/equipo/turnos/`)
+[[Turnos 2026-12-01]] · [[Turnos 2026-12-02]] · [[Turnos 2026-12-03]] · [[Turnos 2026-12-04]] · [[Turnos 2026-12-05]] · [[Turnos 2026-12-06]] · [[Turnos 2026-12-07]] (las anteriores en `docs/equipo/turnos/`)
 
 <!-- fin del índice: lo que se escriba debajo de esta línea se migra a notas con tools/cola_grafo.py -->
