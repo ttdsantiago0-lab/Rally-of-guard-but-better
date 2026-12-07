@@ -67,14 +67,13 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F385]] | O9 | lanzada | 2026-12-05 | ¿Cuesta tick `quickRetarget` por defecto en el tope de 400? |
-| [[F450]] | O10 | pendiente | 2026-12-07 | Fuera de vista v3d: la aldea con su propia ordenada al origen |
 | [[F451]] | O4 | lanzada | 2026-12-07 | Caballería: ¿dónde se rompe 6 + 2, a 176 o a 208 Pax? |
+| [[F452]] |  | pendiente | 2026-12-07 | Regresión tras 3 commits de Java solo-sim (sin Java, sin generador) |
 
-## Cerradas recientes (20 de 421; todas en las notas de objetivo)
+## Cerradas recientes (20 de 422; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F430]] | O7 | CONFIRMA, M\* ≈ 40,7 (≈ 1,27×) |
 | [[F431]] | O7 | CONFIRMA, M\* ≈ 23,4 (≈ 1,46×) |
 | [[F432]] | O4 | NO |
 | [[F433]] | O7 | NO DESATASCA · ENCERRADOS |
@@ -93,7 +92,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F446]] | O7 | CONFIRMA, M\* ≈ 11,7 (≈ 1,47×); unión con [[F444]] n = 60, 2 semillas: M\* ≈ 11,8 (≈ 1,48×) |
 | [[F447]] | O4 | 6 + 2 GANA SIEMPRE |
 | [[F448]] | O10 | (en [[Turnos 2026-12-07]]) Veredictos nuevos. |
-| [[F449]] | O3 | (en [[Turnos 2026-12-07]]) camino de código distinto), b100 +0,10. Veredicto final de F449 pendiente de la casa. No despierto al orquestador: el |
+| [[F449]] | O3 | (en [[Turnos 2026-12-07]]) Veredictos nuevos. |
+| [[F450]] | O10 | NO |
 
 ## Objetivos
 

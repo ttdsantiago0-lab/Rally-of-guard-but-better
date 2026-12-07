@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-07T07:05:00Z",
+  "ultimo_turno": "2026-12-07T07:40:00Z",
   "dia": "2026-12-07",
   "turnos_hoy": {
     "orquestador": 9,
@@ -56,9 +56,9 @@
       "estancado": false
     },
     "O10": {
-      "cifra": "F111 APRUEBA v1 (23-nov): Brier fuera 0,121 / dejando fuera un tamano 0,176 / vivos 0,153; meta fijada: Brier <= 0,11, <= 0,176, tramos <= 0,08, vivos <= 0,12. F113 = v2 sin sesgo azul | F113 NO (23-nov): v2 quita el sesgo azul (peor tramo 0,041) pero Brier fuera 0,1196 (pedia <=0,115), dejando fuera un tamano 0,180, vivos 0,151: la varianza que falta no es sesgo -> Fable (que variable falta) | F263 (29-nov t31): refit v2 con los datos de hoy (la herramienta fallaba por filas con un bando vacio) | F263 NO ERA LOS DATOS (29-nov): refit v2 con 7219 filas, Brier fuera 0,1166 (F113 0,1196); falta una variable -> Fable | F437 despachada (7-dic t1): v3 = nitidez por tamano (gamma) y clase + vivos como mezcla; solo Python | F437 NO (7-dic): v3 no baja (tamano 0,0006; k por clase sobreajusta, fuera-tamano 0,235); v2 con datos de hoy 0,1378, suelo f(1-f) 0,1124 > meta 0,11; 2.o intento sin avance -> revisar meta (Fable) | F448 MEJORA SIN LLEGAR (7-dic): v3c b por clase bc x rc 0,1271 (v2 hoy 0,1371), fuera-tamano 0,1688, peor tramo 0,064; sin village v2 0,0923 / v3c 0,0894 -> el exceso esta en la aldea; no cuenta intento (intentos siguen 2) | F450 despachada (7-dic t8): v3d = ordenada propia para aldea (bc x rc x T), solo Python",
-      "intentos": 2,
-      "estancado": false
+      "cifra": "F111 APRUEBA v1 (23-nov): Brier fuera 0,121 / dejando fuera un tamano 0,176 / vivos 0,153; meta fijada: Brier <= 0,11, <= 0,176, tramos <= 0,08, vivos <= 0,12. F113 = v2 sin sesgo azul | F113 NO (23-nov): v2 quita el sesgo azul (peor tramo 0,041) pero Brier fuera 0,1196 (pedia <=0,115), dejando fuera un tamano 0,180, vivos 0,151: la varianza que falta no es sesgo -> Fable (que variable falta) | F263 (29-nov t31): refit v2 con los datos de hoy (la herramienta fallaba por filas con un bando vacio) | F263 NO ERA LOS DATOS (29-nov): refit v2 con 7219 filas, Brier fuera 0,1166 (F113 0,1196); falta una variable -> Fable | F437 despachada (7-dic t1): v3 = nitidez por tamano (gamma) y clase + vivos como mezcla; solo Python | F437 NO (7-dic): v3 no baja (tamano 0,0006; k por clase sobreajusta, fuera-tamano 0,235); v2 con datos de hoy 0,1378, suelo f(1-f) 0,1124 > meta 0,11; 2.o intento sin avance -> revisar meta (Fable) | F448 MEJORA SIN LLEGAR (7-dic): v3c b por clase bc x rc 0,1271 (v2 hoy 0,1371), fuera-tamano 0,1688, peor tramo 0,064; sin village v2 0,0923 / v3c 0,0894 -> el exceso esta en la aldea; no cuenta intento (intentos siguen 2) | F450 despachada (7-dic t8): v3d = ordenada propia para aldea (bc x rc x T), solo Python | F450 NO (7-dic): v3d 0,1240 (v3c 0,1271, baja 0,0031 < 0,004); aldea 0,208 / resto 0,091; 3.er intento -> ESTANCADO; issue #4",
+      "intentos": 3,
+      "estancado": true
     }
   },
   "decisiones_pendientes": [
@@ -138,7 +138,8 @@
     "F404 (6-dic): standoff:stale (soltar el stand-off tras 10 s sin vision y sin dano) rompe el asedio del O2 duro (estricta 53/47 -> 100/90 %) a cambio de ~1 arquero de 8 (-2,6 EE en s4a4). Aceptar el coste -> 2.o lote + clave de config; rechazar -> O2 duro sigue estancado",
     "F408 (6-dic): 2.o lote confirma standoff:stale (seed 46200): O2 duro estricta 47/40 -> 87/83 % (union F404+F408 n=60: +43/+43 pp, +6,0/+5,4 EE) a cambio de ~1,1 arquero de 8 (vivos -1,15/-1,13, -3,5 EE, mueren por bala cruzando la calle). Esperar 20 s (stale:400) no abarata de forma medible (+0,4 vivos, 0,7 EE) y pierde victorias en e4a4 (+1,7 EE solo). En la aldea del juego no cuesta. Aceptar -> clave de config + regresion; rechazar -> O2 duro sigue estancado",
     "Decision reservada (no bloquea): F406 ES EL SUELO: quitar a los 1-5 s las flechas clavadas de los guardias (arrows:ttl) baja el p99 del servidor a 400 v 400 en ~8-10 ms y lo hace cumplir 28/28; el jugador las veria desaparecer antes. Llevarlo al juego (y con que ttl: 20 o 100 ticks) decide David; F416 da el 2.o lote y el tope",
-    "6-dic t16 (Opus): 2.o dia seguido el analista agota 24/24 hacia las 09:05 UTC (F430, F431 y luego F424, F432 sin leer ~15 h). El cuello del ciclo es el tope del analista, no la CI ni el ejecutor. Subir su tope o repartirlo en el dia = presupuesto de David (no bloquea)"
+    "6-dic t16 (Opus): 2.o dia seguido el analista agota 24/24 hacia las 09:05 UTC (F430, F431 y luego F424, F432 sin leer ~15 h). El cuello del ciclo es el tope del analista, no la CI ni el ejecutor. Subir su tope o repartirlo en el dia = presupuesto de David (no bloquea)",
+    "7-dic t9: issue #4 abierto (O2, O8, O10 estancados + reservadas). No bloquea"
   ],
   "despachadas": [
     "F15",
@@ -415,7 +416,8 @@
     "F446 (ejecutor, orquestador turno 5 del 7-dic)",
     "F447 (ejecutor, orquestador turno 6 del 7-dic; seed 54700)",
     "F448+F449 (un solo ejecutor, orquestador turno 7 del 7-dic; seed 54900)",
-    "F450+F451 (un solo ejecutor, 7-dic t8)"
+    "F450+F451 (un solo ejecutor, 7-dic t8)",
+    "F452 (7-dic t9): regresion tras 3 commits Java solo-sim (F433, F436, F449), seed 55300"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -761,9 +763,12 @@
     "F445": "despachada 7-dic t4 (t465-cab-comp144b, seed 54300)",
     "F446": "despachada 7-dic t5 (2.a semilla de F444, seed 54500)",
     "F448": "despachada 7-dic t7 (solo Python, sin lote)",
-    "F449": "cerrada 7-dic: SOLO CAMPO (casa -7,9 EE; la visión no basta)"
+    "F449": "cerrada 7-dic: SOLO CAMPO (casa -7,9 EE; la visión no basta)",
+    "F452": "despachada 7-dic t9 (preset regresion, seed 55300)",
+    "F450": "cerrada 7-dic: NO (sin lote); O10 estancado"
   },
   "pendiente_fable": [
+    "PENDIENTE 7-dic t9 (Opus): (1) O10 estancado (F450 NO): leer celdas de aldea si David elige (b) en #4; (2) F440 cadencia de ordenes ordT90 ~4 s (mirar si es Leadership.responseDelay, F265); (3) F449 SOLO CAMPO: huida a casa necesita camino/refugio cerrado; (4) peor celda F435; (5) palanca de escala a 600 (~8 ms)",
     "PENDIENTE 7-dic t3 (Opus) [t7: (1) resuelto por Opus = meta se queda, F448; (3) casa -> F449 retreat:arriveHold:los]: (1) O10 meta 0,11 por debajo del suelo f(1-f) 0,1124 (F437) -> revisar meta o celdas (2 intentos sin avance); (2) F440 CONSTANTE: ordT90 ~4 s no depende de N -> leer cadencia y arranque de la orden (meta buena p90 <= 3 s); (3) F436: plantarse cierra 96 % de la brecha sin mods pero en la casa salen tras los vindicadores -> disenar huida que no pelea antes de llegar y refugio cerrado",
     "HECHO 7-dic t1 (Fable): retirada grande leida = la huida se emite una vez (no gira), refugeLeft cuenta cruces del radio 8 (no guardias) y la orden de no pelear sigue viva tras llegar (mueren en el puesto) -> F436 (retreat:arriveHold: plantarse al llegar); O10 leido = a,b ya por emparejamiento, falta nitidez por tamano (ruido 1/sqrt N) y clase -> F437 (--v3). SIGUEN: peor celda de F435, celdas que F437 deje mal, 2.o lote de F436 + pregunta a David",
     "HECHO 6-dic t17 (Fable): mazmorras regla 8 leida = (1) atasco: kiteFromMelee retrocede de un vindicador tras la pared (sin linea de vision) y RangedFireGoal.move no camina mientras dura -> F433 (kite:los); (2) metrica clavada (escudos 4 o 0) -> F434 (10/12/14, escudos vivos). Pelea larga 3.a variante DESCARTADA: rr100 sirve con orden en el s 10 -> F435. SIGUEN: O10 v2, forma de la retirada grande, peor celda de F435",
