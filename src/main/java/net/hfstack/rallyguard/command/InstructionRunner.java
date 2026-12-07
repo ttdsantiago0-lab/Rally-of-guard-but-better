@@ -119,6 +119,12 @@ public final class InstructionRunner {
         boolean simRebound;
         /** F194: the tick the instruction started; an empty member list this young is the 1 s guard list not refreshed yet. */
         long born;
+        /** F436 (sim only, tag retreat:arriveHold): the flee arrived with the enemy in contact and the unit now HOLDs
+         *  at {@link #arriveAt} facing {@link #arriveFace}, for good (no FALLBACK again even if the enemy leaves). */
+        boolean arriveHold;
+        @Nullable
+        Vec3 arriveAt;
+        float arriveFace;
 
         Unit(String key, Group group, boolean adhoc, ResourceKey<Level> dimension) {
             this.key = key;
@@ -427,7 +433,20 @@ public final class InstructionRunner {
                 // FALLBACK, not MOVE: it becomes a squad RETREAT directive, which the decision ladder obeys first.
                 // With MOVE (round 52) the ladder's SEEK_TARGET pulled the guards back to the enemy and only 10-40 %
                 // reached the refuge.
-                a = new Action(UnitOrders.Kind.FALLBACK, to, yaw(centre, to), null);
+                if (InstructionInterpreter.simArriveHold && !u.arriveHold && enemy != null
+                        && horizontal(to, enemy.centre) <= 24.0D && arrived(members, centre, to)) {
+                    // F436 (sim only, tag retreat:arriveHold): arriving ends the flight. With the enemy still in contact the
+                    // unit plants itself at the point (HOLD, facing the enemy, free fire) and stops "only answering whoever
+                    // hits" (HOLD_BACK), for the rest of the fight. Without the tag this branch never runs.
+                    u.arriveHold = true;
+                    u.arriveAt = to;
+                    u.arriveFace = yaw(to, enemy.centre);
+                    for (Guard g : members) HOLD_BACK.remove(g.getUUID());
+                    net.hfstack.rallyguard.debug.sim.SimExtras.arriveHold();
+                }
+                a = u.arriveHold
+                        ? new Action(UnitOrders.Kind.HOLD, u.arriveAt, u.arriveFace, net.hfstack.rallyguard.combat.FireMode.NORMAL)
+                        : new Action(UnitOrders.Kind.FALLBACK, to, yaw(centre, to), null);
             }
             case RETREAT_FIGHTING -> {
                 // 2026-11-11: fighting withdrawal - hold and fire, fall back a bound still firing, repeat; never stop
@@ -576,6 +595,14 @@ public final class InstructionRunner {
         static Action hold(Vec3 at, float facing, @Nullable net.hfstack.rallyguard.combat.FireMode fire) {
             return new Action(UnitOrders.Kind.HOLD, at, facing, fire);
         }
+    }
+
+    /** F436: the flee has arrived - the live members' centre within 4 blocks of the point, or >= 80 % of them within 8. */
+    private static boolean arrived(List<Guard> members, Vec3 centre, Vec3 to) {
+        if (horizontal(centre, to) <= 4.0D) return true;
+        int near = 0;
+        for (Guard g : members) if (horizontal(g.position(), to) <= 8.0D) near++;
+        return near >= 0.8D * members.size();
     }
 
     /** ADVANCE: the shared anchor gains {@code |offset|} (≥ 4) every cycle until the enemy is within reach. */

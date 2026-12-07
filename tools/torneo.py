@@ -7389,6 +7389,24 @@ def gen_ordespejo455(seeds=30):
     presets = _copies(d, rows, 't455-', 'F435', lambda sid: 't455-ord-espejo', seeds)
     save(d); print(','.join(presets))
 
+def gen_retplantarse456(seeds=30):
+    """F436 (O3): retirada grande, al llegar con el enemigo encima plantarse (retreat:arriveHold, Java solo sim).
+    t456-ret-plantarse (sin mods) = copias de t348-b{8,100}-compacta: huye (tal cual) · planta (+ retreat:arriveHold) ·
+    pelea (sin la retirada: se quitan instruction:*, instructionAt:*, refuge:*, retreat:*; pelean desde el principio).
+    t456b-o3-planta (mods=bestiario) = t348b-casa-compacta tal cual y + retreat:arriveHold. n = 30, seed 52700 pareada."""
+    d = load()
+    rows = tuple((f't456-b{n}-{arm}', f't348-b{n}-compacta', ch) for n in (8, 100)
+                 for arm, ch in (('huye', {}), ('planta', {'tags': ['retreat:arriveHold']}), ('pelea', {})))
+    presets = _copies(d, rows, 't456-', 'F436', lambda sid: 't456-ret-plantarse', seeds)
+    for sc in d['scenarios']:
+        if sc['id'].startswith('t456-') and sc['id'].endswith('-pelea'):
+            sc['tags'] = [t for t in sc['tags'] if not t.startswith(('instruction:', 'instructionAt:', 'refuge:', 'retreat:'))]
+            sc['note'] = sc['note'].replace('(control)', '(sin retirada: pelean desde el principio)')
+    rows = (('t456b-casa-compacta', 't348b-casa-compacta', {}),
+            ('t456b-casa-planta', 't348b-casa-compacta', {'tags': ['retreat:arriveHold']}))
+    presets.update(_copies(d, rows, 't456b-', 'F436', lambda sid: 't456b-o3-planta', seeds))
+    save(d); print(','.join(presets))
+
 def gen_cabseca422(seeds=30):
     """F402 (O4): como gen_cabseca398 pero contra 48 Pax (base t79-p48-cab-escudos: 4 escudos + 4 arcos montados,
     arena 160): lleno (control) · seco (+ ammo:2) · espada (+ ammo:2, sidearm:sword). Preset t422-cab-seca48, n = 30,
@@ -8137,7 +8155,7 @@ if __name__ == '__main__':
                    ('gen-qrgvaj449', gen_qrgvaj449), ('gen-qrarcos450', gen_qrarcos450),
                    ('gen-qrgvaj451', gen_qrgvaj451), ('gen-cabcomp452', gen_cabcomp452),
                    ('gen-dungkl453', gen_dungkl453), ('gen-dungrango454', gen_dungrango454),
-                   ('gen-ordespejo455', gen_ordespejo455)):
+                   ('gen-ordespejo455', gen_ordespejo455), ('gen-retplantarse456', gen_retplantarse456)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':

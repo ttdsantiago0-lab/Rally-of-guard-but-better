@@ -116,6 +116,9 @@ public final class InstructionInterpreter {
     /** F54, simulation only (tag {@code retreat:compact}): the flee arrives as a TESTUDO block (8 = 4 x 2, 1 block apart)
      *  instead of a 17.5-block COLUMN, so it fits in a house. */
     public static boolean simFleeCompact;
+    /** F436, simulation only (tag {@code retreat:arriveHold}): a RETREAT_TO_POINT unit that arrives with the enemy within
+     *  24 blocks of the point plants itself there (HOLD, free fire) instead of keeping the no-fight FALLBACK. */
+    public static boolean simArriveHold;
 
     /** Before 2026-11-11: shields and riders stopped fighting while they withdrew (round 39: worse than fighting). */
     static Map<GroupProfile.Family, Behavior> oldRetreat() {

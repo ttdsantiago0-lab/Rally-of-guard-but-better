@@ -55,6 +55,13 @@ public final class SimExtras {
         EXTRA.merge(key, 1.0D, Double::sum);
     }
 
+    /** F436 (sim only, tag retreat:arriveHold): a flee unit planted itself at the point - {@code act:arriveHold} + 1 and
+     *  {@code arriveHoldAt} = the fight second of the first one. */
+    public static void arriveHold() {
+        EXTRA.merge("act:arriveHold", 1.0D, Double::sum);
+        EXTRA.putIfAbsent("arriveHoldAt", (double) samples);
+    }
+
     /** A value already put this run, or -1. */
     public static double get(String key) {
         Double v = EXTRA.get(key);
@@ -169,6 +176,8 @@ public final class SimExtras {
         RELAY_MOUNTED.clear(); // F15
         RELAYS.clear();
         IN_REFUGE.clear();
+        LEFT_EVER.clear(); // F436
+        LEFT_OUT.clear();
         orderGiven = false;
         HOLD_AT.clear(); // F173
         HOLD_RANGED.clear(); // F174
@@ -1373,6 +1382,9 @@ public final class SimExtras {
     public static final List<net.minecraft.world.entity.Entity> RELAYS = new java.util.ArrayList<>();
     private static final java.util.Set<UUID> RELAY_MOUNTED = new java.util.HashSet<>();
     private static final java.util.Set<UUID> IN_REFUGE = new java.util.HashSet<>();
+    /** F436: guards that ever left the refuge ({@code refugeLeftUnique}), and those out since a leave not yet past 12. */
+    private static final java.util.Set<UUID> LEFT_EVER = new java.util.HashSet<>();
+    private static final java.util.Set<UUID> LEFT_OUT = new java.util.HashSet<>();
     private static boolean orderGiven;
     /** F173 (sim only, telemetry): where each blue guard stood when the general instruction was given. */
     private static final Map<UUID, Vec3> HOLD_AT = new java.util.HashMap<>();
@@ -1956,11 +1968,17 @@ public final class SimExtras {
     private static void refugeLeaves(List<LivingEntity> blue, Vec3 rp) {
         for (LivingEntity b : blue) {
             if (!b.isAlive()) continue;
-            boolean in = b.position().multiply(1, 0, 1).distanceTo(rp.multiply(1, 0, 1)) <= 8.0D;
+            double dist = b.position().multiply(1, 0, 1).distanceTo(rp.multiply(1, 0, 1));
+            boolean in = dist <= 8.0D;
+            if (in) LEFT_OUT.remove(b.getUUID()); // F436: back in before going past 12
+            else if (dist > 12.0D && LEFT_OUT.remove(b.getUUID())) EXTRA.merge("refugeLeftFar", 1.0D, Double::sum);
             if (in) {
                 IN_REFUGE.add(b.getUUID());
             } else if (IN_REFUGE.remove(b.getUUID())) {
                 EXTRA.merge("refugeLeft", 1.0D, Double::sum);
+                if (LEFT_EVER.add(b.getUUID())) EXTRA.merge("refugeLeftUnique", 1.0D, Double::sum); // F436
+                if (dist > 12.0D) EXTRA.merge("refugeLeftFar", 1.0D, Double::sum); // F436: already far on the leave sample
+                else LEFT_OUT.add(b.getUUID());
                 LivingEntity t = b instanceof net.minecraft.world.entity.Mob m ? m.getTarget() : null;
                 String cause = t != null && t.isAlive()
                         ? "target:" + net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(t.getType()).getPath()
@@ -1996,6 +2014,10 @@ public final class SimExtras {
         EXTRA.put("outOfContact", Math.round(100.0D * free / start) / 100.0D);
         EXTRA.put("refugeSeconds", REFUGE_TIME.isEmpty() ? -1 : Math.round(t / REFUGE_TIME.size() * 10) / 10.0D);
         EXTRA.put("reachedRefuge", (double) REFUGE_TIME.size() / start);
+        EXTRA.putIfAbsent("refugeLeft", 0.0D); // F436: always written with a refuge, so 0 is visible
+        EXTRA.putIfAbsent("refugeLeftUnique", 0.0D);
+        EXTRA.putIfAbsent("refugeLeftFar", 0.0D);
+        if (net.hfstack.rallyguard.command.InstructionInterpreter.simArriveHold) EXTRA.putIfAbsent("act:arriveHold", 0.0D);
         if (!RELAYS.isEmpty()) { // F15: always written with relays, so 0 is visible
             EXTRA.putIfAbsent("relayMounted", 0.0D);
             EXTRA.putIfAbsent("refugeLeft", 0.0D);
