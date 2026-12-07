@@ -1945,3 +1945,10 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   +3,4 EE) y terminan unos 14 s antes (−6,7 EE). Los vivos no cambian (≈ 3 de 8 con cualquier mezcla 4+4 a 6+2): con
   6 escudos sobrevive uno de ellos y dos arqueros; con 4 escudos, casi solo los arqueros.
 - 5 + 3 cae en medio sin destacar: no hay un pico entre 4 + 4 y 6 + 2. Todo escudos (8 + 0, F445) sigue siendo peor.
+
+## Ronda 471 (F451): 6 escudos + 2 arcos montados contra 176 y 208 Pax (2026-12-07; `tools/torneo-data/t471/`; solo sim)
+
+- **8 jinetes 6 + 2 dejan de ganar siempre por encima de 144 Pax**: 100 % a 144 (F447), 79 % a 176, 52 % a 208
+  (n = 29 decisivas por fila). El techo en victorias sigue en 144 con cualquier composición probada.
+- A 176, cuando gana, 6 + 2 termina antes que 4 + 4 y deja muchos menos Pax en pie; la diferencia en victorias no es
+  significativa (control con 26 % de atascos, no mide).
