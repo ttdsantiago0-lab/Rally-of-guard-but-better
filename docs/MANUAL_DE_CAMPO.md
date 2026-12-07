@@ -1914,3 +1914,8 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   más de 4 y 17 puntos más de vida. **Firme.**
 - Contra 16 casi no vuelve ningún escudo en ningún brazo (0,9 frente a 0,5): la capa de grupo ya no los salva, pero
   termina la pelea 27 s antes y sin atascos. La ganancia en supervivencia toca techo hacia 14–16.
+
+## Ronda 463 (F443): el mixto a 8, segunda semilla (2026-12-07; `tools/torneo-data/t463/`; solo sim)
+
+- Se repite con otra semilla: 8 con Rally completo ganan a 8 individuales el 80–90 % (+16 pp de vida, igual que la
+  ronda 461) y pierden siempre contra 10. Con las dos semillas (n = 60): empate en ~8,7, **≈ 1,09×. Confirmado.**
