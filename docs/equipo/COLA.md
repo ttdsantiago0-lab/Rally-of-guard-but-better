@@ -68,7 +68,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F385]] | O9 | lanzada | 2026-12-05 | ¿Cuesta tick `quickRetarget` por defecto en el tope de 400? |
 | [[F450]] | O10 | pendiente | 2026-12-07 | Fuera de vista v3d: la aldea con su propia ordenada al origen |
-| [[F451]] | O4 | pendiente | 2026-12-07 | Caballería: ¿dónde se rompe 6 + 2, a 176 o a 208 Pax? |
+| [[F451]] | O4 | lanzada | 2026-12-07 | Caballería: ¿dónde se rompe 6 + 2, a 176 o a 208 Pax? |
 
 ## Cerradas recientes (20 de 421; todas en las notas de objetivo)
 
