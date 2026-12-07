@@ -9567,6 +9567,14 @@
    ],
    "seeds": 30,
    "minutes": 3
+  },
+  "t473-cab-techo160": {
+   "scenarios": [
+    "t473-e6a2-160",
+    "t473-e6a2-176"
+   ],
+   "seeds": 30,
+   "minutes": 3
   }
  },
  "checks": [
@@ -150201,6 +150209,80 @@
    "red": {
     "kind": "pillager",
     "count": 208,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t473-e6a2-160",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:pillager",
+    "comp:cab",
+    "food:pack",
+    "off:morale",
+    "lab:C",
+    "family:fuego",
+    "rider:kite",
+    "redHand:scguns:pax",
+    "measuredist",
+    "arena:160",
+    "unit:4"
+   ],
+   "note": "F454: copia de t79-p48-cab-escudos, red = 160, role = mix:shield@m=6,archer@m=2",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield@m=6,archer@m=2",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 160,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t473-e6a2-176",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:pillager",
+    "comp:cab",
+    "food:pack",
+    "off:morale",
+    "lab:C",
+    "family:fuego",
+    "rider:kite",
+    "redHand:scguns:pax",
+    "measuredist",
+    "arena:160",
+    "unit:4"
+   ],
+   "note": "F454: copia de t79-p48-cab-escudos, red = 176, role = mix:shield@m=6,archer@m=2",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield@m=6,archer@m=2",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 176,
     "role": "native",
     "rank": 0,
     "formation": "LINE",
