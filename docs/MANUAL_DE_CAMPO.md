@@ -1900,3 +1900,10 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   El retraso es fijo, no crece con el ejército: viene de cómo arranca la orden, no de cuántos la reciben.
 - En espejos pequeños (16 y 64) ninguna de las tres instrucciones dadas a los 10 s mejora no dar orden; retirarse
   pierde casi siempre.
+
+## Ronda 461 (F441): el mixto a 8 con despliegue fijo (2026-12-07; `tools/torneo-data/t461/`; solo sim)
+
+- Con ajedrezado en los dos bandos, 8 guardias con Rally completo (4 arcos, 4 espadas) ganan a 8 que solo tienen la
+  parte individual el 80 % de las veces (+16 pp de vida), pero ya pierden siempre contra 10. Empatan con ~8,7
+  (**≈ 1,09×**, una semilla; entre 8 y 10 seguro).
+- La capa de grupo paga desde 8 guardias, poco: la serie mixta queda ≈ 1,09× a 8, 1,10× a 16, 1,12× a 32, 1,18× a 64.
