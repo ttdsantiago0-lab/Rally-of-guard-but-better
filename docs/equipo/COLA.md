@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (43)
+## Vivas (42)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -69,14 +69,12 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F385]] | O9 | lanzada | 2026-12-05 | ¿Cuesta tick `quickRetarget` por defecto en el tope de 400? |
 | [[F453]] |  | lanzada | 2026-12-07 | Regresión: ¿la fila roja de escolta de F452 es ruido? (reg-escolta con otra semilla) |
 | [[F466]] | O9 | lanzada | 2026-12-10 | Escala: ¿un freno de IA más fuerte (`lod:ai:3:0`, `lod:ai:4:0`) lleva el espejo a 600? |
-| [[F469]] | O7 | lanzada | 2026-12-10 | Órdenes rápidas: ¿acortar la espera (no quitarla) baja el pico de flanquear? |
 | [[F471]] | O4 | lanzada | 2026-12-10 | Caballería: ¿paga la capa de grupo montada? (ablación a 112 Pax) |
 
-## Cerradas recientes (20 de 440; todas en las notas de objetivo)
+## Cerradas recientes (20 de 441; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F449]] | O3 | (en [[Turnos 2026-12-07]]) Veredictos nuevos. |
 | [[F450]] | O10 | NO |
 | [[F451]] | O4 | TECHO EN 144 |
 | [[F452]] |  | ROJA (1 fila, casi seguro ruido) |
@@ -94,6 +92,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F465]] | O7 | ES FIRE |
 | [[F467]] | O7 | CALIBRA EN r40 |
 | [[F468]] | O7 | EL RÍO PAGA |
+| [[F469]] | O7 | SOLO EN AVANZAR |
 | [[F470]] | O7 | CONFIRMA |
 | [[F472]] | O7 | (en [[Turnos 2026-12-10]]) [[F472]] (ejecutor run 48479424667; el primero, 48479329384, arrancó antes del push y lo cancelé) terreno: el vado confirmado, ahora con la medida que… |
 
