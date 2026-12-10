@@ -2009,6 +2009,8 @@ def _copies(d, rows, prefix, ficha, preset_of, seeds):
     for sid, base, ch in rows:
         sc = json.loads(json.dumps(by[base]))
         sc['id'] = sid
+        if 'dropTags' in ch:  # F458: prefijos de etiqueta que se quitan de la base antes de añadir las nuevas
+            sc['tags'] = [t for t in sc['tags'] if not t.startswith(tuple(ch['dropTags']))]
         sc['tags'] += list(ch.get('tags', ()))
         if 'role' in ch:
             sc['blue']['role'] = ch['role']
@@ -2022,6 +2024,8 @@ def _copies(d, rows, prefix, ficha, preset_of, seeds):
             sc['minutes'] = ch['minutes']
         if 'distance' in ch:  # F177
             sc['distance'] = ch['distance']
+        if 'terrain' in ch:  # F458: SimArena#terrain (river, lava, mountain, forest...)
+            sc['terrain'] = ch['terrain']
         sc['note'] = f'{ficha}: copia de {base}' + ''.join(f', {k} = {v}' for k, v in ch.items()) if ch \
             else f'{ficha}: copia de {base} (control)'
         new.append(sc)
@@ -8281,6 +8285,59 @@ def gen_cabcomp473(seeds=30):
     presets = _copies(d, rows, 't473-', 'F454', lambda sid: 't473-cab-techo160', seeds)
     save(d); print(','.join(presets))
 
+def gen_vado474(seeds=30):
+    """F458 (O7): laboratorio de terreno, río delante de arqueros que mantienen la línea. Base t146-altura-vind-flat-hold
+    (8 de Rally rango 1 contra 16 vindicadores nativos, distancia 30, off:morale, nostuck, MANTENER_LINEA) con blue.role
+    archer (8 arcos, el kit a pie de las filas de O1, sin sidearm), instructionAt:0 (lo más temprano: la orden se da antes
+    de start), minutes 4: rio-mantiene (terrain river: agua de 5 de ancho y 1 de hondo en el centro, a 13 del azul) ·
+    llano-mantiene (flat) · rio-libre (river, sin instruction:*). Preset t474-vado, n = 30, sin mods, seed 57100."""
+    d = load()
+    base = 't146-altura-vind-flat-hold'
+    drop = ('instruction:', 'instructionAt:', 'family:')
+    hold = ['instruction:MANTENER_LINEA', 'instructionAt:0', 'family:terreno']
+    rows = (('t474-rio-mantiene', base, {'terrain': 'river', 'role': 'archer', 'dropTags': drop, 'tags': hold, 'minutes': 4}),
+            ('t474-llano-mantiene', base, {'terrain': 'flat', 'role': 'archer', 'dropTags': drop, 'tags': hold, 'minutes': 4}),
+            ('t474-rio-libre', base, {'terrain': 'river', 'role': 'archer', 'dropTags': drop, 'tags': ['family:terreno'],
+                                      'minutes': 4}))
+    presets = _copies(d, rows, 't474-', 'F458', lambda sid: 't474-vado', seeds)
+    save(d); print(','.join(presets))
+
+def gen_puente475(seeds=30):
+    """F459 (O7): Termópilas. Base t146-altura-vind-flat-hold (8 de Rally s4a4 = mix:shield=4,archer=4, rango 1,
+    off:morale, nostuck) contra 32 vindicadores nativos, distancia 10: SimRunner pone al azul a cz + 5 y el canal de lava
+    (SimArena#terrain lava: bordes en cz +- 2, lava en cz -1..+1, puente de piedra de 5 en x = cx +- 2) queda con el borde a
+    3 bloques y la lava a 4 de la línea azul. instructionAt:0, minutes 4. puente-mantiene (lava, MANTENER_LINEA) ·
+    llano-mantiene (flat, misma distancia) · puente-avanza (lava, AVANZAR). Preset t475-termopilas, n = 30, sin mods,
+    seed 57200."""
+    d = load()
+    base = 't146-altura-vind-flat-hold'
+    drop = ('instruction:', 'instructionAt:', 'family:')
+    ch = {'role': 'mix:shield=4,archer=4', 'red': 32, 'distance': 10, 'minutes': 4, 'dropTags': drop}
+    rows = tuple((f't475-{k}', base, dict(ch, terrain=t, tags=[f'instruction:{i}', 'instructionAt:0', 'family:terreno']))
+                 for k, t, i in (('puente-mantiene', 'lava', 'MANTENER_LINEA'), ('llano-mantiene', 'flat', 'MANTENER_LINEA'),
+                                 ('puente-avanza', 'lava', 'AVANZAR')))
+    presets = _copies(d, rows, 't475-', 'F459', lambda sid: 't475-termopilas', seeds)
+    save(d); print(','.join(presets))
+
+def gen_terrenoaj476(seeds=30):
+    """F460 (O7): copia de gen_escaleraaj463 (bases t373-c32-s36 / t373-s36-c32) solo con M = 8: completo aj(8) contra
+    individual aj(8), las dos orientaciones, en tres terrenos: flat (control, repite F443), mountain (cresta de 5 que
+    corta la vista), forest (árboles con Random(job.seed()): mismo bosque en cada pareja de semilla). 6 filas, preset
+    t476-terreno-aj, n = 30, minutes 3, sin mods, seed 57300 pareada. Sin Java."""
+    d = load()
+    cs, sc = 't373-c32-s36', 't373-s36-c32'
+    aj8 = _ajw_seq(8)
+    if not _ajw_check(8, aj8):
+        raise SystemExit('F460: aj(8) no pasa la comprobación; no se guarda nada')
+    rows = []
+    for t in ('flat', 'mountain', 'forest'):
+        rows.append((f't476-{t}-c8-s8', cs, {'terrain': t, 'blue': 8, 'red': 8, 'redSpec': {'role': _mix(aj8)},
+                                              'role': _mix(aj8), 'minutes': 3}))
+        rows.append((f't476-{t}-s8-c8', sc, {'terrain': t, 'blue': 8, 'red': 8, 'role': _mix(aj8),
+                                              'redSpec': {'role': _mix(aj8)}, 'minutes': 3}))
+    presets = _copies(d, tuple(rows), 't476-', 'F460', lambda sid: 't476-terreno-aj', seeds)
+    save(d); print(','.join(presets))
+
 def gen_qrgvaj466(seeds=30):
     """F446 (O7): 2.ª semilla de F444; copia exacta de gen_qrgvaj464 con GV M = 8/10/12/14 (sin la fila 16):
     t466-r8-gv{M} / t466-gv{M}-r8. 8 filas, preset t466-qr-gv8aj2, n = 30, minutes 3, sin mods, seed 54500
@@ -8387,7 +8444,8 @@ if __name__ == '__main__':
                    ('gen-escaleraaj463', gen_escaleraaj463), ('gen-qrgvaj464', gen_qrgvaj464),
                    ('gen-cabcomp465', gen_cabcomp465), ('gen-qrgvaj466', gen_qrgvaj466),
                    ('gen-cabcomp467', gen_cabcomp467), ('gen-cabcomp471', gen_cabcomp471),
-                   ('gen-cabcomp473', gen_cabcomp473)):
+                   ('gen-cabcomp473', gen_cabcomp473), ('gen-vado474', gen_vado474),
+                   ('gen-puente475', gen_puente475), ('gen-terrenoaj476', gen_terrenoaj476)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':

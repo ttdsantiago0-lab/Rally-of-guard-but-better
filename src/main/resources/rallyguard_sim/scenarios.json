@@ -9589,6 +9589,36 @@
    ],
    "seeds": 30,
    "minutes": 4
+  },
+  "t474-vado": {
+   "scenarios": [
+    "t474-rio-mantiene",
+    "t474-llano-mantiene",
+    "t474-rio-libre"
+   ],
+   "seeds": 30,
+   "minutes": 4
+  },
+  "t475-termopilas": {
+   "scenarios": [
+    "t475-puente-mantiene",
+    "t475-llano-mantiene",
+    "t475-puente-avanza"
+   ],
+   "seeds": 30,
+   "minutes": 4
+  },
+  "t476-terreno-aj": {
+   "scenarios": [
+    "t476-flat-c8-s8",
+    "t476-flat-s8-c8",
+    "t476-mountain-c8-s8",
+    "t476-mountain-s8-c8",
+    "t476-forest-c8-s8",
+    "t476-forest-s8-c8"
+   ],
+   "seeds": 30,
+   "minutes": 3
   }
  },
  "checks": [
@@ -150531,6 +150561,388 @@
    },
    "minutes": 4,
    "note": "F457: copia de t353-rr100, tags = ['instruction:FLANQUEAR', 'instructionAt:10', 'ordResp', 'nostuck', 'refuge:24', 'ord:now', 'ord:nodelay', 'ord:keep']"
+  },
+  {
+   "id": "t474-rio-mantiene",
+   "terrain": "river",
+   "distance": 30,
+   "position": "front",
+   "minutes": 4,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "nostuck",
+    "instruction:MANTENER_LINEA",
+    "instructionAt:0",
+    "family:terreno"
+   ],
+   "note": "F458: copia de t146-altura-vind-flat-hold, terrain = river, role = archer, dropTags = ('instruction:', 'instructionAt:', 'family:'), tags = ['instruction:MANTENER_LINEA', 'instructionAt:0', 'family:terreno'], minutes = 4",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 16,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t474-llano-mantiene",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 4,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "nostuck",
+    "instruction:MANTENER_LINEA",
+    "instructionAt:0",
+    "family:terreno"
+   ],
+   "note": "F458: copia de t146-altura-vind-flat-hold, terrain = flat, role = archer, dropTags = ('instruction:', 'instructionAt:', 'family:'), tags = ['instruction:MANTENER_LINEA', 'instructionAt:0', 'family:terreno'], minutes = 4",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 16,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t474-rio-libre",
+   "terrain": "river",
+   "distance": 30,
+   "position": "front",
+   "minutes": 4,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "nostuck",
+    "family:terreno"
+   ],
+   "note": "F458: copia de t146-altura-vind-flat-hold, terrain = river, role = archer, dropTags = ('instruction:', 'instructionAt:', 'family:'), tags = ['family:terreno'], minutes = 4",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 16,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t475-puente-mantiene",
+   "terrain": "lava",
+   "distance": 10,
+   "position": "front",
+   "minutes": 4,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "nostuck",
+    "instruction:MANTENER_LINEA",
+    "instructionAt:0",
+    "family:terreno"
+   ],
+   "note": "F459: copia de t146-altura-vind-flat-hold, role = mix:shield=4,archer=4, red = 32, distance = 10, minutes = 4, dropTags = ('instruction:', 'instructionAt:', 'family:'), terrain = lava, tags = ['instruction:MANTENER_LINEA', 'instructionAt:0', 'family:terreno']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 32,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t475-llano-mantiene",
+   "terrain": "flat",
+   "distance": 10,
+   "position": "front",
+   "minutes": 4,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "nostuck",
+    "instruction:MANTENER_LINEA",
+    "instructionAt:0",
+    "family:terreno"
+   ],
+   "note": "F459: copia de t146-altura-vind-flat-hold, role = mix:shield=4,archer=4, red = 32, distance = 10, minutes = 4, dropTags = ('instruction:', 'instructionAt:', 'family:'), terrain = flat, tags = ['instruction:MANTENER_LINEA', 'instructionAt:0', 'family:terreno']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 32,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t475-puente-avanza",
+   "terrain": "lava",
+   "distance": 10,
+   "position": "front",
+   "minutes": 4,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "nostuck",
+    "instruction:AVANZAR",
+    "instructionAt:0",
+    "family:terreno"
+   ],
+   "note": "F459: copia de t146-altura-vind-flat-hold, role = mix:shield=4,archer=4, red = 32, distance = 10, minutes = 4, dropTags = ('instruction:', 'instructionAt:', 'family:'), terrain = lava, tags = ['instruction:AVANZAR', 'instructionAt:0', 'family:terreno']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 32,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t476-flat-c8-s8",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1",
+    "rank": 1
+   },
+   "red": {
+    "count": 8,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1"
+   },
+   "minutes": 3,
+   "note": "F460: copia de t373-c32-s36, terrain = flat, blue = 8, red = 8, redSpec = {'role': 'mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1'}, role = mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1, minutes = 3"
+  },
+  {
+   "id": "t476-flat-s8-c8",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1",
+    "rank": 1
+   },
+   "red": {
+    "count": 8,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1"
+   },
+   "minutes": 3,
+   "note": "F460: copia de t373-s36-c32, terrain = flat, blue = 8, red = 8, role = mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1, redSpec = {'role': 'mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1'}, minutes = 3"
+  },
+  {
+   "id": "t476-mountain-c8-s8",
+   "terrain": "mountain",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1",
+    "rank": 1
+   },
+   "red": {
+    "count": 8,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1"
+   },
+   "minutes": 3,
+   "note": "F460: copia de t373-c32-s36, terrain = mountain, blue = 8, red = 8, redSpec = {'role': 'mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1'}, role = mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1, minutes = 3"
+  },
+  {
+   "id": "t476-mountain-s8-c8",
+   "terrain": "mountain",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1",
+    "rank": 1
+   },
+   "red": {
+    "count": 8,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1"
+   },
+   "minutes": 3,
+   "note": "F460: copia de t373-s36-c32, terrain = mountain, blue = 8, red = 8, role = mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1, redSpec = {'role': 'mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1'}, minutes = 3"
+  },
+  {
+   "id": "t476-forest-c8-s8",
+   "terrain": "forest",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1",
+    "rank": 1
+   },
+   "red": {
+    "count": 8,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1"
+   },
+   "minutes": 3,
+   "note": "F460: copia de t373-c32-s36, terrain = forest, blue = 8, red = 8, redSpec = {'role': 'mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1'}, role = mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1, minutes = 3"
+  },
+  {
+   "id": "t476-forest-s8-c8",
+   "terrain": "forest",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1",
+    "rank": 1
+   },
+   "red": {
+    "count": 8,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1"
+   },
+   "minutes": 3,
+   "note": "F460: copia de t373-s36-c32, terrain = forest, blue = 8, red = 8, role = mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1, redSpec = {'role': 'mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1'}, minutes = 3"
   }
  ]
 }
