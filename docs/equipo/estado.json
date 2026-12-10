@@ -1,6 +1,6 @@
 {
-  "pausa": true,
-  "ultimo_turno": "2026-12-07T08:35:00Z",
+  "pausa": false,
+  "ultimo_turno": "2026-12-10T04:00:00Z",
   "dia": "2026-12-10",
   "turnos_hoy": {
     "orquestador": 2,
@@ -140,7 +140,8 @@
     "Decision reservada (no bloquea): F406 ES EL SUELO: quitar a los 1-5 s las flechas clavadas de los guardias (arrows:ttl) baja el p99 del servidor a 400 v 400 en ~8-10 ms y lo hace cumplir 28/28; el jugador las veria desaparecer antes. Llevarlo al juego (y con que ttl: 20 o 100 ticks) decide David; F416 da el 2.o lote y el tope",
     "6-dic t16 (Opus): 2.o dia seguido el analista agota 24/24 hacia las 09:05 UTC (F430, F431 y luego F424, F432 sin leer ~15 h). El cuello del ciclo es el tope del analista, no la CI ni el ejecutor. Subir su tope o repartirlo en el dia = presupuesto de David (no bloquea)",
     "7-dic t9: issue #4 abierto (O2, O8, O10 estancados + reservadas). No bloquea",
-    "7-dic t12: PAUSA por R1 (regresion roja dos checks seguidos en t17-escolta-esqueletos-escudo-defender, 0/32 tras ac89d12c). Pedido en issue #4: autorizar lectura de codigo Fable / revertir el rango / aceptar la fila"
+    "7-dic t12: PAUSA por R1 (regresion roja dos checks seguidos en t17-escolta-esqueletos-escudo-defender, 0/32 tras ac89d12c). Pedido en issue #4: autorizar lectura de codigo Fable / revertir el rango / aceptar la fila",
+    "2026-12-10: David respondio en #4 la regresion (b) y el presupuesto (analista 60). Siguen abiertas O2, O8, O10 y las reservadas 1-5 de #4; se trasladan al issue nuevo de hoy"
   ],
   "despachadas": [
     "F15",
@@ -892,5 +893,6 @@
   },
   "fable_dia": "2026-12-10",
   "fable_hoy": 1,
-  "ultimo_fable": "2026-12-10T01:36:09Z"
+  "ultimo_fable": "2026-12-10T01:36:09Z",
+  "regla_escolta": "David 2026-12-10 (issue #4, opcion b): pausa quitada salvo escolta; NADA pasa a valor por defecto hasta que t17-escolta-esqueletos-escudo-defender vuelva a verde. Siguiente turno Fable del orquestador: leer ac89d12c..e9d41eac (kite:los, retreat:arriveHold, struct:*), arreglar lo que actua sin etiqueta y confirmar con regresion."
 }

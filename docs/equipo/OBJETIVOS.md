@@ -31,8 +31,10 @@ Cada objetivo se mide con n ≥ 30 por brazo, semillas pareadas, y su cifra es l
 |---|---|---|
 | orquestador | 16 | Fable (variable `MODELO_ORQUESTADOR`) |
 | ejecutor | 20 | Sonnet u Opus (variable `MODELO_EJECUTOR`) |
-| analista | 24 | Sonnet (variable `MODELO_ANALISTA`) |
+| analista | 60 | Sonnet (variable `MODELO_ANALISTA`) |
 | simulaciones | 3000 corridas | GitHub (gratis, repo público) |
+
+2026-12-10 (David, issue #4 punto 6: "aprobado, analista 60 turnos diarios"): analista 24 → 60.
 
 Fable comparte el tope semanal del plan y lo gasta más rápido: el orquestador decide en un turno corto y nunca espera.
 2026-11-17 (David: "ahora tenemos el plan Max, hay libertad de más turnos de Fable y tokens"): presupuesto 16 / 20 / 24
