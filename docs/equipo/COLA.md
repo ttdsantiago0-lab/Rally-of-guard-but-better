@@ -68,9 +68,9 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F385]] | O9 | lanzada | 2026-12-05 | ¿Cuesta tick `quickRetarget` por defecto en el tope de 400? |
 | [[F453]] |  | lanzada | 2026-12-07 | Regresión: ¿la fila roja de escolta de F452 es ruido? (reg-escolta con otra semilla) |
-| [[F465]] | O7 | pendiente | 2026-12-10 | Coordinación en monte por piezas: ¿qué pieza del grupo pierde la cresta? |
-| [[F466]] | O9 | pendiente | 2026-12-10 | Escala: ¿un freno de IA más fuerte (`lod:ai:3:0`, `lod:ai:4:0`) lleva el espejo a 600? |
-| [[F467]] | O7 | pendiente | 2026-12-10 | Vado, calibración: ¿cuántos vindicadores hacen falta para tocar a 8 s4a4 en llano? |
+| [[F465]] | O7 | lanzada | 2026-12-10 | Coordinación en monte por piezas: ¿qué pieza del grupo pierde la cresta? |
+| [[F466]] | O9 | lanzada | 2026-12-10 | Escala: ¿un freno de IA más fuerte (`lod:ai:3:0`, `lod:ai:4:0`) lleva el espejo a 600? |
+| [[F467]] | O7 | lanzada | 2026-12-10 | Vado, calibración: ¿cuántos vindicadores hacen falta para tocar a 8 s4a4 en llano? |
 
 ## Cerradas recientes (20 de 435; todas en las notas de objetivo)
 
