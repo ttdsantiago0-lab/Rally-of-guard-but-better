@@ -1964,3 +1964,9 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
 - **8 jinetes 6 + 2 ganan ≥ 80 % hasta 176 Pax** (2 semillas): 93 % a 160, 83 % a 176 (n = 59; 77 % si los atascos
   cuentan como derrota, así que 176 es el borde). Corrige la ronda 471: el techo en victorias de 6 + 2 es 176, no 144.
 - Curva completa: 100 % (144) → 93 % (160) → 83 % (176) → 52 % (208). En vivos quedan 2,6 de 8 a 160 y 1,9 a 176.
+
+## Ronda 476 (F460): el mixto a 8 en monte y bosque (2026-12-10; `tools/torneo-data/t476/`; solo sim)
+
+- 8 con Rally completo siguen ganando a 8 individuales fuera del llano: bosque +12,6 pp de vida (igual que llano,
+  +14,2), monte +8,2 pp (menos ventaja: la cresta corta la vista, las peleas duran 19 s en vez de 12 y la puntería de
+  los dos bandos cae al 62 %). **La coordinación aguanta en terreno roto; en monte paga menos.**
