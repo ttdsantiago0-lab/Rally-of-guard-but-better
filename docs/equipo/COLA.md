@@ -68,9 +68,9 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F385]] | O9 | lanzada | 2026-12-05 | ¿Cuesta tick `quickRetarget` por defecto en el tope de 400? |
 | [[F453]] |  | lanzada | 2026-12-07 | Regresión: ¿la fila roja de escolta de F452 es ruido? (reg-escolta con otra semilla) |
-| [[F458]] | O7 | pendiente | 2026-12-10 | Laboratorio nuevo de terreno: ¿un río delante paga a los arqueros que mantienen la línea? |
-| [[F459]] | O7 | pendiente | 2026-12-10 | Literatura: Termópilas, ¿8 escudos en la cabeza de un puente aguantan a 32? |
-| [[F460]] | O7 | pendiente | 2026-12-10 | Guardias contra guardias en terreno roto: ¿la coordinación de Rally a 8 sigue pagando sin línea de vista? |
+| [[F458]] | O7 | lanzada | 2026-12-10 | Laboratorio nuevo de terreno: ¿un río delante paga a los arqueros que mantienen la línea? |
+| [[F459]] | O7 | lanzada | 2026-12-10 | Literatura: Termópilas, ¿8 escudos en la cabeza de un puente aguantan a 32? |
+| [[F460]] | O7 | lanzada | 2026-12-10 | Guardias contra guardias en terreno roto: ¿la coordinación de Rally a 8 sigue pagando sin línea de vista? |
 
 ## Cerradas recientes (20 de 428; todas en las notas de objetivo)
 
