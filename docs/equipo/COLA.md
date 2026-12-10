@@ -68,10 +68,10 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F385]] | O9 | lanzada | 2026-12-05 | ¿Cuesta tick `quickRetarget` por defecto en el tope de 400? |
 | [[F453]] |  | lanzada | 2026-12-07 | Regresión: ¿la fila roja de escolta de F452 es ruido? (reg-escolta con otra semilla) |
-| [[F461]] | O7 | pendiente | 2026-12-10 | Terreno 2: ¿el río paga cuando el rojo llega a tocar? (40 vindicadores) |
-| [[F462]] | O7 | pendiente | 2026-12-10 | Termópilas 2: el puente con el azul a 6 bloques de la lava |
-| [[F463]] | O7 | pendiente | 2026-12-10 | Órdenes rápidas: ¿cuál de las dos esperas da la velocidad y cuál el pico de tick? |
-| [[F464]] | O7 | pendiente | 2026-12-10 | Guardias contra guardias en monte, 2.ª semilla: ¿la cresta corta la coordinación? |
+| [[F461]] | O7 | lanzada | 2026-12-10 | Terreno 2: ¿el río paga cuando el rojo llega a tocar? (40 vindicadores) |
+| [[F462]] | O7 | lanzada | 2026-12-10 | Termópilas 2: el puente con el azul a 6 bloques de la lava |
+| [[F463]] | O7 | lanzada | 2026-12-10 | Órdenes rápidas: ¿cuál de las dos esperas da la velocidad y cuál el pico de tick? |
+| [[F464]] | O7 | lanzada | 2026-12-10 | Guardias contra guardias en monte, 2.ª semilla: ¿la cresta corta la coordinación? |
 
 ## Cerradas recientes (20 de 431; todas en las notas de objetivo)
 
