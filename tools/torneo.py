@@ -8514,6 +8514,31 @@ def gen_ordtope485(seeds=30):
     presets = _copies(d, rows, 't485-', 'F469', lambda sid: 't485-ord-tope', seeds)
     save(d); print(','.join(presets))
 
+def gen_vado486(seeds=30):
+    """F470 (O7): terreno 4, 2.ª semilla de F468. Copia exacta de gen_vado484 con solo dos filas (sin rio-libre):
+    t486-rio-mantiene, t486-llano-mantiene. Preset t486-vado-s4a4-2, 4 min, n = 30, sin mods, seed 59200 pareada.
+    Sin Java."""
+    d = load()
+    base = 't146-altura-vind-flat-hold'
+    drop = ('instruction:', 'instructionAt:', 'family:')
+    hold = ['instruction:MANTENER_LINEA', 'instructionAt:0', 'family:terreno']
+    kit = 'mix:shield=4,archer=4'
+    rows = (('t486-rio-mantiene', base, {'terrain': 'river', 'role': kit, 'red': 40, 'dropTags': drop, 'tags': hold, 'minutes': 4}),
+            ('t486-llano-mantiene', base, {'terrain': 'flat', 'role': kit, 'red': 40, 'dropTags': drop, 'tags': hold, 'minutes': 4}))
+    presets = _copies(d, rows, 't486-', 'F470', lambda sid: 't486-vado-s4a4-2', seeds)
+    save(d); print(','.join(presets))
+
+def gen_cabgrupo487(seeds=30):
+    """F471 (O4): ablación de la capa de grupo montada. Copia de la fila t329-p112-cab de gen_cabdura329
+    (t79-p48-cab-escudos, red 112) con tres brazos que solo añaden etiqueta al azul: t487-full (nada), t487-indiv
+    (off:group), t487-nofire (off:group:fire). Preset t487-cab-grupo, n = 30, mods=bestiario, seed 59400 pareada.
+    Sin Java."""
+    d = load()
+    rows = tuple((f't487-{arm}', 't79-p48-cab-escudos', dict({'red': 112}, **({'tags': [t]} if t else {})))
+                 for arm, t in (('full', None), ('indiv', 'off:group'), ('nofire', 'off:group:fire')))
+    presets = _copies(d, rows, 't487-', 'F471', lambda sid: 't487-cab-grupo', seeds)
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -8598,7 +8623,8 @@ if __name__ == '__main__':
                    ('gen-ordespejo479', gen_ordespejo479), ('gen-terrenoaj480', gen_terrenoaj480),
                    ('gen-montepiezas481', gen_montepiezas481), ('gen-topelod482', gen_topelod482),
                    ('gen-vadocal483', gen_vadocal483), ('gen-vado484', gen_vado484),
-                   ('gen-ordtope485', gen_ordtope485)):
+                   ('gen-ordtope485', gen_ordtope485), ('gen-vado486', gen_vado486),
+                   ('gen-cabgrupo487', gen_cabgrupo487)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
