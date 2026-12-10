@@ -788,7 +788,7 @@
     "F469": "despachada 10-dic t5",
     "F470": "CERRADA: CONFIRMA vado s4a4 r40, union n=60 +0,83 vivos z 5,9",
     "F471": "despachada 10-dic t6 con F470 (ejecutor run 48476494967, comprobado)",
-    "F472": "despachada 10-dic t7 (ejecutor run 48479329384, seed 59600)"
+    "F472": "despachada 10-dic t7 (ejecutor run 48479424667 tras cancelar 48479329384 que salio sin la ficha, seed 59600)"
   },
   "pendiente_fable": [
     "PENDIENTE 10-dic t5 (Opus): (1) PRIMERO lectura de codigo de la escolta (regla_escolta, ac89d12c..e9d41eac); (2) F465 ES FIRE: leer combat/FireWindows y por que la ventana de fuego vale 0 en monte (cresta, linea de vista); (3) casa de O3; (4) escala: F466 dira si el freno fuerte llega a 600; (5) si F469 dice SOLO EN AVANZAR, ver que cubo de tick crece al flanquear",
