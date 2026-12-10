@@ -2002,3 +2002,10 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   reciben menos daño (−9, z −3,5). En llano la diferencia es pequeña y no significativa (−7 s).
 - Regla de campo: defender un río con la línea coordinada no salva más guardias que defenderlo sin ella (el río ya
   pone el techo), pero termina la pelea un tercio antes. Nada cambia en el juego.
+
+## Ronda 489 (F473): el grupo en caballería, 2.ª semilla (2026-12-10; `tools/torneo-data/t489/`; solo sim)
+- **Confirmado con 2 semillas** (n = 60 pareadas, unida a la ronda 487): 4 escudos + 4 arcos montados contra 112 Pax
+  terminan con +0,53 vivos de 8 si van coordinados (Rally completo) que sin grupo (z 2,7), ~7 s antes y con menos daño
+  recibido. Las bajas evitadas son los escudos cuerpo a cuerpo; los arcos sobreviven igual.
+- La ventana de fuego da algo más de la mitad (57 %); el resto es otra pieza del grupo aún sin aislar. Nada cambia en
+  el juego.
