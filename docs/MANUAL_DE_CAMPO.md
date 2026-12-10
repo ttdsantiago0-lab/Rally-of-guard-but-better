@@ -1995,3 +1995,10 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   recibido y la pelea ~44 s más corta. La 2.ª semilla repite la 1.ª (+0,83, z 4,2).
 - Regla de campo: si hay un río entre la línea y una horda cuerpo a cuerpo, defiéndelo; no salva las primeras bajas,
   evita las malas peleas (en llano 17/30 perdían más de la mitad, en río 2/30). Nada cambia en el juego.
+
+## Ronda 490 (F474): ¿el grupo acorta la defensa del río? (2026-12-10; `tools/torneo-data/t490/`; solo sim)
+- n = 30 pareadas, unida a la ronda 488 (n = 60, 2 semillas). Con un río delante, 8 guardias coordinados (Rally
+  completo) acaban con 40 vindicadores ~28 s antes que los mismos guardias sin grupo (57 s frente a 86 s, z −4,8) y
+  reciben menos daño (−9, z −3,5). En llano la diferencia es pequeña y no significativa (−7 s).
+- Regla de campo: defender un río con la línea coordinada no salva más guardias que defenderlo sin ella (el río ya
+  pone el techo), pero termina la pelea un tercio antes. Nada cambia en el juego.

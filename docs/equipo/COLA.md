@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (43)
+## Vivas (42)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -70,13 +70,11 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F453]] |  | lanzada | 2026-12-07 | Regresión: ¿la fila roja de escolta de F452 es ruido? (reg-escolta con otra semilla) |
 | [[F466]] | O9 | lanzada | 2026-12-10 | Escala: ¿un freno de IA más fuerte (`lod:ai:3:0`, `lod:ai:4:0`) lleva el espejo a 600? |
 | [[F473]] | O4 | lanzada | 2026-12-10 | Caballería: 2.ª semilla de la ablación de grupo montada |
-| [[F474]] | O7 | lanzada | 2026-12-10 | Terreno 6: ¿el grupo acorta la pelea en el río? (segundos, 2.ª semilla) |
 
-## Cerradas recientes (20 de 442; todas en las notas de objetivo)
+## Cerradas recientes (20 de 443; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F451]] | O4 | TECHO EN 144 |
 | [[F452]] |  | ROJA (1 fila, casi seguro ruido) |
 | [[F454]] | O4 | TECHO EN 176 |
 | [[F455]] | O7 | CONFIRMA, M\* ≈ 111,2 (≈ 1,74×); unión con F410 (n = 60, 2 semillas) M\* ≈ 111,0 (≈ 1,73×) |
@@ -96,6 +94,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F470]] | O7 | CONFIRMA |
 | [[F471]] | O4 | (en [[Turnos 2026-12-10]]) (`regla_escolta` sigue: nada a defecto). Veredictos nuevos desde el turno 7: [[F471]] NEUTRO (caballería, +0,53 vivos |
 | [[F472]] | O7 | SOLO TERRENO |
+| [[F474]] | O7 | EL GRUPO ACORTA EN EL RÍO |
 
 ## Objetivos
 
