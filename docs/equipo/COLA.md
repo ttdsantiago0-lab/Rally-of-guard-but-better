@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (43)
+## Vivas (42)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -68,15 +68,13 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F385]] | O9 | lanzada | 2026-12-05 | ¿Cuesta tick `quickRetarget` por defecto en el tope de 400? |
 | [[F453]] |  | lanzada | 2026-12-07 | Regresión: ¿la fila roja de escolta de F452 es ruido? (reg-escolta con otra semilla) |
-| [[F458]] | O7 | lanzada | 2026-12-10 | Laboratorio nuevo de terreno: ¿un río delante paga a los arqueros que mantienen la línea? |
 | [[F459]] | O7 | lanzada | 2026-12-10 | Literatura: Termópilas, ¿8 escudos en la cabeza de un puente aguantan a 32? |
 | [[F460]] | O7 | lanzada | 2026-12-10 | Guardias contra guardias en terreno roto: ¿la coordinación de Rally a 8 sigue pagando sin línea de vista? |
 
-## Cerradas recientes (20 de 428; todas en las notas de objetivo)
+## Cerradas recientes (20 de 429; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F437]] | O10 | NO |
 | [[F438]] | O7 | SE DEBILITA |
 | [[F439]] | O9 | (en [[Turnos 2026-12-07]]) 1. [[F439]] NO SUBE (tope 500 con dos palancas); O2 y O8 siguen estancados, sin issue. |
 | [[F440]] | O7 | CONSTANTE |
@@ -96,6 +94,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F455]] | O7 | CONFIRMA, M\* ≈ 111,2 (≈ 1,74×); unión con F410 (n = 60, 2 semillas) M\* ≈ 111,0 (≈ 1,73×) |
 | [[F456]] |  | CAMBIÓ EL CÓDIGO |
 | [[F457]] | O7 | SON LAS ESPERAS en tiempo y vivos; el coste `ordTickP99` supera el tope de 2× base |
+| [[F458]] | O7 | (en [[Turnos 2026-12-10]]) Veredicto: |
 
 ## Objetivos
 
