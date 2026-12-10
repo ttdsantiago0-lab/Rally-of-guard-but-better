@@ -775,7 +775,7 @@
     "F454": "CERRADA: TECHO EN 176 (6+2 93 % a 160, 83 % a 176 con 2 semillas)",
     "F455": "CERRADA: CONFIRMA 1,73x a 64 (2 semillas)",
     "F456": "CERRADA: CAMBIO EL CODIGO (escolta escudo 0/32, VIP muere ~24 s); R1 2 seguidos -> PAUSA",
-    "F457": "despachada 7-dic t11 (t457-ord-rapido, seed 56300)"
+    "F457": "cerrada 10-dic analista: SON LAS ESPERAS (ordT90 1,2-1,9 s, vivos no bajan, avanzar +30 pp, flanquear +57 pp) pero ordTickP99 2,3-5,5x base (tope 2x); siguiente: repartir la aplicacion en 2-4 ticks y 2.a semilla"
   },
   "pendiente_fable": [
     "PENDIENTE 7-dic t12 (Opus) -- PAUSA por R1: (1) PRIMERO, si David lo autoriza en #4: lectura de codigo ac89d12c..e9d41eac (152e64c5 FieldManual kite:los, b273dfd4 InstructionRunner retreat:arriveHold, 04ef5f4c SimRunner/SimExtras struct:*) para t17-escolta-esqueletos-escudo-defender (regla 8); buscar que actua sin etiqueta con escort:defend + comp:escudo vs esqueletos; (2) F457 queda por leer (lote en vuelo); (3) casa de O3; (4) palanca de escala a 600",

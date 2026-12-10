@@ -95,7 +95,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F454]] | O4 | TECHO EN 176 |
 | [[F455]] | O7 | CONFIRMA, M\* ≈ 111,2 (≈ 1,74×); unión con F410 (n = 60, 2 semillas) M\* ≈ 111,0 (≈ 1,73×) |
 | [[F456]] |  | CAMBIÓ EL CÓDIGO |
-| [[F457]] | O7 | (en [[Turnos 2026-12-10]]) Veredictos nuevos. |
+| [[F457]] | O7 | SON LAS ESPERAS en tiempo y vivos; el coste `ordTickP99` supera el tope de 2× base |
 
 ## Objetivos
 
