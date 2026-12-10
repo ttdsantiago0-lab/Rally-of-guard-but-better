@@ -1982,3 +1982,9 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   quitar las dos esperas: `ordT90` 4,3 → 2,2 s (avanzar) y 4,5 → 2,0 s (flanquear). Dar el primer paso al instante
   (`ord:now`) solo baja a 3,1–3,4 s y es lo que más sube el pico de tick (2,4–4,6× base); `nodelay` lo sube 1,85–2,9×.
 - Nada cambia en el juego: quitar esperas lo decide David. Siguiente medida: acortar la espera en vez de quitarla.
+
+## Ronda 484 (F468): el vado con 4 escudos + 4 arcos contra 40 vindicadores (2026-12-10; `tools/torneo-data/t484/`; solo sim)
+- n = 30 pareadas. Con un río delante, 8 guardias que mantienen la línea terminan con 3,93 vivos de 8 frente a 3,10
+  en llano (+0,83, z 4,1), más vida, menos daño recibido y la pelea en 56 s en vez de 100.
+- El río no evita las ~4 bajas de siempre; quita las malas corridas del llano (15/30 perdían más de 4, y 1 la ganó el
+  rojo). Soltar la línea en el río (`libre`) es igual en bajas y más rápido. Una semilla; nada cambia en el juego.
