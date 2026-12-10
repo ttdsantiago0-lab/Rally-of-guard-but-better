@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-10T05:20:00Z",
+  "ultimo_turno": "2026-12-10T05:25:00Z",
   "dia": "2026-12-10",
   "turnos_hoy": {
     "orquestador": 7,
@@ -424,7 +424,8 @@
     "F456+F457 (7-dic t11 Opus, un solo ejecutor): reg-escolta HEAD seed 50900 + 56100; espejo 100v100 ord:now+nodelay+keep seed 56300",
     "F465+F466+F467 (10-dic t4 Opus, un solo ejecutor): monte por piezas seed 58200; tope lod3/lod4 a 600 seed 58400; vado calibracion s4a4 seed 58600",
     "F468+F469 (un solo turno de ejecutor, orquestador t5 10-dic)",
-    "F470+F471 (un solo ejecutor, orquestador t6 10-dic Opus): vado 2.a semilla seed 59200; caballeria ablacion de grupo a 112 seed 59400 bestiario"
+    "F470+F471 (un solo ejecutor, orquestador t6 10-dic Opus): vado 2.a semilla seed 59200; caballeria ablacion de grupo a 112 seed 59400 bestiario",
+    "F472 (10-dic t7 Opus, un solo ejecutor): vado con ablacion de grupo full/indiv en rio y llano, seed 59600"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -785,8 +786,9 @@
     "F462": "lote terminado (run 48468235814), falta veredicto del analista",
     "F468": "despachada 10-dic t5",
     "F469": "despachada 10-dic t5",
-    "F470": "despachada 10-dic t6 con F471 (ejecutor run 48476494967, comprobado)",
-    "F471": "despachada 10-dic t6 con F470 (ejecutor run 48476494967, comprobado)"
+    "F470": "CERRADA: CONFIRMA vado s4a4 r40, union n=60 +0,83 vivos z 5,9",
+    "F471": "despachada 10-dic t6 con F470 (ejecutor run 48476494967, comprobado)",
+    "F472": "despachada 10-dic t7 (ejecutor run 48479329384, seed 59600)"
   },
   "pendiente_fable": [
     "PENDIENTE 10-dic t5 (Opus): (1) PRIMERO lectura de codigo de la escolta (regla_escolta, ac89d12c..e9d41eac); (2) F465 ES FIRE: leer combat/FireWindows y por que la ventana de fuego vale 0 en monte (cresta, linea de vista); (3) casa de O3; (4) escala: F466 dira si el freno fuerte llega a 600; (5) si F469 dice SOLO EN AVANZAR, ver que cubo de tick crece al flanquear",

@@ -72,11 +72,10 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F469]] | O7 | lanzada | 2026-12-10 | Órdenes rápidas: ¿acortar la espera (no quitarla) baja el pico de flanquear? |
 | [[F471]] | O4 | lanzada | 2026-12-10 | Caballería: ¿paga la capa de grupo montada? (ablación a 112 Pax) |
 
-## Cerradas recientes (20 de 439; todas en las notas de objetivo)
+## Cerradas recientes (20 de 440; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F448]] | O10 | (en [[Turnos 2026-12-07]]) Veredictos nuevos. |
 | [[F449]] | O3 | (en [[Turnos 2026-12-07]]) Veredictos nuevos. |
 | [[F450]] | O10 | NO |
 | [[F451]] | O4 | TECHO EN 144 |
@@ -96,6 +95,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F467]] | O7 | CALIBRA EN r40 |
 | [[F468]] | O7 | EL RÍO PAGA |
 | [[F470]] | O7 | CONFIRMA |
+| [[F472]] | O7 | (en [[Turnos 2026-12-10]]) [[F472]] terreno: el vado confirmado, ahora con la medida que manda (D-0017): `full` contra `off:group` en río y |
 
 ## Objetivos
 
