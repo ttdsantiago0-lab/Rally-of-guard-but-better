@@ -70,8 +70,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F453]] |  | lanzada | 2026-12-07 | Regresión: ¿la fila roja de escolta de F452 es ruido? (reg-escolta con otra semilla) |
 | [[F466]] | O9 | lanzada | 2026-12-10 | Escala: ¿un freno de IA más fuerte (`lod:ai:3:0`, `lod:ai:4:0`) lleva el espejo a 600? |
 | [[F475]] | O9 | lanzada | 2026-12-10 | Escala: réplica de 600 con las dos palancas (`lod:ai:2:0` + `arrows:ttl:20`) y ancla 500 |
-| [[F477]] | O7 | pendiente | 2026-12-10 | Terreno 6: ¿qué pieza del grupo acorta el río? |
-| [[F478]] | O7 | pendiente | 2026-12-10 | Guardias contra guardias: ¿qué pieza vale el +24 pp a 32? |
+| [[F477]] | O7 | lanzada | 2026-12-10 | Terreno 6: ¿qué pieza del grupo acorta el río? |
+| [[F478]] | O7 | lanzada | 2026-12-10 | Guardias contra guardias: ¿qué pieza vale el +24 pp a 32? |
 
 ## Cerradas recientes (20 de 445; todas en las notas de objetivo)
 
