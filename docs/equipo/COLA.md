@@ -90,7 +90,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F460]] | O7 | ROBUSTA: la coordinación paga también en terreno roto |
 | [[F461]] | O7 | NO MIDE (techo otra vez) |
 | [[F462]] | O7 | (en [[Turnos 2026-12-10]]) Sin pausa. En vuelo: [[F462]] y [[F463]]. Veredictos nuevos desde el turno 3: [[F461]] NO MIDE y [[F464]] LA CRESTA LA |
-| [[F463]] | O7 | (en [[Turnos 2026-12-10]]) Sin pausa. En vuelo: [[F462]] y [[F463]]. Veredictos nuevos desde el turno 3: [[F461]] NO MIDE y [[F464]] LA CRESTA LA |
+| [[F463]] | O7 | BASTA NODELAY SOLO EN AVANZAR |
 | [[F464]] | O7 | LA CRESTA LA CORTA |
 | [[F465]] | O7 | ES FIRE |
 | [[F467]] | O7 | CALIBRA EN r40 |

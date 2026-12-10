@@ -1976,3 +1976,9 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
 - Con dos semillas (n = 60) el monte queda claramente por debajo del llano: la ventaja del Rally completo baja de
   +14–17 pp de vida a +8–10 pp (−6,7 ± 2,2, −3,1 EE). **Tras una cresta la coordinación sigue ganando, pero paga la
   mitad**; la puntería de los dos bandos cae del 85 % al 62 % y las peleas duran el doble.
+
+## Ronda 479 (F463): qué espera de las órdenes da la velocidad (2026-12-10; `tools/torneo-data/t479/`; solo sim)
+- Espejo 100 v 100, n = 30 pareadas. Quitar `Leadership.responseDelay` (`ord:nodelay`) da ~2/3 de la rapidez de
+  quitar las dos esperas: `ordT90` 4,3 → 2,2 s (avanzar) y 4,5 → 2,0 s (flanquear). Dar el primer paso al instante
+  (`ord:now`) solo baja a 3,1–3,4 s y es lo que más sube el pico de tick (2,4–4,6× base); `nodelay` lo sube 1,85–2,9×.
+- Nada cambia en el juego: quitar esperas lo decide David. Siguiente medida: acortar la espera en vez de quitarla.
