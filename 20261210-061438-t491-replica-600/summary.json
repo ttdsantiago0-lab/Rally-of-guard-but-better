@@ -1,0 +1,11 @@
+{
+  "batch": "20261210-061438-t491-replica-600",
+  "preset": "t491-replica-600",
+  "tickrate": "sprint",
+  "runs": 119,
+  "scenarios": {},
+  "findings": [
+    "SIN ENFRENTAMIENTO: t491-600-lod2ttl - 60 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)",
+    "SIN ENFRENTAMIENTO: t491-500-lod2ttl - 59 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)"
+  ]
+}
