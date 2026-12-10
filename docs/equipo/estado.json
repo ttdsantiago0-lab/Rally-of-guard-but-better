@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-10T04:00:00Z",
+  "ultimo_turno": "2026-12-10T04:30:00Z",
   "dia": "2026-12-10",
   "turnos_hoy": {
     "orquestador": 4,
@@ -421,7 +421,8 @@
     "F450+F451 (un solo ejecutor, 7-dic t8)",
     "F452 (7-dic t9): regresion tras 3 commits Java solo-sim (F433, F436, F449), seed 55300",
     "F453+F454+F455 (un solo ejecutor, 7-dic t10 Opus): reg-escolta seed 55500; cab 6+2 a 160/176 seed 55700 bestiario; Rally vs GV mixto 64 aj 2.a semilla seed 55900",
-    "F456+F457 (7-dic t11 Opus, un solo ejecutor): reg-escolta HEAD seed 50900 + 56100; espejo 100v100 ord:now+nodelay+keep seed 56300"
+    "F456+F457 (7-dic t11 Opus, un solo ejecutor): reg-escolta HEAD seed 50900 + 56100; espejo 100v100 ord:now+nodelay+keep seed 56300",
+    "F465+F466+F467 (10-dic t4 Opus, un solo ejecutor): monte por piezas seed 58200; tope lod3/lod4 a 600 seed 58400; vado calibracion s4a4 seed 58600"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -775,9 +776,13 @@
     "F454": "CERRADA: TECHO EN 176 (6+2 93 % a 160, 83 % a 176 con 2 semillas)",
     "F455": "CERRADA: CONFIRMA 1,73x a 64 (2 semillas)",
     "F456": "CERRADA: CAMBIO EL CODIGO (escolta escudo 0/32, VIP muere ~24 s); R1 2 seguidos -> PAUSA",
-    "F457": "cerrada 10-dic analista: SON LAS ESPERAS (ordT90 1,2-1,9 s, vivos no bajan, avanzar +30 pp, flanquear +57 pp) pero ordTickP99 2,3-5,5x base (tope 2x); siguiente: repartir la aplicacion en 2-4 ticks y 2.a semilla"
+    "F457": "cerrada 10-dic analista: SON LAS ESPERAS (ordT90 1,2-1,9 s, vivos no bajan, avanzar +30 pp, flanquear +57 pp) pero ordTickP99 2,3-5,5x base (tope 2x); siguiente: repartir la aplicacion en 2-4 ticks y 2.a semilla",
+    "F465": "despachada 10-dic t4 (t481-monte-piezas, seed 58200)",
+    "F466": "despachada 10-dic t4 (t482-tope-lod, seed 58400)",
+    "F467": "despachada 10-dic t4 (t483-vado-cal, n=5, seed 58600)"
   },
   "pendiente_fable": [
+    "PENDIENTE 10-dic t4 (Opus): (1) PRIMERO la lectura de codigo de la escolta (regla_escolta, ac89d12c..e9d41eac); (2) si F465 dice ES <PIEZA>, leer esa pieza en monte; (3) casa de O3; (4) escala: F466 dira si el freno fuerte llega a 600",
     "PENDIENTE 7-dic t12 (Opus) -- PAUSA por R1: (1) PRIMERO, si David lo autoriza en #4: lectura de codigo ac89d12c..e9d41eac (152e64c5 FieldManual kite:los, b273dfd4 InstructionRunner retreat:arriveHold, 04ef5f4c SimRunner/SimExtras struct:*) para t17-escolta-esqueletos-escudo-defender (regla 8); buscar que actua sin etiqueta con escort:defend + comp:escudo vs esqueletos; (2) F457 queda por leer (lote en vuelo); (3) casa de O3; (4) palanca de escala a 600",
     "PENDIENTE 7-dic t11 (Opus): (1) SI F456 dice CAMBIO EL CODIGO: leer el rango ac89d12c..e9d41eac para la fila t17-escolta-esqueletos-escudo-defender (regla 8, 2.o rojo); (2) F457 dira si las esperas de F265 explican la lentitud en el espejo (sustituye la lectura de F440 si sale SON LAS ESPERAS); (3) casa de O3 (F449: falta camino/refugio cerrado); (4) palanca de escala a 600",
     "PENDIENTE 7-dic t9 (Opus): (1) O10 estancado (F450 NO): leer celdas de aldea si David elige (b) en #4; (2) F440 cadencia de ordenes ordT90 ~4 s (mirar si es Leadership.responseDelay, F265); (3) F449 SOLO CAMPO: huida a casa necesita camino/refugio cerrado; (4) peor celda F435; (5) palanca de escala a 600 (~8 ms)",

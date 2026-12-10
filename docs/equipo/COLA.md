@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (42)
+## Vivas (43)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -68,15 +68,14 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F385]] | O9 | lanzada | 2026-12-05 | ¿Cuesta tick `quickRetarget` por defecto en el tope de 400? |
 | [[F453]] |  | lanzada | 2026-12-07 | Regresión: ¿la fila roja de escolta de F452 es ruido? (reg-escolta con otra semilla) |
-| [[F462]] | O7 | lanzada | 2026-12-10 | Termópilas 2: el puente con el azul a 6 bloques de la lava |
-| [[F463]] | O7 | lanzada | 2026-12-10 | Órdenes rápidas: ¿cuál de las dos esperas da la velocidad y cuál el pico de tick? |
+| [[F465]] | O7 | pendiente | 2026-12-10 | Coordinación en monte por piezas: ¿qué pieza del grupo pierde la cresta? |
+| [[F466]] | O9 | pendiente | 2026-12-10 | Escala: ¿un freno de IA más fuerte (`lod:ai:3:0`, `lod:ai:4:0`) lleva el espejo a 600? |
+| [[F467]] | O7 | pendiente | 2026-12-10 | Vado, calibración: ¿cuántos vindicadores hacen falta para tocar a 8 s4a4 en llano? |
 
-## Cerradas recientes (20 de 433; todas en las notas de objetivo)
+## Cerradas recientes (20 de 435; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F442]] | O7 | FIRME EN v14 |
-| [[F443]] | O7 | CONFIRMA, paga desde 8: M\* ≈ 8,7 (≈ 1,09×) con 2 semillas |
 | [[F444]] | O7 | MONÓTONO, M\* ≈ 11,9 (≈ 1,49×) |
 | [[F445]] | O4 | 4 + 4 ES EL ÓPTIMO |
 | [[F446]] | O7 | CONFIRMA, M\* ≈ 11,7 (≈ 1,47×); unión con [[F444]] n = 60, 2 semillas: M\* ≈ 11,8 (≈ 1,48×) |
@@ -94,6 +93,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F459]] | O7 | NO MIDE (la lava mata azules) |
 | [[F460]] | O7 | ROBUSTA: la coordinación paga también en terreno roto |
 | [[F461]] | O7 | NO MIDE (techo otra vez) |
+| [[F462]] | O7 | (en [[Turnos 2026-12-10]]) Sin pausa. En vuelo: [[F462]] y [[F463]]. Veredictos nuevos desde el turno 3: [[F461]] NO MIDE y [[F464]] LA CRESTA LA |
+| [[F463]] | O7 | (en [[Turnos 2026-12-10]]) Sin pausa. En vuelo: [[F462]] y [[F463]]. Veredictos nuevos desde el turno 3: [[F461]] NO MIDE y [[F464]] LA CRESTA LA |
 | [[F464]] | O7 | LA CRESTA LA CORTA |
 
 ## Objetivos
