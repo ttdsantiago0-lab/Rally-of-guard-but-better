@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (41)
+## Vivas (40)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -68,13 +68,11 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F385]] | O9 | lanzada | 2026-12-05 | ¿Cuesta tick `quickRetarget` por defecto en el tope de 400? |
 | [[F453]] |  | lanzada | 2026-12-07 | Regresión: ¿la fila roja de escolta de F452 es ruido? (reg-escolta con otra semilla) |
-| [[F459]] | O7 | lanzada | 2026-12-10 | Literatura: Termópilas, ¿8 escudos en la cabeza de un puente aguantan a 32? |
 
-## Cerradas recientes (20 de 430; todas en las notas de objetivo)
+## Cerradas recientes (20 de 431; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F439]] | O9 | (en [[Turnos 2026-12-07]]) 1. [[F439]] NO SUBE (tope 500 con dos palancas); O2 y O8 siguen estancados, sin issue. |
 | [[F440]] | O7 | CONSTANTE |
 | [[F441]] | O7 | PAGA A 8, M\* ≈ 8,7 (≈ 1,09×) |
 | [[F442]] | O7 | FIRME EN v14 |
@@ -93,6 +91,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F456]] |  | CAMBIÓ EL CÓDIGO |
 | [[F457]] | O7 | SON LAS ESPERAS en tiempo y vivos; el coste `ordTickP99` supera el tope de 2× base |
 | [[F458]] | O7 | (en [[Turnos 2026-12-10]]) Veredicto: |
+| [[F459]] | O7 | NO MIDE (la lava mata azules) |
 | [[F460]] | O7 | ROBUSTA: la coordinación paga también en terreno roto |
 
 ## Objetivos
