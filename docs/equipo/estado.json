@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-10T06:30:00Z",
+  "ultimo_turno": "2026-12-10T06:40:00Z",
   "dia": "2026-12-10",
   "turnos_hoy": {
     "orquestador": 10,
@@ -427,7 +427,8 @@
     "F470+F471 (un solo ejecutor, orquestador t6 10-dic Opus): vado 2.a semilla seed 59200; caballeria ablacion de grupo a 112 seed 59400 bestiario",
     "F472 (10-dic t7 Opus, un solo ejecutor): vado con ablacion de grupo full/indiv en rio y llano, seed 59600",
     "F473+F474 (10-dic t8 Opus, un solo ejecutor): cab ablacion de grupo 2.a semilla seed 59800 bestiario; vado grupo con segundos como principal seed 60000",
-    "F475+F476 (un solo turno de ejecutor, 10-dic t9)"
+    "F475+F476 (un solo turno de ejecutor, 10-dic t9)",
+    "F477+F478 (un solo ejecutor, 10-dic t10 Opus)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -794,9 +795,12 @@
     "F473": "despachada 10-dic t8 (cab grupo 2.a semilla, seed 59800, bestiario)",
     "F474": "CERRADA: EL GRUPO ACORTA EN EL RIO (union n=60 -28 s z -4,8; interaccion z -2,3) -> F476",
     "F475": "despachada 10-dic t9 (replica 600-lod2ttl + ancla 500, seed 60200)",
-    "F476": "despachada 10-dic t9 (vado grupo 3.a semilla, seed 60400)"
+    "F476": "CERRADA: SOLO EN EL AGUA (union n=90 interaccion -25,8 s z -3,4; llano z -0,5) -> F477",
+    "F477": "despachada 10-dic t10 (vado piezas: full/indiv/nofire/notarget/noform, seed 60600)",
+    "F478": "despachada 10-dic t10 (gvg cac 32 piezas, 2 orientaciones, seed 60800)"
   },
   "pendiente_fable": [
+    "PENDIENTE 10-dic t10 (Opus): (1) PRIMERO lectura de codigo de la escolta (regla_escolta, ac89d12c..e9d41eac); (2) F465 ES FIRE en monte: leer combat/FireWindows; (3) F469 pico de flanquear (2.o fallo, leer codigo); (4) casa de O3; (5) F466 SESGA -> issue #5; (6) con F477/F478: si la pieza que paga es la ventana, disenar la siguiente pieza de grupo (apoyo mutuo / escudo que cubre) para O7",
     "PENDIENTE 10-dic t9 (Opus): (1) PRIMERO lectura de codigo de la escolta (regla_escolta, ac89d12c..e9d41eac); (2) F465 ES FIRE en monte: leer combat/FireWindows (cresta, linea de vista); (3) F469 pico de flanquear: que cubo de tick crece (2.o fallo, leer codigo); (4) casa de O3; (5) F466 SESGA: si el freno fuerte (menos letal) es aceptable lo decide David -> anotar en el issue",
     "PENDIENTE 10-dic t5 (Opus): (1) PRIMERO lectura de codigo de la escolta (regla_escolta, ac89d12c..e9d41eac); (2) F465 ES FIRE: leer combat/FireWindows y por que la ventana de fuego vale 0 en monte (cresta, linea de vista); (3) casa de O3; (4) escala: F466 dira si el freno fuerte llega a 600; (5) si F469 dice SOLO EN AVANZAR, ver que cubo de tick crece al flanquear",
     "PENDIENTE 10-dic t4 (Opus): (1) PRIMERO la lectura de codigo de la escolta (regla_escolta, ac89d12c..e9d41eac); (2) si F465 dice ES <PIEZA>, leer esa pieza en monte; (3) casa de O3; (4) escala: F466 dira si el freno fuerte llega a 600",
