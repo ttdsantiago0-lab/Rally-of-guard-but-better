@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (44)
+## Vivas (43)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -69,15 +69,13 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F385]] | O9 | lanzada | 2026-12-05 | ¿Cuesta tick `quickRetarget` por defecto en el tope de 400? |
 | [[F453]] |  | lanzada | 2026-12-07 | Regresión: ¿la fila roja de escolta de F452 es ruido? (reg-escolta con otra semilla) |
 | [[F466]] | O9 | lanzada | 2026-12-10 | Escala: ¿un freno de IA más fuerte (`lod:ai:3:0`, `lod:ai:4:0`) lleva el espejo a 600? |
-| [[F473]] | O4 | lanzada | 2026-12-10 | Caballería: 2.ª semilla de la ablación de grupo montada |
 | [[F475]] | O9 | lanzada | 2026-12-10 | Escala: réplica de 600 con las dos palancas (`lod:ai:2:0` + `arrows:ttl:20`) y ancla 500 |
 | [[F476]] | O7 | lanzada | 2026-12-10 | Terreno 7: ¿el grupo acorta solo en el agua? (3.ª semilla del vado en segundos) |
 
-## Cerradas recientes (20 de 443; todas en las notas de objetivo)
+## Cerradas recientes (20 de 444; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F452]] |  | ROJA (1 fila, casi seguro ruido) |
 | [[F454]] | O4 | TECHO EN 176 |
 | [[F455]] | O7 | CONFIRMA, M\* ≈ 111,2 (≈ 1,74×); unión con F410 (n = 60, 2 semillas) M\* ≈ 111,0 (≈ 1,73×) |
 | [[F456]] |  | CAMBIÓ EL CÓDIGO |
@@ -96,6 +94,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F470]] | O7 | CONFIRMA |
 | [[F471]] | O4 | (en [[Turnos 2026-12-10]]) (`regla_escolta` sigue: nada a defecto). Veredictos nuevos desde el turno 7: [[F471]] NEUTRO (caballería, +0,53 vivos |
 | [[F472]] | O7 | SOLO TERRENO |
+| [[F473]] | O4 | EL GRUPO PAGA MONTADO |
 | [[F474]] | O7 | EL GRUPO ACORTA EN EL RÍO |
 
 ## Objetivos
