@@ -8539,6 +8539,22 @@ def gen_cabgrupo487(seeds=30):
     presets = _copies(d, rows, 't487-', 'F471', lambda sid: 't487-cab-grupo', seeds)
     save(d); print(','.join(presets))
 
+def gen_vado488(seeds=30):
+    """F472 (O7): terreno 5, ¿paga la capa de grupo en el vado? Copia de gen_vado486 con cuatro filas; solo cambia
+    la etiqueta del azul: t488-rio-full / t488-rio-indiv (off:group) / t488-llano-full / t488-llano-indiv (off:group),
+    misma etiqueta off:group que F471. Preset t488-vado-grupo, 4 min, n = 30, sin mods, seed 59600 pareada. Sin Java."""
+    d = load()
+    base = 't146-altura-vind-flat-hold'
+    drop = ('instruction:', 'instructionAt:', 'family:')
+    hold = ['instruction:MANTENER_LINEA', 'instructionAt:0', 'family:terreno']
+    kit = 'mix:shield=4,archer=4'
+    rows = tuple((f't488-{name}-{arm}', base, {'terrain': terr, 'role': kit, 'red': 40, 'dropTags': drop,
+                                               'tags': hold + extra, 'minutes': 4})
+                 for name, terr in (('rio', 'river'), ('llano', 'flat'))
+                 for arm, extra in (('full', []), ('indiv', ['off:group'])))
+    presets = _copies(d, rows, 't488-', 'F472', lambda sid: 't488-vado-grupo', seeds)
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -8624,7 +8640,7 @@ if __name__ == '__main__':
                    ('gen-montepiezas481', gen_montepiezas481), ('gen-topelod482', gen_topelod482),
                    ('gen-vadocal483', gen_vadocal483), ('gen-vado484', gen_vado484),
                    ('gen-ordtope485', gen_ordtope485), ('gen-vado486', gen_vado486),
-                   ('gen-cabgrupo487', gen_cabgrupo487)):
+                   ('gen-cabgrupo487', gen_cabgrupo487), ('gen-vado488', gen_vado488)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
