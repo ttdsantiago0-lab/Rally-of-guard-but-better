@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (42)
+## Vivas (41)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -69,13 +69,11 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F385]] | O9 | lanzada | 2026-12-05 | ¿Cuesta tick `quickRetarget` por defecto en el tope de 400? |
 | [[F453]] |  | lanzada | 2026-12-07 | Regresión: ¿la fila roja de escolta de F452 es ruido? (reg-escolta con otra semilla) |
 | [[F466]] | O9 | lanzada | 2026-12-10 | Escala: ¿un freno de IA más fuerte (`lod:ai:3:0`, `lod:ai:4:0`) lleva el espejo a 600? |
-| [[F467]] | O7 | lanzada | 2026-12-10 | Vado, calibración: ¿cuántos vindicadores hacen falta para tocar a 8 s4a4 en llano? |
 
-## Cerradas recientes (20 de 436; todas en las notas de objetivo)
+## Cerradas recientes (20 de 437; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F445]] | O4 | 4 + 4 ES EL ÓPTIMO |
 | [[F446]] | O7 | CONFIRMA, M\* ≈ 11,7 (≈ 1,47×); unión con [[F444]] n = 60, 2 semillas: M\* ≈ 11,8 (≈ 1,48×) |
 | [[F447]] | O4 | 6 + 2 GANA SIEMPRE |
 | [[F448]] | O10 | (en [[Turnos 2026-12-07]]) Veredictos nuevos. |
@@ -95,6 +93,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F463]] | O7 | (en [[Turnos 2026-12-10]]) Sin pausa. En vuelo: [[F462]] y [[F463]]. Veredictos nuevos desde el turno 3: [[F461]] NO MIDE y [[F464]] LA CRESTA LA |
 | [[F464]] | O7 | LA CRESTA LA CORTA |
 | [[F465]] | O7 | ES FIRE |
+| [[F467]] | O7 | CALIBRA EN r40 |
 
 ## Objetivos
 
