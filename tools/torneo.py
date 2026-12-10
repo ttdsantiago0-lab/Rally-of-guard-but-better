@@ -8427,6 +8427,61 @@ def gen_qrgvaj466(seeds=30):
             sc['minutes'] = 3
     save(d); print(','.join(presets))
 
+def gen_montepiezas481(seeds=30):
+    """F465 (O7): ablación por pieza de la capa de grupo en monte. Copia de gen_terrenoaj480 solo la orientación c-s
+    (base t373-c32-s36: azul completo, rojo individual por off:group:red), en flat y mountain, con 4 brazos: full
+    (control), nofire (+ off:group:fire), notarget (+ off:group:target), noform (+ off:group:form); las tres etiquetas
+    solo tocan al azul. Filas t481-<terreno>-<brazo>, preset t481-monte-piezas, minutes 3, n = 30, sin mods, seed 58200
+    pareada. Sin Java."""
+    d = load()
+    cs = 't373-c32-s36'
+    aj8 = _ajw_seq(8)
+    if not _ajw_check(8, aj8):
+        raise SystemExit('F465: aj(8) no pasa la comprobación; no se guarda nada')
+    rows = []
+    for t in ('flat', 'mountain'):
+        for arm, extra in (('full', []), ('nofire', ['off:group:fire']), ('notarget', ['off:group:target']),
+                           ('noform', ['off:group:form'])):
+            rows.append((f't481-{t}-{arm}', cs, {'terrain': t, 'blue': 8, 'red': 8, 'redSpec': {'role': _mix(aj8)},
+                                                 'role': _mix(aj8), 'minutes': 3, 'tags': extra}))
+    presets = _copies(d, tuple(rows), 't481-', 'F465', lambda sid: 't481-monte-piezas', seeds)
+    for sc in d['scenarios']:
+        if sc['id'].startswith('t481-'):
+            if len(set(sc['tags'])) != len(sc['tags']) or 'off:group:red' not in sc['tags']:
+                raise SystemExit(f'F465: etiquetas mal en {sc["id"]}; no se guarda nada')
+    save(d); print(','.join(presets))
+
+def gen_topelod482(seeds=14):
+    """F466 (O9): freno de IA más fuerte. Copias de t459-600-lod2ttl con lod:ai:2:0 (control), lod:ai:3:0 y
+    lod:ai:4:0, y de t459-550-lod2ttl con lod:ai:3:0 (SimAiLod acepta cualquier N >= 1). Rojo espejo. Preset
+    t482-tope-lod, n = 14, minutes 3, sin mods, seed 58400 pareada. Sin Java."""
+    d = load()
+    rows = (('t482-600-lod2ttl', 't459-600-lod2ttl', {}), ('t482-600-lod3ttl', 't459-600-lod2ttl', {}),
+            ('t482-600-lod4ttl', 't459-600-lod2ttl', {}), ('t482-550-lod3ttl', 't459-550-lod2ttl', {}))
+    presets = _copies(d, rows, 't482-', 'F466', lambda sid: 't482-tope-lod', seeds)
+    for sc in d['scenarios']:
+        if sc['id'].startswith('t482-'):
+            n = int(sc['id'].split('-lod')[1][0])
+            if 'lod:ai:2:0' not in sc['tags'] or sc['red']:
+                raise SystemExit('F466: base sin lod:ai:2:0 o rojo no espejo; no se guarda nada')
+            sc['tags'] = [f'lod:ai:{n}:0' if x == 'lod:ai:2:0' else x for x in sc['tags']]
+            if n != 2:
+                sc['note'] = sc['note'].replace('(control)', f'(lod:ai:2:0 -> lod:ai:{n}:0)')
+    save(d); print(','.join(presets))
+
+def gen_vadocal483(seeds=5):
+    """F467 (O7): calibración del vado. Copia de la fila llano-mantiene de gen_vado477 (8 azules, MANTENER_LINEA,
+    flat) con role mix:shield=4,archer=4 y red 40 / 80 / 120: t483-llano-s4a4-r{40,80,120}. Preset t483-vado-cal,
+    4 min, n = 5, sin mods, seed 58600. Sin Java."""
+    d = load()
+    base = 't146-altura-vind-flat-hold'
+    drop = ('instruction:', 'instructionAt:', 'family:')
+    hold = ['instruction:MANTENER_LINEA', 'instructionAt:0', 'family:terreno']
+    rows = tuple((f't483-llano-s4a4-r{r}', base, {'terrain': 'flat', 'role': 'mix:shield=4,archer=4', 'red': r,
+                                                   'dropTags': drop, 'tags': hold, 'minutes': 4}) for r in (40, 80, 120))
+    presets = _copies(d, rows, 't483-', 'F467', lambda sid: 't483-vado-cal', seeds)
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -8508,7 +8563,9 @@ if __name__ == '__main__':
                    ('gen-cabcomp473', gen_cabcomp473), ('gen-vado474', gen_vado474),
                    ('gen-puente475', gen_puente475), ('gen-terrenoaj476', gen_terrenoaj476),
                    ('gen-vado477', gen_vado477), ('gen-puente478', gen_puente478),
-                   ('gen-ordespejo479', gen_ordespejo479), ('gen-terrenoaj480', gen_terrenoaj480)):
+                   ('gen-ordespejo479', gen_ordespejo479), ('gen-terrenoaj480', gen_terrenoaj480),
+                   ('gen-montepiezas481', gen_montepiezas481), ('gen-topelod482', gen_topelod482),
+                   ('gen-vadocal483', gen_vadocal483)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
