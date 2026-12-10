@@ -3,7 +3,7 @@
   "ultimo_turno": "2026-12-10T06:40:00Z",
   "dia": "2026-12-10",
   "turnos_hoy": {
-    "orquestador": 11,
+    "orquestador": 12,
     "ejecutor": 10,
     "analista": 23
   },
@@ -914,7 +914,7 @@
     "10-dic t8 (Opus orquestador): F469 SOLO EN AVANZAR: el pico de tick de flanquear (4,2-5,0 ms, 2,35-2,94x) no es el reparto del primer paso; leer que cubo de tick crece al flanquear (regla 8, 2.o fallo del tope de ordenes tras F457)"
   ],
   "ultimo_por_rol": {
-    "orquestador": "2026-12-10T06:53:33Z",
+    "orquestador": "2026-12-10T07:14:09Z",
     "ejecutor": "2026-12-10T06:33:17Z",
     "analista": "2026-12-10T06:41:01Z"
   },
