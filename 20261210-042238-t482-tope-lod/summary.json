@@ -1,0 +1,13 @@
+{
+  "batch": "20261210-042238-t482-tope-lod",
+  "preset": "t482-tope-lod",
+  "tickrate": "sprint",
+  "runs": 114,
+  "scenarios": {},
+  "findings": [
+    "SIN ENFRENTAMIENTO: t482-600-lod2ttl - 28 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)",
+    "SIN ENFRENTAMIENTO: t482-600-lod3ttl - 28 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)",
+    "SIN ENFRENTAMIENTO: t482-600-lod4ttl - 28 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)",
+    "SIN ENFRENTAMIENTO: t482-550-lod3ttl - 28 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)"
+  ]
+}
