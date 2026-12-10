@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-10T06:10:00Z",
+  "ultimo_turno": "2026-12-10T06:30:00Z",
   "dia": "2026-12-10",
   "turnos_hoy": {
     "orquestador": 9,
@@ -426,7 +426,8 @@
     "F468+F469 (un solo turno de ejecutor, orquestador t5 10-dic)",
     "F470+F471 (un solo ejecutor, orquestador t6 10-dic Opus): vado 2.a semilla seed 59200; caballeria ablacion de grupo a 112 seed 59400 bestiario",
     "F472 (10-dic t7 Opus, un solo ejecutor): vado con ablacion de grupo full/indiv en rio y llano, seed 59600",
-    "F473+F474 (10-dic t8 Opus, un solo ejecutor): cab ablacion de grupo 2.a semilla seed 59800 bestiario; vado grupo con segundos como principal seed 60000"
+    "F473+F474 (10-dic t8 Opus, un solo ejecutor): cab ablacion de grupo 2.a semilla seed 59800 bestiario; vado grupo con segundos como principal seed 60000",
+    "F475+F476 (un solo turno de ejecutor, 10-dic t9)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -782,7 +783,7 @@
     "F456": "CERRADA: CAMBIO EL CODIGO (escolta escudo 0/32, VIP muere ~24 s); R1 2 seguidos -> PAUSA",
     "F457": "cerrada 10-dic analista: SON LAS ESPERAS (ordT90 1,2-1,9 s, vivos no bajan, avanzar +30 pp, flanquear +57 pp) pero ordTickP99 2,3-5,5x base (tope 2x); siguiente: repartir la aplicacion en 2-4 ticks y 2.a semilla",
     "F465": "despachada 10-dic t4 (t481-monte-piezas, seed 58200)",
-    "F466": "en vuelo (t482, run 48471078483)",
+    "F466": "CERRADA: SESGA (lod3/lod4 28/28 a 600 pero vivos +5 EE); control 22/28 vs 0/23 en F439 -> replica F475",
     "F467": "despachada 10-dic t4 (t483-vado-cal, n=5, seed 58600)",
     "F462": "lote terminado (run 48468235814), falta veredicto del analista",
     "F468": "despachada 10-dic t5",
@@ -791,9 +792,12 @@
     "F471": "CERRADA: NEUTRO (+0,53 vivos z 1,9); 2.a semilla en F473",
     "F472": "CERRADA: SOLO TERRENO en vivos (techo 4); segundos -27 s z -3,4 -> F474",
     "F473": "despachada 10-dic t8 (cab grupo 2.a semilla, seed 59800, bestiario)",
-    "F474": "despachada 10-dic t8 (vado grupo segundos 2.a semilla, seed 60000)"
+    "F474": "CERRADA: EL GRUPO ACORTA EN EL RIO (union n=60 -28 s z -4,8; interaccion z -2,3) -> F476",
+    "F475": "despachada 10-dic t9 (replica 600-lod2ttl + ancla 500, seed 60200)",
+    "F476": "despachada 10-dic t9 (vado grupo 3.a semilla, seed 60400)"
   },
   "pendiente_fable": [
+    "PENDIENTE 10-dic t9 (Opus): (1) PRIMERO lectura de codigo de la escolta (regla_escolta, ac89d12c..e9d41eac); (2) F465 ES FIRE en monte: leer combat/FireWindows (cresta, linea de vista); (3) F469 pico de flanquear: que cubo de tick crece (2.o fallo, leer codigo); (4) casa de O3; (5) F466 SESGA: si el freno fuerte (menos letal) es aceptable lo decide David -> anotar en el issue",
     "PENDIENTE 10-dic t5 (Opus): (1) PRIMERO lectura de codigo de la escolta (regla_escolta, ac89d12c..e9d41eac); (2) F465 ES FIRE: leer combat/FireWindows y por que la ventana de fuego vale 0 en monte (cresta, linea de vista); (3) casa de O3; (4) escala: F466 dira si el freno fuerte llega a 600; (5) si F469 dice SOLO EN AVANZAR, ver que cubo de tick crece al flanquear",
     "PENDIENTE 10-dic t4 (Opus): (1) PRIMERO la lectura de codigo de la escolta (regla_escolta, ac89d12c..e9d41eac); (2) si F465 dice ES <PIEZA>, leer esa pieza en monte; (3) casa de O3; (4) escala: F466 dira si el freno fuerte llega a 600",
     "PENDIENTE 7-dic t12 (Opus) -- PAUSA por R1: (1) PRIMERO, si David lo autoriza en #4: lectura de codigo ac89d12c..e9d41eac (152e64c5 FieldManual kite:los, b273dfd4 InstructionRunner retreat:arriveHold, 04ef5f4c SimRunner/SimExtras struct:*) para t17-escolta-esqueletos-escudo-defender (regla 8); buscar que actua sin etiqueta con escort:defend + comp:escudo vs esqueletos; (2) F457 queda por leer (lote en vuelo); (3) casa de O3; (4) palanca de escala a 600",
