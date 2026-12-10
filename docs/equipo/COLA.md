@@ -94,7 +94,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F468]] | O7 | EL RÍO PAGA |
 | [[F469]] | O7 | SOLO EN AVANZAR |
 | [[F470]] | O7 | CONFIRMA |
-| [[F472]] | O7 | (en [[Turnos 2026-12-10]]) [[F472]] (ejecutor run 48479424667; el primero, 48479329384, arrancó antes del push y lo cancelé) terreno: el vado confirmado, ahora con la medida que… |
+| [[F472]] | O7 | SOLO TERRENO |
 
 ## Objetivos
 
