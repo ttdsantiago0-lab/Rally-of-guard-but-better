@@ -8610,6 +8610,48 @@ def gen_vado492(seeds=30):
     _check_copias(d, pares, 'F476')
     save(d); print(','.join(presets))
 
+def _check_piezas(d, filas, ficha):
+    """F477/F478: cada fila = su base salvo id/note y las etiquetas añadidas (al final); si no, no se guarda nada."""
+    by = {s['id']: s for s in d['scenarios']}
+    for sid, base, extra in filas:
+        a = {k: v for k, v in by[sid].items() if k not in ('id', 'note')}
+        b = json.loads(json.dumps({k: v for k, v in by[base].items() if k not in ('id', 'note')}))
+        b['tags'] = b['tags'] + list(extra)
+        if a != b:
+            raise SystemExit(f'{ficha}: {sid} difiere de {base} + {extra}; no se guarda nada')
+
+def gen_vado494(seeds=30):
+    """F477 (O7): terreno 6, ¿qué pieza del grupo acorta el río? Copias de t488-rio-full (gen_vado488: base
+    t146-altura-vind-flat-hold, kit s4a4, red 40, MANTENER_LINEA, 4 min) cambiando solo la etiqueta del azul:
+    t494-rio-full / -indiv (off:group) / -nofire (off:group:fire) / -notarget (off:group:target) / -noform
+    (off:group:form). Preset t494-vado-piezas, n = 30, sin mods, seed 60600 pareada. Sin Java."""
+    d = load()
+    arms = (('full', []), ('indiv', ['off:group']), ('nofire', ['off:group:fire']),
+            ('notarget', ['off:group:target']), ('noform', ['off:group:form']))
+    filas = tuple((f't494-rio-{arm}', 't488-rio-full', extra) for arm, extra in arms)
+    presets = _copies(d, tuple((a, b, {'tags': e} if e else {}) for a, b, e in filas), 't494-', 'F477',
+                      lambda sid: 't494-vado-piezas', seeds)
+    _check_piezas(d, filas, 'F477')
+    save(d); print(','.join(presets))
+
+def gen_piezas495(seeds=30):
+    """F478 (O7): espejo cuerpo a cuerpo 32 contra 32, ¿qué pieza vale el +24 pp? Copias de t437-c32-s32 (azul
+    completo, off:group:red) y t437-s32-c32 (rojo completo, off:group) (gen_equivale437: base t169-gvg-espejo-8,
+    off:lowRetreat + melee:sync, 3 min) con la pieza P apagada en el lado completo: t495-c32-s32-P (off:group:P) y
+    t495-s32-c32-P (off:group:red:P), P = full (nada) / nofire / notarget / noform. Preset t495-gvg-piezas, 8 filas,
+    n = 30, sin mods, seed 60800 pareada. Sin Java."""
+    d = load()
+    arms = (('full', None), ('nofire', 'fire'), ('notarget', 'target'), ('noform', 'form'))
+    filas = []
+    for arm, p in arms:
+        filas += [(f't495-c32-s32-{arm}', 't437-c32-s32', [f'off:group:{p}'] if p else []),
+                  (f't495-s32-c32-{arm}', 't437-s32-c32', [f'off:group:red:{p}'] if p else [])]
+    filas = tuple(filas)
+    presets = _copies(d, tuple((a, b, {'tags': e} if e else {}) for a, b, e in filas), 't495-', 'F478',
+                      lambda sid: 't495-gvg-piezas', seeds)
+    _check_piezas(d, filas, 'F478')
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -8697,7 +8739,8 @@ if __name__ == '__main__':
                    ('gen-ordtope485', gen_ordtope485), ('gen-vado486', gen_vado486),
                    ('gen-cabgrupo487', gen_cabgrupo487), ('gen-vado488', gen_vado488),
                    ('gen-cabgrupo489', gen_cabgrupo489), ('gen-vado490', gen_vado490),
-                   ('gen-replica491', gen_replica491), ('gen-vado492', gen_vado492)):
+                   ('gen-replica491', gen_replica491), ('gen-vado492', gen_vado492),
+                   ('gen-vado494', gen_vado494), ('gen-piezas495', gen_piezas495)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
