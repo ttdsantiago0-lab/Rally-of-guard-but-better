@@ -8338,6 +8338,67 @@ def gen_terrenoaj476(seeds=30):
     presets = _copies(d, tuple(rows), 't476-', 'F460', lambda sid: 't476-terreno-aj', seeds)
     save(d); print(','.join(presets))
 
+def gen_vado477(seeds=30):
+    """F461 (O7): terreno 2. Copia exacta de gen_vado474 con red 40 en vez de 16 (nada más): t477-rio-mantiene,
+    t477-llano-mantiene, t477-rio-libre. Preset t477-vado40, 4 min, n = 30, sin mods, seed 57600 pareada. Sin Java."""
+    d = load()
+    base = 't146-altura-vind-flat-hold'
+    drop = ('instruction:', 'instructionAt:', 'family:')
+    hold = ['instruction:MANTENER_LINEA', 'instructionAt:0', 'family:terreno']
+    rows = (('t477-rio-mantiene', base, {'terrain': 'river', 'role': 'archer', 'red': 40, 'dropTags': drop, 'tags': hold, 'minutes': 4}),
+            ('t477-llano-mantiene', base, {'terrain': 'flat', 'role': 'archer', 'red': 40, 'dropTags': drop, 'tags': hold, 'minutes': 4}),
+            ('t477-rio-libre', base, {'terrain': 'river', 'role': 'archer', 'red': 40, 'dropTags': drop, 'tags': ['family:terreno'],
+                                      'minutes': 4}))
+    presets = _copies(d, rows, 't477-', 'F461', lambda sid: 't477-vado40', seeds)
+    save(d); print(','.join(presets))
+
+def gen_puente478(seeds=30):
+    """F462 (O7): Termópilas 2. Copia exacta de gen_puente475 con distance 16 (azul en cz + 8, borde de la lava a 6
+    bloques) en las tres filas: t478-puente-mantiene, t478-llano-mantiene, t478-puente-avanza. Preset t478-termopilas16,
+    4 min, n = 30, sin mods, seed 57700 pareada. Sin Java (las muertes rojas death:* ya se cuentan por bando)."""
+    d = load()
+    base = 't146-altura-vind-flat-hold'
+    drop = ('instruction:', 'instructionAt:', 'family:')
+    ch = {'role': 'mix:shield=4,archer=4', 'red': 32, 'distance': 16, 'minutes': 4, 'dropTags': drop}
+    rows = tuple((f't478-{k}', base, dict(ch, terrain=t, tags=[f'instruction:{i}', 'instructionAt:0', 'family:terreno']))
+                 for k, t, i in (('puente-mantiene', 'lava', 'MANTENER_LINEA'), ('llano-mantiene', 'flat', 'MANTENER_LINEA'),
+                                 ('puente-avanza', 'lava', 'AVANZAR')))
+    presets = _copies(d, rows, 't478-', 'F462', lambda sid: 't478-termopilas16', seeds)
+    save(d); print(','.join(presets))
+
+def gen_ordespejo479(seeds=30):
+    """F463 (O7): ¿cuál de las dos esperas da la velocidad y cuál el pico de tick? Copia de gen_ordespejo457 solo con
+    AVANZAR y FLANQUEAR y cuatro brazos: base (etiquetas de F435), now (+ord:now, ord:keep), nodelay (+ord:nodelay,
+    ord:keep), rapido (+ord:now, ord:nodelay, ord:keep, como F457). Filas t479-rr100-<i>-<brazo>. Preset
+    t479-ord-esperas, 4 min, n = 30, sin mods, seed 57800 pareada. Sin Java."""
+    d = load()
+    rows = ()
+    for ins in ('AVANZAR', 'FLANQUEAR'):
+        tags = [f'instruction:{ins}', 'instructionAt:10', 'ordResp', 'nostuck', 'refuge:24']
+        for arm, extra in (('base', []), ('now', ['ord:now', 'ord:keep']), ('nodelay', ['ord:nodelay', 'ord:keep']),
+                           ('rapido', ['ord:now', 'ord:nodelay', 'ord:keep'])):
+            rows += ((f't479-rr100-{ins.lower()}-{arm}', 't353-rr100', {'tags': tags + extra}),)
+    presets = _copies(d, rows, 't479-', 'F463', lambda sid: 't479-ord-esperas', seeds)
+    save(d); print(','.join(presets))
+
+def gen_terrenoaj480(seeds=30):
+    """F464 (O7): 2.ª semilla de F460 solo con flat y mountain. Copia exacta de gen_terrenoaj476 (bases t373-c32-s36 /
+    t373-s36-c32, aj(8) contra aj(8), las dos orientaciones). 4 filas t480-*, preset t480-monte-aj, minutes 3, n = 30,
+    sin mods, seed 58000 pareada. Sin Java."""
+    d = load()
+    cs, sc = 't373-c32-s36', 't373-s36-c32'
+    aj8 = _ajw_seq(8)
+    if not _ajw_check(8, aj8):
+        raise SystemExit('F464: aj(8) no pasa la comprobación; no se guarda nada')
+    rows = []
+    for t in ('flat', 'mountain'):
+        rows.append((f't480-{t}-c8-s8', cs, {'terrain': t, 'blue': 8, 'red': 8, 'redSpec': {'role': _mix(aj8)},
+                                              'role': _mix(aj8), 'minutes': 3}))
+        rows.append((f't480-{t}-s8-c8', sc, {'terrain': t, 'blue': 8, 'red': 8, 'role': _mix(aj8),
+                                              'redSpec': {'role': _mix(aj8)}, 'minutes': 3}))
+    presets = _copies(d, tuple(rows), 't480-', 'F464', lambda sid: 't480-monte-aj', seeds)
+    save(d); print(','.join(presets))
+
 def gen_qrgvaj466(seeds=30):
     """F446 (O7): 2.ª semilla de F444; copia exacta de gen_qrgvaj464 con GV M = 8/10/12/14 (sin la fila 16):
     t466-r8-gv{M} / t466-gv{M}-r8. 8 filas, preset t466-qr-gv8aj2, n = 30, minutes 3, sin mods, seed 54500
@@ -8445,7 +8506,9 @@ if __name__ == '__main__':
                    ('gen-cabcomp465', gen_cabcomp465), ('gen-qrgvaj466', gen_qrgvaj466),
                    ('gen-cabcomp467', gen_cabcomp467), ('gen-cabcomp471', gen_cabcomp471),
                    ('gen-cabcomp473', gen_cabcomp473), ('gen-vado474', gen_vado474),
-                   ('gen-puente475', gen_puente475), ('gen-terrenoaj476', gen_terrenoaj476)):
+                   ('gen-puente475', gen_puente475), ('gen-terrenoaj476', gen_terrenoaj476),
+                   ('gen-vado477', gen_vado477), ('gen-puente478', gen_puente478),
+                   ('gen-ordespejo479', gen_ordespejo479), ('gen-terrenoaj480', gen_terrenoaj480)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
