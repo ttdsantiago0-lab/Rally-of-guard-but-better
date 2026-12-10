@@ -8482,6 +8482,38 @@ def gen_vadocal483(seeds=5):
     presets = _copies(d, rows, 't483-', 'F467', lambda sid: 't483-vado-cal', seeds)
     save(d); print(','.join(presets))
 
+def gen_vado484(seeds=30):
+    """F468 (O7): terreno 3. Copia de gen_vado477 (red 40) con el kit s4a4 de gen_vadocal483 (role
+    mix:shield=4,archer=4), nada más: t484-rio-mantiene, t484-llano-mantiene, t484-rio-libre. Preset t484-vado-s4a4,
+    4 min, n = 30, sin mods, seed 58800 pareada. Sin Java."""
+    d = load()
+    base = 't146-altura-vind-flat-hold'
+    drop = ('instruction:', 'instructionAt:', 'family:')
+    hold = ['instruction:MANTENER_LINEA', 'instructionAt:0', 'family:terreno']
+    kit = 'mix:shield=4,archer=4'
+    rows = (('t484-rio-mantiene', base, {'terrain': 'river', 'role': kit, 'red': 40, 'dropTags': drop, 'tags': hold, 'minutes': 4}),
+            ('t484-llano-mantiene', base, {'terrain': 'flat', 'role': kit, 'red': 40, 'dropTags': drop, 'tags': hold, 'minutes': 4}),
+            ('t484-rio-libre', base, {'terrain': 'river', 'role': kit, 'red': 40, 'dropTags': drop, 'tags': ['family:terreno'],
+                                      'minutes': 4}))
+    presets = _copies(d, rows, 't484-', 'F468', lambda sid: 't484-vado-s4a4', seeds)
+    save(d); print(','.join(presets))
+
+def gen_ordtope485(seeds=30):
+    """F469 (O7): ¿acortar la espera (no quitarla) baja el pico de flanquear? Copia de gen_ordespejo479 con brazos base,
+    nodelay (+ord:nodelay), cap10 (+ord:delaycap:10), cap20 (+ord:delaycap:20), stag10 (+ord:stagger:10); ord:keep en
+    los no base como en F463. AVANZAR y FLANQUEAR. Filas t485-rr100-<i>-<brazo>. Preset t485-ord-tope, 4 min, n = 30,
+    sin mods, seed 59000 pareada. Java solo-sim (SlotQueue.simDelayCap / simStagger)."""
+    d = load()
+    rows = ()
+    for ins in ('AVANZAR', 'FLANQUEAR'):
+        tags = [f'instruction:{ins}', 'instructionAt:10', 'ordResp', 'nostuck', 'refuge:24']
+        for arm, extra in (('base', []), ('nodelay', ['ord:nodelay', 'ord:keep']),
+                           ('cap10', ['ord:delaycap:10', 'ord:keep']), ('cap20', ['ord:delaycap:20', 'ord:keep']),
+                           ('stag10', ['ord:stagger:10', 'ord:keep'])):
+            rows += ((f't485-rr100-{ins.lower()}-{arm}', 't353-rr100', {'tags': tags + extra}),)
+    presets = _copies(d, rows, 't485-', 'F469', lambda sid: 't485-ord-tope', seeds)
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -8565,7 +8597,8 @@ if __name__ == '__main__':
                    ('gen-vado477', gen_vado477), ('gen-puente478', gen_puente478),
                    ('gen-ordespejo479', gen_ordespejo479), ('gen-terrenoaj480', gen_terrenoaj480),
                    ('gen-montepiezas481', gen_montepiezas481), ('gen-topelod482', gen_topelod482),
-                   ('gen-vadocal483', gen_vadocal483)):
+                   ('gen-vadocal483', gen_vadocal483), ('gen-vado484', gen_vado484),
+                   ('gen-ordtope485', gen_ordtope485)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':

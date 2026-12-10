@@ -38,6 +38,16 @@ public final class SlotQueue {
 
     /** F265 (O7, sim only): tag {@code ord:nodelay} - no leadership delay for slots coming from a player instruction. */
     public static boolean simNoDelay;
+    /** F469 (O7, sim only): tag {@code ord:delaycap:N} - an instruction's slot waits min(leadership delay, N); -1 = off. */
+    public static int simDelayCap = -1;
+    /** F469 (O7, sim only): tag {@code ord:stagger:N} - an instruction's slot waits floorMod(uuid hash, N), ignoring the
+     *  leader; 0 = off. Both are read in SimExtras and reset at batch end (SimRunner.finishBatch). */
+    public static int simStagger = 0;
+
+    /** F265/F469: true when some sim tag changes the delay of an instruction's slot (UnitOrders marks those applies). */
+    public static boolean simInstrDelay() {
+        return simNoDelay || simDelayCap >= 0 || simStagger > 0;
+    }
     /** F265/F268 (O7): a re-queued guard keeps its ready tick and its place; only the target changes. Game default since
      *  F268 (key {@code [command] slotKeepTurn}). In a sim: TRUE = tag {@code ord:keep}, FALSE = tag {@code off:ordKeep},
      *  null = the key. Back to null at batch end (SimRunner.finishBatch). */
@@ -51,9 +61,14 @@ public final class SlotQueue {
     /** F265: true while {@code UnitOrders} applies a directive issued by {@code InstructionRunner} (set and cleared there). */
     public static boolean instrApply;
 
-    /** E3A A1 leadership delay, or 0 under {@code ord:nodelay} for an instruction's slot (F265). */
+    /** E3A A1 leadership delay, or 0 under {@code ord:nodelay} for an instruction's slot (F265); F469 cap / stagger. */
     private static int delay(Guard guard) {
-        if (simNoDelay && instrApply) return 0;
+        if (instrApply) {
+            if (simNoDelay) return 0;
+            if (simStagger > 0) return Math.floorMod(guard.getUUID().hashCode(), simStagger);
+            if (simDelayCap >= 0)
+                return Math.min(net.hfstack.rallyguard.force.Leadership.responseDelay(guard), simDelayCap);
+        }
         return net.hfstack.rallyguard.force.Leadership.responseDelay(guard);
     }
 

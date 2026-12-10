@@ -71,6 +71,17 @@ public final class SimExtras {
     private static long[] perfStart;
 
     /** Reset at the start of every run. */
+    /** F469: integer value of tag {@code key:N}, or {@code def} when absent or not a number. */
+    private static int intTag(SimScenario s, String key, int def) {
+        String v = s.tag(key);
+        if (v.isEmpty()) return def;
+        try {
+            return Integer.parseInt(v.trim());
+        } catch (NumberFormatException e) {
+            return def;
+        }
+    }
+
     public static void begin(SimScenario s) {
         scenario = s;
         perfStart = net.hfstack.rallyguard.debug.Perf.snapshot(); // E3B S: per-system cost of this run
@@ -218,6 +229,8 @@ public final class SimExtras {
                 : s.tags().contains("ord:bowWalk") ? 1 : s.tags().contains("off:bowWalk") ? -1 : 0; // F274 oracle / F275 game reading / F277 off / 0 = config key
         net.hfstack.rallyguard.command.SlotQueue.simNoDelay = s.tags().contains("ord:nodelay"); // F265
         net.hfstack.rallyguard.command.SlotQueue.simKeep = s.tags().contains("ord:keep") ? Boolean.TRUE : s.tags().contains("off:ordKeep") ? Boolean.FALSE : null; // F265/F268: null = config key
+        net.hfstack.rallyguard.command.SlotQueue.simDelayCap = intTag(s, "ord:delaycap", -1); // F469
+        net.hfstack.rallyguard.command.SlotQueue.simStagger = Math.max(0, intTag(s, "ord:stagger", 0)); // F469
         net.hfstack.rallyguard.command.SlotQueue.instrApply = false;
         net.hfstack.rallyguard.combat.Breach.simOff = s.tags().contains("off:breach"); // F53 (door:breach is set by SimRunner)
         net.hfstack.rallyguard.combat.Breach.simNoClose = s.tags().contains("door:noclose"); // F53
