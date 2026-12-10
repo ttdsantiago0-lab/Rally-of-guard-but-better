@@ -2016,3 +2016,11 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   llano no cambia nada (−3 s, z −0,5). La diferencia entre terrenos es real (−26 s, z −3,4).
 - Regla de campo: la coordinación del grupo rinde donde el enemigo llega escalonado (un vado); en campo abierto da
   igual. Nada cambia en el juego.
+
+## Ronda 495 (F478): de qué pieza sale la ventaja del grupo cuerpo a cuerpo (2026-12-10; `tools/torneo-data/t495/`; solo sim)
+- n = 30 pareadas por fila, 32 contra 32 cuerpo a cuerpo en las dos orientaciones. El grupo completo saca +23,5 pp de
+  vida a uno sin grupo (3.ª semilla, igual que la ronda 437). Apagando solo la ventana del golpe (esperar a que el
+  blanco salga de i-frames) la ventaja cae a 0,0; apagando el blanco compartido o la forma (formación, capitán,
+  órdenes) no cambia nada.
+- Regla de campo: en cuerpo a cuerpo de igual a igual, toda la ventaja de la coordinación es no gastar golpes en
+  i-frames. Es la pieza a dar a las facciones enemigas. Nada cambia en el juego.
