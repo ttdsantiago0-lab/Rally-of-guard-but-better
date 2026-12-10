@@ -8581,6 +8581,35 @@ def gen_vado490(seeds=30):
     presets = _copies(d, rows, 't490-', 'F474', lambda sid: 't490-vado-grupo-2', seeds)
     save(d); print(','.join(presets))
 
+def _check_copias(d, pares, ficha):
+    """F475/F476: cada fila nueva debe ser igual a su base salvo id/note; si no, no se guarda nada."""
+    by = {s['id']: s for s in d['scenarios']}
+    for sid, base in pares:
+        a = {k: v for k, v in by[sid].items() if k not in ('id', 'note')}
+        b = {k: v for k, v in by[base].items() if k not in ('id', 'note')}
+        if a != b:
+            raise SystemExit(f'{ficha}: {sid} difiere de {base}; no se guarda nada')
+
+def gen_replica491(seeds=30):
+    """F475 (O9): réplica de 600 con dos palancas y ancla 500. Copias exactas de t459-600-lod2ttl y t459-500-lod2ttl;
+    solo cambian id/note: t491-600-lod2ttl, t491-500-lod2ttl. Preset t491-replica-600, n = 30, 3 min, sin mods,
+    seed 60200 pareada. Sin Java."""
+    d = load()
+    pares = (('t491-600-lod2ttl', 't459-600-lod2ttl'), ('t491-500-lod2ttl', 't459-500-lod2ttl'))
+    presets = _copies(d, tuple((a, b, {}) for a, b in pares), 't491-', 'F475', lambda sid: 't491-replica-600', seeds)
+    _check_copias(d, pares, 'F475')
+    save(d); print(','.join(presets))
+
+def gen_vado492(seeds=30):
+    """F476 (O7): terreno 7, 3.ª semilla del vado. Copias exactas de las filas t490 (gen_vado490); solo cambian
+    id/note: t492-rio-full / t492-rio-indiv / t492-llano-full / t492-llano-indiv. Preset t492-vado-grupo-3, 4 min,
+    n = 30, sin mods, seed 60400 pareada. Sin Java."""
+    d = load()
+    pares = tuple((f't492-{n}-{a}', f't490-{n}-{a}') for n in ('rio', 'llano') for a in ('full', 'indiv'))
+    presets = _copies(d, tuple((a, b, {}) for a, b in pares), 't492-', 'F476', lambda sid: 't492-vado-grupo-3', seeds)
+    _check_copias(d, pares, 'F476')
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -8667,7 +8696,8 @@ if __name__ == '__main__':
                    ('gen-vadocal483', gen_vadocal483), ('gen-vado484', gen_vado484),
                    ('gen-ordtope485', gen_ordtope485), ('gen-vado486', gen_vado486),
                    ('gen-cabgrupo487', gen_cabgrupo487), ('gen-vado488', gen_vado488),
-                   ('gen-cabgrupo489', gen_cabgrupo489), ('gen-vado490', gen_vado490)):
+                   ('gen-cabgrupo489', gen_cabgrupo489), ('gen-vado490', gen_vado490),
+                   ('gen-replica491', gen_replica491), ('gen-vado492', gen_vado492)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
