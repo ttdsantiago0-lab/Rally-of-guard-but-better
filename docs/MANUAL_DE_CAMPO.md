@@ -2009,3 +2009,10 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   recibido. Las bajas evitadas son los escudos cuerpo a cuerpo; los arcos sobreviven igual.
 - La ventana de fuego da algo más de la mitad (57 %); el resto es otra pieza del grupo aún sin aislar. Nada cambia en
   el juego.
+
+## Ronda 492 (F476): el grupo acorta solo en el agua (2026-12-10; `tools/torneo-data/t492/`; solo sim)
+- **Confirmado con 3 semillas** (n = 90 pareadas, unida a las rondas 488 y 490): con un río delante, la línea
+  coordinada acaba con 40 vindicadores ~29 s antes que sin grupo (z −5,9) y recibe menos daño (−12, z −4,5); en
+  llano no cambia nada (−3 s, z −0,5). La diferencia entre terrenos es real (−26 s, z −3,4).
+- Regla de campo: la coordinación del grupo rinde donde el enemigo llega escalonado (un vado); en campo abierto da
+  igual. Nada cambia en el juego.
