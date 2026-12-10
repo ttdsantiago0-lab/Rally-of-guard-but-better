@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (40)
+## Vivas (44)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -68,6 +68,10 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F385]] | O9 | lanzada | 2026-12-05 | ¿Cuesta tick `quickRetarget` por defecto en el tope de 400? |
 | [[F453]] |  | lanzada | 2026-12-07 | Regresión: ¿la fila roja de escolta de F452 es ruido? (reg-escolta con otra semilla) |
+| [[F461]] | O7 | pendiente | 2026-12-10 | Terreno 2: ¿el río paga cuando el rojo llega a tocar? (40 vindicadores) |
+| [[F462]] | O7 | pendiente | 2026-12-10 | Termópilas 2: el puente con el azul a 6 bloques de la lava |
+| [[F463]] | O7 | pendiente | 2026-12-10 | Órdenes rápidas: ¿cuál de las dos esperas da la velocidad y cuál el pico de tick? |
+| [[F464]] | O7 | pendiente | 2026-12-10 | Guardias contra guardias en monte, 2.ª semilla: ¿la cresta corta la coordinación? |
 
 ## Cerradas recientes (20 de 431; todas en las notas de objetivo)
 
@@ -90,7 +94,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F455]] | O7 | CONFIRMA, M\* ≈ 111,2 (≈ 1,74×); unión con F410 (n = 60, 2 semillas) M\* ≈ 111,0 (≈ 1,73×) |
 | [[F456]] |  | CAMBIÓ EL CÓDIGO |
 | [[F457]] | O7 | SON LAS ESPERAS en tiempo y vivos; el coste `ordTickP99` supera el tope de 2× base |
-| [[F458]] | O7 | (en [[Turnos 2026-12-10]]) Veredicto: |
+| [[F458]] | O7 | (en [[Turnos 2026-12-10]]) Veredictos nuevos y objetivos. |
 | [[F459]] | O7 | NO MIDE (la lava mata azules) |
 | [[F460]] | O7 | ROBUSTA: la coordinación paga también en terreno roto |
 
