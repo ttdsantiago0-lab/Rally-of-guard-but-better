@@ -1970,3 +1970,9 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
 - 8 con Rally completo siguen ganando a 8 individuales fuera del llano: bosque +12,6 pp de vida (igual que llano,
   +14,2), monte +8,2 pp (menos ventaja: la cresta corta la vista, las peleas duran 19 s en vez de 12 y la puntería de
   los dos bandos cae al 62 %). **La coordinación aguanta en terreno roto; en monte paga menos.**
+
+## Ronda 480 (F464): el monte con 2.ª semilla (2026-12-10; `tools/torneo-data/t480/`; solo sim)
+
+- Con dos semillas (n = 60) el monte queda claramente por debajo del llano: la ventaja del Rally completo baja de
+  +14–17 pp de vida a +8–10 pp (−6,7 ± 2,2, −3,1 EE). **Tras una cresta la coordinación sigue ganando, pero paga la
+  mitad**; la puntería de los dos bandos cae del 85 % al 62 % y las peleas duran el doble.
