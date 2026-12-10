@@ -1988,3 +1988,10 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   en llano (+0,83, z 4,1), más vida, menos daño recibido y la pelea en 56 s en vez de 100.
 - El río no evita las ~4 bajas de siempre; quita las malas corridas del llano (15/30 perdían más de 4, y 1 la ganó el
   rojo). Soltar la línea en el río (`libre`) es igual en bajas y más rápido. Una semilla; nada cambia en el juego.
+
+## Ronda 486 (F470): el vado, 2.ª semilla (2026-12-10; `tools/torneo-data/t486/`; solo sim)
+- **Confirmado con 2 semillas** (n = 60 pareadas): 8 guardias (4 escudos + 4 arcos) que mantienen la línea detrás de
+  un río contra 40 vindicadores terminan con +0,83 vivos de 8 más que en llano (z 5,9), +16,7 de vida, menos daño
+  recibido y la pelea ~44 s más corta. La 2.ª semilla repite la 1.ª (+0,83, z 4,2).
+- Regla de campo: si hay un río entre la línea y una horda cuerpo a cuerpo, defiéndelo; no salva las primeras bajas,
+  evita las malas peleas (en llano 17/30 perdían más de la mitad, en río 2/30). Nada cambia en el juego.
