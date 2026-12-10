@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-10T05:25:00Z",
+  "ultimo_turno": "2026-12-10T06:10:00Z",
   "dia": "2026-12-10",
   "turnos_hoy": {
     "orquestador": 8,
@@ -425,7 +425,8 @@
     "F465+F466+F467 (10-dic t4 Opus, un solo ejecutor): monte por piezas seed 58200; tope lod3/lod4 a 600 seed 58400; vado calibracion s4a4 seed 58600",
     "F468+F469 (un solo turno de ejecutor, orquestador t5 10-dic)",
     "F470+F471 (un solo ejecutor, orquestador t6 10-dic Opus): vado 2.a semilla seed 59200; caballeria ablacion de grupo a 112 seed 59400 bestiario",
-    "F472 (10-dic t7 Opus, un solo ejecutor): vado con ablacion de grupo full/indiv en rio y llano, seed 59600"
+    "F472 (10-dic t7 Opus, un solo ejecutor): vado con ablacion de grupo full/indiv en rio y llano, seed 59600",
+    "F473+F474 (10-dic t8 Opus, un solo ejecutor): cab ablacion de grupo 2.a semilla seed 59800 bestiario; vado grupo con segundos como principal seed 60000"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -785,10 +786,12 @@
     "F467": "despachada 10-dic t4 (t483-vado-cal, n=5, seed 58600)",
     "F462": "lote terminado (run 48468235814), falta veredicto del analista",
     "F468": "despachada 10-dic t5",
-    "F469": "despachada 10-dic t5",
+    "F469": "CERRADA: SOLO EN AVANZAR (pico de flanquear no es el reparto; leer codigo, Fable)",
     "F470": "CERRADA: CONFIRMA vado s4a4 r40, union n=60 +0,83 vivos z 5,9",
-    "F471": "despachada 10-dic t6 con F470 (ejecutor run 48476494967, comprobado)",
-    "F472": "despachada 10-dic t7 (ejecutor run 48479424667 tras cancelar 48479329384 que salio sin la ficha, seed 59600)"
+    "F471": "CERRADA: NEUTRO (+0,53 vivos z 1,9); 2.a semilla en F473",
+    "F472": "CERRADA: SOLO TERRENO en vivos (techo 4); segundos -27 s z -3,4 -> F474",
+    "F473": "despachada 10-dic t8 (cab grupo 2.a semilla, seed 59800, bestiario)",
+    "F474": "despachada 10-dic t8 (vado grupo segundos 2.a semilla, seed 60000)"
   },
   "pendiente_fable": [
     "PENDIENTE 10-dic t5 (Opus): (1) PRIMERO lectura de codigo de la escolta (regla_escolta, ac89d12c..e9d41eac); (2) F465 ES FIRE: leer combat/FireWindows y por que la ventana de fuego vale 0 en monte (cresta, linea de vista); (3) casa de O3; (4) escala: F466 dira si el freno fuerte llega a 600; (5) si F469 dice SOLO EN AVANZAR, ver que cubo de tick crece al flanquear",
@@ -899,7 +902,8 @@
     "F358+F361 (4-dic, analista Opus): (a) Luxtructosaurus NI CON 16 arcos: se cura 96-99 % del dano; los impactos utiles se quedan en ~400/300 s con 4-16 arcos (84 % en i-frames a 16): tope por i-frames + cura; leer la cura de AC o probar fire:sync. (b) atasco stuck junto al Remnant NO ES meleeSync (off 71 % vs sync 54 % en b8, mismo retrato: a alcance, jefe de blanco, ~50 s sin golpe): la causa esta en otro sitio (jefe, alcance, camino)",
     "5-dic (Opus analista): F379 ERA EL COSTE con efecto enorme (mixto 64 dE +30 pp, 20 EE; tambien arcos 64 +11 y m16 +7). Antes de defecto (regla 3): 2.o lote otra semilla + regresion, y nueva escalera M* del mixto 64 con la etiqueta (Ebar(70) ya +20). Revisar si cooldown 2 tras iframeRetarget es solo 'no perder el tiro' o ademas gana cadencia (tiros del completo suben +23 % pero siguen bajo el individual en base)",
     "5-dic t6 (Opus): O2 duro ESTANCADO (F318, F299, F383): leer por que los guardias no llegan al ultimo Pax entre casas (regla 8; ya pedido el 2-dic t7) antes de cualquier ficha de aldea",
-    "6-dic analista: F405 parejas v2 ESTORBA con la prueba de vida cumplida (-26 a -31 pp de E a 8 y 16): 2.o resultado sin ventaja de MeleePairs (regla 8). F397: quickRetarget a 400 cumple 38 % frente a 88 % sin la regla (coste a escala). F401: la cabana con 24 no mide (vivos clavado en 4, tope 37-40 %)"
+    "6-dic analista: F405 parejas v2 ESTORBA con la prueba de vida cumplida (-26 a -31 pp de E a 8 y 16): 2.o resultado sin ventaja de MeleePairs (regla 8). F397: quickRetarget a 400 cumple 38 % frente a 88 % sin la regla (coste a escala). F401: la cabana con 24 no mide (vivos clavado en 4, tope 37-40 %)",
+    "10-dic t8 (Opus orquestador): F469 SOLO EN AVANZAR: el pico de tick de flanquear (4,2-5,0 ms, 2,35-2,94x) no es el reparto del primer paso; leer que cubo de tick crece al flanquear (regla 8, 2.o fallo del tope de ordenes tras F457)"
   ],
   "ultimo_por_rol": {
     "orquestador": "2026-12-10T05:46:16Z",
