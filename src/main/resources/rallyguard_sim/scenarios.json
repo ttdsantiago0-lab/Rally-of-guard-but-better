@@ -9746,6 +9746,25 @@
    ],
    "seeds": 30,
    "minutes": 4
+  },
+  "t489-cab-grupo-2": {
+   "scenarios": [
+    "t489-full",
+    "t489-indiv",
+    "t489-nofire"
+   ],
+   "seeds": 30,
+   "minutes": 3
+  },
+  "t490-vado-grupo-2": {
+   "scenarios": [
+    "t490-rio-full",
+    "t490-rio-indiv",
+    "t490-llano-full",
+    "t490-llano-indiv"
+   ],
+   "seeds": 30,
+   "minutes": 4
   }
  },
  "checks": [
@@ -152784,6 +152803,273 @@
     "off:group"
    ],
    "note": "F472: copia de t146-altura-vind-flat-hold, terrain = flat, role = mix:shield=4,archer=4, red = 40, dropTags = ('instruction:', 'instructionAt:', 'family:'), tags = ['instruction:MANTENER_LINEA', 'instructionAt:0', 'family:terreno', 'off:group'], minutes = 4",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 40,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t489-full",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:pillager",
+    "comp:cab",
+    "food:pack",
+    "off:morale",
+    "lab:C",
+    "family:fuego",
+    "rider:kite",
+    "redHand:scguns:pax",
+    "measuredist",
+    "arena:160",
+    "unit:4"
+   ],
+   "note": "F473: copia de t79-p48-cab-escudos, red = 112",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield@m=4,archer@m=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 112,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t489-indiv",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:pillager",
+    "comp:cab",
+    "food:pack",
+    "off:morale",
+    "lab:C",
+    "family:fuego",
+    "rider:kite",
+    "redHand:scguns:pax",
+    "measuredist",
+    "arena:160",
+    "unit:4",
+    "off:group"
+   ],
+   "note": "F473: copia de t79-p48-cab-escudos, red = 112, tags = ['off:group']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield@m=4,archer@m=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 112,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t489-nofire",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:pillager",
+    "comp:cab",
+    "food:pack",
+    "off:morale",
+    "lab:C",
+    "family:fuego",
+    "rider:kite",
+    "redHand:scguns:pax",
+    "measuredist",
+    "arena:160",
+    "unit:4",
+    "off:group:fire"
+   ],
+   "note": "F473: copia de t79-p48-cab-escudos, red = 112, tags = ['off:group:fire']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield@m=4,archer@m=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 112,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t490-rio-full",
+   "terrain": "river",
+   "distance": 30,
+   "position": "front",
+   "minutes": 4,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "nostuck",
+    "instruction:MANTENER_LINEA",
+    "instructionAt:0",
+    "family:terreno"
+   ],
+   "note": "F474: copia de t146-altura-vind-flat-hold, terrain = river, role = mix:shield=4,archer=4, red = 40, dropTags = ('instruction:', 'instructionAt:', 'family:'), tags = ['instruction:MANTENER_LINEA', 'instructionAt:0', 'family:terreno'], minutes = 4",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 40,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t490-rio-indiv",
+   "terrain": "river",
+   "distance": 30,
+   "position": "front",
+   "minutes": 4,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "nostuck",
+    "instruction:MANTENER_LINEA",
+    "instructionAt:0",
+    "family:terreno",
+    "off:group"
+   ],
+   "note": "F474: copia de t146-altura-vind-flat-hold, terrain = river, role = mix:shield=4,archer=4, red = 40, dropTags = ('instruction:', 'instructionAt:', 'family:'), tags = ['instruction:MANTENER_LINEA', 'instructionAt:0', 'family:terreno', 'off:group'], minutes = 4",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 40,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t490-llano-full",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 4,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "nostuck",
+    "instruction:MANTENER_LINEA",
+    "instructionAt:0",
+    "family:terreno"
+   ],
+   "note": "F474: copia de t146-altura-vind-flat-hold, terrain = flat, role = mix:shield=4,archer=4, red = 40, dropTags = ('instruction:', 'instructionAt:', 'family:'), tags = ['instruction:MANTENER_LINEA', 'instructionAt:0', 'family:terreno'], minutes = 4",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 40,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t490-llano-indiv",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 4,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "nostuck",
+    "instruction:MANTENER_LINEA",
+    "instructionAt:0",
+    "family:terreno",
+    "off:group"
+   ],
+   "note": "F474: copia de t146-altura-vind-flat-hold, terrain = flat, role = mix:shield=4,archer=4, red = 40, dropTags = ('instruction:', 'instructionAt:', 'family:'), tags = ['instruction:MANTENER_LINEA', 'instructionAt:0', 'family:terreno', 'off:group'], minutes = 4",
    "blue": {
     "kind": "guard",
     "count": 8,

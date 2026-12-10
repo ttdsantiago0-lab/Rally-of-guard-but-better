@@ -8555,6 +8555,32 @@ def gen_vado488(seeds=30):
     presets = _copies(d, rows, 't488-', 'F472', lambda sid: 't488-vado-grupo', seeds)
     save(d); print(','.join(presets))
 
+def gen_cabgrupo489(seeds=30):
+    """F473 (O4): 2.ª semilla de F471. Copia exacta de gen_cabgrupo487; solo cambian los nombres de fila: t489-full,
+    t489-indiv (off:group), t489-nofire (off:group:fire). Preset t489-cab-grupo-2, n = 30, mods=bestiario, seed 59800
+    pareada. Sin Java."""
+    d = load()
+    rows = tuple((f't489-{arm}', 't79-p48-cab-escudos', dict({'red': 112}, **({'tags': [t]} if t else {})))
+                 for arm, t in (('full', None), ('indiv', 'off:group'), ('nofire', 'off:group:fire')))
+    presets = _copies(d, rows, 't489-', 'F473', lambda sid: 't489-cab-grupo-2', seeds)
+    save(d); print(','.join(presets))
+
+def gen_vado490(seeds=30):
+    """F474 (O7): terreno 6, 2.ª semilla de F472 con segundos como principal. Copia exacta de gen_vado488; solo cambian
+    los nombres de fila: t490-rio-full / t490-rio-indiv / t490-llano-full / t490-llano-indiv. Preset t490-vado-grupo-2,
+    4 min, n = 30, sin mods, seed 60000 pareada. Sin Java."""
+    d = load()
+    base = 't146-altura-vind-flat-hold'
+    drop = ('instruction:', 'instructionAt:', 'family:')
+    hold = ['instruction:MANTENER_LINEA', 'instructionAt:0', 'family:terreno']
+    kit = 'mix:shield=4,archer=4'
+    rows = tuple((f't490-{name}-{arm}', base, {'terrain': terr, 'role': kit, 'red': 40, 'dropTags': drop,
+                                               'tags': hold + extra, 'minutes': 4})
+                 for name, terr in (('rio', 'river'), ('llano', 'flat'))
+                 for arm, extra in (('full', []), ('indiv', ['off:group'])))
+    presets = _copies(d, rows, 't490-', 'F474', lambda sid: 't490-vado-grupo-2', seeds)
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -8640,7 +8666,8 @@ if __name__ == '__main__':
                    ('gen-montepiezas481', gen_montepiezas481), ('gen-topelod482', gen_topelod482),
                    ('gen-vadocal483', gen_vadocal483), ('gen-vado484', gen_vado484),
                    ('gen-ordtope485', gen_ordtope485), ('gen-vado486', gen_vado486),
-                   ('gen-cabgrupo487', gen_cabgrupo487), ('gen-vado488', gen_vado488)):
+                   ('gen-cabgrupo487', gen_cabgrupo487), ('gen-vado488', gen_vado488),
+                   ('gen-cabgrupo489', gen_cabgrupo489), ('gen-vado490', gen_vado490)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
