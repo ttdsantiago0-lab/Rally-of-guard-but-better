@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (42)
+## Vivas (44)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -70,6 +70,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F453]] |  | lanzada | 2026-12-07 | Regresión: ¿la fila roja de escolta de F452 es ruido? (reg-escolta con otra semilla) |
 | [[F466]] | O9 | lanzada | 2026-12-10 | Escala: ¿un freno de IA más fuerte (`lod:ai:3:0`, `lod:ai:4:0`) lleva el espejo a 600? |
 | [[F469]] | O7 | lanzada | 2026-12-10 | Órdenes rápidas: ¿acortar la espera (no quitarla) baja el pico de flanquear? |
+| [[F470]] | O7 | pendiente | 2026-12-10 | Terreno 4: 2.ª semilla del vado s4a4 r40 |
+| [[F471]] | O4 | pendiente | 2026-12-10 | Caballería: ¿paga la capa de grupo montada? (ablación a 112 Pax) |
 
 ## Cerradas recientes (20 de 438; todas en las notas de objetivo)
 
@@ -89,7 +91,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F459]] | O7 | NO MIDE (la lava mata azules) |
 | [[F460]] | O7 | ROBUSTA: la coordinación paga también en terreno roto |
 | [[F461]] | O7 | NO MIDE (techo otra vez) |
-| [[F462]] | O7 | (en [[Turnos 2026-12-10]]) Sin pausa. En vuelo: [[F462]] y [[F463]]. Veredictos nuevos desde el turno 3: [[F461]] NO MIDE y [[F464]] LA CRESTA LA |
+| [[F462]] | O7 | (en [[Turnos 2026-12-10]]) [[F462]]. Sin pausa (`regla_escolta` sigue: nada a defecto). Veredicto nuevo desde el turno 5: [[F468]] EL RÍO PAGA |
 | [[F463]] | O7 | BASTA NODELAY SOLO EN AVANZAR |
 | [[F464]] | O7 | LA CRESTA LA CORTA |
 | [[F465]] | O7 | ES FIRE |
