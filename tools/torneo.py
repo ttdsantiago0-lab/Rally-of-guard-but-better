@@ -8671,6 +8671,33 @@ def gen_volea496(seeds=30):
         assert a == b and ta == tb + list(ch.get('tags', ())), sid
     save(d); print(','.join(presets))
 
+def gen_cabpiezas497(seeds=30):
+    """F481 (O4): caballería, ¿qué pieza del grupo da el resto (no fuego)? Copias de t489-full (gen_cabgrupo489: base
+    t79-p48-cab-escudos, red 112, montados) cambiando solo la etiqueta del azul: t497-full / -indiv (off:group) /
+    -nofire (off:group:fire) / -notarget (off:group:target) / -noform (off:group:form). Preset t497-cab-piezas,
+    n = 30, mods=bestiario, seed 61700 pareada. Sin Java."""
+    d = load()
+    arms = (('full', []), ('indiv', ['off:group']), ('nofire', ['off:group:fire']),
+            ('notarget', ['off:group:target']), ('noform', ['off:group:form']))
+    filas = tuple((f't497-{arm}', 't489-full', extra) for arm, extra in arms)
+    presets = _copies(d, tuple((a, b, {'tags': e} if e else {}) for a, b, e in filas), 't497-', 'F481',
+                      lambda sid: 't497-cab-piezas', seeds)
+    _check_piezas(d, filas, 'F481')
+    save(d); print(','.join(presets))
+
+def gen_vado498(seeds=30):
+    """F482 (O7): terreno 6, 2.ª semilla de F477. Copia exacta de gen_vado494 (copias de t488-rio-full); solo cambian
+    los nombres de fila: t498-rio-full / -indiv / -nofire / -notarget / -noform. Preset t498-vado-piezas-2, n = 30,
+    sin mods, seed 61900 pareada. Sin Java."""
+    d = load()
+    arms = (('full', []), ('indiv', ['off:group']), ('nofire', ['off:group:fire']),
+            ('notarget', ['off:group:target']), ('noform', ['off:group:form']))
+    filas = tuple((f't498-rio-{arm}', 't488-rio-full', extra) for arm, extra in arms)
+    presets = _copies(d, tuple((a, b, {'tags': e} if e else {}) for a, b, e in filas), 't498-', 'F482',
+                      lambda sid: 't498-vado-piezas-2', seeds)
+    _check_piezas(d, filas, 'F482')
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -8760,7 +8787,8 @@ if __name__ == '__main__':
                    ('gen-cabgrupo489', gen_cabgrupo489), ('gen-vado490', gen_vado490),
                    ('gen-replica491', gen_replica491), ('gen-vado492', gen_vado492),
                    ('gen-vado494', gen_vado494), ('gen-piezas495', gen_piezas495),
-                   ('gen-volea496', gen_volea496)):
+                   ('gen-volea496', gen_volea496), ('gen-cabpiezas497', gen_cabpiezas497),
+                   ('gen-vado498', gen_vado498)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
