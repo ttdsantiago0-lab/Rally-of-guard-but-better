@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-11T05:25:00Z",
+  "ultimo_turno": "2026-12-11T05:45:00Z",
   "dia": "2026-12-11",
   "turnos_hoy": {
     "orquestador": 4,
@@ -433,7 +433,8 @@
     "F475+F476 (un solo turno de ejecutor, 10-dic t9)",
     "F477+F478 (un solo ejecutor, 10-dic t10 Opus)",
     "F479+F480 (un solo ejecutor, 11-dic t1 Fable): reg-escolta main vs rama seeds 61000-61300; volley:gameTime en O2 duro seed 61500. Analista: t491-replica-600, t494-vado-piezas",
-    "F481+F482 (un solo ejecutor, 11-dic t3 Opus): cab piezas montada seed 61700 bestiario; vado piezas 2.a semilla seed 61900"
+    "F481+F482 (un solo ejecutor, 11-dic t3 Opus): cab piezas montada seed 61700 bestiario; vado piezas 2.a semilla seed 61900",
+    "F483 (re-despacho 11-dic t5: el ejecutor de 05:20 solo lanzó F484)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -805,8 +806,10 @@
     "F478": "CERRADA: ES FIRE (espejo cac 32: la ventana del golpe da el 100 % del +23,5 pp; blanco y forma 0)",
     "F479": "CERRADA: OTRA COMBINACION (viejo/main 8/32, rama 3/32; entorno descartado; con 7-dic rama 3/64 p=0,006)",
     "F480": "CERRADA: NO ERA (tope por reloj de pared: con volley:gameTime el tope cae 100 % y el arco alto x2, pero Pax vivos y estricta |z|<=1,7 con signos mixtos; sin intento; proponer tope a tiempo de juego cuando la escolta se resuelva)",
-    "F481": "despachada 11-dic t3 (t497-cab-piezas, seed 61700, bestiario)",
-    "F482": "CERRADA: CONFIRMA ES FIRE (2.a semilla 61900: ventana +23,0 s z 2,7, 81 % de T; union n=60 +25,0 s z 4,7, 84 %; blanco y forma ruido)"
+    "F481": "t497-cab-piezas en vuelo (run 48717260302)",
+    "F482": "CERRADA: CONFIRMA ES FIRE (2.a semilla 61900: ventana +23,0 s z 2,7, 81 % de T; union n=60 +25,0 s z 4,7, 84 %; blanco y forma ruido)",
+    "F484": "t499-volea-reloj-2 en vuelo (run 48720050851)",
+    "F483": "re-despachada 11-dic t5"
   },
   "pendiente_fable": [
     "PENDIENTE 11-dic t3 (Opus): (1) ESCOLTA tras F479 (main 8/32, rama 3/32, entorno descartado): el diff ac89d12c..e9d41eac sigue sin nada que actue sin etiqueta (releido por Opus); NO escribir reversion de codigo que no corre. Opciones: (a) biseccion por commit, que pide crear una etiqueta git apuntando a ac89d12c (regla del equipo = David, preguntado en #5); (b) si no, rehacer la referencia de la fila con main como control pareado; (2) F465/F480 FireWindows en monte y tope de voleas; (3) F469 pico de flanquear (2.o fallo); (4) casa de O3; (5) pieza de grupo para O7 tras F478/F477 (y F481 dira si montada es blanco o forma); (6) O9: 600 pide otra palanca (F475 TOPE 500)",
@@ -931,5 +934,5 @@
   "fable_dia": "2026-12-11",
   "fable_hoy": 1,
   "ultimo_fable": "2026-12-11T04:31:05Z",
-  "regla_escolta": "David 2026-12-10 (issue #4, opcion b): pausa quitada salvo escolta; NADA pasa a valor por defecto hasta que t17-escolta-esqueletos-escudo-defender vuelva a verde. Siguiente turno Fable del orquestador: leer ac89d12c..e9d41eac (kite:los, retreat:arriveHold, struct:*), arreglar lo que actua sin etiqueta y confirmar con regresion. | F483 despachada (11-dic t4): 2.o lote main contra rama, seeds 61400-61700, union n=64 por brazo."
+  "regla_escolta": "David 2026-12-10 (issue #4, opcion b): pausa quitada salvo escolta; NADA pasa a valor por defecto hasta que t17-escolta-esqueletos-escudo-defender vuelva a verde. Siguiente turno Fable del orquestador: leer ac89d12c..e9d41eac (kite:los, retreat:arriveHold, struct:*), arreglar lo que actua sin etiqueta y confirmar con regresion. | F483 despachada (11-dic t4): 2.o lote main contra rama, seeds 61400-61700, union n=64 por brazo. | 11-dic t5: F483 no se lanzó en el turno anterior; re-despachada sola."
 }
