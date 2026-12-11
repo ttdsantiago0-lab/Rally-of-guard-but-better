@@ -72,14 +72,12 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F475]] | O9 | lanzada | 2026-12-10 | Escala: réplica de 600 con las dos palancas (`lod:ai:2:0` + `arrows:ttl:20`) y ancla 500 |
 | [[F477]] | O7 | lanzada | 2026-12-10 | Terreno 6: ¿qué pieza del grupo acorta el río? |
 | [[F481]] | O4 | pendiente | 2026-12-11 | Caballería: ¿qué pieza del grupo da el 43 % que no es fuego? |
-| [[F482]] | O7 | pendiente | 2026-12-11 | Terreno 6: 2.ª semilla de las piezas del río |
+| [[F483]] |  | pendiente | 2026-12-11 | Escolta roja: 2.º lote `main` contra rama (unión n = 64 por brazo) |
 
-## Cerradas recientes (20 de 448; todas en las notas de objetivo)
+## Cerradas recientes (20 de 450; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F458]] | O7 | (en [[Turnos 2026-12-10]]) Veredictos nuevos y objetivos. |
-| [[F459]] | O7 | NO MIDE (la lava mata azules) |
 | [[F460]] | O7 | ROBUSTA: la coordinación paga también en terreno roto |
 | [[F461]] | O7 | NO MIDE (techo otra vez) |
 | [[F462]] | O7 | (en [[Turnos 2026-12-10]]) [[F462]]. Sin pausa (`regla_escolta` sigue: nada a defecto). Veredicto nuevo desde el turno 5: [[F468]] EL RÍO PAGA |
@@ -98,6 +96,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F478]] | O7 | (en [[Turnos 2026-12-11]]) Veredicto nuevo. |
 | [[F479]] |  | Veredicto |
 | [[F480]] | O2 | NO ERA |
+| [[F482]] | O7 | (en [[Turnos 2026-12-11]]) Veredictos nuevos. |
+| [[F484]] | O2 | (en [[Turnos 2026-12-11]]) [[F484]] (armas y aldea, O2): 2.ª semilla de `volley:gameTime` con criterio "NO DAÑA", para dejar lista la corrección |
 
 ## Objetivos
 
