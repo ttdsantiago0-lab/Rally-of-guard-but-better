@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (44)
+## Vivas (46)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -72,6 +72,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F475]] | O9 | lanzada | 2026-12-10 | Escala: réplica de 600 con las dos palancas (`lod:ai:2:0` + `arrows:ttl:20`) y ancla 500 |
 | [[F477]] | O7 | lanzada | 2026-12-10 | Terreno 6: ¿qué pieza del grupo acorta el río? |
 | [[F480]] | O2 | lanzada | 2026-12-11 | El tope de voleas va por reloj de pared: ¿frena el fuego sin visión en las simulaciones? |
+| [[F481]] | O4 | pendiente | 2026-12-11 | Caballería: ¿qué pieza del grupo da el 43 % que no es fuego? |
+| [[F482]] | O7 | pendiente | 2026-12-11 | Terreno 6: 2.ª semilla de las piezas del río |
 
 ## Cerradas recientes (20 de 447; todas en las notas de objetivo)
 

@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-11T04:37:19Z",
+  "ultimo_turno": "2026-12-11T04:57:50Z",
   "dia": "2026-12-11",
   "turnos_hoy": {
     "orquestador": 2,
@@ -143,7 +143,8 @@
     "7-dic t12: PAUSA por R1 (regresion roja dos checks seguidos en t17-escolta-esqueletos-escudo-defender, 0/32 tras ac89d12c). Pedido en issue #4: autorizar lectura de codigo Fable / revertir el rango / aceptar la fila",
     "2026-12-10: David respondio en #4 la regresion (b) y el presupuesto (analista 60). Siguen abiertas O2, O8, O10 y las reservadas 1-5 de #4; se trasladan al issue nuevo de hoy",
     "11-dic t1 (Fable): diagnostico de la escolta hecho: el codigo del rango no toca la fila; F479 decide entre codigo y entorno. Si sale ENTORNO, pedir a David rehacer la referencia de la fila (issue #5). No bloquea",
-    "11-dic t1: los turnos del equipo fallaron al arrancar desde el 10-dic 06:40 UTC (is_error del motor) y el equipo estuvo ~22 h parado con dos lotes sin leer. Informar a David (no bloquea)"
+    "11-dic t1: los turnos del equipo fallaron al arrancar desde el 10-dic 06:40 UTC (is_error del motor) y el equipo estuvo ~22 h parado con dos lotes sin leer. Informar a David (no bloquea)",
+    "11-dic t3: escolta (regla_escolta): F479 descarta el entorno (main 8/32 hoy) pero no separa commits; la biseccion por commit necesita una etiqueta git sobre ac89d12c y luego e9d41eac (hoy prohibido crear ramas/etiquetas). Preguntado en #5"
   ],
   "despachadas": [
     "F15",
@@ -431,7 +432,8 @@
     "F473+F474 (10-dic t8 Opus, un solo ejecutor): cab ablacion de grupo 2.a semilla seed 59800 bestiario; vado grupo con segundos como principal seed 60000",
     "F475+F476 (un solo turno de ejecutor, 10-dic t9)",
     "F477+F478 (un solo ejecutor, 10-dic t10 Opus)",
-    "F479+F480 (un solo ejecutor, 11-dic t1 Fable): reg-escolta main vs rama seeds 61000-61300; volley:gameTime en O2 duro seed 61500. Analista: t491-replica-600, t494-vado-piezas"
+    "F479+F480 (un solo ejecutor, 11-dic t1 Fable): reg-escolta main vs rama seeds 61000-61300; volley:gameTime en O2 duro seed 61500. Analista: t491-replica-600, t494-vado-piezas",
+    "F481+F482 (un solo ejecutor, 11-dic t3 Opus): cab piezas montada seed 61700 bestiario; vado piezas 2.a semilla seed 61900"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -801,10 +803,13 @@
     "F476": "CERRADA: SOLO EN EL AGUA (union n=90 interaccion -25,8 s z -3,4; llano z -0,5) -> F477",
     "F477": "lote terminado (20261210-063734-t494-vado-piezas), analista despachado 11-dic t1",
     "F478": "CERRADA: ES FIRE (espejo cac 32: la ventana del golpe da el 100 % del +23,5 pp; blanco y forma 0)",
-    "F479": "despachada 11-dic t1 (reg-escolta sobre main y sobre la rama, seeds 61000-61300, 8 lotes)",
-    "F480": "despachada 11-dic t1 (t496-volea-reloj, volley:gameTime, seed 61500)"
+    "F479": "CERRADA: OTRA COMBINACION (viejo/main 8/32, rama 3/32; entorno descartado; con 7-dic rama 3/64 p=0,006)",
+    "F480": "despachada 11-dic t1 (t496-volea-reloj, volley:gameTime, seed 61500)",
+    "F481": "despachada 11-dic t3 (t497-cab-piezas, seed 61700, bestiario)",
+    "F482": "despachada 11-dic t3 (t498-vado-piezas-2, seed 61900, sin mods)"
   },
   "pendiente_fable": [
+    "PENDIENTE 11-dic t3 (Opus): (1) ESCOLTA tras F479 (main 8/32, rama 3/32, entorno descartado): el diff ac89d12c..e9d41eac sigue sin nada que actue sin etiqueta (releido por Opus); NO escribir reversion de codigo que no corre. Opciones: (a) biseccion por commit, que pide crear una etiqueta git apuntando a ac89d12c (regla del equipo = David, preguntado en #5); (b) si no, rehacer la referencia de la fila con main como control pareado; (2) F465/F480 FireWindows en monte y tope de voleas; (3) F469 pico de flanquear (2.o fallo); (4) casa de O3; (5) pieza de grupo para O7 tras F478/F477 (y F481 dira si montada es blanco o forma); (6) O9: 600 pide otra palanca (F475 TOPE 500)",
     "PENDIENTE 11-dic t1 (Fable): (1) escolta LEIDA: el Java del rango no actua en la fila; F479 separa codigo de entorno; (2) F465 ES FIRE en monte: leer combat/FireWindows, y mirar si el tope de voleas por reloj (F480) explica parte; (3) F469 pico de flanquear (2.o fallo, leer codigo); (4) casa de O3; (5) F478 ES FIRE (blanco y forma aportan 0 en el espejo cac 32): disenar la siguiente pieza de grupo (apoyo mutuo / escudo que cubre) para O7, con F477 leido",
     "PENDIENTE 10-dic t9 (Opus): (1) PRIMERO lectura de codigo de la escolta (regla_escolta, ac89d12c..e9d41eac); (2) F465 ES FIRE en monte: leer combat/FireWindows (cresta, linea de vista); (3) F469 pico de flanquear: que cubo de tick crece (2.o fallo, leer codigo); (4) casa de O3; (5) F466 SESGA: si el freno fuerte (menos letal) es aceptable lo decide David -> anotar en el issue",
     "PENDIENTE 10-dic t5 (Opus): (1) PRIMERO lectura de codigo de la escolta (regla_escolta, ac89d12c..e9d41eac); (2) F465 ES FIRE: leer combat/FireWindows y por que la ventana de fuego vale 0 en monte (cresta, linea de vista); (3) casa de O3; (4) escala: F466 dira si el freno fuerte llega a 600; (5) si F469 dice SOLO EN AVANZAR, ver que cubo de tick crece al flanquear",
