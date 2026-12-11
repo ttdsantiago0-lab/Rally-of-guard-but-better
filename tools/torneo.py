@@ -8698,6 +8698,29 @@ def gen_vado498(seeds=30):
     _check_piezas(d, filas, 'F482')
     save(d); print(','.join(presets))
 
+def gen_volea499(seeds=30):
+    """F484 (O2): 2.ª semilla de F480. Copia exacta de gen_volea496 (t404-e4a4, t404-s4a4, t428-juego, sin / con
+    volley:gameTime); solo cambian los nombres: t499-*, preset t499-volea-reloj-2. 6 filas, n = 30, minutes 3,
+    mods bestiario, seed 62100 pareada. Sin Java."""
+    d = load()
+    rows = []
+    for name, base in (('e4a4', 't404-e4a4'), ('s4a4', 't404-s4a4'), ('juego', 't428-juego')):
+        rows += [(f't499-{name}', base, {}), (f't499-{name}-reloj', base, {'tags': ['volley:gameTime']})]
+    presets = _copies(d, tuple(rows), 't499-', 'F484', lambda sid: 't499-volea-reloj-2', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    by = {sc['id']: sc for sc in d['scenarios']}
+    for sid, base, ch in rows:  # control del generador: fila = base + etiqueta, y fila t499 = fila t496 salvo id/nota
+        a, b = dict(by[sid]), dict(by[base])
+        ta, tb = a.pop('tags'), b.pop('tags')
+        a.pop('id'); b.pop('id'); a.pop('note', None); b.pop('note', None)
+        assert a == b and ta == tb + list(ch.get('tags', ())), sid
+        old = sid.replace('t499-', 't496-')
+        if old in by:
+            c = dict(by[old]); tc = c.pop('tags'); c.pop('id'); c.pop('note', None)
+            assert c == a and tc == ta, sid
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -8788,7 +8811,7 @@ if __name__ == '__main__':
                    ('gen-replica491', gen_replica491), ('gen-vado492', gen_vado492),
                    ('gen-vado494', gen_vado494), ('gen-piezas495', gen_piezas495),
                    ('gen-volea496', gen_volea496), ('gen-cabpiezas497', gen_cabpiezas497),
-                   ('gen-vado498', gen_vado498)):
+                   ('gen-vado498', gen_vado498), ('gen-volea499', gen_volea499)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
