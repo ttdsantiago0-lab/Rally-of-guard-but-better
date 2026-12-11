@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (45)
+## Vivas (44)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -71,14 +71,12 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F466]] | O9 | lanzada | 2026-12-10 | Escala: ¿un freno de IA más fuerte (`lod:ai:3:0`, `lod:ai:4:0`) lleva el espejo a 600? |
 | [[F475]] | O9 | lanzada | 2026-12-10 | Escala: réplica de 600 con las dos palancas (`lod:ai:2:0` + `arrows:ttl:20`) y ancla 500 |
 | [[F477]] | O7 | lanzada | 2026-12-10 | Terreno 6: ¿qué pieza del grupo acorta el río? |
-| [[F479]] |  | lanzada | 2026-12-11 | Escolta roja: ¿es el código o son las máquinas? (el mismo preset sobre `main` y sobre la rama, hoy) |
 | [[F480]] | O2 | lanzada | 2026-12-11 | El tope de voleas va por reloj de pared: ¿frena el fuego sin visión en las simulaciones? |
 
-## Cerradas recientes (20 de 446; todas en las notas de objetivo)
+## Cerradas recientes (20 de 447; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F456]] |  | CAMBIÓ EL CÓDIGO |
 | [[F457]] | O7 | SON LAS ESPERAS en tiempo y vivos; el coste `ordTickP99` supera el tope de 2× base |
 | [[F458]] | O7 | (en [[Turnos 2026-12-10]]) Veredictos nuevos y objetivos. |
 | [[F459]] | O7 | NO MIDE (la lava mata azules) |
@@ -98,6 +96,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F474]] | O7 | EL GRUPO ACORTA EN EL RÍO |
 | [[F476]] | O7 | SOLO EN EL AGUA |
 | [[F478]] | O7 | (en [[Turnos 2026-12-11]]) Veredicto nuevo. |
+| [[F479]] |  | Veredicto |
 
 ## Objetivos
 
