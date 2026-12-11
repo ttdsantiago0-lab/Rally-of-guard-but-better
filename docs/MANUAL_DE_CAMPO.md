@@ -2035,3 +2035,5 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   grupo; apagando solo la ventana (no golpear a un blanco en i-frames) se pierden 27 s (87 %); el blanco compartido
   (+9 s) y la forma (+1 s) no se distinguen del ruido. Vivos y vida casi iguales: la ventana ahorra tiempo, no sangre.
 - Regla de campo: igual que en el espejo cuerpo a cuerpo (ronda 495), la pieza que paga es la ventana. 1 semilla.
+- **Ronda 498 (F482, 2.ª semilla 61900): confirmada.** Sin ventana +23 s (81 % del efecto); unión n = 60: +25,0 ± 5,3 s
+  (z 4,7, 84 %). Blanco y forma, ruido. En el río, la coordinación que vale es no golpear a un blanco en i-frames.

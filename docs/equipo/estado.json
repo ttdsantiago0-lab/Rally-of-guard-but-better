@@ -801,12 +801,12 @@
     "F474": "CERRADA: EL GRUPO ACORTA EN EL RIO (union n=60 -28 s z -4,8; interaccion z -2,3) -> F476",
     "F475": "lote terminado (20261210-061438-t491-replica-600), analista despachado 11-dic t1",
     "F476": "CERRADA: SOLO EN EL AGUA (union n=90 interaccion -25,8 s z -3,4; llano z -0,5) -> F477",
-    "F477": "lote terminado (20261210-063734-t494-vado-piezas), analista despachado 11-dic t1",
+    "F477": "CERRADA: ES FIRE (confirmada por F482, union n=60 84 %)",
     "F478": "CERRADA: ES FIRE (espejo cac 32: la ventana del golpe da el 100 % del +23,5 pp; blanco y forma 0)",
     "F479": "CERRADA: OTRA COMBINACION (viejo/main 8/32, rama 3/32; entorno descartado; con 7-dic rama 3/64 p=0,006)",
     "F480": "CERRADA: NO ERA (tope por reloj de pared: con volley:gameTime el tope cae 100 % y el arco alto x2, pero Pax vivos y estricta |z|<=1,7 con signos mixtos; sin intento; proponer tope a tiempo de juego cuando la escolta se resuelva)",
     "F481": "despachada 11-dic t3 (t497-cab-piezas, seed 61700, bestiario)",
-    "F482": "despachada 11-dic t3 (t498-vado-piezas-2, seed 61900, sin mods)"
+    "F482": "CERRADA: CONFIRMA ES FIRE (2.a semilla 61900: ventana +23,0 s z 2,7, 81 % de T; union n=60 +25,0 s z 4,7, 84 %; blanco y forma ruido)"
   },
   "pendiente_fable": [
     "PENDIENTE 11-dic t3 (Opus): (1) ESCOLTA tras F479 (main 8/32, rama 3/32, entorno descartado): el diff ac89d12c..e9d41eac sigue sin nada que actue sin etiqueta (releido por Opus); NO escribir reversion de codigo que no corre. Opciones: (a) biseccion por commit, que pide crear una etiqueta git apuntando a ac89d12c (regla del equipo = David, preguntado en #5); (b) si no, rehacer la referencia de la fila con main como control pareado; (2) F465/F480 FireWindows en monte y tope de voleas; (3) F469 pico de flanquear (2.o fallo); (4) casa de O3; (5) pieza de grupo para O7 tras F478/F477 (y F481 dira si montada es blanco o forma); (6) O9: 600 pide otra palanca (F475 TOPE 500)",
