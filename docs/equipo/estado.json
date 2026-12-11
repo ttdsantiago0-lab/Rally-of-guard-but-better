@@ -1,11 +1,11 @@
 {
   "pausa": false,
   "ultimo_turno": "2026-12-10T06:40:00Z",
-  "dia": "2026-12-10",
+  "dia": "2026-12-11",
   "turnos_hoy": {
-    "orquestador": 12,
-    "ejecutor": 10,
-    "analista": 24
+    "orquestador": 1,
+    "ejecutor": 0,
+    "analista": 0
   },
   "dias_sin_avance": 0,
   "fallos_duros_seguidos": 2,
@@ -914,12 +914,12 @@
     "10-dic t8 (Opus orquestador): F469 SOLO EN AVANZAR: el pico de tick de flanquear (4,2-5,0 ms, 2,35-2,94x) no es el reparto del primer paso; leer que cubo de tick crece al flanquear (regla 8, 2.o fallo del tope de ordenes tras F457)"
   ],
   "ultimo_por_rol": {
-    "orquestador": "2026-12-10T07:14:09Z",
+    "orquestador": "2026-12-11T04:31:05Z",
     "ejecutor": "2026-12-10T06:33:17Z",
     "analista": "2026-12-10T07:59:14Z"
   },
-  "fable_dia": "2026-12-10",
+  "fable_dia": "2026-12-11",
   "fable_hoy": 1,
-  "ultimo_fable": "2026-12-10T01:36:09Z",
+  "ultimo_fable": "2026-12-11T04:31:05Z",
   "regla_escolta": "David 2026-12-10 (issue #4, opcion b): pausa quitada salvo escolta; NADA pasa a valor por defecto hasta que t17-escolta-esqueletos-escudo-defender vuelva a verde. Siguiente turno Fable del orquestador: leer ac89d12c..e9d41eac (kite:los, retreat:arriveHold, struct:*), arreglar lo que actua sin etiqueta y confirmar con regresion."
 }
