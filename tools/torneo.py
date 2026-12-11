@@ -8652,6 +8652,25 @@ def gen_piezas495(seeds=30):
     _check_piezas(d, filas, 'F478')
     save(d); print(','.join(presets))
 
+def gen_volea496(seeds=30):
+    """F480 (O2): el tope de voleas por reloj de pared. Copias exactas de t404-e4a4, t404-s4a4 (O2 duro, 32 Pax) y
+    t428-juego (16 Pax), cada una sin (control) y con volley:gameTime (tope por segundo de juego, Java solo-sim).
+    6 filas, preset t496-volea-reloj, n = 30, minutes 3, mods bestiario, seed 61500 pareada."""
+    d = load()
+    rows = []
+    for name, base in (('e4a4', 't404-e4a4'), ('s4a4', 't404-s4a4'), ('juego', 't428-juego')):
+        rows += [(f't496-{name}', base, {}), (f't496-{name}-reloj', base, {'tags': ['volley:gameTime']})]
+    presets = _copies(d, tuple(rows), 't496-', 'F480', lambda sid: 't496-volea-reloj', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    by = {sc['id']: sc for sc in d['scenarios']}
+    for sid, base, ch in rows:  # control del generador: fila = base + etiqueta
+        a, b = dict(by[sid]), dict(by[base])
+        ta, tb = a.pop('tags'), b.pop('tags')
+        a.pop('id'); b.pop('id'); a.pop('note', None); b.pop('note', None)
+        assert a == b and ta == tb + list(ch.get('tags', ())), sid
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -8740,7 +8759,8 @@ if __name__ == '__main__':
                    ('gen-cabgrupo487', gen_cabgrupo487), ('gen-vado488', gen_vado488),
                    ('gen-cabgrupo489', gen_cabgrupo489), ('gen-vado490', gen_vado490),
                    ('gen-replica491', gen_replica491), ('gen-vado492', gen_vado492),
-                   ('gen-vado494', gen_vado494), ('gen-piezas495', gen_piezas495)):
+                   ('gen-vado494', gen_vado494), ('gen-piezas495', gen_piezas495),
+                   ('gen-volea496', gen_volea496)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':

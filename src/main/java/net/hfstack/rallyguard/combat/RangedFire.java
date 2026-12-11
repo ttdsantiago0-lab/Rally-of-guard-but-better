@@ -43,8 +43,19 @@ public final class RangedFire {
         }
     }
 
-    static boolean tryVolley(UUID owner, String squadKey) {
-        long second = System.currentTimeMillis() / 1000L;
+    /** F480 (sim only, tag {@code volley:gameTime}): count the volley budget per GAME second
+     *  ({@code level.getGameTime() / 20}) instead of per wall-clock second. Set per run by SimExtras.begin, cleared at
+     *  the end of the run; false = today's code unchanged. */
+    public static boolean simVolleyGameTime = false;
+
+    /** F480: called by SimExtras when the per-run flag changes (old seconds of the other clock must not leak). */
+    public static void setSimVolleyGameTime(boolean on) {
+        simVolleyGameTime = on;
+        BUDGET.clear();
+    }
+
+    static boolean tryVolley(ServerLevel level, UUID owner, String squadKey) {
+        long second = simVolleyGameTime ? level.getGameTime() / 20L : System.currentTimeMillis() / 1000L;
         long[] b = BUDGET.computeIfAbsent(owner + "/" + squadKey, k -> new long[]{second, 0});
         if (b[0] != second) {
             b[0] = second;
