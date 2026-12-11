@@ -2024,3 +2024,14 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   órdenes) no cambia nada.
 - Regla de campo: en cuerpo a cuerpo de igual a igual, toda la ventaja de la coordinación es no gastar golpes en
   i-frames. Es la pieza a dar a las facciones enemigas. Nada cambia en el juego.
+
+## Ronda 491 (F475): 600 por bando no cabe ni con las dos palancas (2026-12-11; `tools/torneo-data/t491/`; solo sim)
+- n = 60 / 59 pareadas. Con freno de IA (`lod:ai:2:0`) y flechas que se borran a los 20 s, 500 por bando cumple 59/59
+  (p99 42,4) y 600 solo 21/60 (p99 51,7); cada 100 por bando más cuestan ≈ 9 ms de p99. El 22/28 de la ronda 482 fue
+  suerte del lote. Tope de la simulación sin jugador: 500 por bando. Nada cambia en el juego.
+
+## Ronda 494 (F477): en el río, la ventaja del grupo es la ventana de golpe (2026-12-11; `tools/torneo-data/t494/`; solo sim)
+- n = 30 pareadas, 8 Rally contra 40 vindicadores que cruzan un vado. El grupo completo acaba 31 s antes que uno sin
+  grupo; apagando solo la ventana (no golpear a un blanco en i-frames) se pierden 27 s (87 %); el blanco compartido
+  (+9 s) y la forma (+1 s) no se distinguen del ruido. Vivos y vida casi iguales: la ventana ahorra tiempo, no sangre.
+- Regla de campo: igual que en el espejo cuerpo a cuerpo (ronda 495), la pieza que paga es la ventana. 1 semilla.
