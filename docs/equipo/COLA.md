@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (44)
+## Vivas (45)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -71,13 +71,13 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F466]] | O9 | lanzada | 2026-12-10 | Escala: ¿un freno de IA más fuerte (`lod:ai:3:0`, `lod:ai:4:0`) lleva el espejo a 600? |
 | [[F475]] | O9 | lanzada | 2026-12-10 | Escala: réplica de 600 con las dos palancas (`lod:ai:2:0` + `arrows:ttl:20`) y ancla 500 |
 | [[F477]] | O7 | lanzada | 2026-12-10 | Terreno 6: ¿qué pieza del grupo acorta el río? |
-| [[F478]] | O7 | lanzada | 2026-12-10 | Guardias contra guardias: ¿qué pieza vale el +24 pp a 32? |
+| [[F479]] |  | pendiente | 2026-12-11 | Escolta roja: ¿es el código o son las máquinas? (el mismo preset sobre `main` y sobre la rama, hoy) |
+| [[F480]] | O2 | pendiente | 2026-12-11 | El tope de voleas va por reloj de pared: ¿frena el fuego sin visión en las simulaciones? |
 
-## Cerradas recientes (20 de 445; todas en las notas de objetivo)
+## Cerradas recientes (20 de 446; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F455]] | O7 | CONFIRMA, M\* ≈ 111,2 (≈ 1,74×); unión con F410 (n = 60, 2 semillas) M\* ≈ 111,0 (≈ 1,73×) |
 | [[F456]] |  | CAMBIÓ EL CÓDIGO |
 | [[F457]] | O7 | SON LAS ESPERAS en tiempo y vivos; el coste `ordTickP99` supera el tope de 2× base |
 | [[F458]] | O7 | (en [[Turnos 2026-12-10]]) Veredictos nuevos y objetivos. |
@@ -97,6 +97,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F473]] | O4 | EL GRUPO PAGA MONTADO |
 | [[F474]] | O7 | EL GRUPO ACORTA EN EL RÍO |
 | [[F476]] | O7 | SOLO EN EL AGUA |
+| [[F478]] | O7 | (en [[Turnos 2026-12-11]]) Veredicto nuevo. |
 
 ## Objetivos
 
@@ -112,6 +113,6 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 
 ## Bitácora
 
-[[Turnos 2026-12-04]] · [[Turnos 2026-12-05]] · [[Turnos 2026-12-06]] · [[Turnos 2026-12-07]] · [[Turnos 2026-12-08]] · [[Turnos 2026-12-09]] · [[Turnos 2026-12-10]] (las anteriores en `docs/equipo/turnos/`)
+[[Turnos 2026-12-05]] · [[Turnos 2026-12-06]] · [[Turnos 2026-12-07]] · [[Turnos 2026-12-08]] · [[Turnos 2026-12-09]] · [[Turnos 2026-12-10]] · [[Turnos 2026-12-11]] (las anteriores en `docs/equipo/turnos/`)
 
 <!-- fin del índice: lo que se escriba debajo de esta línea se migra a notas con tools/cola_grafo.py -->
