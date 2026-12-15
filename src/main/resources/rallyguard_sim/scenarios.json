@@ -9887,6 +9887,15 @@
    ],
    "seeds": 30,
    "minutes": 3
+  },
+  "t504-ttl-juego": {
+   "scenarios": [
+    "t504-400-def",
+    "t504-400-ttl20",
+    "t504-400-ttl100"
+   ],
+   "seeds": 30,
+   "minutes": 3
   }
  },
  "checks": [
@@ -155087,6 +155096,77 @@
    },
    "minutes": 3,
    "note": "F488: copia de t376-c64-s70, dropTags = ['off:morale'], tags = ['tier:diamond', 'redTier:netherite'], blue = 15, red = 15, role = mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1, redSpec = {'role': 'mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1', 'rank': 0}"
+  },
+  {
+   "id": "t504-400-def",
+   "terrain": "flat",
+   "distance": 40,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "force",
+    "scale",
+    "unit:10",
+    "arena:160",
+    "maxSide:400"
+   ],
+   "minutes": 3,
+   "note": "F492: copia de t405-400-def (control)",
+   "blue": {
+    "kind": "guard",
+    "count": 400,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {}
+  },
+  {
+   "id": "t504-400-ttl20",
+   "terrain": "flat",
+   "distance": 40,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "force",
+    "scale",
+    "unit:10",
+    "arena:160",
+    "maxSide:400",
+    "arrows:ttl:20"
+   ],
+   "minutes": 3,
+   "note": "F492: copia de t405-400-def, tags = ['arrows:ttl:20']",
+   "blue": {
+    "kind": "guard",
+    "count": 400,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {}
+  },
+  {
+   "id": "t504-400-ttl100",
+   "terrain": "flat",
+   "distance": 40,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "force",
+    "scale",
+    "unit:10",
+    "arena:160",
+    "maxSide:400",
+    "arrows:ttl:100"
+   ],
+   "minutes": 3,
+   "note": "F492: copia de t405-400-def, tags = ['arrows:ttl:100']",
+   "blue": {
+    "kind": "guard",
+    "count": 400,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {}
   }
  ]
 }

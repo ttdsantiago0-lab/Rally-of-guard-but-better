@@ -8807,6 +8807,21 @@ def gen_ref488(seeds=30):
         p['minutes'] = 3
     save(d); print(','.join(presets))
 
+def gen_ttl504(seeds=30):
+    """F492 (O9): ¿el valor que va al juego (arrows:ttl:100) cumple a 400 igual que el 20? Copias exactas de
+    t405-400-def (base de F406/F416) cambiando solo la etiqueta al final: t504-400-def (control), t504-400-ttl20,
+    t504-400-ttl100. Preset t504-ttl-juego, 3 filas, n = 30, minutes 3, sin mods, seed 63100 pareada. Sin Java."""
+    d = load()
+    filas = (('t504-400-def', 't405-400-def', ()),
+             ('t504-400-ttl20', 't405-400-def', ('arrows:ttl:20',)),
+             ('t504-400-ttl100', 't405-400-def', ('arrows:ttl:100',)))
+    presets = _copies(d, tuple((a, b, {'tags': list(e)} if e else {}) for a, b, e in filas), 't504-', 'F492',
+                      lambda sid: 't504-ttl-juego', seeds)
+    _check_piezas(d, filas, 'F492')
+    for p in presets.values():
+        p['minutes'] = 3
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -8898,7 +8913,8 @@ if __name__ == '__main__':
                    ('gen-vado494', gen_vado494), ('gen-piezas495', gen_piezas495),
                    ('gen-volea496', gen_volea496), ('gen-cabpiezas497', gen_cabpiezas497),
                    ('gen-vado498', gen_vado498), ('gen-volea499', gen_volea499), ('gen-anillo503', gen_anillo503),
-                   ('gen-cadena486', gen_cadena486), ('gen-ref488', gen_ref488)):
+                   ('gen-cadena486', gen_cadena486), ('gen-ref488', gen_ref488),
+                   ('gen-ttl504', gen_ttl504)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
