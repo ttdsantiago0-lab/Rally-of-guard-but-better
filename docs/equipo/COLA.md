@@ -93,9 +93,9 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F482]] | O7 | (en [[Turnos 2026-12-11]]) Veredictos nuevos. |
 | [[F484]] | O2 | DAÑA EN fila e4a4 y juego |
 | [[F485]] |  | VERDE, FUE RACHA |
-| [[F486]] | O7 | (en [[Turnos 2026-12-15]]) Veredictos nuevos. |
+| [[F486]] | O7 | SE PARA EN 2 |
 | [[F487]] | O10 | NO |
-| [[F488]] | O7 | (en [[Turnos 2026-12-15]]) ([[F488]]) y la regresión de 04707ba1 (esta ya escrita: 73 ✓ / 0 ✗, [[F491]] APRUEBA). |
+| [[F488]] | O7 | PIERDEN, FALTA NÚMERO |
 | [[F489]] | O4 | falló el lote |
 | [[F490]] | O2 | APRUEBA |
 | [[F491]] | O7 | APRUEBA |
