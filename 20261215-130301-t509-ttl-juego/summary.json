@@ -1,0 +1,11 @@
+{
+  "batch": "20261215-130301-t509-ttl-juego",
+  "preset": "t509-ttl-juego",
+  "tickrate": "sprint",
+  "runs": 84,
+  "scenarios": {},
+  "findings": [
+    "SIN ENFRENTAMIENTO: t509-500-ttl100 - 42 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)",
+    "SIN ENFRENTAMIENTO: t509-500-game - 42 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)"
+  ]
+}
