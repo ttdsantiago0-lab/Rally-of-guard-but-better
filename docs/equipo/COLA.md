@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (47)
+## Vivas (46)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -74,13 +74,11 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F483]] |  | descartada | 2026-12-11 | Escolta roja: 2.º lote `main` contra rama (unión n = 64 por brazo) |
 | [[F492]] | O9 | lanzada | 2026-12-15 | Escala: ¿el valor que va al juego (`arrows:ttl:100`) cumple a 400 igual que el 20? |
 | [[F493]] | O4 | pendiente | 2026-12-15 | Caballería: ¿quitar blanco compartido o forma salva escudos montados? |
-| [[F494]] | O7 | lanzada | 2026-12-15 | Guardias contra guardias: ¿la base de F488 pierde ya en espejo exacto? |
 
-## Cerradas recientes (20 de 458; todas en las notas de objetivo)
+## Cerradas recientes (20 de 459; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F469]] | O7 | SOLO EN AVANZAR |
 | [[F470]] | O7 | CONFIRMA |
 | [[F471]] | O4 | (en [[Turnos 2026-12-10]]) (`regla_escolta` sigue: nada a defecto). Veredictos nuevos desde el turno 7: [[F471]] NEUTRO (caballería, +0,53 vivos |
 | [[F472]] | O7 | SOLO TERRENO |
@@ -100,6 +98,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F489]] | O4 | falló el lote |
 | [[F490]] | O2 | APRUEBA |
 | [[F491]] | O7 | APRUEBA |
+| [[F494]] | O7 | NO |
 
 ## Objetivos
 
