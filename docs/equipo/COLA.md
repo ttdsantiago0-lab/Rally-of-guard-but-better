@@ -74,7 +74,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F483]] |  | descartada | 2026-12-11 | Escolta roja: 2.º lote `main` contra rama (unión n = 64 por brazo) |
 | [[F499]] | O3 | lanzada | 2026-12-15 | Retirada: ¿la casa a 16 bloques sigue salvando con los valores por defecto de hoy? |
 | [[F501]] | O9 | lanzada | 2026-12-15 | Escala: `arrows:ttl:100` frente a 20 a 500 por bando |
-| [[F502]] | O6 | pendiente | 2026-12-15 | Jefes: ¿"6 arqueros bastan contra Ignis" sigue con los valores por defecto de hoy? |
+| [[F502]] | O6 | lanzada | 2026-12-15 | Jefes: ¿"6 arqueros bastan contra Ignis" sigue con los valores por defecto de hoy? |
 
 ## Cerradas recientes (20 de 466; todas en las notas de objetivo)
 
