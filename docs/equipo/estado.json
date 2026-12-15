@@ -440,7 +440,8 @@
     "F483 (re-despacho 11-dic t5: el ejecutor de 05:20 solo lanzó F484)",
     "15-dic t1 (Fable): ejecutor F485+F486+F487+F488 (una sola llamada); analista con t497-cab-piezas (F481) y t499-volea-reloj-2 (F484), parados desde el 11-dic",
     "F489 (15-dic t2 Opus, ejecutor solo; el de F485-F488 seguia corriendo)",
-    "15-dic t3: re-despacho F485(solo main)+F486+F487+F488 en un ejecutor (el de 08:54 se quedó en los 3 lotes de rama)"
+    "15-dic t3: re-despacho F485(solo main)+F486+F487+F488 en un ejecutor (el de 08:54 se quedó en los 3 lotes de rama)",
+    "15-dic t4 (Opus): ejecutor F486+F487+F488+F490 (sin F485, ya cerrada VERDE; el ejecutor de 09:23 volvio a lanzar solo los lotes de main)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -816,13 +817,15 @@
     "F482": "CERRADA: CONFIRMA ES FIRE (2.a semilla 61900: ventana +23,0 s z 2,7, 81 % de T; union n=60 +25,0 s z 4,7, 84 %; blanco y forma ruido)",
     "F484": "CERRADA: DANA EN e4a4 y juego (fuego amigo +3,8/+3,6; tope a replantear con Fable)",
     "F483": "DESCARTADA 15-dic t1: sustituida por F485",
-    "F485": "despachada 15-dic t1: t196-escolta-esq x3 en la rama (seeds 62300-62500, n=90) + reg-escolta x4 en main (61400-61700)",
+    "F485": "CERRADA: VERDE, FUE RACHA (rama 19/90, main 3/24); sigue F490",
     "F486": "despachada 15-dic t1: t500-cadena (Java solo medida, seed 62700) + regresion",
     "F487": "despachada 15-dic t1: solo Python, sin lote",
     "F488": "despachada 15-dic t1: t501-referencia (seed 62900)",
-    "F489": "despachada 15-dic t2 (Opus): rider:ring vs kite en 3 contextos, t503-anillo, seed 63100 + regresion; en cola tras el ejecutor de F485-F488"
+    "F489": "despachada 15-dic t2 (Opus): rider:ring vs kite en 3 contextos, t503-anillo, seed 63100 + regresion; en cola tras el ejecutor de F485-F488",
+    "F490": "despachada 15-dic t4 (herramienta: EE de proporciones + referencia n=90)"
   },
   "pendiente_fable": [
+    "PENDIENTE 15-dic t4 (Opus): F485 VERDE cerrada. F490 (EE + referencia) despachada con F486-F488. Al veredicto de F490: pedir en #5 levantar regla_escolta y despachar lo aprobado por David (decisiones_pendientes). Resto igual que el pendiente de t1 (F486 punto de parada, planes de fidelidad, anillo tras F489, F465/F469, O3, O9 600)",
     "PENDIENTE 15-dic t1 (Fable): (1) leer el veredicto de F485: VERDE -> rehacer referencia de la fila con n=90, corregir en tools/regresion.py el EE de proporciones (hoy un lote 0/8 tiene EE 0 y la fila sale roja 1 de cada 10 lotes con tasa 25 %), pedir en #5 levantar regla_escolta y despachar lo aprobado por David (lista en decisiones_pendientes); ROJA -> biseccion por commits temporales en la rama (preguntar antes en #5); (2) F486 SE PARA EN k -> leer el codigo en ese punto (InstructionRunner / UnitOrders / GuardModes); (3) disenar los 3 planes de fidelidad al plan (ind. 20-21) sobre ordChain cuando F486 exista; (4) anillo de hostigamiento (ind. 24) tras F481; (5) F465 FireWindows en monte, F469 pico de flanquear, casa de O3, O9 600",
     "PENDIENTE 11-dic t3 (Opus): (1) ESCOLTA tras F479 (main 8/32, rama 3/32, entorno descartado): el diff ac89d12c..e9d41eac sigue sin nada que actue sin etiqueta (releido por Opus); NO escribir reversion de codigo que no corre. Opciones: (a) biseccion por commit, que pide crear una etiqueta git apuntando a ac89d12c (regla del equipo = David, preguntado en #5); (b) si no, rehacer la referencia de la fila con main como control pareado; (2) F465/F480 FireWindows en monte y tope de voleas; (3) F469 pico de flanquear (2.o fallo); (4) casa de O3; (5) pieza de grupo para O7 tras F478/F477 (y F481 dira si montada es blanco o forma); (6) O9: 600 pide otra palanca (F475 TOPE 500)",
     "PENDIENTE 11-dic t1 (Fable): (1) escolta LEIDA: el Java del rango no actua en la fila; F479 separa codigo de entorno; (2) F465 ES FIRE en monte: leer combat/FireWindows, y mirar si el tope de voleas por reloj (F480) explica parte; (3) F469 pico de flanquear (2.o fallo, leer codigo); (4) casa de O3; (5) F478 ES FIRE (blanco y forma aportan 0 en el espejo cac 32): disenar la siguiente pieza de grupo (apoyo mutuo / escudo que cubre) para O7, con F477 leido",
@@ -947,5 +950,5 @@
   "fable_dia": "2026-12-15",
   "fable_hoy": 1,
   "ultimo_fable": "2026-12-15T08:47:11Z",
-  "regla_escolta": "David 2026-12-10 (issue #4, opcion b): pausa quitada salvo escolta; NADA pasa a valor por defecto hasta que t17-escolta-esqueletos-escudo-defender vuelva a verde. Siguiente turno Fable del orquestador: leer ac89d12c..e9d41eac (kite:los, retreat:arriveHold, struct:*), arreglar lo que actua sin etiqueta y confirmar con regresion. | F483 despachada (11-dic t4): 2.o lote main contra rama, seeds 61400-61700, union n=64 por brazo. | 11-dic t5: F483 no se lanzó en el turno anterior; re-despachada sola. | 15-dic t1 (Fable): la fila solo sale roja con un lote 0/8 (EE 0 en el check); tasa historica 20-25 %; rama desde el 7-dic 3/56 pero los 2 ultimos lotes 1/8 y 2/8. F485 mide la rama con n=90 (t196-escolta-esq x3). Sigue: nada a defecto."
+  "regla_escolta": "David 2026-12-10 (issue #4, opcion b): pausa quitada salvo escolta; NADA pasa a valor por defecto hasta que t17-escolta-esqueletos-escudo-defender vuelva a verde. Siguiente turno Fable del orquestador: leer ac89d12c..e9d41eac (kite:los, retreat:arriveHold, struct:*), arreglar lo que actua sin etiqueta y confirmar con regresion. | F483 despachada (11-dic t4): 2.o lote main contra rama, seeds 61400-61700, union n=64 por brazo. | 11-dic t5: F483 no se lanzó en el turno anterior; re-despachada sola. | 15-dic t1 (Fable): la fila solo sale roja con un lote 0/8 (EE 0 en el check); tasa historica 20-25 %; rama desde el 7-dic 3/56 pero los 2 ultimos lotes 1/8 y 2/8. F485 mide la rama con n=90 (t196-escolta-esq x3). Sigue: nada a defecto. | 15-dic t4 (Opus): F485 VERDE (rama 19/90, main 3/24). F490 corrige el EE del check y rehace la referencia con n=90; si aprueba, el orquestador pide en #5 levantar regla_escolta."
 }

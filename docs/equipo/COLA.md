@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (46)
+## Vivas (47)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -74,6 +74,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F483]] |  | descartada | 2026-12-11 | Escolta roja: 2.º lote `main` contra rama (unión n = 64 por brazo) |
 | [[F486]] | O7 | pendiente | 2026-12-15 | Cadena de órdenes: ¿en qué orden y por qué deja de obedecer cada guardia? |
 | [[F488]] | O7 | pendiente | 2026-12-15 | La organización vence al equipo: línea base de 15 contra 20 |
+| [[F490]] | O2 | pendiente | 2026-12-15 | EE de proporciones en el check + referencia de la escolta con n = 90 |
 
 ## Cerradas recientes (20 de 454; todas en las notas de objetivo)
 
