@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-15T09:57:44Z",
+  "ultimo_turno": "2026-12-15T10:11:00Z",
   "dia": "2026-12-15",
   "turnos_hoy": {
     "orquestador": 6,
@@ -441,7 +441,8 @@
     "15-dic t1 (Fable): ejecutor F485+F486+F487+F488 (una sola llamada); analista con t497-cab-piezas (F481) y t499-volea-reloj-2 (F484), parados desde el 11-dic",
     "F489 (15-dic t2 Opus, ejecutor solo; el de F485-F488 seguia corriendo)",
     "15-dic t3: re-despacho F485(solo main)+F486+F487+F488 en un ejecutor (el de 08:54 se quedó en los 3 lotes de rama)",
-    "15-dic t4 (Opus): ejecutor F486+F487+F488+F490 (sin F485, ya cerrada VERDE; el ejecutor de 09:23 volvio a lanzar solo los lotes de main)"
+    "15-dic t4 (Opus): ejecutor F486+F487+F488+F490 (sin F485, ya cerrada VERDE; el ejecutor de 09:23 volvio a lanzar solo los lotes de main)",
+    "15-dic t6 (Opus): ejecutor F492 (arrows:ttl:100 vs 20 a 400, seed 63100, run 49515692312); analista t500-cadena (F486) + t501-referencia (F488) + regresion 04707ba1 (run 49515697109; un aviso de analista se cancelo a las 10:04)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -823,9 +824,11 @@
     "F488": "re-despachada 15-dic t5 tras F491",
     "F489": "despachada 15-dic t2 (Opus): rider:ring vs kite en 3 contextos, t503-anillo, seed 63100 + regresion; en cola tras el ejecutor de F485-F488",
     "F490": "CERRADA: APRUEBA (orquestador t5)",
-    "F491": "despachada 15-dic t5 con F488 (redTier + t501-referencia seed 62900 + regresion seed 62950)"
+    "F491": "despachada 15-dic t5 con F488 (redTier + t501-referencia seed 62900 + regresion seed 62950)",
+    "F492": "despachada 15-dic t6 (ejecutor run 49515692312): t504-ttl-juego, seed 63100"
   },
   "pendiente_fable": [
+    "PENDIENTE 15-dic t6 (Opus): sin respuesta de David en #5 (regla_escolta). F492 mide el ttl:100 aprobado. Para Fable: F486 punto de parada (veredicto de t500-cadena), F487 NO + FALTAN DATOS (tabla de aldea), F489 anillo DANA, F465/F469, casa de O3, O9 600",
     "PENDIENTE 15-dic t5 (Opus): (1) #5: si David levanta regla_escolta, ficha para meter standoff:stale y reservadas 1-5 con su clave + regresion completa; (2) F487 NO + FALTAN DATOS (tabla de aldea: celda cuerpo mezcla espadas/escudos, 67 % celdas vacias dejando fuera un tamano); (3) F486 punto de parada; (4) F465, F469, casa de O3, O9 600",
     "PENDIENTE 15-dic t4 (Opus): F485 VERDE cerrada. F490 (EE + referencia) despachada con F486-F488. Al veredicto de F490: pedir en #5 levantar regla_escolta y despachar lo aprobado por David (decisiones_pendientes). Resto igual que el pendiente de t1 (F486 punto de parada, planes de fidelidad, anillo tras F489, F465/F469, O3, O9 600)",
     "PENDIENTE 15-dic t1 (Fable): (1) leer el veredicto de F485: VERDE -> rehacer referencia de la fila con n=90, corregir en tools/regresion.py el EE de proporciones (hoy un lote 0/8 tiene EE 0 y la fila sale roja 1 de cada 10 lotes con tasa 25 %), pedir en #5 levantar regla_escolta y despachar lo aprobado por David (lista en decisiones_pendientes); ROJA -> biseccion por commits temporales en la rama (preguntar antes en #5); (2) F486 SE PARA EN k -> leer el codigo en ese punto (InstructionRunner / UnitOrders / GuardModes); (3) disenar los 3 planes de fidelidad al plan (ind. 20-21) sobre ordChain cuando F486 exista; (4) anillo de hostigamiento (ind. 24) tras F481; (5) F465 FireWindows en monte, F469 pico de flanquear, casa de O3, O9 600",
