@@ -2037,3 +2037,11 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
 - Regla de campo: igual que en el espejo cuerpo a cuerpo (ronda 495), la pieza que paga es la ventana. 1 semilla.
 - **Ronda 498 (F482, 2.ª semilla 61900): confirmada.** Sin ventana +23 s (81 % del efecto); unión n = 60: +25,0 ± 5,3 s
   (z 4,7, 84 %). Blanco y forma, ruido. En el río, la coordinación que vale es no golpear a un blanco en i-frames.
+
+## Ronda 497 (F481): montada, la ventaja del grupo también es la ventana de golpe (2026-12-15; `tools/torneo-data/t497/`; solo sim)
+- n = 30 pareadas por fila, 4 escudos + 4 arcos montados contra 112 Pax. Unida a las rondas 487 y 489 (n = 90): el
+  grupo completo vale +0,39 vivos de 8 sobre uno sin grupo (z 2,5), y apagar solo la ventana (no golpear a un blanco
+  en i-frames) quita +0,34 (87 %). Apagar el blanco compartido o la forma (formación, capitán, órdenes) no quita nada;
+  en esta semilla hasta dejan más escudos vivos (z −2,2, sin confirmar).
+- Regla de campo: en las tres peleas medidas (río, espejo cuerpo a cuerpo, caballería contra Pax) la coordinación que
+  paga es la ventana de golpe. Nada cambia en el juego.
