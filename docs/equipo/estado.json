@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-15T10:30:00Z",
+  "ultimo_turno": "2026-12-15T10:40:00Z",
   "dia": "2026-12-15",
   "turnos_hoy": {
     "orquestador": 8,
@@ -443,7 +443,8 @@
     "15-dic t3: re-despacho F485(solo main)+F486+F487+F488 en un ejecutor (el de 08:54 se quedó en los 3 lotes de rama)",
     "15-dic t4 (Opus): ejecutor F486+F487+F488+F490 (sin F485, ya cerrada VERDE; el ejecutor de 09:23 volvio a lanzar solo los lotes de main)",
     "15-dic t6 (Opus): ejecutor F492 (arrows:ttl:100 vs 20 a 400, seed 63100, run 49515692312); analista t500-cadena (F486) + t501-referencia (F488) + regresion 04707ba1 (run 49515697109; un aviso de analista se cancelo a las 10:04)",
-    "15-dic t7 (Opus): ejecutor F493 (cab 2.a semilla de notarget/noform, seed 63300); en vuelo F492 (run 49515861870) y analista 49515697109 (t500-cadena, t501-referencia, regresion 04707ba1)"
+    "15-dic t7 (Opus): ejecutor F493 (cab 2.a semilla de notarget/noform, seed 63300); en vuelo F492 (run 49515861870) y analista 49515697109 (t500-cadena, t501-referencia, regresion 04707ba1)",
+    "F494 (15-dic t8, Opus): espejo exacto guardias contra guardias, seed 63500"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -830,6 +831,7 @@
     "F493": "despachada 15-dic t7 (Opus): cab 2.a semilla full/notarget/noform a 112, t506-cab-piezas-2, seed 63300, bestiario"
   },
   "pendiente_fable": [
+    "PENDIENTE 15-dic t8 (Opus): sin respuesta en #5. F486 SE PARA EN 2 -> regla 8: leer InstructionRunner.start/step con unidad de clave repetida (prioridad: es lo que David ve). F494 dira si la base de F488 esta sesgada. Resto: F487 tabla de aldea, F489 anillo, F465/F469, casa de O3, O9 600",
     "PENDIENTE 15-dic t6 (Opus): sin respuesta de David en #5 (regla_escolta). F492 mide el ttl:100 aprobado. Para Fable: F486 punto de parada (veredicto de t500-cadena), F487 NO + FALTAN DATOS (tabla de aldea), F489 anillo DANA, F465/F469, casa de O3, O9 600",
     "PENDIENTE 15-dic t5 (Opus): (1) #5: si David levanta regla_escolta, ficha para meter standoff:stale y reservadas 1-5 con su clave + regresion completa; (2) F487 NO + FALTAN DATOS (tabla de aldea: celda cuerpo mezcla espadas/escudos, 67 % celdas vacias dejando fuera un tamano); (3) F486 punto de parada; (4) F465, F469, casa de O3, O9 600",
     "PENDIENTE 15-dic t4 (Opus): F485 VERDE cerrada. F490 (EE + referencia) despachada con F486-F488. Al veredicto de F490: pedir en #5 levantar regla_escolta y despachar lo aprobado por David (decisiones_pendientes). Resto igual que el pendiente de t1 (F486 punto de parada, planes de fidelidad, anillo tras F489, F465/F469, O3, O9 600)",
