@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (45)
+## Vivas (48)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -72,13 +72,15 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F475]] | O9 | lanzada | 2026-12-10 | Escala: réplica de 600 con las dos palancas (`lod:ai:2:0` + `arrows:ttl:20`) y ancla 500 |
 | [[F477]] | O7 | lanzada | 2026-12-10 | Terreno 6: ¿qué pieza del grupo acorta el río? |
 | [[F481]] | O4 | pendiente | 2026-12-11 | Caballería: ¿qué pieza del grupo da el 43 % que no es fuego? |
-| [[F483]] |  | pendiente | 2026-12-11 | Escolta roja: 2.º lote `main` contra rama (unión n = 64 por brazo) |
+| [[F483]] |  | descartada | 2026-12-11 | Escolta roja: 2.º lote `main` contra rama (unión n = 64 por brazo) |
+| [[F485]] |  | pendiente | 2026-12-15 | Escolta roja: la tasa de la rama hoy con n = 90 (sustituye a F483) |
+| [[F486]] | O7 | pendiente | 2026-12-15 | Cadena de órdenes: ¿en qué orden y por qué deja de obedecer cada guardia? |
+| [[F488]] | O7 | pendiente | 2026-12-15 | La organización vence al equipo: línea base de 15 contra 20 |
 
-## Cerradas recientes (20 de 450; todas en las notas de objetivo)
+## Cerradas recientes (20 de 451; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F460]] | O7 | ROBUSTA: la coordinación paga también en terreno roto |
 | [[F461]] | O7 | NO MIDE (techo otra vez) |
 | [[F462]] | O7 | (en [[Turnos 2026-12-10]]) [[F462]]. Sin pausa (`regla_escolta` sigue: nada a defecto). Veredicto nuevo desde el turno 5: [[F468]] EL RÍO PAGA |
 | [[F463]] | O7 | BASTA NODELAY SOLO EN AVANZAR |
@@ -98,6 +100,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F480]] | O2 | NO ERA |
 | [[F482]] | O7 | (en [[Turnos 2026-12-11]]) Veredictos nuevos. |
 | [[F484]] | O2 | (en [[Turnos 2026-12-11]]) [[F484]] (armas y aldea, O2): 2.ª semilla de `volley:gameTime` con criterio "NO DAÑA", para dejar lista la corrección |
+| [[F487]] | O10 | (en [[Turnos 2026-12-15]]) O10 → (a): meta cumplida fuera de la aldea (0,091); la aldea usa tabla aparte y prudente → [[F487]]. |
 
 ## Objetivos
 
@@ -113,6 +116,6 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 
 ## Bitácora
 
-[[Turnos 2026-12-05]] · [[Turnos 2026-12-06]] · [[Turnos 2026-12-07]] · [[Turnos 2026-12-08]] · [[Turnos 2026-12-09]] · [[Turnos 2026-12-10]] · [[Turnos 2026-12-11]] (las anteriores en `docs/equipo/turnos/`)
+[[Turnos 2026-12-06]] · [[Turnos 2026-12-07]] · [[Turnos 2026-12-08]] · [[Turnos 2026-12-09]] · [[Turnos 2026-12-10]] · [[Turnos 2026-12-11]] · [[Turnos 2026-12-15]] (las anteriores en `docs/equipo/turnos/`)
 
 <!-- fin del índice: lo que se escriba debajo de esta línea se migra a notas con tools/cola_grafo.py -->
