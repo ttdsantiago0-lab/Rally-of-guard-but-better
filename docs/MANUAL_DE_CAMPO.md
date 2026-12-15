@@ -2096,3 +2096,16 @@ Paquete = `standoff:stale` + `arrows:game` + `hold:firm` + `retreat:deaf`, contr
 
 - Cada regla paga lo mismo que medida sola; ninguna anula a otra. Coste: +0,27 ms/tick a 100 guardias.
 - No está en el juego: espera a que David levante la regla de la escolta.
+
+## Ronda F509: el paquete de #5 fuera de su contexto no daña (2026-12-15; `tools/torneo-data/t509-paq-*`; solo sim)
+
+Mismo paquete que F508, en tres escenarios que no están en la suite; seed 66900, pareado.
+
+| escenario | métrica | defectos | paquete |
+|---|---|---|---|
+| aldea del juego, 8 guardias | victoria estricta | 73 % | **100 %** (−42 s, vivos iguales) |
+| caballería mixta contra 112 Pax | vivos de 8 | 4,45 | 4,28 (−0,6 EE, sin diferencia) |
+| Ignis con 6 arcos | vivos de 6 | 4,64 | 4,61 (−0,1 EE, sin diferencia) |
+
+- Borrar flechas (`arrows:game`) no quita daño al jefe ni a la caballería; en la aldea `standoff:stale` suelta los empates.
+- No está en el juego: espera a que David levante la regla de la escolta.
