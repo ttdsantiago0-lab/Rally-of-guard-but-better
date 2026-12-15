@@ -74,7 +74,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F483]] |  | descartada | 2026-12-11 | Escolta roja: 2.º lote `main` contra rama (unión n = 64 por brazo) |
 | [[F492]] | O9 | lanzada | 2026-12-15 | Escala: ¿el valor que va al juego (`arrows:ttl:100`) cumple a 400 igual que el 20? |
 | [[F497]] | O4 | pendiente | 2026-12-15 | Caballería: 3.er lote de blanco/forma en escudos montados |
-| [[F498]] | O5 | pendiente | 2026-12-15 | Jefes: ¿"10 escudos bastan contra Tremorzilla" sigue con los valores por defecto de hoy? |
+| [[F498]] | O5 | lanzada | 2026-12-15 | Jefes: ¿"10 escudos bastan contra Tremorzilla" sigue con los valores por defecto de hoy? |
 
 ## Cerradas recientes (20 de 462; todas en las notas de objetivo)
 
