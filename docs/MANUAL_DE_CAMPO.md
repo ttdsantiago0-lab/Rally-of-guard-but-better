@@ -2063,3 +2063,11 @@ directamente (`ring:in` no se exporta).
   opcional; sin él 8 guardias pierden incluso contra 8 Pax.
 - Para el modelo sin entidades: "cuerpo a cuerpo" con y sin escudo no es la misma clase; la tabla de aldea prudente
   aún promete de más (F496 NO).
+
+## Ronda F499: la casa a 16 bloques sigue salvando con los defectos de diciembre (2026-12-15; `tools/torneo-data/F499/`; solo sim)
+
+- 8 guardias contra 80 en campo abierto con una casa con puerta a 16 bloques, n = 30 pareadas, 3.ª semilla. Retirarse a
+  la casa desde el segundo 0 deja **5,6 de 8 vivos** (nadie muere dentro); pelear deja 0,8. Diferencia +4,8 (16 EE).
+  Con tres semillas (n = 90): casa ≈ 5,2 vivos, pelear ≈ 1,0.
+- La orden a los 15 s sigue sin servir (0,5 vivos, peor que pelear por 0,3, ruido): la retirada se ordena antes del
+  contacto o no se ordena.
