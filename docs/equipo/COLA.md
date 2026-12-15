@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (45)
+## Vivas (44)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -72,13 +72,11 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F475]] | O9 | lanzada | 2026-12-10 | Escala: réplica de 600 con las dos palancas (`lod:ai:2:0` + `arrows:ttl:20`) y ancla 500 |
 | [[F483]] |  | descartada | 2026-12-11 | Escolta roja: 2.º lote `main` contra rama (unión n = 64 por brazo) |
 | [[F505]] | O9 | lanzada | 2026-12-15 | Escala: `arrows:ttl:100` frente a 20 a 450 por bando |
-| [[F509]] | O2 | lanzada | 2026-12-15 | El paquete de #5 fuera de su contexto: ¿daña la aldea del juego, Ignis o la caballería? |
 
-## Cerradas recientes (20 de 475; todas en las notas de objetivo)
+## Cerradas recientes (20 de 476; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F488]] | O7 | PIERDEN, FALTA NÚMERO |
 | [[F489]] | O4 | falló el lote |
 | [[F490]] | O2 | APRUEBA |
 | [[F491]] | O7 | APRUEBA |
@@ -98,6 +96,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F506]] | O7 | HECHO |
 | [[F507]] | O2 | VERDE |
 | [[F508]] | O2 | (en [[Turnos 2026-12-15]]) Veredictos nuevos. |
+| [[F509]] | O2 | (en [[Turnos 2026-12-15]]) 1. F509 aldea NO DAÑA: el paquete de #5 mejora la aldea del juego sin coste en vivos. |
 
 ## Objetivos
 
