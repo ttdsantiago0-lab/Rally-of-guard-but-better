@@ -2054,3 +2054,12 @@ vivos de 8 (z −5,3; victorias 77 → 20 %, 38 % menos flechas); contra 32 Pax 
 Contra 8 guardias a pie con espada los dos ganan siempre sin bajas; el anillo recibe menos daño pero tarda más. Regla
 de campo: el círculo cántabro tal cual no paga; `riderKite` sigue siendo lo correcto. Fidelidad del anillo sin medir
 directamente (`ring:in` no se exporta).
+
+## Ronda 509 (F496): espadas frente a escudos en la aldea contra Pax con armas (2026-12-15; `tools/torneo-data/t509-aldea-tabla/`; solo sim)
+
+- 8 guardias en la aldea del juego contra 8, 10, 20 y 28 Pax con armas de fuego, n = 30 por fila. Con espada sola se
+  gana 28 / 10 / 0 / 2 %; con escudo y espada 100 / 97 / 100 / 88 %; 4 escudos + 4 arcos 100 / 100 / 90 / 83 % (más
+  rápido y con más vivos a 8–10 Pax, algo peor a 28). Regla de campo: contra tiradores en la aldea el escudo no es
+  opcional; sin él 8 guardias pierden incluso contra 8 Pax.
+- Para el modelo sin entidades: "cuerpo a cuerpo" con y sin escudo no es la misma clase; la tabla de aldea prudente
+  aún promete de más (F496 NO).
