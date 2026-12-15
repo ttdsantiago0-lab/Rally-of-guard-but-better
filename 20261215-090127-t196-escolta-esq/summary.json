@@ -1,0 +1,70 @@
+{
+  "batch": "20261215-090127-t196-escolta-esq",
+  "preset": "t196-escolta-esq",
+  "tickrate": "sprint",
+  "runs": 31,
+  "scenarios": {
+    "t17-escolta-esqueletos-escudo-defender": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.5,
+        "se": 0.0
+      },
+      "redWin": {
+        "mean": 0.5,
+        "se": 0.0
+      },
+      "blueSurvivors": {
+        "mean": 8.0,
+        "se": 0.0
+      },
+      "redSurvivors": {
+        "mean": 6.37,
+        "se": 0.5
+      },
+      "blueCasualties": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "seconds": {
+        "mean": 35.6,
+        "se": 3.22
+      },
+      "blueDamage": {
+        "mean": 121.2,
+        "se": 9.68
+      },
+      "redDamage": {
+        "mean": 12.86,
+        "se": 1.46
+      },
+      "blueAccuracy": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "meanEnemyDist": {
+        "mean": 12.12,
+        "se": 0.2
+      },
+      "cohesion": {
+        "mean": 3.47,
+        "se": 0.13
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.06,
+        "se": 0.01
+      },
+      "perfPeakMs": {
+        "mean": 1.62,
+        "se": 0.62
+      },
+      "stuck": 0,
+      "timeouts": 0
+    }
+  },
+  "findings": []
+}
