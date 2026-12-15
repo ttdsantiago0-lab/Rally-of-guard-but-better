@@ -74,7 +74,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F483]] |  | descartada | 2026-12-11 | Escolta roja: 2.º lote `main` contra rama (unión n = 64 por brazo) |
 | [[F488]] | O7 | lanzada | 2026-12-15 | La organización vence al equipo: línea base de 15 contra 20 |
 | [[F491]] | O7 | lanzada | 2026-12-15 | Etiqueta `redTier:<mat>` para que F488 se pueda lanzar |
-| [[F492]] | O9 | pendiente | 2026-12-15 | Escala: ¿el valor que va al juego (`arrows:ttl:100`) cumple a 400 igual que el 20? |
+| [[F492]] | O9 | lanzada | 2026-12-15 | Escala: ¿el valor que va al juego (`arrows:ttl:100`) cumple a 400 igual que el 20? |
 
 ## Cerradas recientes (20 de 456; todas en las notas de objetivo)
 
