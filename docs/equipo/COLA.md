@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (44)
+## Vivas (43)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -71,13 +71,11 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F466]] | O9 | lanzada | 2026-12-10 | Escala: ¿un freno de IA más fuerte (`lod:ai:3:0`, `lod:ai:4:0`) lleva el espejo a 600? |
 | [[F475]] | O9 | lanzada | 2026-12-10 | Escala: réplica de 600 con las dos palancas (`lod:ai:2:0` + `arrows:ttl:20`) y ancla 500 |
 | [[F483]] |  | descartada | 2026-12-11 | Escolta roja: 2.º lote `main` contra rama (unión n = 64 por brazo) |
-| [[F505]] | O9 | lanzada | 2026-12-15 | Escala: `arrows:ttl:100` frente a 20 a 450 por bando |
 
-## Cerradas recientes (20 de 476; todas en las notas de objetivo)
+## Cerradas recientes (20 de 477; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F489]] | O4 | falló el lote |
 | [[F490]] | O2 | APRUEBA |
 | [[F491]] | O7 | APRUEBA |
 | [[F492]] | O9 | (en [[Turnos 2026-12-15]]) 1. F492 NO MIDE a 400, pero el 100 cuesta +1,5 ms de p99 frente al 20. |
@@ -93,6 +91,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F502]] | O6 | (en [[Turnos 2026-12-15]]) Veredictos nuevos. |
 | [[F503]] | O2 | HECHO |
 | [[F504]] | O9 | (en [[Turnos 2026-12-15]]) Veredictos nuevos. |
+| [[F505]] | O9 | (en [[Turnos 2026-12-15]]) Veredictos nuevos. |
 | [[F506]] | O7 | HECHO |
 | [[F507]] | O2 | VERDE |
 | [[F508]] | O2 | (en [[Turnos 2026-12-15]]) Veredictos nuevos. |
