@@ -8835,6 +8835,39 @@ def gen_ttl504(seeds=30):
         p['minutes'] = 3
     save(d); print(','.join(presets))
 
+def gen_espejo507(seeds=30):
+    """F494 (O7): espejo exacto. Copias de t501-mismo-numero (15 contra 15, aj(15) en los dos bandos, off:group:red)
+    con netherita en los dos bandos (tier:netherite + redTier:netherite) y rojo rango 0: t507-sin (+ off:group, azul
+    rango 0), t507-coord (azul rango 0), t507-coord-r5 (azul rango 5). Preset t507-espejo, 3 filas, n = 30,
+    minutes 3, sin mods, seed 63500 pareada. Sin Java."""
+    d = load()
+    base = 't501-mismo-numero'
+    mat = ['tier:netherite', 'redTier:netherite']
+    filas = (('t507-sin', ['off:group'], 0), ('t507-coord', [], 0), ('t507-coord-r5', [], 5))
+    presets = _copies(d, tuple((sid, base, {'dropTags': ['tier:', 'redTier:'], 'tags': mat + extra})
+                               for sid, extra, _ in filas), 't507-', 'F494', lambda sid: 't507-espejo', seeds)
+    by = {sc['id']: sc for sc in d['scenarios']}
+    for sid, _, rank in filas:
+        by[sid]['blue']['rank'] = rank
+    for p in presets.values():
+        p['minutes'] = 3
+    # control del generador: entre filas solo cambian off:group y blue.rank; igualdad completa entre bandos
+    def sin_(sc, tag=None):
+        x = json.loads(json.dumps({k: v for k, v in sc.items() if k not in ('id', 'note')}))
+        x['blue'].pop('rank')
+        if tag:
+            x['tags'].remove(tag)
+        return x
+    assert sin_(by['t507-sin'], 'off:group') == sin_(by['t507-coord']) == sin_(by['t507-coord-r5']), 'F494 filas'
+    b0 = json.loads(json.dumps(by[base])); b0['tags'] = [t for t in b0['tags'] if not t.startswith(('tier:', 'redTier:'))] + mat
+    assert sin_(by['t507-coord']) == sin_(dict(b0, id='x')), 'F494 base'
+    for sid, _, rank in filas:
+        sc = by[sid]
+        assert sc['blue']['count'] == sc['red']['count'] == 15 and sc['blue']['role'] == sc['red']['role'], sid
+        assert sc['red']['rank'] == 0 and sc['blue']['rank'] == rank and 'off:group:red' in sc['tags'], sid
+        assert [t for t in sc['tags'] if t.startswith(('tier:', 'redTier:'))] == mat, sid
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -8927,7 +8960,8 @@ if __name__ == '__main__':
                    ('gen-volea496', gen_volea496), ('gen-cabpiezas497', gen_cabpiezas497),
                    ('gen-vado498', gen_vado498), ('gen-volea499', gen_volea499), ('gen-anillo503', gen_anillo503),
                    ('gen-cadena486', gen_cadena486), ('gen-ref488', gen_ref488),
-                   ('gen-ttl504', gen_ttl504), ('gen-cabpiezas506', gen_cabpiezas506)):
+                   ('gen-ttl504', gen_ttl504), ('gen-cabpiezas506', gen_cabpiezas506),
+                   ('gen-espejo507', gen_espejo507)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
