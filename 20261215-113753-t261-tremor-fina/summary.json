@@ -1,0 +1,134 @@
+{
+  "batch": "20261215-113753-t261-tremor-fina",
+  "preset": "t261-tremor-fina",
+  "tickrate": "sprint",
+  "runs": 62,
+  "scenarios": {
+    "t261-escudos10": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.87,
+        "se": 0.06
+      },
+      "redWin": {
+        "mean": 0.13,
+        "se": 0.06
+      },
+      "blueSurvivors": {
+        "mean": 6.37,
+        "se": 0.54
+      },
+      "redSurvivors": {
+        "mean": 0.13,
+        "se": 0.06
+      },
+      "blueCasualties": {
+        "mean": 3.63,
+        "se": 0.54
+      },
+      "seconds": {
+        "mean": 70.18,
+        "se": 4.81
+      },
+      "blueDamage": {
+        "mean": 771.21,
+        "se": 25.75
+      },
+      "redDamage": {
+        "mean": 142.97,
+        "se": 7.33
+      },
+      "blueAccuracy": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "meanEnemyDist": {
+        "mean": 18.39,
+        "se": 0.56
+      },
+      "cohesion": {
+        "mean": 13.47,
+        "se": 0.53
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.03,
+        "se": 0.01
+      },
+      "perfPeakMs": {
+        "mean": 1.33,
+        "se": 0.31
+      },
+      "stuck": 0,
+      "timeouts": 0
+    },
+    "t261-escudos12": {
+      "n": 30,
+      "blueWin": {
+        "mean": 1.0,
+        "se": 0.0
+      },
+      "redWin": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "blueSurvivors": {
+        "mean": 9.37,
+        "se": 0.29
+      },
+      "redSurvivors": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "blueCasualties": {
+        "mean": 2.63,
+        "se": 0.29
+      },
+      "seconds": {
+        "mean": 60.1,
+        "se": 2.0
+      },
+      "blueDamage": {
+        "mean": 712.28,
+        "se": 7.35
+      },
+      "redDamage": {
+        "mean": 132.28,
+        "se": 6.71
+      },
+      "blueAccuracy": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "meanEnemyDist": {
+        "mean": 22.66,
+        "se": 0.52
+      },
+      "cohesion": {
+        "mean": 17.85,
+        "se": 0.49
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.03,
+        "se": 0.0
+      },
+      "perfPeakMs": {
+        "mean": 0.85,
+        "se": 0.07
+      },
+      "stuck": 0,
+      "timeouts": 0
+    }
+  },
+  "findings": [
+    "SIN ENFRENTAMIENTO: t261-escudos10 - 1 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)",
+    "t261-escudos10: el ganador cambia entre sprint y velocidad normal con la misma semilla (la IA no es determinista; si se repite en varios lotes, revisar)"
+  ]
+}
