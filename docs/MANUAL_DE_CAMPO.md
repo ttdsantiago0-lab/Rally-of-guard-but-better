@@ -2045,3 +2045,12 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   en esta semilla hasta dejan más escudos vivos (z −2,2, sin confirmar).
 - Regla de campo: en las tres peleas medidas (río, espejo cuerpo a cuerpo, caballería contra Pax) la coordinación que
   paga es la ventana de golpe. Nada cambia en el juego.
+
+## Ronda 503 (F489): los arqueros montados no deben girar en círculo; parados en su banda viven más (2026-12-15; `tools/torneo-data/r503/`; solo sim)
+
+8 arqueros montados, `rider:ring` (girar +25° a galope alrededor del blanco dentro de la banda) contra `rider:kite`
+(el juego: pararse en la banda y disparar), n = 30 pareadas, seed 63100. Contra 80 vindicadores el anillo pierde 2,47
+vivos de 8 (z −5,3; victorias 77 → 20 %, 38 % menos flechas); contra 32 Pax pierde 1,17 (z −5,9; daño recibido ×6).
+Contra 8 guardias a pie con espada los dos ganan siempre sin bajas; el anillo recibe menos daño pero tarda más. Regla
+de campo: el círculo cántabro tal cual no paga; `riderKite` sigue siendo lo correcto. Fidelidad del anillo sin medir
+directamente (`ring:in` no se exporta).
