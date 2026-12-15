@@ -72,15 +72,14 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F475]] | O9 | lanzada | 2026-12-10 | Escala: réplica de 600 con las dos palancas (`lod:ai:2:0` + `arrows:ttl:20`) y ancla 500 |
 | [[F477]] | O7 | lanzada | 2026-12-10 | Terreno 6: ¿qué pieza del grupo acorta el río? |
 | [[F483]] |  | descartada | 2026-12-11 | Escolta roja: 2.º lote `main` contra rama (unión n = 64 por brazo) |
-| [[F492]] | O9 | lanzada | 2026-12-15 | Escala: ¿el valor que va al juego (`arrows:ttl:100`) cumple a 400 igual que el 20? |
 | [[F499]] | O3 | lanzada | 2026-12-15 | Retirada: ¿la casa a 16 bloques sigue salvando con los valores por defecto de hoy? |
 | [[F500]] | O1 | lanzada | 2026-12-15 | Armas: ¿"8 arcos contra 48 Pax" (`spreadFire`) sigue con los valores por defecto de hoy? |
+| [[F501]] | O9 | pendiente | 2026-12-15 | Escala: `arrows:ttl:100` frente a 20 a 500 por bando |
 
-## Cerradas recientes (20 de 464; todas en las notas de objetivo)
+## Cerradas recientes (20 de 465; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F476]] | O7 | SOLO EN EL AGUA |
 | [[F478]] | O7 | (en [[Turnos 2026-12-11]]) Veredicto nuevo. |
 | [[F479]] |  | Veredicto |
 | [[F480]] | O2 | NO ERA |
@@ -94,6 +93,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F489]] | O4 | falló el lote |
 | [[F490]] | O2 | APRUEBA |
 | [[F491]] | O7 | APRUEBA |
+| [[F492]] | O9 | (en [[Turnos 2026-12-15]]) 1. F492 NO MIDE a 400, pero el 100 cuesta +1,5 ms de p99 frente al 20. |
 | [[F493]] | O4 | ENTRE MEDIAS |
 | [[F494]] | O7 | NO |
 | [[F495]] | O7 | CONFIRMA |

@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-15T11:55:31Z",
+  "ultimo_turno": "2026-12-15T12:10:00Z",
   "dia": "2026-12-15",
   "turnos_hoy": {
     "orquestador": 15,
@@ -449,7 +449,8 @@
     "F496 (15-dic t10, Opus): lote de datos para la tabla de aldea (O10), solo generador, seed 63900; en vuelo F492 (escala) y F495 (GvG)",
     "F497 (15-dic t11, Opus): 3.er lote t506-cab-piezas-2 seed 64100, ejecutor en cola tras F496",
     "F498 (15-dic t12, Opus): jefes, deriva de \"10 escudos bastan\" contra Tremorzilla con los defectos de hoy, seed 64300; en vuelo F492 (escala) y F497 (caballeria)",
-    "F499+F500 (15-dic t13, Opus, un solo ejecutor): deriva de O3 t97-refugio-conf seed 64500 y de O1 t88-defecto seed 64700, mods=bestiario; en vuelo F492 (escala), analista de F498 (jefes)"
+    "F499+F500 (15-dic t13, Opus, un solo ejecutor): deriva de O3 t97-refugio-conf seed 64500 y de O1 t88-defecto seed 64700, mods=bestiario; en vuelo F492 (escala), analista de F498 (jefes)",
+    "F501 (15-dic t15, Opus): escala ttl100 vs ttl20 a 500 por bando, seed 65100, ejecutor run 49536525462; en vuelo F499 (retirada), analista de F500 (armas)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -832,16 +833,18 @@
     "F489": "despachada 15-dic t2 (Opus): rider:ring vs kite en 3 contextos, t503-anillo, seed 63100 + regresion; en cola tras el ejecutor de F485-F488",
     "F490": "CERRADA: APRUEBA (orquestador t5)",
     "F491": "despachada 15-dic t5 con F488 (redTier + t501-referencia seed 62900 + regresion seed 62950)",
-    "F492": "despachada 15-dic t6 (ejecutor run 49515692312): t504-ttl-juego, seed 63100",
+    "F492": "CERRADA: NO MIDE (control cumple 59/60); ttl100-ttl20 +1,48 ms p99; sigue F501 a 500",
     "F493": "despachada 15-dic t7 (Opus): cab 2.a semilla full/notarget/noform a 112, t506-cab-piezas-2, seed 63300, bestiario | ENTRE MEDIAS (15-dic analista): 2.a semilla escudos full-notarget -0,37 z -1,3, full-noform -0,13 z -0,7; union n=60 -0,45 z -2,46 / -0,35 z -2,2; sin intento",
     "F495": "despachada 15-dic t9: preset t508-espejo-r5, seed 63700",
     "F496": "despachada 15-dic t10 (Opus), ejecutor run 49524545215 (el 49524410547 se canceló: arrancó antes del push de la ficha): lote de datos de aldea t509-aldea-tabla, seed 63900",
     "F498": "CERRADA: SE MANTIENE (10 escudos 87 %, jefe 3,9 %; 12 escudos 100 %)",
     "F497": "CERRADA: NO (union n=90 notarget z -1,4, noform z -0,5; piezas de caballeria cerradas)",
     "F499": "despachada 15-dic t13 (Opus): t97-refugio-conf, seed 64500, mods=bestiario",
-    "F500": "despachada 15-dic t13 (Opus): t88-defecto, seed 64700, mods=bestiario"
+    "F500": "despachada 15-dic t13 (Opus): t88-defecto, seed 64700, mods=bestiario",
+    "F501": "despachada 15-dic t15, ejecutor run 49536525462"
   },
   "pendiente_fable": [
+    "PENDIENTE 15-dic t15 (Opus): sin cambio de prioridad. Fable: R5 (asimetria de rango, regla 8), F486 SE PARA EN 2 (InstructionRunner), tabla de aldea (F496), capa de grupo en GvG (F494). En vuelo F499, F500 (analista), F501",
     "PENDIENTE 15-dic t14 (Opus): sin cambio de prioridad. Fable: R5 (asimetria de rango, regla 8), F486 SE PARA EN 2 (InstructionRunner), partir cuerpo en la tabla de aldea (F496), capa de grupo en GvG (F494). En vuelo F492, F499, F500",
     "PENDIENTE 15-dic t11 (Opus): F495 CONFIRMA + ASIMETRIA DE RANGO (R5vR5 gana azul 30/30; R5 azul vs R0 pierde 0/30): 2 fallos -> regla 8, leer rank por lado en SimRunner y prioridad de blanco/PAIR_BOUND de R5. Luego F486 SE PARA EN 2 (InstructionRunner). F497 cierra blanco compartido montado",
     "PENDIENTE 15-dic t10 (Opus): sin respuesta en #5. F496 rellena la tabla de aldea (F487 FALTAN DATOS). Prioridad Fable igual: F486 SE PARA EN 2 (InstructionRunner), capa de grupo en GvG (F494) y R5 si F495 confirma; F489 anillo pierde (C1 -2,47, C2 -1,17): sin seguir salvo que Fable vea causa",
