@@ -8685,6 +8685,19 @@ def gen_cabpiezas497(seeds=30):
     _check_piezas(d, filas, 'F481')
     save(d); print(','.join(presets))
 
+def gen_cabpiezas506(seeds=30):
+    """F493 (O4): 2.ª semilla de F481 solo con full / notarget / noform. Copias exactas de t497-full,
+    t497-notarget, t497-noform (mismas etiquetas, base t489-full); solo cambia el id. Preset t506-cab-piezas-2,
+    3 min, n = 30, mods=bestiario como F481, seed 63300 pareada. Sin Java."""
+    d = load()
+    filas = tuple((f't506-{arm}', f't497-{arm}', []) for arm in ('full', 'notarget', 'noform'))
+    presets = _copies(d, tuple((a, b, {}) for a, b, _ in filas), 't506-', 'F493',
+                      lambda sid: 't506-cab-piezas-2', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    _check_piezas(d, filas, 'F493')
+    save(d); print(','.join(presets))
+
 def gen_vado498(seeds=30):
     """F482 (O7): terreno 6, 2.ª semilla de F477. Copia exacta de gen_vado494 (copias de t488-rio-full); solo cambian
     los nombres de fila: t498-rio-full / -indiv / -nofire / -notarget / -noform. Preset t498-vado-piezas-2, n = 30,
@@ -8914,7 +8927,7 @@ if __name__ == '__main__':
                    ('gen-volea496', gen_volea496), ('gen-cabpiezas497', gen_cabpiezas497),
                    ('gen-vado498', gen_vado498), ('gen-volea499', gen_volea499), ('gen-anillo503', gen_anillo503),
                    ('gen-cadena486', gen_cadena486), ('gen-ref488', gen_ref488),
-                   ('gen-ttl504', gen_ttl504)):
+                   ('gen-ttl504', gen_ttl504), ('gen-cabpiezas506', gen_cabpiezas506)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
