@@ -1,0 +1,131 @@
+{
+  "batch": "20261215-150446-t509-paq-aldea",
+  "preset": "t509-paq-aldea",
+  "tickrate": "sprint",
+  "runs": 61,
+  "scenarios": {
+    "t509-paq-aldea-def": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.87,
+        "se": 0.04
+      },
+      "redWin": {
+        "mean": 0.13,
+        "se": 0.04
+      },
+      "blueSurvivors": {
+        "mean": 6.6,
+        "se": 0.24
+      },
+      "redSurvivors": {
+        "mean": 0.9,
+        "se": 0.32
+      },
+      "blueCasualties": {
+        "mean": 1.4,
+        "se": 0.24
+      },
+      "seconds": {
+        "mean": 102.86,
+        "se": 9.16
+      },
+      "blueDamage": {
+        "mean": 307.57,
+        "se": 8.4
+      },
+      "redDamage": {
+        "mean": 93.79,
+        "se": 5.7
+      },
+      "blueAccuracy": {
+        "mean": 0.11,
+        "se": 0.01
+      },
+      "meanEnemyDist": {
+        "mean": 33.2,
+        "se": 0.85
+      },
+      "cohesion": {
+        "mean": 23.69,
+        "se": 0.64
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.13,
+        "se": 0.01
+      },
+      "perfPeakMs": {
+        "mean": 2.87,
+        "se": 0.48
+      },
+      "stuck": 0,
+      "timeouts": 8
+    },
+    "t509-paq-aldea-paq": {
+      "n": 30,
+      "blueWin": {
+        "mean": 1.0,
+        "se": 0.0
+      },
+      "redWin": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "blueSurvivors": {
+        "mean": 6.7,
+        "se": 0.16
+      },
+      "redSurvivors": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "blueCasualties": {
+        "mean": 1.3,
+        "se": 0.16
+      },
+      "seconds": {
+        "mean": 60.52,
+        "se": 2.4
+      },
+      "blueDamage": {
+        "mean": 334.22,
+        "se": 4.58
+      },
+      "redDamage": {
+        "mean": 93.61,
+        "se": 5.01
+      },
+      "blueAccuracy": {
+        "mean": 0.19,
+        "se": 0.01
+      },
+      "meanEnemyDist": {
+        "mean": 27.14,
+        "se": 0.33
+      },
+      "cohesion": {
+        "mean": 22.21,
+        "se": 0.25
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.12,
+        "se": 0.0
+      },
+      "perfPeakMs": {
+        "mean": 2.33,
+        "se": 0.14
+      },
+      "stuck": 0,
+      "timeouts": 0
+    }
+  },
+  "findings": []
+}
