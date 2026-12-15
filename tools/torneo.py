@@ -8835,6 +8835,22 @@ def gen_ttl504(seeds=30):
         p['minutes'] = 3
     save(d); print(','.join(presets))
 
+def gen_ttl508(seeds=30):
+    """F501 (O9): escala de gen_ttl504 a 500 por bando. Copias exactas de t436-500-def (base de F416, maxSide:500)
+    cambiando solo la etiqueta al final: t508-500-def (control), t508-500-ttl20, t508-500-ttl100. Prefijo
+    t508-500- (t508- ya lo usa F495). Preset t508-ttl-500, 3 filas, n = 30, minutes 3, sin mods, seed 65100
+    pareada. Sin Java."""
+    d = load()
+    filas = (('t508-500-def', 't436-500-def', ()),
+             ('t508-500-ttl20', 't436-500-def', ('arrows:ttl:20',)),
+             ('t508-500-ttl100', 't436-500-def', ('arrows:ttl:100',)))
+    presets = _copies(d, tuple((a, b, {'tags': list(e)} if e else {}) for a, b, e in filas), 't508-500-', 'F501',
+                      lambda sid: 't508-ttl-500', seeds)
+    _check_piezas(d, filas, 'F501')
+    for p in presets.values():
+        p['minutes'] = 3
+    save(d); print(','.join(presets))
+
 def gen_espejo507(seeds=30):
     """F494 (O7): espejo exacto. Copias de t501-mismo-numero (15 contra 15, aj(15) en los dos bandos, off:group:red)
     con netherita en los dos bandos (tier:netherite + redTier:netherite) y rojo rango 0: t507-sin (+ off:group, azul
@@ -9014,7 +9030,7 @@ if __name__ == '__main__':
                    ('gen-volea496', gen_volea496), ('gen-cabpiezas497', gen_cabpiezas497),
                    ('gen-vado498', gen_vado498), ('gen-volea499', gen_volea499), ('gen-anillo503', gen_anillo503),
                    ('gen-cadena486', gen_cadena486), ('gen-ref488', gen_ref488),
-                   ('gen-ttl504', gen_ttl504), ('gen-cabpiezas506', gen_cabpiezas506),
+                   ('gen-ttl504', gen_ttl504), ('gen-ttl508', gen_ttl508), ('gen-cabpiezas506', gen_cabpiezas506),
                    ('gen-espejo507', gen_espejo507), ('gen-espejo508', gen_espejo508),
                    ('gen-aldea509', gen_aldea509)):
         if cmd == _n:

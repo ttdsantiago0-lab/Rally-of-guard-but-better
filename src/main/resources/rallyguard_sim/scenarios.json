@@ -9941,6 +9941,15 @@
    ],
    "seeds": 30,
    "minutes": 3
+  },
+  "t508-ttl-500": {
+   "scenarios": [
+    "t508-500-def",
+    "t508-500-ttl20",
+    "t508-500-ttl100"
+   ],
+   "seeds": 30,
+   "minutes": 3
   }
  },
  "checks": [
@@ -155914,6 +155923,77 @@
     "fireMode": "NORMAL",
     "mounted": false
    }
+  },
+  {
+   "id": "t508-500-def",
+   "terrain": "flat",
+   "distance": 40,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "force",
+    "scale",
+    "unit:10",
+    "arena:160",
+    "maxSide:500"
+   ],
+   "minutes": 3,
+   "note": "F501: copia de t436-500-def (control)",
+   "blue": {
+    "kind": "guard",
+    "count": 500,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {}
+  },
+  {
+   "id": "t508-500-ttl20",
+   "terrain": "flat",
+   "distance": 40,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "force",
+    "scale",
+    "unit:10",
+    "arena:160",
+    "maxSide:500",
+    "arrows:ttl:20"
+   ],
+   "minutes": 3,
+   "note": "F501: copia de t436-500-def, tags = ['arrows:ttl:20']",
+   "blue": {
+    "kind": "guard",
+    "count": 500,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {}
+  },
+  {
+   "id": "t508-500-ttl100",
+   "terrain": "flat",
+   "distance": 40,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "force",
+    "scale",
+    "unit:10",
+    "arena:160",
+    "maxSide:500",
+    "arrows:ttl:100"
+   ],
+   "minutes": 3,
+   "note": "F501: copia de t436-500-def, tags = ['arrows:ttl:100']",
+   "blue": {
+    "kind": "guard",
+    "count": 500,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {}
   }
  ]
 }
