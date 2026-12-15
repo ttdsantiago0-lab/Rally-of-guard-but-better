@@ -2146,6 +2146,9 @@ public final class SimRunner {
         net.hfstack.rallyguard.combat.RangedFireGoal.simBowWalk = 0; // F274/F275: never leaks into play
         net.hfstack.rallyguard.tactics.Tactics.simRetreatRepath = null; // F269
         net.hfstack.rallyguard.command.InstructionRunner.simHoldFirm = false; // F310: never leaks into play
+        net.hfstack.rallyguard.command.InstructionRunner.simHoldFirmOff = false; // F506: never outlives its run
+        net.hfstack.rallyguard.tactics.Tactics.simRetreatDeaf = false; // F506: the tag must not switch the rule on in play
+        net.hfstack.rallyguard.tactics.Tactics.simRetreatDeafOff = false; // F506
         net.hfstack.rallyguard.command.InstructionRunner.simHoldNoKite = false; // F310
         net.hfstack.rallyguard.compat.ScorchedGunsCompat.simButt = false; // F326: never leaks into play
         net.hfstack.rallyguard.compat.ScorchedGunsCompat.simOwnGoal = false; // F338: never leaks into play

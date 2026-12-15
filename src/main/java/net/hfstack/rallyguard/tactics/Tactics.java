@@ -97,6 +97,16 @@ public final class Tactics {
     /** F266 (O3, sim only): tag {@code retreat:deaf} - in an ordered retreat the target is dropped on every pass (not only
      *  when the 5 s window opens) unless it is within 3 blocks. Off without the tag. */
     public static boolean simRetreatDeaf = false;
+    /** F506 (sim only): tag {@code off:retreatDeaf} - the config key is ignored in this run. */
+    public static boolean simRetreatDeafOff = false;
+
+    /** F506: the tag forces retreat:deaf (any ordered retreat, as F266 measured); the key {@code [command] retreatDeaf}
+     *  (off by default) only in a retreat the player ordered, never in a morale rout. */
+    private static boolean retreatDeaf(SquadDirectives.Kind kind) {
+        if (simRetreatDeaf) return true;
+        return !simRetreatDeafOff && kind == SquadDirectives.Kind.RETREAT
+                && net.hfstack.rallyguard.config.RallyConfig.get(net.hfstack.rallyguard.config.RallyConfig.RETREAT_DEAF::get, Boolean.FALSE);
+    }
     /** F126 (sim only, tag focus:quota:K): a blue guard may join the focus only while fewer than K are on it (0 = no cap). */
     public static int simFocusQuota = 0;
     /** F126 (sim only, tag focus:seed): the blue focus exists from 1 shooter on it and is the most-hurt targeted enemy. */
@@ -207,8 +217,8 @@ public final class Tactics {
     public static void step(ServerLevel level, Guard guard, DirectiveRegistry.Directive playerDirective) {
         if (KamikazeOrder.isRunning(guard)) return;
         if (net.hfstack.rallyguard.debug.sim.SimDowned.busy(guard)) return; // F234 (sim only): a carrier / screen at its task
-        // F310 (sim only, tag hold:firm): before the idle shortcut - a guard idle off its post must still walk back.
-        if (net.hfstack.rallyguard.command.InstructionRunner.simHoldFirm && holdFirm(guard, level.getGameTime())) return;
+        // F310 (tag hold:firm / F506 key holdFirm): before the idle shortcut - a guard idle off its post must still walk back.
+        if (net.hfstack.rallyguard.command.InstructionRunner.holdFirmOn() && holdFirm(guard, level.getGameTime())) return;
         // Idle guards (no target, nowhere to go) cost nothing: no picture, no terrain, no ladder.
         if (guard.getTarget() == null && guard.getNavigation().isDone()
                 && !net.hfstack.rallyguard.morale.Morale.state(guard).broken()) { // E3B M: a broken guard still runs home
@@ -382,7 +392,7 @@ public final class Tactics {
                 }
                 if (ordered) { // an ordered retreat already has its path (F266 sim tags: unless it was knocked off it)
                     boolean free = target == null || !target.isAlive();
-                    if (simRetreatDeaf && !free && guard.distanceToSqr(target) > 9.0D) {
+                    if (!free && retreatDeaf(squad.kind()) && guard.distanceToSqr(target) > 9.0D) {
                         CommandTargeting.disengage(guard);
                         free = true;
                         SimProbe.count(guard, "act:retreatDeaf");

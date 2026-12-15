@@ -29,6 +29,8 @@ public final class RallyConfig {
     public static final ModConfigSpec.BooleanValue STANDOFF_STALE;
     public static final ModConfigSpec.IntValue STANDOFF_STALE_TICKS;
     public static final ModConfigSpec.BooleanValue SLOT_KEEP_TURN, RETREAT_REPATH;
+    /** F506 (O7): F310 hold:firm and F266 retreat:deaf (player retreats only) as game keys. OFF. */
+    public static final ModConfigSpec.BooleanValue HOLD_FIRM, RETREAT_DEAF;
     public static final ModConfigSpec.IntValue BOW_MAX, BOW_OPTIMAL, BOW_MIN;
     public static final ModConfigSpec.IntValue CROSSBOW_MAX, CROSSBOW_OPTIMAL, CROSSBOW_MIN;
     public static final ModConfigSpec.IntValue GUN_MAX, GUN_OPTIMAL, GUN_MIN;
@@ -293,6 +295,14 @@ public final class RallyConfig {
         RETREAT_REPATH = b.comment("F269: in an ordered retreat, a guard with no target that ended up more than 2 blocks from",
                         "its post walks back towards it")
                 .define("retreatRepath", true);
+        HOLD_FIRM = b.comment("F310 (O7): a guard of a unit under HOLD walks back to its post when pushed off it (a melee guard keeps",
+                        "fighting only within 4 blocks of the post; an archer gets no 10 s walk window). David approved it for the game",
+                        "(issue #5, 2026-12-14); off until the escort rule is lifted. false = as before")
+                .define("holdFirm", false);
+        RETREAT_DEAF = b.comment("F266 (O3): in a retreat ordered by the player, a guard drops its target on every pass unless it is",
+                        "within 3 blocks (a morale rout is not affected). David approved it for player retreats (issue #5, 2026-12-14);",
+                        "off until the escort rule is lifted. false = as before")
+                .define("retreatDeaf", false);
         b.pop();
 
         b.comment("Leadership score and how a leader changes EXECUTION - never health, damage or speed (E3A A1)").push("leadership");

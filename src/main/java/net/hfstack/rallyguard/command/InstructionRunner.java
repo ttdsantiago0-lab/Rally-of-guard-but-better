@@ -138,12 +138,21 @@ public final class InstructionRunner {
     private static final Map<UUID, Doctrine> DOCTRINE = new HashMap<>();
     /** Guards whose subgroup's instruction says "only answer whoever hits you" (engage = false). */
     private static final java.util.Set<UUID> HOLD_BACK = new java.util.HashSet<>();
-    /** F310 (O7, sim only): guards whose unit is in {@code Mode.HOLD} -> that unit's key. Filled on every step of a
-     *  HOLD unit, emptied when the unit ends ({@link #stop}), on release / forget / clearAll. Read only under the
-     *  sim tags {@code hold:firm} / {@code hold:nokite}; never consulted in the game. */
+    /** F310 (O7): guards whose unit is in {@code Mode.HOLD} -> that unit's key. Filled on every step of a HOLD unit
+     *  (sim or game), emptied when the unit ends ({@link #stop}), on release / forget / clearAll. Read only when
+     *  {@link #holdFirmOn()} (sim tag {@code hold:firm} or key {@code [command] holdFirm}, F506) or under
+     *  {@code hold:nokite}. */
     private static final Map<UUID, String> HOLD_FIRM = new HashMap<>();
     /** F310 (sim only): tag {@code hold:firm} - a guard under HOLD walks back to its post (Tactics.holdFirm). */
     public static boolean simHoldFirm;
+    /** F506 (sim only): tag {@code off:holdFirm} - the config key is ignored in this run. */
+    public static boolean simHoldFirmOff;
+
+    /** F506: hold:firm acts if the sim tag forces it, or the config key is on (off by default; off:holdFirm in sim). */
+    public static boolean holdFirmOn() {
+        return simHoldFirm || (!simHoldFirmOff && net.hfstack.rallyguard.config.RallyConfig.get(
+                net.hfstack.rallyguard.config.RallyConfig.HOLD_FIRM::get, Boolean.FALSE));
+    }
     /** F310 (sim only): tag {@code hold:nokite} - an archer under HOLD takes no step back from melee (FieldManual). */
     public static boolean simHoldNoKite;
     private static long issued;

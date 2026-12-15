@@ -200,7 +200,7 @@ public final class RangedFireGoal extends Goal {
     }
 
     private boolean bowWalkHold() {
-        if (net.hfstack.rallyguard.command.InstructionRunner.simHoldFirm // F310 (sim only): under HOLD, no 10 s window
+        if (net.hfstack.rallyguard.command.InstructionRunner.holdFirmOn() // F310/F506: under HOLD, no 10 s window
                 && net.hfstack.rallyguard.command.InstructionRunner.holdFirm(guard.getUUID())) {
             net.minecraft.core.BlockPos post = guard.isPatrolling() ? guard.getPatrolPos() : null;
             if (post != null) {
