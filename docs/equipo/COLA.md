@@ -74,7 +74,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F483]] |  | descartada | 2026-12-11 | Escolta roja: 2.º lote `main` contra rama (unión n = 64 por brazo) |
 | [[F492]] | O9 | lanzada | 2026-12-15 | Escala: ¿el valor que va al juego (`arrows:ttl:100`) cumple a 400 igual que el 20? |
 | [[F493]] | O4 | pendiente | 2026-12-15 | Caballería: ¿quitar blanco compartido o forma salva escudos montados? |
-| [[F494]] | O7 | pendiente | 2026-12-15 | Guardias contra guardias: ¿la base de F488 pierde ya en espejo exacto? |
+| [[F494]] | O7 | lanzada | 2026-12-15 | Guardias contra guardias: ¿la base de F488 pierde ya en espejo exacto? |
 
 ## Cerradas recientes (20 de 458; todas en las notas de objetivo)
 
