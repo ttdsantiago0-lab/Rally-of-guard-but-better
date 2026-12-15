@@ -73,7 +73,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F483]] |  | descartada | 2026-12-11 | Escolta roja: 2.º lote `main` contra rama (unión n = 64 por brazo) |
 | [[F504]] | O9 | lanzada | 2026-12-15 | O9: clave de config `arrowTtl`, APAGADA por defecto, y prueba de equivalencia |
 | [[F505]] | O9 | lanzada | 2026-12-15 | Escala: `arrows:ttl:100` frente a 20 a 450 por bando |
-| [[F507]] | O2 | pendiente | 2026-12-15 | Regresión con el paquete aprobado encendido |
+| [[F507]] | O2 | lanzada | 2026-12-15 | Regresión con el paquete aprobado encendido |
 
 ## Cerradas recientes (20 de 472; todas en las notas de objetivo)
 
