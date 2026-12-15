@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (47)
+## Vivas (46)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -73,14 +73,12 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F477]] | O7 | lanzada | 2026-12-10 | Terreno 6: ¿qué pieza del grupo acorta el río? |
 | [[F483]] |  | descartada | 2026-12-11 | Escolta roja: 2.º lote `main` contra rama (unión n = 64 por brazo) |
 | [[F492]] | O9 | lanzada | 2026-12-15 | Escala: ¿el valor que va al juego (`arrows:ttl:100`) cumple a 400 igual que el 20? |
-| [[F497]] | O4 | pendiente | 2026-12-15 | Caballería: 3.er lote de blanco/forma en escudos montados |
 | [[F498]] | O5 | lanzada | 2026-12-15 | Jefes: ¿"10 escudos bastan contra Tremorzilla" sigue con los valores por defecto de hoy? |
 
-## Cerradas recientes (20 de 462; todas en las notas de objetivo)
+## Cerradas recientes (20 de 463; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F473]] | O4 | EL GRUPO PAGA MONTADO |
 | [[F474]] | O7 | EL GRUPO ACORTA EN EL RÍO |
 | [[F476]] | O7 | SOLO EN EL AGUA |
 | [[F478]] | O7 | (en [[Turnos 2026-12-11]]) Veredicto nuevo. |
@@ -100,6 +98,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F494]] | O7 | NO |
 | [[F495]] | O7 | CONFIRMA |
 | [[F496]] | O10 | (en [[Turnos 2026-12-15]]) Veredictos nuevos. |
+| [[F497]] | O4 | NO |
 
 ## Objetivos
 
