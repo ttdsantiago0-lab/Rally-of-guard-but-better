@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-15T15:36:00Z",
+  "ultimo_turno": "2026-12-15T15:50:00Z",
   "dia": "2026-12-15",
   "turnos_hoy": {
     "orquestador": 27,
@@ -857,6 +857,7 @@
     "F508": "despachada 15-dic t22 (Opus): t508-paq-sinmods + t508-paq-aldea, seed 66500"
   },
   "pendiente_fable": [
+    "PENDIENTE 15-dic t27 (Opus): F509 CERRADA NO DANA (aldea, caballeria, Ignis): el paquete de #5 solo espera regla_escolta / respuesta de David. Sin cambio de prioridad: Fable (elegible desde ~16:47Z) R5 (asimetria de rango, F495), F486, F496, F494, F484. En vuelo F505",
     "PENDIENTE 15-dic t26 (Opus): el analista de la fila Ignis de F509 se cancelo en cola (run 49571507170); re-despachado (49577527624). Sin cambio de prioridad: Fable (elegible desde ~16:47Z) R5, F486, F496, F494, F484. En vuelo F505",
     "PENDIENTE 15-dic t25 (Opus): sin cambio de prioridad. F509 aldea NO DANA; Ignis y caballeria con el analista. Fable (elegible desde ~16:47Z): R5 (asimetria de rango, regla 8), F486 SE PARA EN 2 (InstructionRunner), tabla de aldea (F496), capa de grupo en GvG (F494), tope de voleas (F484). En vuelo F505; sin despacho nuevo",
     "PENDIENTE 15-dic t24 (Opus): sin cambio de prioridad. Fable (elegible desde ~16:47Z): R5 (asimetria de rango, regla 8), F486 SE PARA EN 2 (InstructionRunner), tabla de aldea (F496), capa de grupo en GvG (F494), tope de voleas (F484). F504 EQUIVALENTE (arrowTtlTicks=100 en TOML = etiqueta). En vuelo F505 (escala) y F509 (aldea/Ignis/caballeria, analista en curso); sin despacho nuevo",
