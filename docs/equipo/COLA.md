@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (45)
+## Vivas (46)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -73,6 +73,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F477]] | O7 | lanzada | 2026-12-10 | Terreno 6: ¿qué pieza del grupo acorta el río? |
 | [[F483]] |  | descartada | 2026-12-11 | Escolta roja: 2.º lote `main` contra rama (unión n = 64 por brazo) |
 | [[F492]] | O9 | lanzada | 2026-12-15 | Escala: ¿el valor que va al juego (`arrows:ttl:100`) cumple a 400 igual que el 20? |
+| [[F493]] | O4 | pendiente | 2026-12-15 | Caballería: ¿quitar blanco compartido o forma salva escudos montados? |
 
 ## Cerradas recientes (20 de 458; todas en las notas de objetivo)
 
@@ -94,7 +95,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F485]] |  | VERDE, FUE RACHA |
 | [[F486]] | O7 | (en [[Turnos 2026-12-15]]) Veredictos nuevos. |
 | [[F487]] | O10 | NO |
-| [[F488]] | O7 | (en [[Turnos 2026-12-15]]) APRUEBA |
+| [[F488]] | O7 | (en [[Turnos 2026-12-15]]) ([[F488]]) y la regresión de 04707ba1 (esta ya escrita: 73 ✓ / 0 ✗, [[F491]] APRUEBA). |
 | [[F489]] | O4 | falló el lote |
 | [[F490]] | O2 | APRUEBA |
 | [[F491]] | O7 | APRUEBA |
