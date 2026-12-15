@@ -103,8 +103,11 @@ jobs:
       - name: Índice de la cola
         if: always() && steps.freno.outputs.sigue == 'true'
         run: |
-          git pull -q --rebase origin "$RAMA" || true
+          # 2026-12-14: un pull fallido dejaba marcas de conflicto en estado.json y se subían (equipo parado 3 días).
+          if ! git pull -q --rebase origin "$RAMA"; then git rebase --abort || true; echo "pull falló: no se sube el índice"; exit 0; fi
+          if grep -rlE '^(<<<<<<<|>>>>>>>) ' docs/equipo; then echo "marcas de conflicto: no se sube"; exit 0; fi
           python3 tools/cola_grafo.py
+          python3 -c "import json;json.load(open('docs/equipo/estado.json',encoding='utf-8'))" || { echo "estado.json inválido: no se sube"; exit 0; }
           git add docs/equipo
           git diff --cached --quiet || { git commit -qm "equipo: índice de la cola (cola_grafo)" && git push -q origin "HEAD:$RAMA" || true; }
 
