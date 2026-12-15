@@ -1,0 +1,12 @@
+{
+  "batch": "20261215-101444-t504-ttl-juego",
+  "preset": "t504-ttl-juego",
+  "tickrate": "sprint",
+  "runs": 182,
+  "scenarios": {},
+  "findings": [
+    "SIN ENFRENTAMIENTO: t504-400-def - 60 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)",
+    "SIN ENFRENTAMIENTO: t504-400-ttl20 - 60 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)",
+    "SIN ENFRENTAMIENTO: t504-400-ttl100 - 60 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)"
+  ]
+}
