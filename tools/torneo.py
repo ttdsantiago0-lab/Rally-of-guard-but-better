@@ -8872,6 +8872,22 @@ def gen_regpaq507(seeds=30):
         presets['t507-' + name].update(seeds=regresion.SEEDS, minutes=12)
     save(d); print(','.join(presets))
 
+def gen_paqctx508(seeds=30):
+    """F508 (O2): el paquete de #5 en su contexto, ¿cada regla sigue actuando y pagando con las otras tres? Copias
+    exactas de t335-b16-r4-base, t335-b100-r4-base, t286-pill-base (retreatRepath ya es true por defecto) y t324-e4a4
+    x brazos def (sin etiquetas nuevas) · paq (standoff:stale, arrows:game, hold:firm, retreat:deaf, como F507).
+    Prefijo t508-paq- (t508- ya lo usan F495/F501): presets t508-paq-sinmods (hold + ret-pill, sin mods) y
+    t508-paq-aldea (e4a4, mods=bestiario). 8 filas, n = 30, seed 66500 pareada. Sin Java."""
+    d = load()
+    paq = ['standoff:stale', 'arrows:game', 'hold:firm', 'retreat:deaf']
+    scen = (('hold-b16-r4', 't335-b16-r4-base'), ('hold-b100-r4', 't335-b100-r4-base'),
+            ('ret-pill', 't286-pill-base'), ('e4a4', 't324-e4a4'))
+    filas = tuple((f't508-paq-{sn}-{arm}', base, extra) for sn, base in scen for arm, extra in (('def', []), ('paq', paq)))
+    presets = _copies(d, tuple((a, b, {'tags': list(e)} if e else {}) for a, b, e in filas), 't508-paq-', 'F508',
+                      lambda sid: 't508-paq-aldea' if '-e4a4-' in sid else 't508-paq-sinmods', seeds)
+    _check_piezas(d, filas, 'F508')
+    save(d); print(','.join(presets))
+
 def gen_ttl505(seeds=30):
     """F505 (O9): escala de gen_ttl508 a 450 por bando. Copias exactas de t436-450-def (maxSide:450) cambiando
     solo la etiqueta al final: t505-450-def (control), t505-450-ttl20, t505-450-ttl100. Prefijo t505-450-.
@@ -9082,7 +9098,7 @@ if __name__ == '__main__':
                    ('gen-volea496', gen_volea496), ('gen-cabpiezas497', gen_cabpiezas497),
                    ('gen-vado498', gen_vado498), ('gen-volea499', gen_volea499), ('gen-anillo503', gen_anillo503),
                    ('gen-cadena486', gen_cadena486), ('gen-ref488', gen_ref488),
-                   ('gen-ttl504', gen_ttl504), ('gen-ttl508', gen_ttl508), ('gen-ttl509', gen_ttl509), ('gen-ttl505', gen_ttl505), ('gen-regpaq507', gen_regpaq507), ('gen-cabpiezas506', gen_cabpiezas506),
+                   ('gen-ttl504', gen_ttl504), ('gen-ttl508', gen_ttl508), ('gen-ttl509', gen_ttl509), ('gen-ttl505', gen_ttl505), ('gen-regpaq507', gen_regpaq507), ('gen-paqctx508', gen_paqctx508), ('gen-cabpiezas506', gen_cabpiezas506),
                    ('gen-espejo507', gen_espejo507), ('gen-espejo508', gen_espejo508),
                    ('gen-aldea509', gen_aldea509)):
         if cmd == _n:
