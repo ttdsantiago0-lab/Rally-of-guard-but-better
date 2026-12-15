@@ -2403,6 +2403,10 @@ public final class SimExtras {
                 EXTRA.put(e.getKey(), (double) e.getValue());
             }
         }
+        // F491: red's equipment tier proof (kit:redTier:<tier>, counted on side 1)
+        for (Map.Entry<String, Long> e : net.hfstack.rallyguard.debug.SimProbe.countedWithPrefix("kit:redTier:", 1).entrySet()) {
+            EXTRA.put(e.getKey(), (double) e.getValue());
+        }
         // F167: unit orders applied to red guards ("uoRed:SOURCE:KIND"), and red's reorder counters
         for (Map.Entry<String, Long> e : net.hfstack.rallyguard.debug.SimProbe.countedWithPrefix("uo:", 1).entrySet()) {
             EXTRA.put("uoRed:" + e.getKey().substring(3), (double) e.getValue());

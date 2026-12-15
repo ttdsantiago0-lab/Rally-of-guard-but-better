@@ -1120,7 +1120,8 @@ public final class SimRunner {
             }
             if (noRally(side)) { // F75: a plain Guard Villagers guard - no owner, stance, rank, pack or directive of Rally
                 g.setPersistenceRequired();
-                if (side == 0) { applyTier(g); applyBlueHand(g); } // F244: blueHand after the tier
+                if (side == 0) { applyTier(g, 0); applyBlueHand(g); } // F244: blueHand after the tier
+                if (side == 1) applyTier(g, 1); // F491 (simulation only): redTier:<mat>
                 // F139: red keeps a side (Factions.of reads it) without an owner, so only GV's blacklist check changes
                 if (side == 1) g.getPersistentData().putUUID(net.hfstack.rallyguard.contract.Factions.SIM_FACTION_KEY, SIM_RED);
                 // F205 (tag norally:fight): a plain-GV blue that must fight guards gets a side too (else the blacklist)
@@ -1152,7 +1153,8 @@ public final class SimRunner {
             if (side == 0 && scenario.tags().contains("food:offhand") && g.getOffhandItem().isEmpty()) {
                 g.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(Items.BREAD, 16));
             }
-            if (side == 0) applyTier(g); // 2026-11-08 (David): gigantes - calidad del equipo, no solo número
+            if (side == 0) applyTier(g, 0); // 2026-11-08 (David): gigantes - calidad del equipo, no solo número
+            if (side == 1) applyTier(g, 1); // F491 (simulation only): redTier:<mat>, same place as blue's tier
             if (side == 0) applyBlueHand(g); // F244: arsenal lab (after the tier, so the tier never replaces it)
             if (side == 0 && scenario.tags().contains("food:pack")) {
                 GuardPack.of(level, g.getUUID()).setItem(2, new ItemStack(Items.BREAD, 16));
@@ -1307,13 +1309,16 @@ public final class SimRunner {
      * {@code tier:diamond} or {@code tier:netherite} swaps every iron piece and the sword for that material;
      * {@code tier:netherite+} also enchants: Sharpness V on swords, Power V on bows, Protection IV on armour.
      */
-    private static void applyTier(Guard g) {
+    private static void applyTier(Guard g, int side) {
+        // F491 (simulation only): side 1 (red) reads redTier:<mat> (same values as tier:); the partial ench:* tags stay
+        // blue-only. Without the tag red is unchanged.
+        String prefix = side == 0 ? "tier:" : "redTier:";
         String tier = null;
-        for (String t : scenario.tags()) if (t.startsWith("tier:")) tier = t.substring(5);
+        for (String t : scenario.tags()) if (t.startsWith(prefix)) tier = t.substring(prefix.length());
         // ronda 31: one enchantment at a time (ench:power, ench:sharpness, ench:protection) to see which one carries it
-        boolean onlyPower = scenario.tags().contains("ench:power"), onlySharp = scenario.tags().contains("ench:sharpness"),
-                onlyProt = scenario.tags().contains("ench:protection");
-        boolean onlyPunch = scenario.tags().contains("ench:punch"); // F11 (2026-11-13): suppression - Punch II knocks the advance back
+        boolean onlyPower = side == 0 && scenario.tags().contains("ench:power"), onlySharp = side == 0 && scenario.tags().contains("ench:sharpness"),
+                onlyProt = side == 0 && scenario.tags().contains("ench:protection");
+        boolean onlyPunch = side == 0 && scenario.tags().contains("ench:punch"); // F11 (2026-11-13): suppression - Punch II knocks the advance back
         boolean partial = onlyPower || onlySharp || onlyProt || onlyPunch;
         if (tier == null && !partial) return;
         if (tier == null) tier = "iron";
@@ -1341,7 +1346,18 @@ public final class SimRunner {
             else if (slot.isArmor() && (all || onlyProt)) { key = net.minecraft.world.item.enchantment.Enchantments.PROTECTION; lvl = 4; }
             if (key != null) cur.enchant(reg.getOrThrow(key), lvl);
         }
-        SimProbe.count(g, "kit:tier:" + tier);
+        // F491: the kit:tier:* / kit:redTier:* proof is counted in kitCheck() - here the unit has no side yet
+        // (SimProbe.SIDE is filled after spawnUnit's kit), so a count here was always lost (F22 never saw kit:tier).
+    }
+
+    /** F491 (simulation only): true when the chestplate (or helmet) is of the tier's material, e.g. "netherite+". */
+    private static boolean wearsTier(Guard g, String tier) {
+        String mat = tier.endsWith("+") ? tier.substring(0, tier.length() - 1) : tier;
+        for (EquipmentSlot slot : new EquipmentSlot[]{EquipmentSlot.CHEST, EquipmentSlot.HEAD}) {
+            ItemStack cur = g.getItemBySlot(slot);
+            if (!cur.isEmpty() && BuiltInRegistries.ITEM.getKey(cur.getItem()).getPath().startsWith(mat + "_")) return true;
+        }
+        return false;
     }
 
     /**
@@ -1856,7 +1872,11 @@ public final class SimRunner {
             if (net.hfstack.rallyguard.combat.Scutum.is(g.getOffhandItem())) SimProbe.count(g, "kit:scutum");
             if (g.getOffhandItem().is(Items.BREAD)) SimProbe.count(g, "kit:foodOffhand");
             if (g.getItemBySlot(EquipmentSlot.LEGS).is(Items.IRON_LEGGINGS)) SimProbe.count(g, "kit:ironLegs");
+            String bt = scenario.tag("tier"); // F491: guards really wearing the scenario's tier
+            if (!bt.isEmpty() && wearsTier(g, bt)) SimProbe.count(g, "kit:tier:" + bt);
         }
+        String rt = scenario.tag("redTier"); // F491 (simulation only): same proof for red, exported as kit:redTier:*
+        if (!rt.isEmpty()) for (Guard g : guardsOf(1)) if (wearsTier(g, rt)) SimProbe.count(g, "kit:redTier:" + rt);
     }
 
     private static void sample() {

@@ -8778,10 +8778,34 @@ def gen_cadena486(seeds=20):
     save(d); print(','.join(presets))
 
 def gen_ref488(seeds=30):
-    """F488 (O7): NO SE GENERA. La prueba de David (15 diamante coordinados contra 20 netherita individuales) pide
-    material por bando y el rojo siempre necesita netherita; tier:<mat> de SimRunner.applyTier solo vale para el
-    azul (side == 0) y no hay etiqueta del rojo. Por la ficha no se inventa aquí: falta redTier:<mat>."""
-    raise SystemExit('F488: falta una etiqueta de material del rojo (redTier); ninguna fila se puede lanzar')
+    """F488 (O7): la prueba de David. 15 diamante, rango 5, Rally completo contra 20 netherita, rango 0, off:group:red
+    (solo individual). Copias de t376-c64-s70 (base de F409: azul completo, rojo off:group:red) con el ajedrezado aj de
+    F409 en los dos bandos (aj(15) tiene 8 espadas y 7 arcos: 15 es impar). Se quita off:morale (la ficha: moral por
+    defecto en los dos bandos); el resto de etiquetas de la base se queda. Material: tier:<mat> azul, redTier:netherite
+    rojo (F491). Rango por bando: blue.rank / red.rank (el rojo hereda el del azul si no se pone: va explícito a 0).
+    5 filas, preset t501-referencia, n = 30, minutes 3, sin mods, seed 62900. Sin Java (aparte de F491)."""
+    d = load()
+    base = 't376-c64-s70'
+    aj15, aj20 = _mix(_aj_seq(15)), _mix(_aj_seq(20))
+    _aj_check(15, _aj_seq(15)); _aj_check(20, _aj_seq(20))
+
+    def row(sid, blue, red, tier, rank, extra=()):
+        return (sid, base, {'dropTags': ['off:morale'], 'tags': [f'tier:{tier}', 'redTier:netherite', *extra],
+                            'blue': blue, 'red': red, 'role': _mix(_aj_seq(blue)),
+                            'redSpec': {'role': _mix(_aj_seq(red)), 'rank': 0}})
+    rows = [row('t501-ref', 15, 20, 'diamond', 5),
+            row('t501-sinvet', 15, 20, 'diamond', 0),
+            row('t501-sincoord', 15, 20, 'diamond', 5, ('off:group',)),
+            row('t501-mismo-material', 15, 20, 'netherite', 5),
+            row('t501-mismo-numero', 15, 15, 'diamond', 5)]
+    ranks = {r[0]: (5 if r[0] != 't501-sinvet' else 0) for r in rows}
+    presets = _copies(d, tuple(rows), 't501-', 'F488', lambda sid: 't501-referencia', seeds)
+    for sc in d['scenarios']:
+        if sc['id'] in ranks:
+            sc['blue']['rank'] = ranks[sc['id']]
+    for p in presets.values():
+        p['minutes'] = 3
+    save(d); print(','.join(presets))
 
 if __name__ == '__main__':
     cmd = sys.argv[1]
