@@ -94,7 +94,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F501]] | O9 | (en [[Turnos 2026-12-15]]) 1. F501 NO MIDE: a 500 no hay borde; el coste del 100 es estable (+1,6 ms p99). |
 | [[F502]] | O6 | (en [[Turnos 2026-12-15]]) Veredictos nuevos. |
 | [[F503]] | O2 | HECHO |
-| [[F504]] | O9 | (en [[Turnos 2026-12-15]]) Veredicto. |
+| [[F504]] | O9 | (en [[Turnos 2026-12-15]]) Veredictos nuevos. |
 | [[F506]] | O7 | HECHO |
 | [[F507]] | O2 | VERDE |
 | [[F508]] | O2 | (en [[Turnos 2026-12-15]]) Veredictos nuevos. |

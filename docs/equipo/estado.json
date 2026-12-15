@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-15T15:10:00Z",
+  "ultimo_turno": "2026-12-15T15:20:00Z",
   "dia": "2026-12-15",
   "turnos_hoy": {
     "orquestador": 24,
@@ -856,6 +856,7 @@
     "F508": "despachada 15-dic t22 (Opus): t508-paq-sinmods + t508-paq-aldea, seed 66500"
   },
   "pendiente_fable": [
+    "PENDIENTE 15-dic t24 (Opus): sin cambio de prioridad. Fable (elegible desde ~16:47Z): R5 (asimetria de rango, regla 8), F486 SE PARA EN 2 (InstructionRunner), tabla de aldea (F496), capa de grupo en GvG (F494), tope de voleas (F484). F504 EQUIVALENTE (arrowTtlTicks=100 en TOML = etiqueta). En vuelo F505 (escala) y F509 (aldea/Ignis/caballeria, analista en curso); sin despacho nuevo",
     "PENDIENTE 15-dic t23 (Opus): sin cambio de prioridad. Fable: R5 (asimetria de rango, regla 8), F486 SE PARA EN 2 (InstructionRunner), tabla de aldea (F496, partir clase cuerpo), capa de grupo en GvG (F494), tope de voleas (F484). F508 SUMA; F509 mira que el paquete no dane aldea/Ignis/caballeria. En vuelo F505, analista de F504",
     "PENDIENTE 15-dic t22 (Opus): sin cambio de prioridad. Fable: R5 (asimetria de rango, regla 8), F486 SE PARA EN 2 (InstructionRunner), tabla de aldea (F496), capa de grupo en GvG (F494), correccion del tope de voleas (F484). F507 VERDE; F508 prueba el paquete en contexto. En vuelo F504, F505",
     "PENDIENTE 15-dic t21 (Opus): sin cambio de prioridad. Fable: R5 (asimetria de rango, regla 8), F486 SE PARA EN 2 (InstructionRunner), tabla de aldea (F496), capa de grupo en GvG (F494). En vuelo F504, F505; despachada F507 (regresion con el paquete aprobado encendido)",
