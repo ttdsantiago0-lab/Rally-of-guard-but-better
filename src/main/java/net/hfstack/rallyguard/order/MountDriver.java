@@ -202,6 +202,7 @@ public final class MountDriver {
         boolean gunner = net.hfstack.rallyguard.combat.FieldManual.gunner(target);
         double near, far;
         String mode = riderMode();
+        if (mode.equals("ring")) return riderRing(level, guard, mount, target, d, gunner);
         if (mode.equals("standoff") || gunner) {
             near = 48.0D;
             far = 56.0D;
@@ -221,6 +222,56 @@ public final class MountDriver {
         Vec3 spot = mount.position().add(away.scale(far - d));
         repath(level, mount, null, spot.x, spot.y, spot.z, GALLOP_SPEED);
         net.hfstack.rallyguard.debug.SimProbe.count(guard, "act:riderOut");
+        return true;
+    }
+
+    /** F489 (2026-12-15), simulation tag {@code rider:ring}: harassment ring (David's indication 24, the Cantabrian
+     *  circle). Same bands as {@code kite} against melee (14-24) and gunners (48-56), plus 24-32 against other shooters
+     *  (kite leaves those to the 12-block rule). A Guard Villagers guard without a bow/crossbow/gun in hand counts as
+     *  melee here (GV's Guard implements RangedAttackMob). Inside the band, instead of stopping, the rider gallops to
+     *  the point at the band's middle radius rotated 25 degrees counterclockwise (every rider the same way) around the target; below
+     *  the band it rides out like kite; beyond it the normal rule rides in. Off without the tag; no game default. */
+    private static final double RING_STEP = Math.toRadians(25.0D);
+
+    private static boolean riderRing(ServerLevel level, Guard guard, PathfinderMob mount, LivingEntity target,
+                                     double d, boolean gunner) {
+        double near, far;
+        boolean shooter = target instanceof net.minecraft.world.entity.monster.RangedAttackMob;
+        if (shooter && target instanceof Guard) {
+            net.minecraft.world.item.ItemStack hand = target.getMainHandItem();
+            shooter = hand.getItem() instanceof ProjectileWeaponItem || ScorchedGunsCompat.isGun(hand);
+        }
+        if (gunner) {
+            near = 48.0D;
+            far = 56.0D;
+        } else if (!shooter) {
+            near = 14.0D;
+            far = 24.0D;
+        } else {
+            near = 24.0D;
+            far = 32.0D;
+        }
+        // Fidelity: is the rider in its band (+-8)?
+        net.hfstack.rallyguard.debug.SimProbe.count(guard,
+                d >= near - 8.0D && d <= far + 8.0D ? "ring:in" : "ring:out");
+        if (d > far + 8.0D) return false; // too far: the normal rule rides in
+        if (d < near) {
+            Vec3 away = mount.position().subtract(target.position()).multiply(1, 0, 1);
+            away = away.lengthSqr() < 1.0E-4 ? new Vec3(1, 0, 0) : away.normalize();
+            Vec3 spot = mount.position().add(away.scale(far - d));
+            repath(level, mount, null, spot.x, spot.y, spot.z, GALLOP_SPEED);
+            net.hfstack.rallyguard.debug.SimProbe.count(guard, "act:riderOut");
+            return true;
+        }
+        double dx = mount.getX() - target.getX();
+        double dz = mount.getZ() - target.getZ();
+        // x east, z south: subtracting from atan2(dz, dx) turns counterclockwise on a north-up map.
+        double angle = (dx * dx + dz * dz < 1.0E-4 ? 0.0D : Math.atan2(dz, dx)) - RING_STEP;
+        double r = (near + far) / 2.0D;
+        double x = target.getX() + Math.cos(angle) * r;
+        double z = target.getZ() + Math.sin(angle) * r;
+        repath(level, mount, null, x, mount.getY(), z, GALLOP_SPEED);
+        net.hfstack.rallyguard.debug.SimProbe.count(guard, "act:ringStep");
         return true;
     }
 

@@ -8721,6 +8721,34 @@ def gen_volea499(seeds=30):
             assert c == a and tc == ta, sid
     save(d); print(','.join(presets))
 
+def gen_anillo503(seeds=30):
+    """F489 (O4): anillo de hostigamiento (indicación 24, círculo cántabro). 8 arqueros montados (mix:archer@m=8),
+    filas pareadas kite (rider:kite, el juego) / ring (rider:ring, Java solo-sim) en tres contextos: C1 vind80 = copia
+    de t52-escape-vindicadores80-cab-pelear (80 vindicadores, arena 160, 2 min); C2 pax32 = copia de
+    t50-caballo-pax32-arqueros-1-sinarmadura (32 Pax, 3 min; kite hoy ~65 % vivos); C3 gvmelee = copia de
+    t169-gvg-espejo-8 con rojo role melee (8 guardias GV a pie con espada, 3 min). Filas t503-<ctx>-<brazo>, preset
+    t503-anillo, n = 30, mods bestiario, seed 63100 pareada."""
+    d = load()
+    ctx = (('vind80', 't52-escape-vindicadores80-cab-pelear', {}),
+           ('pax32', 't50-caballo-pax32-arqueros-1-sinarmadura', {}),
+           ('gvmelee', 't169-gvg-espejo-8', {'redSpec': {'role': 'melee'}}))
+    rows = []
+    for name, base, extra in ctx:
+        for arm in ('kite', 'ring'):
+            rows.append((f't503-{name}-{arm}', base, dict(extra, role='mix:archer@m=8', tags=[f'rider:{arm}'])))
+    presets = _copies(d, tuple(rows), 't503-', 'F489', lambda sid: 't503-anillo', seeds)
+    by = {sc['id']: sc for sc in d['scenarios']}
+    for sid, base, ch in rows:  # control: fila = base + rol + etiqueta (+ rojo melee en C3)
+        a, b = json.loads(json.dumps(by[sid])), json.loads(json.dumps(by[base]))
+        for x in (a, b):
+            x.pop('id'); x.pop('note', None)
+        b['tags'] = b['tags'] + ch['tags']
+        b['blue']['role'] = ch['role']
+        b['red'].update(ch.get('redSpec', {}))
+        assert a == b, sid
+        assert sum(t.startswith('rider:') for t in a['tags']) == 1, sid
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -8811,7 +8839,7 @@ if __name__ == '__main__':
                    ('gen-replica491', gen_replica491), ('gen-vado492', gen_vado492),
                    ('gen-vado494', gen_vado494), ('gen-piezas495', gen_piezas495),
                    ('gen-volea496', gen_volea496), ('gen-cabpiezas497', gen_cabpiezas497),
-                   ('gen-vado498', gen_vado498), ('gen-volea499', gen_volea499)):
+                   ('gen-vado498', gen_vado498), ('gen-volea499', gen_volea499), ('gen-anillo503', gen_anillo503)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
