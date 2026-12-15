@@ -2071,3 +2071,14 @@ directamente (`ring:in` no se exporta).
   Con tres semillas (n = 90): casa ≈ 5,2 vivos, pelear ≈ 1,0.
 - La orden a los 15 s sigue sin servir (0,5 vivos, peor que pelear por 0,3, ruido): la retirada se ordena antes del
   contacto o no se ordena.
+
+## Ronda F502: 6 arqueros siguen bastando contra Ignis con los defectos de diciembre (2026-12-15; `tools/torneo-data/F502/`; solo sim)
+
+| arqueros netherita+ | n | victoria | vivos/N | segundos |
+|---|---|---|---|---|
+| 4 | 30 | 97 % | 0,66 | 100 |
+| 6 | 30 | 100 % | **0,78** | 85 |
+| 8 | 30 | 100 % | 0,81 | 81 |
+
+- Igual que F307 (0,58 / 0,74 / 0,84): sin deriva. Con dos semillas (n = 60): 6 arqueros bastan contra Ignis.
+- Lo que mata es `flame_strike`; 4 arqueros ganan casi siempre pero pierden un tercio.
