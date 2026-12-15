@@ -832,7 +832,7 @@
     "F492": "despachada 15-dic t6 (ejecutor run 49515692312): t504-ttl-juego, seed 63100",
     "F493": "despachada 15-dic t7 (Opus): cab 2.a semilla full/notarget/noform a 112, t506-cab-piezas-2, seed 63300, bestiario | ENTRE MEDIAS (15-dic analista): 2.a semilla escudos full-notarget -0,37 z -1,3, full-noform -0,13 z -0,7; union n=60 -0,45 z -2,46 / -0,35 z -2,2; sin intento",
     "F495": "despachada 15-dic t9: preset t508-espejo-r5, seed 63700",
-    "F496": "despachada 15-dic t10 (Opus), ejecutor run 49524410547: lote de datos de aldea t509-aldea-tabla, seed 63900"
+    "F496": "despachada 15-dic t10 (Opus), ejecutor run 49524545215 (el 49524410547 se canceló: arrancó antes del push de la ficha): lote de datos de aldea t509-aldea-tabla, seed 63900"
   },
   "pendiente_fable": [
     "PENDIENTE 15-dic t10 (Opus): sin respuesta en #5. F496 rellena la tabla de aldea (F487 FALTAN DATOS). Prioridad Fable igual: F486 SE PARA EN 2 (InstructionRunner), capa de grupo en GvG (F494) y R5 si F495 confirma; F489 anillo pierde (C1 -2,47, C2 -1,17): sin seguir salvo que Fable vea causa",
