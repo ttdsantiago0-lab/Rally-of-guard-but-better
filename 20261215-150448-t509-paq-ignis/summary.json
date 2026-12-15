@@ -1,0 +1,134 @@
+{
+  "batch": "20261215-150448-t509-paq-ignis",
+  "preset": "t509-paq-ignis",
+  "tickrate": "sprint",
+  "runs": 63,
+  "scenarios": {
+    "t509-paq-ignis-a6-def": {
+      "n": 30,
+      "blueWin": {
+        "mean": 1.0,
+        "se": 0.0
+      },
+      "redWin": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "blueSurvivors": {
+        "mean": 4.6,
+        "se": 0.22
+      },
+      "redSurvivors": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "blueCasualties": {
+        "mean": 1.4,
+        "se": 0.22
+      },
+      "seconds": {
+        "mean": 86.34,
+        "se": 1.77
+      },
+      "blueDamage": {
+        "mean": 496.48,
+        "se": 4.83
+      },
+      "redDamage": {
+        "mean": 109.92,
+        "se": 7.71
+      },
+      "blueAccuracy": {
+        "mean": 0.89,
+        "se": 0.0
+      },
+      "meanEnemyDist": {
+        "mean": 18.31,
+        "se": 0.09
+      },
+      "cohesion": {
+        "mean": 14.59,
+        "se": 0.23
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.06,
+        "se": 0.01
+      },
+      "perfPeakMs": {
+        "mean": 1.68,
+        "se": 0.24
+      },
+      "stuck": 0,
+      "timeouts": 0
+    },
+    "t509-paq-ignis-a6-paq": {
+      "n": 30,
+      "blueWin": {
+        "mean": 1.0,
+        "se": 0.0
+      },
+      "redWin": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "blueSurvivors": {
+        "mean": 4.63,
+        "se": 0.21
+      },
+      "redSurvivors": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "blueCasualties": {
+        "mean": 1.37,
+        "se": 0.21
+      },
+      "seconds": {
+        "mean": 87.29,
+        "se": 1.27
+      },
+      "blueDamage": {
+        "mean": 496.56,
+        "se": 4.02
+      },
+      "redDamage": {
+        "mean": 106.01,
+        "se": 6.87
+      },
+      "blueAccuracy": {
+        "mean": 0.89,
+        "se": 0.0
+      },
+      "meanEnemyDist": {
+        "mean": 18.27,
+        "se": 0.06
+      },
+      "cohesion": {
+        "mean": 14.14,
+        "se": 0.27
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.05,
+        "se": 0.0
+      },
+      "perfPeakMs": {
+        "mean": 1.41,
+        "se": 0.1
+      },
+      "stuck": 0,
+      "timeouts": 0
+    }
+  },
+  "findings": [
+    "SIN ENFRENTAMIENTO: t509-paq-ignis-a6-def - 1 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)",
+    "SIN ENFRENTAMIENTO: t509-paq-ignis-a6-paq - 1 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)"
+  ]
+}
