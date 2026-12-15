@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-15T12:45:00Z",
+  "ultimo_turno": "2026-12-15T12:55:00Z",
   "dia": "2026-12-15",
   "turnos_hoy": {
     "orquestador": 18,
@@ -451,7 +451,8 @@
     "F498 (15-dic t12, Opus): jefes, deriva de \"10 escudos bastan\" contra Tremorzilla con los defectos de hoy, seed 64300; en vuelo F492 (escala) y F497 (caballeria)",
     "F499+F500 (15-dic t13, Opus, un solo ejecutor): deriva de O3 t97-refugio-conf seed 64500 y de O1 t88-defecto seed 64700, mods=bestiario; en vuelo F492 (escala), analista de F498 (jefes)",
     "F501 (15-dic t15, Opus): escala ttl100 vs ttl20 a 500 por bando, seed 65100, ejecutor run 49536525462; en vuelo F499 (retirada), analista de F500 (armas)",
-    "F502 (15-dic t16, Opus): deriva de O6 (Ignis, 4/6/8 arcos) seed 65300; en vuelo F499 (retirada), F501 (escala)"
+    "F502 (15-dic t16, Opus): deriva de O6 (Ignis, 4/6/8 arcos) seed 65300; en vuelo F499 (retirada), F501 (escala)",
+    "F503 (15-dic t18, Opus): clave standoffStale apagada por defecto + LAST_SIGHT sin vaciado a 512; sin lote; en vuelo F501 (escala)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -843,7 +844,8 @@
     "F499": "CERRADA: SE MANTIENE (casa 5,63 vivos, casa - pelear +4,83 +- 0,30, 16 EE; tres semillas)",
     "F500": "CERRADA: SE MANTIENE (15-dic, seed 64700: SPREAD 100 % / 4,40, SYNC 97 % / 4,17; tres semillas)",
     "F501": "despachada 15-dic t15, ejecutor run 49536525462",
-    "F502": "despachada 15-dic t16 (Opus): deriva de O6, t332-ignis-curva seed 65300, mods=bestiario"
+    "F502": "CERRADA: SE MANTIENE (Ignis a6 100 %, 0,78 vivos/N; a8 6,47; dos semillas)",
+    "F503": "despachada 15-dic t18 (Opus): clave de config standoffStale APAGADA (sin lote, solo build)"
   },
   "pendiente_fable": [
     "PENDIENTE 15-dic t17 (Opus): sin cambio de prioridad. Fable (queda 1 turno hoy): R5 (asimetria de rango, regla 8), F486 SE PARA EN 2 (InstructionRunner), tabla de aldea (F496), capa de grupo en GvG (F494). En vuelo F501 (escala), F502 (analista). Sin deriva de O7: ningun valor por defecto cambio desde F460/F464",

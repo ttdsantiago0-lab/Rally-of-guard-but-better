@@ -73,13 +73,12 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F477]] | O7 | lanzada | 2026-12-10 | Terreno 6: ¿qué pieza del grupo acorta el río? |
 | [[F483]] |  | descartada | 2026-12-11 | Escolta roja: 2.º lote `main` contra rama (unión n = 64 por brazo) |
 | [[F501]] | O9 | lanzada | 2026-12-15 | Escala: `arrows:ttl:100` frente a 20 a 500 por bando |
-| [[F502]] | O6 | lanzada | 2026-12-15 | Jefes: ¿"6 arqueros bastan contra Ignis" sigue con los valores por defecto de hoy? |
+| [[F503]] | O2 | pendiente | 2026-12-15 | O2: clave de config `standoffStale`, APAGADA por defecto |
 
-## Cerradas recientes (20 de 467; todas en las notas de objetivo)
+## Cerradas recientes (20 de 468; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F480]] | O2 | NO ERA |
 | [[F481]] | O4 | SOLO FUEGO |
 | [[F482]] | O7 | (en [[Turnos 2026-12-11]]) Veredictos nuevos. |
 | [[F484]] | O2 | DAÑA EN fila e4a4 y juego |
@@ -99,6 +98,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F498]] | O5 | (en [[Turnos 2026-12-15]]) Veredictos nuevos. |
 | [[F499]] | O3 | SE MANTIENE |
 | [[F500]] | O1 | SE MANTIENE |
+| [[F502]] | O6 | (en [[Turnos 2026-12-15]]) Veredictos nuevos. |
 
 ## Objetivos
 
