@@ -8868,6 +8868,35 @@ def gen_espejo507(seeds=30):
         assert [t for t in sc['tags'] if t.startswith(('tier:', 'redTier:'))] == mat, sid
     save(d); print(','.join(presets))
 
+def gen_espejo508(seeds=30):
+    """F495 (O7): ¿R5 pierde en espejo con otra semilla, y también contra R5? Copias de t507-coord (azul R0, rojo R0),
+    t507-coord-r5 (azul R5, rojo R0) y t507-coord con azul y rojo rango 5 (t508-r5r5). Preset t508-espejo-r5, 3 filas,
+    n = 30, minutes 3, sin mods, seed 63700 pareada. Sin Java."""
+    d = load()
+    filas = (('t508-coord', 't507-coord', 0, 0), ('t508-coord-r5', 't507-coord-r5', 5, 0),
+             ('t508-r5r5', 't507-coord', 5, 5))
+    presets = _copies(d, tuple((sid, base, {}) for sid, base, _, _ in filas), 't508-', 'F495',
+                      lambda sid: 't508-espejo-r5', seeds)
+    by = {sc['id']: sc for sc in d['scenarios']}
+    for sid, _, br, rr in filas:
+        by[sid]['blue']['rank'] = br
+        by[sid]['red']['rank'] = rr
+    for p in presets.values():
+        p['minutes'] = 3
+    # control del generador: entre filas solo cambian blue.rank / red.rank; igualdad completa entre bandos
+    def sin_(sc):
+        x = json.loads(json.dumps({k: v for k, v in sc.items() if k not in ('id', 'note')}))
+        x['blue'].pop('rank'); x['red'].pop('rank')
+        return x
+    assert sin_(by['t508-coord']) == sin_(by['t508-coord-r5']) == sin_(by['t508-r5r5']) == sin_(by['t507-coord']), 'F495 filas'
+    for sid, _, br, rr in filas:
+        sc = by[sid]
+        assert sc['blue']['count'] == sc['red']['count'] == 15 and sc['blue']['role'] == sc['red']['role'], sid
+        assert sc['blue']['rank'] == br and sc['red']['rank'] == rr and 'off:group:red' in sc['tags'], sid
+        assert 'off:group' not in sc['tags'], sid
+        assert [t for t in sc['tags'] if t.startswith(('tier:', 'redTier:'))] == ['tier:netherite', 'redTier:netherite'], sid
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -8961,7 +8990,7 @@ if __name__ == '__main__':
                    ('gen-vado498', gen_vado498), ('gen-volea499', gen_volea499), ('gen-anillo503', gen_anillo503),
                    ('gen-cadena486', gen_cadena486), ('gen-ref488', gen_ref488),
                    ('gen-ttl504', gen_ttl504), ('gen-cabpiezas506', gen_cabpiezas506),
-                   ('gen-espejo507', gen_espejo507)):
+                   ('gen-espejo507', gen_espejo507), ('gen-espejo508', gen_espejo508)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
