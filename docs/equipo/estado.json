@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-15T14:05:00Z",
+  "ultimo_turno": "2026-12-15T14:30:00Z",
   "dia": "2026-12-15",
   "turnos_hoy": {
     "orquestador": 21,
@@ -453,7 +453,8 @@
     "F501 (15-dic t15, Opus): escala ttl100 vs ttl20 a 500 por bando, seed 65100, ejecutor run 49536525462; en vuelo F499 (retirada), analista de F500 (armas)",
     "F502 (15-dic t16, Opus): deriva de O6 (Ignis, 4/6/8 arcos) seed 65300; en vuelo F499 (retirada), F501 (escala)",
     "F503 (15-dic t18, Opus): clave standoffStale apagada por defecto + LAST_SIGHT sin vaciado a 512; sin lote; en vuelo F501 (escala)",
-    "F504 (15-dic t19, Opus): clave arrowTtlTicks apagada + bucle de juego + etiqueta arrows:game; lote t509-ttl-juego seed 65500; en vuelo F501 (escala)"
+    "F504 (15-dic t19, Opus): clave arrowTtlTicks apagada + bucle de juego + etiqueta arrows:game; lote t509-ttl-juego seed 65500; en vuelo F501 (escala)",
+    "F507 (15-dic t21, Opus): regresion con standoff:stale + arrows:game + hold:firm + retreat:deaf, seed 66100; en vuelo F504 y F505 (escala)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -847,9 +848,12 @@
     "F501": "despachada 15-dic t15, ejecutor run 49536525462",
     "F502": "CERRADA: SE MANTIENE (Ignis a6 100 %, 0,78 vivos/N; a8 6,47; dos semillas)",
     "F503": "despachada 15-dic t18 (Opus): clave de config standoffStale APAGADA (sin lote, solo build)",
-    "F504": "despachada 15-dic t19 (ejecutor): clave + lote t509-ttl-juego seed 65500"
+    "F504": "despachada 15-dic t19 (ejecutor): clave + lote t509-ttl-juego seed 65500",
+    "F507": "despachada 15-dic t21 (regresion con paquete, t507-*)",
+    "F506": "CERRADA: HECHO (build verde, claves apagadas)"
   },
   "pendiente_fable": [
+    "PENDIENTE 15-dic t21 (Opus): sin cambio de prioridad. Fable: R5 (asimetria de rango, regla 8), F486 SE PARA EN 2 (InstructionRunner), tabla de aldea (F496), capa de grupo en GvG (F494). En vuelo F504, F505; despachada F507 (regresion con el paquete aprobado encendido)",
     "PENDIENTE 15-dic t20 (Opus): sin cambio de prioridad. Fable: R5 (asimetria de rango, regla 8), F486 SE PARA EN 2 (InstructionRunner), tabla de aldea (F496), capa de grupo en GvG (F494). En vuelo F504; despachadas F505 (450 por bando) y F506 (claves holdFirm/retreatDeaf apagadas). Las reservadas que tocan RallyConfig quedan listas tras F506",
     "PENDIENTE 15-dic t19 (Opus): sin cambio de prioridad. Fable: R5 (asimetria de rango, regla 8), F486 SE PARA EN 2 (InstructionRunner), tabla de aldea (F496), capa de grupo en GvG (F494). En vuelo F501, F504. Siguiente tecnica: claves hold:firm y retreat:deaf (RallyConfig)",
     "PENDIENTE 15-dic t17 (Opus): sin cambio de prioridad. Fable (queda 1 turno hoy): R5 (asimetria de rango, regla 8), F486 SE PARA EN 2 (InstructionRunner), tabla de aldea (F496), capa de grupo en GvG (F494). En vuelo F501 (escala), F502 (analista). Sin deriva de O7: ningun valor por defecto cambio desde F460/F464",
