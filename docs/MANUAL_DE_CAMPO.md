@@ -2082,3 +2082,17 @@ directamente (`ring:in` no se exporta).
 
 - Igual que F307 (0,58 / 0,74 / 0,84): sin deriva. Con dos semillas (n = 60): 6 arqueros bastan contra Ignis.
 - Lo que mata es `flame_strike`; 4 arqueros ganan casi siempre pero pierden un tercio.
+
+## Ronda F508: el paquete de #5 junto no se estorba (2026-12-15; `tools/torneo-data/t508paq/`; solo sim)
+
+Paquete = `standoff:stale` + `arrows:game` + `hold:firm` + `retreat:deaf`, contra los defectos de hoy, n = 30 pareadas, seed 66500.
+
+| escenario | métrica | defectos | paquete |
+|---|---|---|---|
+| MANTENER 16 contra 64 | `holdIn` (en su puesto) | 0,09 | **0,32** |
+| MANTENER 100 contra 400 | `holdIn` | 0,03 | **0,35** (y +2,3 vivos) |
+| salida de 4 contra 8 saqueadores, retirada | vuelven los 4 | 27 % | **60 %** |
+| aldea dura, 4 escudos + 4 arcos contra 32 Pax | victoria estricta | 50 % | **80 %** (−1,3 vivos) |
+
+- Cada regla paga lo mismo que medida sola; ninguna anula a otra. Coste: +0,27 ms/tick a 100 guardias.
+- No está en el juego: espera a que David levante la regla de la escolta.
