@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (46)
+## Vivas (48)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -74,6 +74,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F483]] |  | descartada | 2026-12-11 | Escolta roja: 2.º lote `main` contra rama (unión n = 64 por brazo) |
 | [[F492]] | O9 | lanzada | 2026-12-15 | Escala: ¿el valor que va al juego (`arrows:ttl:100`) cumple a 400 igual que el 20? |
 | [[F498]] | O5 | lanzada | 2026-12-15 | Jefes: ¿"10 escudos bastan contra Tremorzilla" sigue con los valores por defecto de hoy? |
+| [[F499]] | O3 | pendiente | 2026-12-15 | Retirada: ¿la casa a 16 bloques sigue salvando con los valores por defecto de hoy? |
+| [[F500]] | O1 | pendiente | 2026-12-15 | Armas: ¿"8 arcos contra 48 Pax" (`spreadFire`) sigue con los valores por defecto de hoy? |
 
 ## Cerradas recientes (20 de 463; todas en las notas de objetivo)
 
