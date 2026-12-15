@@ -491,22 +491,41 @@ public final class FieldManual {
 
     /** F404 (2026-12-05), simulation tag {@code standoff:stale}: the stand-off lets go only when the siege has stalled -
      *  200 ticks without line of sight to the gunner AND 200 ticks without being hurt by a mob. Sight or a hit brings it back.
-     *  Off without the tag; outside the simulation it does not exist. */
+     *  Forces the rule on for a run; in the game it is config {@code [combat] standoffStale} (F503, off by default). */
     public static boolean simStaleRelease;
     /** F408 (2026-12-06): wait in ticks, set per run by SimExtras from {@code standoff:stale:N} (200 with the bare tag). */
     public static long STALE_TICKS = 200L;
+    /** F503: sim tag {@code off:standoffStale} turns the config key off for a run (the tag standoff:stale still forces it on). */
+    public static boolean simStaleOff;
     private static final java.util.Map<java.util.UUID, Long> LAST_SIGHT = new java.util.HashMap<>(); // last tick with sight
+
+    /** F503: the rule is on with the sim tag, or with config {@code [combat] standoffStale} unless {@code off:standoffStale}. */
+    private static boolean staleOn() {
+        return simStaleRelease || (!simStaleOff && RallyConfig.get(RallyConfig.STANDOFF_STALE::get, Boolean.FALSE));
+    }
+
+    /** F503: the wait - the sim tag's {@code STALE_TICKS}, else config {@code standoffStaleTicks}. */
+    private static long staleTicks() {
+        return simStaleRelease ? STALE_TICKS : RallyConfig.i(RallyConfig.STANDOFF_STALE_TICKS, 200);
+    }
 
     private static boolean staleSiege(Guard g, LivingEntity t) {
         long now = g.level().getGameTime();
-        if (LAST_SIGHT.size() > 512) LAST_SIGHT.clear();
+        long wait = staleTicks();
+        if (LAST_SIGHT.size() > 512) {
+            // F503: drop only stale entries (guards dead, unloaded or long out of a siege) instead of wiping the map, so
+            // hundreds of guards don't restart each other's wait. Below 512 entries nothing changes.
+            long cutoff = now - 2L * wait;
+            LAST_SIGHT.values().removeIf(v -> v < cutoff);
+            if (LAST_SIGHT.size() > 4096) LAST_SIGHT.clear(); // hard cap against unbounded growth
+        }
         Long last = LAST_SIGHT.putIfAbsent(g.getUUID(), now);
         if (last == null) return false;
         if (g.getSensing().hasLineOfSight(t)) {
             LAST_SIGHT.put(g.getUUID(), now);
             return false;
         }
-        return now - last >= STALE_TICKS && g.tickCount - g.getLastHurtByMobTimestamp() >= STALE_TICKS;
+        return now - last >= wait && g.tickCount - g.getLastHurtByMobTimestamp() >= wait;
     }
 
     private static boolean standOffActive(Guard g) {
@@ -519,7 +538,7 @@ public final class FieldManual {
         if (GuardOwnership.getOwner(g) == null || !shooter(g) || net.hfstack.rallyguard.combat.Testudo.member(g)) return false;
         LivingEntity t = g.getTarget();
         if (t == null || !t.isAlive() || !gunner(t)) return false;
-        if (simStaleRelease && staleSiege(g, t)) {
+        if (staleOn() && staleSiege(g, t)) {
             if (step) net.hfstack.rallyguard.debug.SimProbe.count(g, "act:staleRelease");
             return false;
         }

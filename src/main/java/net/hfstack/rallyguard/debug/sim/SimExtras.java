@@ -212,6 +212,7 @@ public final class SimExtras {
         }
         net.hfstack.rallyguard.combat.FieldManual.STALE_TICKS = staleTicks;
         net.hfstack.rallyguard.combat.FieldManual.simStaleRelease = s.tags().contains("standoff:stale") || !staleN.isEmpty(); // F404, F408
+        net.hfstack.rallyguard.combat.FieldManual.simStaleOff = s.tags().contains("off:standoffStale"); // F503
         net.hfstack.rallyguard.combat.FieldManual.simCover = s.tags().contains("standoff:cover"); // F68
         net.hfstack.rallyguard.combat.FieldManual.simCoverOff = s.tags().contains("off:cover"); // F73
         net.hfstack.rallyguard.combat.FieldManual.simKiteBig = kiteBig(s.tag("kite")); // F34: kite:big=<near>-<far>
@@ -2377,6 +2378,8 @@ public final class SimExtras {
         net.hfstack.rallyguard.combat.Breach.simOff = false; // F53
         net.hfstack.rallyguard.combat.Breach.simNoClose = false; // F53
         net.hfstack.rallyguard.combat.FieldManual.simCoverOff = false; // F73: never outlives its run
+        net.hfstack.rallyguard.combat.FieldManual.simStaleOff = false; // F503: never outlives its run
+        net.hfstack.rallyguard.combat.FieldManual.simStaleRelease = false; // F503: the tag must not switch the rule on in play
         net.hfstack.rallyguard.combat.RangedFire.setSimVolleyGameTime(false); // F480: never outlives its run
         if (griefServer != null) { // F33: mobGriefing back as it was
             gamerule(griefServer, "mobGriefing true");
