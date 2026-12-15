@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-15T08:53:47Z",
+  "ultimo_turno": "2026-12-15T09:15:00Z",
   "dia": "2026-12-15",
   "turnos_hoy": {
     "orquestador": 2,
@@ -438,7 +438,8 @@
     "F479+F480 (un solo ejecutor, 11-dic t1 Fable): reg-escolta main vs rama seeds 61000-61300; volley:gameTime en O2 duro seed 61500. Analista: t491-replica-600, t494-vado-piezas",
     "F481+F482 (un solo ejecutor, 11-dic t3 Opus): cab piezas montada seed 61700 bestiario; vado piezas 2.a semilla seed 61900",
     "F483 (re-despacho 11-dic t5: el ejecutor de 05:20 solo lanzó F484)",
-    "15-dic t1 (Fable): ejecutor F485+F486+F487+F488 (una sola llamada); analista con t497-cab-piezas (F481) y t499-volea-reloj-2 (F484), parados desde el 11-dic"
+    "15-dic t1 (Fable): ejecutor F485+F486+F487+F488 (una sola llamada); analista con t497-cab-piezas (F481) y t499-volea-reloj-2 (F484), parados desde el 11-dic",
+    "F489 (15-dic t2 Opus, ejecutor solo; el de F485-F488 seguia corriendo)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -810,14 +811,15 @@
     "F478": "CERRADA: ES FIRE (espejo cac 32: la ventana del golpe da el 100 % del +23,5 pp; blanco y forma 0)",
     "F479": "CERRADA: OTRA COMBINACION (viejo/main 8/32, rama 3/32; entorno descartado; con 7-dic rama 3/64 p=0,006)",
     "F480": "CERRADA: NO ERA (tope por reloj de pared: con volley:gameTime el tope cae 100 % y el arco alto x2, pero Pax vivos y estricta |z|<=1,7 con signos mixtos; sin intento; proponer tope a tiempo de juego cuando la escolta se resuelva)",
-    "F481": "lote t497-cab-piezas terminado (20261211-050209); analista despachado 15-dic t1",
+    "F481": "CERRADA: SOLO FUEGO (15-dic, union n=90: grupo +0,39 vivos z 2,5, ventana 87 %; blanco/forma no aportan)",
     "F482": "CERRADA: CONFIRMA ES FIRE (2.a semilla 61900: ventana +23,0 s z 2,7, 81 % de T; union n=60 +25,0 s z 4,7, 84 %; blanco y forma ruido)",
-    "F484": "lote t499-volea-reloj-2 terminado (20261211-052411); analista despachado 15-dic t1",
+    "F484": "CERRADA: DANA EN e4a4 y juego (fuego amigo +3,8/+3,6; tope a replantear con Fable)",
     "F483": "DESCARTADA 15-dic t1: sustituida por F485",
     "F485": "despachada 15-dic t1: t196-escolta-esq x3 en la rama (seeds 62300-62500, n=90) + reg-escolta x4 en main (61400-61700)",
     "F486": "despachada 15-dic t1: t500-cadena (Java solo medida, seed 62700) + regresion",
     "F487": "despachada 15-dic t1: solo Python, sin lote",
-    "F488": "despachada 15-dic t1: t501-referencia (seed 62900)"
+    "F488": "despachada 15-dic t1: t501-referencia (seed 62900)",
+    "F489": "despachada 15-dic t2 (Opus): rider:ring vs kite en 3 contextos, t503-anillo, seed 63100 + regresion; en cola tras el ejecutor de F485-F488"
   },
   "pendiente_fable": [
     "PENDIENTE 15-dic t1 (Fable): (1) leer el veredicto de F485: VERDE -> rehacer referencia de la fila con n=90, corregir en tools/regresion.py el EE de proporciones (hoy un lote 0/8 tiene EE 0 y la fila sale roja 1 de cada 10 lotes con tasa 25 %), pedir en #5 levantar regla_escolta y despachar lo aprobado por David (lista en decisiones_pendientes); ROJA -> biseccion por commits temporales en la rama (preguntar antes en #5); (2) F486 SE PARA EN k -> leer el codigo en ese punto (InstructionRunner / UnitOrders / GuardModes); (3) disenar los 3 planes de fidelidad al plan (ind. 20-21) sobre ordChain cuando F486 exista; (4) anillo de hostigamiento (ind. 24) tras F481; (5) F465 FireWindows en monte, F469 pico de flanquear, casa de O3, O9 600",
@@ -933,7 +935,8 @@
     "5-dic (Opus analista): F379 ERA EL COSTE con efecto enorme (mixto 64 dE +30 pp, 20 EE; tambien arcos 64 +11 y m16 +7). Antes de defecto (regla 3): 2.o lote otra semilla + regresion, y nueva escalera M* del mixto 64 con la etiqueta (Ebar(70) ya +20). Revisar si cooldown 2 tras iframeRetarget es solo 'no perder el tiro' o ademas gana cadencia (tiros del completo suben +23 % pero siguen bajo el individual en base)",
     "5-dic t6 (Opus): O2 duro ESTANCADO (F318, F299, F383): leer por que los guardias no llegan al ultimo Pax entre casas (regla 8; ya pedido el 2-dic t7) antes de cualquier ficha de aldea",
     "6-dic analista: F405 parejas v2 ESTORBA con la prueba de vida cumplida (-26 a -31 pp de E a 8 y 16): 2.o resultado sin ventaja de MeleePairs (regla 8). F397: quickRetarget a 400 cumple 38 % frente a 88 % sin la regla (coste a escala). F401: la cabana con 24 no mide (vivos clavado en 4, tope 37-40 %)",
-    "10-dic t8 (Opus orquestador): F469 SOLO EN AVANZAR: el pico de tick de flanquear (4,2-5,0 ms, 2,35-2,94x) no es el reparto del primer paso; leer que cubo de tick crece al flanquear (regla 8, 2.o fallo del tope de ordenes tras F457)"
+    "10-dic t8 (Opus orquestador): F469 SOLO EN AVANZAR: el pico de tick de flanquear (4,2-5,0 ms, 2,35-2,94x) no es el reparto del primer paso; leer que cubo de tick crece al flanquear (regla 8, 2.o fallo del tope de ordenes tras F457)",
+    "15-dic t2 (Opus): F484 DANA (volley:gameTime dobla flechas altas y sube el fuego amigo z 2,6/3,3): replantear el valor del tope a tiempo de juego (O2/O9) cuando la escolta vuelva a verde"
   ],
   "ultimo_por_rol": {
     "orquestador": "2026-12-15T09:01:31Z",
