@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-15T10:50:00Z",
+  "ultimo_turno": "2026-12-15T11:00:00Z",
   "dia": "2026-12-15",
   "turnos_hoy": {
     "orquestador": 10,
@@ -445,7 +445,8 @@
     "15-dic t6 (Opus): ejecutor F492 (arrows:ttl:100 vs 20 a 400, seed 63100, run 49515692312); analista t500-cadena (F486) + t501-referencia (F488) + regresion 04707ba1 (run 49515697109; un aviso de analista se cancelo a las 10:04)",
     "15-dic t7 (Opus): ejecutor F493 (cab 2.a semilla de notarget/noform, seed 63300); en vuelo F492 (run 49515861870) y analista 49515697109 (t500-cadena, t501-referencia, regresion 04707ba1)",
     "F494 (15-dic t8, Opus): espejo exacto guardias contra guardias, seed 63500",
-    "F495 (15-dic t9, Opus): 2.a semilla R5 en espejo + R5 contra R5"
+    "F495 (15-dic t9, Opus): 2.a semilla R5 en espejo + R5 contra R5",
+    "F496 (15-dic t10, Opus): lote de datos para la tabla de aldea (O10), solo generador, seed 63900; en vuelo F492 (escala) y F495 (GvG)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -830,9 +831,11 @@
     "F491": "despachada 15-dic t5 con F488 (redTier + t501-referencia seed 62900 + regresion seed 62950)",
     "F492": "despachada 15-dic t6 (ejecutor run 49515692312): t504-ttl-juego, seed 63100",
     "F493": "despachada 15-dic t7 (Opus): cab 2.a semilla full/notarget/noform a 112, t506-cab-piezas-2, seed 63300, bestiario | ENTRE MEDIAS (15-dic analista): 2.a semilla escudos full-notarget -0,37 z -1,3, full-noform -0,13 z -0,7; union n=60 -0,45 z -2,46 / -0,35 z -2,2; sin intento",
-    "F495": "despachada 15-dic t9: preset t508-espejo-r5, seed 63700"
+    "F495": "despachada 15-dic t9: preset t508-espejo-r5, seed 63700",
+    "F496": "despachada 15-dic t10 (Opus), ejecutor run 49524410547: lote de datos de aldea t509-aldea-tabla, seed 63900"
   },
   "pendiente_fable": [
+    "PENDIENTE 15-dic t10 (Opus): sin respuesta en #5. F496 rellena la tabla de aldea (F487 FALTAN DATOS). Prioridad Fable igual: F486 SE PARA EN 2 (InstructionRunner), capa de grupo en GvG (F494) y R5 si F495 confirma; F489 anillo pierde (C1 -2,47, C2 -1,17): sin seguir salvo que Fable vea causa",
     "PENDIENTE 15-dic t9 (Opus): F495 confirma R5 en espejo y prueba R5 contra R5 antes de leer codigo de R5 contra guardias. Prioridad Fable sigue: F486 SE PARA EN 2 (InstructionRunner), luego capa de grupo en GvG (F494 NO) y R5 si F495 confirma",
     "PENDIENTE 15-dic analista: F494 base justa; capa de grupo azul en espejo +0,06 (0,6 EE, NO); rango 5 en igualdad -0,49 (6,5 EE, 0/30): leer que hace R5 contra guardias (TARGET_PRIORITY, PAIR_BOUND, fuego amigo x5, tiros rojos x2)",
     "PENDIENTE 15-dic t8 (Opus): sin respuesta en #5. F486 SE PARA EN 2 -> regla 8: leer InstructionRunner.start/step con unidad de clave repetida (prioridad: es lo que David ve). F494 dira si la base de F488 esta sesgada. Resto: F487 tabla de aldea, F489 anillo, F465/F469, casa de O3, O9 600",
