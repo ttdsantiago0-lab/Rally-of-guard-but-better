@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (46)
+## Vivas (45)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -73,13 +73,11 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F483]] |  | descartada | 2026-12-11 | Escolta roja: 2.º lote `main` contra rama (unión n = 64 por brazo) |
 | [[F504]] | O9 | lanzada | 2026-12-15 | O9: clave de config `arrowTtl`, APAGADA por defecto, y prueba de equivalencia |
 | [[F505]] | O9 | lanzada | 2026-12-15 | Escala: `arrows:ttl:100` frente a 20 a 450 por bando |
-| [[F507]] | O2 | lanzada | 2026-12-15 | Regresión con el paquete aprobado encendido |
 
-## Cerradas recientes (20 de 472; todas en las notas de objetivo)
+## Cerradas recientes (20 de 473; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F485]] |  | VERDE, FUE RACHA |
 | [[F486]] | O7 | SE PARA EN 2 |
 | [[F487]] | O10 | NO |
 | [[F488]] | O7 | PIERDEN, FALTA NÚMERO |
@@ -99,6 +97,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F502]] | O6 | (en [[Turnos 2026-12-15]]) Veredictos nuevos. |
 | [[F503]] | O2 | HECHO |
 | [[F506]] | O7 | HECHO |
+| [[F507]] | O2 | VERDE |
 
 ## Objetivos
 
