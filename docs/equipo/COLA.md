@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (47)
+## Vivas (46)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -74,13 +74,11 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F483]] |  | descartada | 2026-12-11 | Escolta roja: 2.º lote `main` contra rama (unión n = 64 por brazo) |
 | [[F504]] | O9 | lanzada | 2026-12-15 | O9: clave de config `arrowTtl`, APAGADA por defecto, y prueba de equivalencia |
 | [[F505]] | O9 | lanzada | 2026-12-15 | Escala: `arrows:ttl:100` frente a 20 a 450 por bando |
-| [[F506]] | O7 | lanzada | 2026-12-15 | Claves de config `holdFirm` y `retreatDeaf`, APAGADAS por defecto |
 
-## Cerradas recientes (20 de 470; todas en las notas de objetivo)
+## Cerradas recientes (20 de 471; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F484]] | O2 | DAÑA EN fila e4a4 y juego |
 | [[F485]] |  | VERDE, FUE RACHA |
 | [[F486]] | O7 | SE PARA EN 2 |
 | [[F487]] | O10 | NO |
@@ -100,6 +98,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F501]] | O9 | (en [[Turnos 2026-12-15]]) 1. F501 NO MIDE: a 500 no hay borde; el coste del 100 es estable (+1,6 ms p99). |
 | [[F502]] | O6 | (en [[Turnos 2026-12-15]]) Veredictos nuevos. |
 | [[F503]] | O2 | HECHO |
+| [[F506]] | O7 | HECHO |
 
 ## Objetivos
 
