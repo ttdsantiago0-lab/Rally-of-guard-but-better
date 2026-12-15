@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (47)
+## Vivas (45)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -72,16 +72,12 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F475]] | O9 | lanzada | 2026-12-10 | Escala: réplica de 600 con las dos palancas (`lod:ai:2:0` + `arrows:ttl:20`) y ancla 500 |
 | [[F477]] | O7 | lanzada | 2026-12-10 | Terreno 6: ¿qué pieza del grupo acorta el río? |
 | [[F483]] |  | descartada | 2026-12-11 | Escolta roja: 2.º lote `main` contra rama (unión n = 64 por brazo) |
-| [[F488]] | O7 | lanzada | 2026-12-15 | La organización vence al equipo: línea base de 15 contra 20 |
-| [[F491]] | O7 | lanzada | 2026-12-15 | Etiqueta `redTier:<mat>` para que F488 se pueda lanzar |
 | [[F492]] | O9 | lanzada | 2026-12-15 | Escala: ¿el valor que va al juego (`arrows:ttl:100`) cumple a 400 igual que el 20? |
 
-## Cerradas recientes (20 de 456; todas en las notas de objetivo)
+## Cerradas recientes (20 de 458; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F467]] | O7 | CALIBRA EN r40 |
-| [[F468]] | O7 | EL RÍO PAGA |
 | [[F469]] | O7 | SOLO EN AVANZAR |
 | [[F470]] | O7 | CONFIRMA |
 | [[F471]] | O4 | (en [[Turnos 2026-12-10]]) (`regla_escolta` sigue: nada a defecto). Veredictos nuevos desde el turno 7: [[F471]] NEUTRO (caballería, +0,53 vivos |
@@ -98,8 +94,10 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F485]] |  | VERDE, FUE RACHA |
 | [[F486]] | O7 | (en [[Turnos 2026-12-15]]) Veredictos nuevos. |
 | [[F487]] | O10 | NO |
+| [[F488]] | O7 | (en [[Turnos 2026-12-15]]) APRUEBA |
 | [[F489]] | O4 | falló el lote |
 | [[F490]] | O2 | APRUEBA |
+| [[F491]] | O7 | APRUEBA |
 
 ## Objetivos
 
