@@ -96,7 +96,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F506]] | O7 | HECHO |
 | [[F507]] | O2 | VERDE |
 | [[F508]] | O2 | (en [[Turnos 2026-12-15]]) Veredictos nuevos. |
-| [[F509]] | O2 | (en [[Turnos 2026-12-15]]) 1. F509 aldea NO DAÑA: el paquete de #5 mejora la aldea del juego sin coste en vivos. |
+| [[F509]] | O2 | (en [[Turnos 2026-12-15]]) 1. F509 caballería NO DAÑA; falta Ignis para cerrar F509. |
 
 ## Objetivos
 
