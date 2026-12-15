@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (48)
+## Vivas (47)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -75,13 +75,11 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F485]] |  | pendiente | 2026-12-15 | Escolta roja: la tasa de la rama hoy con n = 90 (sustituye a F483) |
 | [[F486]] | O7 | pendiente | 2026-12-15 | Cadena de órdenes: ¿en qué orden y por qué deja de obedecer cada guardia? |
 | [[F488]] | O7 | pendiente | 2026-12-15 | La organización vence al equipo: línea base de 15 contra 20 |
-| [[F489]] | O4 | lanzada | 2026-12-15 | Anillo de hostigamiento: ¿se mantiene y paga contra kite? |
 
-## Cerradas recientes (20 de 452; todas en las notas de objetivo)
+## Cerradas recientes (20 de 453; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F462]] | O7 | (en [[Turnos 2026-12-10]]) [[F462]]. Sin pausa (`regla_escolta` sigue: nada a defecto). Veredicto nuevo desde el turno 5: [[F468]] EL RÍO PAGA |
 | [[F463]] | O7 | BASTA NODELAY SOLO EN AVANZAR |
 | [[F464]] | O7 | LA CRESTA LA CORTA |
 | [[F465]] | O7 | ES FIRE |
@@ -101,6 +99,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F482]] | O7 | (en [[Turnos 2026-12-11]]) Veredictos nuevos. |
 | [[F484]] | O2 | DAÑA EN fila e4a4 y juego |
 | [[F487]] | O10 | (en [[Turnos 2026-12-15]]) O10 → (a): meta cumplida fuera de la aldea (0,091); la aldea usa tabla aparte y prudente → [[F487]]. |
+| [[F489]] | O4 | falló el lote |
 
 ## Objetivos
 
