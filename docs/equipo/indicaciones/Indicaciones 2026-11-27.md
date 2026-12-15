@@ -74,3 +74,36 @@ De David (últimas respuestas de diseño, pasadas por Claude). Decisiones: [[D-0
     TNT, fuego de dragón, proyectiles de jefes). Después, ver si vale la pena un guardia detrás del escudo (o un rol que
     lo opere y lo mantenga). Encaja con el laboratorio de arsenal (O11) y con la artillería de TNT.
 
+
+## 2026-12-02 · Lo más importante de la coordinación (David)
+
+20. **Que exista y se pueda usar importa más que el 2×:** lo central es que el jugador arme un plan y los guardias lo
+    ejecuten como él se lo imagina. Nueva medida principal junto a las de O7, **fidelidad al plan**: dado un plan
+    escrito (quién va dónde, en qué orden, con qué detonante), medir % de unidades en su puesto a tiempo, si el orden
+    de las fases se respeta, si cada detonante dispara cuando debe, y cuánto se desvía la ejecución de lo pedido.
+    Empezar con 3 planes simples (sostener y luego avanzar; cebo que atrae y retirada a una línea; dos grupos que
+    atacan a la vez desde dos lados) con 16, 64 y 100 guardias. La ventaja medida (≈ 1,13×) sigue empujándose,
+    pero en segundo lugar.
+21. **Plan de David para la fidelidad al plan (el 2.º de la lista, ampliado):** un cebo atrae al enemigo hasta una
+    línea preparada; cuando el enemigo choca con la línea, dos grupos de caballería escondidos fuera de su vista
+    flanquean a la vez por los dos lados. Medir con detonante "el enemigo está trabado con la línea", llegada simultánea
+    de las dos alas (diferencia en segundos), si las alas fueron vistas antes del salto (F164: U2 alcanzada en su
+    escondite) y si llegan en columna o en frente. Probarlo **contra guardias** (los mobs no tienen flanco ni moral que
+    romper) además de contra una horda.
+22. **Prioridad alta: los guardias se detienen tras un par de órdenes.** David lo nota en el juego y el laboratorio
+    también (F161 se quedan sin blanco, F167 caduca la orden a los 60 s, F328 el goal no corre, 100 v 100 se para
+    antes del minuto). Estudiarlo como un solo problema: encadenar 3–5 órdenes seguidas a un mismo grupo y medir en
+    qué orden y por qué cada guardia deja de obedecer. Sin esto no hay fidelidad al plan.
+
+## 2026-12-03 · La organización vence al equipo ([[D-0036 La organización vence al equipo]])
+
+23. **Prueba de referencia del juego entero:** 20 guardias en netherita con Rally solo individual (o con un plan
+    pobre) contra 15 veteranos en diamante con coordinación y un buen plan. Meta: que los 15 ganen con claridad.
+    Hoy no ganarían; es la cifra que dice si la moral, la veteranía y la coordinación están bien balanceadas. Medirla
+    ahora como línea base y repetirla cada vez que cambie la moral o la capa de grupo.
+24. **Anillo de hostigamiento (círculo cántabro):** jinetes arqueros rodean al enemigo sin contacto y disparan; si el
+    enemigo carga contra uno, ese se aleja (ya existe `riderKite`, 96–98 % vivos) y los demás siguen. Combinación de
+    piezas: rodear + mantener distancia + kite. Medir contra infantería cuerpo a cuerpo, contra pistoleros y contra
+    guardias; fidelidad (¿se mantiene el anillo?) y vivos.
+25. **Monturas nuevas poco a poco, con los roles:** camellos y monturas de mods del modpack, una a la vez, midiendo
+    que el tope técnico no baje.

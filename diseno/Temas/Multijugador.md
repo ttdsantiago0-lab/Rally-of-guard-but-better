@@ -16,6 +16,7 @@ tags: [tema]
 - [[D-0013 Economía y mercado]]
 - [[D-0014 Logística con riesgo]]
 - [[D-0023 Multijugador]]
+- [[D-0036 La organización vence al equipo]]
 <!-- /decisiones -->
 
 ## Lo abierto

@@ -19,6 +19,7 @@ tags: [tema]
 - [[D-0031 La moral es la confianza del motor]]
 - [[D-0032 Azar, doctrinas y quiebre del líder]]
 - [[D-0033 Lealtad, dinero y consecuencias]]
+- [[D-0036 La organización vence al equipo]]
 <!-- /decisiones -->
 
 ## Lo abierto
