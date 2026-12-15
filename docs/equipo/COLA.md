@@ -72,7 +72,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F475]] | O9 | lanzada | 2026-12-10 | Escala: réplica de 600 con las dos palancas (`lod:ai:2:0` + `arrows:ttl:20`) y ancla 500 |
 | [[F477]] | O7 | lanzada | 2026-12-10 | Terreno 6: ¿qué pieza del grupo acorta el río? |
 | [[F483]] |  | descartada | 2026-12-11 | Escolta roja: 2.º lote `main` contra rama (unión n = 64 por brazo) |
-| [[F486]] | O7 | pendiente | 2026-12-15 | Cadena de órdenes: ¿en qué orden y por qué deja de obedecer cada guardia? |
+| [[F486]] | O7 | lanzada | 2026-12-15 | Cadena de órdenes: ¿en qué orden y por qué deja de obedecer cada guardia? |
 | [[F488]] | O7 | pendiente | 2026-12-15 | La organización vence al equipo: línea base de 15 contra 20 |
 | [[F490]] | O2 | pendiente | 2026-12-15 | EE de proporciones en el check + referencia de la escolta con n = 90 |
 
@@ -98,7 +98,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F482]] | O7 | (en [[Turnos 2026-12-11]]) Veredictos nuevos. |
 | [[F484]] | O2 | DAÑA EN fila e4a4 y juego |
 | [[F485]] |  | VERDE, FUE RACHA |
-| [[F487]] | O10 | (en [[Turnos 2026-12-15]]) O10 → (a): meta cumplida fuera de la aldea (0,091); la aldea usa tabla aparte y prudente → [[F487]]. |
+| [[F487]] | O10 | NO |
 | [[F489]] | O4 | falló el lote |
 
 ## Objetivos

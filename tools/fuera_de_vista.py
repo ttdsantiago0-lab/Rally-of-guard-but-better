@@ -17,6 +17,8 @@ Uso: python3 tools/fuera_de_vista.py            -> escribe tools/torneo-data/fue
      python3 tools/fuera_de_vista.py --v3c      -> v0 + v1 + v2 + sección F448 (v3c: la v2 con una ordenada al origen b_c
                                                     por clase bc×rc, contraída hacia la b global; sin la v3)
      python3 tools/fuera_de_vista.py --v3c --v3d -> lo mismo + sección F450 (v3d: ordenada por clase × aldea/resto)
+     python3 tools/fuera_de_vista.py --aldea    -> solo imprime la sección F487 (tabla de aldea aparte y prudente;
+                                                    no reescribe fuera_de_vista.md; el modelo general no cambia)
 Solo biblioteca estándar.
 """
 import collections
@@ -54,15 +56,19 @@ def load_rows(only=None):
     for f in sorted(glob.glob(os.path.join(DATA, '**', 'runs.jsonl'), recursive=True)):
         if only is not None and os.path.relpath(f, DATA).split(os.sep)[0] not in only:
             continue
+        lote = os.path.relpath(f, DATA).split(os.sep)[0]  # F487: lote = carpeta de primer nivel
         with open(f, encoding='utf-8') as fh:
             for line in fh:
                 line = line.strip()
                 if not line:
                     continue
                 try:
-                    rows.append(json.loads(line))
+                    row = json.loads(line)
                 except ValueError:
-                    pass
+                    continue
+                if isinstance(row, dict):
+                    row['_lote'] = lote
+                rows.append(row)
     return rows
 
 
@@ -1074,6 +1080,173 @@ def v3d_section(train, test, params, laws, small, big, sparams, shared, v2):
     return L
 
 
+# ---- F487 (aldea): tabla empírica aparte y prudente para las peleas de aldea. Solo con --aldea; nada más cambia. ----
+# Filas de aldea = las mismas de F450 (`terrain == 'village'` entre las que usa el modelo general). Celda = clase azul ×
+# clase roja × tramo de razón de fuerzas A0/R0. p = (w + k·0,5)/(n + k), k ∈ {4, 8, 16, 32} elegido fuera de muestra
+# (dejando fuera un lote dentro del ajuste). Prudencia: p' = min(p, Wilson inferior 80 % (z = 1,2816)); celda con
+# n < 8: p' = min(0,5, 0,5·p de la v3c). Vivos (fracción, si gana) = media de la celda en las ganadas, encogida igual
+# hacia la media de aldea del ajuste. La p de la v3c de cada fila sale de un ajuste cruzado por semilla (pares → impares
+# y al revés; las leyes, las de pares), así que nunca es dentro de muestra.
+
+ALDEA_KS = (4, 8, 16, 32)
+ALDEA_MIN = 8
+ALDEA_Z = 1.2816
+ALDEA_TRAMOS = ((0.35, '≤ 1:3'), (0.75, '≈ 1:2'), (1.5, 'parejo'), (float('inf'), 'ventaja azul'))
+
+
+def aldea_cell(r):
+    ratio = r['A0'] / max(1, r['R0'])
+    return (r['bc'], r['rc'], next(n for hi, n in ALDEA_TRAMOS if ratio < hi))
+
+
+def wilson_lo(w, n, z=ALDEA_Z):
+    if n <= 0:
+        return 0.0
+    f = w / n
+    den = 1.0 + z * z / n
+    return max(0.0, (f + z * z / (2 * n) - z * math.sqrt(f * (1 - f) / n + z * z / (4 * n * n))) / den)
+
+
+def aldea_table(rows):
+    t = collections.defaultdict(lambda: [0, 0.0, 0, 0.0])  # n, victorias, n ganadas, suma vivos en ganadas
+    for r in rows:
+        c = t[aldea_cell(r)]
+        c[0] += 1
+        c[1] += won(r)
+        if won(r):
+            c[2] += 1
+            c[3] += r['A'] / max(1, r['A0'])
+    wins = [r['A'] / max(1, r['A0']) for r in rows if won(r)]
+    return t, (sum(wins) / len(wins) if wins else 0.0)
+
+
+def aldea_predict(t, pool, k, r, prudent):
+    """-> (p, vivos si gana, n de la celda en el ajuste)."""
+    n, w, nw, sw = t.get(aldea_cell(r), (0, 0.0, 0, 0.0))
+    p = (w + k * 0.5) / (n + k)
+    if prudent:
+        p = min(0.5, 0.5 * r['p_v3c']) if n < ALDEA_MIN else min(p, wilson_lo(w, n))
+    return p, (sw + k * pool) / (nw + k), n
+
+
+def aldea_pick_k(train, prudent):
+    """k fuera de muestra: dejando fuera un lote dentro del ajuste, el k de menor Brier."""
+    lotes = sorted({r['lote'] for r in train})
+    best = None
+    for k in ALDEA_KS:
+        pr = []
+        for L in lotes:
+            t, pool = aldea_table([r for r in train if r['lote'] != L])
+            pr += [(aldea_predict(t, pool, k, r, prudent)[0], won(r)) for r in train if r['lote'] == L]
+        v = brier(pr)
+        if best is None or v < best[0]:
+            best = (v, k)
+    return best[1] if best else ALDEA_KS[0]
+
+
+def aldea_eval(folds, arm):
+    """folds = [(ajuste, prueba)]. arm ∈ {'v3c', 'tabla', 'prudente'}. -> (Brier, calibración, error vivos, % n<8, ks, huecos)."""
+    pairs, alive, ks, empty = [], [], [], collections.Counter()
+    nsmall = 0
+    for tr, te in folds:
+        if arm == 'v3c':
+            pairs += [(r['p_v3c'], won(r)) for r in te]
+            continue
+        prudent = arm == 'prudente'
+        k = aldea_pick_k(tr, prudent)
+        ks.append(k)
+        t, pool = aldea_table(tr)
+        for r in te:
+            p, s, n = aldea_predict(t, pool, k, r, prudent)
+            pairs.append((p, won(r)))
+            if won(r):
+                alive.append(abs(s - r['A'] / max(1, r['A0'])))
+            if n < ALDEA_MIN:
+                nsmall += 1
+                empty[aldea_cell(r)] += 1
+    cal = [c for c in calibration(pairs) if c[2] >= 30]
+    return {'brier': brier(pairs), 'cal': cal, 'over': max((max(0.0, c[3] - c[4]) for c in cal), default=0.0),
+            'alive': sum(alive) / len(alive) if alive else float('nan'), 'small': nsmall / max(1, len(pairs)),
+            'ks': ks, 'empty': empty, 'n': len(pairs)}
+
+
+def aldea_v3c(fit_rows, pred_rows, params, laws):
+    """v3c (F448) ajustada en fit_rows; pone r['p_v3c'] en las pred_rows cuya clave conoce."""
+    key = lambda r: r['key']
+    M = V3Margins(v3_cells(fit_rows, params, laws, key), params, laws)
+    _, _, d, k, b = v3_fit_a(M, gamma=0.0)
+    bc, _, _ = v3c_fit_bc(M.cells, M.at(d), k, b)
+    for r in pred_rows:
+        if key(r) in params:
+            r['p_v3c'] = logistic2(k, bc.get(f"{r['bc']}×{r['rc']}", b), margin_d(r, params, laws, key, d))
+
+
+def aldea_section(runs, train, test, params, laws):
+    t0 = time.time()
+    vil = lambda rs: [r for r in rs if r['terrain'] == 'village']
+    aldea_v3c(train, vil(test), params, laws)  # pares → impares (= F448/F450)
+    life = brier([(r['p_v3c'], won(r)) for r in vil(test) if 'p_v3c' in r])
+    rest = [r for r in test if r['terrain'] != 'village']
+    aldea_v3c(train, rest, params, laws)
+    life_rest = brier([(r['p_v3c'], won(r)) for r in rest if 'p_v3c' in r])
+    params_b = fit_all(test, laws)  # impares → pares (las leyes, las de pares)
+    aldea_v3c(test, vil(train), params_b, laws)
+    V = [r for r in vil(runs) if 'p_v3c' in r]
+    tr_p, te_i = [r for r in V if r['seed'] % 2 == 0], [r for r in V if r['seed'] % 2 == 1]
+    lotes = sorted({r['lote'] for r in V})
+    sizes = sorted({r['R0'] for r in V})
+    vals = {'semillas (pares → impares)': [(tr_p, te_i)],
+            f'deja fuera un lote ({len(lotes)})': [([r for r in V if r['lote'] != L], [r for r in V if r['lote'] == L])
+                                                   for L in lotes],
+            'deja fuera un tamaño (rojos ' + '/'.join(map(str, sizes)) + ')':
+                [([r for r in V if r['R0'] != s], [r for r in V if r['R0'] == s]) for s in sizes]}
+    arms = (('v3c en aldea', 'v3c'), ('tabla sin prudencia', 'tabla'), ('tabla con prudencia', 'prudente'))
+    res = {(vn, a): aldea_eval(f, a) for vn, f in vals.items() for _, a in arms}
+    tab, _ = aldea_table(V)
+    L = ['', '# F487 · aldea: tabla empírica aparte y prudente\n',
+         f'Filas de aldea (terrain village) con p de la v3c: {len(V)} de {len(vil(runs))}; lotes {len(lotes)}; tamaños '
+         f'(rojos) {sizes}. Prueba de vida v3c pares → impares: aldea {life:.4f}, resto {life_rest:.4f}.\n',
+         '| validación | brazo | n | Brier | exceso de promesa máx. (tramos n ≥ 30) | error vivos (si gana) | % filas en celdas n < 8 | k |',
+         '|---|---|---|---|---|---|---|---|']
+    for vn in vals:
+        for an, a in arms:
+            e = res[(vn, a)]
+            kk = '/'.join(f'{k}×{c}' for k, c in sorted(collections.Counter(e['ks']).items())) or '—'
+            L.append(f"| {vn} | {an} | {e['n']} | {e['brier']:.4f} | {e['over']:.3f} | "
+                     f"{'—' if a == 'v3c' else format(e['alive'], '.3f')} | "
+                     f"{'—' if a == 'v3c' else format(100 * e['small'], '.0f') + ' %'} | {kk} |")
+    L += ['', '## Calibración por tramo de p (n ≥ 30): p media / observado (n)\n']
+    for vn in vals:
+        for an, a in arms:
+            L.append(f'- {vn} · {an}: ' + ', '.join(f'[{c[0]:.1f}–{c[1]:.1f}) {c[3]:.2f}/{c[4]:.2f} ({c[2]})'
+                                                    for c in res[(vn, a)]['cal']))
+    L += ['', '## Celdas (todas las filas de aldea): n, victorias azules\n',
+          ', '.join(f'`{"×".join(c)}` {v[0]} ({v[1] / v[0]:.2f})' for c, v in sorted(tab.items(), key=lambda x: -x[1][0]))]
+    emp = collections.Counter()
+    for vn in vals:
+        emp.update(res[(vn, 'prudente')]['empty'])
+    L += ['', 'Celdas sin datos (n < 8 en el ajuste) más usadas en prueba, todas las validaciones: '
+          + (', '.join(f'`{"×".join(c)}` {n}' for c, n in emp.most_common(6)) or 'ninguna') + '.\n']
+    # la regla se aplica en las dos validaciones de la ficha (lote y tamaño); semillas queda como referencia (F450)
+    ficha = list(vals)[1:]
+    overs = {vn: res[(vn, 'prudente')]['over'] for vn in ficha}
+    smalls = {vn: res[(vn, 'prudente')]['small'] for vn in ficha}
+    briers = {vn: res[(vn, 'prudente')]['brier'] for vn in ficha}
+    flags = []
+    if max(overs.values()) > 0.05:
+        flags.append('NO')
+    if max(smalls.values()) > 0.40:
+        flags.append('FALTAN DATOS')
+    if not flags:
+        flags.append('SIRVE' if max(briers.values()) <= 0.208 else 'NO')
+    L.append(f'Veredicto (regla de F487, en lote y tamaño): **{" + ".join(flags)}** — con prudencia, exceso máx. '
+             + ', '.join(f'{vn} {overs[vn]:.3f}' for vn in ficha) + ' (≤ 0,05); Brier '
+             + ', '.join(f'{vn} {briers[vn]:.4f}' for vn in ficha) + ' (≤ 0,208); % filas en celdas n < 8 '
+             + ', '.join(f'{vn} {100 * smalls[vn]:.0f} %' for vn in ficha) + ' (> 40 % = FALTAN DATOS). '
+             f'Generado en {time.time() - t0:.0f} s.\n')
+    return L
+
+
 def main():
     t0 = time.time()
     scen = {s['id']: s for s in json.load(open(SCEN, encoding='utf-8'))['scenarios']}
@@ -1108,7 +1281,7 @@ def main():
                      'bc': blue_class(row, sc), 'rc': red_class(sc), 'seed': row['seed'],
                      'A0': row['blue']['start'], 'R0': row['red']['start'], 'cap': row.get('capSeconds', 180.0),
                      'A': row['blue']['survivors'], 'R': row['red']['survivors'], 'T': row['seconds'],
-                     'W': row['winner']})
+                     'W': row['winner'], 'lote': row.get('_lote', '?')})
     classes = sorted({r['bc'] for r in runs}) + sorted({'r:' + r['rc'] for r in runs})
     laws = {c: 1.5 for c in classes}
     train = [r for r in runs if r['seed'] % 2 == 0]
@@ -1129,6 +1302,10 @@ def main():
         laws[c] = best[1]
 
     params = fit_all(train, laws)
+    if '--aldea' in sys.argv[1:]:  # F487: solo imprime; no reescribe fuera_de_vista.md
+        print('\n'.join(aldea_section(runs, train, test, params, laws)))
+        print(f"aldea total {time.time() - t0:.0f} s")
+        return 0
     ev_in = evaluate(train, params, laws, lambda r: r['key'])
     ev_out = evaluate(test, params, laws, lambda r: r['key'])
 
