@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-15T12:10:00Z",
+  "ultimo_turno": "2026-12-15T12:20:24Z",
   "dia": "2026-12-15",
   "turnos_hoy": {
     "orquestador": 16,
@@ -11,7 +11,7 @@
   "fallos_duros_seguidos": 2,
   "objetivos": {
     "O1": {
-      "cifra": "CUMPLIDO POR DEFECTO (spreadFire): 8 arcos vs 48 Pax 90 % / 4,39 vivos frente a SYNC 80 % / 3,20 (F48, n=30; con etiqueta 95 / 61, n=60); regresion sin mods en verde. 2.o lote F51 confirmado (n=60, regresion 0 rojas). CERRADO | F378 despachada (4-dic t12): arqueros a pie ammo:2 con/sin sidearm:sword en t88-pax48 y aldea O2, seed 40500",
+      "cifra": "CUMPLIDO POR DEFECTO (spreadFire): 8 arcos vs 48 Pax 90 % / 4,39 vivos frente a SYNC 80 % / 3,20 (F48, n=30; con etiqueta 95 / 61, n=60); regresion sin mods en verde. 2.o lote F51 confirmado (n=60, regresion 0 rojas). CERRADO | F378 despachada (4-dic t12): arqueros a pie ammo:2 con/sin sidearm:sword en t88-pax48 y aldea O2, seed 40500 | F500 SE MANTIENE (15-dic, seed 64700): SPREAD 100 % / 4,40, SYNC 97 % / 4,17; tres semillas, sin intento",
       "intentos": 0,
       "estancado": false
     },
@@ -36,7 +36,7 @@
       "estancado": false
     },
     "O6": {
-      "cifra": "CUMPLIDO POR DEFECTO (kiteBig): Ignis 100 % / 6,65 de 8 vivos frente a 3,97 sin la regla (F48, n=30; con etiqueta 80 % vivos, n=60). 2.o lote F51 confirmado (n=60, 84 vs 54 % vivos). CERRADO | F110: kiteBig AYUDA vs Monstrosity (+1,23, z 5,2); Ender Guardian entre medias -> F114 (2.o lote + kit mixto + por que no actua vs Tremorzilla) | F132 CAPACIDAD FALTA solo por la prueba de vida (nnDist); guardia-s +30 % z 2,8, aoeHits -45 %: F138 = 2.o lote seed 14800 con aoeHits como prueba | F138 ENTRE MEDIAS (z 2,15 lote, 3,34 combinado): F140 = 3.er lote seed 15200 | F165 despachada (24-nov t33): spread7 con netherita, metrica vida del jefe | F243 despachada (29-nov t11): cifra de O6 con los defectos de hoy + mixto s4a4 con/sin meleeSync (t264-ignis-hoy) | F243 SE MANTIENE (29-nov, n=30, defectos de hoy): 8 arcos 6,77 de 8; mixto 4 escudos+4 arcos PEOR 4,07 (z -10,6); meleeSync acorta 19 s, vivos +0,37 z 1,8 | F307 despachada (1-dic t11): curva 4/6/8 arcos contra Ignis, seed 33400 | F307 6 BASTAN (1-dic, n=30, seed 33400): 4/6/8 arcos victoria 93/97-100/100 %, vivos/N 0,58/0,74/0,84; a8 sin deriva (6,70)",
+      "cifra": "CUMPLIDO POR DEFECTO (kiteBig): Ignis 100 % / 6,65 de 8 vivos frente a 3,97 sin la regla (F48, n=30; con etiqueta 80 % vivos, n=60). 2.o lote F51 confirmado (n=60, 84 vs 54 % vivos). CERRADO | F110: kiteBig AYUDA vs Monstrosity (+1,23, z 5,2); Ender Guardian entre medias -> F114 (2.o lote + kit mixto + por que no actua vs Tremorzilla) | F132 CAPACIDAD FALTA solo por la prueba de vida (nnDist); guardia-s +30 % z 2,8, aoeHits -45 %: F138 = 2.o lote seed 14800 con aoeHits como prueba | F138 ENTRE MEDIAS (z 2,15 lote, 3,34 combinado): F140 = 3.er lote seed 15200 | F165 despachada (24-nov t33): spread7 con netherita, metrica vida del jefe | F243 despachada (29-nov t11): cifra de O6 con los defectos de hoy + mixto s4a4 con/sin meleeSync (t264-ignis-hoy) | F243 SE MANTIENE (29-nov, n=30, defectos de hoy): 8 arcos 6,77 de 8; mixto 4 escudos+4 arcos PEOR 4,07 (z -10,6); meleeSync acorta 19 s, vivos +0,37 z 1,8 | F307 despachada (1-dic t11): curva 4/6/8 arcos contra Ignis, seed 33400 | F307 6 BASTAN (1-dic, n=30, seed 33400): 4/6/8 arcos victoria 93/97-100/100 %, vivos/N 0,58/0,74/0,84; a8 sin deriva (6,70) | F502 despachada (15-dic t16): deriva con los defectos de hoy, t332-ignis-curva seed 65300",
       "intentos": 0,
       "estancado": false
     },
@@ -450,7 +450,8 @@
     "F497 (15-dic t11, Opus): 3.er lote t506-cab-piezas-2 seed 64100, ejecutor en cola tras F496",
     "F498 (15-dic t12, Opus): jefes, deriva de \"10 escudos bastan\" contra Tremorzilla con los defectos de hoy, seed 64300; en vuelo F492 (escala) y F497 (caballeria)",
     "F499+F500 (15-dic t13, Opus, un solo ejecutor): deriva de O3 t97-refugio-conf seed 64500 y de O1 t88-defecto seed 64700, mods=bestiario; en vuelo F492 (escala), analista de F498 (jefes)",
-    "F501 (15-dic t15, Opus): escala ttl100 vs ttl20 a 500 por bando, seed 65100, ejecutor run 49536525462; en vuelo F499 (retirada), analista de F500 (armas)"
+    "F501 (15-dic t15, Opus): escala ttl100 vs ttl20 a 500 por bando, seed 65100, ejecutor run 49536525462; en vuelo F499 (retirada), analista de F500 (armas)",
+    "F502 (15-dic t16, Opus): deriva de O6 (Ignis, 4/6/8 arcos) seed 65300; en vuelo F499 (retirada), F501 (escala)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -840,10 +841,12 @@
     "F498": "CERRADA: SE MANTIENE (10 escudos 87 %, jefe 3,9 %; 12 escudos 100 %)",
     "F497": "CERRADA: NO (union n=90 notarget z -1,4, noform z -0,5; piezas de caballeria cerradas)",
     "F499": "despachada 15-dic t13 (Opus): t97-refugio-conf, seed 64500, mods=bestiario",
-    "F500": "despachada 15-dic t13 (Opus): t88-defecto, seed 64700, mods=bestiario",
-    "F501": "despachada 15-dic t15, ejecutor run 49536525462"
+    "F500": "CERRADA: SE MANTIENE (15-dic, seed 64700: SPREAD 100 % / 4,40, SYNC 97 % / 4,17; tres semillas)",
+    "F501": "despachada 15-dic t15, ejecutor run 49536525462",
+    "F502": "despachada 15-dic t16 (Opus): deriva de O6, t332-ignis-curva seed 65300, mods=bestiario"
   },
   "pendiente_fable": [
+    "PENDIENTE 15-dic t16 (Opus): sin cambio de prioridad. Fable: R5 (asimetria de rango, regla 8), F486 SE PARA EN 2 (InstructionRunner), tabla de aldea (F496), capa de grupo en GvG (F494). En vuelo F499, F501, F502",
     "PENDIENTE 15-dic t15 (Opus): sin cambio de prioridad. Fable: R5 (asimetria de rango, regla 8), F486 SE PARA EN 2 (InstructionRunner), tabla de aldea (F496), capa de grupo en GvG (F494). En vuelo F499, F500 (analista), F501",
     "PENDIENTE 15-dic t14 (Opus): sin cambio de prioridad. Fable: R5 (asimetria de rango, regla 8), F486 SE PARA EN 2 (InstructionRunner), partir cuerpo en la tabla de aldea (F496), capa de grupo en GvG (F494). En vuelo F492, F499, F500",
     "PENDIENTE 15-dic t11 (Opus): F495 CONFIRMA + ASIMETRIA DE RANGO (R5vR5 gana azul 30/30; R5 azul vs R0 pierde 0/30): 2 fallos -> regla 8, leer rank por lado en SimRunner y prioridad de blanco/PAIR_BOUND de R5. Luego F486 SE PARA EN 2 (InstructionRunner). F497 cierra blanco compartido montado",
