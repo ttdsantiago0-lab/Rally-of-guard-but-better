@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-15T09:21:22Z",
+  "ultimo_turno": "2026-12-15T09:57:44Z",
   "dia": "2026-12-15",
   "turnos_hoy": {
     "orquestador": 5,
@@ -820,11 +820,13 @@
     "F485": "CERRADA: VERDE, FUE RACHA (rama 19/90, main 3/24); sigue F490",
     "F486": "despachada 15-dic t1: t500-cadena (Java solo medida, seed 62700) + regresion",
     "F487": "despachada 15-dic t1: solo Python, sin lote",
-    "F488": "despachada 15-dic t1: t501-referencia (seed 62900)",
+    "F488": "re-despachada 15-dic t5 tras F491",
     "F489": "despachada 15-dic t2 (Opus): rider:ring vs kite en 3 contextos, t503-anillo, seed 63100 + regresion; en cola tras el ejecutor de F485-F488",
-    "F490": "despachada 15-dic t4 (herramienta: EE de proporciones + referencia n=90)"
+    "F490": "CERRADA: APRUEBA (orquestador t5)",
+    "F491": "despachada 15-dic t5 con F488 (redTier + t501-referencia seed 62900 + regresion seed 62950)"
   },
   "pendiente_fable": [
+    "PENDIENTE 15-dic t5 (Opus): (1) #5: si David levanta regla_escolta, ficha para meter standoff:stale y reservadas 1-5 con su clave + regresion completa; (2) F487 NO + FALTAN DATOS (tabla de aldea: celda cuerpo mezcla espadas/escudos, 67 % celdas vacias dejando fuera un tamano); (3) F486 punto de parada; (4) F465, F469, casa de O3, O9 600",
     "PENDIENTE 15-dic t4 (Opus): F485 VERDE cerrada. F490 (EE + referencia) despachada con F486-F488. Al veredicto de F490: pedir en #5 levantar regla_escolta y despachar lo aprobado por David (decisiones_pendientes). Resto igual que el pendiente de t1 (F486 punto de parada, planes de fidelidad, anillo tras F489, F465/F469, O3, O9 600)",
     "PENDIENTE 15-dic t1 (Fable): (1) leer el veredicto de F485: VERDE -> rehacer referencia de la fila con n=90, corregir en tools/regresion.py el EE de proporciones (hoy un lote 0/8 tiene EE 0 y la fila sale roja 1 de cada 10 lotes con tasa 25 %), pedir en #5 levantar regla_escolta y despachar lo aprobado por David (lista en decisiones_pendientes); ROJA -> biseccion por commits temporales en la rama (preguntar antes en #5); (2) F486 SE PARA EN k -> leer el codigo en ese punto (InstructionRunner / UnitOrders / GuardModes); (3) disenar los 3 planes de fidelidad al plan (ind. 20-21) sobre ordChain cuando F486 exista; (4) anillo de hostigamiento (ind. 24) tras F481; (5) F465 FireWindows en monte, F469 pico de flanquear, casa de O3, O9 600",
     "PENDIENTE 11-dic t3 (Opus): (1) ESCOLTA tras F479 (main 8/32, rama 3/32, entorno descartado): el diff ac89d12c..e9d41eac sigue sin nada que actue sin etiqueta (releido por Opus); NO escribir reversion de codigo que no corre. Opciones: (a) biseccion por commit, que pide crear una etiqueta git apuntando a ac89d12c (regla del equipo = David, preguntado en #5); (b) si no, rehacer la referencia de la fila con main como control pareado; (2) F465/F480 FireWindows en monte y tope de voleas; (3) F469 pico de flanquear (2.o fallo); (4) casa de O3; (5) pieza de grupo para O7 tras F478/F477 (y F481 dira si montada es blanco o forma); (6) O9: 600 pide otra palanca (F475 TOPE 500)",
@@ -950,5 +952,5 @@
   "fable_dia": "2026-12-15",
   "fable_hoy": 1,
   "ultimo_fable": "2026-12-15T08:47:11Z",
-  "regla_escolta": "David 2026-12-10 (issue #4, opcion b): pausa quitada salvo escolta; NADA pasa a valor por defecto hasta que t17-escolta-esqueletos-escudo-defender vuelva a verde. Siguiente turno Fable del orquestador: leer ac89d12c..e9d41eac (kite:los, retreat:arriveHold, struct:*), arreglar lo que actua sin etiqueta y confirmar con regresion. | F483 despachada (11-dic t4): 2.o lote main contra rama, seeds 61400-61700, union n=64 por brazo. | 11-dic t5: F483 no se lanzó en el turno anterior; re-despachada sola. | 15-dic t1 (Fable): la fila solo sale roja con un lote 0/8 (EE 0 en el check); tasa historica 20-25 %; rama desde el 7-dic 3/56 pero los 2 ultimos lotes 1/8 y 2/8. F485 mide la rama con n=90 (t196-escolta-esq x3). Sigue: nada a defecto. | 15-dic t4 (Opus): F485 VERDE (rama 19/90, main 3/24). F490 corrige el EE del check y rehace la referencia con n=90; si aprueba, el orquestador pide en #5 levantar regla_escolta."
+  "regla_escolta": "David 2026-12-10 (issue #4, opcion b): pausa quitada salvo escolta; NADA pasa a valor por defecto hasta que t17-escolta-esqueletos-escudo-defender vuelva a verde. Siguiente turno Fable del orquestador: leer ac89d12c..e9d41eac (kite:los, retreat:arriveHold, struct:*), arreglar lo que actua sin etiqueta y confirmar con regresion. | F483 despachada (11-dic t4): 2.o lote main contra rama, seeds 61400-61700, union n=64 por brazo. | 11-dic t5: F483 no se lanzó en el turno anterior; re-despachada sola. | 15-dic t1 (Fable): la fila solo sale roja con un lote 0/8 (EE 0 en el check); tasa historica 20-25 %; rama desde el 7-dic 3/56 pero los 2 ultimos lotes 1/8 y 2/8. F485 mide la rama con n=90 (t196-escolta-esq x3). Sigue: nada a defecto. | 15-dic t4 (Opus): F485 VERDE (rama 19/90, main 3/24). F490 corrige el EE del check y rehace la referencia con n=90; si aprueba, el orquestador pide en #5 levantar regla_escolta. | 15-dic t5 (Opus): F490 APRUEBA (check 73/0, selftest ok); fila en verde; pedido en #5 (comentario 7730838320) levantar la regla. Hasta respuesta, nada a defecto."
 }
