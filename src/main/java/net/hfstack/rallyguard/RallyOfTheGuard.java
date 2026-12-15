@@ -79,6 +79,7 @@ public final class RallyOfTheGuard {
         NeoForge.EVENT_BUS.register(net.hfstack.rallyguard.combat.Scutum.class); // 2026-11-06: a blocked breath leaves no burn
         NeoForge.EVENT_BUS.register(new HiredGuardsNeutralityHandler());
         NeoForge.EVENT_BUS.register(new GuardFallDamageHandler());
+        NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.event.ArrowCleanup()); // F504: [scale] arrowTtlTicks (off by default)
         NeoForge.EVENT_BUS.register(new GuardRosterCleanupHandler());
         NeoForge.EVENT_BUS.register(new GuardStanceHandler());
         NeoForge.EVENT_BUS.register(new GuardMountDisciplineHandler());

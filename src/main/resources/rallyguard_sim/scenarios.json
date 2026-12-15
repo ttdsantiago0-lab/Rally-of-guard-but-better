@@ -9950,6 +9950,14 @@
    ],
    "seeds": 30,
    "minutes": 3
+  },
+  "t509-ttl-juego": {
+   "scenarios": [
+    "t509-500-ttl100",
+    "t509-500-game"
+   ],
+   "seeds": 30,
+   "minutes": 3
   }
  },
  "checks": [
@@ -155987,6 +155995,54 @@
    ],
    "minutes": 3,
    "note": "F501: copia de t436-500-def, tags = ['arrows:ttl:100']",
+   "blue": {
+    "kind": "guard",
+    "count": 500,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {}
+  },
+  {
+   "id": "t509-500-ttl100",
+   "terrain": "flat",
+   "distance": 40,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "force",
+    "scale",
+    "unit:10",
+    "arena:160",
+    "maxSide:500",
+    "arrows:ttl:100"
+   ],
+   "minutes": 3,
+   "note": "F504: copia de t436-500-def, tags = ['arrows:ttl:100']",
+   "blue": {
+    "kind": "guard",
+    "count": 500,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {}
+  },
+  {
+   "id": "t509-500-game",
+   "terrain": "flat",
+   "distance": 40,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "force",
+    "scale",
+    "unit:10",
+    "arena:160",
+    "maxSide:500",
+    "arrows:game"
+   ],
+   "minutes": 3,
+   "note": "F504: copia de t436-500-def, tags = ['arrows:game']",
    "blue": {
     "kind": "guard",
     "count": 500,

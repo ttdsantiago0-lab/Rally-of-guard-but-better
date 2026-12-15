@@ -1,5 +1,6 @@
 package net.hfstack.rallyguard.debug.sim;
 
+import net.hfstack.rallyguard.event.ArrowCleanup;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.phys.AABB;
@@ -20,6 +21,9 @@ import java.util.Map;
  *   <li>Tag {@code arrows:ttl:N} (N in ticks): in that same pass an arrow that has been still for at least N ticks is
  *       discarded; {@code arrowsCulled} counts them. Only {@link AbstractArrow} (tridents are a subclass: skipped).
  *       Off without the tag; nothing of this runs outside the sim.</li>
+ *   <li>F504: tag {@code arrows:game} forces the game loop ({@link ArrowCleanup}, config {@code [scale] arrowTtlTicks})
+ *       on at {@link #GAME_TTL} ticks for the run, with this class's own cull off; {@code arrowsTtl} and
+ *       {@code arrowsCulled} then come from the game loop. The loop goes back off at the end of the run.</li>
  * </ul>
  * "Still" uses only public API (position between samples): {@code AbstractArrow#inGround} is protected in 1.21.1.
  */
@@ -30,6 +34,10 @@ public final class SimArrows {
     private static long n, sum, stuckSum, culled;
     private static int max, last, stuckMax;
     private static int ttl = -1; // ticks; -1 = no culling
+    /** F504: ticks the game loop runs at under tag {@code arrows:game} (David's value in #5). */
+    public static final int GAME_TTL = 100;
+    private static boolean game; // F504: tag arrows:game this run
+    private static long gameCulledAtStart;
     private static final Map<Integer, Vec3> LAST_POS = new HashMap<>();
     private static final Map<Integer, Long> STILL_SINCE = new HashMap<>(); // id -> game time first seen still
 
@@ -39,6 +47,14 @@ public final class SimArrows {
         n = sum = stuckSum = culled = 0;
         max = last = stuckMax = 0;
         if (s == null) return;
+        if (s.tags().contains("arrows:game")) { // F504: the game loop instead of this class's cull
+            game = true;
+            gameCulledAtStart = ArrowCleanup.culled;
+            ArrowCleanup.simTtl = GAME_TTL;
+            SimExtras.put("arrowTtlCfg", net.hfstack.rallyguard.config.RallyConfig.i(
+                    net.hfstack.rallyguard.config.RallyConfig.ARROW_TTL_TICKS, 0)); // proof: the key itself stays 0
+            return;
+        }
         for (String t : s.tags()) {
             if (!t.startsWith("arrows:ttl:")) continue;
             try {
@@ -103,13 +119,20 @@ public final class SimArrows {
             SimExtras.put("arrowsStuckMax", stuckMax);
             SimExtras.put("arrowsN", n);
         }
-        SimExtras.put("arrowsCulled", culled);
+        if (game) { // F504: what the game loop did over this run
+            SimExtras.put("arrowsTtl", ArrowCleanup.ttl());
+            SimExtras.put("arrowsCulled", ArrowCleanup.culled - gameCulledAtStart);
+        } else {
+            SimExtras.put("arrowsCulled", culled);
+        }
         restore();
     }
 
     /** Culling off and the per-arrow memory cleared (end of run, end of batch, error). */
     public static void restore() {
         ttl = -1;
+        game = false;
+        ArrowCleanup.simTtl = 0; // F504: the game loop never stays forced on after a run
         LAST_POS.clear();
         STILL_SINCE.clear();
     }

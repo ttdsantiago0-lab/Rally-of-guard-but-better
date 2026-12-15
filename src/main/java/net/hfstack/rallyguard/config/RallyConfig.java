@@ -108,6 +108,7 @@ public final class RallyConfig {
     // Scale (E1-E)
     public static final ModConfigSpec.IntValue MAX_GUARDS_PER_TICK;
     public static final ModConfigSpec.IntValue LEDGER_PAGE_SIZE;
+    public static final ModConfigSpec.IntValue ARROW_TTL_TICKS; // F504
 
     // Field manual (torneo de doctrinas, docs/MANUAL_DE_CAMPO.md; David 2026-11-04)
     public static final ModConfigSpec.DoubleValue FRIEND_CLEARANCE, EAT_BELOW, EAT_CALM_BELOW;
@@ -480,6 +481,10 @@ public final class RallyConfig {
                 .defineInRange("maxGuardsProcessedPerTick", 200, 10, 10000);
         LEDGER_PAGE_SIZE = b.comment("Rows per Ledger page sent by the server (at most 2000)")
                 .defineInRange("ledgerPageSize", 500, 50, 2000); // E3B R6 (B9): 2000 rows came close to the 1 MiB payload cap
+        ARROW_TTL_TICKS = b.comment("F504 (O9): arrows (not tridents, not player-owned) that have lain still this many ticks are",
+                        "removed, checked once a second per level (event/ArrowCleanup). 0 = off (default). Measured as the sim tag",
+                        "arrows:ttl:N in F406/F492/F501; David approved 100 ticks in issue #5 (2026-12-14), not on by default yet")
+                .defineInRange("arrowTtlTicks", 0, 0, 2000);
         b.pop();
 
         b.comment("Optional systems (turn off to isolate a problem)").push("systems");

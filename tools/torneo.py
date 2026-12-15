@@ -8851,6 +8851,22 @@ def gen_ttl508(seeds=30):
         p['minutes'] = 3
     save(d); print(','.join(presets))
 
+def gen_ttl509(seeds=30):
+    """F504 (O9): equivalencia del bucle de juego (clave [scale] arrowTtlTicks, perf ArrowCleanup) con la etiqueta.
+    Copias exactas de t436-500-def (500 por bando, maxSide:500) cambiando solo la etiqueta al final:
+    t509-500-ttl100 (arrows:ttl:100, poda de SimArrows) y t509-500-game (arrows:game, bucle de juego a 100 ticks).
+    Prefijo t509-500- (t509- ya lo usa F496). Preset t509-ttl-juego, 2 filas, n = 30, minutes 3, sin mods, seed
+    65500 pareada."""
+    d = load()
+    filas = (('t509-500-ttl100', 't436-500-def', ('arrows:ttl:100',)),
+             ('t509-500-game', 't436-500-def', ('arrows:game',)))
+    presets = _copies(d, tuple((a, b, {'tags': list(e)} if e else {}) for a, b, e in filas), 't509-500-', 'F504',
+                      lambda sid: 't509-ttl-juego', seeds)
+    _check_piezas(d, filas, 'F504')
+    for p in presets.values():
+        p['minutes'] = 3
+    save(d); print(','.join(presets))
+
 def gen_espejo507(seeds=30):
     """F494 (O7): espejo exacto. Copias de t501-mismo-numero (15 contra 15, aj(15) en los dos bandos, off:group:red)
     con netherita en los dos bandos (tier:netherite + redTier:netherite) y rojo rango 0: t507-sin (+ off:group, azul
@@ -9030,7 +9046,7 @@ if __name__ == '__main__':
                    ('gen-volea496', gen_volea496), ('gen-cabpiezas497', gen_cabpiezas497),
                    ('gen-vado498', gen_vado498), ('gen-volea499', gen_volea499), ('gen-anillo503', gen_anillo503),
                    ('gen-cadena486', gen_cadena486), ('gen-ref488', gen_ref488),
-                   ('gen-ttl504', gen_ttl504), ('gen-ttl508', gen_ttl508), ('gen-cabpiezas506', gen_cabpiezas506),
+                   ('gen-ttl504', gen_ttl504), ('gen-ttl508', gen_ttl508), ('gen-ttl509', gen_ttl509), ('gen-cabpiezas506', gen_cabpiezas506),
                    ('gen-espejo507', gen_espejo507), ('gen-espejo508', gen_espejo508),
                    ('gen-aldea509', gen_aldea509)):
         if cmd == _n:
