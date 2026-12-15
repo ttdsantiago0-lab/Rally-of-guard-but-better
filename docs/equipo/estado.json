@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-15T11:11:00Z",
+  "ultimo_turno": "2026-12-15T11:40:00Z",
   "dia": "2026-12-15",
   "turnos_hoy": {
     "orquestador": 12,
@@ -447,7 +447,8 @@
     "F494 (15-dic t8, Opus): espejo exacto guardias contra guardias, seed 63500",
     "F495 (15-dic t9, Opus): 2.a semilla R5 en espejo + R5 contra R5",
     "F496 (15-dic t10, Opus): lote de datos para la tabla de aldea (O10), solo generador, seed 63900; en vuelo F492 (escala) y F495 (GvG)",
-    "F497 (15-dic t11, Opus): 3.er lote t506-cab-piezas-2 seed 64100, ejecutor en cola tras F496"
+    "F497 (15-dic t11, Opus): 3.er lote t506-cab-piezas-2 seed 64100, ejecutor en cola tras F496",
+    "F498 (15-dic t12, Opus): jefes, deriva de \"10 escudos bastan\" contra Tremorzilla con los defectos de hoy, seed 64300; en vuelo F492 (escala) y F497 (caballeria)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -833,7 +834,8 @@
     "F492": "despachada 15-dic t6 (ejecutor run 49515692312): t504-ttl-juego, seed 63100",
     "F493": "despachada 15-dic t7 (Opus): cab 2.a semilla full/notarget/noform a 112, t506-cab-piezas-2, seed 63300, bestiario | ENTRE MEDIAS (15-dic analista): 2.a semilla escudos full-notarget -0,37 z -1,3, full-noform -0,13 z -0,7; union n=60 -0,45 z -2,46 / -0,35 z -2,2; sin intento",
     "F495": "despachada 15-dic t9: preset t508-espejo-r5, seed 63700",
-    "F496": "despachada 15-dic t10 (Opus), ejecutor run 49524545215 (el 49524410547 se canceló: arrancó antes del push de la ficha): lote de datos de aldea t509-aldea-tabla, seed 63900"
+    "F496": "despachada 15-dic t10 (Opus), ejecutor run 49524545215 (el 49524410547 se canceló: arrancó antes del push de la ficha): lote de datos de aldea t509-aldea-tabla, seed 63900",
+    "F498": "despachada 15-dic t12 (orquestador Opus): t261-tremor-fina, seed 64300, mods=bestiario"
   },
   "pendiente_fable": [
     "PENDIENTE 15-dic t11 (Opus): F495 CONFIRMA + ASIMETRIA DE RANGO (R5vR5 gana azul 30/30; R5 azul vs R0 pierde 0/30): 2 fallos -> regla 8, leer rank por lado en SimRunner y prioridad de blanco/PAIR_BOUND de R5. Luego F486 SE PARA EN 2 (InstructionRunner). F497 cierra blanco compartido montado",
