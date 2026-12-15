@@ -73,8 +73,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F477]] | O7 | lanzada | 2026-12-10 | Terreno 6: ¿qué pieza del grupo acorta el río? |
 | [[F483]] |  | descartada | 2026-12-11 | Escolta roja: 2.º lote `main` contra rama (unión n = 64 por brazo) |
 | [[F486]] | O7 | lanzada | 2026-12-15 | Cadena de órdenes: ¿en qué orden y por qué deja de obedecer cada guardia? |
-| [[F488]] | O7 | pendiente | 2026-12-15 | La organización vence al equipo: línea base de 15 contra 20 |
-| [[F491]] | O7 | pendiente | 2026-12-15 | Etiqueta `redTier:<mat>` para que F488 se pueda lanzar |
+| [[F488]] | O7 | lanzada | 2026-12-15 | La organización vence al equipo: línea base de 15 contra 20 |
+| [[F491]] | O7 | lanzada | 2026-12-15 | Etiqueta `redTier:<mat>` para que F488 se pueda lanzar |
 
 ## Cerradas recientes (20 de 455; todas en las notas de objetivo)
 
