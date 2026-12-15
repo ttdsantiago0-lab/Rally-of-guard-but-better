@@ -266,6 +266,7 @@ public final class SimExtras {
         brokenAt60 = Double.NaN;
         brokenMax = 0;
         instruction = s.tag("instruction").toUpperCase(Locale.ROOT);
+        chainBegin(s.tag("ordChain")); // F486: a chain of general instructions (measure only); sets instruction to the 1st
         unitBegin(s.tag("unitInstr")); // F16
         minDistSum = 0;
         minDistN = 0;
@@ -348,7 +349,8 @@ public final class SimExtras {
             }
         }
         unitSetup(level, blueOwner, blue, blueYaw); // F16: units must exist before the general instruction splits by path
-        if (!instruction.isEmpty()) {
+        if (!CH_NAME.isEmpty()) chainSetup(level, blueOwner, blue, blueYaw); // F486: the chain gives every order
+        else if (!instruction.isEmpty()) {
             InstructionInterpreter.Instruction i = InstructionInterpreter.parse(instruction);
             if (i != null) {
                 int delay = 0;
@@ -648,6 +650,7 @@ public final class SimExtras {
             orderGiven = true; // F15
             holdMark(alive); // F173
         }
+        chainSample(red); // F486: the next order of an ordChain run, at its second
         settleTick(blue); // F174
         advTick(blue); // F178
         Vec3 rp = InstructionRunner.retreatPoint;
@@ -808,6 +811,7 @@ public final class SimExtras {
                                List<Guard> blue) {
         if (scenario == null) return false;
         ordTick(tick); // F235: measure only, off without ordResp
+        chainTick(tick); // F486: measure only, off without ordChain
         moraleTick(level, tick, formTicks, blue);
         spreadTick(tick, formTicks, blue); // F132
         planTick(level, tick, formTicks, blue);
@@ -1481,6 +1485,7 @@ public final class SimExtras {
 
     /** F235: GuardPosts.post hook (no-op unless an ordResp run is measuring an order this guard got). */
     public static void postSet(Guard guard, net.minecraft.core.BlockPos pos) {
+        if (chK >= 0 && pos != null && CH_P0.containsKey(guard.getUUID())) CH_POST.put(guard.getUUID(), pos.immutable()); // F486
         if (!ordOn || ordTick0 < 0 || ordWritten || pos == null || !ORD_POS0.containsKey(guard.getUUID())) return;
         ORD_POST.put(guard.getUUID(), pos.immutable());
     }
@@ -1684,6 +1689,245 @@ public final class SimExtras {
             int k = Math.max(0, (int) Math.ceil(0.99D * v.length) - 1);
             EXTRA.put("ordTickP99", Math.round(v[k] / 1.0e4) / 100.0D);
         }
+    }
+
+    // ==== F486 (2026-12-15, sim only, tag ordChain, measure only): where a chain of orders stops being obeyed ====
+    // ordChain:AVANZAR@10,MANTENER_LINEA@25,... gives blue each general instruction at its second, by the same path
+    // instructionAt uses (living blue guards not on a unit's own order -> InstructionRunner.start, anchor = the first
+    // of them). Per order k = 1..n: ord{k}At, ord{k}Alive, ord{k}Red, ord{k}Done10 (+R / I), ord{k}T50, ord{k}T90,
+    // ord{k}Live, and one cause per living guard not complying at +10 s, ord{k}Why:<cause>. Nothing decides on these.
+
+    private static final List<String> CH_NAME = new java.util.ArrayList<>();
+    private static final List<Integer> CH_SEC = new java.util.ArrayList<>();
+    private static int chNext, chK = -1, chTick0, chFightTick;
+    private static long chStart;
+    private static boolean chMarked, chHold, chNeedsFree, chBad;
+    @javax.annotation.Nullable
+    private static Vec3 chRefuge;
+    @javax.annotation.Nullable
+    private static ServerLevel chLevel;
+    @javax.annotation.Nullable
+    private static UUID chOwner;
+    private static float chYaw;
+    private static final List<Guard> CH_BLUE = new java.util.ArrayList<>();
+    private static final List<Guard> CH_GUARDS = new java.util.ArrayList<>();
+    private static final Map<UUID, Vec3> CH_P0 = new java.util.HashMap<>();
+    private static final Map<UUID, Boolean> CH_RANGED = new java.util.HashMap<>();
+    private static final Map<UUID, net.minecraft.core.BlockPos> CH_POST = new java.util.HashMap<>();
+    private static final Map<UUID, Integer> CH_DONE = new java.util.HashMap<>();
+    private static final Map<UUID, Integer> CH_MOVED = new java.util.HashMap<>();
+    private static final Map<UUID, Integer> CH_DIED = new java.util.HashMap<>();
+    private static final String[] CH_WHY = {"noUnit", "instrDead", "noDest", "modeWrong", "noPath", "keptTarget", "slow", "otro"};
+
+    /** F486: parses the tag (NAME@SECONDS, comma separated); a malformed entry drops the whole chain. */
+    private static void chainBegin(String tag) {
+        CH_NAME.clear();
+        CH_SEC.clear();
+        CH_BLUE.clear();
+        chNext = 0;
+        chK = -1;
+        chFightTick = 0;
+        chLevel = null;
+        chOwner = null;
+        chBad = false;
+        chClear();
+        if (tag.isEmpty()) return;
+        for (String part : tag.split(",")) {
+            int at = part.indexOf('@');
+            try {
+                String name = part.substring(0, at).trim().toUpperCase(Locale.ROOT);
+                int sec = Integer.parseInt(part.substring(at + 1).trim());
+                if (InstructionInterpreter.parse(name) == null) throw new IllegalArgumentException(name);
+                CH_NAME.add(name);
+                CH_SEC.add(sec);
+            } catch (RuntimeException e) {
+                CH_NAME.clear();
+                CH_SEC.clear();
+                chBad = true; // filed at the end (EXTRA is cleared after this in begin)
+                return;
+            }
+        }
+        if (instruction.isEmpty()) instruction = CH_NAME.get(0); // blueInstructed(): the sim must not drive blue
+    }
+
+    private static void chClear() {
+        CH_GUARDS.clear();
+        CH_P0.clear();
+        CH_RANGED.clear();
+        CH_POST.clear();
+        CH_DONE.clear();
+        CH_MOVED.clear();
+        CH_DIED.clear();
+        chMarked = false;
+    }
+
+    private static void chainSetup(ServerLevel level, UUID owner, List<Guard> blue, float yaw) {
+        chLevel = level;
+        chOwner = owner;
+        chYaw = yaw;
+        CH_BLUE.clear();
+        CH_BLUE.addAll(blue);
+        EXTRA.put("ordChainN", (double) CH_NAME.size());
+    }
+
+    /** Once a second (sample): the next order of the chain once its second has come. */
+    private static void chainSample(List<LivingEntity> red) {
+        if (chLevel == null || chNext >= CH_NAME.size() || samples < CH_SEC.get(chNext)) return;
+        if (chK >= 0) chWrite();
+        int k = chNext++;
+        InstructionInterpreter.Instruction ins = InstructionInterpreter.parse(CH_NAME.get(k));
+        List<Guard> alive = new java.util.ArrayList<>();
+        for (Guard g : CH_BLUE) if (g.isAlive() && !UNIT_OWN.contains(UNIT_OF.getOrDefault(g.getUUID(), 0))) alive.add(g); // as instructionAt
+        int redAlive = 0;
+        for (LivingEntity r : red) if (r.isAlive()) redAlive++;
+        String p = "ord" + (k + 1);
+        EXTRA.put(p + "At", (double) samples);
+        EXTRA.put(p + "Alive", (double) alive.size());
+        EXTRA.put(p + "Red", (double) redAlive);
+        instruction = CH_NAME.get(k); // the order in force, for the code that reads it
+        // mark before start: a post handed out at once must be seen (as F235)
+        chClear();
+        chK = k;
+        chTick0 = chFightTick;
+        chStart = chLevel.getGameTime();
+        chHold = "MANTENER_LINEA".equals(instruction);
+        chNeedsFree = "RETIRARSE".equals(instruction) || chHold;
+        chRefuge = "RETIRARSE".equals(instruction) ? InstructionRunner.retreatPoint : null;
+        for (Guard g : alive) {
+            CH_GUARDS.add(g);
+            CH_P0.put(g.getUUID(), g.position());
+            CH_RANGED.put(g.getUUID(), net.hfstack.rallyguard.combat.WeaponProfile.forGuard(g) != null);
+        }
+        ordMark(alive); // F235 (no-op without ordResp)
+        if (!alive.isEmpty() && ins != null) InstructionRunner.start(chLevel, chOwner, alive, ins, alive.get(0).position(), chYaw);
+        EXTRA.putIfAbsent("orderAt", (double) samples);
+        orderGiven = true; // F15
+        holdMark(alive); // F173
+    }
+
+    @javax.annotation.Nullable
+    private static Vec3 chDest(UUID id) {
+        if (chRefuge != null) return chRefuge;
+        net.minecraft.core.BlockPos post = CH_POST.get(id);
+        return post == null ? null : Vec3.atBottomCenterOf(post);
+    }
+
+    /** Every fight tick: F235 compliance (F310 position for MANTENER_LINEA), restarted at each order. */
+    private static void chainTick(int tick) {
+        chFightTick = tick;
+        if (chK < 0) return;
+        int dt = tick - chTick0;
+        if (dt <= 0) return;
+        for (Guard g : CH_GUARDS) {
+            UUID id = g.getUUID();
+            if (CH_DONE.containsKey(id) || CH_DIED.containsKey(id)) continue;
+            if (!g.isAlive()) {
+                CH_DIED.put(id, dt);
+                continue;
+            }
+            Vec3 dest = chDest(id);
+            if (dest == null) continue;
+            double near = Math.hypot(g.getX() - dest.x, g.getZ() - dest.z);
+            if (chHold) { // F310: <= 3 blocks from the last post after the order
+                if (near <= 3.0D) CH_DONE.put(id, dt);
+                continue;
+            }
+            Vec3 p0 = CH_P0.get(id);
+            Vec3 to = new Vec3(dest.x - p0.x, 0, dest.z - p0.z);
+            double len = to.length();
+            double prog = len < 1.0E-3D ? 0.0D : ((g.getX() - p0.x) * to.x + (g.getZ() - p0.z) * to.z) / len;
+            if (prog < 3.0D && near > 2.0D) continue;
+            CH_MOVED.putIfAbsent(id, dt);
+            boolean free = !chNeedsFree || Boolean.TRUE.equals(CH_RANGED.get(id)) || g.getTarget() == null || !g.getTarget().isAlive();
+            if (free) CH_DONE.put(id, dt);
+        }
+        if (dt == ORD_MARK && !chMarked) chMark();
+    }
+
+    /** +10 s: Done10 (as F235: those that died before complying left out), Live, and one cause per guard not complying. */
+    private static void chMark() {
+        chMarked = true;
+        String p = "ord" + (chK + 1);
+        int[] den = new int[3], done = new int[3];
+        int alive = 0, live = 0;
+        int[] why = new int[CH_WHY.length];
+        int ncFol = 0, ncPat = 0;
+        for (Guard g : CH_GUARDS) {
+            UUID id = g.getUUID();
+            Integer t = CH_DONE.get(id);
+            Integer d = CH_DIED.get(id);
+            int fam = Boolean.TRUE.equals(CH_RANGED.get(id)) ? 1 : 2;
+            if (t == null && d != null) continue;
+            den[0]++;
+            den[fam]++;
+            if (t != null) {
+                done[0]++;
+                done[fam]++;
+            }
+            if (!g.isAlive()) continue;
+            alive++;
+            long unit = InstructionRunner.simUnitStart(id);
+            if (unit == chStart) live++;
+            if (t != null) continue;
+            if (g.isFollowing()) ncFol++;
+            if (g.isPatrolling()) ncPat++;
+            why[chWhy(g, unit)]++;
+        }
+        String[] suf = {"", "R", "I"};
+        for (int i = 0; i < 3; i++) EXTRA.put(p + "Done10" + suf[i], den[i] == 0 ? -1 : Math.round(1000.0D * done[i] / den[i]) / 10.0D);
+        EXTRA.put(p + "Live", alive == 0 ? -1 : Math.round(1000.0D * live / alive) / 1000.0D);
+        for (int i = 0; i < CH_WHY.length; i++) if (why[i] > 0) EXTRA.put(p + "Why:" + CH_WHY[i], (double) why[i]);
+        EXTRA.put(p + "NcFol", (double) ncFol);
+        EXTRA.put(p + "NcPat", (double) ncPat);
+    }
+
+    /** The first cause that applies (F486 order): a reading only. */
+    private static int chWhy(Guard g, long unit) {
+        UUID id = g.getUUID();
+        if (unit < 0) return 0; // noUnit: no running unit started with this guard
+        if (unit != chStart) return 1; // instrDead: its newest unit is not order k
+        Vec3 dest = chDest(id);
+        if (dest == null) return 2; // noDest
+        // modeWrong: every order here posts (GV patrolling); RETIRARSE leads to the refuge, so only "following" is wrong
+        if (g.isFollowing() || (chRefuge == null && !g.isPatrolling())) return 3;
+        double near = Math.hypot(g.getX() - dest.x, g.getZ() - dest.z);
+        boolean navIdle = g.getNavigation().isDone();
+        if (near > 2.0D && navIdle) return 4; // noPath
+        boolean ranged = Boolean.TRUE.equals(CH_RANGED.get(id));
+        if (chNeedsFree && !ranged && CH_MOVED.containsKey(id) && g.getTarget() != null && g.getTarget().isAlive()) return 5; // keptTarget
+        if (!navIdle) return 6; // slow
+        return 7;
+    }
+
+    /** At the next order or the end: T50 / T90 of order k (over its own window), and Done10 if +10 s never came. */
+    private static void chWrite() {
+        if (chK < 0) return;
+        if (!chMarked) chMark();
+        String p = "ord" + (chK + 1);
+        EXTRA.put(p + "T50", chQuantile(0.5D));
+        EXTRA.put(p + "T90", chQuantile(0.9D));
+        chK = -1;
+    }
+
+    private static double chQuantile(double q) {
+        List<Integer> times = new java.util.ArrayList<>();
+        int den = 0;
+        for (Guard g : CH_GUARDS) {
+            Integer t = CH_DONE.get(g.getUUID());
+            if (t != null) times.add(t);
+            if (t != null || !CH_DIED.containsKey(g.getUUID())) den++;
+        }
+        if (den == 0) return -1;
+        java.util.Collections.sort(times);
+        int k = (int) Math.ceil(q * den);
+        return times.size() >= k && k > 0 ? times.get(k - 1) / 20.0D : -1;
+    }
+
+    private static void chainFinish() {
+        chWrite();
+        if (!CH_NAME.isEmpty()) EXTRA.put("ordChainGiven", (double) chNext);
+        if (chBad) EXTRA.put("ordChainBad", 1.0D);
+        chainBegin("");
     }
 
     // ==== F178 (2026-11-25, sim only, telemetry): how far and how together blue advances after the order ====
@@ -2232,6 +2476,7 @@ public final class SimExtras {
             EXTRA.put("contactSeconds", (double) contactSamples);
         }
         unitFinish();
+        chainFinish(); // F486
         r.extra.putAll(EXTRA);
         scenario = null;
         instruction = "";

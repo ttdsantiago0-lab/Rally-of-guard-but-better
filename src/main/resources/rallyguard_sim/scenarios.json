@@ -9866,6 +9866,16 @@
    ],
    "seeds": 30,
    "minutes": 2
+  },
+  "t500-cadena": {
+   "scenarios": [
+    "t500-calma-16",
+    "t500-calma-64",
+    "t500-pelea-16",
+    "t500-pelea-64"
+   ],
+   "seeds": 20,
+   "minutes": 2
   }
  },
  "checks": [
@@ -154807,6 +154817,124 @@
    },
    "minutes": 3,
    "note": "F489: copia de t169-gvg-espejo-8, redSpec = {'role': 'melee'}, role = mix:archer@m=8, tags = ['rider:ring']"
+  },
+  {
+   "id": "t500-calma-16",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "refuge:24",
+    "ordChain:AVANZAR@10,MANTENER_LINEA@25,RETIRARSE@40,AVANZAR@55,MANTENER_LINEA@70",
+    "family:cadena",
+    "fullTime"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mix:shield=8,archer=8",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "note": "F486: cadena de 5 órdenes (AVANZAR@10,MANTENER_LINEA@25,RETIRARSE@40,AVANZAR@55,MANTENER_LINEA@70), calma, 16 azules"
+  },
+  {
+   "id": "t500-calma-64",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "refuge:24",
+    "ordChain:AVANZAR@10,MANTENER_LINEA@25,RETIRARSE@40,AVANZAR@55,MANTENER_LINEA@70",
+    "family:cadena",
+    "fullTime"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "mix:shield=32,archer=32",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "note": "F486: cadena de 5 órdenes (AVANZAR@10,MANTENER_LINEA@25,RETIRARSE@40,AVANZAR@55,MANTENER_LINEA@70), calma, 64 azules"
+  },
+  {
+   "id": "t500-pelea-16",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "refuge:24",
+    "ordChain:AVANZAR@10,MANTENER_LINEA@25,RETIRARSE@40,AVANZAR@55,MANTENER_LINEA@70",
+    "family:cadena",
+    "waves:50",
+    "wavePause:0",
+    "waveKinds:zombie"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mix:shield=8,archer=8",
+    "rank": 1
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 16,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "note": "F486: cadena de 5 órdenes (AVANZAR@10,MANTENER_LINEA@25,RETIRARSE@40,AVANZAR@55,MANTENER_LINEA@70), pelea, 16 azules"
+  },
+  {
+   "id": "t500-pelea-64",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "refuge:24",
+    "ordChain:AVANZAR@10,MANTENER_LINEA@25,RETIRARSE@40,AVANZAR@55,MANTENER_LINEA@70",
+    "family:cadena",
+    "waves:50",
+    "wavePause:0",
+    "waveKinds:zombie"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "mix:shield=32,archer=32",
+    "rank": 1
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 48,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "note": "F486: cadena de 5 órdenes (AVANZAR@10,MANTENER_LINEA@25,RETIRARSE@40,AVANZAR@55,MANTENER_LINEA@70), pelea, 64 azules"
   }
  ]
 }

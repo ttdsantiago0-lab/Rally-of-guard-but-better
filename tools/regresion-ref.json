@@ -289,11 +289,16 @@
   }
  },
  "t17-escolta-esqueletos-escudo-defender": {
-  "batch": "20261108-191727-t17-escolta-esqueletos",
+  "batch": "20261215-085811-t196-escolta-esq",
+  "batches": [
+   "20261215-085811-t196-escolta-esq",
+   "20261215-085955-t196-escolta-esq",
+   "20261215-090127-t196-escolta-esq"
+  ],
   "vip": {
-   "mean": 0.3,
-   "se": 0.0851,
-   "n": 30
+   "mean": 0.2111,
+   "se": 0.0433,
+   "n": 90
   }
  },
  "t20-amenaza-blaze-escudo-base-r6": {

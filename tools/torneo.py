@@ -8749,6 +8749,40 @@ def gen_anillo503(seeds=30):
         assert sum(t.startswith('rider:') for t in a['tags']) == 1, sid
     save(d); print(','.join(presets))
 
+CADENA486 = 'AVANZAR@10,MANTENER_LINEA@25,RETIRARSE@40,AVANZAR@55,MANTENER_LINEA@70'
+
+def gen_cadena486(seeds=20):
+    """F486 (O7): cadena de 5 órdenes al mismo bando azul (ordChain, Java solo-sim de medida). Mixto mitad escudos mitad
+    arcos, hierro, rango 1, off:morale (como el laboratorio de órdenes t353 / F235), refuge:24, nostuck. calma = sin
+    rojo (fullTime, como t258-place-nada); pelea = olas de zombis sin pausa (waves:50, wavePause:0: siempre hay rojos).
+    Filas t500-calma-16 / -64, t500-pelea-16 / -64. Preset t500-cadena, 2 min, n = 20, sin mods, seed 62700 pareada."""
+    d = load()
+    base_tags = ['off:morale', 'nostuck', 'refuge:24', f'ordChain:{CADENA486}', 'family:cadena']
+    new, presets = [], {}
+    for kind in ('calma', 'pelea'):
+        for n in (16, 64):
+            sid = f't500-{kind}-{n}'
+            blue = {'kind': 'guard', 'count': n, 'role': f'mix:shield={n // 2},archer={n // 2}', 'rank': 1}
+            if kind == 'calma':
+                red, tags, dist = {'kind': 'guard', 'count': 0}, base_tags + ['fullTime'], 20
+            else:
+                w = 16 if n == 16 else 48
+                red = {'kind': 'zombie', 'count': w, 'role': 'native', 'rank': 0, 'formation': 'LINE',
+                       'fireMode': 'NORMAL', 'mounted': False}
+                tags, dist = base_tags + ['waves:50', 'wavePause:0', 'waveKinds:zombie'], 30
+            new.append({'id': sid, 'terrain': 'flat', 'distance': dist, 'position': 'front', 'minutes': 2,
+                        'tags': tags, 'blue': blue, 'red': red,
+                        'note': f'F486: cadena de 5 órdenes ({CADENA486}), {kind}, {n} azules'})
+            presets.setdefault('t500-cadena', {'scenarios': [], 'seeds': seeds, 'minutes': 2})['scenarios'].append(sid)
+    replace_round(d, 't500-', new, presets)
+    save(d); print(','.join(presets))
+
+def gen_ref488(seeds=30):
+    """F488 (O7): NO SE GENERA. La prueba de David (15 diamante coordinados contra 20 netherita individuales) pide
+    material por bando y el rojo siempre necesita netherita; tier:<mat> de SimRunner.applyTier solo vale para el
+    azul (side == 0) y no hay etiqueta del rojo. Por la ficha no se inventa aquí: falta redTier:<mat>."""
+    raise SystemExit('F488: falta una etiqueta de material del rojo (redTier); ninguna fila se puede lanzar')
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -8839,7 +8873,8 @@ if __name__ == '__main__':
                    ('gen-replica491', gen_replica491), ('gen-vado492', gen_vado492),
                    ('gen-vado494', gen_vado494), ('gen-piezas495', gen_piezas495),
                    ('gen-volea496', gen_volea496), ('gen-cabpiezas497', gen_cabpiezas497),
-                   ('gen-vado498', gen_vado498), ('gen-volea499', gen_volea499), ('gen-anillo503', gen_anillo503)):
+                   ('gen-vado498', gen_vado498), ('gen-volea499', gen_volea499), ('gen-anillo503', gen_anillo503),
+                   ('gen-cadena486', gen_cadena486), ('gen-ref488', gen_ref488)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':

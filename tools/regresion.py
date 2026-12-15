@@ -11,9 +11,10 @@
                                          nombra cada fila (F146; no toca las demás)
   python3 tools/regresion.py check [RE] [PREFIJO]  (PREFIJO: lee copias '<PREFIJO><id>', p. ej. t76-spread-)
   compara el lote reg-* más nuevo (o el que case RE) con la referencia
+  python3 tools/regresion.py selftest    F490: una caída real (21 % n=90 -> 0/30) sale roja; 0/8 no
 
 En la CI: preset "regresion" = los cuatro reg-* en paralelo. Una fila cae si empeora más que el ruido
-(2,5 errores estándar combinados) y más que el margen de la métrica (10 puntos; 1 ola; 25 % más daño recibido).
+(2,5 errores estándar combinados; en proporciones vip/win, EE de proporciones con la tasa combinada, F490) y más que el margen de la métrica (10 puntos; 1 ola; 25 % más daño recibido).
 F346: en las filas de olas, una corrida atascada (marca 'stuck' de la corrida; si no la trae, empate con todos los azules
 vivos y <= 1 rojo) no entra en 'waves' (ni en la referencia, que se rehace desde su lote sin atascos): se cuenta aparte
 como 'stuck' (a/n), margen absoluto 0,30 sobre la proporción del lote de referencia, y es roja solo si sube más que el
@@ -188,7 +189,7 @@ def cmd_ref_metric(metric):
             if metric not in metrics or sid not in ref:
                 continue
             b = ref[sid]['batch']
-            rs = [r for r in rows(b) if r['scenario'] == sid]
+            rs = [r for bb in ref[sid].get('batches', [b]) for r in rows(bb) if r['scenario'] == sid]  # F490
             old, ref[sid][metric] = ref[sid].get(metric), stats(rs, metric)
             print(f'{sid} ({b}): {old} -> {ref[sid][metric]}')
     with open(REF, 'w', encoding='utf-8', newline='\n') as f:
@@ -217,6 +218,35 @@ def _stuck_frac(rs):
     return sum(_stuck(r) for r in rs) / len(rs) if rs else 0.0
 
 
+PROPORTIONS = ('vip', 'win')  # F490: métricas 0/1 (win vale 0 / 0,5 / 1: p combinada como cota conservadora)
+
+
+def _noise(m, a, b):
+    """F490: 2,5 EE combinados. En proporciones, EE de proporciones con la tasa combinada de los dos lotes: un lote
+    0/8 ya no da EE 0 (antes la fila salía roja por azar con tasas reales del 20-25 %)."""
+    if m in PROPORTIONS:
+        p = (a['mean'] * a['n'] + b['mean'] * b['n']) / (a['n'] + b['n'])
+        return 2.5 * math.sqrt(max(0.0, p * (1 - p)) * (1 / a['n'] + 1 / b['n']))
+    return 2.5 * math.hypot(a['se'], b['se'])
+
+
+def _red(m, a, b):
+    _, higher, tol = METRICS[m]
+    delta = b['mean'] - a['mean']
+    worse = -delta if higher else delta
+    return worse > max(_noise(m, a, b), tol * a['mean'] if m == 'taken' else tol)
+
+
+def cmd_selftest():
+    """F490 (b): referencia 21 % n = 90 contra un lote 0/30 debe salir roja; contra 0/8, verde."""
+    ref = {'mean': 0.2111, 'se': 0.0432, 'n': 90}
+    r30 = _red('vip', ref, {'mean': 0.0, 'se': 0.0, 'n': 30})
+    r8 = _red('vip', ref, {'mean': 0.0, 'se': 0.0, 'n': 8})
+    print(f'0/30 contra 21 % n=90: {"roja" if r30 else "verde"} (debe ser roja); '
+          f'0/8: {"roja" if r8 else "verde"} (debe ser verde)')
+    return 0 if r30 and not r8 else 1
+
+
 def cmd_check(pattern=r'-reg-', prefix=''):
     ref = json.load(open(REF, encoding='utf-8'))
     found = collect(pattern, prefix)
@@ -238,7 +268,7 @@ def cmd_check(pattern=r'-reg-', prefix=''):
                 if not a or not b:
                     continue
                 _, higher, tol = METRICS[m]
-                noise = 2.5 * math.hypot(a['se'], b['se'])
+                noise = _noise(m, a, b)
                 delta = b['mean'] - a['mean']
                 margin = tol * a['mean'] if m == 'taken' else tol
                 worse = -delta if higher else delta
@@ -279,6 +309,8 @@ if __name__ == '__main__':
         cmd_ref_missing(arg)
     elif cmd == 'ref-metrica':
         cmd_ref_metric(arg)
+    elif cmd == 'selftest':
+        sys.exit(cmd_selftest())
     elif cmd == 'check':
         sys.exit(1 if cmd_check(arg or r'-reg-', sys.argv[3] if len(sys.argv) > 3 else '') else 0)
     else:

@@ -717,6 +717,13 @@ public final class InstructionRunner {
         return false;
     }
 
+    /** F486 (sim telemetry only, read only): start tick of the newest running unit that started with this guard, -1 if none. */
+    public static long simUnitStart(UUID guardId) {
+        long best = -1;
+        for (Unit u : UNITS.values()) if (u.simIds.contains(guardId)) best = Math.max(best, u.group.start);
+        return best;
+    }
+
     /** F16e: true only for a RETREAT_FIGHTING unit of a sim unitInstr run (never in the game). */
     private static boolean rfOn(Unit u) {
         return u.simRef != null && u.behavior != null && u.behavior.mode() == InstructionInterpreter.Mode.RETREAT_FIGHTING
