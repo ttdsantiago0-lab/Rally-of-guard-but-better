@@ -73,13 +73,12 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F483]] |  | descartada | 2026-12-11 | Escolta roja: 2.º lote `main` contra rama (unión n = 64 por brazo) |
 | [[F504]] | O9 | lanzada | 2026-12-15 | O9: clave de config `arrowTtl`, APAGADA por defecto, y prueba de equivalencia |
 | [[F505]] | O9 | lanzada | 2026-12-15 | Escala: `arrows:ttl:100` frente a 20 a 450 por bando |
-| [[F508]] | O2 | lanzada | 2026-12-15 | El paquete aprobado en su contexto: ¿cada regla sigue actuando y pagando con las otras tres encendidas? |
+| [[F509]] | O2 | pendiente | 2026-12-15 | El paquete de #5 fuera de su contexto: ¿daña la aldea del juego, Ignis o la caballería? |
 
-## Cerradas recientes (20 de 473; todas en las notas de objetivo)
+## Cerradas recientes (20 de 474; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F486]] | O7 | SE PARA EN 2 |
 | [[F487]] | O10 | NO |
 | [[F488]] | O7 | PIERDEN, FALTA NÚMERO |
 | [[F489]] | O4 | falló el lote |
@@ -99,6 +98,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F503]] | O2 | HECHO |
 | [[F506]] | O7 | HECHO |
 | [[F507]] | O2 | VERDE |
+| [[F508]] | O2 | (en [[Turnos 2026-12-15]]) Veredictos nuevos. |
 
 ## Objetivos
 
