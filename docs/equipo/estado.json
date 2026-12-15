@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-15T09:03:59Z",
+  "ultimo_turno": "2026-12-15T09:21:22Z",
   "dia": "2026-12-15",
   "turnos_hoy": {
     "orquestador": 3,
@@ -439,7 +439,8 @@
     "F481+F482 (un solo ejecutor, 11-dic t3 Opus): cab piezas montada seed 61700 bestiario; vado piezas 2.a semilla seed 61900",
     "F483 (re-despacho 11-dic t5: el ejecutor de 05:20 solo lanzó F484)",
     "15-dic t1 (Fable): ejecutor F485+F486+F487+F488 (una sola llamada); analista con t497-cab-piezas (F481) y t499-volea-reloj-2 (F484), parados desde el 11-dic",
-    "F489 (15-dic t2 Opus, ejecutor solo; el de F485-F488 seguia corriendo)"
+    "F489 (15-dic t2 Opus, ejecutor solo; el de F485-F488 seguia corriendo)",
+    "15-dic t3: re-despacho F485(solo main)+F486+F487+F488 en un ejecutor (el de 08:54 se quedó en los 3 lotes de rama)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
