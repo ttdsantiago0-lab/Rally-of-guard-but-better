@@ -8897,6 +8897,31 @@ def gen_espejo508(seeds=30):
         assert [t for t in sc['tags'] if t.startswith(('tier:', 'redTier:'))] == ['tier:netherite', 'redTier:netherite'], sid
     save(d); print(','.join(presets))
 
+def gen_aldea509(seeds=30):
+    """F496 (O10): tabla de aldea, el lote que falta. Copias exactas de t70-pax16 (terreno village, mismas etiquetas,
+    distancia, minutos, rango 1) cambiando solo blue.role (melee / shield / mix:shield=4,archer=4) y red.count
+    (8, 10, 20, 28). 12 filas t509-<rol>-pax<n>, preset t509-aldea-tabla, n = 30, mods=bestiario como t70-aldea,
+    seed 63900 pareada. Sin Java."""
+    d = load()
+    roles = (('melee', 'melee'), ('shield', 'shield'), ('mix', 'mix:shield=4,archer=4'))
+    filas = tuple((f't509-{nm}-pax{n}', 't70-pax16', {'role': role, 'red': n})
+                  for nm, role in roles for n in (8, 10, 20, 28))
+    presets = _copies(d, filas, 't509-', 'F496', lambda sid: 't509-aldea-tabla', seeds)
+    by = {sc['id']: sc for sc in d['scenarios']}
+    base = by['t70-pax16']
+    # control del generador: respecto a la base solo cambian blue.role y red.count
+    def sin_(sc):
+        x = json.loads(json.dumps({k: v for k, v in sc.items() if k not in ('id', 'note')}))
+        x['blue'].pop('role'); x['red'].pop('count')
+        return x
+    for sid, _, ch in filas:
+        sc = by[sid]
+        assert sin_(sc) == sin_(base), sid
+        assert sc['blue']['role'] == ch['role'] and sc['red']['count'] == ch['red'], sid
+        assert sc['terrain'] == 'village' and 'redHand:scguns:pax' in sc['tags'] and sc['blue']['rank'] == 1, sid
+    assert len(presets['t509-aldea-tabla']['scenarios']) == 12
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -8990,7 +9015,8 @@ if __name__ == '__main__':
                    ('gen-vado498', gen_vado498), ('gen-volea499', gen_volea499), ('gen-anillo503', gen_anillo503),
                    ('gen-cadena486', gen_cadena486), ('gen-ref488', gen_ref488),
                    ('gen-ttl504', gen_ttl504), ('gen-cabpiezas506', gen_cabpiezas506),
-                   ('gen-espejo507', gen_espejo507), ('gen-espejo508', gen_espejo508)):
+                   ('gen-espejo507', gen_espejo507), ('gen-espejo508', gen_espejo508),
+                   ('gen-aldea509', gen_aldea509)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
