@@ -73,7 +73,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F483]] |  | descartada | 2026-12-11 | Escolta roja: 2.º lote `main` contra rama (unión n = 64 por brazo) |
 | [[F504]] | O9 | lanzada | 2026-12-15 | O9: clave de config `arrowTtl`, APAGADA por defecto, y prueba de equivalencia |
 | [[F505]] | O9 | lanzada | 2026-12-15 | Escala: `arrows:ttl:100` frente a 20 a 450 por bando |
-| [[F509]] | O2 | pendiente | 2026-12-15 | El paquete de #5 fuera de su contexto: ¿daña la aldea del juego, Ignis o la caballería? |
+| [[F509]] | O2 | lanzada | 2026-12-15 | El paquete de #5 fuera de su contexto: ¿daña la aldea del juego, Ignis o la caballería? |
 
 ## Cerradas recientes (20 de 474; todas en las notas de objetivo)
 
