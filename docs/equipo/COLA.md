@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (47)
+## Vivas (46)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -73,14 +73,12 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F477]] | O7 | lanzada | 2026-12-10 | Terreno 6: ¿qué pieza del grupo acorta el río? |
 | [[F483]] |  | descartada | 2026-12-11 | Escolta roja: 2.º lote `main` contra rama (unión n = 64 por brazo) |
 | [[F492]] | O9 | lanzada | 2026-12-15 | Escala: ¿el valor que va al juego (`arrows:ttl:100`) cumple a 400 igual que el 20? |
-| [[F495]] | O7 | lanzada | 2026-12-15 | Guardias contra guardias: ¿R5 pierde en espejo con otra semilla, y también contra R5? |
 | [[F496]] | O10 | pendiente | 2026-12-15 | Tabla de aldea: el lote que le falta (más tamaños, espadas aparte) |
 
-## Cerradas recientes (20 de 460; todas en las notas de objetivo)
+## Cerradas recientes (20 de 461; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F471]] | O4 | (en [[Turnos 2026-12-10]]) (`regla_escolta` sigue: nada a defecto). Veredictos nuevos desde el turno 7: [[F471]] NEUTRO (caballería, +0,53 vivos |
 | [[F472]] | O7 | SOLO TERRENO |
 | [[F473]] | O4 | EL GRUPO PAGA MONTADO |
 | [[F474]] | O7 | EL GRUPO ACORTA EN EL RÍO |
@@ -100,6 +98,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F491]] | O7 | APRUEBA |
 | [[F493]] | O4 | ENTRE MEDIAS |
 | [[F494]] | O7 | NO |
+| [[F495]] | O7 | CONFIRMA |
 
 ## Objetivos
 
