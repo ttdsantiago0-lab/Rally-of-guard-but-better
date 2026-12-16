@@ -9000,6 +9000,54 @@ def gen_espejo508(seeds=30):
         assert [t for t in sc['tags'] if t.startswith(('tier:', 'redTier:'))] == ['tier:netherite', 'redTier:netherite'], sid
     save(d); print(','.join(presets))
 
+def gen_fresh510(seeds=30):
+    """F510 (O7): ¿la 2.ª orden muere porque la versión de la directiva suelta vuelve a 1? Copias exactas de las 4 filas
+    de t500-cadena (F486) en dos brazos: def (control) y fresh (+ ord:fresh, Java solo sim). Preset t510-cadena-fresh,
+    8 filas, n = 30, minutes 2, sin mods, seed 67100 pareada."""
+    d = load()
+    filas = tuple((f't510-{k}-{n}-{arm}', f't500-{k}-{n}', {'tags': ['ord:fresh']} if arm == 'fresh' else {})
+                  for k in ('calma', 'pelea') for n in (16, 64) for arm in ('def', 'fresh'))
+    presets = _copies(d, filas, 't510-', 'F510', lambda sid: 't510-cadena-fresh', seeds)
+    by = {sc['id']: sc for sc in d['scenarios']}
+    def sin_(sc, tag=None):
+        x = json.loads(json.dumps({k: v for k, v in sc.items() if k not in ('id', 'note')}))
+        if tag:
+            x['tags'].remove(tag)
+        return x
+    for sid, base, ch in filas:  # control: entre brazos solo cambia la etiqueta
+        assert sin_(by[sid], 'ord:fresh' if ch else None) == sin_(by[base]), sid
+        assert ('ord:fresh' in by[sid]['tags']) == bool(ch), sid
+    save(d); print(','.join(presets))
+
+def gen_prio511(seeds=30):
+    """F511 (O7): ¿el rango 5 pierde contra guardias porque todo guardia enemigo cuenta como prioridad (Guard implementa
+    RangedAttackMob)? Copias de t508-coord (azul R0) y t508-coord-r5 (azul R5): t511-r0, t511-r5, t511-r5-real
+    (+ prio:real), t511-r5-sinprio (+ off:rankPriority). 15 contra 15 netherita, off:group:red, rojo rango 0.
+    Preset t511-r5-prio, 4 filas, n = 30, minutes 3, sin mods, seed 67300 pareada."""
+    d = load()
+    filas = (('t511-r0', 't508-coord', 0, None), ('t511-r5', 't508-coord-r5', 5, None),
+             ('t511-r5-real', 't508-coord-r5', 5, 'prio:real'),
+             ('t511-r5-sinprio', 't508-coord-r5', 5, 'off:rankPriority'))
+    presets = _copies(d, tuple((sid, base, {'tags': [t]} if t else {}) for sid, base, _, t in filas), 't511-', 'F511',
+                      lambda sid: 't511-r5-prio', seeds)
+    by = {sc['id']: sc for sc in d['scenarios']}
+    for p in presets.values():
+        p['minutes'] = 3
+    def sin_(sc, tag=None):
+        x = json.loads(json.dumps({k: v for k, v in sc.items() if k not in ('id', 'note')}))
+        x['blue'].pop('rank')
+        if tag:
+            x['tags'].remove(tag)
+        return x
+    ref = sin_(by['t511-r0'])
+    for sid, _, rank, tag in filas:  # control: entre filas solo cambian blue.rank y la etiqueta
+        sc = by[sid]
+        assert sin_(sc, tag) == ref, sid
+        assert sc['blue']['rank'] == rank and sc['red']['rank'] == 0 and 'off:group:red' in sc['tags'], sid
+        assert sc['blue']['count'] == sc['red']['count'] == 15 and sc['minutes'] == 3, sid
+        assert [t for t in sc['tags'] if t.startswith(('tier:', 'redTier:'))] == ['tier:netherite', 'redTier:netherite'], sid
+    save(d); print(','.join(presets))
+
 def gen_aldea509(seeds=30):
     """F496 (O10): tabla de aldea, el lote que falta. Copias exactas de t70-pax16 (terreno village, mismas etiquetas,
     distancia, minutos, rango 1) cambiando solo blue.role (melee / shield / mix:shield=4,archer=4) y red.count
@@ -9119,7 +9167,8 @@ if __name__ == '__main__':
                    ('gen-cadena486', gen_cadena486), ('gen-ref488', gen_ref488),
                    ('gen-ttl504', gen_ttl504), ('gen-ttl508', gen_ttl508), ('gen-ttl509', gen_ttl509), ('gen-ttl505', gen_ttl505), ('gen-regpaq507', gen_regpaq507), ('gen-paqctx508', gen_paqctx508), ('gen-paqfuera509', gen_paqfuera509), ('gen-cabpiezas506', gen_cabpiezas506),
                    ('gen-espejo507', gen_espejo507), ('gen-espejo508', gen_espejo508),
-                   ('gen-aldea509', gen_aldea509)):
+                   ('gen-aldea509', gen_aldea509), ('gen-fresh510', gen_fresh510),
+                   ('gen-prio511', gen_prio511)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':

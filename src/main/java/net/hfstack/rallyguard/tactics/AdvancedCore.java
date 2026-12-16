@@ -65,7 +65,8 @@ final class AdvancedCore {
         // 4b. threat memory (E3B V2): what nearly killed it weighs more - step back, never trade blows with it
         if (DecisionLadder.dreadStepBack(s)) return Decision.of(Rung.REPOSITION_AWAY, DecisionReason.THREAT_MEMORY);
         // 5. target priority
-        if (s.priorityThreat() && !s.targetIsPriority() && (s.ranged() || !s.priorityAir()) && s.retargetReady()) {
+        if (!net.hfstack.rallyguard.combat.FieldManual.simNoRankPriority // F511 sim switch
+                && s.priorityThreat() && !s.targetIsPriority() && (s.ranged() || !s.priorityAir()) && s.retargetReady()) {
             return Decision.of(Rung.SWITCH_PRIORITY, s.priorityAir() ? DecisionReason.TARGET_PRIORITY_AIR : DecisionReason.TARGET_PRIORITY);
         }
         if (!net.hfstack.rallyguard.combat.FieldManual.simNoRankFocus // F106 sim switch

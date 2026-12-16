@@ -99,6 +99,9 @@ public final class SimExtras {
         net.hfstack.rallyguard.combat.FieldManual.simNoRankBand = s.tags().contains("off:rankBand"); // F94
         net.hfstack.rallyguard.combat.FieldManual.simNoOutnumbered = s.tags().contains("off:outnumbered"); // F94
         net.hfstack.rallyguard.combat.FieldManual.simNoRankFocus = s.tags().contains("off:rankFocus"); // F106
+        net.hfstack.rallyguard.combat.FieldManual.simNoRankPriority = s.tags().contains("off:rankPriority"); // F511
+        net.hfstack.rallyguard.tactics.Tactics.simPrioReal = s.tags().contains("prio:real"); // F511
+        net.hfstack.rallyguard.force.UnitOrders.simFreshAdhoc = s.tags().contains("ord:fresh"); // F510
         net.hfstack.rallyguard.combat.FieldManual.simNoScoot = s.tags().contains("off:scoot"); // F106
         net.hfstack.rallyguard.combat.FieldManual.simNoLowRetreat = s.tags().contains("off:lowRetreat"); // F159
         { // F172: noRule:<id> (repeatable) drops that force rule for this run

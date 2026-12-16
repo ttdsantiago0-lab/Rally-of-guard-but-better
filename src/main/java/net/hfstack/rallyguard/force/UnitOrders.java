@@ -308,9 +308,26 @@ public final class UnitOrders {
         return set == null ? 0 : set.size();
     }
 
+    /**
+     * F510 (sim only, tag {@code ord:fresh}, false = the game's behaviour): unbinding an ad-hoc unit also forgets which
+     * version of that key each of its guards applied, and the cached member list of the key. The next ad-hoc unit
+     * often gets the SAME key (same first guard) and restarts at version 1, which the old APPLIED entry would discard.
+     */
+    public static boolean simFreshAdhoc = false;
+
     public static void unbindAdhoc(String key) {
         java.util.Set<UUID> set = ADHOC_MEMBERS.remove(key);
-        if (set != null) for (UUID id : set) ADHOC.remove(id, key);
+        if (set != null) for (UUID id : set) {
+            ADHOC.remove(id, key);
+            if (simFreshAdhoc) {
+                Applied a = APPLIED.get(id);
+                if (a != null && a.key().equals(key)) {
+                    APPLIED.remove(id);
+                    net.hfstack.rallyguard.debug.sim.SimExtras.count("act:adhocFresh");
+                }
+            }
+        }
+        if (simFreshAdhoc) MEMBERS.remove(key);
         ORDERS.remove(key);
         DIRECTIVE.remove(key);
     }

@@ -632,7 +632,7 @@ public final class Tactics {
                     && (mob.getTarget().getUUID().equals(owner) || net.hfstack.rallyguard.contract.GuardOwnership.isOwnedBy(mob.getTarget(), owner));
             if (hunting || e.distanceToSqr(guard) <= 144.0D) p.threats++;
             if (flies(e)) p.flyers++;
-            else if (e instanceof RangedAttackMob) p.ranged++;
+            else if (simPrioReal ? rangedNow(e) : e instanceof RangedAttackMob) p.ranged++;
             if (e.getMaxHealth() >= 60.0F || net.hfstack.rallyguard.veterancy.Threat.of(e) >= 5.0D) p.bosses++;
             cx += e.getX();
             cy += e.getY();
@@ -694,7 +694,19 @@ public final class Tactics {
 
     /** Flyer, ranged, explosive or "boss" (≥ 60 max health) - playbook rung 6. */
     static boolean isPriority(LivingEntity e) {
-        return flies(e) || e instanceof RangedAttackMob || e instanceof Creeper || e.getMaxHealth() >= 60.0F;
+        return flies(e) || (simPrioReal ? rangedNow(e) : e instanceof RangedAttackMob) || e instanceof Creeper
+                || e.getMaxHealth() >= 60.0F;
+    }
+
+    /**
+     * F511 (sim only, tag {@code prio:real}, false = the game's behaviour): Guard Villagers' {@code Guard} always
+     * implements {@link RangedAttackMob}, sword or bow, so every enemy guard counted as a ranged priority. With the flag a
+     * guard counts as ranged only while it holds a usable ranged weapon; anything that is not a Guard is unchanged.
+     */
+    public static boolean simPrioReal = false;
+
+    static boolean rangedNow(LivingEntity e) {
+        return e instanceof Guard g ? Engagement.isRanged(g) : e instanceof RangedAttackMob;
     }
 
     // ==== Lifecycle ====

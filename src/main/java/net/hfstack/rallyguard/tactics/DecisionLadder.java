@@ -133,7 +133,8 @@ public final class DecisionLadder {
         boolean spotsPriority = rank >= 3 || (rank >= 2 && s.has(Trait.SCOUT))
                 || (rank >= 1 && s.has(Trait.MARKSMAN) && s.priorityAir());
         // E3B R1 (A2): priority and focus never undo each other, and a target changes at most every 3 s.
-        if (spotsPriority && s.priorityThreat() && !s.targetIsPriority() && s.retargetReady()) {
+        if (spotsPriority && !net.hfstack.rallyguard.combat.FieldManual.simNoRankPriority // F511 sim switch
+                && s.priorityThreat() && !s.targetIsPriority() && s.retargetReady()) {
             return Decision.of(Rung.SWITCH_PRIORITY, s.priorityAir() ? DecisionReason.TARGET_PRIORITY_AIR
                     : DecisionReason.TARGET_PRIORITY);
         }

@@ -10071,6 +10071,30 @@
    ],
    "seeds": 30,
    "minutes": 3
+  },
+  "t510-cadena-fresh": {
+   "scenarios": [
+    "t510-calma-16-def",
+    "t510-calma-16-fresh",
+    "t510-calma-64-def",
+    "t510-calma-64-fresh",
+    "t510-pelea-16-def",
+    "t510-pelea-16-fresh",
+    "t510-pelea-64-def",
+    "t510-pelea-64-fresh"
+   ],
+   "seeds": 30,
+   "minutes": 2
+  },
+  "t511-r5-prio": {
+   "scenarios": [
+    "t511-r0",
+    "t511-r5",
+    "t511-r5-real",
+    "t511-r5-sinprio"
+   ],
+   "seeds": 30,
+   "minutes": 3
   }
  },
  "checks": [
@@ -158034,6 +158058,360 @@
     "fireMode": "NORMAL",
     "mounted": false
    }
+  },
+  {
+   "id": "t510-calma-16-def",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "refuge:24",
+    "ordChain:AVANZAR@10,MANTENER_LINEA@25,RETIRARSE@40,AVANZAR@55,MANTENER_LINEA@70",
+    "family:cadena",
+    "fullTime"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mix:shield=8,archer=8",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "note": "F510: copia de t500-calma-16 (control)"
+  },
+  {
+   "id": "t510-calma-16-fresh",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "refuge:24",
+    "ordChain:AVANZAR@10,MANTENER_LINEA@25,RETIRARSE@40,AVANZAR@55,MANTENER_LINEA@70",
+    "family:cadena",
+    "fullTime",
+    "ord:fresh"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mix:shield=8,archer=8",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "note": "F510: copia de t500-calma-16, tags = ['ord:fresh']"
+  },
+  {
+   "id": "t510-calma-64-def",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "refuge:24",
+    "ordChain:AVANZAR@10,MANTENER_LINEA@25,RETIRARSE@40,AVANZAR@55,MANTENER_LINEA@70",
+    "family:cadena",
+    "fullTime"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "mix:shield=32,archer=32",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "note": "F510: copia de t500-calma-64 (control)"
+  },
+  {
+   "id": "t510-calma-64-fresh",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "refuge:24",
+    "ordChain:AVANZAR@10,MANTENER_LINEA@25,RETIRARSE@40,AVANZAR@55,MANTENER_LINEA@70",
+    "family:cadena",
+    "fullTime",
+    "ord:fresh"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "mix:shield=32,archer=32",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "note": "F510: copia de t500-calma-64, tags = ['ord:fresh']"
+  },
+  {
+   "id": "t510-pelea-16-def",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "refuge:24",
+    "ordChain:AVANZAR@10,MANTENER_LINEA@25,RETIRARSE@40,AVANZAR@55,MANTENER_LINEA@70",
+    "family:cadena",
+    "waves:50",
+    "wavePause:0",
+    "waveKinds:zombie"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mix:shield=8,archer=8",
+    "rank": 1
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 16,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "note": "F510: copia de t500-pelea-16 (control)"
+  },
+  {
+   "id": "t510-pelea-16-fresh",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "refuge:24",
+    "ordChain:AVANZAR@10,MANTENER_LINEA@25,RETIRARSE@40,AVANZAR@55,MANTENER_LINEA@70",
+    "family:cadena",
+    "waves:50",
+    "wavePause:0",
+    "waveKinds:zombie",
+    "ord:fresh"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mix:shield=8,archer=8",
+    "rank": 1
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 16,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "note": "F510: copia de t500-pelea-16, tags = ['ord:fresh']"
+  },
+  {
+   "id": "t510-pelea-64-def",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "refuge:24",
+    "ordChain:AVANZAR@10,MANTENER_LINEA@25,RETIRARSE@40,AVANZAR@55,MANTENER_LINEA@70",
+    "family:cadena",
+    "waves:50",
+    "wavePause:0",
+    "waveKinds:zombie"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "mix:shield=32,archer=32",
+    "rank": 1
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 48,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "note": "F510: copia de t500-pelea-64 (control)"
+  },
+  {
+   "id": "t510-pelea-64-fresh",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "refuge:24",
+    "ordChain:AVANZAR@10,MANTENER_LINEA@25,RETIRARSE@40,AVANZAR@55,MANTENER_LINEA@70",
+    "family:cadena",
+    "waves:50",
+    "wavePause:0",
+    "waveKinds:zombie",
+    "ord:fresh"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "mix:shield=32,archer=32",
+    "rank": 1
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 48,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "note": "F510: copia de t500-pelea-64, tags = ['ord:fresh']"
+  },
+  {
+   "id": "t511-r0",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red",
+    "tier:netherite",
+    "redTier:netherite"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 15,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1",
+    "rank": 0
+   },
+   "red": {
+    "count": 15,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1",
+    "rank": 0
+   },
+   "minutes": 3,
+   "note": "F511: copia de t508-coord (control)"
+  },
+  {
+   "id": "t511-r5",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red",
+    "tier:netherite",
+    "redTier:netherite"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 15,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1",
+    "rank": 5
+   },
+   "red": {
+    "count": 15,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1",
+    "rank": 0
+   },
+   "minutes": 3,
+   "note": "F511: copia de t508-coord-r5 (control)"
+  },
+  {
+   "id": "t511-r5-real",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red",
+    "tier:netherite",
+    "redTier:netherite",
+    "prio:real"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 15,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1",
+    "rank": 5
+   },
+   "red": {
+    "count": 15,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1",
+    "rank": 0
+   },
+   "minutes": 3,
+   "note": "F511: copia de t508-coord-r5, tags = ['prio:real']"
+  },
+  {
+   "id": "t511-r5-sinprio",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red",
+    "tier:netherite",
+    "redTier:netherite",
+    "off:rankPriority"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 15,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1",
+    "rank": 5
+   },
+   "red": {
+    "count": 15,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1",
+    "rank": 0
+   },
+   "minutes": 3,
+   "note": "F511: copia de t508-coord-r5, tags = ['off:rankPriority']"
   }
  ]
 }
