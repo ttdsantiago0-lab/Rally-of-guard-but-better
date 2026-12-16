@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (46)
+## Vivas (45)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -72,14 +72,12 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F534]] | O3 | lanzada | 2026-12-16 | El paquete de #5 en O1 y O3: 2.º lote de F530 |
 | [[F539]] | O5 | lanzada | 2026-12-16 | Jefes: ¿"4 escudos bastan contra el Ancient Remnant" sigue con los valores por defecto de hoy? |
 | [[F540]] | O7 | lanzada | 2026-12-16 | Guardias contra guardias: la fila M = 36 de la equivalencia, con los defectos de hoy |
-| [[F541]] | O7 | lanzada | 2026-12-16 | Mazmorras: ¿la capa de grupo sigue pagando en v14 con los defectos de hoy? |
 | [[F542]] | O7 | lanzada | 2026-12-16 | Rally contra Guard Villagers a 8 (mixto y arcos) con los defectos de hoy |
 
-## Cerradas recientes (20 de 507; todas en las notas de objetivo)
+## Cerradas recientes (20 de 508; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F517]] | O7 | NO MIDE |
 | [[F519]] | O7 | (en [[Turnos 2026-12-16]]) Veredictos nuevos. |
 | [[F520]] | O7 | VERDE |
 | [[F521]] | O7 | SE ROMPE CON N |
@@ -99,6 +97,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F536]] | O6 | (en [[Turnos 2026-12-16]]) 1. F537 MEJORA NO BASTA (O10 → Fable); F536 NO DAÑA con dos semillas. |
 | [[F537]] | O10 | (en [[Turnos 2026-12-16]]) 1. F537 MEJORA NO BASTA (O10 → Fable); F536 NO DAÑA con dos semillas. |
 | [[F538]] | O2 | (en [[Turnos 2026-12-16]]) NO DAÑA |
+| [[F541]] | O7 | SE MANTIENE |
 
 ## Objetivos
 

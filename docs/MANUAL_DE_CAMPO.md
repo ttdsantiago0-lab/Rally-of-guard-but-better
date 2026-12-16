@@ -2242,3 +2242,9 @@ Rango 5, seed 72700, unida a F527 (n = 60, dos semillas). **Confirmado: con "her
 inferioridad deja de costar en la caballería (+1,10 vivos de 8, 4,6 EE) y en la aldea (+0,65 vivos, 2,8 EE; victoria
 estricta 68 → 92 %).** Que "herido" gane incluso a apagar la regla en la aldea no se repitió (1,3 EE): fue de una
 semilla. No está en el juego (decide David).
+
+## Ronda F541: la capa de grupo en mazmorra, 4.ª semilla con las reglas de hoy (2026-12-16; `tools/torneo-data/F541/`; solo sim)
+
+- Con `quickRetarget`, `meleeSync` y lo demás ya en juego, la cifra no se movió: contra 14 vindicadores en la cabaña
+  subterránea la coordinación de grupo devuelve 1,2 escudos más de 4 y unos 18 puntos más de vida (cuatro semillas,
+  n = 120). **Confirmado.** Contra 16 sigue en techo: casi no vuelve ningún escudo en ningún brazo.
