@@ -10130,6 +10130,27 @@
    ],
    "seeds": 30,
    "minutes": 2
+  },
+  "t516-mob-prio-duro": {
+   "scenarios": [
+    "t516-skel48-base",
+    "t516-skel48-sinprio",
+    "t516-skel72-base",
+    "t516-skel72-sinprio",
+    "t516-creeper44-base",
+    "t516-creeper44-sinprio"
+   ],
+   "seeds": 30,
+   "minutes": 3
+  },
+  "t517-termopilas24": {
+   "scenarios": [
+    "t517-puente-mantiene",
+    "t517-llano-mantiene",
+    "t517-puente-avanza"
+   ],
+   "seeds": 30,
+   "minutes": 4
   }
  },
  "checks": [
@@ -158949,6 +158970,299 @@
     "mounted": false
    },
    "note": "F515: copia de t500-pelea-16, tags = ['ord:squad', 'ord:fresh']"
+  },
+  {
+   "id": "t516-skel48-base",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:skeleton",
+    "comp:linea",
+    "resp:base"
+   ],
+   "note": "F516: 48 skeleton contra linea (4 escudos + 4 arcos) rango 5, base",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 5
+   },
+   "red": {
+    "kind": "skeleton",
+    "count": 48,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t516-skel48-sinprio",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:skeleton",
+    "comp:linea",
+    "resp:base",
+    "off:rankPriority"
+   ],
+   "note": "F516: 48 skeleton contra linea (4 escudos + 4 arcos) rango 5, sinprio",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 5
+   },
+   "red": {
+    "kind": "skeleton",
+    "count": 48,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t516-skel72-base",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:skeleton",
+    "comp:linea",
+    "resp:base"
+   ],
+   "note": "F516: 72 skeleton contra linea (4 escudos + 4 arcos) rango 5, base",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 5
+   },
+   "red": {
+    "kind": "skeleton",
+    "count": 72,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t516-skel72-sinprio",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:skeleton",
+    "comp:linea",
+    "resp:base",
+    "off:rankPriority"
+   ],
+   "note": "F516: 72 skeleton contra linea (4 escudos + 4 arcos) rango 5, sinprio",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 5
+   },
+   "red": {
+    "kind": "skeleton",
+    "count": 72,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t516-creeper44-base",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:creeper",
+    "comp:linea",
+    "resp:base",
+    "gv:creepers"
+   ],
+   "note": "F516: 44 creeper contra linea (4 escudos + 4 arcos) rango 5, base",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 5
+   },
+   "red": {
+    "kind": "creeper",
+    "count": 44,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t516-creeper44-sinprio",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:creeper",
+    "comp:linea",
+    "resp:base",
+    "gv:creepers",
+    "off:rankPriority"
+   ],
+   "note": "F516: 44 creeper contra linea (4 escudos + 4 arcos) rango 5, sinprio",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 5
+   },
+   "red": {
+    "kind": "creeper",
+    "count": 44,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t517-puente-mantiene",
+   "terrain": "lava",
+   "distance": 24,
+   "position": "front",
+   "minutes": 4,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "nostuck",
+    "instruction:MANTENER_LINEA",
+    "instructionAt:0",
+    "family:terreno"
+   ],
+   "note": "F517: copia de t146-altura-vind-flat-hold, role = mix:shield=4,archer=4, red = 32, distance = 24, minutes = 4, dropTags = ('instruction:', 'instructionAt:', 'family:'), terrain = lava, tags = ['instruction:MANTENER_LINEA', 'instructionAt:0', 'family:terreno']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 32,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t517-llano-mantiene",
+   "terrain": "flat",
+   "distance": 24,
+   "position": "front",
+   "minutes": 4,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "nostuck",
+    "instruction:MANTENER_LINEA",
+    "instructionAt:0",
+    "family:terreno"
+   ],
+   "note": "F517: copia de t146-altura-vind-flat-hold, role = mix:shield=4,archer=4, red = 32, distance = 24, minutes = 4, dropTags = ('instruction:', 'instructionAt:', 'family:'), terrain = flat, tags = ['instruction:MANTENER_LINEA', 'instructionAt:0', 'family:terreno']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 32,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t517-puente-avanza",
+   "terrain": "lava",
+   "distance": 24,
+   "position": "front",
+   "minutes": 4,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "nostuck",
+    "instruction:AVANZAR",
+    "instructionAt:0",
+    "family:terreno"
+   ],
+   "note": "F517: copia de t146-altura-vind-flat-hold, role = mix:shield=4,archer=4, red = 32, distance = 24, minutes = 4, dropTags = ('instruction:', 'instructionAt:', 'family:'), terrain = lava, tags = ['instruction:AVANZAR', 'instructionAt:0', 'family:terreno']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 32,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
   }
  ]
 }

@@ -2425,6 +2425,10 @@ public final class SimExtras {
                 EXTRA.put(e.getKey(), (double) e.getValue());
             }
         }
+        // F517: red deaths by cause ("deathRed:<by>:<cause>", counted on side 1)
+        for (Map.Entry<String, Long> e : net.hfstack.rallyguard.debug.SimProbe.countedWithPrefix("death:", 1).entrySet()) {
+            EXTRA.put("deathRed:" + e.getKey().substring(6), (double) e.getValue());
+        }
         // F491: red's equipment tier proof (kit:redTier:<tier>, counted on side 1)
         for (Map.Entry<String, Long> e : net.hfstack.rallyguard.debug.SimProbe.countedWithPrefix("kit:redTier:", 1).entrySet()) {
             EXTRA.put(e.getKey(), (double) e.getValue());

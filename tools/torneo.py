@@ -9147,6 +9147,49 @@ def gen_aldea509(seeds=30):
     assert len(presets['t509-aldea-tabla']['scenarios']) == 12
     save(d); print(','.join(presets))
 
+def gen_mobprio516(seeds=30):
+    """F516 (O7): F513 más dura. Copia de gen_mobprio513 (scenario(sid, amenaza, 'linea', 'base', n), 8 guardias,
+    4 escudos + 4 arcos, blue.rank = 5, minutes 3) sin blaze y con más rojos: skeleton 48, skeleton 72, creeper 44
+    (+gv:creepers). Brazos base / sinprio (off:rankPriority). Preset t516-mob-prio-duro, 6 filas, n = 30, sin mods,
+    seed 68700 pareada. Sin Java. 72 cabe en el tope por bando (100)."""
+    d = load()
+    new, ids = [], []
+    for threat, short, n in (('skeleton', 'skel48', 48), ('skeleton', 'skel72', 72), ('creeper', 'creeper44', 44)):
+        pair = []
+        for arm in ('base', 'sinprio'):
+            sid = f't516-{short}-{arm}'
+            sc = scenario(sid, threat, 'linea', 'base', n)
+            sc['blue']['rank'] = 5
+            sc['minutes'] = 3
+            if threat == 'creeper':
+                sc['tags'].append('gv:creepers')
+            if arm == 'sinprio':
+                sc['tags'].append('off:rankPriority')
+            sc['note'] = f'F516: {n} {threat} contra linea (4 escudos + 4 arcos) rango 5, {arm}'
+            new.append(sc); ids.append(sid); pair.append(sc)
+        a = json.loads(json.dumps({k: v for k, v in pair[0].items() if k not in ('id', 'note')}))
+        b = json.loads(json.dumps({k: v for k, v in pair[1].items() if k not in ('id', 'note')}))
+        b['tags'].remove('off:rankPriority')
+        assert a == b and 'off:rankPriority' not in a['tags'], short
+        assert a['red']['count'] == n and a['blue']['rank'] == 5, short
+    presets = {'t516-mob-prio-duro': {'scenarios': ids, 'seeds': seeds, 'minutes': 3}}
+    replace_round(d, 't516-', new, presets)
+    save(d); print(','.join(presets))
+
+def gen_puente517(seeds=30):
+    """F517 (O7): Termópilas 3. Copia exacta de gen_puente478 con distance 24 (azul en cz + 12, borde de la lava a 10
+    bloques) en las tres filas: t517-puente-mantiene, t517-llano-mantiene, t517-puente-avanza. Preset
+    t517-termopilas24, 4 min, n = 30, sin mods, seed 68900 pareada. Java solo sim: deathRed:* en SimExtras."""
+    d = load()
+    base = 't146-altura-vind-flat-hold'
+    drop = ('instruction:', 'instructionAt:', 'family:')
+    ch = {'role': 'mix:shield=4,archer=4', 'red': 32, 'distance': 24, 'minutes': 4, 'dropTags': drop}
+    rows = tuple((f't517-{k}', base, dict(ch, terrain=t, tags=[f'instruction:{i}', 'instructionAt:0', 'family:terreno']))
+                 for k, t, i in (('puente-mantiene', 'lava', 'MANTENER_LINEA'), ('llano-mantiene', 'flat', 'MANTENER_LINEA'),
+                                 ('puente-avanza', 'lava', 'AVANZAR')))
+    presets = _copies(d, rows, 't517-', 'F517', lambda sid: 't517-termopilas24', seeds)
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -9243,7 +9286,8 @@ if __name__ == '__main__':
                    ('gen-espejo507', gen_espejo507), ('gen-espejo508', gen_espejo508),
                    ('gen-aldea509', gen_aldea509), ('gen-fresh510', gen_fresh510),
                    ('gen-prio511', gen_prio511), ('gen-prio512', gen_prio512),
-                   ('gen-mobprio513', gen_mobprio513), ('gen-squad515', gen_squad515)):
+                   ('gen-mobprio513', gen_mobprio513), ('gen-squad515', gen_squad515),
+                   ('gen-mobprio516', gen_mobprio516), ('gen-puente517', gen_puente517)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
