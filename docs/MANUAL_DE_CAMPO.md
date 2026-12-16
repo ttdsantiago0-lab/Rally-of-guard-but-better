@@ -2208,3 +2208,11 @@ veterano desbordado **y con menos de la mitad de vida** (`outnum:hurt`), gana co
   juego (`arrows:game`, flechas clavadas fuera a los 5 s) cumple **42 de 42** (p99 41,3, peor 49,5), igual que con
   `arrows:ttl:100`. **Confirmado (solo sim, n = 42 pareadas): el tope sube a 475 por bando**; 500 sigue sin cumplir
   (F501). En el juego el bucle existe apagado hasta que David lo encienda.
+
+## Ronda F527: veteranos de rango 5 en la aldea y en la caballería (2026-12-16; `tools/torneo-data/t527/`; solo sim)
+
+Rango 5, n = 30 pareadas, seed 71500. La retirada por inferioridad actúa en las dos bases (21 y 13 por corrida).
+En la caballería les cuesta: apagarla da +0,97 vivos de 8 (2,7 EE) y 11 s menos; con "herido" (`outnum:hurt`) se
+recupera igual. En la aldea apagarla no cambia nada medible, pero "herido" gana más (victoria estricta 70 → 97 %,
++0,77 vivos, 2,6 EE; una semilla). **Confirmado: "herido" no pierde frente a apagar en ninguna base.** No está en el
+juego (decide David).
