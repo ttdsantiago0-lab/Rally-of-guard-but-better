@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (43)
+## Vivas (44)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -71,6 +71,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F518]] | O9 | lanzada | 2026-12-16 | Escala: ¿cumple 475 por bando con el bucle de flechas del juego? |
 | [[F533]] | O7 | lanzada | 2026-12-16 | El paquete de #5 en guardias contra guardias: ¿daña? |
 | [[F534]] | O3 | lanzada | 2026-12-16 | El paquete de #5 en O1 y O3: 2.º lote de F530 |
+| [[F535]] | O7 | pendiente | 2026-12-16 | Regresión con el paquete completo de #5 + `outnum:hurt` |
 
 ## Cerradas recientes (20 de 502; todas en las notas de objetivo)
 
@@ -95,7 +96,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F529]] | O9 | (en [[Turnos 2026-12-16]]) NO DAÑA |
 | [[F530]] | O3 | NO DAÑA |
 | [[F531]] | O7 | VERDE |
-| [[F532]] | O7 | (en [[Turnos 2026-12-16]]) 2. Sin despacho: 3 lotes en vuelo (F529, F530, F532), mínimo cumplido. |
+| [[F532]] | O7 | (en [[Turnos 2026-12-16]]) CONFIRMA |
 
 ## Objetivos
 
