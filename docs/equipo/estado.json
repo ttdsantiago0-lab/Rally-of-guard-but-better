@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-16T06:55:00Z",
+  "ultimo_turno": "2026-12-16T07:10:00Z",
   "dia": "2026-12-16",
   "turnos_hoy": {
     "orquestador": 10,
@@ -467,7 +467,8 @@
     "F518 (16-dic t7, Opus, un solo ejecutor, run 49732125746): 475 por bando def/ttl100/game, seed 69300",
     "2026-12-16 turno 8: analista F514+F517 (re: avisos cancelados) y ejecutor F519 (seed 69500)",
     "F520 (16-dic t9, Opus, run 49735823353; el 49735698476 se canceló porque arrancó antes del push de la ficha): regresion con ord:fresh + paquete de #5, seed 69700; ord:fresh (F510+F514) pedido en #5 (comentario 7761594903)",
-    "F521 (16-dic t10, Opus, un solo ejecutor): ord:fresh a 128/256 guardias, seed 69900; en cola tras el ejecutor de F520"
+    "F521 (16-dic t10, Opus, un solo ejecutor): ord:fresh a 128/256 guardias, seed 69900; en cola tras el ejecutor de F520",
+    "F522 (16-dic t11, Opus, un solo ejecutor): suite de regresion con azul rango 5, con y sin off:rankPriority, seed 70100; solo generador"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
