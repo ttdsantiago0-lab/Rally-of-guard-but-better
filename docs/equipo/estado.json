@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-16T10:20:00Z",
+  "ultimo_turno": "2026-12-16T10:30:00Z",
   "dia": "2026-12-16",
   "turnos_hoy": {
     "orquestador": 27,
@@ -914,6 +914,7 @@
     "F542": "despachada 16-dic t26: t392-equivale-gv8b seed 74900, sin codigo"
   },
   "pendiente_fable": [
+    "PENDIENTE 16-dic t28 (Opus): F541 SE MANTIENE (v16 en techo -> Fable). Analista 49772968086 sigue con F529, F534, F538 cab, F540, F542; sin ejecutor nuevo hasta sus veredictos. Aviso a #5 cuando cierren F534+F538 cab",
     "PENDIENTE 16-dic t27 (Opus): todos los lotes terminados (F529, F534, F538 cab, F540, F541, F542); un analista los cubre (run 49772968086). Sin ejecutor nuevo hasta esos veredictos. Aviso a #5 cuando cierren F534+F538. Para Fable sin cambio: r5h ~ r5o, MANTENER_LINEA 128/256 y coste ord:fresh, Termopilas, blazes, F484, encogimiento O10, empates stuck b8 vs Remnant (F539)",
     "PENDIENTE 16-dic t25 (Opus): F537 MEJORA NO BASTA (O10: encogimiento a Fable). Despachadas F539 (jefes, Remnant deriva) y F540 (GvG M=36). En vuelo F529, F538 cab; analistas F534, F538 aldea. Aviso a #5 cuando cierren F534+F538. Para Fable sin cambio: r5h ~ r5o, MANTENER_LINEA 128/256 y coste ord:fresh, Termopilas, blazes, F484, O9 > 475, encogimiento O10",
     "PENDIENTE 16-dic t23 (Opus): F533 NO DAÑA GvG (el paquete casi no actua alli; sin 2.o lote). F536 = 2.o lote Ignis (jefes). En vuelo F529, F534, F535 (analista), F536. Para Fable sin cambio: r5h ~ r5o (paso 4: quitar o redisenar), MANTENER_LINEA a 128/256 y coste p99 de ord:fresh (F528 CARO), Termopilas, salto contra blazes, F496, F484, O9 > 475",
