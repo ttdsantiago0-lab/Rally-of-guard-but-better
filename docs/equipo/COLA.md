@@ -95,7 +95,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F541]] | O7 | SE MANTIENE |
 | [[F542]] | O7 | SE MANTIENE ≥ 1,5× |
 | [[F543]] | O7 | CIFRA SIN SESGO |
-| [[F544]] | O7 | (en [[Turnos 2026-12-16]]) CIFRA SIN SESGO |
+| [[F544]] | O7 | NEUTRO |
 
 ## Objetivos
 
