@@ -71,7 +71,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F515]] | O7 | lanzada | 2026-12-16 | Cadena de órdenes con escuadra: ¿falla también la 2.ª orden si los azules tienen escuadra? |
 | [[F517]] | O7 | lanzada | 2026-12-16 | Termópilas 3: más lejos de la lava y muertes rojas |
 | [[F518]] | O9 | lanzada | 2026-12-16 | Escala: ¿cumple 475 por bando con el bucle de flechas del juego? |
-| [[F519]] | O7 | pendiente | 2026-12-16 | Salto por prioridad contra mobs con 4 guardias y esqueletos wither |
+| [[F519]] | O7 | lanzada | 2026-12-16 | Salto por prioridad contra mobs con 4 guardias y esqueletos wither |
 
 ## Cerradas recientes (20 de 486; todas en las notas de objetivo)
 
