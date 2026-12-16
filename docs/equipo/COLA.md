@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (45)
+## Vivas (44)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -72,13 +72,11 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F475]] | O9 | lanzada | 2026-12-10 | Escala: réplica de 600 con las dos palancas (`lod:ai:2:0` + `arrows:ttl:20`) y ancla 500 |
 | [[F483]] |  | descartada | 2026-12-11 | Escolta roja: 2.º lote `main` contra rama (unión n = 64 por brazo) |
 | [[F510]] | O7 | lanzada | 2026-12-16 | Cadena de órdenes: ¿la 2.ª orden muere porque la versión de la directiva vuelve a 1? |
-| [[F511]] | O7 | lanzada | 2026-12-16 | Rango 5 contra guardias: ¿pierde porque todo guardia enemigo cuenta como "amenaza prioritaria"? |
 
-## Cerradas recientes (20 de 477; todas en las notas de objetivo)
+## Cerradas recientes (20 de 478; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F490]] | O2 | APRUEBA |
 | [[F491]] | O7 | APRUEBA |
 | [[F492]] | O9 | (en [[Turnos 2026-12-15]]) 1. F492 NO MIDE a 400, pero el 100 cuesta +1,5 ms de p99 frente al 20. |
 | [[F493]] | O4 | ENTRE MEDIAS |
@@ -98,6 +96,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F507]] | O2 | VERDE |
 | [[F508]] | O2 | (en [[Turnos 2026-12-15]]) Veredictos nuevos. |
 | [[F509]] | O2 | Veredicto F509 completo: NO DAÑA |
+| [[F511]] | O7 | PARCIAL — la causa es el cambio por prioridad, no "todo guardia cuenta" |
 
 ## Objetivos
 
