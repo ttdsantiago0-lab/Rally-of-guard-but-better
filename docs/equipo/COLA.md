@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (44)
+## Vivas (43)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -70,14 +70,12 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F515]] | O7 | lanzada | 2026-12-16 | Cadena de órdenes con escuadra: ¿falla también la 2.ª orden si los azules tienen escuadra? |
 | [[F518]] | O9 | lanzada | 2026-12-16 | Escala: ¿cumple 475 por bando con el bucle de flechas del juego? |
 | [[F539]] | O5 | lanzada | 2026-12-16 | Jefes: ¿"4 escudos bastan contra el Ancient Remnant" sigue con los valores por defecto de hoy? |
-| [[F546]] | O7 | pendiente | 2026-12-16 | MANTENER_LINEA a 128 / 256: ¿se rompe por el ancla de la sim, por el reparto de huecos o por el camino? |
 | [[F547]] | O10 | pendiente | 2026-12-16 | Tabla de aldea: prudencia por tamaños, no por corridas |
 
-## Cerradas recientes (20 de 514; todas en las notas de objetivo)
+## Cerradas recientes (20 de 515; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F525]] | O7 | (en [[Turnos 2026-12-16]]) Veredictos nuevos. |
 | [[F526]] | O7 | (en [[Turnos 2026-12-16]]) CONFIRMA |
 | [[F527]] | O2 | (en [[Turnos 2026-12-16]]) 49752138015), analista de [[F531]] (regresión, build verde). Veredicto nuevo: [[F527]] (aldea NO CUESTA, caballería |
 | [[F528]] | O7 | CARO |
@@ -97,6 +95,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F543]] | O7 | CIFRA SIN SESGO |
 | [[F544]] | O7 | NEUTRO |
 | [[F545]] | O7 | CONFIRMA |
+| [[F546]] | O7 | Veredicto: **ERA EL ANCLA (orden 2 y todo 128) · ES EL CAMINO (orden 5 a 256, arcos) · REPARTO NO · PLAN BARATO |
 
 ## Objetivos
 

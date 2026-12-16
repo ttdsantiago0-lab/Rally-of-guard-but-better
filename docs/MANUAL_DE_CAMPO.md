@@ -2266,3 +2266,14 @@ semilla. No está en el juego (decide David).
 - Confirma la ronda 394 con más corridas y otra semilla. Ninguna familia llega a 2× a esta escala.
 - Ronda 545 (F545, seed 75500): la misma cifra con una segunda semilla en todas las filas. Uniendo las dos (60 por
   fila): arcos empatan a ≈ 14,5 GV (≈ 1,8×), mixto a 12 (≈ 1,5×), y el mixto a 14 vuelve a perder casi siempre.
+
+## Ronda 546 (F546): MANTENER_LINEA a 128 / 256 — ancla, reparto de huecos y plan (2026-12-16; `tools/torneo-data/t546-huecos/`; solo sim)
+
+- Confirmado (n = 30 pareadas, seed 75700): la caída de MANTENER_LINEA con N que midió F521 era sobre todo **medida de
+  la sim**: anclar la línea en un guardia cualquiera en vez del centro del grupo (como hace el juego) la desplazaba
+  medio ancho. Con el centro: 97,8 / 96,3 % a 128 y 95,1 % (orden 2) a 256; desaparecen las corridas bimodales.
+- Queda un fallo real: la **2.ª MANTENER tras AVANZAR a 256**, solo arqueros (42 %), con el hueco a ~7 bloques y
+  `noPath` alto. Es del camino al puesto, no del reparto.
+- Repartir los huecos por posición lateral dentro de la fila **no** ayuda (−8 pp sin ancla centrada, 0 con ella).
+- Calcular el plan una vez por directiva no cambia ningún hueco y baja Rally (ticks > 5 ms −46 %, media −33 %).
+- Obedecer a 256 en calma cuesta ≈ +15 ms de p99 del servidor (el camino de quien ahora sí se mueve).
