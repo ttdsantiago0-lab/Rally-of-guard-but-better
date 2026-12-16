@@ -70,7 +70,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F515]] | O7 | lanzada | 2026-12-16 | Cadena de órdenes con escuadra: ¿falla también la 2.ª orden si los azules tienen escuadra? |
 | [[F518]] | O9 | lanzada | 2026-12-16 | Escala: ¿cumple 475 por bando con el bucle de flechas del juego? |
 | [[F521]] | O7 | lanzada | 2026-12-16 | Instrucciones a escala: ¿aguanta `ord:fresh` la cadena de 5 órdenes con 128 y 256 guardias? |
-| [[F522]] | O7 | pendiente | 2026-12-16 | Veteranos sin salto por prioridad en toda la suite de regresión |
+| [[F522]] | O7 | lanzada | 2026-12-16 | Veteranos sin salto por prioridad en toda la suite de regresión |
 
 ## Cerradas recientes (20 de 490; todas en las notas de objetivo)
 
