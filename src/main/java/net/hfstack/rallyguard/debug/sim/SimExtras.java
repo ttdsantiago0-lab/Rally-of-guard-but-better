@@ -98,6 +98,8 @@ public final class SimExtras {
         net.hfstack.rallyguard.combat.FieldManual.simNoDodge = s.tags().contains("off:dodge");
         net.hfstack.rallyguard.combat.FieldManual.simNoRankBand = s.tags().contains("off:rankBand"); // F94
         net.hfstack.rallyguard.combat.FieldManual.simNoOutnumbered = s.tags().contains("off:outnumbered"); // F94
+        net.hfstack.rallyguard.combat.FieldManual.simOutnumHurt = s.tags().contains("outnum:hurt"); // F525
+        net.hfstack.rallyguard.combat.FieldManual.simOutnumAlone = s.tags().contains("outnum:alone"); // F525
         net.hfstack.rallyguard.combat.FieldManual.simNoRankFocus = s.tags().contains("off:rankFocus"); // F106
         net.hfstack.rallyguard.combat.FieldManual.simNoRankPriority = s.tags().contains("off:rankPriority"); // F511
         net.hfstack.rallyguard.tactics.Tactics.simPrioReal = s.tags().contains("prio:real"); // F511

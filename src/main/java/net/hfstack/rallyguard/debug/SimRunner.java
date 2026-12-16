@@ -2177,6 +2177,8 @@ public final class SimRunner {
         net.hfstack.rallyguard.combat.FieldManual.simNoDodge = false;
         net.hfstack.rallyguard.combat.FieldManual.simNoRankBand = false; // F94
         net.hfstack.rallyguard.combat.FieldManual.simNoOutnumbered = false; // F94
+        net.hfstack.rallyguard.combat.FieldManual.simOutnumHurt = false; // F525
+        net.hfstack.rallyguard.combat.FieldManual.simOutnumAlone = false; // F525
         net.hfstack.rallyguard.combat.FieldManual.simNoRankFocus = false; // F106
         net.hfstack.rallyguard.combat.FieldManual.simNoRankPriority = false; // F511
         net.hfstack.rallyguard.tactics.Tactics.simPrioReal = false; // F511: never leaks into play

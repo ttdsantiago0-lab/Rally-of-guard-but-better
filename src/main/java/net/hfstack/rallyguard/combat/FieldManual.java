@@ -47,6 +47,9 @@ public final class FieldManual {
     /** F94 (sim only): off:rankBand drops the rank distance band (want * 1.6 / 1.4; maxRange stays), off:outnumbered
      *  drops AdvancedCore step 4 (threatsNear >= 3 * alliesNear -> RETREAT). False outside the simulation. */
     public static boolean simNoRankBand, simNoOutnumbered;
+    /** F525 (sim only): outnum:hurt makes AdvancedCore step 4 also require health < 0.5; outnum:alone makes it also
+     *  require alliesNear == 0. False outside the simulation (step 4 unchanged). */
+    public static boolean simOutnumHurt, simOutnumAlone;
     /** F106 (sim only): off:rankFocus drops the FOCUS_FIRE rung (DecisionLadder rank >= 3, AdvancedCore step 5);
      *  off:scoot drops SCOOT (DecisionLadder rank >= 4) and PAIR_BOUND / SCOOT (AdvancedCore step 9). */
     public static boolean simNoRankFocus, simNoScoot;

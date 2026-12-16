@@ -59,7 +59,9 @@ final class AdvancedCore {
         // and never under ALL_OUT.
         if (!net.hfstack.rallyguard.combat.FieldManual.simNoOutnumbered // F94 sim switch
                 && !s.reckless() && s.doctrine() != Doctrine.ALL_OUT && s.doctrine().retreatHealth > 0
-                && s.threatsNear() >= 3 * Math.max(1, s.alliesNear())) {
+                && s.threatsNear() >= 3 * Math.max(1, s.alliesNear())
+                && (!net.hfstack.rallyguard.combat.FieldManual.simOutnumHurt || s.health() < 0.5D) // F525 sim: hurt too
+                && (!net.hfstack.rallyguard.combat.FieldManual.simOutnumAlone || s.alliesNear() == 0)) { // F525 sim: alone too
             return Decision.of(Rung.RETREAT, DecisionReason.OUTNUMBERED);
         }
         // 4b. threat memory (E3B V2): what nearly killed it weighs more - step back, never trade blows with it
