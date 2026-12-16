@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-16T09:25:00Z",
+  "ultimo_turno": "2026-12-16T09:40:00Z",
   "dia": "2026-12-16",
   "turnos_hoy": {
     "orquestador": 22,
@@ -478,7 +478,8 @@
     "F531 (16-dic t18, Opus, un solo ejecutor, run 49753861535): clave TOML [veterancy] outnumberedNeedsHurt apagada + regresion",
     "F532",
     "F533+F534 (16-dic t21, Opus, un solo ejecutor): paquete de #5 en GvG (t169-gvg-gv-8/12) seed 73100; 2.o lote de F530 (O1/O3) seed 73300; en vuelo F529 y analista de F532",
-    "F535 (16-dic t22, Opus, ejecutor run 49762182505): regresion con el paquete de seis (+outnum:hurt), seed 73700; en vuelo F529, F533 (analista), F534"
+    "F535 (16-dic t22, Opus, ejecutor run 49762182505): regresion con el paquete de seis (+outnum:hurt), seed 73700; en vuelo F529, F533 (analista), F534",
+    "F536 (16-dic t23, Opus, un solo ejecutor): 2.o lote de F509 fila Ignis (t509-paq-ignis, bestiario) seed 73900; en vuelo F529, F534, F535 (analista)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -901,9 +902,11 @@
     "F530": "CERRADA: NO DANA en O1 y O3 (seed 72300); 2.o lote = F534",
     "F533": "despachada 16-dic t21: t533-paq-gvg, seed 73100, sin mods",
     "F534": "despachada 16-dic t21: t530-paq-casa + t530-paq-o1, seed 73300, bestiario",
-    "F535": "despachada 16-dic t22 (ejecutor run 49762182505): gen-regpaq535, seed 73700, sin mods"
+    "F535": "despachada 16-dic t22 (ejecutor run 49762182505): gen-regpaq535, seed 73700, sin mods",
+    "F536": "despachada 16-dic t23: t509-paq-ignis seed 73900, sin codigo"
   },
   "pendiente_fable": [
+    "PENDIENTE 16-dic t23 (Opus): F533 NO DAÑA GvG (el paquete casi no actua alli; sin 2.o lote). F536 = 2.o lote Ignis (jefes). En vuelo F529, F534, F535 (analista), F536. Para Fable sin cambio: r5h ~ r5o (paso 4: quitar o redisenar), MANTENER_LINEA a 128/256 y coste p99 de ord:fresh (F528 CARO), Termopilas, salto contra blazes, F496, F484, O9 > 475",
     "PENDIENTE 16-dic t20 (Opus): F531 VERDE (clave outnumberedNeedsHurt apagada, regresion 0/73) -> lista del paquete #5. Sin ficha nueva: 3 laboratorios con lote en vuelo (F529 escala, F530 paquete en O1/O3, F532 veterania aldea/caballeria). Para Fable sin cambio: r5h ~ r5o (paso 4: quitar o redisenar), MANTENER_LINEA a 128/256 y coste p99 de ord:fresh (F528 CARO), Termopilas, salto contra blazes, F496, F484, GvG, O9 > 475",
     "PENDIENTE 16-dic t19 (Opus): F527 NO CUESTA aldea / CUESTA Y ARREGLA caballeria -> F532 (2.o lote seed 72700, run 49755813139). En vuelo F529, F530 (lotes), F531 (analista). Para Fable sin cambio: r5h ~ r5o (paso 4: quitar o redisenar), MANTENER_LINEA a 128/256 y coste p99 de ord:fresh (F528 CARO), Termopilas, salto contra blazes, F496, F484, GvG, O9 > 475",
     "PENDIENTE 16-dic t18 (Opus): F526 CONFIRMA -> F531 (clave TOML apagada + regresion, run 49753861535). En vuelo F527, F529, F530 (lotes). Para Fable sin cambio: r5h ~ r5o (la regla OUTNUMBERED no aporta frente a apagarla: ¿quitar o redisenar el paso 4?), MANTENER_LINEA a 128/256 y coste p99 de ord:fresh (F528 CARO), Termopilas, salto contra blazes, F496, F484, GvG, O9 > 475",
