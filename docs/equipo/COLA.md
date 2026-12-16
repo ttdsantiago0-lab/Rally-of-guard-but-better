@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (44)
+## Vivas (43)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -70,14 +70,12 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F515]] | O7 | lanzada | 2026-12-16 | Cadena de órdenes con escuadra: ¿falla también la 2.ª orden si los azules tienen escuadra? |
 | [[F518]] | O9 | lanzada | 2026-12-16 | Escala: ¿cumple 475 por bando con el bucle de flechas del juego? |
 | [[F534]] | O3 | lanzada | 2026-12-16 | El paquete de #5 en O1 y O3: 2.º lote de F530 |
-| [[F536]] | O6 | lanzada | 2026-12-16 | El paquete de #5 contra Ignis: 2.º lote de F509 |
 | [[F538]] | O2 | lanzada | 2026-12-16 | El paquete de #5 en aldea y caballería: 2.º lote de F509 |
 
-## Cerradas recientes (20 de 505; todas en las notas de objetivo)
+## Cerradas recientes (20 de 506; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F514]] | O7 | CONFIRMA |
 | [[F516]] | O7 | (en [[Turnos 2026-12-16]]) Veredictos nuevos. |
 | [[F517]] | O7 | NO MIDE |
 | [[F519]] | O7 | (en [[Turnos 2026-12-16]]) Veredictos nuevos. |
@@ -96,6 +94,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F532]] | O7 | (en [[Turnos 2026-12-16]]) CONFIRMA |
 | [[F533]] | O7 | NO DAÑA |
 | [[F535]] | O7 | VERDE |
+| [[F536]] | O6 | (en [[Turnos 2026-12-16]]) NO DAÑA (dos semillas) |
 | [[F537]] | O10 | (en [[Turnos 2026-12-16]]) MEJORA, NO BASTA |
 
 ## Objetivos
