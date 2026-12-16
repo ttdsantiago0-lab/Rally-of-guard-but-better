@@ -92,7 +92,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F507]] | O2 | VERDE |
 | [[F508]] | O2 | (en [[Turnos 2026-12-15]]) Veredictos nuevos. |
 | [[F509]] | O2 | Veredicto F509 completo: NO DAÑA |
-| [[F510]] | O7 | (en [[Turnos 2026-12-16]]) pausa). En vuelo: build de [[F510]] (`t510-cadena-fresh`) y un turno de analista. Veredicto nuevo: [[F511]] PARCIAL |
+| [[F510]] | O7 | APRUEBA |
 | [[F511]] | O7 | PARCIAL — la causa es el cambio por prioridad, no "todo guardia cuenta" |
 
 ## Objetivos

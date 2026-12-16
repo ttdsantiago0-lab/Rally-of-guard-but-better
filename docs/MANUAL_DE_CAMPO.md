@@ -2109,3 +2109,17 @@ Mismo paquete que F508, en tres escenarios que no están en la suite; seed 66900
 
 - Borrar flechas (`arrows:game`) no quita daño al jefe ni a la caballería; en la aldea `standoff:stale` suelta los empates.
 - No está en el juego: espera a que David levante la regla de la escolta.
+
+## Ronda F510: la 2.ª orden a guardias sueltos se perdía por la versión de la directiva (2026-12-16; `tools/torneo-data/t510-cadena-fresh/`; solo sim)
+
+Cadena AVANZAR → MANTENER_LINEA → RETIRARSE → AVANZAR → MANTENER_LINEA a un grupo suelto; `ord:fresh` borra lo aplicado
+al desatar la unidad suelta. Seed 67100, n = 30 pareadas.
+
+| fila | órdenes 2–5 cumplidas a 10 s, defectos | con `ord:fresh` |
+|---|---|---|
+| calma 16 / 64 | 0–3 % | **93–100 %** |
+| pelea 16 / 64 | 0–41 % | 61–97 % (MANTENER_LINEA la más baja; `noPath` / `slow`) |
+
+- Confirmado el mecanismo: la orden nueva sale con versión 1 y el guardia la descarta porque ya aplicó una más alta con
+  la misma clave `adhoc#…`. Primera orden y vivos sin cambio.
+- No está en el juego: es arreglo que el jugador nota (decisión de David) y falta un 2.º lote con otra semilla.
