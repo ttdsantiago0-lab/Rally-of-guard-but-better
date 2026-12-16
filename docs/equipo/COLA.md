@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (43)
+## Vivas (45)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -71,6 +71,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F518]] | O9 | lanzada | 2026-12-16 | Escala: ¿cumple 475 por bando con el bucle de flechas del juego? |
 | [[F534]] | O3 | lanzada | 2026-12-16 | El paquete de #5 en O1 y O3: 2.º lote de F530 |
 | [[F536]] | O6 | lanzada | 2026-12-16 | El paquete de #5 contra Ignis: 2.º lote de F509 |
+| [[F537]] | O10 | pendiente | 2026-12-16 | Tabla de aldea con `cuerpo` partido en espada / escudo |
+| [[F538]] | O2 | pendiente | 2026-12-16 | El paquete de #5 en aldea y caballería: 2.º lote de F509 |
 
 ## Cerradas recientes (20 de 504; todas en las notas de objetivo)
 
@@ -90,7 +92,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F526]] | O7 | (en [[Turnos 2026-12-16]]) CONFIRMA |
 | [[F527]] | O2 | (en [[Turnos 2026-12-16]]) 49752138015), analista de [[F531]] (regresión, build verde). Veredicto nuevo: [[F527]] (aldea NO CUESTA, caballería |
 | [[F528]] | O7 | CARO |
-| [[F529]] | O9 | (en [[Turnos 2026-12-16]]) NO DAÑA |
+| [[F529]] | O9 | (en [[Turnos 2026-12-16]]) VERDE |
 | [[F530]] | O3 | NO DAÑA |
 | [[F531]] | O7 | VERDE |
 | [[F532]] | O7 | (en [[Turnos 2026-12-16]]) CONFIRMA |
