@@ -2124,6 +2124,18 @@ al desatar la unidad suelta. Seed 67100, n = 30 pareadas.
   la misma clave `adhoc#…`. Primera orden y vivos sin cambio.
 - No está en el juego: es arreglo que el jugador nota (decisión de David) y falta un 2.º lote con otra semilla.
 
+## Ronda F515: con escuadra la cadena de órdenes ya se cumple (2026-12-16; `tools/torneo-data/r515/`; solo sim)
+
+Misma cadena de F510 con los 16 azules en una escuadra con nombre (`ord:squad`). Seed 68300, n = 30 pareadas.
+
+| fila | órdenes 2–5 a 10 s, guardias sueltos | en escuadra |
+|---|---|---|
+| calma 16 | 0–4 % | **94–100 %** |
+| pelea 16 | 0–48 % | 56–91 % (`noPath` / `slow`, ya sin `noDest`) |
+
+- Confirmado: el fallo de la 2.ª orden es solo de la clave suelta `adhoc#…`; con escuadra la clave es la de la unidad y
+  la orden llega. El arreglo de F510 cubre el único caso que falla. `ord:fresh` con escuadra no cambia nada.
+
 ## Ronda F512: el salto de la escuadra a una sola amenaza prioritaria hunde al rango 5 contra guardias (2026-12-16; `tools/torneo-data/t512-prio-2/`, `t511/`; solo sim)
 
 Espejo 15 contra 15 netherita, rojo rango 0. Dos semillas (67300, 67700), n = 60 pareadas.
