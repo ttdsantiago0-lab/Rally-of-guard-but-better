@@ -9210,6 +9210,38 @@ def gen_puente517(seeds=30):
     presets = _copies(d, rows, 't517-', 'F517', lambda sid: 't517-termopilas24', seeds)
     save(d); print(','.join(presets))
 
+def gen_mobprio519(seeds=30):
+    """F519 (O7): otro eje tras F516 (sin discriminación). Copia de gen_mobprio516 (scenario(sid, amenaza, 'linea',
+    'base', n), blue.rank = 5, minutes 3, sin mods) con dos ejes: 4 guardias (mix:shield=2,archer=2) contra skeleton 48
+    y 72, y 8 guardias (como F516) contra wither_skeleton 16. Brazos base / sinprio (off:rankPriority). Preset
+    t519-mob-prio-eje, 6 filas, n = 30, seed 69500 pareada. Sin Java."""
+    d = load()
+    new, ids = [], []
+    for threat, short, n, blues in (('skeleton', 'skel48-4g', 48, 4), ('skeleton', 'skel72-4g', 72, 4),
+                                    ('wither_skeleton', 'wskel16-8g', 16, 8)):
+        pair = []
+        for arm in ('base', 'sinprio'):
+            sid = f't519-{short}-{arm}'
+            sc = scenario(sid, threat, 'linea', 'base', n)
+            sc['blue']['rank'] = 5
+            sc['minutes'] = 3
+            if blues == 4:
+                sc['blue']['count'] = 4
+                sc['blue']['role'] = 'mix:shield=2,archer=2'
+            if arm == 'sinprio':
+                sc['tags'].append('off:rankPriority')
+            sc['note'] = f'F519: {n} {threat} contra {blues} guardias ({sc["blue"]["role"]}) rango 5, {arm}'
+            new.append(sc); ids.append(sid); pair.append(sc)
+        a = json.loads(json.dumps({k: v for k, v in pair[0].items() if k not in ('id', 'note')}))
+        b = json.loads(json.dumps({k: v for k, v in pair[1].items() if k not in ('id', 'note')}))
+        b['tags'].remove('off:rankPriority')
+        assert a == b and 'off:rankPriority' not in a['tags'], short
+        assert a['red']['count'] == n and a['blue']['count'] == blues and a['blue']['rank'] == 5, short
+    assert len(ids) == 6
+    presets = {'t519-mob-prio-eje': {'scenarios': ids, 'seeds': seeds, 'minutes': 3}}
+    replace_round(d, 't519-', new, presets)
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -9307,7 +9339,8 @@ if __name__ == '__main__':
                    ('gen-aldea509', gen_aldea509), ('gen-fresh510', gen_fresh510),
                    ('gen-prio511', gen_prio511), ('gen-prio512', gen_prio512),
                    ('gen-mobprio513', gen_mobprio513), ('gen-squad515', gen_squad515),
-                   ('gen-mobprio516', gen_mobprio516), ('gen-puente517', gen_puente517)):
+                   ('gen-mobprio516', gen_mobprio516), ('gen-puente517', gen_puente517),
+                   ('gen-mobprio519', gen_mobprio519)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
