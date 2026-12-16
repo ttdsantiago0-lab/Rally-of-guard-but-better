@@ -2123,3 +2123,20 @@ al desatar la unidad suelta. Seed 67100, n = 30 pareadas.
 - Confirmado el mecanismo: la orden nueva sale con versión 1 y el guardia la descarta porque ya aplicó una más alta con
   la misma clave `adhoc#…`. Primera orden y vivos sin cambio.
 - No está en el juego: es arreglo que el jugador nota (decisión de David) y falta un 2.º lote con otra semilla.
+
+## Ronda F512: el salto de la escuadra a una sola amenaza prioritaria hunde al rango 5 contra guardias (2026-12-16; `tools/torneo-data/t512-prio-2/`, `t511/`; solo sim)
+
+Espejo 15 contra 15 netherita, rojo rango 0. Dos semillas (67300, 67700), n = 60 pareadas.
+
+| azul | victorias | Ē |
+|---|---|---|
+| rango 0 | 33/60 | +0,01 |
+| rango 5 (defecto) | 1/60 | −0,39 |
+| rango 5 con `off:rankPriority` | **60/60** | **+0,41** |
+
+- Confirmado: sin el salto, menos concentración sobre un blanco (`tgtTop` 0,56 → 0,36), menos daño en i-frames (34 → 15)
+  y menos fuego amigo (10,8 → 6,5).
+- En la prueba de David (15 diamante coordinados contra 20 netherita) quitarlo apenas cambia: Ē −0,68 → −0,63 (+2,0 EE),
+  siguen muriendo los 15.
+- No está en el juego: contra mobs ([[F513]]) el escenario estaba en el techo y no dice si el salto paga; y cambiar cómo
+  eligen blanco los veteranos lo decide David.

@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (43)
+## Vivas (41)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -67,17 +67,13 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F483]] |  | descartada | 2026-12-11 | Escolta roja: 2.º lote `main` contra rama (unión n = 64 por brazo) |
-| [[F512]] | O7 | lanzada | 2026-12-16 | Rango 5 sin salto por prioridad: 2.º lote + la prueba de D-0036 |
-| [[F513]] | O7 | lanzada | 2026-12-16 | ¿Quitar el salto por prioridad cuesta contra mobs? |
 | [[F514]] | O7 | lanzada | 2026-12-16 | Cadena de órdenes: 2.º lote de `ord:fresh` con otra semilla |
 | [[F515]] | O7 | lanzada | 2026-12-16 | Cadena de órdenes con escuadra: ¿falla también la 2.ª orden si los azules tienen escuadra? |
 
-## Cerradas recientes (20 de 483; todas en las notas de objetivo)
+## Cerradas recientes (20 de 485; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F492]] | O9 | (en [[Turnos 2026-12-15]]) 1. F492 NO MIDE a 400, pero el 100 cuesta +1,5 ms de p99 frente al 20. |
-| [[F493]] | O4 | ENTRE MEDIAS |
 | [[F494]] | O7 | NO |
 | [[F495]] | O7 | CONFIRMA |
 | [[F496]] | O10 | (en [[Turnos 2026-12-15]]) Veredictos nuevos. |
@@ -96,6 +92,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F509]] | O2 | Veredicto F509 completo: NO DAÑA |
 | [[F510]] | O7 | APRUEBA |
 | [[F511]] | O7 | PARCIAL — la causa es el cambio por prioridad, no "todo guardia cuenta" |
+| [[F512]] | O7 | CONFIRMA |
+| [[F513]] | O7 | SIN DISCRIMINACIÓN |
 
 ## Objetivos
 
