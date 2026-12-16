@@ -1,0 +1,320 @@
+{
+  "batch": "20261216-203234-t546-huecos-pelea128",
+  "preset": "t546-huecos-pelea128",
+  "tickrate": "sprint",
+  "runs": 151,
+  "scenarios": {
+    "t546-pelea-128-base": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.5,
+        "se": 0.0
+      },
+      "redWin": {
+        "mean": 0.5,
+        "se": 0.0
+      },
+      "blueSurvivors": {
+        "mean": 128.0,
+        "se": 0.0
+      },
+      "redSurvivors": {
+        "mean": 62.77,
+        "se": 6.59
+      },
+      "blueCasualties": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "seconds": {
+        "mean": 120.0,
+        "se": 0.0
+      },
+      "blueDamage": {
+        "mean": 15621.66,
+        "se": 288.27
+      },
+      "redDamage": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "blueAccuracy": {
+        "mean": 0.89,
+        "se": 0.0
+      },
+      "meanEnemyDist": {
+        "mean": 31.3,
+        "se": 0.28
+      },
+      "cohesion": {
+        "mean": 10.89,
+        "se": 0.08
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 1.0,
+        "se": 0.01
+      },
+      "perfPeakMs": {
+        "mean": 10.43,
+        "se": 0.25
+      },
+      "stuck": 0,
+      "timeouts": 30
+    },
+    "t546-pelea-128-centro": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.5,
+        "se": 0.0
+      },
+      "redWin": {
+        "mean": 0.5,
+        "se": 0.0
+      },
+      "blueSurvivors": {
+        "mean": 128.0,
+        "se": 0.0
+      },
+      "redSurvivors": {
+        "mean": 57.5,
+        "se": 6.34
+      },
+      "blueCasualties": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "seconds": {
+        "mean": 120.0,
+        "se": 0.0
+      },
+      "blueDamage": {
+        "mean": 18452.94,
+        "se": 320.62
+      },
+      "redDamage": {
+        "mean": 3.5,
+        "se": 1.02
+      },
+      "blueAccuracy": {
+        "mean": 0.89,
+        "se": 0.0
+      },
+      "meanEnemyDist": {
+        "mean": 28.17,
+        "se": 0.32
+      },
+      "cohesion": {
+        "mean": 9.96,
+        "se": 0.03
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.99,
+        "se": 0.01
+      },
+      "perfPeakMs": {
+        "mean": 10.14,
+        "se": 0.19
+      },
+      "stuck": 0,
+      "timeouts": 30
+    },
+    "t546-pelea-128-plan": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.5,
+        "se": 0.0
+      },
+      "redWin": {
+        "mean": 0.5,
+        "se": 0.0
+      },
+      "blueSurvivors": {
+        "mean": 128.0,
+        "se": 0.0
+      },
+      "redSurvivors": {
+        "mean": 71.3,
+        "se": 6.23
+      },
+      "blueCasualties": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "seconds": {
+        "mean": 120.0,
+        "se": 0.0
+      },
+      "blueDamage": {
+        "mean": 15531.9,
+        "se": 303.15
+      },
+      "redDamage": {
+        "mean": 0.28,
+        "se": 0.28
+      },
+      "blueAccuracy": {
+        "mean": 0.88,
+        "se": 0.0
+      },
+      "meanEnemyDist": {
+        "mean": 31.08,
+        "se": 0.3
+      },
+      "cohesion": {
+        "mean": 10.84,
+        "se": 0.08
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.92,
+        "se": 0.01
+      },
+      "perfPeakMs": {
+        "mean": 9.63,
+        "se": 0.34
+      },
+      "stuck": 0,
+      "timeouts": 30
+    },
+    "t546-pelea-128-near": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.5,
+        "se": 0.0
+      },
+      "redWin": {
+        "mean": 0.5,
+        "se": 0.0
+      },
+      "blueSurvivors": {
+        "mean": 128.0,
+        "se": 0.0
+      },
+      "redSurvivors": {
+        "mean": 70.13,
+        "se": 6.26
+      },
+      "blueCasualties": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "seconds": {
+        "mean": 120.0,
+        "se": 0.0
+      },
+      "blueDamage": {
+        "mean": 15024.19,
+        "se": 195.92
+      },
+      "redDamage": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "blueAccuracy": {
+        "mean": 0.88,
+        "se": 0.0
+      },
+      "meanEnemyDist": {
+        "mean": 31.99,
+        "se": 0.15
+      },
+      "cohesion": {
+        "mean": 11.33,
+        "se": 0.05
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.92,
+        "se": 0.01
+      },
+      "perfPeakMs": {
+        "mean": 9.41,
+        "se": 0.28
+      },
+      "stuck": 0,
+      "timeouts": 30
+    },
+    "t546-pelea-128-centro-near": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.5,
+        "se": 0.0
+      },
+      "redWin": {
+        "mean": 0.5,
+        "se": 0.0
+      },
+      "blueSurvivors": {
+        "mean": 128.0,
+        "se": 0.0
+      },
+      "redSurvivors": {
+        "mean": 70.37,
+        "se": 4.77
+      },
+      "blueCasualties": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "seconds": {
+        "mean": 120.0,
+        "se": 0.0
+      },
+      "blueDamage": {
+        "mean": 18361.95,
+        "se": 377.56
+      },
+      "redDamage": {
+        "mean": 6.07,
+        "se": 1.37
+      },
+      "blueAccuracy": {
+        "mean": 0.89,
+        "se": 0.0
+      },
+      "meanEnemyDist": {
+        "mean": 28.35,
+        "se": 0.31
+      },
+      "cohesion": {
+        "mean": 10.05,
+        "se": 0.03
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.9,
+        "se": 0.01
+      },
+      "perfPeakMs": {
+        "mean": 10.24,
+        "se": 0.25
+      },
+      "stuck": 0,
+      "timeouts": 30
+    }
+  },
+  "findings": [
+    "t546-pelea-128-base: 30/30 corridas llegaron al tope de tiempo",
+    "t546-pelea-128-centro: 30/30 corridas llegaron al tope de tiempo",
+    "t546-pelea-128-plan: 30/30 corridas llegaron al tope de tiempo",
+    "t546-pelea-128-near: 30/30 corridas llegaron al tope de tiempo",
+    "t546-pelea-128-centro-near: 30/30 corridas llegaron al tope de tiempo"
+  ]
+}
