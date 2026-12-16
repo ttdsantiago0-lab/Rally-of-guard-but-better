@@ -9581,6 +9581,59 @@ def gen_mobprio519(seeds=30):
     replace_round(d, 't519-', new, presets)
     save(d); print(','.join(presets))
 
+def gen_equivalegv543(seeds=30):
+    """F543 (O7): Rally contra GV sin sesgo de arco, 2.a semilla y M = 14/16. Copia exacta de gen_equivalegv8c_393
+    (F371: bow:gv en todas las filas, rol en los dos bandos, Rally azul t217-cac-sync, Rally rojo t169-gvg-espejo-8 +
+    off:lowRetreat + melee:sync + norally + norally:fight) cambiando solo M = 12/14/16 y el prefijo t543-. Sin la
+    prueba de vida aparte. Preset t543-equivale-gv-sinsesgo, 12 filas, n = 30, minutes 3, sin mods, seed 75100. Las
+    filas a 12 se comprueban iguales a las t393 a 12 salvo id/note. Sin Java."""
+    d = load()
+    nf = ['norally', 'norally:fight']
+    fams = (('x', {'role': 'mixed', 'redSpec': {'role': 'mixed'}}),
+            ('a', {'role': 'archer', 'redSpec': {'role': 'archer'}}))
+    rows = []
+    for f, rl in fams:
+        for m in (12, 14, 16):
+            rows += [(f't543-{f}-r8-gv{m}', 't217-cac-sync', dict({'tags': ['bow:gv'], 'blue': 8, 'red': m}, **rl)),
+                     (f't543-{f}-gv{m}-r8', 't169-gvg-espejo-8',
+                      dict({'tags': ['off:lowRetreat', 'melee:sync'] + nf + ['bow:gv'], 'blue': m, 'red': 8}, **rl))]
+    presets = _copies(d, tuple(rows), 't543-', 'F543', lambda sid: 't543-equivale-gv-sinsesgo', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    for sc in d['scenarios']:
+        if sc['id'].startswith('t543-'):
+            sc['minutes'] = 3
+    by = {s['id']: s for s in d['scenarios']}
+    for f in ('x', 'a'):
+        for a, b in ((f't543-{f}-r8-gv12', f't393-{f}-r8-gv12'), (f't543-{f}-gv12-r8', f't393-{f}-gv12-r8')):
+            pa = {k: v for k, v in by[a].items() if k not in ('id', 'note')}
+            pb = {k: v for k, v in by[b].items() if k not in ('id', 'note')}
+            if pa != pb:
+                raise SystemExit(f'F543: {a} difiere de {b}; no se guarda nada')
+    assert len(presets['t543-equivale-gv-sinsesgo']['scenarios']) == 12
+    save(d); print(','.join(presets))
+
+def gen_ref544(seeds=30):
+    """F544 (O7): la prueba de David (D-0036) con el paquete de seis de #5. Copias exactas de t501-ref y
+    t501-mismo-numero (gen_ref488) sin y con ord:fresh, standoff:stale, arrows:game, hold:firm, retreat:deaf,
+    outnum:hurt en tags (etiquetas de partida, los dos bandos, como F535). Filas t544-ref, t544-ref-paq, t544-num,
+    t544-num-paq. Preset t544-referencia-paq, n = 30, minutes 3, sin mods, seed 75300. Sin Java."""
+    d = load()
+    paq = ['ord:fresh', 'standoff:stale', 'arrows:game', 'hold:firm', 'retreat:deaf', 'outnum:hurt']
+    filas = (('t544-ref', 't501-ref', ()), ('t544-ref-paq', 't501-ref', tuple(paq)),
+             ('t544-num', 't501-mismo-numero', ()), ('t544-num-paq', 't501-mismo-numero', tuple(paq)))
+    presets = _copies(d, tuple((a, b, {'tags': list(e)} if e else {}) for a, b, e in filas), 't544-', 'F544',
+                      lambda sid: 't544-referencia-paq', seeds)
+    _check_piezas(d, filas, 'F544')
+    _check_piezas(d, (('t544-ref-paq', 't544-ref', paq), ('t544-num-paq', 't544-num', paq)), 'F544')
+    by = {s['id']: s for s in d['scenarios']}
+    for sid in ('t544-ref', 't544-num'):
+        assert by[sid]['blue']['rank'] == 5 and by[sid]['red']['rank'] == 0, sid
+        assert not any(t in by[sid]['tags'] for t in paq), sid
+    for p in presets.values():
+        p['minutes'] = 3
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -9681,6 +9734,7 @@ if __name__ == '__main__':
                    ('gen-mobprio516', gen_mobprio516), ('gen-puente517', gen_puente517),
                    ('gen-mobprio519', gen_mobprio519), ('gen-vetprio522', gen_vetprio522),
                    ('gen-rankmele523', gen_rankmele523), ('gen-outnum524', gen_outnum524),
+                   ('gen-equivalegv543', gen_equivalegv543), ('gen-ref544', gen_ref544),
                    ('gen-outnum525', gen_outnum525), ('gen-outnum526', gen_outnum526), ('gen-vet527', gen_vet527)):
         if cmd == _n:
             _f()
