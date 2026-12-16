@@ -69,7 +69,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F483]] |  | descartada | 2026-12-11 | Escolta roja: 2.º lote `main` contra rama (unión n = 64 por brazo) |
 | [[F515]] | O7 | lanzada | 2026-12-16 | Cadena de órdenes con escuadra: ¿falla también la 2.ª orden si los azules tienen escuadra? |
 | [[F518]] | O9 | lanzada | 2026-12-16 | Escala: ¿cumple 475 por bando con el bucle de flechas del juego? |
-| [[F532]] | O7 | pendiente | 2026-12-16 | Veteranos en aldea y caballería: 2.º lote de F527 |
+| [[F532]] | O7 | lanzada | 2026-12-16 | Veteranos en aldea y caballería: 2.º lote de F527 |
 
 ## Cerradas recientes (20 de 501; todas en las notas de objetivo)
 
