@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (42)
+## Vivas (41)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -69,13 +69,11 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F483]] |  | descartada | 2026-12-11 | Escolta roja: 2.º lote `main` contra rama (unión n = 64 por brazo) |
 | [[F515]] | O7 | lanzada | 2026-12-16 | Cadena de órdenes con escuadra: ¿falla también la 2.ª orden si los azules tienen escuadra? |
 | [[F518]] | O9 | lanzada | 2026-12-16 | Escala: ¿cumple 475 por bando con el bucle de flechas del juego? |
-| [[F532]] | O7 | lanzada | 2026-12-16 | Veteranos en aldea y caballería: 2.º lote de F527 |
 
-## Cerradas recientes (20 de 501; todas en las notas de objetivo)
+## Cerradas recientes (20 de 502; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F510]] | O7 | APRUEBA |
 | [[F511]] | O7 | PARCIAL — la causa es el cambio por prioridad, no "todo guardia cuenta" |
 | [[F512]] | O7 | CONFIRMA |
 | [[F513]] | O7 | SIN DISCRIMINACIÓN |
@@ -92,9 +90,10 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F526]] | O7 | (en [[Turnos 2026-12-16]]) CONFIRMA |
 | [[F527]] | O2 | (en [[Turnos 2026-12-16]]) 49752138015), analista de [[F531]] (regresión, build verde). Veredicto nuevo: [[F527]] (aldea NO CUESTA, caballería |
 | [[F528]] | O7 | CARO |
-| [[F529]] | O9 | (en [[Turnos 2026-12-16]]) CONFIRMA |
-| [[F530]] | O3 | (en [[Turnos 2026-12-16]]) CONFIRMA |
+| [[F529]] | O9 | (en [[Turnos 2026-12-16]]) 2. Sin despacho: 3 lotes en vuelo (F529, F530, F532), mínimo cumplido. |
+| [[F530]] | O3 | (en [[Turnos 2026-12-16]]) 2. Sin despacho: 3 lotes en vuelo (F529, F530, F532), mínimo cumplido. |
 | [[F531]] | O7 | VERDE |
+| [[F532]] | O7 | (en [[Turnos 2026-12-16]]) 2. Sin despacho: 3 lotes en vuelo (F529, F530, F532), mínimo cumplido. |
 
 ## Objetivos
 
