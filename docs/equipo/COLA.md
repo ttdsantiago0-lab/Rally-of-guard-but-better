@@ -69,7 +69,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F483]] |  | descartada | 2026-12-11 | Escolta roja: 2.º lote `main` contra rama (unión n = 64 por brazo) |
 | [[F515]] | O7 | lanzada | 2026-12-16 | Cadena de órdenes con escuadra: ¿falla también la 2.ª orden si los azules tienen escuadra? |
 | [[F518]] | O9 | lanzada | 2026-12-16 | Escala: ¿cumple 475 por bando con el bucle de flechas del juego? |
-| [[F520]] | O7 | pendiente | 2026-12-16 | Regresión con `ord:fresh` y el paquete de #5 encendidos |
+| [[F520]] | O7 | lanzada | 2026-12-16 | Regresión con `ord:fresh` y el paquete de #5 encendidos |
 | [[F521]] | O7 | pendiente | 2026-12-16 | Instrucciones a escala: ¿aguanta `ord:fresh` la cadena de 5 órdenes con 128 y 256 guardias? |
 
 ## Cerradas recientes (20 de 489; todas en las notas de objetivo)
