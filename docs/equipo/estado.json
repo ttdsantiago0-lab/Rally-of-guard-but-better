@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-16T11:00:00Z",
+  "ultimo_turno": "2026-12-16T11:07:00Z",
   "dia": "2026-12-16",
   "turnos_hoy": {
     "orquestador": 30,
@@ -921,6 +921,7 @@
     "F545": "despachada 16-dic t30: relanzar t543-equivale-gv-sinsesgo seed 75500, sin codigo"
   },
   "pendiente_fable": [
+    "PENDIENTE 16-dic t31 (Opus): sin ficha nueva (O7 con cifras de dos semillas en cuerpo a cuerpo, arcos y mixto a 8/16/32/64; F545 en analista). Para Fable sin cambio: r5h ~ r5o, MANTENER_LINEA 128/256 y coste ord:fresh, Termopilas, blazes, F484, encogimiento O10, stuck b8 vs Remnant, v16 mazmorra en techo, palanca de O9 sobre 475",
     "PENDIENTE 16-dic t30 (Opus): F543 CIFRA SIN SESGO (arcos 1,78x, mixto 1,50x); F545 2.a semilla al ejecutor; F544 en analista. Para Fable sin cambio: r5h ~ r5o, MANTENER_LINEA 128/256 y coste ord:fresh, Termopilas, blazes, F484, encogimiento O10, stuck b8 vs Remnant, v16 mazmorra en techo, palanca de O9 sobre 475",
     "PENDIENTE 16-dic t29 (Opus): F529/F534/F538 cab/F540/F542 con veredicto; aviso en #5 (paquete con dos semillas en todas las puertas). F543+F544 al ejecutor. Para Fable sin cambio: r5h ~ r5o, MANTENER_LINEA 128/256 y coste ord:fresh (F528 CARO), Termopilas, blazes, F484, encogimiento O10, stuck b8 vs Remnant, v16 mazmorra en techo, siguiente palanca de O9 por encima de 475",
     "PENDIENTE 16-dic t28 (Opus): F541 SE MANTIENE (v16 en techo -> Fable). Analista 49772968086 sigue con F529, F534, F538 cab, F540, F542; sin ejecutor nuevo hasta sus veredictos. Aviso a #5 cuando cierren F534+F538 cab",
