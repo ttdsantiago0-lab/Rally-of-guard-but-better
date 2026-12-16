@@ -1,0 +1,131 @@
+{
+  "batch": "20261216-082333-t530-paq-o1",
+  "preset": "t530-paq-o1",
+  "tickrate": "sprint",
+  "runs": 61,
+  "scenarios": {
+    "t530-paq-pax48-def": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.97,
+        "se": 0.03
+      },
+      "redWin": {
+        "mean": 0.03,
+        "se": 0.03
+      },
+      "blueSurvivors": {
+        "mean": 4.8,
+        "se": 0.32
+      },
+      "redSurvivors": {
+        "mean": 0.2,
+        "se": 0.2
+      },
+      "blueCasualties": {
+        "mean": 3.2,
+        "se": 0.32
+      },
+      "seconds": {
+        "mean": 45.89,
+        "se": 1.32
+      },
+      "blueDamage": {
+        "mean": 1228.91,
+        "se": 9.96
+      },
+      "redDamage": {
+        "mean": 114.88,
+        "se": 8.42
+      },
+      "blueAccuracy": {
+        "mean": 0.7,
+        "se": 0.01
+      },
+      "meanEnemyDist": {
+        "mean": 45.18,
+        "se": 0.59
+      },
+      "cohesion": {
+        "mean": 23.89,
+        "se": 1.62
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.27,
+        "se": 0.01
+      },
+      "perfPeakMs": {
+        "mean": 3.77,
+        "se": 0.18
+      },
+      "stuck": 0,
+      "timeouts": 0
+    },
+    "t530-paq-pax48-paq": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.93,
+        "se": 0.05
+      },
+      "redWin": {
+        "mean": 0.07,
+        "se": 0.05
+      },
+      "blueSurvivors": {
+        "mean": 4.8,
+        "se": 0.35
+      },
+      "redSurvivors": {
+        "mean": 0.93,
+        "se": 0.68
+      },
+      "blueCasualties": {
+        "mean": 3.2,
+        "se": 0.35
+      },
+      "seconds": {
+        "mean": 45.31,
+        "se": 1.17
+      },
+      "blueDamage": {
+        "mean": 1209.02,
+        "se": 17.44
+      },
+      "redDamage": {
+        "mean": 126.43,
+        "se": 9.88
+      },
+      "blueAccuracy": {
+        "mean": 0.69,
+        "se": 0.01
+      },
+      "meanEnemyDist": {
+        "mean": 44.56,
+        "se": 0.62
+      },
+      "cohesion": {
+        "mean": 21.91,
+        "se": 1.61
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.27,
+        "se": 0.01
+      },
+      "perfPeakMs": {
+        "mean": 3.58,
+        "se": 0.19
+      },
+      "stuck": 0,
+      "timeouts": 0
+    }
+  },
+  "findings": []
+}
