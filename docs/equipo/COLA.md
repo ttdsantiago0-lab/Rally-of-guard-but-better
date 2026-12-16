@@ -71,7 +71,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F518]] | O9 | lanzada | 2026-12-16 | Escala: ¿cumple 475 por bando con el bucle de flechas del juego? |
 | [[F533]] | O7 | lanzada | 2026-12-16 | El paquete de #5 en guardias contra guardias: ¿daña? |
 | [[F534]] | O3 | lanzada | 2026-12-16 | El paquete de #5 en O1 y O3: 2.º lote de F530 |
-| [[F535]] | O7 | pendiente | 2026-12-16 | Regresión con el paquete completo de #5 + `outnum:hurt` |
+| [[F535]] | O7 | lanzada | 2026-12-16 | Regresión con el paquete completo de #5 + `outnum:hurt` |
 
 ## Cerradas recientes (20 de 502; todas en las notas de objetivo)
 
