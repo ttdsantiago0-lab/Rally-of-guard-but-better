@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (43)
+## Vivas (42)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -69,14 +69,12 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F483]] |  | descartada | 2026-12-11 | Escolta roja: 2.º lote `main` contra rama (unión n = 64 por brazo) |
 | [[F515]] | O7 | lanzada | 2026-12-16 | Cadena de órdenes con escuadra: ¿falla también la 2.ª orden si los azules tienen escuadra? |
 | [[F518]] | O9 | lanzada | 2026-12-16 | Escala: ¿cumple 475 por bando con el bucle de flechas del juego? |
-| [[F527]] | O2 | pendiente | 2026-12-16 | Veteranos de rango 5 en la aldea (O2) y en la caballería (O4): ¿la retirada OUTNUMBERED les cuesta? |
-| [[F528]] | O7 | pendiente | 2026-12-16 | Coste p99 de `ord:fresh` a 128 / 256 con los datos de F521 |
+| [[F527]] | O2 | lanzada | 2026-12-16 | Veteranos de rango 5 en la aldea (O2) y en la caballería (O4): ¿la retirada OUTNUMBERED les cuesta? |
 
-## Cerradas recientes (20 de 496; todas en las notas de objetivo)
+## Cerradas recientes (20 de 497; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F505]] | O9 | (en [[Turnos 2026-12-15]]) Veredictos nuevos. |
 | [[F506]] | O7 | HECHO |
 | [[F507]] | O2 | VERDE |
 | [[F508]] | O2 | (en [[Turnos 2026-12-15]]) Veredictos nuevos. |
@@ -96,6 +94,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F524]] | O7 | CAUSA CONFIRMADA |
 | [[F525]] | O7 | (en [[Turnos 2026-12-16]]) Veredictos nuevos. |
 | [[F526]] | O7 | (en [[Turnos 2026-12-16]]) 5. Fable: MANTENER_LINEA a 128/256, paso 4 si F526 da daño o NO; Termópilas, salto contra blazes, F496, F484, GvG, O9 > 450. |
+| [[F528]] | O7 | CARO |
 
 ## Objetivos
 
