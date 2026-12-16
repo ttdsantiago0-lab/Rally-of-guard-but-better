@@ -8927,6 +8927,28 @@ def gen_vetprio522(seeds=30):
         presets['t522-' + name].update(seeds=regresion.SEEDS, minutes=12)
     save(d); print(','.join(presets))
 
+def gen_rankmele523(seeds=30):
+    """F523 (O7): veteranos en cuerpo a cuerpo, ¿desde qué rango se hunden? Sobre gen_vetprio522 (blueSpec): 4 filas de
+    la suite copiadas exactas (t5-final-zombie-mele-base, t5-final-skeleton-mele-base, t5-final-zombie-escudo-base,
+    t11-skeleton-cab-base) con blue.rank = R, R = 1..5: t523-r{R}-<id>. Preset t523-rank-mele (20 filas), n = 30,
+    minutes 12, sin mods, seed 70300 pareada. Prefijo t523- libre. Entre brazos solo cambia blue.rank. Sin Java."""
+    d = load()
+    if any(s['id'].startswith('t523-') for s in d['scenarios']) or any(k.startswith('t523-') for k in d['presets']):
+        raise SystemExit('F523: prefijo t523- ocupado; no se guarda nada')
+    bases = ('t5-final-zombie-mele-base', 't5-final-skeleton-mele-base', 't5-final-zombie-escudo-base',
+             't11-skeleton-cab-base')
+    rows = tuple((f't523-r{r}-{sid}', sid, {'blueSpec': {'rank': r}}) for r in range(1, 6) for sid in bases)
+    presets = _copies(d, rows, 't523-', 'F523', lambda sid: 't523-rank-mele', seeds)
+    by = {s['id']: s for s in d['scenarios']}
+    for sid, base, ch in rows:
+        b = json.loads(json.dumps({k: v for k, v in by[base].items() if k not in ('id', 'note')}))
+        b['blue']['rank'] = ch['blueSpec']['rank']
+        a = {k: v for k, v in by[sid].items() if k not in ('id', 'note')}
+        if a != b:
+            raise SystemExit(f'F523: {sid} difiere de {base} con rango {b["blue"]["rank"]}; no se guarda nada')
+    presets['t523-rank-mele'].update(seeds=seeds, minutes=12)
+    save(d); print(','.join(presets))
+
 def gen_paqctx508(seeds=30):
     """F508 (O2): el paquete de #5 en su contexto, ¿cada regla sigue actuando y pagando con las otras tres? Copias
     exactas de t335-b16-r4-base, t335-b100-r4-base, t286-pill-base (retreatRepath ya es true por defecto) y t324-e4a4
@@ -9424,7 +9446,8 @@ if __name__ == '__main__':
                    ('gen-prio511', gen_prio511), ('gen-prio512', gen_prio512),
                    ('gen-mobprio513', gen_mobprio513), ('gen-squad515', gen_squad515), ('gen-cadena521', gen_cadena521),
                    ('gen-mobprio516', gen_mobprio516), ('gen-puente517', gen_puente517),
-                   ('gen-mobprio519', gen_mobprio519), ('gen-vetprio522', gen_vetprio522)):
+                   ('gen-mobprio519', gen_mobprio519), ('gen-vetprio522', gen_vetprio522),
+                   ('gen-rankmele523', gen_rankmele523)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
