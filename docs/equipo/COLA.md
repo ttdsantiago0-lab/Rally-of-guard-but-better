@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (44)
+## Vivas (43)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -70,14 +70,12 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F515]] | O7 | lanzada | 2026-12-16 | Cadena de órdenes con escuadra: ¿falla también la 2.ª orden si los azules tienen escuadra? |
 | [[F518]] | O9 | lanzada | 2026-12-16 | Escala: ¿cumple 475 por bando con el bucle de flechas del juego? |
 | [[F539]] | O5 | lanzada | 2026-12-16 | Jefes: ¿"4 escudos bastan contra el Ancient Remnant" sigue con los valores por defecto de hoy? |
-| [[F543]] | O7 | pendiente | 2026-12-16 | Rally contra GV sin sesgo de arco: 2.ª semilla y M = 14 / 16 |
 | [[F544]] | O7 | pendiente | 2026-12-16 | La organización vence al equipo (D-0036) con el paquete de seis de #5 |
 
-## Cerradas recientes (20 de 511; todas en las notas de objetivo)
+## Cerradas recientes (20 de 512; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F522]] | O7 | VERDE |
 | [[F523]] | O7 | ESCALÓN EN 5 (AdvancedCore) |
 | [[F524]] | O7 | CAUSA CONFIRMADA |
 | [[F525]] | O7 | (en [[Turnos 2026-12-16]]) Veredictos nuevos. |
@@ -97,6 +95,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F540]] | O7 | EMPATA EN 36 |
 | [[F541]] | O7 | SE MANTIENE |
 | [[F542]] | O7 | SE MANTIENE ≥ 1,5× |
+| [[F543]] | O7 | CIFRA SIN SESGO |
 
 ## Objetivos
 

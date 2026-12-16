@@ -2257,3 +2257,10 @@ semilla. No está en el juego (decide David).
   a 112 Pax (F530 + F534, F509 + F538). En la aldea gana más claro (estricta 83 → 100 %).
 - **Guardias completos contra individuales en igualdad, cuerpo a cuerpo hierro: 32 completos empatan con 36
   individuales** (F540, medido; antes interpolado en F302). La coordinación vale ≈ 1,12× (~4 guardias de 32).
+
+## Ronda 543 (F543): Rally 8 contra GV sin sesgo de arco, a 12 / 14 / 16 (2026-12-16; `tools/torneo-data/t543-equivale-gv-sinsesgo/`; solo sim)
+
+- Con la misma flecha que GV, 8 arqueros de Rally empatan con ≈ 14 arqueros de GV (a 12 ganan el 82 %, a 14 el 47 %,
+  a 16 el 28 %): factor ≈ 1,8×.
+- En mixto (mitad arcos, mitad espadas) el empate está en 12 GV (50 %); a 14 Rally pierde casi siempre (5 %): ≈ 1,5×.
+- Confirma la ronda 394 con más corridas y otra semilla. Ninguna familia llega a 2× a esta escala.
