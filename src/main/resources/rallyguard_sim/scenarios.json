@@ -10232,6 +10232,18 @@
    ],
    "seeds": 8,
    "minutes": 12
+  },
+  "t521-cadena-escala": {
+   "scenarios": [
+    "t521-calma-128-def",
+    "t521-calma-128-fresh",
+    "t521-calma-256-def",
+    "t521-calma-256-fresh",
+    "t521-pelea-128-def",
+    "t521-pelea-128-fresh"
+   ],
+   "seeds": 30,
+   "minutes": 2
   }
  },
  "checks": [
@@ -160878,6 +160890,179 @@
     "fireMode": "NORMAL",
     "mounted": false
    }
+  },
+  {
+   "id": "t521-calma-128-def",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "refuge:24",
+    "ordChain:AVANZAR@10,MANTENER_LINEA@25,RETIRARSE@40,AVANZAR@55,MANTENER_LINEA@70",
+    "family:cadena",
+    "fullTime"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 128,
+    "role": "mix:shield=64,archer=64",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "note": "F521: copia de t500-calma-64, blue = 128, role = mix:shield=64,archer=64"
+  },
+  {
+   "id": "t521-calma-128-fresh",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "refuge:24",
+    "ordChain:AVANZAR@10,MANTENER_LINEA@25,RETIRARSE@40,AVANZAR@55,MANTENER_LINEA@70",
+    "family:cadena",
+    "fullTime",
+    "ord:fresh"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 128,
+    "role": "mix:shield=64,archer=64",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "note": "F521: copia de t500-calma-64, blue = 128, role = mix:shield=64,archer=64, tags = ['ord:fresh']"
+  },
+  {
+   "id": "t521-calma-256-def",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "refuge:24",
+    "ordChain:AVANZAR@10,MANTENER_LINEA@25,RETIRARSE@40,AVANZAR@55,MANTENER_LINEA@70",
+    "family:cadena",
+    "fullTime"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 256,
+    "role": "mix:shield=128,archer=128",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "note": "F521: copia de t500-calma-64, blue = 256, role = mix:shield=128,archer=128"
+  },
+  {
+   "id": "t521-calma-256-fresh",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "refuge:24",
+    "ordChain:AVANZAR@10,MANTENER_LINEA@25,RETIRARSE@40,AVANZAR@55,MANTENER_LINEA@70",
+    "family:cadena",
+    "fullTime",
+    "ord:fresh"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 256,
+    "role": "mix:shield=128,archer=128",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "note": "F521: copia de t500-calma-64, blue = 256, role = mix:shield=128,archer=128, tags = ['ord:fresh']"
+  },
+  {
+   "id": "t521-pelea-128-def",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "refuge:24",
+    "ordChain:AVANZAR@10,MANTENER_LINEA@25,RETIRARSE@40,AVANZAR@55,MANTENER_LINEA@70",
+    "family:cadena",
+    "waves:50",
+    "wavePause:0",
+    "waveKinds:zombie"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 128,
+    "role": "mix:shield=64,archer=64",
+    "rank": 1
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 96,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "note": "F521: copia de t500-pelea-64, blue = 128, role = mix:shield=64,archer=64, red = 96"
+  },
+  {
+   "id": "t521-pelea-128-fresh",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "refuge:24",
+    "ordChain:AVANZAR@10,MANTENER_LINEA@25,RETIRARSE@40,AVANZAR@55,MANTENER_LINEA@70",
+    "family:cadena",
+    "waves:50",
+    "wavePause:0",
+    "waveKinds:zombie",
+    "ord:fresh"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 128,
+    "role": "mix:shield=64,archer=64",
+    "rank": 1
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 96,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "note": "F521: copia de t500-pelea-64, blue = 128, role = mix:shield=64,archer=64, red = 96, tags = ['ord:fresh']"
   }
  ]
 }

@@ -9081,6 +9081,35 @@ def gen_squad515(seeds=30):
         assert not any(t in by[base]['tags'] for t in ('ord:squad', 'ord:fresh')), sid
     save(d); print(','.join(presets))
 
+def gen_cadena521(seeds=30):
+    """F521 (O7): ¿aguanta ord:fresh la cadena de 5 órdenes con 128 y 256 guardias sueltos? Copias exactas de
+    t500-calma-64 (calma-128, calma-256) y t500-pelea-64 (pelea-128, rojo = 3/4 de N = 96) cambiando solo blue.count,
+    role (mix:shield=N/2,archer=N/2) y, en pelea, red.count. Brazos def (control) y fresh (+ ord:fresh, Java solo sim).
+    Preset t521-cadena-escala, 6 filas, n = 30, minutes 2, sin mods, seed 69900 pareada."""
+    d = load()
+    filas = tuple((f't521-{k}-{n}-{arm}', f't500-{k}-64',
+                   dict({'blue': n, 'role': f'mix:shield={n // 2},archer={n // 2}'},
+                        **({'red': n * 3 // 4} if k == 'pelea' else {}),
+                        **({'tags': ['ord:fresh']} if arm == 'fresh' else {})))
+                  for k, n in (('calma', 128), ('calma', 256), ('pelea', 128)) for arm in ('def', 'fresh'))
+    presets = _copies(d, filas, 't521-', 'F521', lambda sid: 't521-cadena-escala', seeds)
+    by = {sc['id']: sc for sc in d['scenarios']}
+    def sin_(sc, tag=None):
+        x = json.loads(json.dumps({k: v for k, v in sc.items() if k not in ('id', 'note')}))
+        if tag:
+            x['tags'].remove(tag)
+        x['blue'].pop('count'); x['blue'].pop('role'); x['red'].pop('count')
+        return x
+    for sid, base, ch in filas:  # entre brazos solo cambia la etiqueta; entre filas solo count/role
+        assert sin_(by[sid], 'ord:fresh' if 'tags' in ch else None) == sin_(by[base]), sid
+        assert ('ord:fresh' in by[sid]['tags']) == ('tags' in ch), sid
+        assert 'ord:fresh' not in by[base]['tags'], sid
+        n = ch['blue']
+        assert by[sid]['blue']['count'] == n and by[sid]['blue']['role'] == f'mix:shield={n // 2},archer={n // 2}', sid
+        assert by[sid]['red']['count'] == (n * 3 // 4 if 'pelea' in sid else by[base]['red']['count']), sid
+    assert by['t500-pelea-64']['red']['count'] == 48  # 3/4 de 64, la proporción que se escala
+    save(d); print(','.join(presets))
+
 def gen_prio511(seeds=30):
     """F511 (O7): ¿el rango 5 pierde contra guardias porque todo guardia enemigo cuenta como prioridad (Guard implementa
     RangedAttackMob)? Copias de t508-coord (azul R0) y t508-coord-r5 (azul R5): t511-r0, t511-r5, t511-r5-real
@@ -9359,7 +9388,7 @@ if __name__ == '__main__':
                    ('gen-espejo507', gen_espejo507), ('gen-espejo508', gen_espejo508),
                    ('gen-aldea509', gen_aldea509), ('gen-fresh510', gen_fresh510),
                    ('gen-prio511', gen_prio511), ('gen-prio512', gen_prio512),
-                   ('gen-mobprio513', gen_mobprio513), ('gen-squad515', gen_squad515),
+                   ('gen-mobprio513', gen_mobprio513), ('gen-squad515', gen_squad515), ('gen-cadena521', gen_cadena521),
                    ('gen-mobprio516', gen_mobprio516), ('gen-puente517', gen_puente517),
                    ('gen-mobprio519', gen_mobprio519)):
         if cmd == _n:
