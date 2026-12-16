@@ -2173,3 +2173,11 @@ esqueleto-mele, que cae poco a poco desde r3 (vivos 7,3 → 6,0 → 4,4). En r5 
 3–17 EE): esqueleto-mele 29/30 → 0/30, zombi-escudo 30/30 → 2/30. Solo en r5 hay decisiones de `AdvancedCore` y
 retiradas `OUTNUMBERED` (47 por corrida). Causa candidata, sin probar: la retirada por inferioridad del paso 4 de
 `AdvancedCore`. Hasta medirlo, no conviene llevar guardias de rango 5 contra hordas cuerpo a cuerpo.
+
+## Ronda F524: la retirada por inferioridad de `AdvancedCore` es lo que hunde al rango 5 (2026-12-16; `tools/torneo-data/t524/`; solo sim)
+
+Mismas 4 filas cuerpo a cuerpo, r1 / r5 / r5 con `off:outnumbered` (n = 30 pareadas, seed 70500). Apagar solo el
+paso 4 de `AdvancedCore` (retirarse si hay 3 enemigos por aliado cerca) devuelve al veterano al nivel del novato o
+por encima: esqueleto-mele 2/30 → 27/30, zombi-escudo 6/30 → 29/30, vivos +2,6 a +5,3 de 8 (5–11 EE) en 4/4 filas.
+Hasta que se arregle esa regla en el juego, no conviene llevar guardias de rango 5 contra hordas cuerpo a cuerpo.
+
