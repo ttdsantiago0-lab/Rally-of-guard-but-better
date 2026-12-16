@@ -1505,6 +1505,8 @@ todos. Con el freno de IA, ahorrar tiempo de servidor a 1000 cuesta ritmo de pel
   0,78 / 0,95 / 0,98 / 0,97 de los guardias. Con 4 se gana siempre en ≈ 65 s; más escudos no lo acortan.
 - Con 2 se pierde 1 de cada 6 (mueren los dos; el jefe queda al 3 %). Con 6 u 8 hay peleas cortadas tras ≈ 45 s sin
   golpes, con los guardias pegados al jefe (igual que con el Harbinger); causa sin diagnosticar. Lleva 4.
+- 2.ª semilla con los defectos de diciembre (F539, seed 74300): 90 / 97 / 83 / 50 %; 4 escudos ganan 59 de 60 en las
+  dos semillas. Con 8 la mitad de las peleas se corta (empates `stuck`): más de 4 no ayuda.
 
 ## Rondas 381 y 384 (F359, F362): a escuadra de 16 la coordinación no vale un guardia (2026-12-04; `tools/torneo-data/t381/`, `t384/`)
 
