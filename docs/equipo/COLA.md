@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (44)
+## Vivas (43)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -69,15 +69,13 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F483]] |  | descartada | 2026-12-11 | Escolta roja: 2.º lote `main` contra rama (unión n = 64 por brazo) |
 | [[F515]] | O7 | lanzada | 2026-12-16 | Cadena de órdenes con escuadra: ¿falla también la 2.ª orden si los azules tienen escuadra? |
 | [[F518]] | O9 | lanzada | 2026-12-16 | Escala: ¿cumple 475 por bando con el bucle de flechas del juego? |
-| [[F533]] | O7 | lanzada | 2026-12-16 | El paquete de #5 en guardias contra guardias: ¿daña? |
 | [[F534]] | O3 | lanzada | 2026-12-16 | El paquete de #5 en O1 y O3: 2.º lote de F530 |
 | [[F535]] | O7 | lanzada | 2026-12-16 | Regresión con el paquete completo de #5 + `outnum:hurt` |
 
-## Cerradas recientes (20 de 502; todas en las notas de objetivo)
+## Cerradas recientes (20 de 503; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F511]] | O7 | PARCIAL — la causa es el cambio por prioridad, no "todo guardia cuenta" |
 | [[F512]] | O7 | CONFIRMA |
 | [[F513]] | O7 | SIN DISCRIMINACIÓN |
 | [[F514]] | O7 | CONFIRMA |
@@ -97,6 +95,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F530]] | O3 | NO DAÑA |
 | [[F531]] | O7 | VERDE |
 | [[F532]] | O7 | (en [[Turnos 2026-12-16]]) CONFIRMA |
+| [[F533]] | O7 | NO DAÑA |
 
 ## Objetivos
 
