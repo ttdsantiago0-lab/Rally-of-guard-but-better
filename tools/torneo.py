@@ -8872,6 +8872,27 @@ def gen_regpaq507(seeds=30):
         presets['t507-' + name].update(seeds=regresion.SEEDS, minutes=12)
     save(d); print(','.join(presets))
 
+def gen_regfresh520(seeds=30):
+    """F520 (O7): regresión con ord:fresh y el paquete de #5 encendidos. Copia exacta de gen_regpaq507 cambiando solo
+    el prefijo y las etiquetas: por cada preset de tools/regresion.py un preset t520-<nombre> (t520-reg-*) con copias
+    exactas t520-frp-<id> + ord:fresh, standoff:stale, arrows:game, hold:firm, retreat:deaf. Semillas
+    regresion.SEEDS, minutes 12. Prefijo t520- libre en scenarios.json. Se compara con
+    `python3 tools/regresion.py check t520-reg- t520-frp-`. Seed 69700, sin mods, los cuatro presets en una llamada."""
+    d = load()
+    paq = ['ord:fresh', 'standoff:stale', 'arrows:game', 'hold:firm', 'retreat:deaf']
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import regresion
+    rows, reg_of = [], {}
+    for name, group in regresion.SUITE.items():
+        for sid, _ in group:
+            rows.append((f't520-frp-{sid}', sid, {'tags': paq}))
+            reg_of[f't520-frp-{sid}'] = 't520-' + name
+    presets = _copies(d, rows, 't520-frp-', 'F520', lambda sid: reg_of[sid], seeds)
+    _check_piezas(d, tuple((a, b, paq) for a, b, _ in rows), 'F520')
+    for name in regresion.SUITE:
+        presets['t520-' + name].update(seeds=regresion.SEEDS, minutes=12)
+    save(d); print(','.join(presets))
+
 def gen_paqctx508(seeds=30):
     """F508 (O2): el paquete de #5 en su contexto, ¿cada regla sigue actuando y pagando con las otras tres? Copias
     exactas de t335-b16-r4-base, t335-b100-r4-base, t286-pill-base (retreatRepath ya es true por defecto) y t324-e4a4
@@ -9334,7 +9355,7 @@ if __name__ == '__main__':
                    ('gen-volea496', gen_volea496), ('gen-cabpiezas497', gen_cabpiezas497),
                    ('gen-vado498', gen_vado498), ('gen-volea499', gen_volea499), ('gen-anillo503', gen_anillo503),
                    ('gen-cadena486', gen_cadena486), ('gen-ref488', gen_ref488),
-                   ('gen-ttl504', gen_ttl504), ('gen-ttl508', gen_ttl508), ('gen-ttl509', gen_ttl509), ('gen-ttl505', gen_ttl505), ('gen-ttl518', gen_ttl518), ('gen-regpaq507', gen_regpaq507), ('gen-paqctx508', gen_paqctx508), ('gen-paqfuera509', gen_paqfuera509), ('gen-cabpiezas506', gen_cabpiezas506),
+                   ('gen-ttl504', gen_ttl504), ('gen-ttl508', gen_ttl508), ('gen-ttl509', gen_ttl509), ('gen-ttl505', gen_ttl505), ('gen-ttl518', gen_ttl518), ('gen-regpaq507', gen_regpaq507), ('gen-regfresh520', gen_regfresh520), ('gen-paqctx508', gen_paqctx508), ('gen-paqfuera509', gen_paqfuera509), ('gen-cabpiezas506', gen_cabpiezas506),
                    ('gen-espejo507', gen_espejo507), ('gen-espejo508', gen_espejo508),
                    ('gen-aldea509', gen_aldea509), ('gen-fresh510', gen_fresh510),
                    ('gen-prio511', gen_prio511), ('gen-prio512', gen_prio512),
