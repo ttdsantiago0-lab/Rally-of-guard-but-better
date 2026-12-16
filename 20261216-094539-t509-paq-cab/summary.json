@@ -1,0 +1,133 @@
+{
+  "batch": "20261216-094539-t509-paq-cab",
+  "preset": "t509-paq-cab",
+  "tickrate": "sprint",
+  "runs": 62,
+  "scenarios": {
+    "t509-paq-cab-def": {
+      "n": 30,
+      "blueWin": {
+        "mean": 1.0,
+        "se": 0.0
+      },
+      "redWin": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "blueSurvivors": {
+        "mean": 4.27,
+        "se": 0.19
+      },
+      "redSurvivors": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "blueCasualties": {
+        "mean": 3.73,
+        "se": 0.19
+      },
+      "seconds": {
+        "mean": 39.14,
+        "se": 2.09
+      },
+      "blueDamage": {
+        "mean": 531.1,
+        "se": 20.41
+      },
+      "redDamage": {
+        "mean": 99.19,
+        "se": 3.99
+      },
+      "blueAccuracy": {
+        "mean": 0.59,
+        "se": 0.01
+      },
+      "meanEnemyDist": {
+        "mean": 39.78,
+        "se": 0.7
+      },
+      "cohesion": {
+        "mean": 19.15,
+        "se": 0.84
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.19,
+        "se": 0.01
+      },
+      "perfPeakMs": {
+        "mean": 2.07,
+        "se": 0.11
+      },
+      "stuck": 0,
+      "timeouts": 0
+    },
+    "t509-paq-cab-paq": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.97,
+        "se": 0.03
+      },
+      "redWin": {
+        "mean": 0.03,
+        "se": 0.03
+      },
+      "blueSurvivors": {
+        "mean": 4.73,
+        "se": 0.28
+      },
+      "redSurvivors": {
+        "mean": 0.7,
+        "se": 0.7
+      },
+      "blueCasualties": {
+        "mean": 3.27,
+        "se": 0.28
+      },
+      "seconds": {
+        "mean": 37.42,
+        "se": 2.48
+      },
+      "blueDamage": {
+        "mean": 516.47,
+        "se": 23.7
+      },
+      "redDamage": {
+        "mean": 95.81,
+        "se": 6.29
+      },
+      "blueAccuracy": {
+        "mean": 0.61,
+        "se": 0.01
+      },
+      "meanEnemyDist": {
+        "mean": 37.75,
+        "se": 0.68
+      },
+      "cohesion": {
+        "mean": 17.85,
+        "se": 1.08
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.18,
+        "se": 0.0
+      },
+      "perfPeakMs": {
+        "mean": 1.91,
+        "se": 0.06
+      },
+      "stuck": 0,
+      "timeouts": 0
+    }
+  },
+  "findings": [
+    "SIN ENFRENTAMIENTO: t509-paq-cab-def - 1 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)"
+  ]
+}
