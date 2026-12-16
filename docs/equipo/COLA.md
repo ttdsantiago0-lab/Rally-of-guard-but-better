@@ -71,8 +71,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F518]] | O9 | lanzada | 2026-12-16 | Escala: ¿cumple 475 por bando con el bucle de flechas del juego? |
 | [[F534]] | O3 | lanzada | 2026-12-16 | El paquete de #5 en O1 y O3: 2.º lote de F530 |
 | [[F538]] | O2 | lanzada | 2026-12-16 | El paquete de #5 en aldea y caballería: 2.º lote de F509 |
-| [[F539]] | O5 | pendiente | 2026-12-16 | Jefes: ¿"4 escudos bastan contra el Ancient Remnant" sigue con los valores por defecto de hoy? |
-| [[F540]] | O7 | pendiente | 2026-12-16 | Guardias contra guardias: la fila M = 36 de la equivalencia, con los defectos de hoy |
+| [[F539]] | O5 | lanzada | 2026-12-16 | Jefes: ¿"4 escudos bastan contra el Ancient Remnant" sigue con los valores por defecto de hoy? |
+| [[F540]] | O7 | lanzada | 2026-12-16 | Guardias contra guardias: la fila M = 36 de la equivalencia, con los defectos de hoy |
 
 ## Cerradas recientes (20 de 506; todas en las notas de objetivo)
 
