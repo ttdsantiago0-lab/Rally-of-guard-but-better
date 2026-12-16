@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (42)
+## Vivas (44)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -70,6 +70,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F515]] | O7 | lanzada | 2026-12-16 | Cadena de órdenes con escuadra: ¿falla también la 2.ª orden si los azules tienen escuadra? |
 | [[F518]] | O9 | lanzada | 2026-12-16 | Escala: ¿cumple 475 por bando con el bucle de flechas del juego? |
 | [[F539]] | O5 | lanzada | 2026-12-16 | Jefes: ¿"4 escudos bastan contra el Ancient Remnant" sigue con los valores por defecto de hoy? |
+| [[F546]] | O7 | pendiente | 2026-12-16 | MANTENER_LINEA a 128 / 256: ¿se rompe por el ancla de la sim, por el reparto de huecos o por el camino? |
+| [[F547]] | O10 | pendiente | 2026-12-16 | Tabla de aldea: prudencia por tamaños, no por corridas |
 
 ## Cerradas recientes (20 de 514; todas en las notas de objetivo)
 
