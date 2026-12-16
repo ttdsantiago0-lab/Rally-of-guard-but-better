@@ -203,6 +203,25 @@ public final class UnitOrders {
     }
 
     private static void apply(ServerLevel level, Guard guard, String key, UnitOrder order) {
+        boolean slotKind = order.kind() == Kind.HOLD || order.kind() == Kind.MOVE || order.kind() == Kind.FALLBACK;
+        SlotPlan plan = simSlotPlan && slotKind && order.anchor() != null ? PLAN.get(key) : null;
+        if (plan != null && plan.version() != order.version()) plan = null;
+        Vec3 planned = plan == null ? null : plan.spot().get(guard.getUUID());
+        if (planned != null) { // F546 (sim only, slots:plan): the plan of this (key, version) already gives this guard its slot
+            net.hfstack.rallyguard.debug.sim.SimExtras.count("act:slotPlanHit");
+            double tempo = (order.tempo() <= 0 ? 1.0D : order.tempo()) * tempoOf(key);
+            SquadDirectives.Directive d = DIRECTIVE.get(key);
+            if (d == null) {
+                List<Guard> unit = membersFor(level, key, order);
+                if (!unit.contains(guard)) unit.add(guard);
+                d = DIRECTIVE.computeIfAbsent(key, k -> new SquadDirectives.Directive(kindFor(order.kind()),
+                        order.anchor(), order.facingYaw(), captainOf(unit), order.issuedTick(), 0, 1));
+            }
+            SquadDirectives.push(List.of(guard), d);
+            SlotQueue.enqueue(guard, planned, (order.kind() == Kind.FALLBACK ? 1.1D : 1.0D) * tempo);
+            if (order.style() != null) DirectiveRegistry.get(level).setFireMode(guard.getUUID(), order.style().name());
+            return;
+        }
         List<Guard> unit = membersFor(level, key, order);
         if (!unit.contains(guard)) unit.add(guard);
         FormationLayout layout = layoutOf(level, key, order);
@@ -224,7 +243,16 @@ public final class UnitOrders {
                 List<Vec3> slots = formation.positions(order.anchor(), order.facingYaw(), Math.max(1, unit.size()));
                 List<Integer> exposure = formation.exposureOrder(Math.max(1, unit.size()));
                 int slot = exposure.get(Math.min(rankInUnit, exposure.size() - 1));
-                SlotQueue.enqueue(guard, slots.get(Math.min(slot, slots.size() - 1)), (order.kind() == Kind.FALLBACK ? 1.1D : 1.0D) * tempo);
+                Vec3 spot = slots.get(Math.min(slot, slots.size() - 1));
+                if (simSlotPlan && plan == null) { // F546: first apply of this (key, version) makes the plan; a newcomer (plan without it) keeps today's path
+                    SlotPlan made = makePlan(formation, order, unit, slots, exposure);
+                    if (PLAN.size() > 4096) PLAN.clear();
+                    PLAN.put(key, made);
+                    net.hfstack.rallyguard.debug.sim.SimExtras.count("act:slotPlan");
+                    Vec3 mine = made.spot().get(guard.getUUID());
+                    if (mine != null) spot = mine;
+                }
+                SlotQueue.enqueue(guard, spot, (order.kind() == Kind.FALLBACK ? 1.1D : 1.0D) * tempo);
                 if (order.style() != null) DirectiveRegistry.get(level).setFireMode(guard.getUUID(), order.style().name());
             }
             case FIRE_STYLE -> {
@@ -254,6 +282,60 @@ public final class UnitOrders {
             case FOLLOW -> GuardModes.follow(guard);
             case RELAX, FREE -> GuardModes.free(guard);
         }
+    }
+
+    /**
+     * F546 (sim only, tags {@code slots:plan} / {@code slots:near}; false = the game's behaviour). {@code simSlotPlan}:
+     * the guard -> slot map of a HOLD / MOVE / FALLBACK directive is computed once per (key, version), with today's
+     * order and assignment, and read by every other guard of it. {@code simSlotNear} (implies the plan, LINE only):
+     * each row (same forward offset) gets the same guards as today's assignment, but inside the row guards sorted by
+     * their lateral coordinate (read once, now) take the row's slots sorted by their lateral offset.
+     */
+    public static boolean simSlotPlan = false;
+    public static boolean simSlotNear = false;
+
+    private record SlotPlan(long version, Map<UUID, Vec3> spot) {
+    }
+
+    private static final Map<String, SlotPlan> PLAN = new HashMap<>();
+
+    private static SlotPlan makePlan(Formation formation, UnitOrder order, List<Guard> unit, List<Vec3> slots, List<Integer> exposure) {
+        Map<UUID, Integer> slotOf = new HashMap<>();
+        for (int k = 0; k < unit.size(); k++) {
+            int s = exposure.get(Math.min(k, exposure.size() - 1));
+            slotOf.put(unit.get(k).getUUID(), Math.min(s, slots.size() - 1));
+        }
+        if (simSlotNear && order.shape() == FormationShape.LINE) {
+            List<double[]> local = formation.localOffsets(Math.max(1, unit.size()));
+            if (local.size() == slots.size()) {
+                double yawRad = Math.toRadians(order.facingYaw());
+                double rightX = -Math.cos(yawRad), rightZ = -Math.sin(yawRad); // as Formation.positions: right = (-forwardZ, forwardX)
+                Vec3 anchor = order.anchor();
+                Map<Long, List<Guard>> rows = new java.util.LinkedHashMap<>();
+                for (Guard g : unit) {
+                    Integer s = slotOf.get(g.getUUID());
+                    if (s == null) continue;
+                    rows.computeIfAbsent(Math.round(local.get(s)[1] * 4.0D), r -> new ArrayList<>()).add(g);
+                }
+                Map<UUID, Integer> near = new HashMap<>(slotOf);
+                for (List<Guard> row : rows.values()) {
+                    List<Integer> rowSlots = new ArrayList<>();
+                    for (Guard g : row) rowSlots.add(slotOf.get(g.getUUID()));
+                    if (new java.util.HashSet<>(rowSlots).size() != rowSlots.size()) continue; // shared slot: leave the row as today
+                    rowSlots.sort(java.util.Comparator.comparingDouble((Integer s) -> local.get(s)[0]));
+                    Map<UUID, Double> lat = new HashMap<>();
+                    for (Guard g : row) lat.put(g.getUUID(), (g.getX() - anchor.x) * rightX + (g.getZ() - anchor.z) * rightZ);
+                    List<Guard> byLat = new ArrayList<>(row);
+                    byLat.sort(java.util.Comparator.comparingDouble((Guard g) -> lat.get(g.getUUID())).thenComparing(Guard::getUUID));
+                    for (int i = 0; i < byLat.size(); i++) near.put(byLat.get(i).getUUID(), rowSlots.get(i));
+                }
+                slotOf = near;
+                net.hfstack.rallyguard.debug.sim.SimExtras.count("act:slotNear");
+            }
+        }
+        Map<UUID, Vec3> spot = new HashMap<>();
+        for (Map.Entry<UUID, Integer> e : slotOf.entrySet()) spot.put(e.getKey(), slots.get(e.getValue()));
+        return new SlotPlan(order.version(), spot);
     }
 
     /** E3B G1: the order's layout, else the one stored for the unit, else DEFAULT (always DEFAULT when disabled). */
@@ -328,6 +410,7 @@ public final class UnitOrders {
             }
         }
         if (simFreshAdhoc) MEMBERS.remove(key);
+        PLAN.remove(key); // F546
         ORDERS.remove(key);
         DIRECTIVE.remove(key);
     }
@@ -432,6 +515,7 @@ public final class UnitOrders {
         ORDERS.keySet().removeIf(k -> k.equals(prefix) || k.startsWith(prefix + "/"));
         DIRECTIVE.keySet().removeIf(k -> k.equals(prefix) || k.startsWith(prefix + "/"));
         TEMPO.keySet().removeIf(k -> k.equals(prefix) || k.startsWith(prefix + "/"));
+        PLAN.keySet().removeIf(k -> k.equals(prefix) || k.startsWith(prefix + "/")); // F546
     }
 
     public static void forget(UUID guardId) {
@@ -453,6 +537,7 @@ public final class UnitOrders {
         ADHOC_MEMBERS.clear();
         MEMBERS.clear();
         TEMPO.clear();
+        PLAN.clear(); // F546
         UNIT_INDEX.clear(); // F62
     }
 

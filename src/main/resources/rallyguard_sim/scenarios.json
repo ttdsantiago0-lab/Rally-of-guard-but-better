@@ -10580,6 +10580,39 @@
    ],
    "seeds": 30,
    "minutes": 3
+  },
+  "t546-huecos-calma128": {
+   "scenarios": [
+    "t546-calma-128-base",
+    "t546-calma-128-centro",
+    "t546-calma-128-plan",
+    "t546-calma-128-near",
+    "t546-calma-128-centro-near"
+   ],
+   "seeds": 30,
+   "minutes": 2
+  },
+  "t546-huecos-calma256": {
+   "scenarios": [
+    "t546-calma-256-base",
+    "t546-calma-256-centro",
+    "t546-calma-256-plan",
+    "t546-calma-256-near",
+    "t546-calma-256-centro-near"
+   ],
+   "seeds": 30,
+   "minutes": 2
+  },
+  "t546-huecos-pelea128": {
+   "scenarios": [
+    "t546-pelea-128-base",
+    "t546-pelea-128-centro",
+    "t546-pelea-128-plan",
+    "t546-pelea-128-near",
+    "t546-pelea-128-centro-near"
+   ],
+   "seeds": 30,
+   "minutes": 2
   }
  },
  "checks": [
@@ -168202,6 +168235,461 @@
    },
    "minutes": 3,
    "note": "F544: copia de t501-mismo-numero, tags = ['ord:fresh', 'standoff:stale', 'arrows:game', 'hold:firm', 'retreat:deaf', 'outnum:hurt']"
+  },
+  {
+   "id": "t546-calma-128-base",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "refuge:24",
+    "ordChain:AVANZAR@10,MANTENER_LINEA@25,RETIRARSE@40,AVANZAR@55,MANTENER_LINEA@70",
+    "family:cadena",
+    "fullTime",
+    "ord:fresh"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 128,
+    "role": "mix:shield=64,archer=64",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "note": "F546: copia de t521-calma-128-fresh (control)"
+  },
+  {
+   "id": "t546-calma-128-centro",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "refuge:24",
+    "ordChain:AVANZAR@10,MANTENER_LINEA@25,RETIRARSE@40,AVANZAR@55,MANTENER_LINEA@70",
+    "family:cadena",
+    "fullTime",
+    "ord:fresh",
+    "ord:anchorCentre"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 128,
+    "role": "mix:shield=64,archer=64",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "note": "F546: copia de t521-calma-128-fresh, tags = ['ord:anchorCentre']"
+  },
+  {
+   "id": "t546-calma-128-plan",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "refuge:24",
+    "ordChain:AVANZAR@10,MANTENER_LINEA@25,RETIRARSE@40,AVANZAR@55,MANTENER_LINEA@70",
+    "family:cadena",
+    "fullTime",
+    "ord:fresh",
+    "slots:plan"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 128,
+    "role": "mix:shield=64,archer=64",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "note": "F546: copia de t521-calma-128-fresh, tags = ['slots:plan']"
+  },
+  {
+   "id": "t546-calma-128-near",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "refuge:24",
+    "ordChain:AVANZAR@10,MANTENER_LINEA@25,RETIRARSE@40,AVANZAR@55,MANTENER_LINEA@70",
+    "family:cadena",
+    "fullTime",
+    "ord:fresh",
+    "slots:near"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 128,
+    "role": "mix:shield=64,archer=64",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "note": "F546: copia de t521-calma-128-fresh, tags = ['slots:near']"
+  },
+  {
+   "id": "t546-calma-128-centro-near",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "refuge:24",
+    "ordChain:AVANZAR@10,MANTENER_LINEA@25,RETIRARSE@40,AVANZAR@55,MANTENER_LINEA@70",
+    "family:cadena",
+    "fullTime",
+    "ord:fresh",
+    "ord:anchorCentre",
+    "slots:near"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 128,
+    "role": "mix:shield=64,archer=64",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "note": "F546: copia de t521-calma-128-fresh, tags = ['ord:anchorCentre', 'slots:near']"
+  },
+  {
+   "id": "t546-calma-256-base",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "refuge:24",
+    "ordChain:AVANZAR@10,MANTENER_LINEA@25,RETIRARSE@40,AVANZAR@55,MANTENER_LINEA@70",
+    "family:cadena",
+    "fullTime",
+    "ord:fresh"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 256,
+    "role": "mix:shield=128,archer=128",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "note": "F546: copia de t521-calma-256-fresh (control)"
+  },
+  {
+   "id": "t546-calma-256-centro",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "refuge:24",
+    "ordChain:AVANZAR@10,MANTENER_LINEA@25,RETIRARSE@40,AVANZAR@55,MANTENER_LINEA@70",
+    "family:cadena",
+    "fullTime",
+    "ord:fresh",
+    "ord:anchorCentre"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 256,
+    "role": "mix:shield=128,archer=128",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "note": "F546: copia de t521-calma-256-fresh, tags = ['ord:anchorCentre']"
+  },
+  {
+   "id": "t546-calma-256-plan",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "refuge:24",
+    "ordChain:AVANZAR@10,MANTENER_LINEA@25,RETIRARSE@40,AVANZAR@55,MANTENER_LINEA@70",
+    "family:cadena",
+    "fullTime",
+    "ord:fresh",
+    "slots:plan"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 256,
+    "role": "mix:shield=128,archer=128",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "note": "F546: copia de t521-calma-256-fresh, tags = ['slots:plan']"
+  },
+  {
+   "id": "t546-calma-256-near",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "refuge:24",
+    "ordChain:AVANZAR@10,MANTENER_LINEA@25,RETIRARSE@40,AVANZAR@55,MANTENER_LINEA@70",
+    "family:cadena",
+    "fullTime",
+    "ord:fresh",
+    "slots:near"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 256,
+    "role": "mix:shield=128,archer=128",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "note": "F546: copia de t521-calma-256-fresh, tags = ['slots:near']"
+  },
+  {
+   "id": "t546-calma-256-centro-near",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "refuge:24",
+    "ordChain:AVANZAR@10,MANTENER_LINEA@25,RETIRARSE@40,AVANZAR@55,MANTENER_LINEA@70",
+    "family:cadena",
+    "fullTime",
+    "ord:fresh",
+    "ord:anchorCentre",
+    "slots:near"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 256,
+    "role": "mix:shield=128,archer=128",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "note": "F546: copia de t521-calma-256-fresh, tags = ['ord:anchorCentre', 'slots:near']"
+  },
+  {
+   "id": "t546-pelea-128-base",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "refuge:24",
+    "ordChain:AVANZAR@10,MANTENER_LINEA@25,RETIRARSE@40,AVANZAR@55,MANTENER_LINEA@70",
+    "family:cadena",
+    "waves:50",
+    "wavePause:0",
+    "waveKinds:zombie",
+    "ord:fresh"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 128,
+    "role": "mix:shield=64,archer=64",
+    "rank": 1
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 96,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "note": "F546: copia de t521-pelea-128-fresh (control)"
+  },
+  {
+   "id": "t546-pelea-128-centro",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "refuge:24",
+    "ordChain:AVANZAR@10,MANTENER_LINEA@25,RETIRARSE@40,AVANZAR@55,MANTENER_LINEA@70",
+    "family:cadena",
+    "waves:50",
+    "wavePause:0",
+    "waveKinds:zombie",
+    "ord:fresh",
+    "ord:anchorCentre"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 128,
+    "role": "mix:shield=64,archer=64",
+    "rank": 1
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 96,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "note": "F546: copia de t521-pelea-128-fresh, tags = ['ord:anchorCentre']"
+  },
+  {
+   "id": "t546-pelea-128-plan",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "refuge:24",
+    "ordChain:AVANZAR@10,MANTENER_LINEA@25,RETIRARSE@40,AVANZAR@55,MANTENER_LINEA@70",
+    "family:cadena",
+    "waves:50",
+    "wavePause:0",
+    "waveKinds:zombie",
+    "ord:fresh",
+    "slots:plan"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 128,
+    "role": "mix:shield=64,archer=64",
+    "rank": 1
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 96,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "note": "F546: copia de t521-pelea-128-fresh, tags = ['slots:plan']"
+  },
+  {
+   "id": "t546-pelea-128-near",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "refuge:24",
+    "ordChain:AVANZAR@10,MANTENER_LINEA@25,RETIRARSE@40,AVANZAR@55,MANTENER_LINEA@70",
+    "family:cadena",
+    "waves:50",
+    "wavePause:0",
+    "waveKinds:zombie",
+    "ord:fresh",
+    "slots:near"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 128,
+    "role": "mix:shield=64,archer=64",
+    "rank": 1
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 96,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "note": "F546: copia de t521-pelea-128-fresh, tags = ['slots:near']"
+  },
+  {
+   "id": "t546-pelea-128-centro-near",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "refuge:24",
+    "ordChain:AVANZAR@10,MANTENER_LINEA@25,RETIRARSE@40,AVANZAR@55,MANTENER_LINEA@70",
+    "family:cadena",
+    "waves:50",
+    "wavePause:0",
+    "waveKinds:zombie",
+    "ord:fresh",
+    "ord:anchorCentre",
+    "slots:near"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 128,
+    "role": "mix:shield=64,archer=64",
+    "rank": 1
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 96,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "note": "F546: copia de t521-pelea-128-fresh, tags = ['ord:anchorCentre', 'slots:near']"
   }
  ]
 }

@@ -104,6 +104,8 @@ public final class SimExtras {
         net.hfstack.rallyguard.combat.FieldManual.simNoRankPriority = s.tags().contains("off:rankPriority"); // F511
         net.hfstack.rallyguard.tactics.Tactics.simPrioReal = s.tags().contains("prio:real"); // F511
         net.hfstack.rallyguard.force.UnitOrders.simFreshAdhoc = s.tags().contains("ord:fresh"); // F510
+        net.hfstack.rallyguard.force.UnitOrders.simSlotNear = s.tags().contains("slots:near"); // F546
+        net.hfstack.rallyguard.force.UnitOrders.simSlotPlan = s.tags().contains("slots:plan") || net.hfstack.rallyguard.force.UnitOrders.simSlotNear; // F546
         net.hfstack.rallyguard.combat.FieldManual.simNoScoot = s.tags().contains("off:scoot"); // F106
         net.hfstack.rallyguard.combat.FieldManual.simNoLowRetreat = s.tags().contains("off:lowRetreat"); // F159
         { // F172: noRule:<id> (repeatable) drops that force rule for this run
@@ -1817,7 +1819,9 @@ public final class SimExtras {
         }
         ordMark(alive); // F235 (no-op without ordResp)
         if (!alive.isEmpty() && ins != null) {
-            List<String> started = InstructionRunner.start(chLevel, chOwner, alive, ins, alive.get(0).position(), chYaw);
+            // F546 (sim only, ord:anchorCentre): the group centre as anchor, as the game gives (InstructionOrder.execute)
+            Vec3 anchor = scenario.tags().contains("ord:anchorCentre") ? InstructionRunner.centre(alive) : alive.get(0).position();
+            List<String> started = InstructionRunner.start(chLevel, chOwner, alive, ins, anchor, chYaw);
             boolean loose = false; // F515: "-=FAMILY" = the loose ad-hoc branch (key adhoc#owner#uuid)
             for (String st : started) if (st.startsWith("-=")) loose = true;
             EXTRA.put(p + "Adhoc", loose ? 1.0D : 0.0D);
@@ -1899,6 +1903,20 @@ public final class SimExtras {
         for (int i = 0; i < 3; i++) EXTRA.put(p + "Done10" + suf[i], den[i] == 0 ? -1 : Math.round(1000.0D * done[i] / den[i]) / 10.0D);
         EXTRA.put(p + "Live", alive == 0 ? -1 : Math.round(1000.0D * live / alive) / 1000.0D);
         for (int i = 0; i < CH_WHY.length; i++) if (why[i] > 0) EXTRA.put(p + "Why:" + CH_WHY[i], (double) why[i]);
+        { // F546 (measure only): horizontal distance P0 -> post of the guards holding a post at +10 s (median, P90; median of the non-compliant)
+            List<Double> dist = new java.util.ArrayList<>(), distNc = new java.util.ArrayList<>();
+            for (Guard g : CH_GUARDS) {
+                net.minecraft.core.BlockPos post = CH_POST.get(g.getUUID());
+                Vec3 p0 = CH_P0.get(g.getUUID());
+                if (post == null || p0 == null) continue;
+                double d = Math.hypot(post.getX() + 0.5D - p0.x, post.getZ() + 0.5D - p0.z);
+                dist.add(d);
+                if (!CH_DONE.containsKey(g.getUUID()) && !CH_DIED.containsKey(g.getUUID())) distNc.add(d);
+            }
+            EXTRA.put(p + "Dist50", chPct(dist, 0.5D));
+            EXTRA.put(p + "Dist90", chPct(dist, 0.9D));
+            EXTRA.put(p + "DistNc50", chPct(distNc, 0.5D));
+        }
         EXTRA.put(p + "NcFol", (double) ncFol);
         EXTRA.put(p + "NcPat", (double) ncPat);
     }
@@ -1929,6 +1947,14 @@ public final class SimExtras {
         EXTRA.put(p + "T50", chQuantile(0.5D));
         EXTRA.put(p + "T90", chQuantile(0.9D));
         chK = -1;
+    }
+
+    /** F546: the q-quantile (nearest rank) of a list of distances, rounded to 0.1; -1 = empty. */
+    private static double chPct(List<Double> v, double q) {
+        if (v.isEmpty()) return -1;
+        java.util.Collections.sort(v);
+        int k = Math.max(1, (int) Math.ceil(q * v.size()));
+        return Math.round(v.get(k - 1) * 10.0D) / 10.0D;
     }
 
     private static double chQuantile(double q) {
