@@ -2155,3 +2155,13 @@ Espejo 15 contra 15 netherita, rojo rango 0. Dos semillas (67300, 67700), n = 60
   siguen muriendo los 15.
 - No está en el juego: contra mobs ([[F513]]) el escenario estaba en el techo y no dice si el salto paga; y cambiar cómo
   eligen blanco los veteranos lo decide David.
+
+## Ronda F522: quitar el salto a la amenaza prioritaria no daña a los veteranos en la suite (2026-12-16; `tools/torneo-data/t522/`; solo sim)
+
+Las 36 filas de la regresión con el azul a rango 5, con y sin el salto (`off:rankPriority`), 8 semillas pareadas.
+
+- Confirmado (n = 8 por fila): sin el salto ninguna fila empeora más allá de 2,5 EE (0 de 68 pares fila×métrica). El
+  salto actúa en 26 de las 36 filas (esqueletos, creepers, olas, escolta, testudo, tiradores).
+- Sigue sin estar en el juego: lo decide David (cambia cómo eligen blanco los veteranos).
+- Aviso por confirmar: a rango 5, con o sin salto, las filas cuerpo a cuerpo caen frente al rango 1 del mismo día
+  (esqueleto-mele 7/8 → 0/8, zombi-escudo 6/8 → 1–2/8); las de arco y línea no.
