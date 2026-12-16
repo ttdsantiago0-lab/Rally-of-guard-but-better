@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (42)
+## Vivas (44)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -70,6 +70,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F515]] | O7 | lanzada | 2026-12-16 | Cadena de órdenes con escuadra: ¿falla también la 2.ª orden si los azules tienen escuadra? |
 | [[F518]] | O9 | lanzada | 2026-12-16 | Escala: ¿cumple 475 por bando con el bucle de flechas del juego? |
 | [[F539]] | O5 | lanzada | 2026-12-16 | Jefes: ¿"4 escudos bastan contra el Ancient Remnant" sigue con los valores por defecto de hoy? |
+| [[F543]] | O7 | pendiente | 2026-12-16 | Rally contra GV sin sesgo de arco: 2.ª semilla y M = 14 / 16 |
+| [[F544]] | O7 | pendiente | 2026-12-16 | La organización vence al equipo (D-0036) con el paquete de seis de #5 |
 
 ## Cerradas recientes (20 de 511; todas en las notas de objetivo)
 
@@ -82,7 +84,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F526]] | O7 | (en [[Turnos 2026-12-16]]) CONFIRMA |
 | [[F527]] | O2 | (en [[Turnos 2026-12-16]]) 49752138015), analista de [[F531]] (regresión, build verde). Veredicto nuevo: [[F527]] (aldea NO CUESTA, caballería |
 | [[F528]] | O7 | CARO |
-| [[F529]] | O9 | (en [[Turnos 2026-12-16]]) [[F536]] NO DAÑA (dos semillas). En vuelo: lote de [[F529]] (escala, run 49752134422 aún corriendo) y el de caballería |
+| [[F529]] | O9 | (en [[Turnos 2026-12-16]]) Veredictos nuevos: [[F529]] CONFIRMA (O9 = 475 con dos semillas), [[F534]] y [[F538]] cab NO DAÑAN, [[F540]] EMPATA EN 36 |
 | [[F530]] | O3 | NO DAÑA |
 | [[F531]] | O7 | VERDE |
 | [[F532]] | O7 | (en [[Turnos 2026-12-16]]) CONFIRMA |
@@ -91,7 +93,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F535]] | O7 | VERDE |
 | [[F536]] | O6 | (en [[Turnos 2026-12-16]]) 1. F537 MEJORA NO BASTA (O10 → Fable); F536 NO DAÑA con dos semillas. |
 | [[F537]] | O10 | (en [[Turnos 2026-12-16]]) 1. F537 MEJORA NO BASTA (O10 → Fable); F536 NO DAÑA con dos semillas. |
-| [[F538]] | O2 | (en [[Turnos 2026-12-16]]) NO DAÑA |
+| [[F538]] | O2 | (en [[Turnos 2026-12-16]]) Veredictos nuevos: [[F529]] CONFIRMA (O9 = 475 con dos semillas), [[F534]] y [[F538]] cab NO DAÑAN, [[F540]] EMPATA EN 36 |
 | [[F540]] | O7 | EMPATA EN 36 |
 | [[F541]] | O7 | SE MANTIENE |
 | [[F542]] | O7 | SE MANTIENE ≥ 1,5× |
