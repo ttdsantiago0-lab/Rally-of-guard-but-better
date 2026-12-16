@@ -2229,3 +2229,10 @@ En la caballería les cuesta: apagarla da +0,97 vivos de 8 (2,7 EE) y 11 s menos
 recupera igual. En la aldea apagarla no cambia nada medible, pero "herido" gana más (victoria estricta 70 → 97 %,
 +0,77 vivos, 2,6 EE; una semilla). **Confirmado: "herido" no pierde frente a apagar en ninguna base.** No está en el
 juego (decide David).
+
+## Ronda F532: 2.ª semilla de veteranos en aldea y caballería (2026-12-16; `tools/torneo-data/t532/`; solo sim)
+
+Rango 5, seed 72700, unida a F527 (n = 60, dos semillas). **Confirmado: con "herido" (`outnum:hurt`) la retirada por
+inferioridad deja de costar en la caballería (+1,10 vivos de 8, 4,6 EE) y en la aldea (+0,65 vivos, 2,8 EE; victoria
+estricta 68 → 92 %).** Que "herido" gane incluso a apagar la regla en la aldea no se repitió (1,3 EE): fue de una
+semilla. No está en el juego (decide David).
