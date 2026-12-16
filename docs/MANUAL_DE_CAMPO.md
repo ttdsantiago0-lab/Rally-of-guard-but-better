@@ -2186,6 +2186,14 @@ por encima: esqueleto-mele 2/30 → 27/30, zombi-escudo 6/30 → 29/30, vivos +2
 Hasta que se arregle esa regla en el juego, no conviene llevar guardias de rango 5 contra hordas cuerpo a cuerpo.
 
 
+## Ronda F526: "herido" en la retirada por inferioridad, 2.ª semilla y filas a distancia (2026-12-16; `tools/torneo-data/t526/`; solo sim)
+
+Rango 5, n = 30 pareadas, seed 71100. Con `outnum:hurt` el veterano vuelve a ganar en las 4 filas cuerpo a cuerpo
+(vivos +2,1 a +5,9 de 8 frente a hoy, 3,5–20,9 EE), igual que con la regla apagada (≤ 1,1 EE en las 8 filas).
+A distancia la regla de hoy solo estorba en esqueleto-arco (−0,5 vivos, +5,7 s) y "herido" lo arregla; zombi-arco,
+línea y creeper no discriminan. **Confirmado con 2 semillas (F525 + F526)**; frente a apagarla, la regla no aporta
+nada medible. No está en el juego (decide David).
+
 ## Ronda F525: exigir "herido" a la retirada por inferioridad salva al rango 5 (2026-12-16; `tools/torneo-data/t525/`; solo sim)
 
 Mismas 4 filas cuerpo a cuerpo a rango 5 (n = 30 pareadas, seed 70700). Si el paso 4 de `AdvancedCore` solo retira al
