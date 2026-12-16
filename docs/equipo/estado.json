@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-16T05:40:00Z",
+  "ultimo_turno": "2026-12-16T05:32:48Z",
   "dia": "2026-12-16",
   "turnos_hoy": {
     "orquestador": 3,
@@ -147,7 +147,8 @@
     "11-dic t1: los turnos del equipo fallaron al arrancar desde el 10-dic 06:40 UTC (is_error del motor) y el equipo estuvo ~22 h parado con dos lotes sin leer. Informar a David (no bloquea)",
     "11-dic t3: escolta (regla_escolta): F479 descarta el entorno (main 8/32 hoy) pero no separa commits; la biseccion por commit necesita una etiqueta git sobre ac89d12c y luego e9d41eac (hoy prohibido crear ramas/etiquetas). Preguntado en #5",
     "15-dic t1 (Fable): David respondio #5 el 14-dic. APROBADO para despues de la regresion en verde (no aplicar antes): O2 standoff:stale al juego con clave de config; arrows:ttl al juego con 100 ticks; hold:firm; retreat:deaf en las retiradas que ordena el jugador; saltarse la espera del lider en ordenes del jugador (seguir bajando el coste de -5,8 pp); arsenal:hurtEnemy y culatazo de Scorched Guns. NO por defecto: arco de Rally 2x (queda como opcion de config). O8 cerrado en 900; O10 meta fuera de la aldea. Issue #5 se cierra cuando la escolta vuelva a verde. La pregunta de las etiquetas git quedo sin respuesta: no se crean",
-    "15-dic t1: el equipo estuvo parado del 11-dic 05:45 al 15-dic (estado.json con marcas de conflicto); F481 y F484 terminaron sin leer y F483 nunca se lanzo. Informar a David (no bloquea)"
+    "15-dic t1: el equipo estuvo parado del 11-dic 05:45 al 15-dic (estado.json con marcas de conflicto); F481 y F484 terminaron sin leer y F483 nunca se lanzo. Informar a David (no bloquea)",
+    "16-dic t4 (Opus): la concurrencia de equipo.yml (un pendiente por rol) cancelo 2 turnos de analista (runs 49726324415, 49726419214); relanzado un analista con la lista explicita de lotes (F510, F512, F513, F462). No bloquea; avisar a David si se repite"
   ],
   "despachadas": [
     "F15",
@@ -459,7 +460,8 @@
     "F509 (15-dic t23, Opus): paquete de #5 fuera de su contexto (aldea del juego t110 sincob, Ignis a6, caballeria t506-full), def vs paq, bestiario, seed 66900; en vuelo F505 (escala), analista de F504",
     "analista F509 fila Ignis (re: 49571507170 cancelado en cola) -> 49577527624, 15-dic t26",
     "F510+F511 (16-dic t1, Fable -> un ejecutor Opus)",
-    "F512+F513 (un solo ejecutor, 16-dic t3)"
+    "F512+F513 (un solo ejecutor, 16-dic t3)",
+    "F462 analista (16-dic t4, Opus): lote t478-termopilas16 sin leer desde 10-dic, junto a F510/F512/F513"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -817,7 +819,7 @@
     "F465": "despachada 10-dic t4 (t481-monte-piezas, seed 58200)",
     "F466": "CERRADA: SESGA (lod3/lod4 28/28 a 600 pero vivos +5 EE); control 22/28 vs 0/23 en F439 -> replica F475",
     "F467": "despachada 10-dic t4 (t483-vado-cal, n=5, seed 58600)",
-    "F462": "lote terminado (run 48468235814), falta veredicto del analista",
+    "F462": "16-dic t4: analista despachado para t478-termopilas16 (run 48468235814)",
     "F468": "despachada 10-dic t5",
     "F469": "CERRADA: SOLO EN AVANZAR (pico de flanquear no es el reparto; leer codigo, Fable)",
     "F470": "CERRADA: CONFIRMA vado s4a4 r40, union n=60 +0,83 vivos z 5,9",
