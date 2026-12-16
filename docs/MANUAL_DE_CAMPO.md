@@ -2193,3 +2193,10 @@ veterano desbordado **y con menos de la mitad de vida** (`outnum:hurt`), gana co
 +5,7 de 8 frente a hoy, 5,6–14,2 EE; igual que el techo, ≤ 0,5 EE) y la regla sigue actuando a veces (25 retiradas en
 120 corridas, frente a 5933). Exigir "solo" (`outnum:alone`) nunca dispara: equivale a apagarla. Primer lote; falta
 2.ª semilla y filas a distancia. No está en el juego (decide David).
+
+## Ronda 518 (F518): 475 por bando con el bucle de flechas del juego (2026-12-16; `tools/torneo-data/t518/`; solo sim)
+
+- Sin mods y sin jugador, 475 contra 475: sin quitar flechas cumple 20 de 42 corridas (p99 51,3 ms); con el bucle de
+  juego (`arrows:game`, flechas clavadas fuera a los 5 s) cumple **42 de 42** (p99 41,3, peor 49,5), igual que con
+  `arrows:ttl:100`. **Confirmado (solo sim, n = 42 pareadas): el tope sube a 475 por bando**; 500 sigue sin cumplir
+  (F501). En el juego el bucle existe apagado hasta que David lo encienda.
