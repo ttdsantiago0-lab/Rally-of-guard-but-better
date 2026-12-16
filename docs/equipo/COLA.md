@@ -70,7 +70,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F515]] | O7 | lanzada | 2026-12-16 | Cadena de órdenes con escuadra: ¿falla también la 2.ª orden si los azules tienen escuadra? |
 | [[F518]] | O9 | lanzada | 2026-12-16 | Escala: ¿cumple 475 por bando con el bucle de flechas del juego? |
 | [[F527]] | O2 | lanzada | 2026-12-16 | Veteranos de rango 5 en la aldea (O2) y en la caballería (O4): ¿la retirada OUTNUMBERED les cuesta? |
-| [[F529]] | O9 | pendiente | 2026-12-16 | Escala: 2.º lote de 475 por bando con el bucle de flechas del juego |
+| [[F529]] | O9 | lanzada | 2026-12-16 | Escala: 2.º lote de 475 por bando con el bucle de flechas del juego |
 
 ## Cerradas recientes (20 de 498; todas en las notas de objetivo)
 
