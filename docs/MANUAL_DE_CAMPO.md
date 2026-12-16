@@ -2165,3 +2165,11 @@ Las 36 filas de la regresión con el azul a rango 5, con y sin el salto (`off:ra
 - Sigue sin estar en el juego: lo decide David (cambia cómo eligen blanco los veteranos).
 - Aviso por confirmar: a rango 5, con o sin salto, las filas cuerpo a cuerpo caen frente al rango 1 del mismo día
   (esqueleto-mele 7/8 → 0/8, zombi-escudo 6/8 → 1–2/8); las de arco y línea no.
+
+## Ronda F523: el rango 5 se hunde en cuerpo a cuerpo por `AdvancedCore` (2026-12-16; `tools/torneo-data/t523/`; solo sim)
+
+Rangos 1–5 con el mismo equipo en 4 filas de la suite (n = 30 pareadas, seed 70300). Rangos 1–4 iguales salvo
+esqueleto-mele, que cae poco a poco desde r3 (vivos 7,3 → 6,0 → 4,4). En r5 caen las 4 filas (vivos −2 a −6 de 8,
+3–17 EE): esqueleto-mele 29/30 → 0/30, zombi-escudo 30/30 → 2/30. Solo en r5 hay decisiones de `AdvancedCore` y
+retiradas `OUTNUMBERED` (47 por corrida). Causa candidata, sin probar: la retirada por inferioridad del paso 4 de
+`AdvancedCore`. Hasta medirlo, no conviene llevar guardias de rango 5 contra hordas cuerpo a cuerpo.

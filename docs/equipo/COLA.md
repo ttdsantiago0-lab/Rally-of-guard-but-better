@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (43)
+## Vivas (42)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -70,13 +70,11 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F515]] | O7 | lanzada | 2026-12-16 | Cadena de órdenes con escuadra: ¿falla también la 2.ª orden si los azules tienen escuadra? |
 | [[F518]] | O9 | lanzada | 2026-12-16 | Escala: ¿cumple 475 por bando con el bucle de flechas del juego? |
 | [[F521]] | O7 | lanzada | 2026-12-16 | Instrucciones a escala: ¿aguanta `ord:fresh` la cadena de 5 órdenes con 128 y 256 guardias? |
-| [[F523]] | O7 | lanzada | 2026-12-16 | Veteranos en cuerpo a cuerpo: ¿desde qué rango se hunden? |
 
-## Cerradas recientes (20 de 491; todas en las notas de objetivo)
+## Cerradas recientes (20 de 492; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F500]] | O1 | SE MANTIENE |
 | [[F501]] | O9 | (en [[Turnos 2026-12-15]]) 1. F501 NO MIDE: a 500 no hay borde; el coste del 100 es estable (+1,6 ms p99). |
 | [[F502]] | O6 | (en [[Turnos 2026-12-15]]) Veredictos nuevos. |
 | [[F503]] | O2 | HECHO |
@@ -96,6 +94,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F519]] | O7 | (en [[Turnos 2026-12-16]]) Veredictos nuevos. |
 | [[F520]] | O7 | VERDE |
 | [[F522]] | O7 | VERDE |
+| [[F523]] | O7 | ESCALÓN EN 5 (AdvancedCore) |
 
 ## Objetivos
 
