@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-16T08:30:00Z",
+  "ultimo_turno": "2026-12-16T08:41:30Z",
   "dia": "2026-12-16",
   "turnos_hoy": {
     "orquestador": 18,
@@ -475,7 +475,8 @@
     "F526 (16-dic t15, Opus)",
     "F527+F528 (16-dic t16, Opus, un solo ejecutor): r5/r5o/r5h en t110-aldea-juego-sincob y t506-full seed 71500; coste p99 ord:fresh sin lote",
     "F529+F530 (un solo ejecutor, run 49751985326)",
-    "F531 (16-dic t18, Opus, un solo ejecutor, run 49753861535): clave TOML [veterancy] outnumberedNeedsHurt apagada + regresion"
+    "F531 (16-dic t18, Opus, un solo ejecutor, run 49753861535): clave TOML [veterancy] outnumberedNeedsHurt apagada + regresion",
+    "F532"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -893,9 +894,11 @@
     "F526": "CERRADA: CONFIRMA (outnum:hurt, 2 semillas, 8 filas sin dano) -> F531",
     "F527": "despachada 16-dic t16: t527-vet-aldea + t527-vet-cab, seed 71500",
     "F528": "despachada 16-dic t16: sin lote, analisis de t521-cadena-escala",
-    "F531": "despachada 16-dic t18: Java pequeno (clave apagada) + preset regresion"
+    "F531": "despachada 16-dic t18: Java pequeno (clave apagada) + preset regresion",
+    "F532": "despachada 16-dic t19 (ejecutor run 49755813139): 2.o lote de F527, seed 72700"
   },
   "pendiente_fable": [
+    "PENDIENTE 16-dic t19 (Opus): F527 NO CUESTA aldea / CUESTA Y ARREGLA caballeria -> F532 (2.o lote seed 72700, run 49755813139). En vuelo F529, F530 (lotes), F531 (analista). Para Fable sin cambio: r5h ~ r5o (paso 4: quitar o redisenar), MANTENER_LINEA a 128/256 y coste p99 de ord:fresh (F528 CARO), Termopilas, salto contra blazes, F496, F484, GvG, O9 > 475",
     "PENDIENTE 16-dic t18 (Opus): F526 CONFIRMA -> F531 (clave TOML apagada + regresion, run 49753861535). En vuelo F527, F529, F530 (lotes). Para Fable sin cambio: r5h ~ r5o (la regla OUTNUMBERED no aporta frente a apagarla: ¿quitar o redisenar el paso 4?), MANTENER_LINEA a 128/256 y coste p99 de ord:fresh (F528 CARO), Termopilas, salto contra blazes, F496, F484, GvG, O9 > 475",
     "PENDIENTE 16-dic t17 (Opus): F529 (2.o lote O9 a 475, seed 71900) y F530 (paquete #5 en O1/O3, seed 72300) despachadas. En vuelo F527 (lote), F526 (analista). Para Fable sin cambio: MANTENER_LINEA a 128/256 y coste p99 de ord:fresh (F528 CARO), paso 4 si F526 da daño o NO, Termopilas, salto contra blazes, F496, F484, GvG, O9 > 475",
     "PENDIENTE 16-dic t16 (Opus): F521 SE ROMPE CON N -> Fable lee reparto de huecos de MANTENER_LINEA a 128/256. F527 (r5 en aldea O2 y caballeria O4, seed 71500) y F528 (coste p99 ord:fresh con datos F521, sin lote) despachadas. En vuelo analistas F518, F526. Para Fable sin cambio: paso 4 si F526 da daño o NO, Termopilas, salto contra blazes, F496, F484, GvG, O9 > 450",

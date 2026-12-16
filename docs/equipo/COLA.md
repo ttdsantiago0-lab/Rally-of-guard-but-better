@@ -69,13 +69,12 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F483]] |  | descartada | 2026-12-11 | Escolta roja: 2.º lote `main` contra rama (unión n = 64 por brazo) |
 | [[F515]] | O7 | lanzada | 2026-12-16 | Cadena de órdenes con escuadra: ¿falla también la 2.ª orden si los azules tienen escuadra? |
 | [[F518]] | O9 | lanzada | 2026-12-16 | Escala: ¿cumple 475 por bando con el bucle de flechas del juego? |
-| [[F531]] | O7 | lanzada | 2026-12-16 | Veteranos: clave TOML `outnumberedNeedsHurt` apagada y regresión |
+| [[F532]] | O7 | pendiente | 2026-12-16 | Veteranos en aldea y caballería: 2.º lote de F527 |
 
-## Cerradas recientes (20 de 500; todas en las notas de objetivo)
+## Cerradas recientes (20 de 501; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F509]] | O2 | Veredicto F509 completo: NO DAÑA |
 | [[F510]] | O7 | APRUEBA |
 | [[F511]] | O7 | PARCIAL — la causa es el cambio por prioridad, no "todo guardia cuenta" |
 | [[F512]] | O7 | CONFIRMA |
@@ -91,10 +90,11 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F524]] | O7 | CAUSA CONFIRMADA |
 | [[F525]] | O7 | (en [[Turnos 2026-12-16]]) Veredictos nuevos. |
 | [[F526]] | O7 | (en [[Turnos 2026-12-16]]) CONFIRMA |
-| [[F527]] | O2 | (en [[Turnos 2026-12-16]]) NO CUESTA |
+| [[F527]] | O2 | (en [[Turnos 2026-12-16]]) 49752138015), analista de [[F531]] (regresión, build verde). Veredicto nuevo: [[F527]] (aldea NO CUESTA, caballería |
 | [[F528]] | O7 | CARO |
 | [[F529]] | O9 | (en [[Turnos 2026-12-16]]) CONFIRMA |
 | [[F530]] | O3 | (en [[Turnos 2026-12-16]]) CONFIRMA |
+| [[F531]] | O7 | (en [[Turnos 2026-12-16]]) 49752138015), analista de [[F531]] (regresión, build verde). Veredicto nuevo: [[F527]] (aldea NO CUESTA, caballería |
 
 ## Objetivos
 
