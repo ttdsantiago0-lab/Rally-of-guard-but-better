@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (43)
+## Vivas (42)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -69,15 +69,12 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F483]] |  | descartada | 2026-12-11 | Escolta roja: 2.º lote `main` contra rama (unión n = 64 por brazo) |
 | [[F515]] | O7 | lanzada | 2026-12-16 | Cadena de órdenes con escuadra: ¿falla también la 2.ª orden si los azules tienen escuadra? |
 | [[F518]] | O9 | lanzada | 2026-12-16 | Escala: ¿cumple 475 por bando con el bucle de flechas del juego? |
-| [[F527]] | O2 | lanzada | 2026-12-16 | Veteranos de rango 5 en la aldea (O2) y en la caballería (O4): ¿la retirada OUTNUMBERED les cuesta? |
-| [[F529]] | O9 | lanzada | 2026-12-16 | Escala: 2.º lote de 475 por bando con el bucle de flechas del juego |
+| [[F531]] | O7 | pendiente | 2026-12-16 | Veteranos: clave TOML `outnumberedNeedsHurt` apagada y regresión |
 
-## Cerradas recientes (20 de 498; todas en las notas de objetivo)
+## Cerradas recientes (20 de 500; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F507]] | O2 | VERDE |
-| [[F508]] | O2 | (en [[Turnos 2026-12-15]]) Veredictos nuevos. |
 | [[F509]] | O2 | Veredicto F509 completo: NO DAÑA |
 | [[F510]] | O7 | APRUEBA |
 | [[F511]] | O7 | PARCIAL — la causa es el cambio por prioridad, no "todo guardia cuenta" |
@@ -93,9 +90,11 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F523]] | O7 | ESCALÓN EN 5 (AdvancedCore) |
 | [[F524]] | O7 | CAUSA CONFIRMADA |
 | [[F525]] | O7 | (en [[Turnos 2026-12-16]]) Veredictos nuevos. |
-| [[F526]] | O7 | (en [[Turnos 2026-12-16]]) 5. Fable: MANTENER_LINEA a 128/256, paso 4 si F526 da daño o NO; Termópilas, salto contra blazes, F496, F484, GvG, O9 > 450. |
+| [[F526]] | O7 | (en [[Turnos 2026-12-16]]) CONFIRMA |
+| [[F527]] | O2 | (en [[Turnos 2026-12-16]]) CONFIRMA |
 | [[F528]] | O7 | CARO |
-| [[F530]] | O3 | (en [[Turnos 2026-12-16]]) [[F530]] (retirada y armas, O3 + O1): [[F509]] dio NO DAÑA del paquete de #5 en aldea, Ignis y caballería; faltan |
+| [[F529]] | O9 | (en [[Turnos 2026-12-16]]) CONFIRMA |
+| [[F530]] | O3 | (en [[Turnos 2026-12-16]]) CONFIRMA |
 
 ## Objetivos
 
