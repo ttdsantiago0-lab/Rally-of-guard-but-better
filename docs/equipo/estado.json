@@ -479,7 +479,7 @@
     "F532",
     "F533+F534 (16-dic t21, Opus, un solo ejecutor): paquete de #5 en GvG (t169-gvg-gv-8/12) seed 73100; 2.o lote de F530 (O1/O3) seed 73300; en vuelo F529 y analista de F532",
     "F535 (16-dic t22, Opus, ejecutor run 49762182505): regresion con el paquete de seis (+outnum:hurt), seed 73700; en vuelo F529, F533 (analista), F534",
-    "F536 (16-dic t23, Opus, un solo ejecutor): 2.o lote de F509 fila Ignis (t509-paq-ignis, bestiario) seed 73900; en vuelo F529, F534, F535 (analista)"
+    "F536 (16-dic t23, Opus, un solo ejecutor, run 49764415835): 2.o lote de F509 fila Ignis (t509-paq-ignis, bestiario) seed 73900; en vuelo F529, F534, F535 (analista)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
