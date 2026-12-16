@@ -1,0 +1,743 @@
+{
+  "batch": "20261216-104552-t543-equivale-gv-sinsesgo",
+  "preset": "t543-equivale-gv-sinsesgo",
+  "tickrate": "sprint",
+  "runs": 361,
+  "scenarios": {
+    "t543-x-r8-gv12": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.43,
+        "se": 0.09
+      },
+      "redWin": {
+        "mean": 0.57,
+        "se": 0.09
+      },
+      "blueSurvivors": {
+        "mean": 1.87,
+        "se": 0.45
+      },
+      "redSurvivors": {
+        "mean": 2.9,
+        "se": 0.59
+      },
+      "blueCasualties": {
+        "mean": 6.13,
+        "se": 0.45
+      },
+      "seconds": {
+        "mean": 28.57,
+        "se": 1.27
+      },
+      "blueDamage": {
+        "mean": 226.53,
+        "se": 9.02
+      },
+      "redDamage": {
+        "mean": 163.47,
+        "se": 5.74
+      },
+      "blueAccuracy": {
+        "mean": 0.69,
+        "se": 0.02
+      },
+      "meanEnemyDist": {
+        "mean": 8.05,
+        "se": 0.65
+      },
+      "cohesion": {
+        "mean": 9.05,
+        "se": 0.53
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.02,
+        "se": 0.01
+      },
+      "perfPeakMs": {
+        "mean": 0.53,
+        "se": 0.37
+      },
+      "stuck": 0,
+      "timeouts": 0
+    },
+    "t543-x-gv12-r8": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.43,
+        "se": 0.09
+      },
+      "redWin": {
+        "mean": 0.57,
+        "se": 0.09
+      },
+      "blueSurvivors": {
+        "mean": 2.07,
+        "se": 0.5
+      },
+      "redSurvivors": {
+        "mean": 2.1,
+        "se": 0.4
+      },
+      "blueCasualties": {
+        "mean": 9.93,
+        "se": 0.5
+      },
+      "seconds": {
+        "mean": 26.89,
+        "se": 1.11
+      },
+      "blueDamage": {
+        "mean": 159.75,
+        "se": 5.36
+      },
+      "redDamage": {
+        "mean": 236.79,
+        "se": 8.8
+      },
+      "blueAccuracy": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "meanEnemyDist": {
+        "mean": 7.79,
+        "se": 0.22
+      },
+      "cohesion": {
+        "mean": 9.28,
+        "se": 0.33
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.02,
+        "se": 0.0
+      },
+      "perfPeakMs": {
+        "mean": 0.17,
+        "se": 0.03
+      },
+      "stuck": 0,
+      "timeouts": 0
+    },
+    "t543-x-r8-gv14": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.03,
+        "se": 0.03
+      },
+      "redWin": {
+        "mean": 0.97,
+        "se": 0.03
+      },
+      "blueSurvivors": {
+        "mean": 0.13,
+        "se": 0.13
+      },
+      "redSurvivors": {
+        "mean": 8.13,
+        "se": 0.51
+      },
+      "blueCasualties": {
+        "mean": 7.87,
+        "se": 0.13
+      },
+      "seconds": {
+        "mean": 20.23,
+        "se": 0.6
+      },
+      "blueDamage": {
+        "mean": 188.28,
+        "se": 8.38
+      },
+      "redDamage": {
+        "mean": 185.45,
+        "se": 0.89
+      },
+      "blueAccuracy": {
+        "mean": 0.79,
+        "se": 0.02
+      },
+      "meanEnemyDist": {
+        "mean": 5.48,
+        "se": 0.1
+      },
+      "cohesion": {
+        "mean": 6.69,
+        "se": 0.3
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.01,
+        "se": 0.0
+      },
+      "perfPeakMs": {
+        "mean": 0.48,
+        "se": 0.29
+      },
+      "stuck": 0,
+      "timeouts": 0
+    },
+    "t543-x-gv14-r8": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.93,
+        "se": 0.05
+      },
+      "redWin": {
+        "mean": 0.07,
+        "se": 0.05
+      },
+      "blueSurvivors": {
+        "mean": 9.1,
+        "se": 0.58
+      },
+      "redSurvivors": {
+        "mean": 0.17,
+        "se": 0.12
+      },
+      "blueCasualties": {
+        "mean": 4.9,
+        "se": 0.58
+      },
+      "seconds": {
+        "mean": 19.74,
+        "se": 0.82
+      },
+      "blueDamage": {
+        "mean": 183.07,
+        "se": 1.46
+      },
+      "redDamage": {
+        "mean": 175.85,
+        "se": 8.96
+      },
+      "blueAccuracy": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "meanEnemyDist": {
+        "mean": 7.61,
+        "se": 0.13
+      },
+      "cohesion": {
+        "mean": 9.21,
+        "se": 0.21
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.01,
+        "se": 0.0
+      },
+      "perfPeakMs": {
+        "mean": 0.19,
+        "se": 0.03
+      },
+      "stuck": 0,
+      "timeouts": 0
+    },
+    "t543-x-r8-gv16": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "redWin": {
+        "mean": 1.0,
+        "se": 0.0
+      },
+      "blueSurvivors": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "redSurvivors": {
+        "mean": 11.2,
+        "se": 0.53
+      },
+      "blueCasualties": {
+        "mean": 8.0,
+        "se": 0.0
+      },
+      "seconds": {
+        "mean": 20.47,
+        "se": 0.94
+      },
+      "blueDamage": {
+        "mean": 180.9,
+        "se": 9.08
+      },
+      "redDamage": {
+        "mean": 185.23,
+        "se": 0.71
+      },
+      "blueAccuracy": {
+        "mean": 0.81,
+        "se": 0.02
+      },
+      "meanEnemyDist": {
+        "mean": 5.16,
+        "se": 0.1
+      },
+      "cohesion": {
+        "mean": 7.67,
+        "se": 0.42
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.01,
+        "se": 0.0
+      },
+      "perfPeakMs": {
+        "mean": 0.18,
+        "se": 0.03
+      },
+      "stuck": 0,
+      "timeouts": 0
+    },
+    "t543-x-gv16-r8": {
+      "n": 30,
+      "blueWin": {
+        "mean": 1.0,
+        "se": 0.0
+      },
+      "redWin": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "blueSurvivors": {
+        "mean": 10.33,
+        "se": 0.38
+      },
+      "redSurvivors": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "blueCasualties": {
+        "mean": 5.67,
+        "se": 0.38
+      },
+      "seconds": {
+        "mean": 20.74,
+        "se": 0.73
+      },
+      "blueDamage": {
+        "mean": 186.09,
+        "se": 0.65
+      },
+      "redDamage": {
+        "mean": 187.13,
+        "se": 5.85
+      },
+      "blueAccuracy": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "meanEnemyDist": {
+        "mean": 8.71,
+        "se": 0.27
+      },
+      "cohesion": {
+        "mean": 10.69,
+        "se": 0.31
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.01,
+        "se": 0.0
+      },
+      "perfPeakMs": {
+        "mean": 0.26,
+        "se": 0.07
+      },
+      "stuck": 0,
+      "timeouts": 0
+    },
+    "t543-a-r8-gv12": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.7,
+        "se": 0.09
+      },
+      "redWin": {
+        "mean": 0.3,
+        "se": 0.09
+      },
+      "blueSurvivors": {
+        "mean": 2.67,
+        "se": 0.42
+      },
+      "redSurvivors": {
+        "mean": 1.03,
+        "se": 0.34
+      },
+      "blueCasualties": {
+        "mean": 5.33,
+        "se": 0.42
+      },
+      "seconds": {
+        "mean": 28.49,
+        "se": 0.6
+      },
+      "blueDamage": {
+        "mean": 256.47,
+        "se": 2.94
+      },
+      "redDamage": {
+        "mean": 160.25,
+        "se": 4.09
+      },
+      "blueAccuracy": {
+        "mean": 0.75,
+        "se": 0.01
+      },
+      "meanEnemyDist": {
+        "mean": 10.62,
+        "se": 0.16
+      },
+      "cohesion": {
+        "mean": 4.99,
+        "se": 0.15
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.02,
+        "se": 0.0
+      },
+      "perfPeakMs": {
+        "mean": 0.17,
+        "se": 0.02
+      },
+      "stuck": 0,
+      "timeouts": 0
+    },
+    "t543-a-gv12-r8": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.07,
+        "se": 0.05
+      },
+      "redWin": {
+        "mean": 0.93,
+        "se": 0.05
+      },
+      "blueSurvivors": {
+        "mean": 0.4,
+        "se": 0.29
+      },
+      "redSurvivors": {
+        "mean": 3.87,
+        "se": 0.33
+      },
+      "blueCasualties": {
+        "mean": 11.6,
+        "se": 0.29
+      },
+      "seconds": {
+        "mean": 27.56,
+        "se": 0.55
+      },
+      "blueDamage": {
+        "mean": 152.55,
+        "se": 3.57
+      },
+      "redDamage": {
+        "mean": 259.68,
+        "se": 2.61
+      },
+      "blueAccuracy": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "meanEnemyDist": {
+        "mean": 12.52,
+        "se": 0.2
+      },
+      "cohesion": {
+        "mean": 8.25,
+        "se": 0.2
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.02,
+        "se": 0.0
+      },
+      "perfPeakMs": {
+        "mean": 0.52,
+        "se": 0.36
+      },
+      "stuck": 0,
+      "timeouts": 0
+    },
+    "t543-a-r8-gv14": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.43,
+        "se": 0.09
+      },
+      "redWin": {
+        "mean": 0.57,
+        "se": 0.09
+      },
+      "blueSurvivors": {
+        "mean": 1.5,
+        "se": 0.38
+      },
+      "redSurvivors": {
+        "mean": 2.47,
+        "se": 0.5
+      },
+      "blueCasualties": {
+        "mean": 6.5,
+        "se": 0.38
+      },
+      "seconds": {
+        "mean": 30.43,
+        "se": 0.59
+      },
+      "blueDamage": {
+        "mean": 285.33,
+        "se": 4.98
+      },
+      "redDamage": {
+        "mean": 171.4,
+        "se": 3.48
+      },
+      "blueAccuracy": {
+        "mean": 0.79,
+        "se": 0.01
+      },
+      "meanEnemyDist": {
+        "mean": 9.9,
+        "se": 0.17
+      },
+      "cohesion": {
+        "mean": 4.42,
+        "se": 0.15
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.02,
+        "se": 0.0
+      },
+      "perfPeakMs": {
+        "mean": 0.24,
+        "se": 0.07
+      },
+      "stuck": 0,
+      "timeouts": 0
+    },
+    "t543-a-gv14-r8": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.5,
+        "se": 0.09
+      },
+      "redWin": {
+        "mean": 0.5,
+        "se": 0.09
+      },
+      "blueSurvivors": {
+        "mean": 2.17,
+        "se": 0.52
+      },
+      "redSurvivors": {
+        "mean": 1.8,
+        "se": 0.38
+      },
+      "blueCasualties": {
+        "mean": 11.83,
+        "se": 0.52
+      },
+      "seconds": {
+        "mean": 30.57,
+        "se": 0.78
+      },
+      "blueDamage": {
+        "mean": 164.78,
+        "se": 3.98
+      },
+      "redDamage": {
+        "mean": 284.07,
+        "se": 6.44
+      },
+      "blueAccuracy": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "meanEnemyDist": {
+        "mean": 11.61,
+        "se": 0.22
+      },
+      "cohesion": {
+        "mean": 8.45,
+        "se": 0.26
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.02,
+        "se": 0.0
+      },
+      "perfPeakMs": {
+        "mean": 0.38,
+        "se": 0.15
+      },
+      "stuck": 0,
+      "timeouts": 0
+    },
+    "t543-a-r8-gv16": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.2,
+        "se": 0.07
+      },
+      "redWin": {
+        "mean": 0.8,
+        "se": 0.07
+      },
+      "blueSurvivors": {
+        "mean": 0.4,
+        "se": 0.18
+      },
+      "redSurvivors": {
+        "mean": 4.83,
+        "se": 0.63
+      },
+      "blueCasualties": {
+        "mean": 7.6,
+        "se": 0.18
+      },
+      "seconds": {
+        "mean": 31.32,
+        "se": 0.83
+      },
+      "blueDamage": {
+        "mean": 296.54,
+        "se": 7.63
+      },
+      "redDamage": {
+        "mean": 179.3,
+        "se": 1.54
+      },
+      "blueAccuracy": {
+        "mean": 0.82,
+        "se": 0.01
+      },
+      "meanEnemyDist": {
+        "mean": 9.08,
+        "se": 0.13
+      },
+      "cohesion": {
+        "mean": 4.82,
+        "se": 0.18
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.02,
+        "se": 0.0
+      },
+      "perfPeakMs": {
+        "mean": 0.17,
+        "se": 0.02
+      },
+      "stuck": 0,
+      "timeouts": 0
+    },
+    "t543-a-gv16-r8": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.63,
+        "se": 0.09
+      },
+      "redWin": {
+        "mean": 0.37,
+        "se": 0.09
+      },
+      "blueSurvivors": {
+        "mean": 3.57,
+        "se": 0.7
+      },
+      "redSurvivors": {
+        "mean": 0.87,
+        "se": 0.26
+      },
+      "blueCasualties": {
+        "mean": 12.43,
+        "se": 0.7
+      },
+      "seconds": {
+        "mean": 32.34,
+        "se": 0.78
+      },
+      "blueDamage": {
+        "mean": 179.45,
+        "se": 1.76
+      },
+      "redDamage": {
+        "mean": 313.65,
+        "se": 8.08
+      },
+      "blueAccuracy": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "meanEnemyDist": {
+        "mean": 11.13,
+        "se": 0.15
+      },
+      "cohesion": {
+        "mean": 9.09,
+        "se": 0.17
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.02,
+        "se": 0.0
+      },
+      "perfPeakMs": {
+        "mean": 0.47,
+        "se": 0.31
+      },
+      "stuck": 0,
+      "timeouts": 0
+    }
+  },
+  "findings": [
+    "t543-x-r8-gv12: el ganador cambia entre sprint y velocidad normal con la misma semilla (la IA no es determinista; si se repite en varios lotes, revisar)"
+  ]
+}
