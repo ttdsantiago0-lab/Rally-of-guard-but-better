@@ -3,7 +3,7 @@
   "ultimo_turno": "2026-12-16T05:43:57Z",
   "dia": "2026-12-16",
   "turnos_hoy": {
-    "orquestador": 4,
+    "orquestador": 5,
     "ejecutor": 3,
     "analista": 4
   },
@@ -1010,7 +1010,7 @@
     "15-dic t2 (Opus): F484 DANA (volley:gameTime dobla flechas altas y sube el fuego amigo z 2,6/3,3): replantear el valor del tope a tiempo de juego (O2/O9) cuando la escolta vuelva a verde"
   ],
   "ultimo_por_rol": {
-    "orquestador": "2026-12-16T05:41:57Z",
+    "orquestador": "2026-12-16T05:54:47Z",
     "ejecutor": "2026-12-16T05:44:21Z",
     "analista": "2026-12-16T05:52:12Z"
   },
