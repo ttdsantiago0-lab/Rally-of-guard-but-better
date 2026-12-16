@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-16T10:42:00Z",
+  "ultimo_turno": "2026-12-16T11:00:00Z",
   "dia": "2026-12-16",
   "turnos_hoy": {
     "orquestador": 29,
@@ -484,7 +484,8 @@
     "F539+F540 (un solo turno de ejecutor, 16-dic t25)",
     "F541+F542 (16-dic t26, Opus, un solo ejecutor): deriva mazmorra t462-dung-rango3 seed 74700; deriva Rally vs GV t392-equivale-gv8b seed 74900; en vuelo F529",
     "analista F529+F534+F538cab+F540+F541+F542 (16-dic t27, Opus, run 49772968086)",
-    "F543+F544 (16-dic t29, un solo ejecutor, run 49777665681)"
+    "F543+F544 (16-dic t29, un solo ejecutor, run 49777665681)",
+    "F545 (16-dic t30, ejecutor)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -915,10 +916,12 @@
     "F542": "CERRADA (analista 16-dic)",
     "F529": "CERRADA (analista 16-dic)",
     "F540": "CERRADA (analista 16-dic)",
-    "F543": "despachada 16-dic t29 (run 49777665681)",
-    "F544": "despachada 16-dic t29 (run 49777665681)"
+    "F543": "CERRADA (analista 16-dic)",
+    "F544": "despachada 16-dic t29 (run 49777665681)",
+    "F545": "despachada 16-dic t30: relanzar t543-equivale-gv-sinsesgo seed 75500, sin codigo"
   },
   "pendiente_fable": [
+    "PENDIENTE 16-dic t30 (Opus): F543 CIFRA SIN SESGO (arcos 1,78x, mixto 1,50x); F545 2.a semilla al ejecutor; F544 en analista. Para Fable sin cambio: r5h ~ r5o, MANTENER_LINEA 128/256 y coste ord:fresh, Termopilas, blazes, F484, encogimiento O10, stuck b8 vs Remnant, v16 mazmorra en techo, palanca de O9 sobre 475",
     "PENDIENTE 16-dic t29 (Opus): F529/F534/F538 cab/F540/F542 con veredicto; aviso en #5 (paquete con dos semillas en todas las puertas). F543+F544 al ejecutor. Para Fable sin cambio: r5h ~ r5o, MANTENER_LINEA 128/256 y coste ord:fresh (F528 CARO), Termopilas, blazes, F484, encogimiento O10, stuck b8 vs Remnant, v16 mazmorra en techo, siguiente palanca de O9 por encima de 475",
     "PENDIENTE 16-dic t28 (Opus): F541 SE MANTIENE (v16 en techo -> Fable). Analista 49772968086 sigue con F529, F534, F538 cab, F540, F542; sin ejecutor nuevo hasta sus veredictos. Aviso a #5 cuando cierren F534+F538 cab",
     "PENDIENTE 16-dic t27 (Opus): todos los lotes terminados (F529, F534, F538 cab, F540, F541, F542); un analista los cubre (run 49772968086). Sin ejecutor nuevo hasta esos veredictos. Aviso a #5 cuando cierren F534+F538. Para Fable sin cambio: r5h ~ r5o, MANTENER_LINEA 128/256 y coste ord:fresh, Termopilas, blazes, F484, encogimiento O10, empates stuck b8 vs Remnant (F539)",
