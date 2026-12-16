@@ -9020,6 +9020,43 @@ def gen_outnum525(seeds=30):
     presets['t525-outnum-fix'].update(seeds=seeds, minutes=12)
     save(d); print(','.join(presets))
 
+def gen_outnum526(seeds=30):
+    """F526 (O7): 2.º lote de outnum:hurt (otra semilla) y filas a distancia. Copia de gen_outnum525 con brazos r5
+    (blue.rank 5), r5o (+ off:outnumbered, techo), r5h (+ outnum:hurt) -- sin r5a -- y 8 bases: las 4 de F525 + 4 nuevas
+    (zombie-arco, skeleton-arco, zombie-linea, creeper-mele): t526-<brazo>-<id>. Preset t526-outnum-2 (24 filas),
+    n = 30, minutes 12, sin mods, seed 71100 pareada. Prefijo t526- libre. Entre brazos solo cambia la etiqueta. Sin Java."""
+    d = load()
+    if any(s['id'].startswith('t526-') for s in d['scenarios']) or any(k.startswith('t526-') for k in d['presets']):
+        raise SystemExit('F526: prefijo t526- ocupado; no se guarda nada')
+    bases = ('t5-final-zombie-mele-base', 't5-final-skeleton-mele-base', 't5-final-zombie-escudo-base',
+             't11-skeleton-cab-base', 't5-final-zombie-arco-base', 't5-final-skeleton-arco-base',
+             't5-final-zombie-linea-base', 't5-final-creeper-mele-base')
+    arms = (('r5', []), ('r5o', ['off:outnumbered']), ('r5h', ['outnum:hurt']))
+    by0 = {s['id']: s for s in d['scenarios']}
+    nuevas = ('off:outnumbered', 'outnum:hurt', 'outnum:alone')
+    for base in bases:
+        if any(t in by0[base]['tags'] for t in nuevas):
+            raise SystemExit(f'F526: {base} ya trae una etiqueta del paso 4; no se guarda nada')
+    rows = tuple((f't526-{arm}-{sid}', sid, dict({'blueSpec': {'rank': 5}}, **({'tags': t} if t else {})))
+                 for arm, t in arms for sid in bases)
+    presets = _copies(d, rows, 't526-', 'F526', lambda sid: 't526-outnum-2', seeds)
+    by = {s['id']: s for s in d['scenarios']}
+    for sid, base, ch in rows:
+        b = json.loads(json.dumps({k: v for k, v in by[base].items() if k not in ('id', 'note')}))
+        b['blue']['rank'] = 5
+        b['tags'] = b['tags'] + list(ch.get('tags', ()))
+        a = {k: v for k, v in by[sid].items() if k not in ('id', 'note')}
+        if a != b:
+            raise SystemExit(f'F526: {sid} difiere de {base} con rango 5 + su etiqueta; no se guarda nada')
+    for sid in bases:
+        x5 = {k: v for k, v in by[f't526-r5-{sid}'].items() if k not in ('id', 'note')}
+        for arm, t in arms[1:]:
+            xa = {k: v for k, v in by[f't526-{arm}-{sid}'].items() if k not in ('id', 'note')}
+            if dict(xa, tags=[g for g in xa['tags'] if g not in t]) != x5:
+                raise SystemExit(f'F526: {arm} y r5 de {sid} difieren en algo más que la etiqueta; no se guarda nada')
+    presets['t526-outnum-2'].update(seeds=seeds, minutes=12)
+    save(d); print(','.join(presets))
+
 def gen_paqctx508(seeds=30):
     """F508 (O2): el paquete de #5 en su contexto, ¿cada regla sigue actuando y pagando con las otras tres? Copias
     exactas de t335-b16-r4-base, t335-b100-r4-base, t286-pill-base (retreatRepath ya es true por defecto) y t324-e4a4
@@ -9519,7 +9556,7 @@ if __name__ == '__main__':
                    ('gen-mobprio516', gen_mobprio516), ('gen-puente517', gen_puente517),
                    ('gen-mobprio519', gen_mobprio519), ('gen-vetprio522', gen_vetprio522),
                    ('gen-rankmele523', gen_rankmele523), ('gen-outnum524', gen_outnum524),
-                   ('gen-outnum525', gen_outnum525)):
+                   ('gen-outnum525', gen_outnum525), ('gen-outnum526', gen_outnum526)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
