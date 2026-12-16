@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-16T05:43:57Z",
+  "ultimo_turno": "2026-12-16T06:05:00Z",
   "dia": "2026-12-16",
   "turnos_hoy": {
     "orquestador": 5,
@@ -462,7 +462,8 @@
     "F510+F511 (16-dic t1, Fable -> un ejecutor Opus)",
     "F512+F513 (un solo ejecutor, 16-dic t3)",
     "F462 analista (16-dic t4, Opus): lote t478-termopilas16 sin leer desde 10-dic, junto a F510/F512/F513",
-    "F514+F515 (16-dic t5, un solo ejecutor): 2.o lote ord:fresh seed 68100; cadena con escuadra ord:squad seed 68300 + regresion 68500"
+    "F514+F515 (16-dic t5, un solo ejecutor): 2.o lote ord:fresh seed 68100; cadena con escuadra ord:squad seed 68300 + regresion 68500",
+    "F516+F517 (16-dic t6, un solo ejecutor): prioridad vs mobs duro seed 68700; Termopilas 24 + deathRed seed 68900 + regresion 69100; en vuelo F514 (ordenes)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -820,7 +821,7 @@
     "F465": "despachada 10-dic t4 (t481-monte-piezas, seed 58200)",
     "F466": "CERRADA: SESGA (lod3/lod4 28/28 a 600 pero vivos +5 EE); control 22/28 vs 0/23 en F439 -> replica F475",
     "F467": "despachada 10-dic t4 (t483-vado-cal, n=5, seed 58600)",
-    "F462": "16-dic t4: analista despachado para t478-termopilas16 (run 48468235814)",
+    "F462": "CERRADA: NO MIDE (lava 7/30; puente-llano -0,7 EE); siguiente = F517",
     "F468": "despachada 10-dic t5",
     "F469": "CERRADA: SOLO EN AVANZAR (pico de flanquear no es el reparto; leer codigo, Fable)",
     "F470": "CERRADA: CONFIRMA vado s4a4 r40, union n=60 +0,83 vivos z 5,9",
@@ -864,10 +865,12 @@
     "F509": "CERRADA: NO DANA (aldea, caballeria, Ignis)",
     "F510": "CERRADA: APRUEBA (seed 67100); 2.o lote = F514",
     "F511": "CERRADA: PARCIAL (off:rankPriority 30/30; prio:real sin efecto)",
-    "F512": "despachada 16-dic t3: t512-prio-2, n=30, seed 67700",
-    "F513": "despachada 16-dic t3: t513-mob-prio, n=30, seed 67900",
+    "F512": "CERRADA: CONFIRMA (union n=60 +30,5 EE; ref-sinprio +2,0 EE)",
+    "F513": "CERRADA: SIN DISCRIMINACION (techo; blaze sin salto); version dura = F516",
     "F514": "despachada 16-dic t5 (t510-cadena-fresh, seed 68100)",
-    "F515": "despachada 16-dic t5 (t515-cadena-squad, seed 68300 + regresion 68500)"
+    "F515": "despachada 16-dic t5 (t515-cadena-squad, seed 68300 + regresion 68500)",
+    "F516": "despachada 16-dic t6 (t516-mob-prio-duro, seed 68700)",
+    "F517": "despachada 16-dic t6 (t517-termopilas24, seed 68900 + regresion 69100)"
   },
   "pendiente_fable": [
     "PENDIENTE 16-dic t5 (Opus): F510 APRUEBA; en vuelo F514 (2.a semilla) y F515 (escuadra). Analista de F512/F513/F462 en cola (run 49727352717). Para Fable sin cambio: F496, F484, grupo en GvG tras F512/F513, O9 > 450, y si F514 confirma: MANTENER_LINEA en pelea 61-74 % (noPath) como lectura de codigo",
@@ -1007,7 +1010,8 @@
     "5-dic t6 (Opus): O2 duro ESTANCADO (F318, F299, F383): leer por que los guardias no llegan al ultimo Pax entre casas (regla 8; ya pedido el 2-dic t7) antes de cualquier ficha de aldea",
     "6-dic analista: F405 parejas v2 ESTORBA con la prueba de vida cumplida (-26 a -31 pp de E a 8 y 16): 2.o resultado sin ventaja de MeleePairs (regla 8). F397: quickRetarget a 400 cumple 38 % frente a 88 % sin la regla (coste a escala). F401: la cabana con 24 no mide (vivos clavado en 4, tope 37-40 %)",
     "10-dic t8 (Opus orquestador): F469 SOLO EN AVANZAR: el pico de tick de flanquear (4,2-5,0 ms, 2,35-2,94x) no es el reparto del primer paso; leer que cubo de tick crece al flanquear (regla 8, 2.o fallo del tope de ordenes tras F457)",
-    "15-dic t2 (Opus): F484 DANA (volley:gameTime dobla flechas altas y sube el fuego amigo z 2,6/3,3): replantear el valor del tope a tiempo de juego (O2/O9) cuando la escolta vuelva a verde"
+    "15-dic t2 (Opus): F484 DANA (volley:gameTime dobla flechas altas y sube el fuego amigo z 2,6/3,3): replantear el valor del tope a tiempo de juego (O2/O9) cuando la escolta vuelva a verde",
+    "16-dic t6 (Opus): por que el salto por prioridad (TARGET_PRIORITY) no se dispara contra blazes (F513, 0/30 en base)"
   ],
   "ultimo_por_rol": {
     "orquestador": "2026-12-16T05:54:47Z",
