@@ -94,7 +94,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F528]] | O7 | CARO |
 | [[F529]] | O9 | (en [[Turnos 2026-12-16]]) CONFIRMA |
 | [[F530]] | O3 | (en [[Turnos 2026-12-16]]) CONFIRMA |
-| [[F531]] | O7 | (en [[Turnos 2026-12-16]]) 49752138015), analista de [[F531]] (regresión, build verde). Veredicto nuevo: [[F527]] (aldea NO CUESTA, caballería |
+| [[F531]] | O7 | VERDE |
 
 ## Objetivos
 
