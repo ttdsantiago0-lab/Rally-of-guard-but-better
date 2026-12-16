@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (44)
+## Vivas (42)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -67,18 +67,14 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F483]] |  | descartada | 2026-12-11 | Escolta roja: 2.º lote `main` contra rama (unión n = 64 por brazo) |
-| [[F514]] | O7 | lanzada | 2026-12-16 | Cadena de órdenes: 2.º lote de `ord:fresh` con otra semilla |
 | [[F515]] | O7 | lanzada | 2026-12-16 | Cadena de órdenes con escuadra: ¿falla también la 2.ª orden si los azules tienen escuadra? |
-| [[F517]] | O7 | lanzada | 2026-12-16 | Termópilas 3: más lejos de la lava y muertes rojas |
 | [[F518]] | O9 | lanzada | 2026-12-16 | Escala: ¿cumple 475 por bando con el bucle de flechas del juego? |
 | [[F519]] | O7 | lanzada | 2026-12-16 | Salto por prioridad contra mobs con 4 guardias y esqueletos wither |
 
-## Cerradas recientes (20 de 486; todas en las notas de objetivo)
+## Cerradas recientes (20 de 488; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F495]] | O7 | CONFIRMA |
-| [[F496]] | O10 | (en [[Turnos 2026-12-15]]) Veredictos nuevos. |
 | [[F497]] | O4 | NO |
 | [[F498]] | O5 | (en [[Turnos 2026-12-15]]) Veredictos nuevos. |
 | [[F499]] | O3 | SE MANTIENE |
@@ -96,7 +92,9 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F511]] | O7 | PARCIAL — la causa es el cambio por prioridad, no "todo guardia cuenta" |
 | [[F512]] | O7 | CONFIRMA |
 | [[F513]] | O7 | SIN DISCRIMINACIÓN |
+| [[F514]] | O7 | CONFIRMA |
 | [[F516]] | O7 | (en [[Turnos 2026-12-16]]) Veredictos nuevos. |
+| [[F517]] | O7 | NO MIDE |
 
 ## Objetivos
 

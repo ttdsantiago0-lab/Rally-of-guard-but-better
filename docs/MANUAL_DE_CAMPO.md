@@ -2123,6 +2123,9 @@ al desatar la unidad suelta. Seed 67100, n = 30 pareadas.
 - Confirmado el mecanismo: la orden nueva sale con versión 1 y el guardia la descarta porque ya aplicó una más alta con
   la misma clave `adhoc#…`. Primera orden y vivos sin cambio.
 - No está en el juego: es arreglo que el jugador nota (decisión de David) y falta un 2.º lote con otra semilla.
+- F514 (2.º lote, seed 68100, `tools/torneo-data/t514-cadena-fresh/`): **confirmado** con otra semilla; órdenes 2–5
+  en calma 93,5–99,9 % (unión n = 60: 93,4–100 %). En pelea las MANTENER_LINEA siguen en 49–75 % (`noPath` / `slow`).
+  Sigue sin estar en el juego: va a la lista de David (#5) como arreglo por defecto.
 
 ## Ronda F515: con escuadra la cadena de órdenes ya se cumple (2026-12-16; `tools/torneo-data/r515/`; solo sim)
 
