@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-16T06:20:00Z",
+  "ultimo_turno": "2026-12-16T06:32:00Z",
   "dia": "2026-12-16",
   "turnos_hoy": {
     "orquestador": 8,
@@ -465,7 +465,8 @@
     "F514+F515 (16-dic t5, un solo ejecutor): 2.o lote ord:fresh seed 68100; cadena con escuadra ord:squad seed 68300 + regresion 68500",
     "F516+F517 (16-dic t6, un solo ejecutor): prioridad vs mobs duro seed 68700; Termopilas 24 + deathRed seed 68900 + regresion 69100; en vuelo F514 (ordenes)",
     "F518 (16-dic t7, Opus, un solo ejecutor, run 49732125746): 475 por bando def/ttl100/game, seed 69300",
-    "2026-12-16 turno 8: analista F514+F517 (re: avisos cancelados) y ejecutor F519 (seed 69500)"
+    "2026-12-16 turno 8: analista F514+F517 (re: avisos cancelados) y ejecutor F519 (seed 69500)",
+    "F520 (16-dic t9, Opus, run 49735698476): regresion con ord:fresh + paquete de #5, seed 69700; ord:fresh (F510+F514) pedido en #5 (comentario 7761594903)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -873,9 +874,11 @@
     "F515": "despachada 16-dic t5 (t515-cadena-squad, seed 68300 + regresion 68500)",
     "F516": "despachada 16-dic t6 (t516-mob-prio-duro, seed 68700)",
     "F517": "despachada 16-dic t6 (t517-termopilas24, seed 68900 + regresion 69100)",
-    "F518": "despachada 16-dic t7 (t518-ttl-475, seed 69300, sin mods)"
+    "F518": "despachada 16-dic t7 (t518-ttl-475, seed 69300, sin mods)",
+    "F520": "despachada 16-dic t9 (ejecutor run 49735698476), regresion ord:fresh + paquete, seed 69700"
   },
   "pendiente_fable": [
+    "PENDIENTE 16-dic t9 (Opus): F514 CONFIRMA -> ord:fresh pedido en #5; F517 NO MIDE (2.o NO MIDE de Termopilas -> lectura de codigo, regla 8). En vuelo F518 (O9 475), F519 (salto con 4 guardias), F520 (regresion ord:fresh). Para Fable: Termopilas (por que acaba antes / lava), salto contra blazes, F496, F484, GvG, O9 > 450, MANTENER_LINEA en pelea (noPath)",
     "PENDIENTE 16-dic t8 (Opus): F516 SIN DISCRIMINACION; analista de F514/F517 re-despachado (run 49733718906, los avisos se cancelaron por concurrencia); F519 (salto con 4 guardias / esqueletos wither) despachada; F518 en vuelo. Para Fable sin cambio: salto contra blazes, F496, F484, GvG, O9 > 450, MANTENER_LINEA en pelea (noPath)",
     "PENDIENTE 16-dic t7 (Opus): lotes F514/F516/F517 terminados, analista en cola (run 49731790273); F518 (O9 a 475) despachada. Para Fable sin cambio: salto contra blazes, F496 (partir clase cuerpo), F484, GvG tras F516, O9 > 450 (arquitectura; F518 dice el borde), MANTENER_LINEA en pelea (noPath)",
     "PENDIENTE 16-dic t5 (Opus): F510 APRUEBA; en vuelo F514 (2.a semilla) y F515 (escuadra). Analista de F512/F513/F462 en cola (run 49727352717). Para Fable sin cambio: F496, F484, grupo en GvG tras F512/F513, O9 > 450, y si F514 confirma: MANTENER_LINEA en pelea 61-74 % (noPath) como lectura de codigo",
