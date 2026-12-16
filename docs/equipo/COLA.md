@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (43)
+## Vivas (42)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -70,13 +70,11 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F515]] | O7 | lanzada | 2026-12-16 | Cadena de órdenes con escuadra: ¿falla también la 2.ª orden si los azules tienen escuadra? |
 | [[F518]] | O9 | lanzada | 2026-12-16 | Escala: ¿cumple 475 por bando con el bucle de flechas del juego? |
 | [[F539]] | O5 | lanzada | 2026-12-16 | Jefes: ¿"4 escudos bastan contra el Ancient Remnant" sigue con los valores por defecto de hoy? |
-| [[F545]] | O7 | pendiente | 2026-12-16 | Rally contra GV sin sesgo: 2.ª semilla de M = 14 / 16 |
 
-## Cerradas recientes (20 de 513; todas en las notas de objetivo)
+## Cerradas recientes (20 de 514; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F524]] | O7 | CAUSA CONFIRMADA |
 | [[F525]] | O7 | (en [[Turnos 2026-12-16]]) Veredictos nuevos. |
 | [[F526]] | O7 | (en [[Turnos 2026-12-16]]) CONFIRMA |
 | [[F527]] | O2 | (en [[Turnos 2026-12-16]]) 49752138015), analista de [[F531]] (regresión, build verde). Veredicto nuevo: [[F527]] (aldea NO CUESTA, caballería |
@@ -96,6 +94,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F542]] | O7 | SE MANTIENE ≥ 1,5× |
 | [[F543]] | O7 | CIFRA SIN SESGO |
 | [[F544]] | O7 | NEUTRO |
+| [[F545]] | O7 | CONFIRMA |
 
 ## Objetivos
 

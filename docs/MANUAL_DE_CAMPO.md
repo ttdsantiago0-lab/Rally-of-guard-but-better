@@ -2264,3 +2264,5 @@ semilla. No está en el juego (decide David).
   a 16 el 28 %): factor ≈ 1,8×.
 - En mixto (mitad arcos, mitad espadas) el empate está en 12 GV (50 %); a 14 Rally pierde casi siempre (5 %): ≈ 1,5×.
 - Confirma la ronda 394 con más corridas y otra semilla. Ninguna familia llega a 2× a esta escala.
+- Ronda 545 (F545, seed 75500): la misma cifra con una segunda semilla en todas las filas. Uniendo las dos (60 por
+  fila): arcos empatan a ≈ 14,5 GV (≈ 1,8×), mixto a 12 (≈ 1,5×), y el mixto a 14 vuelve a perder casi siempre.
