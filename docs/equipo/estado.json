@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-16T06:08:00Z",
+  "ultimo_turno": "2026-12-16T06:20:00Z",
   "dia": "2026-12-16",
   "turnos_hoy": {
     "orquestador": 7,
@@ -464,7 +464,8 @@
     "F462 analista (16-dic t4, Opus): lote t478-termopilas16 sin leer desde 10-dic, junto a F510/F512/F513",
     "F514+F515 (16-dic t5, un solo ejecutor): 2.o lote ord:fresh seed 68100; cadena con escuadra ord:squad seed 68300 + regresion 68500",
     "F516+F517 (16-dic t6, un solo ejecutor): prioridad vs mobs duro seed 68700; Termopilas 24 + deathRed seed 68900 + regresion 69100; en vuelo F514 (ordenes)",
-    "F518 (16-dic t7, Opus, un solo ejecutor, run 49732125746): 475 por bando def/ttl100/game, seed 69300"
+    "F518 (16-dic t7, Opus, un solo ejecutor, run 49732125746): 475 por bando def/ttl100/game, seed 69300",
+    "2026-12-16 turno 8: analista F514+F517 (re: avisos cancelados) y ejecutor F519 (seed 69500)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -875,6 +876,7 @@
     "F518": "despachada 16-dic t7 (t518-ttl-475, seed 69300, sin mods)"
   },
   "pendiente_fable": [
+    "PENDIENTE 16-dic t8 (Opus): F516 SIN DISCRIMINACION; analista de F514/F517 re-despachado (run 49733718906, los avisos se cancelaron por concurrencia); F519 (salto con 4 guardias / esqueletos wither) despachada; F518 en vuelo. Para Fable sin cambio: salto contra blazes, F496, F484, GvG, O9 > 450, MANTENER_LINEA en pelea (noPath)",
     "PENDIENTE 16-dic t7 (Opus): lotes F514/F516/F517 terminados, analista en cola (run 49731790273); F518 (O9 a 475) despachada. Para Fable sin cambio: salto contra blazes, F496 (partir clase cuerpo), F484, GvG tras F516, O9 > 450 (arquitectura; F518 dice el borde), MANTENER_LINEA en pelea (noPath)",
     "PENDIENTE 16-dic t5 (Opus): F510 APRUEBA; en vuelo F514 (2.a semilla) y F515 (escuadra). Analista de F512/F513/F462 en cola (run 49727352717). Para Fable sin cambio: F496, F484, grupo en GvG tras F512/F513, O9 > 450, y si F514 confirma: MANTENER_LINEA en pelea 61-74 % (noPath) como lectura de codigo",
     "PENDIENTE 16-dic t1 (Fable): hechas las lecturas de F486 (-> F510) y R5 (-> F511). Quedan para Fable: F496 (clase cuerpo en la tabla de aldea), F484 (tope de voleas), capa de grupo en GvG (F494) DESPUES del veredicto de F511, y O9 > 450 (arquitectura). Si F510 APRUEBA: pedir a David en #5 el arreglo por defecto",

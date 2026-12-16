@@ -69,15 +69,14 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F483]] |  | descartada | 2026-12-11 | Escolta roja: 2.º lote `main` contra rama (unión n = 64 por brazo) |
 | [[F514]] | O7 | lanzada | 2026-12-16 | Cadena de órdenes: 2.º lote de `ord:fresh` con otra semilla |
 | [[F515]] | O7 | lanzada | 2026-12-16 | Cadena de órdenes con escuadra: ¿falla también la 2.ª orden si los azules tienen escuadra? |
-| [[F516]] | O7 | lanzada | 2026-12-16 | Salto por prioridad contra mobs, versión dura |
 | [[F517]] | O7 | lanzada | 2026-12-16 | Termópilas 3: más lejos de la lava y muertes rojas |
 | [[F518]] | O9 | lanzada | 2026-12-16 | Escala: ¿cumple 475 por bando con el bucle de flechas del juego? |
+| [[F519]] | O7 | pendiente | 2026-12-16 | Salto por prioridad contra mobs con 4 guardias y esqueletos wither |
 
-## Cerradas recientes (20 de 485; todas en las notas de objetivo)
+## Cerradas recientes (20 de 486; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F494]] | O7 | NO |
 | [[F495]] | O7 | CONFIRMA |
 | [[F496]] | O10 | (en [[Turnos 2026-12-15]]) Veredictos nuevos. |
 | [[F497]] | O4 | NO |
@@ -97,6 +96,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F511]] | O7 | PARCIAL — la causa es el cambio por prioridad, no "todo guardia cuenta" |
 | [[F512]] | O7 | CONFIRMA |
 | [[F513]] | O7 | SIN DISCRIMINACIÓN |
+| [[F516]] | O7 | (en [[Turnos 2026-12-16]]) Veredictos nuevos. |
 
 ## Objetivos
 
