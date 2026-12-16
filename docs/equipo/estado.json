@@ -466,7 +466,7 @@
     "F516+F517 (16-dic t6, un solo ejecutor): prioridad vs mobs duro seed 68700; Termopilas 24 + deathRed seed 68900 + regresion 69100; en vuelo F514 (ordenes)",
     "F518 (16-dic t7, Opus, un solo ejecutor, run 49732125746): 475 por bando def/ttl100/game, seed 69300",
     "2026-12-16 turno 8: analista F514+F517 (re: avisos cancelados) y ejecutor F519 (seed 69500)",
-    "F520 (16-dic t9, Opus, run 49735698476): regresion con ord:fresh + paquete de #5, seed 69700; ord:fresh (F510+F514) pedido en #5 (comentario 7761594903)"
+    "F520 (16-dic t9, Opus, run 49735823353; el 49735698476 se canceló porque arrancó antes del push de la ficha): regresion con ord:fresh + paquete de #5, seed 69700; ord:fresh (F510+F514) pedido en #5 (comentario 7761594903)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -875,7 +875,7 @@
     "F516": "despachada 16-dic t6 (t516-mob-prio-duro, seed 68700)",
     "F517": "despachada 16-dic t6 (t517-termopilas24, seed 68900 + regresion 69100)",
     "F518": "despachada 16-dic t7 (t518-ttl-475, seed 69300, sin mods)",
-    "F520": "despachada 16-dic t9 (ejecutor run 49735698476), regresion ord:fresh + paquete, seed 69700"
+    "F520": "despachada 16-dic t9 (ejecutor run 49735823353; el 49735698476 se canceló porque arrancó antes del push de la ficha), regresion ord:fresh + paquete, seed 69700"
   },
   "pendiente_fable": [
     "PENDIENTE 16-dic t9 (Opus): F514 CONFIRMA -> ord:fresh pedido en #5; F517 NO MIDE (2.o NO MIDE de Termopilas -> lectura de codigo, regla 8). En vuelo F518 (O9 475), F519 (salto con 4 guardias), F520 (regresion ord:fresh). Para Fable: Termopilas (por que acaba antes / lava), salto contra blazes, F496, F484, GvG, O9 > 450, MANTENER_LINEA en pelea (noPath)",
