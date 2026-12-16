@@ -9185,6 +9185,38 @@ def gen_paqgvg533(seeds=30):
     assert presets['t533-paq-gvg']['minutes'] == 3 and len(presets['t533-paq-gvg']['scenarios']) == 4
     save(d); print(','.join(presets))
 
+def gen_equivale540(seeds=30):
+    """F540 (O7): la fila M = 36 de la equivalencia, con los defectos de hoy. Copia de gen_equivale327 cambiando solo
+    los tamaños (32/36) y el prefijo t540-: completo 32 contra M en azul (off:group:red) y en rojo (off:group). Preset
+    t540-equivale, 4 filas, n = 30, minutes 3, sin mods, seed 74500 pareada. Sin Java."""
+    d = load()
+    base, nr = 't169-gvg-espejo-8', ['off:lowRetreat', 'melee:sync']
+    rows = tuple((f't540-c32-s{m}', base, {'tags': nr + ['off:group:red'], 'blue': 32, 'red': m}) for m in (32, 36))
+    rows += tuple((f't540-s{m}-c32', base, {'tags': nr + ['off:group'], 'blue': m, 'red': 32}) for m in (32, 36))
+    presets = _copies(d, rows, 't540-', 'F540', lambda sid: 't540-equivale', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    for sc in d['scenarios']:
+        if sc['id'].startswith('t540-'):
+            sc['minutes'] = 3
+    # entre filas solo cambian tamaños y off:group*
+    by = {s['id']: s for s in d['scenarios']}
+    def _core(sc):
+        c = json.loads(json.dumps({k: v for k, v in sc.items() if k not in ('id', 'note')}))
+        c['blue'].pop('count', None); c['red'].pop('count', None)
+        c['tags'] = [t for t in c['tags'] if not t.startswith('off:group')]
+        return c
+    ids = [r[0] for r in rows]
+    for sid in ids[1:]:
+        if _core(by[sid]) != _core(by[ids[0]]):
+            raise SystemExit(f'F540: {sid} difiere de {ids[0]} en algo más que tamaños y off:group*; no se guarda nada')
+    for sid, _, ch in rows:
+        sc = by[sid]
+        assert (sc['blue']['count'], sc['red']['count']) == (ch['blue'], ch['red']), sid
+        assert sc['tags'][-3:] == ch['tags'] and sc['minutes'] == 3, sid
+    assert presets['t540-equivale']['minutes'] == 3 and len(presets['t540-equivale']['scenarios']) == 4
+    save(d); print(','.join(presets))
+
 def gen_ttl505(seeds=30):
     """F505 (O9): escala de gen_ttl508 a 450 por bando. Copias exactas de t436-450-def (maxSide:450) cambiando
     solo la etiqueta al final: t505-450-def (control), t505-450-ttl20, t505-450-ttl100. Prefijo t505-450-.
@@ -9641,7 +9673,7 @@ if __name__ == '__main__':
                    ('gen-volea496', gen_volea496), ('gen-cabpiezas497', gen_cabpiezas497),
                    ('gen-vado498', gen_vado498), ('gen-volea499', gen_volea499), ('gen-anillo503', gen_anillo503),
                    ('gen-cadena486', gen_cadena486), ('gen-ref488', gen_ref488),
-                   ('gen-ttl504', gen_ttl504), ('gen-ttl508', gen_ttl508), ('gen-ttl509', gen_ttl509), ('gen-ttl505', gen_ttl505), ('gen-ttl518', gen_ttl518), ('gen-regpaq507', gen_regpaq507), ('gen-regfresh520', gen_regfresh520), ('gen-regpaq535', gen_regpaq535), ('gen-paqctx508', gen_paqctx508), ('gen-paqfuera509', gen_paqfuera509), ('gen-paqfuera530', gen_paqfuera530), ('gen-paqgvg533', gen_paqgvg533), ('gen-cabpiezas506', gen_cabpiezas506),
+                   ('gen-ttl504', gen_ttl504), ('gen-ttl508', gen_ttl508), ('gen-ttl509', gen_ttl509), ('gen-ttl505', gen_ttl505), ('gen-ttl518', gen_ttl518), ('gen-regpaq507', gen_regpaq507), ('gen-regfresh520', gen_regfresh520), ('gen-regpaq535', gen_regpaq535), ('gen-paqctx508', gen_paqctx508), ('gen-paqfuera509', gen_paqfuera509), ('gen-paqfuera530', gen_paqfuera530), ('gen-paqgvg533', gen_paqgvg533), ('gen-equivale540', gen_equivale540),('gen-cabpiezas506', gen_cabpiezas506),
                    ('gen-espejo507', gen_espejo507), ('gen-espejo508', gen_espejo508),
                    ('gen-aldea509', gen_aldea509), ('gen-fresh510', gen_fresh510),
                    ('gen-prio511', gen_prio511), ('gen-prio512', gen_prio512),
