@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (41)
+## Vivas (43)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -69,6 +69,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F483]] |  | descartada | 2026-12-11 | Escolta roja: 2.º lote `main` contra rama (unión n = 64 por brazo) |
 | [[F512]] | O7 | lanzada | 2026-12-16 | Rango 5 sin salto por prioridad: 2.º lote + la prueba de D-0036 |
 | [[F513]] | O7 | lanzada | 2026-12-16 | ¿Quitar el salto por prioridad cuesta contra mobs? |
+| [[F514]] | O7 | pendiente | 2026-12-16 | Cadena de órdenes: 2.º lote de `ord:fresh` con otra semilla |
+| [[F515]] | O7 | pendiente | 2026-12-16 | Cadena de órdenes con escuadra: ¿falla también la 2.ª orden si los azules tienen escuadra? |
 
 ## Cerradas recientes (20 de 483; todas en las notas de objetivo)
 
