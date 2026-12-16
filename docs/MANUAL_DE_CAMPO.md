@@ -2126,6 +2126,10 @@ al desatar la unidad suelta. Seed 67100, n = 30 pareadas.
 - F514 (2.º lote, seed 68100, `tools/torneo-data/t514-cadena-fresh/`): **confirmado** con otra semilla; órdenes 2–5
   en calma 93,5–99,9 % (unión n = 60: 93,4–100 %). En pelea las MANTENER_LINEA siguen en 49–75 % (`noPath` / `slow`).
   Sigue sin estar en el juego: va a la lista de David (#5) como arreglo por defecto.
+- F521 (escala, seed 69900, `tools/torneo-data/t521-cadena-escala/`): **se rompe con N**. Con `ord:fresh` en calma,
+  128 guardias quedan en el borde (órdenes 2–5 89,7–100 %) y 256 no llegan en las dos MANTENER_LINEA (74 / 80 %);
+  RETIRARSE y AVANZAR siguen en 98–100 %. Es sobre todo cola lenta (`slow`), con `noPath` creciendo con N. A 256 el
+  arreglo casi dobla la media de Rally por tick (+0,65 ms). Para 100 guardias vale; por encima, pendiente de Fable.
 
 ## Ronda F515: con escuadra la cadena de órdenes ya se cumple (2026-12-16; `tools/torneo-data/r515/`; solo sim)
 
