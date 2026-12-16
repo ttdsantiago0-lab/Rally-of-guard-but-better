@@ -3,7 +3,7 @@
   "ultimo_turno": "2026-12-16T10:00:00Z",
   "dia": "2026-12-16",
   "turnos_hoy": {
-    "orquestador": 24,
+    "orquestador": 25,
     "ejecutor": 23,
     "analista": 24
   },
@@ -1065,7 +1065,7 @@
     "16-dic t6 (Opus): por que el salto por prioridad (TARGET_PRIORITY) no se dispara contra blazes (F513, 0/30 en base)"
   ],
   "ultimo_por_rol": {
-    "orquestador": "2026-12-16T09:50:53Z",
+    "orquestador": "2026-12-16T10:02:40Z",
     "ejecutor": "2026-12-16T09:52:56Z",
     "analista": "2026-12-16T10:01:10Z"
   },
