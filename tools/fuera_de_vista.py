@@ -19,6 +19,8 @@ Uso: python3 tools/fuera_de_vista.py            -> escribe tools/torneo-data/fue
      python3 tools/fuera_de_vista.py --v3c --v3d -> lo mismo + sección F450 (v3d: ordenada por clase × aldea/resto)
      python3 tools/fuera_de_vista.py --aldea    -> solo imprime la sección F487 (tabla de aldea aparte y prudente;
                                                     no reescribe fuera_de_vista.md; el modelo general no cambia)
+     python3 tools/fuera_de_vista.py --aldea --aldea-partida -> lo mismo + sección F537 (la misma tabla con la clase
+                                                    azul `cuerpo` partida en `espada` / `escudo` por kit:shield)
 Solo biblioteca estándar.
 """
 import collections
@@ -1094,9 +1096,19 @@ ALDEA_Z = 1.2816
 ALDEA_TRAMOS = ((0.35, '≤ 1:3'), (0.75, '≈ 1:2'), (1.5, 'parejo'), (float('inf'), 'ventaja azul'))
 
 
+ALDEA_PARTIDA = False  # F537: solo con --aldea-partida; apagada, aldea_cell es la de F487/F496 tal cual
+
+
+def aldea_bc(r):
+    """F537: con ALDEA_PARTIDA, `cuerpo` -> `escudo` (kit:shield/start ≥ 0,5) o `espada`; sin ningún kit:* sigue `cuerpo`."""
+    if not ALDEA_PARTIDA or r['bc'] != 'cuerpo' or not r.get('haskit'):
+        return r['bc']
+    return 'escudo' if r['shield'] >= 0.5 else 'espada'
+
+
 def aldea_cell(r):
     ratio = r['A0'] / max(1, r['R0'])
-    return (r['bc'], r['rc'], next(n for hi, n in ALDEA_TRAMOS if ratio < hi))
+    return (aldea_bc(r), r['rc'], next(n for hi, n in ALDEA_TRAMOS if ratio < hi))
 
 
 def wilson_lo(w, n, z=ALDEA_Z):
@@ -1181,7 +1193,7 @@ def aldea_v3c(fit_rows, pred_rows, params, laws):
             r['p_v3c'] = logistic2(k, bc.get(f"{r['bc']}×{r['rc']}", b), margin_d(r, params, laws, key, d))
 
 
-def aldea_section(runs, train, test, params, laws):
+def aldea_section(runs, train, test, params, laws, out=None):
     t0 = time.time()
     vil = lambda rs: [r for r in rs if r['terrain'] == 'village']
     aldea_v3c(train, vil(test), params, laws)  # pares → impares (= F448/F450)
@@ -1203,7 +1215,11 @@ def aldea_section(runs, train, test, params, laws):
     arms = (('v3c en aldea', 'v3c'), ('tabla sin prudencia', 'tabla'), ('tabla con prudencia', 'prudente'))
     res = {(vn, a): aldea_eval(f, a) for vn, f in vals.items() for _, a in arms}
     tab, _ = aldea_table(V)
-    L = ['', '# F487 · aldea: tabla empírica aparte y prudente\n',
+    if out is not None:  # F537: el ejecutor compara los dos brazos sin volver a leer la tabla
+        out.update(res=res, vals=list(vals), V=V)
+    title = ('# F537 · aldea: la misma tabla con `cuerpo` partido en espada / escudo\n' if ALDEA_PARTIDA
+             else '# F487 · aldea: tabla empírica aparte y prudente\n')
+    L = ['', title,
          f'Filas de aldea (terrain village) con p de la v3c: {len(V)} de {len(vil(runs))}; lotes {len(lotes)}; tamaños '
          f'(rojos) {sizes}. Prueba de vida v3c pares → impares: aldea {life:.4f}, resto {life_rest:.4f}.\n',
          '| validación | brazo | n | Brier | exceso de promesa máx. (tramos n ≥ 30) | error vivos (si gana) | % filas en celdas n < 8 | k |',
@@ -1247,6 +1263,35 @@ def aldea_section(runs, train, test, params, laws):
     return L
 
 
+def aldea_partida_report(base, part):
+    """F537: prueba de vida (n por clase partida, t509-melee/shield) y veredicto dicho antes en la ficha."""
+    V = part['V']
+    cnt = collections.Counter(aldea_bc(r) for r in V if r['bc'] == 'cuerpo')
+    sc = lambda pre: collections.Counter(aldea_bc(r) for r in V if r['row']['scenario'].startswith(pre))
+    L = ['', '## F537 · prueba de vida y veredicto\n',
+         f"Filas `cuerpo` de aldea: espada {cnt['espada']}, escudo {cnt['escudo']}, cuerpo sin kit {cnt['cuerpo']}. "
+         f"`t509-melee-*` -> {dict(sc('t509-melee-'))}; `t509-shield-*` -> {dict(sc('t509-shield-'))}.\n",
+         '| validación | exceso F487 | exceso partida | Brier F487 | Brier partida | % n < 8 F487 | % n < 8 partida |',
+         '|---|---|---|---|---|---|---|']
+    ficha = part['vals'][1:]
+    for vn in part['vals']:
+        b, p = base['res'][(vn, 'prudente')], part['res'][(vn, 'prudente')]
+        L.append(f"| {vn} | {b['over']:.3f} | {p['over']:.3f} | {b['brier']:.4f} | {p['brier']:.4f} | "
+                 f"{100 * b['small']:.0f} % | {100 * p['small']:.0f} % |")
+    P = {vn: part['res'][(vn, 'prudente')] for vn in ficha}
+    B = {vn: base['res'][(vn, 'prudente')] for vn in ficha}
+    if any(P[vn]['small'] > 0.20 for vn in ficha):
+        v = 'NO (vacía > 20 % de filas)'
+    elif all(P[vn]['over'] <= 0.05 and P[vn]['brier'] <= 0.208 for vn in ficha):
+        v = 'SIRVE'
+    elif any(P[vn]['over'] < B[vn]['over'] or P[vn]['brier'] < B[vn]['brier'] for vn in ficha):
+        v = 'MEJORA, NO BASTA'
+    else:
+        v = 'NO'
+    L.append(f'\nVeredicto F537 (lote y tamaño, con prudencia): **{v}**.\n')
+    return L
+
+
 def main():
     t0 = time.time()
     scen = {s['id']: s for s in json.load(open(SCEN, encoding='utf-8'))['scenarios']}
@@ -1281,7 +1326,10 @@ def main():
                      'bc': blue_class(row, sc), 'rc': red_class(sc), 'seed': row['seed'],
                      'A0': row['blue']['start'], 'R0': row['red']['start'], 'cap': row.get('capSeconds', 180.0),
                      'A': row['blue']['survivors'], 'R': row['red']['survivors'], 'T': row['seconds'],
-                     'W': row['winner'], 'lote': row.get('_lote', '?')})
+                     'W': row['winner'], 'lote': row.get('_lote', '?'),
+                     # F537: fracción de escudos y si la fila trae algún kit:* (lotes antiguos no)
+                     'shield': row.get('extra', {}).get('kit:shield', 0.0) / max(1, row['blue']['start']),
+                     'haskit': any(k.startswith('kit:') for k in row.get('extra', {}))})
     classes = sorted({r['bc'] for r in runs}) + sorted({'r:' + r['rc'] for r in runs})
     laws = {c: 1.5 for c in classes}
     train = [r for r in runs if r['seed'] % 2 == 0]
@@ -1303,7 +1351,14 @@ def main():
 
     params = fit_all(train, laws)
     if '--aldea' in sys.argv[1:]:  # F487: solo imprime; no reescribe fuera_de_vista.md
-        print('\n'.join(aldea_section(runs, train, test, params, laws)))
+        base = {}
+        print('\n'.join(aldea_section(runs, train, test, params, laws, base)))
+        if '--aldea-partida' in sys.argv[1:]:  # F537
+            global ALDEA_PARTIDA
+            ALDEA_PARTIDA = True
+            part = {}
+            print('\n'.join(aldea_section(runs, train, test, params, laws, part)))
+            print('\n'.join(aldea_partida_report(base, part)))
         print(f"aldea total {time.time() - t0:.0f} s")
         return 0
     ev_in = evaluate(train, params, laws, lambda r: r['key'])
