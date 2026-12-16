@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-16T07:30:00Z",
+  "ultimo_turno": "2026-12-16T07:45:00Z",
   "dia": "2026-12-16",
   "turnos_hoy": {
     "orquestador": 12,
@@ -469,7 +469,8 @@
     "F520 (16-dic t9, Opus, run 49735823353; el 49735698476 se canceló porque arrancó antes del push de la ficha): regresion con ord:fresh + paquete de #5, seed 69700; ord:fresh (F510+F514) pedido en #5 (comentario 7761594903)",
     "F521 (16-dic t10, Opus, un solo ejecutor): ord:fresh a 128/256 guardias, seed 69900; en cola tras el ejecutor de F520",
     "F522 (16-dic t11, Opus, un solo ejecutor): suite de regresion con azul rango 5, con y sin off:rankPriority, seed 70100; solo generador",
-    "F523 (16-dic t12, Opus, un solo ejecutor): rango 1..5 en 4 filas cuerpo a cuerpo de la suite, seed 70300, solo generador"
+    "F523 (16-dic t12, Opus, un solo ejecutor): rango 1..5 en 4 filas cuerpo a cuerpo de la suite, seed 70300, solo generador",
+    "F524 (16-dic t13, Opus)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -881,9 +882,11 @@
     "F520": "despachada 16-dic t9 (ejecutor run 49735823353; el 49735698476 se canceló porque arrancó antes del push de la ficha), regresion ord:fresh + paquete, seed 69700",
     "F521": "despachada 16-dic t10 (Opus): t521-cadena-escala calma-128/256 + pelea-128, def/fresh, seed 69900, solo generador",
     "F522": "CERRADA: VERDE (0 filas peores sin el salto); hallazgo: rango 5 hunde cuerpo a cuerpo -> F523",
-    "F523": "despachada 16-dic t12 (Opus): t523-rank-mele, rangos 1-5, seed 70300"
+    "F523": "CERRADA: ESCALON EN 5 (AdvancedCore; OUTNUMBERED solo en r5) -> F524",
+    "F524": "despachada 16-dic t13 (Opus): t524-outnum r1/r5/r5+off:outnumbered, seed 70500, solo generador"
   },
   "pendiente_fable": [
+    "PENDIENTE 16-dic t13 (Opus): F523 ESCALON EN 5 (veterano r5 pierde cac; OUTNUMBERED de AdvancedCore 47 retiradas/corrida). F524 despachada (r5 con off:outnumbered). Si F524 da PARCIAL o NO -> lectura de codigo Fable de AdvancedCore; si CAUSA CONFIRMADA -> diseñar arreglo del paso 4. En vuelo F518, F521, F524. Para Fable sin cambio: Termopilas, salto contra blazes, F496, F484, GvG, O9 > 450, MANTENER_LINEA en pelea (noPath)",
     "PENDIENTE 16-dic t12 (Opus): F522 VERDE (quitar salto candidata para #5); F523 despachada (desde que rango se hunde el cuerpo a cuerpo). En vuelo F518, F521, F523. Si F523 da GRADUAL o escalon en AdvancedCore -> lectura de codigo Fable. Para Fable sin cambio: Termopilas, salto contra blazes, F496, F484, GvG, O9 > 450, MANTENER_LINEA en pelea (noPath)",
     "PENDIENTE 16-dic t10 (Opus): F519 SIN DISCRIMINACION (linea de mobs del salto cerrada). En vuelo F518 (O9 475), F520 (regresion ord:fresh), F521 (ord:fresh a 128/256). Para Fable sin cambio: Termopilas (por que acaba antes / lava), salto contra blazes, F496, F484, GvG, O9 > 450, MANTENER_LINEA en pelea (noPath)",
     "PENDIENTE 16-dic t9 (Opus): F514 CONFIRMA -> ord:fresh pedido en #5; F517 NO MIDE (2.o NO MIDE de Termopilas -> lectura de codigo, regla 8). En vuelo F518 (O9 475), F519 (salto con 4 guardias), F520 (regresion ord:fresh). Para Fable: Termopilas (por que acaba antes / lava), salto contra blazes, F496, F484, GvG, O9 > 450, MANTENER_LINEA en pelea (noPath)",
