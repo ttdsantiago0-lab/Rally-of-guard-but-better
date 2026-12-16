@@ -10095,6 +10095,29 @@
    ],
    "seeds": 30,
    "minutes": 3
+  },
+  "t512-prio-2": {
+   "scenarios": [
+    "t512-r0",
+    "t512-r5",
+    "t512-r5-sinprio",
+    "t512-ref",
+    "t512-ref-sinprio"
+   ],
+   "seeds": 30,
+   "minutes": 3
+  },
+  "t513-mob-prio": {
+   "scenarios": [
+    "t513-blaze-base",
+    "t513-blaze-sinprio",
+    "t513-skel-base",
+    "t513-skel-sinprio",
+    "t513-creeper-base",
+    "t513-creeper-sinprio"
+   ],
+   "seeds": 30,
+   "minutes": 3
   }
  },
  "checks": [
@@ -158412,6 +158435,325 @@
    },
    "minutes": 3,
    "note": "F511: copia de t508-coord-r5, tags = ['off:rankPriority']"
+  },
+  {
+   "id": "t512-r0",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red",
+    "tier:netherite",
+    "redTier:netherite"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 15,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1",
+    "rank": 0
+   },
+   "red": {
+    "count": 15,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1",
+    "rank": 0
+   },
+   "minutes": 3,
+   "note": "F512: copia de t511-r0 (control)"
+  },
+  {
+   "id": "t512-r5",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red",
+    "tier:netherite",
+    "redTier:netherite"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 15,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1",
+    "rank": 5
+   },
+   "red": {
+    "count": 15,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1",
+    "rank": 0
+   },
+   "minutes": 3,
+   "note": "F512: copia de t511-r5 (control)"
+  },
+  {
+   "id": "t512-r5-sinprio",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red",
+    "tier:netherite",
+    "redTier:netherite",
+    "off:rankPriority"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 15,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1",
+    "rank": 5
+   },
+   "red": {
+    "count": 15,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1",
+    "rank": 0
+   },
+   "minutes": 3,
+   "note": "F512: copia de t511-r5-sinprio (control)"
+  },
+  {
+   "id": "t512-ref",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red",
+    "tier:diamond",
+    "redTier:netherite"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 15,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1",
+    "rank": 5
+   },
+   "red": {
+    "count": 20,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1",
+    "rank": 0
+   },
+   "minutes": 3,
+   "note": "F512: copia de t501-ref (control)"
+  },
+  {
+   "id": "t512-ref-sinprio",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red",
+    "tier:diamond",
+    "redTier:netherite",
+    "off:rankPriority"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 15,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1",
+    "rank": 5
+   },
+   "red": {
+    "count": 20,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1",
+    "rank": 0
+   },
+   "minutes": 3,
+   "note": "F512: copia de t501-ref, tags = ['off:rankPriority']"
+  },
+  {
+   "id": "t513-blaze-base",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:blaze",
+    "comp:linea",
+    "resp:base"
+   ],
+   "note": "F513: 8 blaze contra linea (4 escudos + 4 arcos) rango 5, base",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 5
+   },
+   "red": {
+    "kind": "blaze",
+    "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t513-blaze-sinprio",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:blaze",
+    "comp:linea",
+    "resp:base",
+    "off:rankPriority"
+   ],
+   "note": "F513: 8 blaze contra linea (4 escudos + 4 arcos) rango 5, sinprio",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 5
+   },
+   "red": {
+    "kind": "blaze",
+    "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t513-skel-base",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:skeleton",
+    "comp:linea",
+    "resp:base"
+   ],
+   "note": "F513: 24 skeleton contra linea (4 escudos + 4 arcos) rango 5, base",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 5
+   },
+   "red": {
+    "kind": "skeleton",
+    "count": 24,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t513-skel-sinprio",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:skeleton",
+    "comp:linea",
+    "resp:base",
+    "off:rankPriority"
+   ],
+   "note": "F513: 24 skeleton contra linea (4 escudos + 4 arcos) rango 5, sinprio",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 5
+   },
+   "red": {
+    "kind": "skeleton",
+    "count": 24,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t513-creeper-base",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:creeper",
+    "comp:linea",
+    "resp:base"
+   ],
+   "note": "F513: 22 creeper contra linea (4 escudos + 4 arcos) rango 5, base",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 5
+   },
+   "red": {
+    "kind": "creeper",
+    "count": 22,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t513-creeper-sinprio",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:creeper",
+    "comp:linea",
+    "resp:base",
+    "off:rankPriority"
+   ],
+   "note": "F513: 22 creeper contra linea (4 escudos + 4 arcos) rango 5, sinprio",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 5
+   },
+   "red": {
+    "kind": "creeper",
+    "count": 22,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
   }
  ]
 }

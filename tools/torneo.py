@@ -9048,6 +9048,59 @@ def gen_prio511(seeds=30):
         assert [t for t in sc['tags'] if t.startswith(('tier:', 'redTier:'))] == ['tier:netherite', 'redTier:netherite'], sid
     save(d); print(','.join(presets))
 
+def gen_prio512(seeds=30):
+    """F512 (O7): 2.º lote de F511 + la prueba de David (F488) con y sin off:rankPriority. Copias exactas de t511-r0,
+    t511-r5, t511-r5-sinprio (15v15 netherita) y de t501-ref (15 diamante R5 contra 20 netherita R0, off:group:red);
+    t512-ref-sinprio = t501-ref + off:rankPriority. Preset t512-prio-2, 5 filas, n = 30, minutes 3, sin mods,
+    seed 67700 pareada. Sin Java."""
+    d = load()
+    filas = (('t512-r0', 't511-r0', {}), ('t512-r5', 't511-r5', {}),
+             ('t512-r5-sinprio', 't511-r5-sinprio', {}),
+             ('t512-ref', 't501-ref', {}), ('t512-ref-sinprio', 't501-ref', {'tags': ['off:rankPriority']}))
+    presets = _copies(d, filas, 't512-', 'F512', lambda sid: 't512-prio-2', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    by = {sc['id']: sc for sc in d['scenarios']}
+    def sin_(sc, tag=None):
+        x = json.loads(json.dumps({k: v for k, v in sc.items() if k not in ('id', 'note')}))
+        if tag:
+            x['tags'].remove(tag)
+        return x
+    for sid, base, ch in filas[:4]:  # copias exactas salvo el id
+        assert sin_(by[sid]) == sin_(by[base]), sid
+    assert sin_(by['t512-ref-sinprio'], 'off:rankPriority') == sin_(by['t512-ref'])
+    for sid, _, _ in filas:
+        sc = by[sid]
+        assert sc['minutes'] == 3 and sc['blue']['rank'] == (0 if sid == 't512-r0' else 5), sid
+        assert ('off:rankPriority' in sc['tags']) == sid.endswith('-sinprio'), sid
+    save(d); print(','.join(presets))
+
+def gen_mobprio513(seeds=30):
+    """F513 (O7): ¿quitar el salto por prioridad (off:rankPriority) cuesta contra mobs? scenario(sid, amenaza, 'linea',
+    'base', n) (8 guardias, 4 escudos + 4 arcos), blue.rank = 5, minutes 3; amenazas blaze 8, skeleton 24, creeper 22
+    (GV por defecto: sin gv:creepers, como pide la ficha). Brazos base / sinprio. Preset t513-mob-prio, 6 filas, n = 30,
+    sin mods, seed 67900 pareada. Sin Java."""
+    d = load()
+    new, ids = [], []
+    for threat, short, n in (('blaze', 'blaze', 8), ('skeleton', 'skel', 24), ('creeper', 'creeper', 22)):
+        pair = []
+        for arm in ('base', 'sinprio'):
+            sid = f't513-{short}-{arm}'
+            sc = scenario(sid, threat, 'linea', 'base', n)
+            sc['blue']['rank'] = 5
+            sc['minutes'] = 3
+            if arm == 'sinprio':
+                sc['tags'].append('off:rankPriority')
+            sc['note'] = f'F513: {n} {threat} contra linea (4 escudos + 4 arcos) rango 5, {arm}'
+            new.append(sc); ids.append(sid); pair.append(sc)
+        a = json.loads(json.dumps({k: v for k, v in pair[0].items() if k not in ('id', 'note')}))
+        b = json.loads(json.dumps({k: v for k, v in pair[1].items() if k not in ('id', 'note')}))
+        b['tags'].remove('off:rankPriority')
+        assert a == b and 'off:rankPriority' not in a['tags'], threat
+    presets = {'t513-mob-prio': {'scenarios': ids, 'seeds': seeds, 'minutes': 3}}
+    replace_round(d, 't513-', new, presets)
+    save(d); print(','.join(presets))
+
 def gen_aldea509(seeds=30):
     """F496 (O10): tabla de aldea, el lote que falta. Copias exactas de t70-pax16 (terreno village, mismas etiquetas,
     distancia, minutos, rango 1) cambiando solo blue.role (melee / shield / mix:shield=4,archer=4) y red.count
@@ -9168,7 +9221,8 @@ if __name__ == '__main__':
                    ('gen-ttl504', gen_ttl504), ('gen-ttl508', gen_ttl508), ('gen-ttl509', gen_ttl509), ('gen-ttl505', gen_ttl505), ('gen-regpaq507', gen_regpaq507), ('gen-paqctx508', gen_paqctx508), ('gen-paqfuera509', gen_paqfuera509), ('gen-cabpiezas506', gen_cabpiezas506),
                    ('gen-espejo507', gen_espejo507), ('gen-espejo508', gen_espejo508),
                    ('gen-aldea509', gen_aldea509), ('gen-fresh510', gen_fresh510),
-                   ('gen-prio511', gen_prio511)):
+                   ('gen-prio511', gen_prio511), ('gen-prio512', gen_prio512),
+                   ('gen-mobprio513', gen_mobprio513)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
