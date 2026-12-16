@@ -71,6 +71,8 @@ public final class RallyConfig {
     public static final ModConfigSpec.IntValue COMBAT_MINUTES_PER_DAY;
     // E3B V: path effects (mount bond, survival threat memory, unit bond) - preferences only
     public static final ModConfigSpec.BooleanValue PATH_EFFECTS, THREAT_MEMORY;
+    // F531: rank-5 OUTNUMBERED retreat also requires being hurt (off = today's rule)
+    public static final ModConfigSpec.BooleanValue OUTNUMBERED_NEEDS_HURT;
     public static final ModConfigSpec.IntValue MOUNT_BOND_SECONDS, THREAT_MEMORY_HALF_LIFE_DAYS;
     public static final ModConfigSpec.DoubleValue MOUNT_BOND_HEALTH;
     public static final ModConfigSpec.BooleanValue DECISION_TRACE;
@@ -372,6 +374,8 @@ public final class RallyConfig {
                 .define("pathEffects", true);
         THREAT_MEMORY = b.comment("E3B V2: guards remember what nearly killed them (by enemy type) and keep their distance from it")
                 .define("threatMemory", true);
+        OUTNUMBERED_NEEDS_HURT = b.comment("Rank-5 OUTNUMBERED retreat also requires health < 50 % (F525/F526: +2 to +6 survivors of 8 in melee, no row worse)")
+                .define("outnumberedNeedsHurt", false);
         MOUNT_BOND_SECONDS = b.comment("E3B V1: seconds ridden for ~63 % of the mount bond (the rest comes from the post-rank-5 path)")
                 .defineInRange("mountBondSeconds", 3600, 60, 1000000);
         MOUNT_BOND_HEALTH = b.comment("2026-11-13 (David): extra max health a fully bonded rider's mount gets (0.5 = +50 %), scaled by the",

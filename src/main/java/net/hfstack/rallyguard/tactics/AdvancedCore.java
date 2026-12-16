@@ -60,7 +60,8 @@ final class AdvancedCore {
         if (!net.hfstack.rallyguard.combat.FieldManual.simNoOutnumbered // F94 sim switch
                 && !s.reckless() && s.doctrine() != Doctrine.ALL_OUT && s.doctrine().retreatHealth > 0
                 && s.threatsNear() >= 3 * Math.max(1, s.alliesNear())
-                && (!net.hfstack.rallyguard.combat.FieldManual.simOutnumHurt || s.health() < 0.5D) // F525 sim: hurt too
+                && (!(net.hfstack.rallyguard.combat.FieldManual.simOutnumHurt || outnumberedNeedsHurt()) // F525 sim / F531 key
+                        || s.health() < 0.5D)
                 && (!net.hfstack.rallyguard.combat.FieldManual.simOutnumAlone || s.alliesNear() == 0)) { // F525 sim: alone too
             return Decision.of(Rung.RETREAT, DecisionReason.OUTNUMBERED);
         }
@@ -115,5 +116,11 @@ final class AdvancedCore {
         }
         boolean opener = s.has(Trait.ASSAULT) || (s.has(Trait.RIDER) && s.mounted());
         return Decision.of(Rung.ADVANCE, opener ? DecisionReason.OPEN_ENCOUNTER : DecisionReason.ENGAGE);
+    }
+
+    /** F531: {@code [veterancy] outnumberedNeedsHurt}; false (today's rule) if the config isn't readable. */
+    private static boolean outnumberedNeedsHurt() {
+        return net.hfstack.rallyguard.config.RallyConfig.get(
+                net.hfstack.rallyguard.config.RallyConfig.OUTNUMBERED_NEEDS_HURT::get, Boolean.FALSE);
     }
 }
