@@ -10151,6 +10151,15 @@
    ],
    "seeds": 30,
    "minutes": 4
+  },
+  "t518-ttl-475": {
+   "scenarios": [
+    "t518-475-def",
+    "t518-475-ttl100",
+    "t518-475-game"
+   ],
+   "seeds": 30,
+   "minutes": 3
   }
  },
  "checks": [
@@ -159263,6 +159272,77 @@
     "fireMode": "NORMAL",
     "mounted": false
    }
+  },
+  {
+   "id": "t518-475-def",
+   "terrain": "flat",
+   "distance": 40,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "force",
+    "scale",
+    "unit:10",
+    "arena:160",
+    "maxSide:475"
+   ],
+   "minutes": 3,
+   "note": "F518: copia de t405-400-def, blue = 475, dropTags = ['maxSide:'], tags = ['maxSide:475']",
+   "blue": {
+    "kind": "guard",
+    "count": 475,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {}
+  },
+  {
+   "id": "t518-475-ttl100",
+   "terrain": "flat",
+   "distance": 40,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "force",
+    "scale",
+    "unit:10",
+    "arena:160",
+    "maxSide:475",
+    "arrows:ttl:100"
+   ],
+   "minutes": 3,
+   "note": "F518: copia de t405-400-def, blue = 475, dropTags = ['maxSide:'], tags = ['maxSide:475', 'arrows:ttl:100']",
+   "blue": {
+    "kind": "guard",
+    "count": 475,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {}
+  },
+  {
+   "id": "t518-475-game",
+   "terrain": "flat",
+   "distance": 40,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "force",
+    "scale",
+    "unit:10",
+    "arena:160",
+    "maxSide:475",
+    "arrows:game"
+   ],
+   "minutes": 3,
+   "note": "F518: copia de t405-400-def, blue = 475, dropTags = ['maxSide:'], tags = ['maxSide:475', 'arrows:game']",
+   "blue": {
+    "kind": "guard",
+    "count": 475,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {}
   }
  ]
 }

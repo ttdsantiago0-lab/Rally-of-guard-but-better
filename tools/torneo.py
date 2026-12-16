@@ -8922,6 +8922,26 @@ def gen_ttl505(seeds=30):
         p['minutes'] = 3
     save(d); print(','.join(presets))
 
+def gen_ttl518(seeds=30):
+    """F518 (O9): ¿cumple 475 por bando con el bucle de flechas del juego? Como gen_flechas436 + gen_ttl505: copias
+    exactas de t405-400-def con blue 475 y maxSide:475 (se quita maxSide:400), rojo espejo, y la etiqueta al final:
+    t518-475-def (control), t518-475-ttl100 (arrows:ttl:100), t518-475-game (arrows:game). Prefijo t518-475-.
+    Preset t518-ttl-475, 3 filas, n = 30, minutes 3, sin mods, seed 69300 pareada. Sin Java."""
+    d = load()
+    arms = (('def', ()), ('ttl100', ('arrows:ttl:100',)), ('game', ('arrows:game',)))
+    rows = tuple((f't518-475-{a}', 't405-400-def',
+                  {'blue': 475, 'dropTags': ['maxSide:'], 'tags': ['maxSide:475'] + list(e)}) for a, e in arms)
+    presets = _copies(d, rows, 't518-475-', 'F518', lambda sid: 't518-ttl-475', seeds)
+    for p in presets.values():
+        p['minutes'] = 3
+    _check_piezas(d, tuple((f't518-475-{a}', 't518-475-def', e) for a, e in arms), 'F518')
+    by = {s['id']: s for s in d['scenarios']}
+    for a, _ in arms:
+        sc = by[f't518-475-{a}']
+        assert sc['blue']['count'] == 475 and not sc['red'] and sc['minutes'] == 3, a
+        assert [t for t in sc['tags'] if t.startswith('maxSide:')] == ['maxSide:475'], a
+    save(d); print(','.join(presets))
+
 def gen_ttl509(seeds=30):
     """F504 (O9): equivalencia del bucle de juego (clave [scale] arrowTtlTicks, perf ArrowCleanup) con la etiqueta.
     Copias exactas de t436-500-def (500 por bando, maxSide:500) cambiando solo la etiqueta al final:
@@ -9282,7 +9302,7 @@ if __name__ == '__main__':
                    ('gen-volea496', gen_volea496), ('gen-cabpiezas497', gen_cabpiezas497),
                    ('gen-vado498', gen_vado498), ('gen-volea499', gen_volea499), ('gen-anillo503', gen_anillo503),
                    ('gen-cadena486', gen_cadena486), ('gen-ref488', gen_ref488),
-                   ('gen-ttl504', gen_ttl504), ('gen-ttl508', gen_ttl508), ('gen-ttl509', gen_ttl509), ('gen-ttl505', gen_ttl505), ('gen-regpaq507', gen_regpaq507), ('gen-paqctx508', gen_paqctx508), ('gen-paqfuera509', gen_paqfuera509), ('gen-cabpiezas506', gen_cabpiezas506),
+                   ('gen-ttl504', gen_ttl504), ('gen-ttl508', gen_ttl508), ('gen-ttl509', gen_ttl509), ('gen-ttl505', gen_ttl505), ('gen-ttl518', gen_ttl518), ('gen-regpaq507', gen_regpaq507), ('gen-paqctx508', gen_paqctx508), ('gen-paqfuera509', gen_paqfuera509), ('gen-cabpiezas506', gen_cabpiezas506),
                    ('gen-espejo507', gen_espejo507), ('gen-espejo508', gen_espejo508),
                    ('gen-aldea509', gen_aldea509), ('gen-fresh510', gen_fresh510),
                    ('gen-prio511', gen_prio511), ('gen-prio512', gen_prio512),
