@@ -2110,6 +2110,8 @@ Mismo paquete que F508, en tres escenarios que no están en la suite; seed 66900
 - Borrar flechas (`arrows:game`) no quita daño al jefe ni a la caballería; en la aldea `standoff:stale` suelta los empates.
 - Ignis con otra semilla (F536, seed 73900, 30 pares): igual. Unidas las dos semillas (n = 58), vivos −0,03 (−0,2 EE) y
   vida del jefe a 60 s +3,4 (+0,9 EE): sin diferencia.
+- Aldea con otra semilla (F538, seed 74100, 30 pares): base 93 % estricta, paquete 100 %, vivos +0,30 (+1,0 EE). Unidas
+  las dos semillas (n = 60): estricta 83 → 100 % (+3,4 EE), vivos +0,20 (+1,0 EE), −27 s.
 - No está en el juego: espera a que David levante la regla de la escolta.
 
 ## Ronda F530: el paquete de #5 tampoco daña las armas en abierto ni la retirada a la casa (2026-12-16; `tools/torneo-data/t530/`; solo sim)
