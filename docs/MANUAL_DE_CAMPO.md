@@ -2110,6 +2110,19 @@ Mismo paquete que F508, en tres escenarios que no están en la suite; seed 66900
 - Borrar flechas (`arrows:game`) no quita daño al jefe ni a la caballería; en la aldea `standoff:stale` suelta los empates.
 - No está en el juego: espera a que David levante la regla de la escolta.
 
+## Ronda F530: el paquete de #5 tampoco daña las armas en abierto ni la retirada a la casa (2026-12-16; `tools/torneo-data/t530/`; solo sim)
+
+Mismo paquete que F509, en las filas de O1 y O3; seed 72300, n = 30 pareadas.
+
+| escenario | métrica | defectos | paquete |
+|---|---|---|---|
+| 8 arcos contra 48 Pax | victoria / vivos de 8 | 97 % / 4,80 | 93 % / 4,80 (−0,6 EE, sin diferencia) |
+| retirada a la casa | vivos de 8 | 5,37 | 5,53 (+0,5 EE) |
+| casa − pelear | ventaja en vivos | +4,47 | +4,60 |
+
+- En la casa casi no se dispara, así que borrar flechas no actúa allí; donde sí actúa no quita nada.
+- No está en el juego: espera a que David levante la regla de la escolta.
+
 ## Ronda F510: la 2.ª orden a guardias sueltos se perdía por la versión de la directiva (2026-12-16; `tools/torneo-data/t510-cadena-fresh/`; solo sim)
 
 Cadena AVANZAR → MANTENER_LINEA → RETIRARSE → AVANZAR → MANTENER_LINEA a un grupo suelto; `ord:fresh` borra lo aplicado

@@ -91,7 +91,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F527]] | O2 | (en [[Turnos 2026-12-16]]) 49752138015), analista de [[F531]] (regresión, build verde). Veredicto nuevo: [[F527]] (aldea NO CUESTA, caballería |
 | [[F528]] | O7 | CARO |
 | [[F529]] | O9 | (en [[Turnos 2026-12-16]]) 2. Sin despacho: 3 lotes en vuelo (F529, F530, F532), mínimo cumplido. |
-| [[F530]] | O3 | (en [[Turnos 2026-12-16]]) 2. Sin despacho: 3 lotes en vuelo (F529, F530, F532), mínimo cumplido. |
+| [[F530]] | O3 | NO DAÑA |
 | [[F531]] | O7 | VERDE |
 | [[F532]] | O7 | (en [[Turnos 2026-12-16]]) 2. Sin despacho: 3 lotes en vuelo (F529, F530, F532), mínimo cumplido. |
 
