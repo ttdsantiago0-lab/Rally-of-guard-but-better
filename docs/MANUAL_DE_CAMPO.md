@@ -2248,3 +2248,12 @@ semilla. No está en el juego (decide David).
 - Con `quickRetarget`, `meleeSync` y lo demás ya en juego, la cifra no se movió: contra 14 vindicadores en la cabaña
   subterránea la coordinación de grupo devuelve 1,2 escudos más de 4 y unos 18 puntos más de vida (cuatro semillas,
   n = 120). **Confirmado.** Contra 16 sigue en techo: casi no vuelve ningún escudo en ningún brazo.
+
+## Rondas F529, F534, F538, F540: segundas semillas del 16-dic (2026-12-16; `tools/torneo-data/t529-*`, `t534-*`, `t538-*`, `t540-*`; solo sim)
+
+- **475 por bando, confirmado con dos semillas** (F518 + F529): con el bucle de flechas del juego cumple 84 de 85
+  corridas (p99 ≈ 41,5 ms); sin quitar flechas, 30 de 85. 500 sigue sin cumplir (F501).
+- **El paquete de #5 no daña con dos semillas** en arqueros contra 48 Pax, refugio en casa, aldea del juego y caballería
+  a 112 Pax (F530 + F534, F509 + F538). En la aldea gana más claro (estricta 83 → 100 %).
+- **Guardias completos contra individuales en igualdad, cuerpo a cuerpo hierro: 32 completos empatan con 36
+  individuales** (F540, medido; antes interpolado en F302). La coordinación vale ≈ 1,12× (~4 guardias de 32).
