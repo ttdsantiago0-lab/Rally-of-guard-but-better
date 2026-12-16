@@ -10118,6 +10118,18 @@
    ],
    "seeds": 30,
    "minutes": 3
+  },
+  "t515-cadena-squad": {
+   "scenarios": [
+    "t515-calma-16-def",
+    "t515-calma-16-squad",
+    "t515-calma-16-squad-fresh",
+    "t515-pelea-16-def",
+    "t515-pelea-16-squad",
+    "t515-pelea-16-squad-fresh"
+   ],
+   "seeds": 30,
+   "minutes": 2
   }
  },
  "checks": [
@@ -158754,6 +158766,189 @@
     "fireMode": "NORMAL",
     "mounted": false
    }
+  },
+  {
+   "id": "t515-calma-16-def",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "refuge:24",
+    "ordChain:AVANZAR@10,MANTENER_LINEA@25,RETIRARSE@40,AVANZAR@55,MANTENER_LINEA@70",
+    "family:cadena",
+    "fullTime"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mix:shield=8,archer=8",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "note": "F515: copia de t500-calma-16 (control)"
+  },
+  {
+   "id": "t515-calma-16-squad",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "refuge:24",
+    "ordChain:AVANZAR@10,MANTENER_LINEA@25,RETIRARSE@40,AVANZAR@55,MANTENER_LINEA@70",
+    "family:cadena",
+    "fullTime",
+    "ord:squad"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mix:shield=8,archer=8",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "note": "F515: copia de t500-calma-16, tags = ['ord:squad']"
+  },
+  {
+   "id": "t515-calma-16-squad-fresh",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "refuge:24",
+    "ordChain:AVANZAR@10,MANTENER_LINEA@25,RETIRARSE@40,AVANZAR@55,MANTENER_LINEA@70",
+    "family:cadena",
+    "fullTime",
+    "ord:squad",
+    "ord:fresh"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mix:shield=8,archer=8",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "note": "F515: copia de t500-calma-16, tags = ['ord:squad', 'ord:fresh']"
+  },
+  {
+   "id": "t515-pelea-16-def",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "refuge:24",
+    "ordChain:AVANZAR@10,MANTENER_LINEA@25,RETIRARSE@40,AVANZAR@55,MANTENER_LINEA@70",
+    "family:cadena",
+    "waves:50",
+    "wavePause:0",
+    "waveKinds:zombie"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mix:shield=8,archer=8",
+    "rank": 1
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 16,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "note": "F515: copia de t500-pelea-16 (control)"
+  },
+  {
+   "id": "t515-pelea-16-squad",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "refuge:24",
+    "ordChain:AVANZAR@10,MANTENER_LINEA@25,RETIRARSE@40,AVANZAR@55,MANTENER_LINEA@70",
+    "family:cadena",
+    "waves:50",
+    "wavePause:0",
+    "waveKinds:zombie",
+    "ord:squad"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mix:shield=8,archer=8",
+    "rank": 1
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 16,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "note": "F515: copia de t500-pelea-16, tags = ['ord:squad']"
+  },
+  {
+   "id": "t515-pelea-16-squad-fresh",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "refuge:24",
+    "ordChain:AVANZAR@10,MANTENER_LINEA@25,RETIRARSE@40,AVANZAR@55,MANTENER_LINEA@70",
+    "family:cadena",
+    "waves:50",
+    "wavePause:0",
+    "waveKinds:zombie",
+    "ord:squad",
+    "ord:fresh"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mix:shield=8,archer=8",
+    "rank": 1
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 16,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "note": "F515: copia de t500-pelea-16, tags = ['ord:squad', 'ord:fresh']"
   }
  ]
 }

@@ -9019,6 +9019,27 @@ def gen_fresh510(seeds=30):
         assert ('ord:fresh' in by[sid]['tags']) == bool(ch), sid
     save(d); print(','.join(presets))
 
+def gen_squad515(seeds=30):
+    """F515 (O7): ¿falla también la 2.ª orden si los azules tienen escuadra? Copias exactas de t500-calma-16 y
+    t500-pelea-16 (F486) en tres brazos: def (control), squad (+ ord:squad: todos los azules en la escuadra SimBlue
+    con su fuerza, Java solo sim) y squad-fresh (+ ord:squad + ord:fresh). Preset t515-cadena-squad, 6 filas, n = 30,
+    minutes 2, sin mods, seed 68300 pareada."""
+    d = load()
+    arms = {'def': [], 'squad': ['ord:squad'], 'squad-fresh': ['ord:squad', 'ord:fresh']}
+    filas = tuple((f't515-{k}-16-{arm}', f't500-{k}-16', {'tags': list(t)} if t else {})
+                  for k in ('calma', 'pelea') for arm, t in arms.items())
+    presets = _copies(d, filas, 't515-', 'F515', lambda sid: 't515-cadena-squad', seeds)
+    by = {sc['id']: sc for sc in d['scenarios']}
+    def sin_(sc, tags=()):
+        x = json.loads(json.dumps({k: v for k, v in sc.items() if k not in ('id', 'note')}))
+        for t in tags:
+            x['tags'].remove(t)
+        return x
+    for sid, base, ch in filas:  # control: entre brazos solo cambian las etiquetas
+        assert sin_(by[sid], ch.get('tags', ())) == sin_(by[base]), sid
+        assert not any(t in by[base]['tags'] for t in ('ord:squad', 'ord:fresh')), sid
+    save(d); print(','.join(presets))
+
 def gen_prio511(seeds=30):
     """F511 (O7): ¿el rango 5 pierde contra guardias porque todo guardia enemigo cuenta como prioridad (Guard implementa
     RangedAttackMob)? Copias de t508-coord (azul R0) y t508-coord-r5 (azul R5): t511-r0, t511-r5, t511-r5-real
@@ -9222,7 +9243,7 @@ if __name__ == '__main__':
                    ('gen-espejo507', gen_espejo507), ('gen-espejo508', gen_espejo508),
                    ('gen-aldea509', gen_aldea509), ('gen-fresh510', gen_fresh510),
                    ('gen-prio511', gen_prio511), ('gen-prio512', gen_prio512),
-                   ('gen-mobprio513', gen_mobprio513)):
+                   ('gen-mobprio513', gen_mobprio513), ('gen-squad515', gen_squad515)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':

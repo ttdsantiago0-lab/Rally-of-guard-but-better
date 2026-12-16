@@ -1774,6 +1774,15 @@ public final class SimExtras {
         CH_BLUE.clear();
         CH_BLUE.addAll(blue);
         EXTRA.put("ordChainN", (double) CH_NAME.size());
+        if (scenario.tags().contains("ord:squad")) { // F515 (sim only): every blue in the sim's named squad, as precedenceTick
+            String squad = net.hfstack.rallyguard.debug.SimRunner.SIM_SQUAD;
+            net.hfstack.rallyguard.contract.ForceRegistry.get(level).create(owner, squad);
+            net.hfstack.rallyguard.contract.SquadRegistry squads = net.hfstack.rallyguard.contract.SquadRegistry.get(level);
+            for (Guard g : blue) {
+                squads.assign(g.getUUID(), owner, squad);
+                count("act:chainSquad");
+            }
+        }
     }
 
     /** Once a second (sample): the next order of the chain once its second has come. */
@@ -1805,7 +1814,12 @@ public final class SimExtras {
             CH_RANGED.put(g.getUUID(), net.hfstack.rallyguard.combat.WeaponProfile.forGuard(g) != null);
         }
         ordMark(alive); // F235 (no-op without ordResp)
-        if (!alive.isEmpty() && ins != null) InstructionRunner.start(chLevel, chOwner, alive, ins, alive.get(0).position(), chYaw);
+        if (!alive.isEmpty() && ins != null) {
+            List<String> started = InstructionRunner.start(chLevel, chOwner, alive, ins, alive.get(0).position(), chYaw);
+            boolean loose = false; // F515: "-=FAMILY" = the loose ad-hoc branch (key adhoc#owner#uuid)
+            for (String st : started) if (st.startsWith("-=")) loose = true;
+            EXTRA.put(p + "Adhoc", loose ? 1.0D : 0.0D);
+        }
         EXTRA.putIfAbsent("orderAt", (double) samples);
         orderGiven = true; // F15
         holdMark(alive); // F173
