@@ -2002,7 +2002,7 @@ def gen_o1_74(seeds=30):
 
 def _copies(d, rows, prefix, ficha, preset_of, seeds):
     """Copias exactas de escenarios existentes; rows = (id nuevo, id base, cambios). cambios: 'tags' (se añaden),
-    'role' (rol azul), 'red' / 'blue' (número), 'redSpec' (dict que se mezcla en el rojo), 'minutes' (tope del escenario), 'distance' (distancia de
+    'role' (rol azul), 'red' / 'blue' (número), 'redSpec' / 'blueSpec' (dict que se mezcla en el rojo / azul), 'minutes' (tope del escenario), 'distance' (distancia de
     salida azul-rojo; SimRunner la limita a arena.size - 16). preset_of(id nuevo) -> nombre del preset."""
     by = {s['id']: s for s in d['scenarios']}
     new, presets = [], {}
@@ -2020,6 +2020,8 @@ def _copies(d, rows, prefix, ficha, preset_of, seeds):
             sc['red'].update(ch['redSpec'])
         if 'blue' in ch:
             sc['blue']['count'] = ch['blue']
+        if 'blueSpec' in ch:  # F522: campos del azul que cambian (p. ej. rank)
+            sc['blue'].update(ch['blueSpec'])
         if 'minutes' in ch:
             sc['minutes'] = ch['minutes']
         if 'distance' in ch:  # F177
@@ -8893,6 +8895,38 @@ def gen_regfresh520(seeds=30):
         presets['t520-' + name].update(seeds=regresion.SEEDS, minutes=12)
     save(d); print(','.join(presets))
 
+def gen_vetprio522(seeds=30):
+    """F522 (O7): ¿quitar el salto por prioridad (off:rankPriority) daña a los veteranos en la suite de regresión? Sobre
+    gen_regfresh520: por cada fila de regresion.SUITE dos copias exactas con blue.rank = 5 (blueSpec): t522-r5-<id>
+    (control) y t522-sp-<id> (+ off:rankPriority). Presets t522-<nombre de la suite> con las dos copias juntas.
+    Semillas regresion.SEEDS, minutes 12. Prefijo t522- libre. Se compara con
+    `python3 tools/regresion.py check t522-r5- t522-sp-`. Seed 70100, sin mods, todos los presets en una llamada."""
+    d = load()
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import regresion
+    r5 = {'blueSpec': {'rank': 5}}
+    sp = {'blueSpec': {'rank': 5}, 'tags': ['off:rankPriority']}
+    rows, reg_of = [], {}
+    for name, group in regresion.SUITE.items():
+        for sid, _ in group:
+            for arm, ch in (('r5', r5), ('sp', sp)):
+                rows.append((f't522-{arm}-{sid}', sid, ch))
+                reg_of[f't522-{arm}-{sid}'] = 't522-' + name
+    presets = _copies(d, rows, 't522-', 'F522', lambda sid: reg_of[sid], seeds)
+    by = {s['id']: s for s in d['scenarios']}
+    for name, group in regresion.SUITE.items():
+        for sid, _ in group:
+            base = json.loads(json.dumps({k: v for k, v in by[sid].items() if k not in ('id', 'note')}))
+            base['blue']['rank'] = 5
+            a = {k: v for k, v in by[f't522-r5-{sid}'].items() if k not in ('id', 'note')}
+            if a != base or 'off:rankPriority' in a['tags']:
+                raise SystemExit(f'F522: t522-r5-{sid} difiere de {sid} con rango 5; no se guarda nada')
+    _check_piezas(d, tuple((f't522-sp-{sid}', f't522-r5-{sid}', ['off:rankPriority'])
+                           for g in regresion.SUITE.values() for sid, _ in g), 'F522')
+    for name in regresion.SUITE:
+        presets['t522-' + name].update(seeds=regresion.SEEDS, minutes=12)
+    save(d); print(','.join(presets))
+
 def gen_paqctx508(seeds=30):
     """F508 (O2): el paquete de #5 en su contexto, ¿cada regla sigue actuando y pagando con las otras tres? Copias
     exactas de t335-b16-r4-base, t335-b100-r4-base, t286-pill-base (retreatRepath ya es true por defecto) y t324-e4a4
@@ -9390,7 +9424,7 @@ if __name__ == '__main__':
                    ('gen-prio511', gen_prio511), ('gen-prio512', gen_prio512),
                    ('gen-mobprio513', gen_mobprio513), ('gen-squad515', gen_squad515), ('gen-cadena521', gen_cadena521),
                    ('gen-mobprio516', gen_mobprio516), ('gen-puente517', gen_puente517),
-                   ('gen-mobprio519', gen_mobprio519)):
+                   ('gen-mobprio519', gen_mobprio519), ('gen-vetprio522', gen_vetprio522)):
         if cmd == _n:
             _f()
     if cmd == 'gen-cabpareja321':
