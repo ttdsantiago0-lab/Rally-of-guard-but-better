@@ -71,8 +71,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F466]] | O9 | lanzada | 2026-12-10 | Escala: ¿un freno de IA más fuerte (`lod:ai:3:0`, `lod:ai:4:0`) lleva el espejo a 600? |
 | [[F475]] | O9 | lanzada | 2026-12-10 | Escala: réplica de 600 con las dos palancas (`lod:ai:2:0` + `arrows:ttl:20`) y ancla 500 |
 | [[F483]] |  | descartada | 2026-12-11 | Escolta roja: 2.º lote `main` contra rama (unión n = 64 por brazo) |
-| [[F510]] | O7 | pendiente | 2026-12-16 | Cadena de órdenes: ¿la 2.ª orden muere porque la versión de la directiva vuelve a 1? |
-| [[F511]] | O7 | pendiente | 2026-12-16 | Rango 5 contra guardias: ¿pierde porque todo guardia enemigo cuenta como "amenaza prioritaria"? |
+| [[F510]] | O7 | lanzada | 2026-12-16 | Cadena de órdenes: ¿la 2.ª orden muere porque la versión de la directiva vuelve a 1? |
+| [[F511]] | O7 | lanzada | 2026-12-16 | Rango 5 contra guardias: ¿pierde porque todo guardia enemigo cuenta como "amenaza prioritaria"? |
 
 ## Cerradas recientes (20 de 477; todas en las notas de objetivo)
 
