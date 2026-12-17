@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (40)
+## Vivas (41)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -68,12 +68,13 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F483]] |  | descartada | 2026-12-11 | Escolta roja: 2.º lote `main` contra rama (unión n = 64 por brazo) |
 | [[F559]] | O2 | pendiente | 2026-12-17 | Tope de flechas altas en tiempo de juego: ¿cuántas por segundo? |
+| [[F560]] | O7 | pendiente | 2026-12-17 | Ancla sin ajuste al avanzar: 2.º lote |
 
 ## Cerradas recientes (20 de 530; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F539]] | O5 | (en [[Turnos 2026-12-17]]) [[F539]], [[F541]], [[F502]], [[F527]] y los runs. #5 sin comentario de David. Veredicto nuevo: [[F555]] **NO DAÑA |
+| [[F539]] | O5 | (en [[Turnos 2026-12-17]]) REGLA LIMPIA |
 | [[F540]] | O7 | EMPATA EN 36 |
 | [[F541]] | O7 | SE MANTIENE |
 | [[F542]] | O7 | SE MANTIENE ≥ 1,5× |
