@@ -3,7 +3,7 @@
   "ultimo_turno": "2026-12-17T06:00:00Z",
   "dia": "2026-12-17",
   "turnos_hoy": {
-    "orquestador": 9,
+    "orquestador": 10,
     "ejecutor": 6,
     "analista": 10
   },
@@ -1114,7 +1114,7 @@
     "17-dic t10 (Opus): F556 mide fitAnchor solo sin rojo cerca (la pregunta de F552); si sale EL RADIO NO BASTA, va a Fable. Para Fable sigue: F551 RETIRARSE de arcos (slow) y refugeIn20 en 160; F484, Remnant b8, Termopilas, r5h ~ r5o, v16, O9 sobre 475, escolta"
   ],
   "ultimo_por_rol": {
-    "orquestador": "2026-12-17T05:53:03Z",
+    "orquestador": "2026-12-17T07:01:36Z",
     "ejecutor": "2026-12-17T05:55:13Z",
     "analista": "2026-12-17T06:59:58Z"
   },
