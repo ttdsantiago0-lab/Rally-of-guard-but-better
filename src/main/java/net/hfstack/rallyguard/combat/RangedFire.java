@@ -54,6 +54,15 @@ public final class RangedFire {
         BUDGET.clear();
     }
 
+    /** F559 (sim only, tag {@code volley:cap:N}): high arrows per squad per second; -1 = the config key (today's code). */
+    public static int simVolleyCap = -1;
+
+    /** F559: called by SimExtras per run (and -1 at the end); clears the budget so no count leaks between caps. */
+    public static void setSimVolleyCap(int cap) {
+        simVolleyCap = cap;
+        BUDGET.clear();
+    }
+
     static boolean tryVolley(ServerLevel level, UUID owner, String squadKey) {
         long second = simVolleyGameTime ? level.getGameTime() / 20L : System.currentTimeMillis() / 1000L;
         long[] b = BUDGET.computeIfAbsent(owner + "/" + squadKey, k -> new long[]{second, 0});
@@ -61,7 +70,8 @@ public final class RangedFire {
             b[0] = second;
             b[1] = 0;
         }
-        if (b[1] >= RallyConfig.i(RallyConfig.VOLLEY_ARROWS_PER_SQUAD_PER_SECOND, 10)) return false;
+        int cap = simVolleyCap >= 0 ? simVolleyCap : RallyConfig.i(RallyConfig.VOLLEY_ARROWS_PER_SQUAD_PER_SECOND, 10);
+        if (b[1] >= cap) return false;
         b[1]++;
         return true;
     }
