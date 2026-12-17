@@ -3,7 +3,7 @@
   "ultimo_turno": "2026-12-17T04:30:00Z",
   "dia": "2026-12-17",
   "turnos_hoy": {
-    "orquestador": 2,
+    "orquestador": 3,
     "ejecutor": 2,
     "analista": 2
   },
@@ -1093,12 +1093,12 @@
     "17-dic ejecutor (Opus): O10 2.o fallo tras F547 NO (cota entre tamanos no cambia tamano-fuera; mixto x pistola <=1:3 solo tiene 1 tamano al dejar fuera R0=32): decidir el lote con dos tamanos nuevos de mixto x pistola"
   ],
   "ultimo_por_rol": {
-    "orquestador": "2026-12-17T04:15:11Z",
+    "orquestador": "2026-12-17T04:25:17Z",
     "ejecutor": "2026-12-17T04:17:24Z",
     "analista": "2026-12-17T04:23:51Z"
   },
-  "fable_dia": "2026-12-16",
-  "fable_hoy": 2,
-  "ultimo_fable": "2026-12-16T20:21:19Z",
+  "fable_dia": "2026-12-17",
+  "fable_hoy": 1,
+  "ultimo_fable": "2026-12-17T04:25:17Z",
   "regla_escolta": "David 2026-12-10 (issue #4, opcion b): pausa quitada salvo escolta; NADA pasa a valor por defecto hasta que t17-escolta-esqueletos-escudo-defender vuelva a verde. Siguiente turno Fable del orquestador: leer ac89d12c..e9d41eac (kite:los, retreat:arriveHold, struct:*), arreglar lo que actua sin etiqueta y confirmar con regresion. | F483 despachada (11-dic t4): 2.o lote main contra rama, seeds 61400-61700, union n=64 por brazo. | 11-dic t5: F483 no se lanzó en el turno anterior; re-despachada sola. | 15-dic t1 (Fable): la fila solo sale roja con un lote 0/8 (EE 0 en el check); tasa historica 20-25 %; rama desde el 7-dic 3/56 pero los 2 ultimos lotes 1/8 y 2/8. F485 mide la rama con n=90 (t196-escolta-esq x3). Sigue: nada a defecto. | 15-dic t4 (Opus): F485 VERDE (rama 19/90, main 3/24). F490 corrige el EE del check y rehace la referencia con n=90; si aprueba, el orquestador pide en #5 levantar regla_escolta. | 15-dic t5 (Opus): F490 APRUEBA (check 73/0, selftest ok); fila en verde; pedido en #5 (comentario 7730838320) levantar la regla. Hasta respuesta, nada a defecto. | 15-dic t22 (Opus): F507 regresion con el paquete VERDE (0/36); avisado en #5; F508 comprueba que cada regla actua con el paquete. Hasta respuesta de David, nada a defecto. | 15-dic t23 (Opus): F508 SUMA (cada regla actua y paga con el paquete); avisado en #5; F509 comprueba que no dane aldea del juego, Ignis ni caballeria. Hasta respuesta de David, nada a defecto. | 16-dic t29 (Opus): todas las puertas del paquete con dos semillas (F534, F538, F529, F535); avisado en #5 (comentario 7767765469). Hasta respuesta, nada a defecto."
 }
