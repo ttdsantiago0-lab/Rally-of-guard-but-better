@@ -1,0 +1,134 @@
+{
+  "batch": "20261217-043534-t551-pared-a96",
+  "preset": "t551-pared-a96",
+  "tickrate": "sprint",
+  "runs": 61,
+  "scenarios": {
+    "t551-calma-256-a96": {
+      "n": 30,
+      "blueWin": {
+        "mean": 1.0,
+        "se": 0.0
+      },
+      "redWin": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "blueSurvivors": {
+        "mean": 256.0,
+        "se": 0.0
+      },
+      "redSurvivors": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "blueCasualties": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "seconds": {
+        "mean": 120.0,
+        "se": 0.0
+      },
+      "blueDamage": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "redDamage": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "blueAccuracy": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "meanEnemyDist": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "cohesion": {
+        "mean": 12.31,
+        "se": 0.01
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 1.07,
+        "se": 0.01
+      },
+      "perfPeakMs": {
+        "mean": 12.38,
+        "se": 0.7
+      },
+      "stuck": 0,
+      "timeouts": 30
+    },
+    "t551-pelea-128-a96": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.5,
+        "se": 0.0
+      },
+      "redWin": {
+        "mean": 0.5,
+        "se": 0.0
+      },
+      "blueSurvivors": {
+        "mean": 128.0,
+        "se": 0.0
+      },
+      "redSurvivors": {
+        "mean": 67.37,
+        "se": 5.38
+      },
+      "blueCasualties": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "seconds": {
+        "mean": 120.0,
+        "se": 0.0
+      },
+      "blueDamage": {
+        "mean": 18296.21,
+        "se": 325.18
+      },
+      "redDamage": {
+        "mean": 3.21,
+        "se": 1.05
+      },
+      "blueAccuracy": {
+        "mean": 0.88,
+        "se": 0.0
+      },
+      "meanEnemyDist": {
+        "mean": 28.06,
+        "se": 0.32
+      },
+      "cohesion": {
+        "mean": 9.96,
+        "se": 0.03
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 1.06,
+        "se": 0.01
+      },
+      "perfPeakMs": {
+        "mean": 10.74,
+        "se": 0.31
+      },
+      "stuck": 0,
+      "timeouts": 30
+    }
+  },
+  "findings": [
+    "t551-calma-256-a96: 30/30 corridas llegaron al tope de tiempo",
+    "t551-pelea-128-a96: 30/30 corridas llegaron al tope de tiempo"
+  ]
+}
