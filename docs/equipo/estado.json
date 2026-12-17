@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-17T07:10:00Z",
+  "ultimo_turno": "2026-12-17T07:58:00Z",
   "dia": "2026-12-17",
   "turnos_hoy": {
     "orquestador": 11,
@@ -943,6 +943,7 @@
     "F557": "despachada 17-dic t11: t556-fitcalm seed 78500, sin codigo"
   },
   "pendiente_fable": [
+    "PENDIENTE 17-dic t12 (Opus): F557 CONFIRMA SALVO ORDEN 4 (union n=60 con F556: calma Dist50 -84/-88 %, pelea sin perdida; ord4 de pelea-128 Done10 -1,0 pp (-2,7 EE), Dist50 +1,1 bloques (+7,0 EE)) -> regla 8: leer SimExtras.chainSample/ajuste del ancla; pregunta: saltar por radio (32) o por si FitShift acerca el frente al rojo. Tambien F551 (RETIRARSE de arcos 'slow', refugeIn20 0,75->0,39 a 160), F484, Remnant b8, Termopilas, r5h ~ r5o, v16, O9 sobre 475, escolta (regla_escolta). Sin lotes en vuelo.",
     "PENDIENTE 17-dic analista: F551 PARED EN PARTE (a 160 quedan RETIRARSE de los arcos 83 % por 'slow' y refugeIn20 0,75 -> 0,39) y F552 NO (fitAnchor encaja en calma pero en pelea-128 la infanteria no cumple, -0,80 vivos): leer juntas; F554 NO CAMBIA cierra el salto contra blazes",
     "PENDIENTE 17-dic t8 (Opus): F555 (2.a semilla F550 a 144) despachada; analista lee F551/F552/F554. Para Fable sin cambio: F484, Remnant b8, Termopilas, r5h ~ r5o, v16 en techo, palanca de O9 sobre 475, escolta (regla_escolta)",
     "PENDIENTE 17-dic t7 (Opus): sin ficha nueva; los 4 lotes del dia terminaron y esperan veredicto (F550, F551/F552, F554). Para Fable sin cambio: F484, Remnant b8, Termopilas, r5h ~ r5o, v16 en techo, palanca de O9 sobre 475, escolta (regla_escolta)",

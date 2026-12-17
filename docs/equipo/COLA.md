@@ -90,7 +90,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F553]] | O10 | NO |
 | [[F554]] | O7 | NO CAMBIA |
 | [[F555]] | O4 | NO DAÑA (confirmado) |
-| [[F556]] | O7 | (en [[Turnos 2026-12-17]]) ENCAJA EN CALMA |
+| [[F556]] | O7 | (en [[Turnos 2026-12-17]]) CONFIRMA SALVO ORDEN 4 |
 | [[F557]] | O7 | CONFIRMA SALVO ORDEN 4 |
 
 ## Objetivos
