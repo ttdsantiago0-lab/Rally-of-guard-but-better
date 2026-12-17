@@ -2281,3 +2281,9 @@ semilla. No está en el juego (decide David).
   68,8; unión de las dos semillas 95,2 %). La 2.ª MANTENER tras AVANZAR sigue fallando en los arqueros (48 %).
 - Con el ancla centrada, calcular el plan una vez por directiva (`slots:plan`) quita el 55 % de los ticks de Rally
   > 5 ms y el 31 % de su media a 256, sin cambiar ningún hueco (±1 pp). Solo sim hasta su regresión aparte.
+
+## Ronda 550 (F550): caballería en su techo con el paquete de seis (2026-12-17; `tools/torneo-data/t550/`; solo sim)
+
+- 4 escudos + 4 arcos montados contra 112 y 144 Pax, con y sin el paquete de #5 (seed 76700, n = 30 pareadas).
+- **El paquete no daña la caballería**: a 112 igual (4,23 contra 4,17 vivos, 100 %); a 144 −0,47 vivos (−1,56 EE,
+  todo en los arqueros), bajo el umbral. Los defectos de hoy siguen aguantando 112 Pax (100 % / 4,17 de 8).

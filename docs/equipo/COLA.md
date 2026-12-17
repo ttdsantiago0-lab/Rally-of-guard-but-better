@@ -92,7 +92,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F547]] | O10 | Veredicto: NO |
 | [[F548]] | O7 | ANCLA CONFIRMADA · PLAN BARATO |
 | [[F549]] | O8 | (en [[Turnos 2026-12-17]]) 1. F549 cerrada VERDE Y NO DAÑA; F553 en manos del analista; F550 y F551/F552 en vuelo. |
-| [[F550]] | O4 | (en [[Turnos 2026-12-17]]) 1. F549 cerrada VERDE Y NO DAÑA; F553 en manos del analista; F550 y F551/F552 en vuelo. |
+| [[F550]] | O4 | NO DAÑA |
 | [[F551]] | O7 | (en [[Turnos 2026-12-17]]) 1. F549 cerrada VERDE Y NO DAÑA; F553 en manos del analista; F550 y F551/F552 en vuelo. |
 | [[F552]] | O7 | (en [[Turnos 2026-12-17]]) 1. F549 cerrada VERDE Y NO DAÑA; F553 en manos del analista; F550 y F551/F552 en vuelo. |
 | [[F553]] | O10 | NO |
