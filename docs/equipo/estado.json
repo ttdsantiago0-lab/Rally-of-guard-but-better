@@ -3,7 +3,7 @@
   "ultimo_turno": "2026-12-17T17:20:22Z",
   "dia": "2026-12-17",
   "turnos_hoy": {
-    "orquestador": 12,
+    "orquestador": 13,
     "ejecutor": 8,
     "analista": 15
   },
@@ -1123,7 +1123,7 @@
     "17-dic analista (Opus): F557 CONFIRMA SALVO ORDEN 4 -> Fable (regla 8): fitAnchorCalm (radio 32) encaja en calma y no dana la pelea, pero la orden 4 de pelea-128 (rojo entre 32 y ~40, unica que ajusta) pierde Done10 -1,0 pp (-2,7 EE) / Done10I -3,1 EE, Dist50 +1,1 bloques; leer SimExtras.chainSample: ¿saltar por radio o por si el ajuste empuja el frente hacia el rojo? La orden 5 ajustada gana +9,7 pp"
   ],
   "ultimo_por_rol": {
-    "orquestador": "2026-12-17T17:15:27Z",
+    "orquestador": "2026-12-17T18:33:35Z",
     "ejecutor": "2026-12-17T17:20:29Z",
     "analista": "2026-12-17T18:32:03Z"
   },
