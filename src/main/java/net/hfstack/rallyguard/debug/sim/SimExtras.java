@@ -1838,6 +1838,20 @@ public final class SimExtras {
                     count("act:anchorFitSkip");
                 }
             }
+            if (!fitSkip && scenario.tags().contains("ord:anchorCentre") && scenario.tags().contains("ord:anchorFit")
+                    && scenario.tags().contains("ord:anchorFitCalm") && scenario.tags().contains("ord:anchorFitNoAdvance")) {
+                // F558 (sim only): no fit when the order's mode advances (its own advanceAnchor already moves the anchor)
+                InstructionInterpreter.Behavior ba = InstructionInterpreter.resolve(ins, GroupProfile.of(alive));
+                InstructionInterpreter.Mode m = ba == null ? null : ba.mode();
+                boolean adv = m == InstructionInterpreter.Mode.ADVANCE || m == InstructionInterpreter.Mode.ADVANCE_TURNS
+                        || m == InstructionInterpreter.Mode.FLANK_ADVANCE;
+                EXTRA.put(p + "FitSkipAdv", adv ? 1.0D : 0.0D);
+                if (adv) {
+                    fitSkip = true;
+                    EXTRA.put(p + "FitShift", 0.0D);
+                    count("act:anchorFitSkipAdv");
+                }
+            }
             if (!fitSkip && scenario.tags().contains("ord:anchorCentre") && scenario.tags().contains("ord:anchorFit")) {
                 // F552 (sim only): the slots' centre on the group centre, not row 0 on it
                 InstructionInterpreter.Behavior b = InstructionInterpreter.resolve(ins, GroupProfile.of(alive));

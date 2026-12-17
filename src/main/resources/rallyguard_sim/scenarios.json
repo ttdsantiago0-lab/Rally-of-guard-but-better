@@ -10758,6 +10758,18 @@
    ],
    "seeds": 30,
    "minutes": 2
+  },
+  "t558-noadv": {
+   "scenarios": [
+    "t558-calma-256-a160",
+    "t558-calma-256-calm",
+    "t558-calma-256-noadv",
+    "t558-pelea-128-a160",
+    "t558-pelea-128-calm",
+    "t558-pelea-128-noadv"
+   ],
+   "seeds": 30,
+   "minutes": 2
   }
  },
  "checks": [
@@ -171169,6 +171181,211 @@
     "mounted": false
    },
    "note": "F556: copia de t551-pelea-128-fit, tags = ['ord:anchorFitCalm']"
+  },
+  {
+   "id": "t558-calma-256-a160",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "refuge:24",
+    "ordChain:AVANZAR@10,MANTENER_LINEA@25,RETIRARSE@40,AVANZAR@55,MANTENER_LINEA@70",
+    "family:cadena",
+    "fullTime",
+    "ord:fresh",
+    "ord:anchorCentre",
+    "arena:160"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 256,
+    "role": "mix:shield=128,archer=128",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "note": "F558: copia de t556-calma-256-a160 (control)"
+  },
+  {
+   "id": "t558-calma-256-calm",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "refuge:24",
+    "ordChain:AVANZAR@10,MANTENER_LINEA@25,RETIRARSE@40,AVANZAR@55,MANTENER_LINEA@70",
+    "family:cadena",
+    "fullTime",
+    "ord:fresh",
+    "ord:anchorCentre",
+    "arena:160",
+    "ord:anchorFit",
+    "ord:anchorFitCalm"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 256,
+    "role": "mix:shield=128,archer=128",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "note": "F558: copia de t556-calma-256-calm (control)"
+  },
+  {
+   "id": "t558-calma-256-noadv",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "refuge:24",
+    "ordChain:AVANZAR@10,MANTENER_LINEA@25,RETIRARSE@40,AVANZAR@55,MANTENER_LINEA@70",
+    "family:cadena",
+    "fullTime",
+    "ord:fresh",
+    "ord:anchorCentre",
+    "arena:160",
+    "ord:anchorFit",
+    "ord:anchorFitCalm",
+    "ord:anchorFitNoAdvance"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 256,
+    "role": "mix:shield=128,archer=128",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "note": "F558: copia de t556-calma-256-calm, tags = ['ord:anchorFitNoAdvance']"
+  },
+  {
+   "id": "t558-pelea-128-a160",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "refuge:24",
+    "ordChain:AVANZAR@10,MANTENER_LINEA@25,RETIRARSE@40,AVANZAR@55,MANTENER_LINEA@70",
+    "family:cadena",
+    "waves:50",
+    "wavePause:0",
+    "waveKinds:zombie",
+    "ord:fresh",
+    "ord:anchorCentre",
+    "arena:160"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 128,
+    "role": "mix:shield=64,archer=64",
+    "rank": 1
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 96,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "note": "F558: copia de t556-pelea-128-a160 (control)"
+  },
+  {
+   "id": "t558-pelea-128-calm",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "refuge:24",
+    "ordChain:AVANZAR@10,MANTENER_LINEA@25,RETIRARSE@40,AVANZAR@55,MANTENER_LINEA@70",
+    "family:cadena",
+    "waves:50",
+    "wavePause:0",
+    "waveKinds:zombie",
+    "ord:fresh",
+    "ord:anchorCentre",
+    "arena:160",
+    "ord:anchorFit",
+    "ord:anchorFitCalm"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 128,
+    "role": "mix:shield=64,archer=64",
+    "rank": 1
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 96,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "note": "F558: copia de t556-pelea-128-calm (control)"
+  },
+  {
+   "id": "t558-pelea-128-noadv",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "refuge:24",
+    "ordChain:AVANZAR@10,MANTENER_LINEA@25,RETIRARSE@40,AVANZAR@55,MANTENER_LINEA@70",
+    "family:cadena",
+    "waves:50",
+    "wavePause:0",
+    "waveKinds:zombie",
+    "ord:fresh",
+    "ord:anchorCentre",
+    "arena:160",
+    "ord:anchorFit",
+    "ord:anchorFitCalm",
+    "ord:anchorFitNoAdvance"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 128,
+    "role": "mix:shield=64,archer=64",
+    "rank": 1
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 96,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "note": "F558: copia de t556-pelea-128-calm, tags = ['ord:anchorFitNoAdvance']"
   }
  ]
 }
