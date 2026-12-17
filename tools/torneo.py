@@ -9763,6 +9763,35 @@ def gen_ref544(seeds=30):
         p['minutes'] = 3
     save(d); print(','.join(presets))
 
+def gen_blazeprio554(seeds=30):
+    """F554 (O7): ¿paga marcar los blazes como prioridad cuando llegan a media pelea? scenario(sid, 'zombie', 'linea',
+    'base', N), blue.rank = 5, minutes 3, tags redWave:K:8 + redWaveKind:blaze (Java solo sim). Filas z24b8 (N = 32,
+    K = 8) y z32b12 (N = 44, K = 12); brazos base / prio (+ prio:shield, Java solo sim). Preset t554-blaze-prio,
+    4 filas, n = 30, sin mods, seed 77500 pareada."""
+    d = load()
+    new, ids = [], []
+    for short, n, k in (('z24b8', 32, 8), ('z32b12', 44, 12)):
+        pair = []
+        for arm in ('base', 'prio'):
+            sid = f't554-{short}-{arm}'
+            sc = scenario(sid, 'zombie', 'linea', 'base', n)
+            sc['blue']['rank'] = 5
+            sc['minutes'] = 3
+            sc['tags'] += [f'redWave:{k}:8', 'redWaveKind:blaze']
+            if arm == 'prio':
+                sc['tags'].append('prio:shield')
+            sc['note'] = f'F554: {n - k} zombis + {k} blazes a los 8 s contra {sc["blue"]["count"]} guardias rango 5, {arm}'
+            new.append(sc); ids.append(sid); pair.append(sc)
+        a = json.loads(json.dumps({x: v for x, v in pair[0].items() if x not in ('id', 'note')}))
+        b = json.loads(json.dumps({x: v for x, v in pair[1].items() if x not in ('id', 'note')}))
+        b['tags'].remove('prio:shield')
+        assert a == b and 'prio:shield' not in a['tags'], short
+        assert a['red']['count'] == n and a['red']['kind'] == 'zombie' and a['blue']['rank'] == 5, short
+    assert len(ids) == 4
+    presets = {'t554-blaze-prio': {'scenarios': ids, 'seeds': seeds, 'minutes': 3}}
+    replace_round(d, 't554-', new, presets)
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -9859,7 +9888,7 @@ if __name__ == '__main__':
                    ('gen-espejo507', gen_espejo507), ('gen-espejo508', gen_espejo508),
                    ('gen-aldea509', gen_aldea509), ('gen-fresh510', gen_fresh510),
                    ('gen-prio511', gen_prio511), ('gen-prio512', gen_prio512),
-                   ('gen-mobprio513', gen_mobprio513), ('gen-squad515', gen_squad515), ('gen-cadena521', gen_cadena521), ('gen-huecos546', gen_huecos546), ('gen-huecos548', gen_huecos548), ('gen-regplan549', gen_regplan549), ('gen-cabtecho550', gen_cabtecho550), ('gen-pared551', gen_pared551), ('gen-aldea553', gen_aldea553),
+                   ('gen-mobprio513', gen_mobprio513), ('gen-squad515', gen_squad515), ('gen-cadena521', gen_cadena521), ('gen-huecos546', gen_huecos546), ('gen-huecos548', gen_huecos548), ('gen-regplan549', gen_regplan549), ('gen-cabtecho550', gen_cabtecho550), ('gen-pared551', gen_pared551), ('gen-aldea553', gen_aldea553), ('gen-blazeprio554', gen_blazeprio554),
                    ('gen-mobprio516', gen_mobprio516), ('gen-puente517', gen_puente517),
                    ('gen-mobprio519', gen_mobprio519), ('gen-vetprio522', gen_vetprio522),
                    ('gen-rankmele523', gen_rankmele523), ('gen-outnum524', gen_outnum524),

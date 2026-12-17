@@ -695,8 +695,16 @@ public final class Tactics {
     /** Flyer, ranged, explosive or "boss" (≥ 60 max health) - playbook rung 6. */
     static boolean isPriority(LivingEntity e) {
         return flies(e) || (simPrioReal ? rangedNow(e) : e instanceof RangedAttackMob) || e instanceof Creeper
-                || e.getMaxHealth() >= 60.0F;
+                || e.getMaxHealth() >= 60.0F
+                || (simPrioShield && e.getType().is(net.hfstack.rallyguard.combat.FieldManual.SHIELD_THREATS));
     }
+
+    /**
+     * F554 (sim only, tag {@code prio:shield}, false = the game's behaviour): blazes and ghasts are not
+     * {@link RangedAttackMob}s, so they never counted as a priority; with the flag every entity in
+     * {@code #rallyguard:shield_threats} does.
+     */
+    public static boolean simPrioShield = false;
 
     /**
      * F511 (sim only, tag {@code prio:real}, false = the game's behaviour): Guard Villagers' {@code Guard} always

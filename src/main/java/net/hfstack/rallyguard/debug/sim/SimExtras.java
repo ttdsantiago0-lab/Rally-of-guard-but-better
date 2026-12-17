@@ -103,6 +103,7 @@ public final class SimExtras {
         net.hfstack.rallyguard.combat.FieldManual.simNoRankFocus = s.tags().contains("off:rankFocus"); // F106
         net.hfstack.rallyguard.combat.FieldManual.simNoRankPriority = s.tags().contains("off:rankPriority"); // F511
         net.hfstack.rallyguard.tactics.Tactics.simPrioReal = s.tags().contains("prio:real"); // F511
+        net.hfstack.rallyguard.tactics.Tactics.simPrioShield = s.tags().contains("prio:shield"); // F554
         net.hfstack.rallyguard.force.UnitOrders.simFreshAdhoc = s.tags().contains("ord:fresh"); // F510
         net.hfstack.rallyguard.force.UnitOrders.simSlotNear = s.tags().contains("slots:near"); // F546
         net.hfstack.rallyguard.force.UnitOrders.simSlotPlan = s.tags().contains("slots:plan") || net.hfstack.rallyguard.force.UnitOrders.simSlotNear; // F546

@@ -449,8 +449,10 @@ public final class SimRunner {
         net.hfstack.rallyguard.debug.sim.SimExtras.put("wave2AtS", (tick - FORM_TICKS) / 20.0D);
         redWaveStart = red.size();
         SimScenario.Side c = scenario.red();
-        SimScenario.Side cfg = new SimScenario.Side(c.kind(), redWaveK, c.role(), c.rank(), false, c.formation(),
-                c.mounted(), c.fireMode(), c.leaderRank());
+        String waveKind = scenario.tag("redWaveKind"); // F554: the late group may be another mob type
+        if (!waveKind.isEmpty()) net.hfstack.rallyguard.debug.sim.SimExtras.put("redWaveKind", 1);
+        SimScenario.Side cfg = new SimScenario.Side(waveKind.isEmpty() ? c.kind() : waveKind, redWaveK, c.role(),
+                c.rank(), false, c.formation(), c.mounted(), c.fireMode(), c.leaderRank());
         List<Vec3> pos = slots(cfg, redAnchor, redAnchorYaw);
         for (int i = 0; i < pos.size(); i++) spawnUnit(1, cfg, i, pos.get(i), redAnchorYaw);
         drive(); // the new group gets its targets now, not up to a second later
@@ -2182,6 +2184,7 @@ public final class SimRunner {
         net.hfstack.rallyguard.combat.FieldManual.simNoRankFocus = false; // F106
         net.hfstack.rallyguard.combat.FieldManual.simNoRankPriority = false; // F511
         net.hfstack.rallyguard.tactics.Tactics.simPrioReal = false; // F511: never leaks into play
+        net.hfstack.rallyguard.tactics.Tactics.simPrioShield = false; // F554: never leaks into play
         net.hfstack.rallyguard.force.UnitOrders.simFreshAdhoc = false; // F510: never leaks into play
         net.hfstack.rallyguard.force.UnitOrders.simSlotPlan = false; // F546: never leaks into play
         net.hfstack.rallyguard.force.UnitOrders.simSlotNear = false; // F546
