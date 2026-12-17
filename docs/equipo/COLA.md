@@ -68,7 +68,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F483]] |  | descartada | 2026-12-11 | Escolta roja: 2.º lote `main` contra rama (unión n = 64 por brazo) |
 | [[F559]] | O2 | lanzado | 2026-12-17 | Tope de flechas altas en tiempo de juego: ¿cuántas por segundo? |
-| [[F560]] | O7 | lanzado | 2026-12-17 | Ancla sin ajuste al avanzar: 2.º lote |
+| [[F560]] | O7 | leído | 2026-12-17 | Ancla sin ajuste al avanzar: 2.º lote |
 
 ## Cerradas recientes (20 de 530; todas en las notas de objetivo)
 
