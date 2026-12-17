@@ -70,8 +70,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F515]] | O7 | lanzada | 2026-12-16 | Cadena de órdenes con escuadra: ¿falla también la 2.ª orden si los azules tienen escuadra? |
 | [[F518]] | O9 | lanzada | 2026-12-16 | Escala: ¿cumple 475 por bando con el bucle de flechas del juego? |
 | [[F539]] | O5 | lanzada | 2026-12-16 | Jefes: ¿"4 escudos bastan contra el Ancient Remnant" sigue con los valores por defecto de hoy? |
-| [[F549]] | O8 | pendiente | 2026-12-17 | `slots:plan` como optimización: regresión con el paquete + 3.ª semilla de pelea-128 |
-| [[F550]] | O4 | pendiente | 2026-12-17 | Caballería en su techo con el paquete de #5: ¿sigue aguantando 112 Pax? |
+| [[F549]] | O8 | lanzada | 2026-12-17 | `slots:plan` como optimización: regresión con el paquete + 3.ª semilla de pelea-128 |
+| [[F550]] | O4 | lanzada | 2026-12-17 | Caballería en su techo con el paquete de #5: ¿sigue aguantando 112 Pax? |
 
 ## Cerradas recientes (20 de 517; todas en las notas de objetivo)
 
