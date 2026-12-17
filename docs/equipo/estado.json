@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-17T03:30:00Z",
+  "ultimo_turno": "2026-12-17T04:30:00Z",
   "dia": "2026-12-17",
   "turnos_hoy": {
     "orquestador": 2,
@@ -487,7 +487,8 @@
     "F543+F544 (16-dic t29, un solo ejecutor, run 49777665681)",
     "F545 (16-dic t30, ejecutor)",
     "F546+F547 (16-dic t33 Fable, un solo ejecutor)",
-    "F547+F548 (17-dic t1, Opus, un solo ejecutor): F547 re-despachada (el ejecutor del 16-dic solo hizo F546); F548 2.a semilla de F546 (centro, centro-plan) seed 76100"
+    "F547+F548 (17-dic t1, Opus, un solo ejecutor): F547 re-despachada (el ejecutor del 16-dic solo hizo F546); F548 2.a semilla de F546 (centro, centro-plan) seed 76100",
+    "F549+F550 (17-dic t2, Opus, un solo ejecutor): F549 regresion slots:plan + paquete (seed 76300) y 3.a semilla pelea-128 (76500); F550 techo caballeria 112/144 con y sin paquete (76700)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -923,7 +924,9 @@
     "F545": "despachada 16-dic t30: relanzar t543-equivale-gv-sinsesgo seed 75500, sin codigo",
     "F546": "CERRADA: ERA EL ANCLA / ES EL CAMINO / REPARTO NO / PLAN BARATO NO al borde; 2.a semilla en F548",
     "F547": "CERRADA (ejecutor 17-dic): NO; exceso tamano-fuera 0,180 sin cambio; intentos O10 1->2",
-    "F548": "lanzado 17-dic (run 49968220329): t548-huecos-calma256,t548-huecos-pelea128 seed 76100, commit f9aab8a9"
+    "F548": "CERRADA (analista 17-dic): ANCLA CONFIRMADA / PLAN BARATO",
+    "F549": "despachada 17-dic t2: gen-regplan549 seed 76300 (suite) + t548-huecos-pelea128 seed 76500",
+    "F550": "despachada 17-dic t2: gen-cabtecho550 seed 76700, mods=bestiario"
   },
   "pendiente_fable": [
     "PENDIENTE 17-dic t1 (Opus): F546 con veredicto (ancla de la sim era la mitad del problema). F548 (2.a semilla, centro+plan) y F547 re-despachada al ejecutor. Para Fable: ES EL CAMINO de F546 (arqueros que no llegan a su hueco tras AVANZAR: GuardPosts.postAndMove, MountDriver.moveTo, goal de vuelta al puesto de GV), r5h ~ r5o, Termopilas, blazes, F484, stuck b8 vs Remnant, v16 en techo, palanca de O9 sobre 475",
