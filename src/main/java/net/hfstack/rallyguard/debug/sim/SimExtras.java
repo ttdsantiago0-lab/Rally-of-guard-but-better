@@ -1821,6 +1821,17 @@ public final class SimExtras {
         if (!alive.isEmpty() && ins != null) {
             // F546 (sim only, ord:anchorCentre): the group centre as anchor, as the game gives (InstructionOrder.execute)
             Vec3 anchor = scenario.tags().contains("ord:anchorCentre") ? InstructionRunner.centre(alive) : alive.get(0).position();
+            if (scenario.tags().contains("ord:anchorCentre") && scenario.tags().contains("ord:anchorFit")) {
+                // F552 (sim only): the slots' centre on the group centre, not row 0 on it
+                InstructionInterpreter.Behavior b = InstructionInterpreter.resolve(ins, GroupProfile.of(alive));
+                Vec3 fit = b == null || b.shape() == null ? anchor : InstructionRunner.fitAnchor(anchor, chYaw, b.shape(),
+                        net.hfstack.rallyguard.formation.FormationLayout.DEFAULT.withDensity(
+                                b.density() == null ? net.hfstack.rallyguard.formation.FormationLayout.Density.NORMAL : b.density()),
+                        alive.size());
+                EXTRA.put(p + "FitShift", Math.hypot(fit.x - anchor.x, fit.z - anchor.z));
+                count("act:anchorFit");
+                anchor = fit;
+            }
             List<String> started = InstructionRunner.start(chLevel, chOwner, alive, ins, anchor, chYaw);
             boolean loose = false; // F515: "-=FAMILY" = the loose ad-hoc branch (key adhoc#owner#uuid)
             for (String st : started) if (st.startsWith("-=")) loose = true;

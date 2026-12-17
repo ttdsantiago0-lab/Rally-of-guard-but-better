@@ -666,6 +666,26 @@ public final class InstructionRunner {
         return e == null ? null : e.centre();
     }
 
+    /**
+     * F552 (sim only for now, tag ord:anchorFit): the anchor that puts the centre of the formation's slots on
+     * {@code centre} (Formation puts row 0 on the anchor and the rest behind it). Pure; any shape; y untouched.
+     */
+    public static Vec3 fitAnchor(Vec3 centre, float facing, net.hfstack.rallyguard.formation.FormationShape shape,
+                                 FormationLayout layout, int n) {
+        if (n <= 0) return centre;
+        List<Vec3> slots = new net.hfstack.rallyguard.formation.Formation(shape,
+                net.hfstack.rallyguard.formation.Formation.DEFAULT_SPACING, layout).positions(centre, facing, n);
+        if (slots.isEmpty()) return centre;
+        double x = 0, z = 0;
+        for (Vec3 s : slots) {
+            x += s.x;
+            z += s.z;
+        }
+        x /= slots.size();
+        z /= slots.size();
+        return new Vec3(centre.x + (centre.x - x), centre.y, centre.z + (centre.z - z));
+    }
+
     public static Vec3 centre(List<Guard> members) {
         double x = 0, y = 0, z = 0;
         for (Guard g : members) {

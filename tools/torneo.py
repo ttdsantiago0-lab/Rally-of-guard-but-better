@@ -9420,6 +9420,51 @@ def gen_huecos548(seeds=30):
         assert [t for t in by[sid]['tags'] if t in new] == ch.get('tags', []), sid
     save(d); print(','.join(presets))
 
+def gen_pared551(seeds=30):
+    """F551 + F552 (O7, O9): ¿ES EL CAMINO de los arqueros es el muro de la arena de 96? ¿y el ancla que encaja la
+    formación (ord:anchorFit)? Copias exactas de t548-calma-256-centro y t548-pelea-128-centro añadiendo solo
+    etiquetas: a96 (control, sin etiqueta), a160 (+ arena:160), fit (+ arena:160, ord:anchorFit). arena:N agranda la
+    arena de todo el lote: t551-pared-a96 (a96) y t551-pared-a160 (a160 + fit). n = 30, minutes 2, sin mods,
+    seed 76900 pareada en los dos presets. Java solo sim para fit (F552)."""
+    d = load()
+    arms = {'a96': [], 'a160': ['arena:160'], 'fit': ['arena:160', 'ord:anchorFit']}
+    filas = tuple((f't551-{k}-{n}-{arm}', f't548-{k}-{n}-centro', {'tags': list(t)} if t else {})
+                  for k, n in (('calma', 256), ('pelea', 128)) for arm, t in arms.items())
+    presets = _copies(d, filas, 't551-', 'F551', lambda sid: 't551-pared-' + ('a96' if sid.endswith('-a96') else 'a160'),
+                      seeds)
+    by = {sc['id']: sc for sc in d['scenarios']}
+    def sin_(sc, tags=()):
+        x = json.loads(json.dumps({k: v for k, v in sc.items() if k not in ('id', 'note')}))
+        for t in tags:
+            x['tags'].remove(t)
+        return x
+    for sid, base, ch in filas:  # entre brazos solo cambian las etiquetas
+        assert sin_(by[sid], ch.get('tags', ())) == sin_(by[base]), sid
+        assert 'ord:anchorCentre' in by[sid]['tags'], sid
+        assert not any(t.startswith('arena:') or t == 'ord:anchorFit' for t in by[base]['tags']), sid
+    for k, n in (('calma', 256), ('pelea', 128)):  # fit = a160 + ord:anchorFit
+        assert sin_(by[f't551-{k}-{n}-fit'], ['ord:anchorFit']) == sin_(by[f't551-{k}-{n}-a160']), k
+    assert all(not any(t.startswith('arena:') for t in by[i]['tags']) for i in presets['t551-pared-a96']['scenarios'])
+    assert all('arena:160' in by[i]['tags'] for i in presets['t551-pared-a160']['scenarios'])
+    save(d); print(','.join(presets))
+
+def gen_aldea553(seeds=30):
+    """F553 (O10): tabla de aldea, los tamaños que faltan en mixto×pistola×<= 1:3. Copias exactas de t509-mix-pax28
+    (F496) cambiando solo red.count a 24, 36 y 40. Preset t553-aldea-tamanos, n = 30, mods=bestiario como t70-aldea,
+    seed 77300. Sin Java."""
+    d = load()
+    filas = tuple((f't553-mix-pax{n}', 't509-mix-pax28', {'red': n}) for n in (24, 36, 40))
+    presets = _copies(d, filas, 't553-', 'F553', lambda sid: 't553-aldea-tamanos', seeds)
+    by = {sc['id']: sc for sc in d['scenarios']}
+    def sin_(sc):
+        x = json.loads(json.dumps({k: v for k, v in sc.items() if k not in ('id', 'note')}))
+        x['red'].pop('count')
+        return x
+    for sid, base, ch in filas:  # solo cambia red.count
+        assert sin_(by[sid]) == sin_(by[base]) and by[sid]['red']['count'] == ch['red'], sid
+        assert by[sid]['blue']['role'] == 'mix:shield=4,archer=4' and 'redHand:scguns:pax' in by[sid]['tags'], sid
+    save(d); print(','.join(presets))
+
 def gen_regplan549(seeds=30):
     """F549 (O8): slots:plan como optimización. Copia exacta de gen_regpaq535 cambiando solo el prefijo y las
     etiquetas: por cada preset de tools/regresion.py un preset t549-<nombre> (t549-reg-*) con copias exactas
@@ -9814,7 +9859,7 @@ if __name__ == '__main__':
                    ('gen-espejo507', gen_espejo507), ('gen-espejo508', gen_espejo508),
                    ('gen-aldea509', gen_aldea509), ('gen-fresh510', gen_fresh510),
                    ('gen-prio511', gen_prio511), ('gen-prio512', gen_prio512),
-                   ('gen-mobprio513', gen_mobprio513), ('gen-squad515', gen_squad515), ('gen-cadena521', gen_cadena521), ('gen-huecos546', gen_huecos546), ('gen-huecos548', gen_huecos548), ('gen-regplan549', gen_regplan549), ('gen-cabtecho550', gen_cabtecho550),
+                   ('gen-mobprio513', gen_mobprio513), ('gen-squad515', gen_squad515), ('gen-cadena521', gen_cadena521), ('gen-huecos546', gen_huecos546), ('gen-huecos548', gen_huecos548), ('gen-regplan549', gen_regplan549), ('gen-cabtecho550', gen_cabtecho550), ('gen-pared551', gen_pared551), ('gen-aldea553', gen_aldea553),
                    ('gen-mobprio516', gen_mobprio516), ('gen-puente517', gen_puente517),
                    ('gen-mobprio519', gen_mobprio519), ('gen-vetprio522', gen_vetprio522),
                    ('gen-rankmele523', gen_rankmele523), ('gen-outnum524', gen_outnum524),

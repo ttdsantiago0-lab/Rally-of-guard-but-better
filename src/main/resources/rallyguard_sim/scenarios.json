@@ -10701,6 +10701,33 @@
    ],
    "seeds": 30,
    "minutes": 3
+  },
+  "t551-pared-a96": {
+   "scenarios": [
+    "t551-calma-256-a96",
+    "t551-pelea-128-a96"
+   ],
+   "seeds": 30,
+   "minutes": 2
+  },
+  "t551-pared-a160": {
+   "scenarios": [
+    "t551-calma-256-a160",
+    "t551-calma-256-fit",
+    "t551-pelea-128-a160",
+    "t551-pelea-128-fit"
+   ],
+   "seeds": 30,
+   "minutes": 2
+  },
+  "t553-aldea-tamanos": {
+   "scenarios": [
+    "t553-mix-pax24",
+    "t553-mix-pax36",
+    "t553-mix-pax40"
+   ],
+   "seeds": 30,
+   "minutes": 3
   }
  },
  "checks": [
@@ -170479,6 +170506,306 @@
    "red": {
     "kind": "pillager",
     "count": 144,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t551-calma-256-a96",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "refuge:24",
+    "ordChain:AVANZAR@10,MANTENER_LINEA@25,RETIRARSE@40,AVANZAR@55,MANTENER_LINEA@70",
+    "family:cadena",
+    "fullTime",
+    "ord:fresh",
+    "ord:anchorCentre"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 256,
+    "role": "mix:shield=128,archer=128",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "note": "F551: copia de t548-calma-256-centro (control)"
+  },
+  {
+   "id": "t551-calma-256-a160",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "refuge:24",
+    "ordChain:AVANZAR@10,MANTENER_LINEA@25,RETIRARSE@40,AVANZAR@55,MANTENER_LINEA@70",
+    "family:cadena",
+    "fullTime",
+    "ord:fresh",
+    "ord:anchorCentre",
+    "arena:160"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 256,
+    "role": "mix:shield=128,archer=128",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "note": "F551: copia de t548-calma-256-centro, tags = ['arena:160']"
+  },
+  {
+   "id": "t551-calma-256-fit",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "refuge:24",
+    "ordChain:AVANZAR@10,MANTENER_LINEA@25,RETIRARSE@40,AVANZAR@55,MANTENER_LINEA@70",
+    "family:cadena",
+    "fullTime",
+    "ord:fresh",
+    "ord:anchorCentre",
+    "arena:160",
+    "ord:anchorFit"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 256,
+    "role": "mix:shield=128,archer=128",
+    "rank": 1
+   },
+   "red": {
+    "kind": "guard",
+    "count": 0
+   },
+   "note": "F551: copia de t548-calma-256-centro, tags = ['arena:160', 'ord:anchorFit']"
+  },
+  {
+   "id": "t551-pelea-128-a96",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "refuge:24",
+    "ordChain:AVANZAR@10,MANTENER_LINEA@25,RETIRARSE@40,AVANZAR@55,MANTENER_LINEA@70",
+    "family:cadena",
+    "waves:50",
+    "wavePause:0",
+    "waveKinds:zombie",
+    "ord:fresh",
+    "ord:anchorCentre"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 128,
+    "role": "mix:shield=64,archer=64",
+    "rank": 1
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 96,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "note": "F551: copia de t548-pelea-128-centro (control)"
+  },
+  {
+   "id": "t551-pelea-128-a160",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "refuge:24",
+    "ordChain:AVANZAR@10,MANTENER_LINEA@25,RETIRARSE@40,AVANZAR@55,MANTENER_LINEA@70",
+    "family:cadena",
+    "waves:50",
+    "wavePause:0",
+    "waveKinds:zombie",
+    "ord:fresh",
+    "ord:anchorCentre",
+    "arena:160"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 128,
+    "role": "mix:shield=64,archer=64",
+    "rank": 1
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 96,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "note": "F551: copia de t548-pelea-128-centro, tags = ['arena:160']"
+  },
+  {
+   "id": "t551-pelea-128-fit",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "refuge:24",
+    "ordChain:AVANZAR@10,MANTENER_LINEA@25,RETIRARSE@40,AVANZAR@55,MANTENER_LINEA@70",
+    "family:cadena",
+    "waves:50",
+    "wavePause:0",
+    "waveKinds:zombie",
+    "ord:fresh",
+    "ord:anchorCentre",
+    "arena:160",
+    "ord:anchorFit"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 128,
+    "role": "mix:shield=64,archer=64",
+    "rank": 1
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 96,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "note": "F551: copia de t548-pelea-128-centro, tags = ['arena:160', 'ord:anchorFit']"
+  },
+  {
+   "id": "t553-mix-pax24",
+   "terrain": "village",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:pillager",
+    "comp:linea",
+    "food:pack",
+    "off:morale",
+    "lab:C",
+    "family:fuego",
+    "standoff:losRelease",
+    "redHand:scguns:pax",
+    "nostuck"
+   ],
+   "note": "F553: copia de t509-mix-pax28, red = 24",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 24,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t553-mix-pax36",
+   "terrain": "village",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:pillager",
+    "comp:linea",
+    "food:pack",
+    "off:morale",
+    "lab:C",
+    "family:fuego",
+    "standoff:losRelease",
+    "redHand:scguns:pax",
+    "nostuck"
+   ],
+   "note": "F553: copia de t509-mix-pax28, red = 36",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 36,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t553-mix-pax40",
+   "terrain": "village",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:pillager",
+    "comp:linea",
+    "food:pack",
+    "off:morale",
+    "lab:C",
+    "family:fuego",
+    "standoff:losRelease",
+    "redHand:scguns:pax",
+    "nostuck"
+   ],
+   "note": "F553: copia de t509-mix-pax28, red = 40",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 40,
     "role": "native",
     "rank": 0,
     "formation": "LINE",
