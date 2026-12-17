@@ -10738,6 +10738,14 @@
    ],
    "seeds": 30,
    "minutes": 3
+  },
+  "t555-cab-144": {
+   "scenarios": [
+    "t550-cab-p144-def",
+    "t550-cab-p144-paq"
+   ],
+   "seeds": 30,
+   "minutes": 3
   }
  },
  "checks": [
