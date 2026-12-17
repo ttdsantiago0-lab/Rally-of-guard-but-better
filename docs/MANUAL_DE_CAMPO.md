@@ -2277,3 +2277,7 @@ semilla. No está en el juego (decide David).
 - Repartir los huecos por posición lateral dentro de la fila **no** ayuda (−8 pp sin ancla centrada, 0 con ella).
 - Calcular el plan una vez por directiva no cambia ningún hueco y baja Rally (ticks > 5 ms −46 %, media −33 %).
 - Obedecer a 256 en calma cuesta ≈ +15 ms de p99 del servidor (el camino de quien ahora sí se mueve).
+- Ronda 548 (F548, seed 76100): **confirmado con una 2.ª semilla**. Con el centro, la orden 2 a 256 da 95,4 % (base
+  68,8; unión de las dos semillas 95,2 %). La 2.ª MANTENER tras AVANZAR sigue fallando en los arqueros (48 %).
+- Con el ancla centrada, calcular el plan una vez por directiva (`slots:plan`) quita el 55 % de los ticks de Rally
+  > 5 ms y el 31 % de su media a 256, sin cambiar ningún hueco (±1 pp). Solo sim hasta su regresión aparte.
