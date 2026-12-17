@@ -1,0 +1,134 @@
+{
+  "batch": "20261217-053358-t555-cab-144",
+  "preset": "t555-cab-144",
+  "tickrate": "sprint",
+  "runs": 67,
+  "scenarios": {
+    "t550-cab-p144-def": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.93,
+        "se": 0.05
+      },
+      "redWin": {
+        "mean": 0.07,
+        "se": 0.05
+      },
+      "blueSurvivors": {
+        "mean": 3.4,
+        "se": 0.22
+      },
+      "redSurvivors": {
+        "mean": 0.63,
+        "se": 0.54
+      },
+      "blueCasualties": {
+        "mean": 4.6,
+        "se": 0.22
+      },
+      "seconds": {
+        "mean": 49.69,
+        "se": 2.09
+      },
+      "blueDamage": {
+        "mean": 698.52,
+        "se": 28.01
+      },
+      "redDamage": {
+        "mean": 125.54,
+        "se": 6.49
+      },
+      "blueAccuracy": {
+        "mean": 0.63,
+        "se": 0.01
+      },
+      "meanEnemyDist": {
+        "mean": 42.27,
+        "se": 0.64
+      },
+      "cohesion": {
+        "mean": 18.69,
+        "se": 1.46
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.11,
+        "se": 0.0
+      },
+      "perfPeakMs": {
+        "mean": 1.27,
+        "se": 0.04
+      },
+      "stuck": 0,
+      "timeouts": 0
+    },
+    "t550-cab-p144-paq": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.9,
+        "se": 0.06
+      },
+      "redWin": {
+        "mean": 0.1,
+        "se": 0.06
+      },
+      "blueSurvivors": {
+        "mean": 3.27,
+        "se": 0.26
+      },
+      "redSurvivors": {
+        "mean": 0.77,
+        "se": 0.43
+      },
+      "blueCasualties": {
+        "mean": 4.73,
+        "se": 0.26
+      },
+      "seconds": {
+        "mean": 53.3,
+        "se": 3.28
+      },
+      "blueDamage": {
+        "mean": 691.0,
+        "se": 28.97
+      },
+      "redDamage": {
+        "mean": 127.66,
+        "se": 7.76
+      },
+      "blueAccuracy": {
+        "mean": 0.62,
+        "se": 0.01
+      },
+      "meanEnemyDist": {
+        "mean": 42.05,
+        "se": 0.44
+      },
+      "cohesion": {
+        "mean": 16.9,
+        "se": 1.71
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.1,
+        "se": 0.0
+      },
+      "perfPeakMs": {
+        "mean": 1.52,
+        "se": 0.19
+      },
+      "stuck": 0,
+      "timeouts": 0
+    }
+  },
+  "findings": [
+    "SIN ENFRENTAMIENTO: t550-cab-p144-def - 3 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)",
+    "SIN ENFRENTAMIENTO: t550-cab-p144-paq - 3 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)"
+  ]
+}
