@@ -70,7 +70,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F515]] | O7 | lanzada | 2026-12-16 | Cadena de órdenes con escuadra: ¿falla también la 2.ª orden si los azules tienen escuadra? |
 | [[F518]] | O9 | lanzada | 2026-12-16 | Escala: ¿cumple 475 por bando con el bucle de flechas del juego? |
 | [[F539]] | O5 | lanzada | 2026-12-16 | Jefes: ¿"4 escudos bastan contra el Ancient Remnant" sigue con los valores por defecto de hoy? |
-| [[F555]] | O4 | pendiente | 2026-12-17 | Caballería a 144 Pax con el paquete de #5: 2.ª semilla de la tendencia de F550 |
+| [[F555]] | O4 | lanzada | 2026-12-17 | Caballería a 144 Pax con el paquete de #5: 2.ª semilla de la tendencia de F550 |
 
 ## Cerradas recientes (20 de 523; todas en las notas de objetivo)
 
