@@ -10631,6 +10631,76 @@
    ],
    "seeds": 30,
    "minutes": 2
+  },
+  "t549-reg-cuerpo": {
+   "scenarios": [
+    "t549-pqp-t5-final-zombie-mele-base",
+    "t549-pqp-t5-final-zombie-escudo-base",
+    "t549-pqp-t5-final-zombie-arco-base",
+    "t549-pqp-t5-final-zombie-linea-base",
+    "t549-pqp-t5-final-zombie-cab-base",
+    "t549-pqp-t5-final-skeleton-mele-base",
+    "t549-pqp-t5-final-skeleton-escudo-base",
+    "t549-pqp-t5-final-skeleton-arco-base",
+    "t549-pqp-t5-final-skeleton-linea-base",
+    "t549-pqp-t5-final-skeleton-cab-base",
+    "t549-pqp-t5-final-creeper-mele-base",
+    "t549-pqp-t5-final-creeper-escudo-base",
+    "t549-pqp-t5-final-creeper-arco-base",
+    "t549-pqp-t5-final-creeper-linea-base",
+    "t549-pqp-t5-final-creeper-cab-base",
+    "t549-pqp-t11-skeleton-cab-base",
+    "t549-pqp-t11-creeper-cab-base"
+   ],
+   "seeds": 8,
+   "minutes": 12
+  },
+  "t549-reg-olas": {
+   "scenarios": [
+    "t549-pqp-t8-waves-mixta-linea-comida-base",
+    "t549-pqp-t8-waves-mixta-arco-comida-base",
+    "t549-pqp-t8-waves-mixta-escudo-comida-base",
+    "t549-pqp-t16-moral-linea-nueva",
+    "t549-pqp-t16-moral-r0-nueva"
+   ],
+   "seeds": 8,
+   "minutes": 12
+  },
+  "t549-reg-escolta": {
+   "scenarios": [
+    "t549-pqp-t17-escolta-zombis-linea-defender",
+    "t549-pqp-t17-escolta-esqueletos-linea-defender",
+    "t549-pqp-t17-escolta-mezcla-linea-defender",
+    "t549-pqp-t17-escolta-esqueletos-escudo-defender",
+    "t549-pqp-t19-testudo-esqueletos-escudo-testudocarga",
+    "t549-pqp-t19-testudo-mezcla-escudo-testudocarga",
+    "t549-pqp-t20-amenaza-blaze-escudo-base-r6",
+    "t549-pqp-t20-amenaza-blaze-escudo-base-r10"
+   ],
+   "seeds": 8,
+   "minutes": 12
+  },
+  "t549-reg-vanilla": {
+   "scenarios": [
+    "t549-pqp-t25-vanilla-hordas-husk-base-r40",
+    "t549-pqp-t25-vanilla-raros-wither_skeleton-base-r12",
+    "t549-pqp-t25-vanilla-tiradores-drowned-base-r24",
+    "t549-pqp-t25-vanilla-raros-vindicator-base-r6",
+    "t549-pqp-t25-vanilla-hordas-spider-base-r24",
+    "t549-pqp-t25-vanilla-tiradores-stray-base-r32"
+   ],
+   "seeds": 8,
+   "minutes": 12
+  },
+  "t550-cab-techo": {
+   "scenarios": [
+    "t550-cab-p112-def",
+    "t550-cab-p112-paq",
+    "t550-cab-p144-def",
+    "t550-cab-p144-paq"
+   ],
+   "seeds": 30,
+   "minutes": 3
   }
  },
  "checks": [
@@ -168897,6 +168967,1524 @@
     "mounted": false
    },
    "note": "F548: copia de t521-pelea-128-fresh, tags = ['ord:anchorCentre', 'slots:plan']"
+  },
+  {
+   "id": "t549-pqp-t5-final-zombie-mele-base",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:zombie",
+    "comp:mele",
+    "resp:base",
+    "ord:fresh",
+    "standoff:stale",
+    "arrows:game",
+    "hold:firm",
+    "retreat:deaf",
+    "outnum:hurt",
+    "slots:plan"
+   ],
+   "note": "F549: copia de t5-final-zombie-mele-base, tags = ['ord:fresh', 'standoff:stale', 'arrows:game', 'hold:firm', 'retreat:deaf', 'outnum:hurt', 'slots:plan']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 24,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t549-pqp-t5-final-zombie-escudo-base",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:zombie",
+    "comp:escudo",
+    "resp:base",
+    "ord:fresh",
+    "standoff:stale",
+    "arrows:game",
+    "hold:firm",
+    "retreat:deaf",
+    "outnum:hurt",
+    "slots:plan"
+   ],
+   "note": "F549: copia de t5-final-zombie-escudo-base, tags = ['ord:fresh', 'standoff:stale', 'arrows:game', 'hold:firm', 'retreat:deaf', 'outnum:hurt', 'slots:plan']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "shield",
+    "rank": 1
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 30,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t549-pqp-t5-final-zombie-arco-base",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:zombie",
+    "comp:arco",
+    "resp:base",
+    "ord:fresh",
+    "standoff:stale",
+    "arrows:game",
+    "hold:firm",
+    "retreat:deaf",
+    "outnum:hurt",
+    "slots:plan"
+   ],
+   "note": "F549: copia de t5-final-zombie-arco-base, tags = ['ord:fresh', 'standoff:stale', 'arrows:game', 'hold:firm', 'retreat:deaf', 'outnum:hurt', 'slots:plan']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 13,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t549-pqp-t5-final-zombie-linea-base",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:zombie",
+    "comp:linea",
+    "resp:base",
+    "ord:fresh",
+    "standoff:stale",
+    "arrows:game",
+    "hold:firm",
+    "retreat:deaf",
+    "outnum:hurt",
+    "slots:plan"
+   ],
+   "note": "F549: copia de t5-final-zombie-linea-base, tags = ['ord:fresh', 'standoff:stale', 'arrows:game', 'hold:firm', 'retreat:deaf', 'outnum:hurt', 'slots:plan']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 21,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t549-pqp-t5-final-zombie-cab-base",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:zombie",
+    "comp:cab",
+    "resp:base",
+    "ord:fresh",
+    "standoff:stale",
+    "arrows:game",
+    "hold:firm",
+    "retreat:deaf",
+    "outnum:hurt",
+    "slots:plan"
+   ],
+   "note": "F549: copia de t5-final-zombie-cab-base, tags = ['ord:fresh', 'standoff:stale', 'arrows:game', 'hold:firm', 'retreat:deaf', 'outnum:hurt', 'slots:plan']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:melee@m=4,archer@m=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 12,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t549-pqp-t5-final-skeleton-mele-base",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:skeleton",
+    "comp:mele",
+    "resp:base",
+    "ord:fresh",
+    "standoff:stale",
+    "arrows:game",
+    "hold:firm",
+    "retreat:deaf",
+    "outnum:hurt",
+    "slots:plan"
+   ],
+   "note": "F549: copia de t5-final-skeleton-mele-base, tags = ['ord:fresh', 'standoff:stale', 'arrows:game', 'hold:firm', 'retreat:deaf', 'outnum:hurt', 'slots:plan']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "kind": "skeleton",
+    "count": 28,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t549-pqp-t5-final-skeleton-escudo-base",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:skeleton",
+    "comp:escudo",
+    "resp:base",
+    "ord:fresh",
+    "standoff:stale",
+    "arrows:game",
+    "hold:firm",
+    "retreat:deaf",
+    "outnum:hurt",
+    "slots:plan"
+   ],
+   "note": "F549: copia de t5-final-skeleton-escudo-base, tags = ['ord:fresh', 'standoff:stale', 'arrows:game', 'hold:firm', 'retreat:deaf', 'outnum:hurt', 'slots:plan']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "shield",
+    "rank": 1
+   },
+   "red": {
+    "kind": "skeleton",
+    "count": 28,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t549-pqp-t5-final-skeleton-arco-base",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:skeleton",
+    "comp:arco",
+    "resp:base",
+    "ord:fresh",
+    "standoff:stale",
+    "arrows:game",
+    "hold:firm",
+    "retreat:deaf",
+    "outnum:hurt",
+    "slots:plan"
+   ],
+   "note": "F549: copia de t5-final-skeleton-arco-base, tags = ['ord:fresh', 'standoff:stale', 'arrows:game', 'hold:firm', 'retreat:deaf', 'outnum:hurt', 'slots:plan']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "kind": "skeleton",
+    "count": 46,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t549-pqp-t5-final-skeleton-linea-base",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:skeleton",
+    "comp:linea",
+    "resp:base",
+    "ord:fresh",
+    "standoff:stale",
+    "arrows:game",
+    "hold:firm",
+    "retreat:deaf",
+    "outnum:hurt",
+    "slots:plan"
+   ],
+   "note": "F549: copia de t5-final-skeleton-linea-base, tags = ['ord:fresh', 'standoff:stale', 'arrows:game', 'hold:firm', 'retreat:deaf', 'outnum:hurt', 'slots:plan']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "skeleton",
+    "count": 34,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t549-pqp-t5-final-skeleton-cab-base",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:skeleton",
+    "comp:cab",
+    "resp:base",
+    "ord:fresh",
+    "standoff:stale",
+    "arrows:game",
+    "hold:firm",
+    "retreat:deaf",
+    "outnum:hurt",
+    "slots:plan"
+   ],
+   "note": "F549: copia de t5-final-skeleton-cab-base, tags = ['ord:fresh', 'standoff:stale', 'arrows:game', 'hold:firm', 'retreat:deaf', 'outnum:hurt', 'slots:plan']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:melee@m=4,archer@m=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "skeleton",
+    "count": 40,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t549-pqp-t5-final-creeper-mele-base",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:creeper",
+    "comp:mele",
+    "resp:base",
+    "ord:fresh",
+    "standoff:stale",
+    "arrows:game",
+    "hold:firm",
+    "retreat:deaf",
+    "outnum:hurt",
+    "slots:plan"
+   ],
+   "note": "F549: copia de t5-final-creeper-mele-base, tags = ['ord:fresh', 'standoff:stale', 'arrows:game', 'hold:firm', 'retreat:deaf', 'outnum:hurt', 'slots:plan']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "kind": "creeper",
+    "count": 24,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t549-pqp-t5-final-creeper-escudo-base",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:creeper",
+    "comp:escudo",
+    "resp:base",
+    "ord:fresh",
+    "standoff:stale",
+    "arrows:game",
+    "hold:firm",
+    "retreat:deaf",
+    "outnum:hurt",
+    "slots:plan"
+   ],
+   "note": "F549: copia de t5-final-creeper-escudo-base, tags = ['ord:fresh', 'standoff:stale', 'arrows:game', 'hold:firm', 'retreat:deaf', 'outnum:hurt', 'slots:plan']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "shield",
+    "rank": 1
+   },
+   "red": {
+    "kind": "creeper",
+    "count": 24,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t549-pqp-t5-final-creeper-arco-base",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:creeper",
+    "comp:arco",
+    "resp:base",
+    "ord:fresh",
+    "standoff:stale",
+    "arrows:game",
+    "hold:firm",
+    "retreat:deaf",
+    "outnum:hurt",
+    "slots:plan"
+   ],
+   "note": "F549: copia de t5-final-creeper-arco-base, tags = ['ord:fresh', 'standoff:stale', 'arrows:game', 'hold:firm', 'retreat:deaf', 'outnum:hurt', 'slots:plan']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "kind": "creeper",
+    "count": 24,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t549-pqp-t5-final-creeper-linea-base",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:creeper",
+    "comp:linea",
+    "resp:base",
+    "ord:fresh",
+    "standoff:stale",
+    "arrows:game",
+    "hold:firm",
+    "retreat:deaf",
+    "outnum:hurt",
+    "slots:plan"
+   ],
+   "note": "F549: copia de t5-final-creeper-linea-base, tags = ['ord:fresh', 'standoff:stale', 'arrows:game', 'hold:firm', 'retreat:deaf', 'outnum:hurt', 'slots:plan']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "creeper",
+    "count": 24,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t549-pqp-t5-final-creeper-cab-base",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:creeper",
+    "comp:cab",
+    "resp:base",
+    "ord:fresh",
+    "standoff:stale",
+    "arrows:game",
+    "hold:firm",
+    "retreat:deaf",
+    "outnum:hurt",
+    "slots:plan"
+   ],
+   "note": "F549: copia de t5-final-creeper-cab-base, tags = ['ord:fresh', 'standoff:stale', 'arrows:game', 'hold:firm', 'retreat:deaf', 'outnum:hurt', 'slots:plan']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:melee@m=4,archer@m=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "creeper",
+    "count": 24,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t549-pqp-t11-skeleton-cab-base",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:skeleton",
+    "comp:cab",
+    "resp:base",
+    "ord:fresh",
+    "standoff:stale",
+    "arrows:game",
+    "hold:firm",
+    "retreat:deaf",
+    "outnum:hurt",
+    "slots:plan"
+   ],
+   "note": "F549: copia de t11-skeleton-cab-base, tags = ['ord:fresh', 'standoff:stale', 'arrows:game', 'hold:firm', 'retreat:deaf', 'outnum:hurt', 'slots:plan']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:melee@m=4,archer@m=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "skeleton",
+    "count": 40,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t549-pqp-t11-creeper-cab-base",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:creeper",
+    "comp:cab",
+    "resp:base",
+    "ord:fresh",
+    "standoff:stale",
+    "arrows:game",
+    "hold:firm",
+    "retreat:deaf",
+    "outnum:hurt",
+    "slots:plan"
+   ],
+   "note": "F549: copia de t11-creeper-cab-base, tags = ['ord:fresh', 'standoff:stale', 'arrows:game', 'hold:firm', 'retreat:deaf', 'outnum:hurt', 'slots:plan']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:melee@m=4,archer@m=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "creeper",
+    "count": 24,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t549-pqp-t8-waves-mixta-linea-comida-base",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 12,
+   "tags": [
+    "torneo",
+    "threat:zombie",
+    "comp:linea",
+    "waves:10",
+    "wavePause:20",
+    "waves",
+    "waveKinds:zombie,skeleton,creeper",
+    "food:pack",
+    "resp:base",
+    "ord:fresh",
+    "standoff:stale",
+    "arrows:game",
+    "hold:firm",
+    "retreat:deaf",
+    "outnum:hurt",
+    "slots:plan"
+   ],
+   "note": "F549: copia de t8-waves-mixta-linea-comida-base, tags = ['ord:fresh', 'standoff:stale', 'arrows:game', 'hold:firm', 'retreat:deaf', 'outnum:hurt', 'slots:plan']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 10,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t549-pqp-t8-waves-mixta-arco-comida-base",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 12,
+   "tags": [
+    "torneo",
+    "threat:zombie",
+    "comp:arco",
+    "waves:10",
+    "wavePause:20",
+    "waves",
+    "waveKinds:zombie,skeleton,creeper",
+    "food:pack",
+    "resp:base",
+    "ord:fresh",
+    "standoff:stale",
+    "arrows:game",
+    "hold:firm",
+    "retreat:deaf",
+    "outnum:hurt",
+    "slots:plan"
+   ],
+   "note": "F549: copia de t8-waves-mixta-arco-comida-base, tags = ['ord:fresh', 'standoff:stale', 'arrows:game', 'hold:firm', 'retreat:deaf', 'outnum:hurt', 'slots:plan']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 10,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t549-pqp-t8-waves-mixta-escudo-comida-base",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 12,
+   "tags": [
+    "torneo",
+    "threat:zombie",
+    "comp:escudo",
+    "waves:10",
+    "wavePause:20",
+    "waves",
+    "waveKinds:zombie,skeleton,creeper",
+    "food:pack",
+    "resp:base",
+    "ord:fresh",
+    "standoff:stale",
+    "arrows:game",
+    "hold:firm",
+    "retreat:deaf",
+    "outnum:hurt",
+    "slots:plan"
+   ],
+   "note": "F549: copia de t8-waves-mixta-escudo-comida-base, tags = ['ord:fresh', 'standoff:stale', 'arrows:game', 'hold:firm', 'retreat:deaf', 'outnum:hurt', 'slots:plan']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "shield",
+    "rank": 1
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 10,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t549-pqp-t16-moral-linea-nueva",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 12,
+   "tags": [
+    "torneo",
+    "threat:zombie",
+    "comp:linea",
+    "waves:10",
+    "wavePause:20",
+    "waves",
+    "waveKinds:zombie,skeleton,creeper",
+    "food:pack",
+    "resp:nueva",
+    "ord:fresh",
+    "standoff:stale",
+    "arrows:game",
+    "hold:firm",
+    "retreat:deaf",
+    "outnum:hurt",
+    "slots:plan"
+   ],
+   "note": "F549: copia de t16-moral-linea-nueva, tags = ['ord:fresh', 'standoff:stale', 'arrows:game', 'hold:firm', 'retreat:deaf', 'outnum:hurt', 'slots:plan']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 22,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t549-pqp-t16-moral-r0-nueva",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 12,
+   "tags": [
+    "torneo",
+    "threat:zombie",
+    "comp:linea",
+    "waves:10",
+    "wavePause:20",
+    "waves",
+    "waveKinds:zombie,skeleton,creeper",
+    "food:pack",
+    "resp:nueva",
+    "ord:fresh",
+    "standoff:stale",
+    "arrows:game",
+    "hold:firm",
+    "retreat:deaf",
+    "outnum:hurt",
+    "slots:plan"
+   ],
+   "note": "F549: copia de t16-moral-r0-nueva, tags = ['ord:fresh', 'standoff:stale', 'arrows:game', 'hold:firm', 'retreat:deaf', 'outnum:hurt', 'slots:plan']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 0
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 22,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t549-pqp-t17-escolta-zombis-linea-defender",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 4,
+   "tags": [
+    "torneo",
+    "threat:zombie",
+    "comp:linea",
+    "resp:base",
+    "escort:defend",
+    "waves:3",
+    "wavePause:3",
+    "food:pack",
+    "ord:fresh",
+    "standoff:stale",
+    "arrows:game",
+    "hold:firm",
+    "retreat:deaf",
+    "outnum:hurt",
+    "slots:plan"
+   ],
+   "note": "F549: copia de t17-escolta-zombis-linea-defender, tags = ['ord:fresh', 'standoff:stale', 'arrows:game', 'hold:firm', 'retreat:deaf', 'outnum:hurt', 'slots:plan']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 16,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t549-pqp-t17-escolta-esqueletos-linea-defender",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 4,
+   "tags": [
+    "torneo",
+    "threat:skeleton",
+    "comp:linea",
+    "resp:base",
+    "escort:defend",
+    "waves:3",
+    "wavePause:3",
+    "food:pack",
+    "ord:fresh",
+    "standoff:stale",
+    "arrows:game",
+    "hold:firm",
+    "retreat:deaf",
+    "outnum:hurt",
+    "slots:plan"
+   ],
+   "note": "F549: copia de t17-escolta-esqueletos-linea-defender, tags = ['ord:fresh', 'standoff:stale', 'arrows:game', 'hold:firm', 'retreat:deaf', 'outnum:hurt', 'slots:plan']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "skeleton",
+    "count": 10,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t549-pqp-t17-escolta-mezcla-linea-defender",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 4,
+   "tags": [
+    "torneo",
+    "threat:zombie",
+    "comp:linea",
+    "resp:base",
+    "escort:defend",
+    "waves:3",
+    "wavePause:3",
+    "food:pack",
+    "waveKinds:zombie,skeleton,creeper",
+    "ord:fresh",
+    "standoff:stale",
+    "arrows:game",
+    "hold:firm",
+    "retreat:deaf",
+    "outnum:hurt",
+    "slots:plan"
+   ],
+   "note": "F549: copia de t17-escolta-mezcla-linea-defender, tags = ['ord:fresh', 'standoff:stale', 'arrows:game', 'hold:firm', 'retreat:deaf', 'outnum:hurt', 'slots:plan']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 12,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t549-pqp-t17-escolta-esqueletos-escudo-defender",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 4,
+   "tags": [
+    "torneo",
+    "threat:skeleton",
+    "comp:escudo",
+    "resp:base",
+    "escort:defend",
+    "waves:3",
+    "wavePause:3",
+    "food:pack",
+    "ord:fresh",
+    "standoff:stale",
+    "arrows:game",
+    "hold:firm",
+    "retreat:deaf",
+    "outnum:hurt",
+    "slots:plan"
+   ],
+   "note": "F549: copia de t17-escolta-esqueletos-escudo-defender, tags = ['ord:fresh', 'standoff:stale', 'arrows:game', 'hold:firm', 'retreat:deaf', 'outnum:hurt', 'slots:plan']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "shield",
+    "rank": 1
+   },
+   "red": {
+    "kind": "skeleton",
+    "count": 10,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t549-pqp-t19-testudo-esqueletos-escudo-testudocarga",
+   "terrain": "flat",
+   "distance": 44,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:skeleton",
+    "comp:escudo",
+    "resp:base",
+    "march:TESTUDO",
+    "marchCharge:6",
+    "ord:fresh",
+    "standoff:stale",
+    "arrows:game",
+    "hold:firm",
+    "retreat:deaf",
+    "outnum:hurt",
+    "slots:plan"
+   ],
+   "note": "F549: copia de t19-testudo-esqueletos-escudo-testudocarga, tags = ['ord:fresh', 'standoff:stale', 'arrows:game', 'hold:firm', 'retreat:deaf', 'outnum:hurt', 'slots:plan']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "shield",
+    "rank": 1
+   },
+   "red": {
+    "kind": "skeleton",
+    "count": 40,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t549-pqp-t19-testudo-mezcla-escudo-testudocarga",
+   "terrain": "flat",
+   "distance": 44,
+   "position": "front",
+   "minutes": 6,
+   "tags": [
+    "torneo",
+    "threat:zombie",
+    "comp:escudo",
+    "resp:base",
+    "march:TESTUDO",
+    "marchCharge:6",
+    "waves:3",
+    "wavePause:10",
+    "food:pack",
+    "waveKinds:zombie,skeleton,creeper",
+    "ord:fresh",
+    "standoff:stale",
+    "arrows:game",
+    "hold:firm",
+    "retreat:deaf",
+    "outnum:hurt",
+    "slots:plan"
+   ],
+   "note": "F549: copia de t19-testudo-mezcla-escudo-testudocarga, tags = ['ord:fresh', 'standoff:stale', 'arrows:game', 'hold:firm', 'retreat:deaf', 'outnum:hurt', 'slots:plan']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "shield",
+    "rank": 1
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 20,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t549-pqp-t20-amenaza-blaze-escudo-base-r6",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:blaze",
+    "comp:escudo",
+    "resp:base",
+    "ord:fresh",
+    "standoff:stale",
+    "arrows:game",
+    "hold:firm",
+    "retreat:deaf",
+    "outnum:hurt",
+    "slots:plan"
+   ],
+   "note": "F549: copia de t20-amenaza-blaze-escudo-base-r6, tags = ['ord:fresh', 'standoff:stale', 'arrows:game', 'hold:firm', 'retreat:deaf', 'outnum:hurt', 'slots:plan']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "shield",
+    "rank": 1
+   },
+   "red": {
+    "kind": "blaze",
+    "count": 6,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t549-pqp-t20-amenaza-blaze-escudo-base-r10",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:blaze",
+    "comp:escudo",
+    "resp:base",
+    "ord:fresh",
+    "standoff:stale",
+    "arrows:game",
+    "hold:firm",
+    "retreat:deaf",
+    "outnum:hurt",
+    "slots:plan"
+   ],
+   "note": "F549: copia de t20-amenaza-blaze-escudo-base-r10, tags = ['ord:fresh', 'standoff:stale', 'arrows:game', 'hold:firm', 'retreat:deaf', 'outnum:hurt', 'slots:plan']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "shield",
+    "rank": 1
+   },
+   "red": {
+    "kind": "blaze",
+    "count": 10,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t549-pqp-t25-vanilla-hordas-husk-base-r40",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:minecraft:husk",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "family:hordas",
+    "ord:fresh",
+    "standoff:stale",
+    "arrows:game",
+    "hold:firm",
+    "retreat:deaf",
+    "outnum:hurt",
+    "slots:plan"
+   ],
+   "note": "F549: copia de t25-vanilla-hordas-husk-base-r40, tags = ['ord:fresh', 'standoff:stale', 'arrows:game', 'hold:firm', 'retreat:deaf', 'outnum:hurt', 'slots:plan']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:husk",
+    "count": 40,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t549-pqp-t25-vanilla-raros-wither_skeleton-base-r12",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:minecraft:wither_skeleton",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "family:raros",
+    "ord:fresh",
+    "standoff:stale",
+    "arrows:game",
+    "hold:firm",
+    "retreat:deaf",
+    "outnum:hurt",
+    "slots:plan"
+   ],
+   "note": "F549: copia de t25-vanilla-raros-wither_skeleton-base-r12, tags = ['ord:fresh', 'standoff:stale', 'arrows:game', 'hold:firm', 'retreat:deaf', 'outnum:hurt', 'slots:plan']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:wither_skeleton",
+    "count": 12,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t549-pqp-t25-vanilla-tiradores-drowned-base-r24",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:minecraft:drowned",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "family:tiradores",
+    "ord:fresh",
+    "standoff:stale",
+    "arrows:game",
+    "hold:firm",
+    "retreat:deaf",
+    "outnum:hurt",
+    "slots:plan"
+   ],
+   "note": "F549: copia de t25-vanilla-tiradores-drowned-base-r24, tags = ['ord:fresh', 'standoff:stale', 'arrows:game', 'hold:firm', 'retreat:deaf', 'outnum:hurt', 'slots:plan']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:drowned",
+    "count": 24,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t549-pqp-t25-vanilla-raros-vindicator-base-r6",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:minecraft:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "family:raros",
+    "ord:fresh",
+    "standoff:stale",
+    "arrows:game",
+    "hold:firm",
+    "retreat:deaf",
+    "outnum:hurt",
+    "slots:plan"
+   ],
+   "note": "F549: copia de t25-vanilla-raros-vindicator-base-r6, tags = ['ord:fresh', 'standoff:stale', 'arrows:game', 'hold:firm', 'retreat:deaf', 'outnum:hurt', 'slots:plan']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:vindicator",
+    "count": 6,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t549-pqp-t25-vanilla-hordas-spider-base-r24",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:minecraft:spider",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "family:hordas",
+    "ord:fresh",
+    "standoff:stale",
+    "arrows:game",
+    "hold:firm",
+    "retreat:deaf",
+    "outnum:hurt",
+    "slots:plan"
+   ],
+   "note": "F549: copia de t25-vanilla-hordas-spider-base-r24, tags = ['ord:fresh', 'standoff:stale', 'arrows:game', 'hold:firm', 'retreat:deaf', 'outnum:hurt', 'slots:plan']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:spider",
+    "count": 24,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t549-pqp-t25-vanilla-tiradores-stray-base-r32",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:minecraft:stray",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "family:tiradores",
+    "ord:fresh",
+    "standoff:stale",
+    "arrows:game",
+    "hold:firm",
+    "retreat:deaf",
+    "outnum:hurt",
+    "slots:plan"
+   ],
+   "note": "F549: copia de t25-vanilla-tiradores-stray-base-r32, tags = ['ord:fresh', 'standoff:stale', 'arrows:game', 'hold:firm', 'retreat:deaf', 'outnum:hurt', 'slots:plan']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:stray",
+    "count": 32,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t550-cab-p112-def",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:pillager",
+    "comp:cab",
+    "food:pack",
+    "off:morale",
+    "lab:C",
+    "family:fuego",
+    "rider:kite",
+    "redHand:scguns:pax",
+    "measuredist",
+    "arena:160",
+    "unit:4"
+   ],
+   "note": "F550: copia de t329-p112-cab (control)",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield@m=4,archer@m=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 112,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t550-cab-p112-paq",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:pillager",
+    "comp:cab",
+    "food:pack",
+    "off:morale",
+    "lab:C",
+    "family:fuego",
+    "rider:kite",
+    "redHand:scguns:pax",
+    "measuredist",
+    "arena:160",
+    "unit:4",
+    "ord:fresh",
+    "standoff:stale",
+    "arrows:game",
+    "hold:firm",
+    "retreat:deaf",
+    "outnum:hurt"
+   ],
+   "note": "F550: copia de t329-p112-cab, tags = ['ord:fresh', 'standoff:stale', 'arrows:game', 'hold:firm', 'retreat:deaf', 'outnum:hurt']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield@m=4,archer@m=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 112,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t550-cab-p144-def",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:pillager",
+    "comp:cab",
+    "food:pack",
+    "off:morale",
+    "lab:C",
+    "family:fuego",
+    "rider:kite",
+    "redHand:scguns:pax",
+    "measuredist",
+    "arena:160",
+    "unit:4"
+   ],
+   "note": "F550: copia de t329-p144-cab (control)",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield@m=4,archer@m=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 144,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t550-cab-p144-paq",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:pillager",
+    "comp:cab",
+    "food:pack",
+    "off:morale",
+    "lab:C",
+    "family:fuego",
+    "rider:kite",
+    "redHand:scguns:pax",
+    "measuredist",
+    "arena:160",
+    "unit:4",
+    "ord:fresh",
+    "standoff:stale",
+    "arrows:game",
+    "hold:firm",
+    "retreat:deaf",
+    "outnum:hurt"
+   ],
+   "note": "F550: copia de t329-p144-cab, tags = ['ord:fresh', 'standoff:stale', 'arrows:game', 'hold:firm', 'retreat:deaf', 'outnum:hurt']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield@m=4,archer@m=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 144,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
   }
  ]
 }

@@ -9420,6 +9420,40 @@ def gen_huecos548(seeds=30):
         assert [t for t in by[sid]['tags'] if t in new] == ch.get('tags', []), sid
     save(d); print(','.join(presets))
 
+def gen_regplan549(seeds=30):
+    """F549 (O8): slots:plan como optimización. Copia exacta de gen_regpaq535 cambiando solo el prefijo y las
+    etiquetas: por cada preset de tools/regresion.py un preset t549-<nombre> (t549-reg-*) con copias exactas
+    t549-pqp-<id> + las seis de F535 + slots:plan. Semillas regresion.SEEDS, minutes 12. Prefijo t549- libre. Se
+    compara con `python3 tools/regresion.py check t549-reg- t549-pqp-`. Seed 76300, sin mods, una llamada."""
+    d = load()
+    paq = ['ord:fresh', 'standoff:stale', 'arrows:game', 'hold:firm', 'retreat:deaf', 'outnum:hurt', 'slots:plan']
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import regresion
+    rows, reg_of = [], {}
+    for name, group in regresion.SUITE.items():
+        for sid, _ in group:
+            rows.append((f't549-pqp-{sid}', sid, {'tags': paq}))
+            reg_of[f't549-pqp-{sid}'] = 't549-' + name
+    presets = _copies(d, rows, 't549-pqp-', 'F549', lambda sid: reg_of[sid], seeds)
+    _check_piezas(d, tuple((a, b, paq) for a, b, _ in rows), 'F549')
+    for name in regresion.SUITE:
+        presets['t549-' + name].update(seeds=regresion.SEEDS, minutes=12)
+    save(d); print(','.join(presets))
+
+def gen_cabtecho550(seeds=30):
+    """F550 (O4): caballería en su techo con el paquete de #5. Copias exactas de t329-p112-cab y t329-p144-cab x
+    brazos def (sin etiquetas nuevas) · paq (las seis de F535). Prefijo t550-cab- libre. Preset t550-cab-techo,
+    4 filas, n = 30, minutes 3 (como t329), mods = bestiario, seed 76700 pareada. Sin Java."""
+    d = load()
+    paq = ['ord:fresh', 'standoff:stale', 'arrows:game', 'hold:firm', 'retreat:deaf', 'outnum:hurt']
+    filas = tuple((f't550-cab-p{n}-{arm}', f't329-p{n}-cab', extra)
+                  for n in (112, 144) for arm, extra in (('def', []), ('paq', paq)))
+    presets = _copies(d, tuple((a, b, {'tags': list(e)} if e else {}) for a, b, e in filas), 't550-cab-', 'F550',
+                      lambda sid: 't550-cab-techo', seeds)
+    _check_piezas(d, filas, 'F550')
+    assert presets['t550-cab-techo']['minutes'] == 3
+    save(d); print(','.join(presets))
+
 def gen_cadena521(seeds=30):
     """F521 (O7): ¿aguanta ord:fresh la cadena de 5 órdenes con 128 y 256 guardias sueltos? Copias exactas de
     t500-calma-64 (calma-128, calma-256) y t500-pelea-64 (pelea-128, rojo = 3/4 de N = 96) cambiando solo blue.count,
@@ -9780,7 +9814,7 @@ if __name__ == '__main__':
                    ('gen-espejo507', gen_espejo507), ('gen-espejo508', gen_espejo508),
                    ('gen-aldea509', gen_aldea509), ('gen-fresh510', gen_fresh510),
                    ('gen-prio511', gen_prio511), ('gen-prio512', gen_prio512),
-                   ('gen-mobprio513', gen_mobprio513), ('gen-squad515', gen_squad515), ('gen-cadena521', gen_cadena521), ('gen-huecos546', gen_huecos546), ('gen-huecos548', gen_huecos548),
+                   ('gen-mobprio513', gen_mobprio513), ('gen-squad515', gen_squad515), ('gen-cadena521', gen_cadena521), ('gen-huecos546', gen_huecos546), ('gen-huecos548', gen_huecos548), ('gen-regplan549', gen_regplan549), ('gen-cabtecho550', gen_cabtecho550),
                    ('gen-mobprio516', gen_mobprio516), ('gen-puente517', gen_puente517),
                    ('gen-mobprio519', gen_mobprio519), ('gen-vetprio522', gen_vetprio522),
                    ('gen-rankmele523', gen_rankmele523), ('gen-outnum524', gen_outnum524),
