@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (43)
+## Vivas (44)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -71,6 +71,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F518]] | O9 | lanzada | 2026-12-16 | Escala: ¿cumple 475 por bando con el bucle de flechas del juego? |
 | [[F539]] | O5 | lanzada | 2026-12-16 | Jefes: ¿"4 escudos bastan contra el Ancient Remnant" sigue con los valores por defecto de hoy? |
 | [[F554]] | O7 | lanzada | 2026-12-17 | ¿Paga el salto por prioridad contra blazes que llegan a media pelea? |
+| [[F555]] | O4 | pendiente | 2026-12-17 | Caballería a 144 Pax con el paquete de #5: 2.ª semilla de la tendencia de F550 |
 
 ## Cerradas recientes (20 de 522; todas en las notas de objetivo)
 
