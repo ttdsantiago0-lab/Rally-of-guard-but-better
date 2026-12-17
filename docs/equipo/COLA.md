@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (43)
+## Vivas (39)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -67,20 +67,15 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F483]] |  | descartada | 2026-12-11 | Escolta roja: 2.º lote `main` contra rama (unión n = 64 por brazo) |
-| [[F515]] | O7 | lanzada | 2026-12-16 | Cadena de órdenes con escuadra: ¿falla también la 2.ª orden si los azules tienen escuadra? |
-| [[F518]] | O9 | lanzada | 2026-12-16 | Escala: ¿cumple 475 por bando con el bucle de flechas del juego? |
-| [[F539]] | O5 | lanzada | 2026-12-16 | Jefes: ¿"4 escudos bastan contra el Ancient Remnant" sigue con los valores por defecto de hoy? |
-| [[F555]] | O4 | lanzada | 2026-12-17 | Caballería a 144 Pax con el paquete de #5: 2.ª semilla de la tendencia de F550 |
 
-## Cerradas recientes (20 de 523; todas en las notas de objetivo)
+## Cerradas recientes (20 de 527; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F534]] | O3 | CONFIRMA NO DAÑA |
-| [[F535]] | O7 | VERDE |
 | [[F536]] | O6 | (en [[Turnos 2026-12-16]]) 1. F537 MEJORA NO BASTA (O10 → Fable); F536 NO DAÑA con dos semillas. |
 | [[F537]] | O10 | (en [[Turnos 2026-12-16]]) 1. F537 MEJORA NO BASTA (O10 → Fable); F536 NO DAÑA con dos semillas. |
 | [[F538]] | O2 | (en [[Turnos 2026-12-16]]) Veredictos nuevos: [[F529]] CONFIRMA (O9 = 475 con dos semillas), [[F534]] y [[F538]] cab NO DAÑAN, [[F540]] EMPATA EN 36 |
+| [[F539]] | O5 |  |
 | [[F540]] | O7 | EMPATA EN 36 |
 | [[F541]] | O7 | SE MANTIENE |
 | [[F542]] | O7 | SE MANTIENE ≥ 1,5× |
@@ -96,6 +91,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F552]] | O7 | NO |
 | [[F553]] | O10 | NO |
 | [[F554]] | O7 | NO CAMBIA |
+| [[F555]] | O4 | (en [[Turnos 2026-12-17]]) [[F552]] NO, [[F554]] NO CAMBIA (cerrada). En vuelo: [[F555]] (build 49984232087). |
 
 ## Objetivos
 
