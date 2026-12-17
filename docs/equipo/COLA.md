@@ -67,7 +67,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F483]] |  | descartada | 2026-12-11 | Escolta roja: 2.º lote `main` contra rama (unión n = 64 por brazo) |
-| [[F556]] | O7 | pendiente | 2026-12-17 | `fitAnchor` solo sin rojo cerca: ¿se queda lo de la calma sin el daño en pelea? |
+| [[F556]] | O7 | lanzada | 2026-12-17 | `fitAnchor` solo sin rojo cerca: ¿se queda lo de la calma sin el daño en pelea? |
 
 ## Cerradas recientes (20 de 527; todas en las notas de objetivo)
 
