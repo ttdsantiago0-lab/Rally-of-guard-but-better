@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (44)
+## Vivas (43)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -70,14 +70,12 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F515]] | O7 | lanzada | 2026-12-16 | Cadena de órdenes con escuadra: ¿falla también la 2.ª orden si los azules tienen escuadra? |
 | [[F518]] | O9 | lanzada | 2026-12-16 | Escala: ¿cumple 475 por bando con el bucle de flechas del juego? |
 | [[F539]] | O5 | lanzada | 2026-12-16 | Jefes: ¿"4 escudos bastan contra el Ancient Remnant" sigue con los valores por defecto de hoy? |
-| [[F554]] | O7 | lanzada | 2026-12-17 | ¿Paga el salto por prioridad contra blazes que llegan a media pelea? |
 | [[F555]] | O4 | pendiente | 2026-12-17 | Caballería a 144 Pax con el paquete de #5: 2.ª semilla de la tendencia de F550 |
 
-## Cerradas recientes (20 de 522; todas en las notas de objetivo)
+## Cerradas recientes (20 de 523; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F533]] | O7 | NO DAÑA |
 | [[F534]] | O3 | CONFIRMA NO DAÑA |
 | [[F535]] | O7 | VERDE |
 | [[F536]] | O6 | (en [[Turnos 2026-12-16]]) 1. F537 MEJORA NO BASTA (O10 → Fable); F536 NO DAÑA con dos semillas. |
@@ -94,9 +92,10 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F548]] | O7 | ANCLA CONFIRMADA · PLAN BARATO |
 | [[F549]] | O8 | (en [[Turnos 2026-12-17]]) 1. F549 cerrada VERDE Y NO DAÑA; F553 en manos del analista; F550 y F551/F552 en vuelo. |
 | [[F550]] | O4 | NO DAÑA |
-| [[F551]] | O7 | (en [[Turnos 2026-12-17]]) nuevo desde el turno 6 salvo [[F553]] (NO, ya contado: O10 estancado). Los lotes de [[F550]], [[F551]] + [[F552]] y |
-| [[F552]] | O7 | (en [[Turnos 2026-12-17]]) nuevo desde el turno 6 salvo [[F553]] (NO, ya contado: O10 estancado). Los lotes de [[F550]], [[F551]] + [[F552]] y |
+| [[F551]] | O7 | PARED EN PARTE |
+| [[F552]] | O7 | NO |
 | [[F553]] | O10 | NO |
+| [[F554]] | O7 | NO CAMBIA |
 
 ## Objetivos
 
