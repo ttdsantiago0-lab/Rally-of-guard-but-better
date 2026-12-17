@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (44)
+## Vivas (47)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -72,6 +72,9 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F539]] | O5 | lanzada | 2026-12-16 | Jefes: ¿"4 escudos bastan contra el Ancient Remnant" sigue con los valores por defecto de hoy? |
 | [[F549]] | O8 | lanzada | 2026-12-17 | `slots:plan` como optimización: regresión con el paquete + 3.ª semilla de pelea-128 |
 | [[F550]] | O4 | lanzada | 2026-12-17 | Caballería en su techo con el paquete de #5: ¿sigue aguantando 112 Pax? |
+| [[F551]] | O7 | pendiente | 2026-12-17 | "ES EL CAMINO" de los arqueros: ¿es el muro trasero de la arena de 96? |
+| [[F552]] | O7 | pendiente | 2026-12-17 | MANTENER sin moverse: ¿el ancla debe encajar la formación sobre el grupo? |
+| [[F553]] | O10 | pendiente | 2026-12-17 | Tabla de aldea: los tamaños que faltan en `mixto×pistola×≤ 1:3` |
 
 ## Cerradas recientes (20 de 517; todas en las notas de objetivo)
 
