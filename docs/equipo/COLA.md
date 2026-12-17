@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (41)
+## Vivas (40)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -67,14 +67,12 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F483]] |  | descartada | 2026-12-11 | Escolta roja: 2.º lote `main` contra rama (unión n = 64 por brazo) |
-| [[F559]] | O2 | lanzado | 2026-12-17 | Tope de flechas altas en tiempo de juego: ¿cuántas por segundo? |
 | [[F560]] | O7 | leído | 2026-12-17 | Ancla sin ajuste al avanzar: 2.º lote |
 
-## Cerradas recientes (20 de 530; todas en las notas de objetivo)
+## Cerradas recientes (20 de 531; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F539]] | O5 | (en [[Turnos 2026-12-17]]) PIERDE LA CALMA DE LA 3 |
 | [[F540]] | O7 | EMPATA EN 36 |
 | [[F541]] | O7 | SE MANTIENE |
 | [[F542]] | O7 | SE MANTIENE ≥ 1,5× |
@@ -94,6 +92,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F556]] | O7 | (en [[Turnos 2026-12-17]]) PIERDE LA CALMA DE LA 3 |
 | [[F557]] | O7 | CONFIRMA SALVO ORDEN 4 |
 | [[F558]] | O7 | REGLA LIMPIA |
+| [[F559]] | O2 | falló el lote (prueba de vida: el tope no muerde) |
 
 ## Objetivos
 
