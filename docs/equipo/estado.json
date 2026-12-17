@@ -3,7 +3,7 @@
   "ultimo_turno": "2026-12-17T04:45:00Z",
   "dia": "2026-12-17",
   "turnos_hoy": {
-    "orquestador": 3,
+    "orquestador": 4,
     "ejecutor": 3,
     "analista": 3
   },
@@ -1098,7 +1098,7 @@
     "17-dic t3 (Fable): HECHO ES EL CAMINO de F546 (-> F551: muro de la arena de 96; -> F552: el ancla sin marca corre la formacion media profundidad, ord:anchorFit) y O10 2.o fallo (-> F553: tamanos 24/36/40). SIGUE PENDIENTE: blazes TARGET_PRIORITY (F513), F484 volley:gameTime, stuck b8 vs Remnant, Termopilas, r5h ~ r5o, v16 en techo, palanca de O9 sobre 475. Si F551 sale NO ES LA PARED: leer GuardPosts.postAndMove / MountDriver.moveTo / goal de vuelta al puesto de GV"
   ],
   "ultimo_por_rol": {
-    "orquestador": "2026-12-17T04:25:17Z",
+    "orquestador": "2026-12-17T04:39:07Z",
     "ejecutor": "2026-12-17T04:31:16Z",
     "analista": "2026-12-17T04:38:07Z"
   },
