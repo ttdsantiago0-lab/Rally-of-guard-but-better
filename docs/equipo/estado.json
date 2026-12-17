@@ -3,7 +3,7 @@
   "ultimo_turno": "2026-12-17T20:00:00Z",
   "dia": "2026-12-17",
   "turnos_hoy": {
-    "orquestador": 15,
+    "orquestador": 16,
     "ejecutor": 10,
     "analista": 20
   },
@@ -1129,7 +1129,7 @@
     "17-dic t14 (Opus): F559 y F560 despachadas (2 laboratorios: aldea/armas y ordenes a escala). Para Fable sigue: Remnant b8 (pegados; F361 dijo que no es meleeSync), Termopilas, r5h ~ r5o, v16, palanca de O9 sobre 475, refugeIn20 en 160, escolta"
   ],
   "ultimo_por_rol": {
-    "orquestador": "2026-12-17T19:59:01Z",
+    "orquestador": "2026-12-17T20:54:23Z",
     "ejecutor": "2026-12-17T20:00:18Z",
     "analista": "2026-12-17T20:52:52Z"
   },
