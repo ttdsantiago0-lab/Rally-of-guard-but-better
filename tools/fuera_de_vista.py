@@ -21,6 +21,8 @@ Uso: python3 tools/fuera_de_vista.py            -> escribe tools/torneo-data/fue
                                                     no reescribe fuera_de_vista.md; el modelo general no cambia)
      python3 tools/fuera_de_vista.py --aldea --aldea-partida -> lo mismo + sección F537 (la misma tabla con la clase
                                                     azul `cuerpo` partida en `espada` / `escudo` por kit:shield)
+     python3 tools/fuera_de_vista.py --aldea --aldea-partida --aldea-tamanos -> lo mismo + sección F547 (la cota
+                                                    prudente calculada entre tamaños, no entre corridas)
 Solo biblioteca estándar.
 """
 import collections
@@ -1097,6 +1099,9 @@ ALDEA_TRAMOS = ((0.35, '≤ 1:3'), (0.75, '≈ 1:2'), (1.5, 'parejo'), (float('i
 
 
 ALDEA_PARTIDA = False  # F537: solo con --aldea-partida; apagada, aldea_cell es la de F487/F496 tal cual
+ALDEA_TAMANOS = False  # F547: solo con --aldea-tamanos; apagada, la prudencia es la de F487/F537 tal cual
+ALDEA_ZS = (0.5, 1.0, 1.2816)  # F547: z de la cota entre tamaños, elegido dejando fuera un tamaño dentro del ajuste
+ALDEA_SMIN = 4  # F547: un tamaño cuenta en la cota si tiene ≥ 4 corridas en la celda
 
 
 def aldea_bc(r):
@@ -1120,7 +1125,8 @@ def wilson_lo(w, n, z=ALDEA_Z):
 
 
 def aldea_table(rows):
-    t = collections.defaultdict(lambda: [0, 0.0, 0, 0.0])  # n, victorias, n ganadas, suma vivos en ganadas
+    # n, victorias, n ganadas, suma vivos en ganadas, F547: {tamaño (R0): [n, victorias]}
+    t = collections.defaultdict(lambda: [0, 0.0, 0, 0.0, collections.defaultdict(lambda: [0, 0.0])])
     for r in rows:
         c = t[aldea_cell(r)]
         c[0] += 1
@@ -1128,17 +1134,79 @@ def aldea_table(rows):
         if won(r):
             c[2] += 1
             c[3] += r['A'] / max(1, r['A0'])
+        z = c[4][r['R0']]  # misma clave de tamaño que la validación "deja fuera un tamaño"
+        z[0] += 1
+        z[1] += won(r)
     wins = [r['A'] / max(1, r['A0']) for r in rows if won(r)]
     return t, (sum(wins) / len(wins) if wins else 0.0)
 
 
-def aldea_predict(t, pool, k, r, prudent):
-    """-> (p, vivos si gana, n de la celda en el ajuste)."""
-    n, w, nw, sw = t.get(aldea_cell(r), (0, 0.0, 0, 0.0))
+def aldea_sizes(cell):
+    """F547: tasas por tamaño con ≥ ALDEA_SMIN corridas -> (S, media m, sd n − 1 o None si S < 2)."""
+    ps = [w / n for n, w in cell[4].values() if n >= ALDEA_SMIN] if len(cell) > 4 else []
+    S = len(ps)
+    if S == 0:
+        return 0, None, None
+    m = sum(ps) / S
+    sd = math.sqrt(sum((x - m) ** 2 for x in ps) / (S - 1)) if S >= 2 else None
+    return S, m, sd
+
+
+def aldea_tau(t):
+    """F547: τ = mediana de las sd de las celdas del ajuste con S ≥ 3 (un número por ajuste); None si no hay."""
+    sds = sorted(sd for S, _, sd in (aldea_sizes(c) for c in t.values()) if S >= 3)
+    if not sds:
+        return None
+    h = len(sds) // 2
+    return sds[h] if len(sds) % 2 else (sds[h - 1] + sds[h]) / 2
+
+
+def aldea_cota(cell, tau, z):
+    """F547: cota prudente entre tamaños, m − z·sd_e·sqrt(1 + 1/S); None si no hay tamaños o no hay sd_e."""
+    S, m, sd = aldea_sizes(cell)
+    if S == 0:
+        return None
+    sd_e = sd if S >= 3 else (max(sd, tau) if tau is not None else sd) if S == 2 else tau
+    if sd_e is None:
+        return None
+    return m - z * sd_e * math.sqrt(1 + 1 / S)
+
+
+def aldea_predict(t, pool, k, r, prudent, tz=None):
+    """-> (p, vivos si gana, n de la celda en el ajuste). tz = (τ, z) de F547 (solo con --aldea-tamanos)."""
+    cell = t.get(aldea_cell(r), (0, 0.0, 0, 0.0))
+    n, w, nw, sw = cell[:4]
     p = (w + k * 0.5) / (n + k)
     if prudent:
-        p = min(0.5, 0.5 * r['p_v3c']) if n < ALDEA_MIN else min(p, wilson_lo(w, n))
+        if n < ALDEA_MIN:
+            p = min(0.5, 0.5 * r['p_v3c'])
+        else:
+            p = min(p, wilson_lo(w, n))
+            cota = aldea_cota(cell, *tz) if tz is not None else None
+            if cota is not None:
+                p = max(0.0, min(p, cota))
     return p, (sw + k * pool) / (nw + k), n
+
+
+def aldea_over(pairs):
+    cal = [c for c in calibration(pairs) if c[2] >= 30]
+    return max((max(0.0, c[3] - c[4]) for c in cal), default=0.0)
+
+
+def aldea_pick_z(train, k):
+    """F547: z fuera de muestra dejando fuera un tamaño dentro del ajuste: el de menor Brier con exceso ≤ 0,05;
+    si ninguno, el mayor. τ se recalcula en cada ajuste interno."""
+    sizes = sorted({r['R0'] for r in train})
+    pr = {z: [] for z in ALDEA_ZS}
+    for s_ in sizes:
+        t, pool = aldea_table([r for r in train if r['R0'] != s_])
+        tau = aldea_tau(t)
+        for r in train:
+            if r['R0'] == s_:
+                for z in ALDEA_ZS:
+                    pr[z].append((aldea_predict(t, pool, k, r, True, (tau, z))[0], won(r)))
+    ok = [(brier(pr[z]), z) for z in ALDEA_ZS if pr[z] and aldea_over(pr[z]) <= 0.05]
+    return min(ok)[1] if ok else max(ALDEA_ZS)
 
 
 def aldea_pick_k(train, prudent):
@@ -1159,6 +1227,7 @@ def aldea_pick_k(train, prudent):
 def aldea_eval(folds, arm):
     """folds = [(ajuste, prueba)]. arm ∈ {'v3c', 'tabla', 'prudente'}. -> (Brier, calibración, error vivos, % n<8, ks, huecos)."""
     pairs, alive, ks, empty = [], [], [], collections.Counter()
+    zs, taus, Sdist = [], [], collections.Counter()
     nsmall = 0
     for tr, te in folds:
         if arm == 'v3c':
@@ -1168,9 +1237,17 @@ def aldea_eval(folds, arm):
         k = aldea_pick_k(tr, prudent)
         ks.append(k)
         t, pool = aldea_table(tr)
+        tz = None
+        if prudent and ALDEA_TAMANOS:  # F547: k como en F537; luego τ y z de este ajuste
+            tz = (aldea_tau(t), aldea_pick_z(tr, k))
+            taus.append(tz[0])
+            zs.append(tz[1])
         for r in te:
-            p, s, n = aldea_predict(t, pool, k, r, prudent)
+            p, s, n = aldea_predict(t, pool, k, r, prudent, tz)
             pairs.append((p, won(r)))
+            if tz is not None and n >= ALDEA_MIN:
+                S = aldea_sizes(t[aldea_cell(r)])[0]
+                Sdist['0' if S == 0 else '1' if S == 1 else '2' if S == 2 else '≥3'] += 1
             if won(r):
                 alive.append(abs(s - r['A'] / max(1, r['A0'])))
             if n < ALDEA_MIN:
@@ -1179,7 +1256,7 @@ def aldea_eval(folds, arm):
     cal = [c for c in calibration(pairs) if c[2] >= 30]
     return {'brier': brier(pairs), 'cal': cal, 'over': max((max(0.0, c[3] - c[4]) for c in cal), default=0.0),
             'alive': sum(alive) / len(alive) if alive else float('nan'), 'small': nsmall / max(1, len(pairs)),
-            'ks': ks, 'empty': empty, 'n': len(pairs)}
+            'ks': ks, 'empty': empty, 'n': len(pairs), 'zs': zs, 'taus': taus, 'Sdist': Sdist}
 
 
 def aldea_v3c(fit_rows, pred_rows, params, laws):
@@ -1217,7 +1294,8 @@ def aldea_section(runs, train, test, params, laws, out=None):
     tab, _ = aldea_table(V)
     if out is not None:  # F537: el ejecutor compara los dos brazos sin volver a leer la tabla
         out.update(res=res, vals=list(vals), V=V)
-    title = ('# F537 · aldea: la misma tabla con `cuerpo` partido en espada / escudo\n' if ALDEA_PARTIDA
+    title = ('# F547 · aldea: F537 con la cota prudente entre tamaños\n' if ALDEA_TAMANOS
+             else '# F537 · aldea: la misma tabla con `cuerpo` partido en espada / escudo\n' if ALDEA_PARTIDA
              else '# F487 · aldea: tabla empírica aparte y prudente\n')
     L = ['', title,
          f'Filas de aldea (terrain village) con p de la v3c: {len(V)} de {len(vil(runs))}; lotes {len(lotes)}; tamaños '
@@ -1292,6 +1370,41 @@ def aldea_partida_report(base, part):
     return L
 
 
+def aldea_tamanos_report(part, tam):
+    """F547: prueba de vida (τ, z por validación, reparto por S) y veredicto dicho antes en la ficha."""
+    fmt_t = lambda x: '—' if x is None else f'{x:.3f}'
+    L = ['', '## F547 · prueba de vida y veredicto\n']
+    for vn in tam['vals']:
+        e = tam['res'][(vn, 'prudente')]
+        taus = sorted(x for x in e['taus'] if x is not None)
+        tt = (f'{fmt_t(taus[0])}–{fmt_t(taus[-1])} (mediana {fmt_t(taus[len(taus) // 2])})' if taus else '—')
+        tt += f", sin τ {sum(x is None for x in e['taus'])}" if any(x is None for x in e['taus']) else ''
+        zz = '/'.join(f'{z}×{c}' for z, c in sorted(collections.Counter(e['zs']).items()))
+        tot = max(1, sum(e['Sdist'].values()))
+        sd = ', '.join(f'S={k} {100 * e["Sdist"][k] / tot:.0f} %' for k in ('0', '1', '2', '≥3'))
+        L.append(f'- {vn}: τ {tt}; z elegido {zz}; filas de prueba (celdas n ≥ 8) por S: {sd}.')
+    L += ['', '| validación | exceso F537 | exceso tamaños | Brier F537 | Brier tamaños | % n < 8 F537 | % n < 8 tamaños |',
+          '|---|---|---|---|---|---|---|']
+    for vn in tam['vals']:
+        b, p = part['res'][(vn, 'prudente')], tam['res'][(vn, 'prudente')]
+        L.append(f"| {vn} | {b['over']:.3f} | {p['over']:.3f} | {b['brier']:.4f} | {p['brier']:.4f} | "
+                 f"{100 * b['small']:.0f} % | {100 * p['small']:.0f} % |")
+    L += ['', '### Observado − promesa por tramo (n ≥ 30), con la cota entre tamaños\n']
+    for vn in tam['vals']:
+        L.append(f'- {vn}: ' + ', '.join(f'[{c[0]:.1f}–{c[1]:.1f}) {c[4] - c[3]:+.2f} ({c[2]})'
+                                         for c in tam['res'][(vn, 'prudente')]['cal']))
+    ficha = tam['vals'][1:]
+    P = {vn: tam['res'][(vn, 'prudente')] for vn in ficha}
+    if any(P[vn]['over'] > 0.05 for vn in ficha):
+        v = 'NO'
+    elif all(P[vn]['brier'] <= 0.208 for vn in ficha):
+        v = 'SIRVE'
+    else:
+        v = 'TÍMIDA'
+    L.append(f'\nVeredicto F547 (lote y tamaño, con prudencia): **{v}**.\n')
+    return L
+
+
 def main():
     t0 = time.time()
     scen = {s['id']: s for s in json.load(open(SCEN, encoding='utf-8'))['scenarios']}
@@ -1359,6 +1472,12 @@ def main():
             part = {}
             print('\n'.join(aldea_section(runs, train, test, params, laws, part)))
             print('\n'.join(aldea_partida_report(base, part)))
+            if '--aldea-tamanos' in sys.argv[1:]:  # F547
+                global ALDEA_TAMANOS
+                ALDEA_TAMANOS = True
+                tam = {}
+                print('\n'.join(aldea_section(runs, train, test, params, laws, tam)))
+                print('\n'.join(aldea_tamanos_report(part, tam)))
         print(f"aldea total {time.time() - t0:.0f} s")
         return 0
     ev_in = evaluate(train, params, laws, lambda r: r['key'])

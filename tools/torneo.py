@@ -9396,6 +9396,30 @@ def gen_huecos546(seeds=30):
         assert [t for t in by[sid]['tags'] if t in new] == ch.get('tags', []), sid
     save(d); print(','.join(presets))
 
+def gen_huecos548(seeds=30):
+    """F548 (O7, O9): 2.a semilla de F546. ¿Se confirma ord:anchorCentre y slots:plan encima del ancla centrada
+    abarata sin tocar huecos? Copias exactas de t521-calma-256-fresh y t521-pelea-128-fresh añadiendo solo etiquetas:
+    base (control), centro (+ ord:anchorCentre), centro-plan (+ ord:anchorCentre, slots:plan). n = 30, minutes 2,
+    sin mods, seed 76100 pareada. Partido por fila (t548-huecos-calma256 / -pelea128), como F546."""
+    d = load()
+    arms = {'base': [], 'centro': ['ord:anchorCentre'], 'centro-plan': ['ord:anchorCentre', 'slots:plan']}
+    filas = tuple((f't548-{k}-{n}-{arm}', f't521-{k}-{n}-fresh', {'tags': list(t)} if t else {})
+                  for k, n in (('calma', 256), ('pelea', 128)) for arm, t in arms.items())
+    presets = _copies(d, filas, 't548-', 'F548', lambda sid: 't548-huecos-' + ''.join(sid.split('-')[1:3]), seeds)
+    by = {sc['id']: sc for sc in d['scenarios']}
+    new = ('ord:anchorCentre', 'slots:plan', 'slots:near')
+    def sin_(sc, tags=()):
+        x = json.loads(json.dumps({k: v for k, v in sc.items() if k not in ('id', 'note')}))
+        for t in tags:
+            x['tags'].remove(t)
+        return x
+    for sid, base, ch in filas:  # entre brazos solo cambian las etiquetas
+        assert sin_(by[sid], ch.get('tags', ())) == sin_(by[base]), sid
+        assert 'ord:fresh' in by[sid]['tags'], sid
+        assert not any(t in by[base]['tags'] for t in new), sid
+        assert [t for t in by[sid]['tags'] if t in new] == ch.get('tags', []), sid
+    save(d); print(','.join(presets))
+
 def gen_cadena521(seeds=30):
     """F521 (O7): ¿aguanta ord:fresh la cadena de 5 órdenes con 128 y 256 guardias sueltos? Copias exactas de
     t500-calma-64 (calma-128, calma-256) y t500-pelea-64 (pelea-128, rojo = 3/4 de N = 96) cambiando solo blue.count,
@@ -9756,7 +9780,7 @@ if __name__ == '__main__':
                    ('gen-espejo507', gen_espejo507), ('gen-espejo508', gen_espejo508),
                    ('gen-aldea509', gen_aldea509), ('gen-fresh510', gen_fresh510),
                    ('gen-prio511', gen_prio511), ('gen-prio512', gen_prio512),
-                   ('gen-mobprio513', gen_mobprio513), ('gen-squad515', gen_squad515), ('gen-cadena521', gen_cadena521), ('gen-huecos546', gen_huecos546),
+                   ('gen-mobprio513', gen_mobprio513), ('gen-squad515', gen_squad515), ('gen-cadena521', gen_cadena521), ('gen-huecos546', gen_huecos546), ('gen-huecos548', gen_huecos548),
                    ('gen-mobprio516', gen_mobprio516), ('gen-puente517', gen_puente517),
                    ('gen-mobprio519', gen_mobprio519), ('gen-vetprio522', gen_vetprio522),
                    ('gen-rankmele523', gen_rankmele523), ('gen-outnum524', gen_outnum524),
