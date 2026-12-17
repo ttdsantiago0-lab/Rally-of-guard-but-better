@@ -9763,6 +9763,30 @@ def gen_ref544(seeds=30):
         p['minutes'] = 3
     save(d); print(','.join(presets))
 
+def gen_fitcalm556(seeds=30):
+    """F556 (O7, O9): ¿fitAnchor solo sin rojo cerca conserva la calma de F552 sin el daño en pelea? Copias exactas de
+    t551-calma-256-{a160,fit} y t551-pelea-128-{a160,fit}, más un brazo calm = fit + ord:anchorFitCalm (sin ajuste si
+    hay un rojo vivo a <= 32 bloques del centro). Preset t556-fitcalm, n = 30, minutes 2, sin mods, seed 78100.
+    Java solo sim (SimExtras.chainSample)."""
+    d = load()
+    filas = tuple((f't556-{k}-{n}-{arm}', f't551-{k}-{n}-{src}', {'tags': list(t)} if t else {})
+                  for k, n in (('calma', 256), ('pelea', 128))
+                  for arm, src, t in (('a160', 'a160', ()), ('fit', 'fit', ()), ('calm', 'fit', ('ord:anchorFitCalm',))))
+    presets = _copies(d, filas, 't556-', 'F556', lambda sid: 't556-fitcalm', seeds)
+    by = {sc['id']: sc for sc in d['scenarios']}
+    def sin_(sc, tags=()):
+        x = json.loads(json.dumps({k: v for k, v in sc.items() if k not in ('id', 'note')}))
+        for t in tags:
+            x['tags'].remove(t)
+        return x
+    for sid, base, ch in filas:  # copias exactas salvo la etiqueta nueva
+        assert sin_(by[sid], ch.get('tags', ())) == sin_(by[base]), sid
+    for k, n in (('calma', 256), ('pelea', 128)):
+        assert sin_(by[f't556-{k}-{n}-calm'], ['ord:anchorFitCalm']) == sin_(by[f't556-{k}-{n}-fit']), k
+        assert sin_(by[f't556-{k}-{n}-fit'], ['ord:anchorFit']) == sin_(by[f't556-{k}-{n}-a160']), k
+        assert 'ord:anchorCentre' in by[f't556-{k}-{n}-calm']['tags'], k
+    save(d); print(','.join(presets))
+
 def gen_blazeprio554(seeds=30):
     """F554 (O7): ¿paga marcar los blazes como prioridad cuando llegan a media pelea? scenario(sid, 'zombie', 'linea',
     'base', N), blue.rank = 5, minutes 3, tags redWave:K:8 + redWaveKind:blaze (Java solo sim). Filas z24b8 (N = 32,
@@ -9888,7 +9912,7 @@ if __name__ == '__main__':
                    ('gen-espejo507', gen_espejo507), ('gen-espejo508', gen_espejo508),
                    ('gen-aldea509', gen_aldea509), ('gen-fresh510', gen_fresh510),
                    ('gen-prio511', gen_prio511), ('gen-prio512', gen_prio512),
-                   ('gen-mobprio513', gen_mobprio513), ('gen-squad515', gen_squad515), ('gen-cadena521', gen_cadena521), ('gen-huecos546', gen_huecos546), ('gen-huecos548', gen_huecos548), ('gen-regplan549', gen_regplan549), ('gen-cabtecho550', gen_cabtecho550), ('gen-pared551', gen_pared551), ('gen-aldea553', gen_aldea553), ('gen-blazeprio554', gen_blazeprio554),
+                   ('gen-mobprio513', gen_mobprio513), ('gen-squad515', gen_squad515), ('gen-cadena521', gen_cadena521), ('gen-huecos546', gen_huecos546), ('gen-huecos548', gen_huecos548), ('gen-regplan549', gen_regplan549), ('gen-cabtecho550', gen_cabtecho550), ('gen-pared551', gen_pared551), ('gen-aldea553', gen_aldea553), ('gen-blazeprio554', gen_blazeprio554), ('gen-fitcalm556', gen_fitcalm556),
                    ('gen-mobprio516', gen_mobprio516), ('gen-puente517', gen_puente517),
                    ('gen-mobprio519', gen_mobprio519), ('gen-vetprio522', gen_vetprio522),
                    ('gen-rankmele523', gen_rankmele523), ('gen-outnum524', gen_outnum524),

@@ -1790,6 +1790,9 @@ public final class SimExtras {
         }
     }
 
+    /** F556 (sim only, ord:anchorFitCalm): no anchor fit with a live red this close (blocks, horizontal) to the centre. */
+    private static final double FIT_CALM_R = 32.0D;
+
     /** Once a second (sample): the next order of the chain once its second has come. */
     private static void chainSample(List<LivingEntity> red) {
         if (chLevel == null || chNext >= CH_NAME.size() || samples < CH_SEC.get(chNext)) return;
@@ -1822,7 +1825,20 @@ public final class SimExtras {
         if (!alive.isEmpty() && ins != null) {
             // F546 (sim only, ord:anchorCentre): the group centre as anchor, as the game gives (InstructionOrder.execute)
             Vec3 anchor = scenario.tags().contains("ord:anchorCentre") ? InstructionRunner.centre(alive) : alive.get(0).position();
-            if (scenario.tags().contains("ord:anchorCentre") && scenario.tags().contains("ord:anchorFit")) {
+            boolean fitSkip = false;
+            if (scenario.tags().contains("ord:anchorCentre") && scenario.tags().contains("ord:anchorFit")
+                    && scenario.tags().contains("ord:anchorFitCalm")) {
+                // F556 (sim only): no fit while a live red is within FIT_CALM_R (horizontal) of the group centre
+                for (LivingEntity r : red) {
+                    if (r.isAlive() && Math.hypot(r.getX() - anchor.x, r.getZ() - anchor.z) <= FIT_CALM_R) { fitSkip = true; break; }
+                }
+                EXTRA.put(p + "FitSkip", fitSkip ? 1.0D : 0.0D);
+                if (fitSkip) {
+                    EXTRA.put(p + "FitShift", 0.0D);
+                    count("act:anchorFitSkip");
+                }
+            }
+            if (!fitSkip && scenario.tags().contains("ord:anchorCentre") && scenario.tags().contains("ord:anchorFit")) {
                 // F552 (sim only): the slots' centre on the group centre, not row 0 on it
                 InstructionInterpreter.Behavior b = InstructionInterpreter.resolve(ins, GroupProfile.of(alive));
                 Vec3 fit = b == null || b.shape() == null ? anchor : InstructionRunner.fitAnchor(anchor, chYaw, b.shape(),
