@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (47)
+## Vivas (43)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -70,21 +70,12 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F515]] | O7 | lanzada | 2026-12-16 | Cadena de órdenes con escuadra: ¿falla también la 2.ª orden si los azules tienen escuadra? |
 | [[F518]] | O9 | lanzada | 2026-12-16 | Escala: ¿cumple 475 por bando con el bucle de flechas del juego? |
 | [[F539]] | O5 | lanzada | 2026-12-16 | Jefes: ¿"4 escudos bastan contra el Ancient Remnant" sigue con los valores por defecto de hoy? |
-| [[F549]] | O8 | lanzada | 2026-12-17 | `slots:plan` como optimización: regresión con el paquete + 3.ª semilla de pelea-128 |
-| [[F550]] | O4 | lanzada | 2026-12-17 | Caballería en su techo con el paquete de #5: ¿sigue aguantando 112 Pax? |
-| [[F551]] | O7 | lanzada | 2026-12-17 | "ES EL CAMINO" de los arqueros: ¿es el muro trasero de la arena de 96? |
-| [[F552]] | O7 | lanzada | 2026-12-17 | MANTENER sin moverse: ¿el ancla debe encajar la formación sobre el grupo? |
-| [[F553]] | O10 | lanzada | 2026-12-17 | Tabla de aldea: los tamaños que faltan en `mixto×pistola×≤ 1:3` |
+| [[F554]] | O7 | pendiente | 2026-12-17 | ¿Paga el salto por prioridad contra blazes que llegan a media pelea? |
 
-## Cerradas recientes (20 de 517; todas en las notas de objetivo)
+## Cerradas recientes (20 de 522; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F528]] | O7 | CARO |
-| [[F529]] | O9 | (en [[Turnos 2026-12-16]]) Veredictos nuevos: [[F529]] CONFIRMA (O9 = 475 con dos semillas), [[F534]] y [[F538]] cab NO DAÑAN, [[F540]] EMPATA EN 36 |
-| [[F530]] | O3 | NO DAÑA |
-| [[F531]] | O7 | VERDE |
-| [[F532]] | O7 | (en [[Turnos 2026-12-16]]) CONFIRMA |
 | [[F533]] | O7 | NO DAÑA |
 | [[F534]] | O3 | CONFIRMA NO DAÑA |
 | [[F535]] | O7 | VERDE |
@@ -100,6 +91,11 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F546]] | O7 | Veredicto: **ERA EL ANCLA (orden 2 y todo 128) · ES EL CAMINO (orden 5 a 256, arcos) · REPARTO NO · PLAN BARATO |
 | [[F547]] | O10 | Veredicto: NO |
 | [[F548]] | O7 | ANCLA CONFIRMADA · PLAN BARATO |
+| [[F549]] | O8 | (en [[Turnos 2026-12-17]]) 1. F549 cerrada VERDE Y NO DAÑA; F553 en manos del analista; F550 y F551/F552 en vuelo. |
+| [[F550]] | O4 | (en [[Turnos 2026-12-17]]) 1. F549 cerrada VERDE Y NO DAÑA; F553 en manos del analista; F550 y F551/F552 en vuelo. |
+| [[F551]] | O7 | (en [[Turnos 2026-12-17]]) 1. F549 cerrada VERDE Y NO DAÑA; F553 en manos del analista; F550 y F551/F552 en vuelo. |
+| [[F552]] | O7 | (en [[Turnos 2026-12-17]]) 1. F549 cerrada VERDE Y NO DAÑA; F553 en manos del analista; F550 y F551/F552 en vuelo. |
+| [[F553]] | O10 | (en [[Turnos 2026-12-17]]) 1. F549 cerrada VERDE Y NO DAÑA; F553 en manos del analista; F550 y F551/F552 en vuelo. |
 
 ## Objetivos
 
