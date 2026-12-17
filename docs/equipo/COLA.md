@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (43)
+## Vivas (44)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -71,6 +71,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F518]] | O9 | lanzada | 2026-12-16 | Escala: ¿cumple 475 por bando con el bucle de flechas del juego? |
 | [[F539]] | O5 | lanzada | 2026-12-16 | Jefes: ¿"4 escudos bastan contra el Ancient Remnant" sigue con los valores por defecto de hoy? |
 | [[F547]] | O10 | pendiente | 2026-12-16 | Tabla de aldea: prudencia por tamaños, no por corridas |
+| [[F548]] | O7 | pendiente | 2026-12-17 | 2.ª semilla de F546: ¿el ancla al centro se confirma y `slots:plan` encima de ella abarata sin tocar huecos? |
 
 ## Cerradas recientes (20 de 515; todas en las notas de objetivo)
 
@@ -111,6 +112,6 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 
 ## Bitácora
 
-[[Turnos 2026-12-07]] · [[Turnos 2026-12-08]] · [[Turnos 2026-12-09]] · [[Turnos 2026-12-10]] · [[Turnos 2026-12-11]] · [[Turnos 2026-12-15]] · [[Turnos 2026-12-16]] (las anteriores en `docs/equipo/turnos/`)
+[[Turnos 2026-12-08]] · [[Turnos 2026-12-09]] · [[Turnos 2026-12-10]] · [[Turnos 2026-12-11]] · [[Turnos 2026-12-15]] · [[Turnos 2026-12-16]] · [[Turnos 2026-12-17]] (las anteriores en `docs/equipo/turnos/`)
 
 <!-- fin del índice: lo que se escriba debajo de esta línea se migra a notas con tools/cola_grafo.py -->
