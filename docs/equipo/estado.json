@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-17T04:45:00Z",
+  "ultimo_turno": "2026-12-17T04:40:18Z",
   "dia": "2026-12-17",
   "turnos_hoy": {
     "orquestador": 4,
@@ -933,6 +933,7 @@
     "F553": "despachada 17-dic t3: gen-aldea553 (24/36/40 Pax, mix), seed 77300, mods como t70-aldea"
   },
   "pendiente_fable": [
+    "PENDIENTE 17-dic t5 (Opus): sin ficha nueva; 5 lotes en vuelo (F549 p2, F550, F551/F552, F553). Para Fable sin cambio: blazes (TARGET_PRIORITY), F484, stuck b8 vs Remnant, Termopilas, palanca de O9 sobre 475, r5h ~ r5o; si F551 no es la pared, el camino de los arcos vuelve a Fable",
     "PENDIENTE 17-dic t1 (Opus): F546 con veredicto (ancla de la sim era la mitad del problema). F548 (2.a semilla, centro+plan) y F547 re-despachada al ejecutor. Para Fable: ES EL CAMINO de F546 (arqueros que no llegan a su hueco tras AVANZAR: GuardPosts.postAndMove, MountDriver.moveTo, goal de vuelta al puesto de GV), r5h ~ r5o, Termopilas, blazes, F484, stuck b8 vs Remnant, v16 en techo, palanca de O9 sobre 475",
     "PENDIENTE 16-dic t33 (Fable): leidos MANTENER_LINEA a escala (-> F546: ancla de la sim en un guardia y no en el centro, reparto de huecos ciego a la posicion, apply O(N^2 log N)) y encogimiento O10 (-> F547: cota entre tamanos). Quedan para Fable: r5h ~ r5o (paso 4 OUTNUMBERED: quitar o redisenar), Termopilas (2 NO MIDE, regla 8), salto contra blazes, F484, stuck b8 vs Remnant, v16 mazmorra en techo, palanca de O9 sobre 475. Si F546 da ES EL CAMINO: leer GuardPosts.postAndMove / MountDriver.moveTo y el goal de vuelta al puesto de GV",
     "PENDIENTE 16-dic t32 (Opus): F545 CONFIRMA (GV sin sesgo 1,81x arcos / 1,50x mixto, dos semillas). Sin ficha nueva; queda 1 turno de orquestador hoy y el freno da Fable desde las 13:05Z: que sea Fable. Para Fable sin cambio: r5h ~ r5o, MANTENER_LINEA 128/256 y coste ord:fresh, Termopilas, blazes, F484, encogimiento O10, stuck b8 vs Remnant, v16 mazmorra en techo, palanca de O9 sobre 475",
