@@ -74,7 +74,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F539]] | O5 | (en [[Turnos 2026-12-17]]) REGLA LIMPIA |
+| [[F539]] | O5 | (en [[Turnos 2026-12-17]]) PIERDE LA CALMA DE LA 3 |
 | [[F540]] | O7 | EMPATA EN 36 |
 | [[F541]] | O7 | SE MANTIENE |
 | [[F542]] | O7 | SE MANTIENE ≥ 1,5× |
@@ -84,14 +84,14 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F546]] | O7 | Veredicto: **ERA EL ANCLA (orden 2 y todo 128) · ES EL CAMINO (orden 5 a 256, arcos) · REPARTO NO · PLAN BARATO |
 | [[F547]] | O10 | Veredicto: NO |
 | [[F548]] | O7 | ANCLA CONFIRMADA · PLAN BARATO |
-| [[F549]] | O8 | (en [[Turnos 2026-12-17]]) 1. F549 cerrada VERDE Y NO DAÑA; F553 en manos del analista; F550 y F551/F552 en vuelo. |
+| [[F549]] | O8 | (en [[Turnos 2026-12-17]]) PIERDE LA CALMA DE LA 3 |
 | [[F550]] | O4 | NO DAÑA |
 | [[F551]] | O7 | PARED EN PARTE |
 | [[F552]] | O7 | NO |
 | [[F553]] | O10 | NO |
 | [[F554]] | O7 | NO CAMBIA |
 | [[F555]] | O4 | NO DAÑA (confirmado) |
-| [[F556]] | O7 | (en [[Turnos 2026-12-17]]) CONFIRMA SALVO ORDEN 4 |
+| [[F556]] | O7 | (en [[Turnos 2026-12-17]]) PIERDE LA CALMA DE LA 3 |
 | [[F557]] | O7 | CONFIRMA SALVO ORDEN 4 |
 | [[F558]] | O7 | REGLA LIMPIA |
 
