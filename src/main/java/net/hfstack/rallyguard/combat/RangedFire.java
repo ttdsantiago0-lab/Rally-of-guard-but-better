@@ -63,9 +63,20 @@ public final class RangedFire {
         BUDGET.clear();
     }
 
+    /** F561 (sim only, tag {@code volley:perOwner}): count the volley budget per OWNER (one side of the sim) instead of
+     *  per owner + squad; sim guards have no squad, so the squad key is the guard's own UUID. false = today's code. */
+    public static boolean simVolleyPerOwner = false;
+
+    /** F561: called by SimExtras per run (and false at the end); clears the budget so no count leaks between keys. */
+    public static void setSimVolleyPerOwner(boolean on) {
+        simVolleyPerOwner = on;
+        BUDGET.clear();
+    }
+
     static boolean tryVolley(ServerLevel level, UUID owner, String squadKey) {
         long second = simVolleyGameTime ? level.getGameTime() / 20L : System.currentTimeMillis() / 1000L;
-        long[] b = BUDGET.computeIfAbsent(owner + "/" + squadKey, k -> new long[]{second, 0});
+        String key = simVolleyPerOwner && owner != null ? owner.toString() : owner + "/" + squadKey; // F561
+        long[] b = BUDGET.computeIfAbsent(key, k -> new long[]{second, 0});
         if (b[0] != second) {
             b[0] = second;
             b[1] = 0;

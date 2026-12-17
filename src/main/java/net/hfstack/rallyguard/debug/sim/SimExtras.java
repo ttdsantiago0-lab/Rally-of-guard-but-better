@@ -157,6 +157,7 @@ public final class SimExtras {
         net.hfstack.rallyguard.combat.FireWindows.simStagger = s.tags().contains("fire:stagger"); // F199
         net.hfstack.rallyguard.combat.RangedFire.setSimVolleyGameTime(s.tags().contains("volley:gameTime")); // F480
         net.hfstack.rallyguard.combat.RangedFire.setSimVolleyCap(Math.max(-1, intTag(s, "volley:cap", -1))); // F559: -1 without the tag
+        net.hfstack.rallyguard.combat.RangedFire.setSimVolleyPerOwner(s.tags().contains("volley:perOwner")); // F561
         net.hfstack.rallyguard.combat.FireWindows.simQuickRetarget = s.tags().contains("fire:quickRetarget") ? Boolean.TRUE : s.tags().contains("off:quickRetarget") ? Boolean.FALSE : null; // F379/F382: null = config key
         net.hfstack.rallyguard.combat.MeleePairs.begin(s.tags().contains("melee:pair")); // F380
         net.hfstack.rallyguard.debug.sim.SimSampler.start(s); // F201: tag sample:<ms>, measure only
@@ -2472,6 +2473,7 @@ public final class SimExtras {
         net.hfstack.rallyguard.combat.FieldManual.simStaleRelease = false; // F503: the tag must not switch the rule on in play
         net.hfstack.rallyguard.combat.RangedFire.setSimVolleyGameTime(false); // F480: never outlives its run
         net.hfstack.rallyguard.combat.RangedFire.setSimVolleyCap(-1); // F559: never outlives its run
+        net.hfstack.rallyguard.combat.RangedFire.setSimVolleyPerOwner(false); // F561: never outlives its run
         if (griefServer != null) { // F33: mobGriefing back as it was
             gamerule(griefServer, "mobGriefing true");
             griefServer = null;

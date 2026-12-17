@@ -10788,6 +10788,24 @@
    ],
    "seeds": 30,
    "minutes": 3
+  },
+  "t561-tope": {
+   "scenarios": [
+    "t561-e4a4-g10",
+    "t561-e4a4-o4",
+    "t561-e4a4-o2",
+    "t561-e4a4-o1",
+    "t561-s4a4-g10",
+    "t561-s4a4-o4",
+    "t561-s4a4-o2",
+    "t561-s4a4-o1",
+    "t561-juego-g10",
+    "t561-juego-o4",
+    "t561-juego-o2",
+    "t561-juego-o1"
+   ],
+   "seeds": 30,
+   "minutes": 3
   }
  },
  "checks": [
@@ -171844,6 +171862,476 @@
     "volley:cap:1"
    ],
    "note": "F559: copia de t428-juego, tags = ['volley:gameTime', 'volley:cap:1']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 16,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t561-e4a4-g10",
+   "terrain": "village",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:pillager",
+    "comp:linea",
+    "food:pack",
+    "off:morale",
+    "lab:C",
+    "family:fuego",
+    "redHand:scguns:pax",
+    "nostuck",
+    "probe:deaths",
+    "off:cover",
+    "melee:sync",
+    "volley:gameTime"
+   ],
+   "note": "F561: copia de t404-e4a4, tags = ['volley:gameTime']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 32,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t561-e4a4-o4",
+   "terrain": "village",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:pillager",
+    "comp:linea",
+    "food:pack",
+    "off:morale",
+    "lab:C",
+    "family:fuego",
+    "redHand:scguns:pax",
+    "nostuck",
+    "probe:deaths",
+    "off:cover",
+    "melee:sync",
+    "volley:gameTime",
+    "volley:perOwner",
+    "volley:cap:4"
+   ],
+   "note": "F561: copia de t404-e4a4, tags = ['volley:gameTime', 'volley:perOwner', 'volley:cap:4']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 32,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t561-e4a4-o2",
+   "terrain": "village",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:pillager",
+    "comp:linea",
+    "food:pack",
+    "off:morale",
+    "lab:C",
+    "family:fuego",
+    "redHand:scguns:pax",
+    "nostuck",
+    "probe:deaths",
+    "off:cover",
+    "melee:sync",
+    "volley:gameTime",
+    "volley:perOwner",
+    "volley:cap:2"
+   ],
+   "note": "F561: copia de t404-e4a4, tags = ['volley:gameTime', 'volley:perOwner', 'volley:cap:2']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 32,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t561-e4a4-o1",
+   "terrain": "village",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:pillager",
+    "comp:linea",
+    "food:pack",
+    "off:morale",
+    "lab:C",
+    "family:fuego",
+    "redHand:scguns:pax",
+    "nostuck",
+    "probe:deaths",
+    "off:cover",
+    "melee:sync",
+    "volley:gameTime",
+    "volley:perOwner",
+    "volley:cap:1"
+   ],
+   "note": "F561: copia de t404-e4a4, tags = ['volley:gameTime', 'volley:perOwner', 'volley:cap:1']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 32,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t561-s4a4-g10",
+   "terrain": "village",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:pillager",
+    "comp:linea",
+    "food:pack",
+    "off:morale",
+    "lab:C",
+    "family:fuego",
+    "redHand:scguns:pax",
+    "nostuck",
+    "probe:deaths",
+    "off:cover",
+    "melee:sync",
+    "volley:gameTime"
+   ],
+   "note": "F561: copia de t404-s4a4, tags = ['volley:gameTime']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:scutum=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 32,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t561-s4a4-o4",
+   "terrain": "village",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:pillager",
+    "comp:linea",
+    "food:pack",
+    "off:morale",
+    "lab:C",
+    "family:fuego",
+    "redHand:scguns:pax",
+    "nostuck",
+    "probe:deaths",
+    "off:cover",
+    "melee:sync",
+    "volley:gameTime",
+    "volley:perOwner",
+    "volley:cap:4"
+   ],
+   "note": "F561: copia de t404-s4a4, tags = ['volley:gameTime', 'volley:perOwner', 'volley:cap:4']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:scutum=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 32,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t561-s4a4-o2",
+   "terrain": "village",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:pillager",
+    "comp:linea",
+    "food:pack",
+    "off:morale",
+    "lab:C",
+    "family:fuego",
+    "redHand:scguns:pax",
+    "nostuck",
+    "probe:deaths",
+    "off:cover",
+    "melee:sync",
+    "volley:gameTime",
+    "volley:perOwner",
+    "volley:cap:2"
+   ],
+   "note": "F561: copia de t404-s4a4, tags = ['volley:gameTime', 'volley:perOwner', 'volley:cap:2']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:scutum=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 32,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t561-s4a4-o1",
+   "terrain": "village",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:pillager",
+    "comp:linea",
+    "food:pack",
+    "off:morale",
+    "lab:C",
+    "family:fuego",
+    "redHand:scguns:pax",
+    "nostuck",
+    "probe:deaths",
+    "off:cover",
+    "melee:sync",
+    "volley:gameTime",
+    "volley:perOwner",
+    "volley:cap:1"
+   ],
+   "note": "F561: copia de t404-s4a4, tags = ['volley:gameTime', 'volley:perOwner', 'volley:cap:1']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:scutum=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 32,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t561-juego-g10",
+   "terrain": "village",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:pillager",
+    "comp:linea",
+    "food:pack",
+    "off:morale",
+    "lab:C",
+    "family:fuego",
+    "redHand:scguns:pax",
+    "nostuck",
+    "probe:deaths",
+    "off:cover",
+    "volley:gameTime"
+   ],
+   "note": "F561: copia de t428-juego, tags = ['volley:gameTime']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 16,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t561-juego-o4",
+   "terrain": "village",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:pillager",
+    "comp:linea",
+    "food:pack",
+    "off:morale",
+    "lab:C",
+    "family:fuego",
+    "redHand:scguns:pax",
+    "nostuck",
+    "probe:deaths",
+    "off:cover",
+    "volley:gameTime",
+    "volley:perOwner",
+    "volley:cap:4"
+   ],
+   "note": "F561: copia de t428-juego, tags = ['volley:gameTime', 'volley:perOwner', 'volley:cap:4']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 16,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t561-juego-o2",
+   "terrain": "village",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:pillager",
+    "comp:linea",
+    "food:pack",
+    "off:morale",
+    "lab:C",
+    "family:fuego",
+    "redHand:scguns:pax",
+    "nostuck",
+    "probe:deaths",
+    "off:cover",
+    "volley:gameTime",
+    "volley:perOwner",
+    "volley:cap:2"
+   ],
+   "note": "F561: copia de t428-juego, tags = ['volley:gameTime', 'volley:perOwner', 'volley:cap:2']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 16,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t561-juego-o1",
+   "terrain": "village",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:pillager",
+    "comp:linea",
+    "food:pack",
+    "off:morale",
+    "lab:C",
+    "family:fuego",
+    "redHand:scguns:pax",
+    "nostuck",
+    "probe:deaths",
+    "off:cover",
+    "volley:gameTime",
+    "volley:perOwner",
+    "volley:cap:1"
+   ],
+   "note": "F561: copia de t428-juego, tags = ['volley:gameTime', 'volley:perOwner', 'volley:cap:1']",
    "blue": {
     "kind": "guard",
     "count": 8,
