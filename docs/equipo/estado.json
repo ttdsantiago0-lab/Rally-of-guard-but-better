@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-17T20:00:00Z",
+  "ultimo_turno": "2026-12-17T21:00:00Z",
   "dia": "2026-12-17",
   "turnos_hoy": {
     "orquestador": 16,
@@ -498,7 +498,8 @@
     "F557 (17-dic t11, Opus, un solo ejecutor): 2.o lote de F556, t556-fitcalm seed 78500, sin Java ni regresion",
     "F558 (17-dic t13, Fable, un solo ejecutor): ord:anchorFitNoAdvance, t558-noadv seed 78700 + regresion 78800; F559 escrita sin despachar",
     "F559+F560 (un solo turno de ejecutor, 17-dic t14)",
-    "2026-12-17 turno 16: ejecutor F561 (F559 rehecha con volley:perOwner, seed 79300 + regresion 79400), run 50144692834"
+    "2026-12-17 turno 16: ejecutor F561 (F559 rehecha con volley:perOwner, seed 79300 + regresion 79400), run 50144692834",
+    "2026-12-17 turno 17 (Opus): sin despacho; F561 cerrada NO PAGA"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -947,9 +948,10 @@
     "F558": "CERRADA (analista 17-dic): REGLA LIMPIA; 2.o lote en F560",
     "F559": "CERRADA: fallo el lote (tope por guardia); rehecha en F561",
     "F560": "despachada 17-dic t14: t558-noadv seed 79100, sin codigo",
-    "F561": "despachada turno 16 (run equipo 50144692834)"
+    "F561": "CERRADA: NO PAGA (tope por dueno muerde, sin efecto); la aldea sigue sin tope de voleas en tiempo de juego"
   },
   "pendiente_fable": [
+    "PENDIENTE 17-dic t17 (Opus): F561 NO PAGA cierra la pregunta del tope de voleas (la aldea no necesita volley:gameTime; fuego a ciegas = flecha perdida, idea barata de ahorro de flechas sin efecto en metricas). Ningun lote en vuelo. Para Fable: F560 orden 3 en calma, F551 RETIRARSE de arcos, Remnant b8, Termopilas, r5h ~ r5o, v16, O9 sobre 475, escolta; O10 espera a David en #5 (opciones a/b/c)",
     "PENDIENTE 17-dic t15 (Opus): F560 PIERDE LA CALMA DE LA 3 (union n=60 con F558: ord3Done10R noadv-calm -0,17 pp, -3,2 EE, mismo signo en las dos semillas; ~0,4 guardias de 256; ord5 pelea +8,07 pp, +5,2 EE) -> leer por que quitar el ajuste al avanzar toca la orden 3 en calma. F559 (t559-tope, run 50128051511) en vuelo; al cerrar, el orquestador decide si la aldea corre con volley:gameTime. SIGUE: F551 RETIRARSE de arcos, Remnant b8, Termopilas, r5h ~ r5o, v16, O9 sobre 475, escolta",
     "17-dic t13 (Fable): HECHO orden 4 de F557 (-> F558: el ajuste sobra en AVANZAR, ord:anchorFitNoAdvance; despachada), F551 RETIRARSE de arcos (con ancla ajustada 83 -> 99,9 % en calma, dato de F556+F557; mecanismo sin leer) y F484 (el tope de voleas es de reloj de pared y no actua en el juego -> F559 volley:cap:N, ESCRITA SIN DESPACHAR: el siguiente orquestador la despacha cuando el commit de F558 este en la rama). SIGUE PENDIENTE: Remnant b8, Termopilas, r5h ~ r5o, v16 en techo, palanca de O9 sobre 475, escolta (regla_escolta)",
     "PENDIENTE 17-dic t12 (Opus): F557 CONFIRMA SALVO ORDEN 4 (union n=60 con F556: calma Dist50 -84/-88 %, pelea sin perdida; ord4 de pelea-128 Done10 -1,0 pp (-2,7 EE), Dist50 +1,1 bloques (+7,0 EE)) -> regla 8: leer SimExtras.chainSample/ajuste del ancla; pregunta: saltar por radio (32) o por si FitShift acerca el frente al rojo. Tambien F551 (RETIRARSE de arcos 'slow', refugeIn20 0,75->0,39 a 160), F484, Remnant b8, Termopilas, r5h ~ r5o, v16, O9 sobre 475, escolta (regla_escolta). Sin lotes en vuelo.",
