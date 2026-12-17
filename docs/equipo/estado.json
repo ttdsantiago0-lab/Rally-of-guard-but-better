@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-17T05:00:00Z",
+  "ultimo_turno": "2026-12-17T05:18:00Z",
   "dia": "2026-12-17",
   "turnos_hoy": {
     "orquestador": 6,
@@ -491,7 +491,8 @@
     "F547+F548 (17-dic t1, Opus, un solo ejecutor): F547 re-despachada (el ejecutor del 16-dic solo hizo F546); F548 2.a semilla de F546 (centro, centro-plan) seed 76100",
     "F549+F550 (17-dic t2, Opus, un solo ejecutor): F549 regresion slots:plan + paquete (seed 76300) y 3.a semilla pelea-128 (76500); F550 techo caballeria 112/144 con y sin paquete (76700)",
     "F551+F552+F553 (17-dic t3, Fable, un solo ejecutor Opus): F551 arena:160 (solo generador), F552 ord:anchorFit (Java solo sim) en el mismo lote seed 76900 + regresion 77100; F553 gen-aldea553 seed 77300",
-    "F554 (17-dic t6, Opus, un solo ejecutor): blazes como prioridad (prio:shield + redWaveKind), seed 77500 + regresion 77700"
+    "F554 (17-dic t6, Opus, un solo ejecutor): blazes como prioridad (prio:shield + redWaveKind), seed 77500 + regresion 77700",
+    "analista F551+F552+F554 (17-dic t7, Opus; re: 4 avisos cancelados por la concurrencia 04:56-04:59Z, run 49982473500)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -929,13 +930,14 @@
     "F547": "CERRADA (ejecutor 17-dic): NO; exceso tamano-fuera 0,180 sin cambio; intentos O10 1->2",
     "F548": "CERRADA (analista 17-dic): ANCLA CONFIRMADA / PLAN BARATO",
     "F549": "CERRADA (analista 17-dic): VERDE Y NO DAÑA (slots:plan candidata, anotada en #5)",
-    "F550": "despachada 17-dic t2: gen-cabtecho550 seed 76700, mods=bestiario",
-    "F551": "despachada 17-dic t3: gen-pared551, presets t551-pared-a96 y t551-pared-a160, seed 76900",
-    "F552": "despachada 17-dic t3: brazo fit en t551-pared-a160 (ord:anchorFit), seed 76900; regresion seed 77100",
+    "F550": "CERRADA (analista 17-dic): NO DAÑA",
+    "F551": "lote terminado (runs 49976494971/49976498110); analista re-despachado 17-dic t7 (run 49982473500)",
+    "F552": "lote terminado (fit en a160 + regresion 49976501004); analista re-despachado 17-dic t7",
     "F553": "CERRADA (analista 17-dic): NO; O10 intentos 3 -> estancado (tabla de aldea), a #5",
-    "F554": "despachada 17-dic t6: gen-blazeprio554 (zombis + blazes a los 8 s, prio:shield), seed 77500; regresion seed 77700"
+    "F554": "lotes terminados (runs 49979298689/49979301917); analista re-despachado 17-dic t7"
   },
   "pendiente_fable": [
+    "PENDIENTE 17-dic t7 (Opus): sin ficha nueva; los 4 lotes del dia terminaron y esperan veredicto (F550, F551/F552, F554). Para Fable sin cambio: F484, Remnant b8, Termopilas, r5h ~ r5o, v16 en techo, palanca de O9 sobre 475, escolta (regla_escolta)",
     "PENDIENTE 17-dic t5 (Opus): sin ficha nueva; 5 lotes en vuelo (F549 p2, F550, F551/F552, F553). Para Fable sin cambio: blazes (TARGET_PRIORITY), F484, stuck b8 vs Remnant, Termopilas, palanca de O9 sobre 475, r5h ~ r5o; si F551 no es la pared, el camino de los arcos vuelve a Fable",
     "PENDIENTE 17-dic t1 (Opus): F546 con veredicto (ancla de la sim era la mitad del problema). F548 (2.a semilla, centro+plan) y F547 re-despachada al ejecutor. Para Fable: ES EL CAMINO de F546 (arqueros que no llegan a su hueco tras AVANZAR: GuardPosts.postAndMove, MountDriver.moveTo, goal de vuelta al puesto de GV), r5h ~ r5o, Termopilas, blazes, F484, stuck b8 vs Remnant, v16 en techo, palanca de O9 sobre 475",
     "PENDIENTE 16-dic t33 (Fable): leidos MANTENER_LINEA a escala (-> F546: ancla de la sim en un guardia y no en el centro, reparto de huecos ciego a la posicion, apply O(N^2 log N)) y encogimiento O10 (-> F547: cota entre tamanos). Quedan para Fable: r5h ~ r5o (paso 4 OUTNUMBERED: quitar o redisenar), Termopilas (2 NO MIDE, regla 8), salto contra blazes, F484, stuck b8 vs Remnant, v16 mazmorra en techo, palanca de O9 sobre 475. Si F546 da ES EL CAMINO: leer GuardPosts.postAndMove / MountDriver.moveTo y el goal de vuelta al puesto de GV",
