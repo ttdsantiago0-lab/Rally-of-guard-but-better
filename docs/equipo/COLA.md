@@ -24,7 +24,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 
-## Vivas (40)
+## Vivas (39)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -67,13 +67,11 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F483]] |  | descartada | 2026-12-11 | Escolta roja: 2.º lote `main` contra rama (unión n = 64 por brazo) |
-| [[F557]] | O7 | lanzada | 2026-12-17 | `fitAnchor` solo sin rojo cerca: 2.º lote con otra semilla |
 
-## Cerradas recientes (20 de 528; todas en las notas de objetivo)
+## Cerradas recientes (20 de 529; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F537]] | O10 | (en [[Turnos 2026-12-16]]) 1. F537 MEJORA NO BASTA (O10 → Fable); F536 NO DAÑA con dos semillas. |
 | [[F538]] | O2 | (en [[Turnos 2026-12-16]]) Veredictos nuevos: [[F529]] CONFIRMA (O9 = 475 con dos semillas), [[F534]] y [[F538]] cab NO DAÑAN, [[F540]] EMPATA EN 36 |
 | [[F539]] | O5 | (en [[Turnos 2026-12-17]]) [[F539]], [[F541]], [[F502]], [[F527]] y los runs. #5 sin comentario de David. Veredicto nuevo: [[F555]] **NO DAÑA |
 | [[F540]] | O7 | EMPATA EN 36 |
@@ -93,6 +91,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F554]] | O7 | NO CAMBIA |
 | [[F555]] | O4 | NO DAÑA (confirmado) |
 | [[F556]] | O7 | (en [[Turnos 2026-12-17]]) ENCAJA EN CALMA |
+| [[F557]] | O7 | CONFIRMA SALVO ORDEN 4 |
 
 ## Objetivos
 
