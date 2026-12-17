@@ -2287,3 +2287,5 @@ semilla. No está en el juego (decide David).
 - 4 escudos + 4 arcos montados contra 112 y 144 Pax, con y sin el paquete de #5 (seed 76700, n = 30 pareadas).
 - **El paquete no daña la caballería**: a 112 igual (4,23 contra 4,17 vivos, 100 %); a 144 −0,47 vivos (−1,56 EE,
   todo en los arqueros), bajo el umbral. Los defectos de hoy siguen aguantando 112 Pax (100 % / 4,17 de 8).
+- **Confirmado con 2.ª semilla (F555, seed 77900, `tools/torneo-data/F555/`)**: a 144 Pax `paq − def` = −0,13 vivos
+  (−0,39 EE); unión n = 60 −0,30 ± 0,22 (−1,34 EE). La tendencia en los arqueros era ruido: el paquete no toca el techo.

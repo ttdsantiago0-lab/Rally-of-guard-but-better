@@ -91,7 +91,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F552]] | O7 | NO |
 | [[F553]] | O10 | NO |
 | [[F554]] | O7 | NO CAMBIA |
-| [[F555]] | O4 | (en [[Turnos 2026-12-17]]) [[F552]] NO, [[F554]] NO CAMBIA (cerrada). En vuelo: [[F555]] (build 49984232087). |
+| [[F555]] | O4 | NO DAÑA (confirmado) |
 
 ## Objetivos
 
