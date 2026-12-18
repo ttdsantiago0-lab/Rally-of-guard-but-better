@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-18T19:45:00Z",
+  "ultimo_turno": "2026-12-18T20:00:00Z",
   "dia": "2026-12-18",
   "turnos_hoy": {
     "orquestador": 14,
@@ -981,6 +981,7 @@
     "F574": "lote terminado; analista re-despachado 18-dic t13 (run 50370740968) tras cancelacion por concurrencia"
   },
   "pendiente_fable": [
+    "18-dic t15 (Opus): base D-0036 lista (F570 + F577, n=60, E -0,688 +- 0,013, 0/60; netherita azul empeora E en las dos semillas). Analista de F567/F571/F572/F574 en marcha (run 50372918601). SIGUE PENDIENTE: plan de moral desde el motor con esa base, F565 rehecha, HUIR frente a flee (F568), caido F288, jefes b8 F539. Domingo 20-dic: revision semanal.",
     "18-dic t14 (Opus): analista re-despachado (3.a vez) para F567, F570, F571, F572, F574; F577 lo lee el analista automatico en marcha. F578 = O9 a 475 sin etiqueta (seed 82000). SIGUE PENDIENTE: D-0036 con F570 + F577, F565 rehecha, HUIR frente a flee (F568), caido F288, jefes b8 F539, O9 sobre 475. Domingo 20-dic: revision semanal.",
     "18-dic t13 (Opus): analista re-despachado para F567, F570, F571, F572, F574 (el de t12 se cancelo por concurrencia). F577 = 2.a semilla de la base D-0036 (seed 81500): usar F570 + F577 (n=60) para el plan de moral. SIGUE PENDIENTE: F565 rehecha, HUIR frente a flee (F568), caido F288, jefes b8 F539, O9 sobre 475. Domingo 20-dic: revision semanal.",
     "18-dic t12 (Opus): F573 LIMPIO y F575 HECHA (sin intento). Analista despachado para F567, F570, F571, F572, F574 (sus avisos se cancelaron por concurrencia). F576 (cronica en el chat al cerrar la pelea de una escuadra, producto) al ejecutor. SIGUE PENDIENTE para Fable: D-0036 con plan (usar F570 cuando tenga veredicto), F565 rehecha, HUIR frente a flee (F568), caido F288, jefes b8 F539, O9 sobre 475. Domingo 20-dic: revision semanal.",
