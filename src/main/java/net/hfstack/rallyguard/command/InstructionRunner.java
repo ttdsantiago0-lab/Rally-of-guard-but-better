@@ -437,7 +437,13 @@ public final class InstructionRunner {
             }
             case RETREAT_FAST -> a = new Action(UnitOrders.Kind.RETREAT_HQ, null, 0, null);
             case RETREAT_TO_POINT -> { // F5: run to the refuge without fighting (engage=false)
-                Vec3 to = retreatPoint != null ? retreatPoint : centre.add(flat(centre.subtract(
+                Vec3 to = retreatPoint;
+                if (to == null && gr.instruction == InstructionInterpreter.Instruction.HUIR) {
+                    // F566: the game's FLEE goes to the squad's HQ banner when it has one (the sim's refuge wins above)
+                    net.minecraft.core.BlockPos hq = UnitOrders.hqOf(level, ref);
+                    if (hq != null) to = Vec3.atBottomCenterOf(hq);
+                }
+                if (to == null) to = centre.add(flat(centre.subtract(
                         enemy == null ? gr.anchor.add(fwd.scale(20)) : enemy.centre)).scale(24));
                 // FALLBACK, not MOVE: it becomes a squad RETREAT directive, which the decision ladder obeys first.
                 // With MOVE (round 52) the ladder's SEEK_TARGET pulled the guards back to the enemy and only 10-40 %

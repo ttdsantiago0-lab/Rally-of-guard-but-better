@@ -1524,12 +1524,17 @@ public final class SimExtras {
         return dx * dx + dz * dz > 4.0D;
     }
 
+    /** F566: RETIRARSE and HUIR both lead to the refuge (same destination and same "drop the melee target" rule). */
+    private static boolean toRefuge(String instr) {
+        return "RETIRARSE".equals(instr) || "HUIR".equals(instr);
+    }
+
     /** F235: the first general instruction of the run - where each living guard stood and whether it shoots. */
     private static void ordMark(List<? extends LivingEntity> guards) {
         if (!ordOn || ordTick0 >= 0) return;
         ordTick0 = ordCurTick;
-        ordNeedsFree = "RETIRARSE".equals(instruction) || "MANTENER_LINEA".equals(instruction);
-        ordRefuge = "RETIRARSE".equals(instruction) ? InstructionRunner.retreatPoint : null;
+        ordNeedsFree = toRefuge(instruction) || "MANTENER_LINEA".equals(instruction);
+        ordRefuge = toRefuge(instruction) ? InstructionRunner.retreatPoint : null;
         ordHold = "MANTENER_LINEA".equals(instruction); // F310
         for (LivingEntity g : guards) {
             if (!g.isAlive() || !(g instanceof Guard guard)) continue;
@@ -1818,8 +1823,8 @@ public final class SimExtras {
         chTick0 = chFightTick;
         chStart = chLevel.getGameTime();
         chHold = "MANTENER_LINEA".equals(instruction);
-        chNeedsFree = "RETIRARSE".equals(instruction) || chHold;
-        chRefuge = "RETIRARSE".equals(instruction) ? InstructionRunner.retreatPoint : null;
+        chNeedsFree = toRefuge(instruction) || chHold;
+        chRefuge = toRefuge(instruction) ? InstructionRunner.retreatPoint : null;
         for (Guard g : alive) {
             CH_GUARDS.add(g);
             CH_P0.put(g.getUUID(), g.position());

@@ -44,8 +44,12 @@ public final class InstructionInterpreter {
     private static final Logger LOGGER = LogUtils.getLogger();
     private static final String FILE = "rallyguard-instructions.json";
 
-    /** General instructions (lang: gui.rallyguard.instr.*). */
-    public enum Instruction { HOSTIGAR, MANTENER_LINEA, AVANZAR, RETIRARSE, FLANQUEAR }
+    /**
+     * General instructions (lang: gui.rallyguard.instr.*). HUIR (F566, David #5 2026-12-18): flee straight to the
+     * refuge without fighting - the behaviour the sim tag {@code retreat:flee} gives RETIRARSE (F562). Not in the
+     * table/file: {@link #resolve} builds it; with {@code [orders] fleeOrder} off it resolves as RETIRARSE.
+     */
+    public enum Instruction { HOSTIGAR, MANTENER_LINEA, AVANZAR, RETIRARSE, FLANQUEAR, HUIR }
 
     /**
      * What the unit does with the band and the cycle:
@@ -100,13 +104,25 @@ public final class InstructionInterpreter {
 
     public static Behavior resolve(Instruction instruction, GroupProfile.Family family) {
         if (simOldRetreat && instruction == Instruction.RETIRARSE) return oldRetreat().get(family);
-        if (simFlee && instruction == Instruction.RETIRARSE) {
-            boolean riders = family == GroupProfile.Family.CAVALRY || family == GroupProfile.Family.RANGED_CAVALRY;
-            return new Behavior(Mode.RETREAT_TO_POINT, Doctrine.STANDARD, FireMode.NORMAL,
-                    simFleeCompact ? FormationShape.TESTUDO : FormationShape.COLUMN, // F54: retreat:compact
-                    FormationLayout.Density.NORMAL, 0, 0, 0, 0, 0, riders ? 1.3 : 1.2, false);
+        if (instruction == Instruction.HUIR) {
+            // F566: the game's FLEE order; with the key off it is a WITHDRAW
+            return fleeOn() ? flee(family) : resolve(Instruction.RETIRARSE, family);
         }
+        if (simFlee && instruction == Instruction.RETIRARSE) return flee(family);
         return table().get(instruction).get(family);
+    }
+
+    /** F566: {@code [orders] fleeOrder} (the FLEE order exists; off = it is carried out as RETIRARSE). */
+    public static boolean fleeOn() {
+        return net.hfstack.rallyguard.config.RallyConfig.on(net.hfstack.rallyguard.config.RallyConfig.FLEE_ORDER);
+    }
+
+    /** Run to the retreat point, only answering whoever hits (sim tag retreat:flee on RETIRARSE, and HUIR since F566). */
+    private static Behavior flee(GroupProfile.Family family) {
+        boolean riders = family == GroupProfile.Family.CAVALRY || family == GroupProfile.Family.RANGED_CAVALRY;
+        return new Behavior(Mode.RETREAT_TO_POINT, Doctrine.STANDARD, FireMode.NORMAL,
+                simFleeCompact ? FormationShape.TESTUDO : FormationShape.COLUMN, // F54: retreat:compact
+                FormationLayout.Density.NORMAL, 0, 0, 0, 0, 0, riders ? 1.3 : 1.2, false);
     }
 
     /** Simulation only (tag {@code retreat:old}): the withdrawal before 2026-11-11, to measure against. */
@@ -260,7 +276,7 @@ public final class InstructionInterpreter {
             JsonObject root = JsonParser.parseString(Files.readString(file, StandardCharsets.UTF_8)).getAsJsonObject();
             boolean migrate = !root.has("_retreatV2"); // 2026-11-11: files from before the fighting withdrawal
             for (Instruction i : Instruction.values()) {
-                if (!root.has(i.name())) continue;
+                if (!root.has(i.name()) || !t.containsKey(i)) continue; // HUIR (F566) is built, not read from the file
                 if (migrate && i == Instruction.RETIRARSE) continue;
                 JsonObject row = root.getAsJsonObject(i.name());
                 for (GroupProfile.Family f : GroupProfile.Family.values()) {

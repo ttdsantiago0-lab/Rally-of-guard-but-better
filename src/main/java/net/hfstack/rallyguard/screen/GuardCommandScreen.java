@@ -1106,8 +1106,11 @@ public class GuardCommandScreen extends Screen {
             }
             return;
         }
-        int[] xs = barSlots(x, orderIds.length + 1);
-        int w = barSlotWidth(orderIds.length + 1);
+        // F566: FLEE (HUIR) - straight to the refuge without fighting; no button with [orders] fleeOrder off
+        boolean flee = net.hfstack.rallyguard.command.InstructionInterpreter.fleeOn();
+        int slots = orderIds.length + (flee ? 2 : 1);
+        int[] xs = barSlots(x, slots);
+        int w = barSlotWidth(slots);
         for (int i = 0; i < orderIds.length; i++) {
             String orderId = orderIds[i];
             String key = orderId.toLowerCase(Locale.ROOT);
@@ -1122,6 +1125,11 @@ public class GuardCommandScreen extends Screen {
                 sendRetreatOrder();
             }
         }, xs[orderIds.length], barY, w);
+        if (flee) {
+            addButton(Component.translatable("gui.rallyguard.order.flee"), "order_flee", true, b -> {
+                if (!selected.isEmpty()) sendIssueOrder("INSTR_HUIR");
+            }, xs[orderIds.length + 1], barY, w);
+        }
     }
 
     private void sendIssueOrder(String orderId) {

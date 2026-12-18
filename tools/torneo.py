@@ -2012,6 +2012,11 @@ def _copies(d, rows, prefix, ficha, preset_of, seeds):
         if 'dropTags' in ch:  # F458: prefijos de etiqueta que se quitan de la base antes de añadir las nuevas
             sc['tags'] = [t for t in sc['tags'] if not t.startswith(tuple(ch['dropTags']))]
         sc['tags'] += list(ch.get('tags', ()))
+        if 'order3' in ch:  # F566: la orden 3 de la cadena (ordChain:A@t,B@t,C@t,...) pasa a ser otra instrucción, en su sitio
+            i = next(k for k, t in enumerate(sc['tags']) if t.startswith('ordChain:'))
+            parts = sc['tags'][i][len('ordChain:'):].split(',')
+            parts[2] = ch['order3'] + parts[2][parts[2].index('@'):]
+            sc['tags'][i] = 'ordChain:' + ','.join(parts)
         if 'role' in ch:
             sc['blue']['role'] = ch['role']
         if 'red' in ch:
@@ -9877,6 +9882,34 @@ def gen_huida562(seeds=30):
     assert len(presets['t562-huida']['scenarios']) == 3
     save(d); print(','.join(presets))
 
+def gen_huir566(seeds=30):
+    """F566 (O7): la orden HUIR del juego contra la huida por etiqueta de F562. Copia exacta de t558-pelea-128-noadv
+    (como t562-huida) con tres brazos: rf (RETIRARSE, control), flee (+ retreat:flee) y huir (la orden 3 de la cadena
+    es HUIR, sin etiqueta). Ids t566-pelea-128-<rf|flee|huir>, preset t566-huir, n = 30, minutes 2, sin mods, seed
+    80500 pareada. Java del juego (instrucción HUIR, clave [orders] fleeOrder)."""
+    d = load()
+    base = 't558-pelea-128-noadv'
+    filas = (('t566-pelea-128-rf', base, {}),
+             ('t566-pelea-128-flee', base, {'tags': ['retreat:flee']}),
+             ('t566-pelea-128-huir', base, {'order3': 'HUIR'}))
+    presets = _copies(d, filas, 't566-', 'F566', lambda sid: 't566-huir', seeds)
+    for p in presets.values():
+        p['minutes'] = 2
+    by = {sc['id']: sc for sc in d['scenarios']}
+    assert not any(t in by[base]['tags'] for t in ('retreat:flee', 'retreat:deaf', 'off:retreatDeaf')), base
+    chain = lambda sc: next(t for t in sc['tags'] if t.startswith('ordChain:'))
+    assert chain(by[base]).split(',')[2].startswith('RETIRARSE@'), base
+    assert chain(by['t566-pelea-128-huir']) == chain(by[base]).replace('RETIRARSE@', 'HUIR@'), 'huir'
+    for sid, b, ch in filas:  # control del generador: fila = base + etiquetas (y la orden 3), nada más cambia
+        a, c = dict(by[sid]), dict(by[b])
+        ta, tc = a.pop('tags'), c.pop('tags')
+        a.pop('id'); c.pop('id'); a.pop('note', None); c.pop('note', None)
+        if 'order3' in ch:
+            tc = [chain(by[sid]) if t.startswith('ordChain:') else t for t in tc]
+        assert a == c and ta == tc + list(ch.get('tags', ())), sid
+    assert len(presets['t566-huir']['scenarios']) == 3
+    save(d); print(','.join(presets))
+
 def gen_vida564(seeds=8):
     """F564 (O2, O9, O7): prueba de vida del paquete por defecto, SIN ninguna etiqueta del paquete (lo que da la
     configuración del juego). Copias: t564-cadena-256 = t558-calma-256-noadv sin las etiquetas ord:* (cadena en calma a
@@ -10051,7 +10084,7 @@ if __name__ == '__main__':
                    ('gen-espejo507', gen_espejo507), ('gen-espejo508', gen_espejo508),
                    ('gen-aldea509', gen_aldea509), ('gen-fresh510', gen_fresh510),
                    ('gen-prio511', gen_prio511), ('gen-prio512', gen_prio512),
-                   ('gen-mobprio513', gen_mobprio513), ('gen-squad515', gen_squad515), ('gen-cadena521', gen_cadena521), ('gen-huecos546', gen_huecos546), ('gen-huecos548', gen_huecos548), ('gen-regplan549', gen_regplan549), ('gen-cabtecho550', gen_cabtecho550), ('gen-pared551', gen_pared551), ('gen-aldea553', gen_aldea553), ('gen-blazeprio554', gen_blazeprio554), ('gen-fitcalm556', gen_fitcalm556), ('gen-noadv558', gen_noadv558), ('gen-tope559', gen_tope559), ('gen-tope561', gen_tope561), ('gen-huida562', gen_huida562), ('gen-vida564', gen_vida564), ('gen-confianza565', gen_confianza565),
+                   ('gen-mobprio513', gen_mobprio513), ('gen-squad515', gen_squad515), ('gen-cadena521', gen_cadena521), ('gen-huecos546', gen_huecos546), ('gen-huecos548', gen_huecos548), ('gen-regplan549', gen_regplan549), ('gen-cabtecho550', gen_cabtecho550), ('gen-pared551', gen_pared551), ('gen-aldea553', gen_aldea553), ('gen-blazeprio554', gen_blazeprio554), ('gen-fitcalm556', gen_fitcalm556), ('gen-noadv558', gen_noadv558), ('gen-tope559', gen_tope559), ('gen-tope561', gen_tope561), ('gen-huida562', gen_huida562), ('gen-vida564', gen_vida564), ('gen-confianza565', gen_confianza565), ('gen-huir566', gen_huir566),
                    ('gen-mobprio516', gen_mobprio516), ('gen-puente517', gen_puente517),
                    ('gen-mobprio519', gen_mobprio519), ('gen-vetprio522', gen_vetprio522),
                    ('gen-rankmele523', gen_rankmele523), ('gen-outnum524', gen_outnum524),

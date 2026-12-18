@@ -10848,6 +10848,15 @@
    ],
    "seeds": 30,
    "minutes": 4
+  },
+  "t566-huir": {
+   "scenarios": [
+    "t566-pelea-128-rf",
+    "t566-pelea-128-flee",
+    "t566-pelea-128-huir"
+   ],
+   "seeds": 30,
+   "minutes": 2
   }
  },
  "checks": [
@@ -172791,6 +172800,124 @@
     "fireMode": "NORMAL",
     "mounted": false
    }
+  },
+  {
+   "id": "t566-pelea-128-rf",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "refuge:24",
+    "ordChain:AVANZAR@10,MANTENER_LINEA@25,RETIRARSE@40,AVANZAR@55,MANTENER_LINEA@70",
+    "family:cadena",
+    "waves:50",
+    "wavePause:0",
+    "waveKinds:zombie",
+    "ord:fresh",
+    "ord:anchorCentre",
+    "arena:160",
+    "ord:anchorFit",
+    "ord:anchorFitCalm",
+    "ord:anchorFitNoAdvance"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 128,
+    "role": "mix:shield=64,archer=64",
+    "rank": 1
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 96,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "note": "F566: copia de t558-pelea-128-noadv (control)"
+  },
+  {
+   "id": "t566-pelea-128-flee",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "refuge:24",
+    "ordChain:AVANZAR@10,MANTENER_LINEA@25,RETIRARSE@40,AVANZAR@55,MANTENER_LINEA@70",
+    "family:cadena",
+    "waves:50",
+    "wavePause:0",
+    "waveKinds:zombie",
+    "ord:fresh",
+    "ord:anchorCentre",
+    "arena:160",
+    "ord:anchorFit",
+    "ord:anchorFitCalm",
+    "ord:anchorFitNoAdvance",
+    "retreat:flee"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 128,
+    "role": "mix:shield=64,archer=64",
+    "rank": 1
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 96,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "note": "F566: copia de t558-pelea-128-noadv, tags = ['retreat:flee']"
+  },
+  {
+   "id": "t566-pelea-128-huir",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "off:morale",
+    "nostuck",
+    "refuge:24",
+    "ordChain:AVANZAR@10,MANTENER_LINEA@25,HUIR@40,AVANZAR@55,MANTENER_LINEA@70",
+    "family:cadena",
+    "waves:50",
+    "wavePause:0",
+    "waveKinds:zombie",
+    "ord:fresh",
+    "ord:anchorCentre",
+    "arena:160",
+    "ord:anchorFit",
+    "ord:anchorFitCalm",
+    "ord:anchorFitNoAdvance"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 128,
+    "role": "mix:shield=64,archer=64",
+    "rank": 1
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 96,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "note": "F566: copia de t558-pelea-128-noadv, order3 = HUIR"
   }
  ]
 }

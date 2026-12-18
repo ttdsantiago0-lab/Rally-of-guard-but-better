@@ -114,7 +114,7 @@ public final class RallyConfig {
     public static final ModConfigSpec.IntValue LEDGER_PAGE_SIZE;
     public static final ModConfigSpec.IntValue ARROW_TTL_TICKS; // F504
     /** F564 (O2): orders - fresh ad-hoc units (F510), one slot plan per directive (F546), anchor fit (F552/F556/F558). */
-    public static final ModConfigSpec.BooleanValue FRESH_ADHOC_ORDERS, SLOT_PLAN, ANCHOR_FIT;
+    public static final ModConfigSpec.BooleanValue FRESH_ADHOC_ORDERS, SLOT_PLAN, ANCHOR_FIT, FLEE_ORDER;
 
     // Field manual (torneo de doctrinas, docs/MANUAL_DE_CAMPO.md; David 2026-11-04)
     public static final ModConfigSpec.DoubleValue FRIEND_CLEARANCE, EAT_BELOW, EAT_CALM_BELOW;
@@ -521,6 +521,10 @@ public final class RallyConfig {
                         "A marked point is always the anchor as is. David approved the anchor package in #5 (2026-12-18).",
                         "Sim tag off:anchorFit turns it off for a run")
                 .define("anchorFit", true);
+        FLEE_ORDER = b.comment("F566 (David, #5, 2026-12-18, option c): the FLEE order (HUIR) - straight to the refuge (the squad's",
+                        "HQ banner, else away from the enemy) without stopping to fight; WITHDRAW (RETIRARSE) stays the fighting",
+                        "withdrawal. Off: no Flee button, and a FLEE order is carried out as WITHDRAW")
+                .define("fleeOrder", true);
         b.pop();
 
         b.comment("Optional systems (turn off to isolate a problem)").push("systems");

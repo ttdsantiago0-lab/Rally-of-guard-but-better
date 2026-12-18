@@ -491,7 +491,7 @@ public final class UnitOrders {
     }
 
     @Nullable
-    private static BlockPos hqOf(ServerLevel level, Guard guard) {
+    public static BlockPos hqOf(ServerLevel level, Guard guard) { // public since F566 (HUIR's refuge)
         SquadRegistry squads = SquadRegistry.get(level);
         return squads.squadOf(guard.getUUID())
                 .map(s -> RetreatPlanner.hqOf(squads, HqRegistry.get(level), s))
