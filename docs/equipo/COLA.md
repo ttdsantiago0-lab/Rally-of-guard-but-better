@@ -25,7 +25,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 - [[Indicaciones 2026-12-18]] (`docs/equipo/indicaciones/Indicaciones 2026-12-18.md`)
 
-## Vivas (45)
+## Vivas (44)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -72,14 +72,12 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F570]] | O7 | lanzada | 2026-12-18 | D-0036 con los valores del juego de hoy: ¿se mueve −0,680? |
 | [[F571]] | O7 | pendiente | 2026-12-18 | Saltarse la espera del líder en las órdenes del jugador (al juego) |
 | [[F572]] | O2 | pendiente | 2026-12-18 | O2 con los valores del juego: ¿`standoffStale` por clave da lo mismo que la etiqueta? |
-| [[F573]] |  | lanzada | 2026-12-18 | Método: ¿la 4.ª fila de un ciclo sale peor por su posición? (prueba A/A) |
 | [[F575]] | O3 | hecha | 2026-12-18 | Cuerno al ordenar la retirada (D-0030) |
 
-## Cerradas recientes (20 de 541; todas en las notas de objetivo)
+## Cerradas recientes (20 de 542; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F550]] | O4 | NO DAÑA |
 | [[F551]] | O7 | PARED EN PARTE |
 | [[F552]] | O7 | NO |
 | [[F553]] | O10 | NO |
@@ -98,6 +96,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F566]] | O7 | (en [[Turnos 2026-12-18]]) NO ES LA MISMA (confirmado) |
 | [[F568]] | O7 | (en [[Turnos 2026-12-18]]) 2. F568 NO ES LA MISMA confirmado al límite: sin intento; HUIR frente a flee queda para Fable. |
 | [[F569]] |  | NO |
+| [[F573]] |  | LIMPIO |
 | [[F574]] |  | (en [[Turnos 2026-12-18]]) 3. F569 NO por la letra: sin intento; gunButt sigue en false hasta F574. |
 
 ## Objetivos
