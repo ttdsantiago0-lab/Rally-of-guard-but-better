@@ -9855,6 +9855,28 @@ def gen_tope561(seeds=30):
         assert a == b and ta == tb + list(ch.get('tags', ())), sid
     save(d); print(','.join(presets))
 
+def gen_huida562(seeds=30):
+    """F562 (O7): RETIRARSE en contacto dentro de una cadena: ¿repliegue peleando o huida al refugio? Copia exacta de
+    t558-pelea-128-noadv (brazo rf, control) y dos brazos que solo añaden etiquetas: flee (+ retreat:flee) y fleeDeaf
+    (+ retreat:flee + retreat:deaf). Ids t562-pelea-128-<rf|flee|fleeDeaf>, preset t562-huida, n = 30, minutes 2,
+    sin mods, seed 79700 pareada. Sin Java."""
+    d = load()
+    base = 't558-pelea-128-noadv'
+    filas = tuple((f't562-pelea-128-{arm}', base, {'tags': list(t)} if t else {})
+                  for arm, t in (('rf', ()), ('flee', ('retreat:flee',)), ('fleeDeaf', ('retreat:flee', 'retreat:deaf'))))
+    presets = _copies(d, filas, 't562-', 'F562', lambda sid: 't562-huida', seeds)
+    for p in presets.values():
+        p['minutes'] = 2
+    by = {sc['id']: sc for sc in d['scenarios']}
+    assert not any(t in by[base]['tags'] for t in ('retreat:flee', 'retreat:deaf', 'off:retreatDeaf')), base
+    for sid, b, ch in filas:  # control del generador: fila = base + etiquetas, nada más cambia
+        a, c = dict(by[sid]), dict(by[b])
+        ta, tc = a.pop('tags'), c.pop('tags')
+        a.pop('id'); c.pop('id'); a.pop('note', None); c.pop('note', None)
+        assert a == c and ta == tc + list(ch.get('tags', ())), sid
+    assert len(presets['t562-huida']['scenarios']) == 3
+    save(d); print(','.join(presets))
+
 def gen_blazeprio554(seeds=30):
     """F554 (O7): ¿paga marcar los blazes como prioridad cuando llegan a media pelea? scenario(sid, 'zombie', 'linea',
     'base', N), blue.rank = 5, minutes 3, tags redWave:K:8 + redWaveKind:blaze (Java solo sim). Filas z24b8 (N = 32,
@@ -9980,7 +10002,7 @@ if __name__ == '__main__':
                    ('gen-espejo507', gen_espejo507), ('gen-espejo508', gen_espejo508),
                    ('gen-aldea509', gen_aldea509), ('gen-fresh510', gen_fresh510),
                    ('gen-prio511', gen_prio511), ('gen-prio512', gen_prio512),
-                   ('gen-mobprio513', gen_mobprio513), ('gen-squad515', gen_squad515), ('gen-cadena521', gen_cadena521), ('gen-huecos546', gen_huecos546), ('gen-huecos548', gen_huecos548), ('gen-regplan549', gen_regplan549), ('gen-cabtecho550', gen_cabtecho550), ('gen-pared551', gen_pared551), ('gen-aldea553', gen_aldea553), ('gen-blazeprio554', gen_blazeprio554), ('gen-fitcalm556', gen_fitcalm556), ('gen-noadv558', gen_noadv558), ('gen-tope559', gen_tope559), ('gen-tope561', gen_tope561),
+                   ('gen-mobprio513', gen_mobprio513), ('gen-squad515', gen_squad515), ('gen-cadena521', gen_cadena521), ('gen-huecos546', gen_huecos546), ('gen-huecos548', gen_huecos548), ('gen-regplan549', gen_regplan549), ('gen-cabtecho550', gen_cabtecho550), ('gen-pared551', gen_pared551), ('gen-aldea553', gen_aldea553), ('gen-blazeprio554', gen_blazeprio554), ('gen-fitcalm556', gen_fitcalm556), ('gen-noadv558', gen_noadv558), ('gen-tope559', gen_tope559), ('gen-tope561', gen_tope561), ('gen-huida562', gen_huida562),
                    ('gen-mobprio516', gen_mobprio516), ('gen-puente517', gen_puente517),
                    ('gen-mobprio519', gen_mobprio519), ('gen-vetprio522', gen_vetprio522),
                    ('gen-rankmele523', gen_rankmele523), ('gen-outnum524', gen_outnum524),
