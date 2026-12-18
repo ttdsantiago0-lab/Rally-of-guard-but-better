@@ -185,12 +185,23 @@ public final class ScorchedGunsCompat {
     }
 
     /**
-     * F344 (2026-12-03, SIMULATION ONLY, tag {@code gun:buttRaw}; set by SimExtras.begin, cleared by
-     * SimRunner.finishBatch): the butt stroke as a separate piece, next to Scorched Guns' raw GunAttackGoal, which is
+     * F344 (2026-12-03): the butt stroke as a separate piece, next to Scorched Guns' raw GunAttackGoal, which is
      * neither removed nor wrapped. {@link ButtGoal} has NO flags, so it never blocks (nor is blocked by) the gun goal;
-     * it owns its own cooldown. The gun:own / gun:butt path is untouched. Never on outside the simulation.
+     * it owns its own cooldown. The gun:own / gun:butt path is untouched.
+     * <p>
+     * F569 (2026-12-18, David approved "culatazo con Scorched Guns" in issue #5): in play it follows the key
+     * {@code [combat] gunButt} (true); {@link #strike} only ever strikes for a guard with an owner. In a simulation
+     * {@code gun:buttRaw} forces it on, {@code off:gunButt} forces it off, no tag = the key (set by SimExtras.begin,
+     * reset to null by SimRunner.finishBatch). Without Scorched Guns this class is never registered: nothing happens.
      */
-    public static boolean simButtRaw;
+    public static Boolean simButtRaw;
+
+    /** F569: whether the flagless butt stroke is on (sim force first, else the config key). */
+    static boolean buttRawOn() {
+        Boolean force = simButtRaw;
+        if (force != null) return force;
+        return net.hfstack.rallyguard.config.RallyConfig.on(net.hfstack.rallyguard.config.RallyConfig.GUN_BUTT);
+    }
 
     /** F344: flagless goal - while a gunner's target is within butt reach, try one stroke every tick. */
     static final class ButtGoal extends Goal {
@@ -202,7 +213,7 @@ public final class ScorchedGunsCompat {
         }
 
         private boolean active() {
-            return simButtRaw && isGun(guard.getMainHandItem()) && buttNear(guard);
+            return isGun(guard.getMainHandItem()) && buttNear(guard) && buttRawOn();
         }
 
         @Override
@@ -226,15 +237,14 @@ public final class ScorchedGunsCompat {
         }
     }
 
-    /** F344: adds the flagless butt goal once (only while the sim tag gun:buttRaw is on). */
+    /** F344/F569: adds the flagless butt goal once (it checks gun, reach and the switch itself, every tick). */
     private static void ensureButtGoal(Guard guard) {
-        if (!simButtRaw) return;
         try {
             boolean present = guard.goalSelector.getAvailableGoals().stream()
                     .anyMatch(wrapped -> wrapped.getGoal() instanceof ButtGoal);
             if (!present) guard.goalSelector.addGoal(0, new ButtGoal(guard));
         } catch (RuntimeException | LinkageError e) {
-            LOGGER.warn("[rallyguard] gun:buttRaw could not add the butt goal ({})", e.toString());
+            LOGGER.warn("[rallyguard] gunButt could not add the butt goal ({})", e.toString());
         }
     }
 
@@ -252,7 +262,7 @@ public final class ScorchedGunsCompat {
     public void onJoin(EntityJoinLevelEvent event) {
         if (event.getLevel().isClientSide() || !(event.getEntity() instanceof Guard guard)) return;
         ensureRationed(guard);
-        ensureButtGoal(guard); // F344 (sim only)
+        ensureButtGoal(guard); // F344 / F569 ([combat] gunButt)
     }
 
     /** Gives the guard Rally's rationed gun goal (priority 2) if it doesn't have it yet. */
@@ -286,9 +296,9 @@ public final class ScorchedGunsCompat {
 
     @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOWEST)
     public void onEquipmentChange(net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent event) {
-        if (simButtRaw && event.getSlot() == net.minecraft.world.entity.EquipmentSlot.MAINHAND
+        if (event.getSlot() == net.minecraft.world.entity.EquipmentSlot.MAINHAND && isGun(event.getTo())
                 && event.getEntity() instanceof Guard bg && !bg.level().isClientSide()) {
-            ensureButtGoal(bg); // F344 (sim only): never touches the raw gun goal
+            ensureButtGoal(bg); // F344 / F569: never touches the raw gun goal
         }
         if (!simOwnGoal || event.getSlot() != net.minecraft.world.entity.EquipmentSlot.MAINHAND) return;
         if (!(event.getEntity() instanceof Guard guard) || guard.level().isClientSide()) return;

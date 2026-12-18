@@ -28,6 +28,8 @@ public final class RallyConfig {
     /** F567 (O11): an owned guard's melee blow also runs its weapon's own on-hit effect, Item#hurtEnemy (combat/WeaponOnHit). */
     public static final ModConfigSpec.BooleanValue WEAPON_ON_HIT;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> WEAPON_ON_HIT_EXCLUDE;
+    /** F569: an owned guard holding a Scorched Guns gun strikes with the butt when its target is in reach (compat/ScorchedGunsCompat). */
+    public static final ModConfigSpec.BooleanValue GUN_BUTT;
     /** F503 (O2): the gun stand-off lets go when the siege has stalled (combat/FieldManual; sim tag standoff:stale). ON since F564. */
     public static final ModConfigSpec.BooleanValue STANDOFF_STALE;
     public static final ModConfigSpec.IntValue STANDOFF_STALE_TICKS;
@@ -200,6 +202,10 @@ public final class RallyConfig {
         WEAPON_ON_HIT_EXCLUDE = b.comment("F567: item ids whose on-hit effect a guard never runs (F276: the dragonsteel lightning sword's bolt",
                         "made the fight slower)")
                 .defineListAllowEmpty("weaponOnHitExclude", List.of("iceandfire:dragonsteel_lightning_sword"), o -> o instanceof String);
+        GUN_BUTT = b.comment("F569: an owned guard holding a Scorched Guns gun strikes with the butt (the gun's own melee damage and reach,",
+                        "one blow a second) when its target is close; Scorched Guns only gives that blow to players. David approved it",
+                        "(issue #5). false = the gunner just stands there when a target is on top of it")
+                .define("gunButt", true);
         b.pop();
 
         b.comment("Field manual: what the doctrine tournament PROVED works (docs/MANUAL_DE_CAMPO.md). Each switch off = the old behaviour")
