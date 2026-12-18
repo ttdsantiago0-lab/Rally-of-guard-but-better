@@ -1,0 +1,135 @@
+{
+  "batch": "20261218-170622-t564-vida",
+  "preset": "t564-vida",
+  "tickrate": "sprint",
+  "runs": 24,
+  "scenarios": {
+    "t564-cadena-256": {
+      "n": 8,
+      "blueWin": {
+        "mean": 1.0,
+        "se": 0.0
+      },
+      "redWin": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "blueSurvivors": {
+        "mean": 256.0,
+        "se": 0.0
+      },
+      "redSurvivors": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "blueCasualties": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "seconds": {
+        "mean": 120.0,
+        "se": 0.0
+      },
+      "blueDamage": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "redDamage": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "blueAccuracy": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "meanEnemyDist": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "cohesion": {
+        "mean": 12.37,
+        "se": 0.01
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.51,
+        "se": 0.02
+      },
+      "perfPeakMs": {
+        "mean": 8.26,
+        "se": 1.4
+      },
+      "stuck": 0,
+      "timeouts": 8
+    },
+    "t564-b100": {
+      "n": 1,
+      "blueWin": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "redWin": {
+        "mean": 1.0,
+        "se": 0.0
+      },
+      "blueSurvivors": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "redSurvivors": {
+        "mean": 40.0,
+        "se": 0.0
+      },
+      "blueCasualties": {
+        "mean": 100.0,
+        "se": 0.0
+      },
+      "seconds": {
+        "mean": 40.8,
+        "se": 0.0
+      },
+      "blueDamage": {
+        "mean": 1745.56,
+        "se": 0.0
+      },
+      "redDamage": {
+        "mean": 2340.06,
+        "se": 0.0
+      },
+      "blueAccuracy": {
+        "mean": 0.72,
+        "se": 0.0
+      },
+      "meanEnemyDist": {
+        "mean": 31.68,
+        "se": 0.0
+      },
+      "cohesion": {
+        "mean": 11.84,
+        "se": 0.0
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 1.01,
+        "se": 0.0
+      },
+      "perfPeakMs": {
+        "mean": 22.05,
+        "se": 0.0
+      },
+      "stuck": 0,
+      "timeouts": 0
+    }
+  },
+  "findings": [
+    "SIN ENFRENTAMIENTO: t564-b100 - 14 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)",
+    "t564-cadena-256: 8/8 corridas llegaron al tope de tiempo",
+    "t564-b100: pico de Rally 22 ms en un tick (media de picos)"
+  ]
+}
