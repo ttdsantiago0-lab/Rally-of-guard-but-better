@@ -3,7 +3,7 @@
   "ultimo_turno": "2026-12-18T18:48:00Z",
   "dia": "2026-12-18",
   "turnos_hoy": {
-    "orquestador": 9,
+    "orquestador": 10,
     "ejecutor": 8,
     "analista": 11
   },
@@ -1156,7 +1156,7 @@
     "18-dic t6 (Opus): F565 NO SABE (huidas falsas 26,7 %: ignis y pelear) -> rehacer estimador; D-0036 con plan; O9 sobre 475; revision semanal dom 20-dic. Si F568 confirma NO ES LA MISMA: leer como se suelta INSTR_HUIR frente a retreat:flee"
   ],
   "ultimo_por_rol": {
-    "orquestador": "2026-12-18T18:45:53Z",
+    "orquestador": "2026-12-18T18:58:53Z",
     "ejecutor": "2026-12-18T18:49:40Z",
     "analista": "2026-12-18T18:57:27Z"
   },
