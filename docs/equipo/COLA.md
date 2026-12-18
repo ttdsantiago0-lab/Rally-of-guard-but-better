@@ -73,7 +73,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F570]] | O7 | lanzada | 2026-12-18 | D-0036 con los valores del juego de hoy: ¿se mueve −0,680? |
 | [[F571]] | O7 | pendiente | 2026-12-18 | Saltarse la espera del líder en las órdenes del jugador (al juego) |
 | [[F572]] | O2 | pendiente | 2026-12-18 | O2 con los valores del juego: ¿`standoffStale` por clave da lo mismo que la etiqueta? |
-| [[F573]] |  | pendiente | 2026-12-18 | Método: ¿la 4.ª fila de un ciclo sale peor por su posición? (prueba A/A) |
+| [[F573]] |  | lanzada | 2026-12-18 | Método: ¿la 4.ª fila de un ciclo sale peor por su posición? (prueba A/A) |
 
 ## Cerradas recientes (20 de 540; todas en las notas de objetivo)
 
