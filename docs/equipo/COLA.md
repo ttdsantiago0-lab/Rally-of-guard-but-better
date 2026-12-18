@@ -25,7 +25,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 - [[Indicaciones 2026-12-18]] (`docs/equipo/indicaciones/Indicaciones 2026-12-18.md`)
 
-## Vivas (45)
+## Vivas (46)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -74,6 +74,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F575]] | O3 | hecha | 2026-12-18 | Cuerno al ordenar la retirada (D-0030) |
 | [[F576]] | O3 | hecha | 2026-12-18 | Línea de crónica en el chat al cerrar la pelea de una escuadra |
 | [[F577]] | O7 | lanzada | 2026-12-18 | D-0036: 2.ª semilla de la base con los valores del juego |
+| [[F578]] | O9 | pendiente | 2026-12-18 | Escala: ¿475 por bando cumple con los valores del juego, sin etiqueta? |
 
 ## Cerradas recientes (20 de 543; todas en las notas de objetivo)
 
@@ -91,7 +92,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F561]] | O2 | NO PAGA |
 | [[F562]] | O7 | (en [[Turnos 2026-12-18]]) CUMPLE PERO CUESTA |
 | [[F563]] | O7 | CONFIRMA, EL PRECIO ES DISTANCIA |
-| [[F564]] | O2 | (en [[Turnos 2026-12-18]]) bitácora de hoy, [[F564]], [[F502]], [[F538]], [[F572]], D-0030, [[Momentos jugables]]. Veredicto nuevo desde el |
+| [[F564]] | O2 | (en [[Turnos 2026-12-18]]) [[F564]], [[F529]]. Viernes: turno normal (la revisión semanal es el domingo 20). Veredictos nuevos desde el turno 13: |
 | [[F565]] | O7 | (en [[Turnos 2026-12-18]]) órdenes y defectos (F564) = 3. Moral (F565 NO SABE) espera a Fable. |
 | [[F566]] | O7 | (en [[Turnos 2026-12-18]]) NO ES LA MISMA (confirmado) |
 | [[F568]] | O7 | (en [[Turnos 2026-12-18]]) 2. F568 NO ES LA MISMA confirmado al límite: sin intento; HUIR frente a flee queda para Fable. |
