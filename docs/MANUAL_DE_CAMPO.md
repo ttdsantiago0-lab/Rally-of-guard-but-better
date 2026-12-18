@@ -2298,3 +2298,6 @@ semilla. No está en el juego (decide David).
   medible.
 - Precio: la orden siguiente (AVANZAR) tarda más porque los guardias están 15 m más atrás (cumple a +10 s 93 % contra
   99 %), y el grupo hace 19 % menos daño en la pelea (sin cambio en enemigos vivos al final). No es valor por defecto.
+- 2.º lote (F563, seed 79800; `tools/torneo-data/t563/`): se repite. RETIRARSE con huida cumple a +10 s en 99,8 %
+  (repliegue peleando 85,7 %); unión n = 60, +16 pp. La orden siguiente tarda ~5 s más porque hay ~16 m más que
+  andar (≈ 3,3 m/s, paso de marcha) y no aparece ningún "sin camino": obedecen, solo están más lejos.
