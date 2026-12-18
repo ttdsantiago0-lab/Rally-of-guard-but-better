@@ -23,8 +23,9 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-22]] (`docs/equipo/indicaciones/Indicaciones 2026-11-22.md`)
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
+- [[Indicaciones 2026-12-18]] (`docs/equipo/indicaciones/Indicaciones 2026-12-18.md`)
 
-## Vivas (39)
+## Vivas (42)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -67,6 +68,9 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F483]] |  | descartada | 2026-12-11 | Escolta roja: 2.º lote `main` contra rama (unión n = 64 por brazo) |
+| [[F564]] | O2 | pendiente | 2026-12-18 | Lo aprobado en #4 y #5 pasa a valor por defecto, y el ancla entra al juego |
+| [[F565]] | O7 | pendiente | 2026-12-18 | Moral desde el motor, paso 1: ¿sabe el motor quién va ganando? |
+| [[F566]] | O7 | pendiente | 2026-12-18 | Orden nueva HUIR: directo al refugio sin pararse |
 
 ## Cerradas recientes (20 de 535; todas en las notas de objetivo)
 
