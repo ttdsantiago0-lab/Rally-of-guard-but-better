@@ -69,17 +69,16 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F483]] |  | descartada | 2026-12-11 | Escolta roja: 2.º lote `main` contra rama (unión n = 64 por brazo) |
 | [[F567]] |  | pendiente | 2026-12-18 | `arsenal:hurtEnemy` al juego: el arma del guardia activa su efecto (O11 propuesto) |
-| [[F570]] | O7 | lanzada | 2026-12-18 | D-0036 con los valores del juego de hoy: ¿se mueve −0,680? |
 | [[F571]] | O7 | pendiente | 2026-12-18 | Saltarse la espera del líder en las órdenes del jugador (al juego) |
 | [[F572]] | O2 | pendiente | 2026-12-18 | O2 con los valores del juego: ¿`standoffStale` por clave da lo mismo que la etiqueta? |
 | [[F575]] | O3 | hecha | 2026-12-18 | Cuerno al ordenar la retirada (D-0030) |
 | [[F576]] | O3 | hecha | 2026-12-18 | Línea de crónica en el chat al cerrar la pelea de una escuadra |
+| [[F577]] | O7 | pendiente | 2026-12-18 | D-0036: 2.ª semilla de la base con los valores del juego |
 
-## Cerradas recientes (20 de 542; todas en las notas de objetivo)
+## Cerradas recientes (20 de 543; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F551]] | O7 | PARED EN PARTE |
 | [[F552]] | O7 | NO |
 | [[F553]] | O10 | NO |
 | [[F554]] | O7 | NO CAMBIA |
@@ -97,6 +96,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F566]] | O7 | (en [[Turnos 2026-12-18]]) NO ES LA MISMA (confirmado) |
 | [[F568]] | O7 | (en [[Turnos 2026-12-18]]) 2. F568 NO ES LA MISMA confirmado al límite: sin intento; HUIR frente a flee queda para Fable. |
 | [[F569]] |  | NO |
+| [[F570]] | O7 | (en [[Turnos 2026-12-18]]) (18-dic), bitácora de hoy, [[F570]]. Viernes: turno normal. Veredictos nuevos desde el turno 12: ninguno con objetivo |
 | [[F573]] |  | LIMPIO |
 | [[F574]] |  | (en [[Turnos 2026-12-18]]) 3. F569 NO por la letra: sin intento; gunButt sigue en false hasta F574. |
 

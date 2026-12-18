@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-18T19:25:00Z",
+  "ultimo_turno": "2026-12-18T19:24:00Z",
   "dia": "2026-12-18",
   "turnos_hoy": {
     "orquestador": 12,
@@ -512,7 +512,8 @@
     "F573",
     "F574",
     "2026-12-18 turno 11 (Opus): ejecutor F575 (cuerno de retirada, producto, Java sin lote)",
-    "2026-12-18 turno 12 (Opus): analista F567+F570+F571+F572+F574 (5 lotes sin leer), run 50368812778; ejecutor F576 (linea de cronica en el chat, producto, Java sin lote)"
+    "2026-12-18 turno 12 (Opus): analista F567+F570+F571+F572+F574 (5 lotes sin leer), run 50368812778; ejecutor F576 (linea de cronica en el chat, producto, Java sin lote)",
+    "18-dic t13: analista F567+F570+F571+F572+F574 (re, run 50370740968); ejecutor F577 (run 50370754595)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -967,13 +968,19 @@
     "F564": "regresion + t564-vida terminados sin leer; analista run 50357041607 (18-dic t6)",
     "F565": "despachada 2026-12-18 turno 4 (t565-confianza, seed 80300)",
     "F566": "despachada turno 5 (18-dic), ejecutor run 50348638906",
-    "F567": "despachada 18-dic t6 (ejecutor run 50357047108), t567-arma seed 80700 + regresion",
+    "F567": "lote terminado; analista re-despachado 18-dic t13 (run 50370740968) tras cancelacion por concurrencia",
     "F568": "CERRADA: NO ES LA MISMA (confirmado) al limite; HUIR frente a flee -> Fable",
     "F575": "CERRADA: HECHA (build verde, run 50367636454)",
     "F576": "despachada 18-dic t12 (ejecutor), sin lote: el build es la prueba",
-    "F573": "CERRADA: LIMPIO (sin sesgo por posicion de fila)"
+    "F573": "CERRADA: LIMPIO (sin sesgo por posicion de fila)",
+    "F577": "despachada 18-dic t13 (ejecutor run 50370754595): t501-referencia seed 81500, sin Java",
+    "F570": "lote terminado; analista re-despachado 18-dic t13 (run 50370740968) tras cancelacion por concurrencia",
+    "F571": "lote terminado; analista re-despachado 18-dic t13 (run 50370740968) tras cancelacion por concurrencia",
+    "F572": "lote terminado; analista re-despachado 18-dic t13 (run 50370740968) tras cancelacion por concurrencia",
+    "F574": "lote terminado; analista re-despachado 18-dic t13 (run 50370740968) tras cancelacion por concurrencia"
   },
   "pendiente_fable": [
+    "18-dic t13 (Opus): analista re-despachado para F567, F570, F571, F572, F574 (el de t12 se cancelo por concurrencia). F577 = 2.a semilla de la base D-0036 (seed 81500): usar F570 + F577 (n=60) para el plan de moral. SIGUE PENDIENTE: F565 rehecha, HUIR frente a flee (F568), caido F288, jefes b8 F539, O9 sobre 475. Domingo 20-dic: revision semanal.",
     "18-dic t12 (Opus): F573 LIMPIO y F575 HECHA (sin intento). Analista despachado para F567, F570, F571, F572, F574 (sus avisos se cancelaron por concurrencia). F576 (cronica en el chat al cerrar la pelea de una escuadra, producto) al ejecutor. SIGUE PENDIENTE para Fable: D-0036 con plan (usar F570 cuando tenga veredicto), F565 rehecha, HUIR frente a flee (F568), caido F288, jefes b8 F539, O9 sobre 475. Domingo 20-dic: revision semanal.",
     "18-dic t7 (Opus): despachadas F569 (culatazo al juego, [combat] gunButt, aprobado #5) y F570 (D-0036 t501-referencia con los valores del juego, seed 80900: base vigente para el plan de moral). F571 (saltarse la espera del lider al juego, stagger 10) escrita, va tras F569. En vuelo: F567 (analista), F568 (t566-huir seed 80600). SIGUE PENDIENTE para Fable: F565 rehecha, D-0036 con plan (usar F570), O9 sobre 475, Remnant b8, Termopilas, r5h ~ r5o, v16. Domingo 20-dic: revision semanal.",
     "18-dic t5 (Opus): F565 NO SABE (huida falsa 26,7 %: ignis 24/30 y pelear 15/15; aviso util 61 %; Brier c 0,078 vs h 0,207) -> vuelve a Fable con la fila culpable (1.er fallo del estimador). F566 despachada; F567 (arsenal:hurtEnemy al juego, aprobado #5) escrita, va tras F566. F564: falta veredicto de regresion + t564-vida (analista en curso). SIGUE PENDIENTE para Fable: F565 rehecha, D-0036 con plan, O9 sobre 475, Remnant b8, Termopilas, r5h ~ r5o, v16. Sin ficha aun: saltarse la espera del lider, culatazo. Domingo 20-dic: revision semanal.",
