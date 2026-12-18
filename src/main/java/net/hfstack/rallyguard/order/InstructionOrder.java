@@ -17,7 +17,8 @@ import java.util.Locale;
 /**
  * E3B G3 - a general instruction to the selected group(s) (order ids {@code INSTR_<NAME>},
  * {@code INSTR_NONE}; the group card's instruction button and the planner send them). The
- * group's anchor is the commander's marked point, else the group's centre; it faces the enemy
+ * group's anchor is the commander's marked point, else the group's centre (since F564 with the formation centred on
+ * it: {@code [orders] anchorFit}); it faces the enemy
  * the group can see, else the commander's facing. Each subgroup then interprets it with its own
  * profile ({@link InstructionRunner}). A group of one guard gets no instruction (G0: individual
  * guards receive intentions, not group instructions).
@@ -53,6 +54,12 @@ public final class InstructionOrder implements OrderExecutor {
         float facing = mark != null ? mark.facingYaw() : player.getYRot();
         Vec3 enemy = InstructionRunner.enemyCentre(level, guards.get(0), centre);
         if (enemy != null) facing = InstructionRunner.yaw(anchor, enemy);
+        if (mark == null && InstructionRunner.anchorFitOn()) {
+            // F564 (F552/F556/F558): no point marked -> the formation's slots centred on the group, unless an enemy is
+            // within 32 blocks or the instruction advances. A marked point stays the anchor as is (D-0003).
+            boolean near = InstructionRunner.enemyWithin(level, guards.get(0), centre, InstructionRunner.FIT_CALM_R);
+            anchor = InstructionRunner.fitFor(centre, facing, instruction, guards, near, true, true).anchor();
+        }
         List<String> parts = InstructionRunner.start(level, player.getUUID(), guards, instruction, anchor, facing);
         player.displayClientMessage(Component.translatable("gui.rallyguard.instr.started",
                 Component.translatable("gui.rallyguard.instr." + instruction.name().toLowerCase(Locale.ROOT)),

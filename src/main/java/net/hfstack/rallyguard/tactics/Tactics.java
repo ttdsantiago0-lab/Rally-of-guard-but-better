@@ -101,11 +101,11 @@ public final class Tactics {
     public static boolean simRetreatDeafOff = false;
 
     /** F506: the tag forces retreat:deaf (any ordered retreat, as F266 measured); the key {@code [command] retreatDeaf}
-     *  (off by default) only in a retreat the player ordered, never in a morale rout. */
+     *  (on by default since F564) only in a retreat the player ordered, never in a morale rout. */
     private static boolean retreatDeaf(SquadDirectives.Kind kind) {
         if (simRetreatDeaf) return true;
         return !simRetreatDeafOff && kind == SquadDirectives.Kind.RETREAT
-                && net.hfstack.rallyguard.config.RallyConfig.get(net.hfstack.rallyguard.config.RallyConfig.RETREAT_DEAF::get, Boolean.FALSE);
+                && net.hfstack.rallyguard.config.RallyConfig.get(net.hfstack.rallyguard.config.RallyConfig.RETREAT_DEAF::get, Boolean.TRUE);
     }
     /** F126 (sim only, tag focus:quota:K): a blue guard may join the focus only while fewer than K are on it (0 = no cap). */
     public static int simFocusQuota = 0;

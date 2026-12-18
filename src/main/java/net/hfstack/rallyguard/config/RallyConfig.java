@@ -25,11 +25,11 @@ public final class RallyConfig {
     public static final ModConfigSpec.BooleanValue QUICK_RETARGET;
     /** F275 (O7): an archer with a fresh post far away keeps walking instead of repositioning to shoot. */
     public static final ModConfigSpec.BooleanValue BOW_WALK;
-    /** F503 (O2): the gun stand-off lets go when the siege has stalled (combat/FieldManual; sim tag standoff:stale). OFF. */
+    /** F503 (O2): the gun stand-off lets go when the siege has stalled (combat/FieldManual; sim tag standoff:stale). ON since F564. */
     public static final ModConfigSpec.BooleanValue STANDOFF_STALE;
     public static final ModConfigSpec.IntValue STANDOFF_STALE_TICKS;
     public static final ModConfigSpec.BooleanValue SLOT_KEEP_TURN, RETREAT_REPATH;
-    /** F506 (O7): F310 hold:firm and F266 retreat:deaf (player retreats only) as game keys. OFF. */
+    /** F506 (O7): F310 hold:firm and F266 retreat:deaf (player retreats only) as game keys. ON since F564. */
     public static final ModConfigSpec.BooleanValue HOLD_FIRM, RETREAT_DEAF;
     public static final ModConfigSpec.IntValue BOW_MAX, BOW_OPTIMAL, BOW_MIN;
     public static final ModConfigSpec.IntValue CROSSBOW_MAX, CROSSBOW_OPTIMAL, CROSSBOW_MIN;
@@ -113,6 +113,8 @@ public final class RallyConfig {
     public static final ModConfigSpec.IntValue MAX_GUARDS_PER_TICK;
     public static final ModConfigSpec.IntValue LEDGER_PAGE_SIZE;
     public static final ModConfigSpec.IntValue ARROW_TTL_TICKS; // F504
+    /** F564 (O2): orders - fresh ad-hoc units (F510), one slot plan per directive (F546), anchor fit (F552/F556/F558). */
+    public static final ModConfigSpec.BooleanValue FRESH_ADHOC_ORDERS, SLOT_PLAN, ANCHOR_FIT;
 
     // Field manual (torneo de doctrinas, docs/MANUAL_DE_CAMPO.md; David 2026-11-04)
     public static final ModConfigSpec.DoubleValue FRIEND_CLEARANCE, EAT_BELOW, EAT_CALM_BELOW;
@@ -183,8 +185,9 @@ public final class RallyConfig {
         STANDOFF_STALE = b.comment("F404/F408 (O2): a shooter keeping its distance from a gunner lets go of the stand-off once the siege has",
                         "stalled - standoffStaleTicks without line of sight to the gunner AND without being hurt by a mob; sight or a hit",
                         "brings it back (village vs Pax, hard O2: 47/40 -> 87/83 % wins). David approved it for the game with its own key",
-                        "(issue #5, 2026-12-14); off until the escort rule is lifted. false = the stand-off holds as before")
-                .define("standoffStale", false);
+                        "(issue #5, 2026-12-14); on by default since F564 (2026-12-18: David lifted the escort rule in #5). false = the",
+                        "stand-off holds as before")
+                .define("standoffStale", true);
         STANDOFF_STALE_TICKS = b.comment("Ticks of stalled siege before standoffStale lets go (F408: 200)")
                 .defineInRange("standoffStaleTicks", 200, 20, 2000);
         b.pop();
@@ -299,12 +302,12 @@ public final class RallyConfig {
                 .define("retreatRepath", true);
         HOLD_FIRM = b.comment("F310 (O7): a guard of a unit under HOLD walks back to its post when pushed off it (a melee guard keeps",
                         "fighting only within 4 blocks of the post; an archer gets no 10 s walk window). David approved it for the game",
-                        "(issue #5, 2026-12-14); off until the escort rule is lifted. false = as before")
-                .define("holdFirm", false);
+                        "(issue #5, 2026-12-14); on by default since F564 (2026-12-18: escort rule lifted in #5). false = as before")
+                .define("holdFirm", true);
         RETREAT_DEAF = b.comment("F266 (O3): in a retreat ordered by the player, a guard drops its target on every pass unless it is",
                         "within 3 blocks (a morale rout is not affected). David approved it for player retreats (issue #5, 2026-12-14);",
-                        "off until the escort rule is lifted. false = as before")
-                .define("retreatDeaf", false);
+                        "on by default since F564 (2026-12-18: escort rule lifted in #5). false = as before")
+                .define("retreatDeaf", true);
         b.pop();
 
         b.comment("Leadership score and how a leader changes EXECUTION - never health, damage or speed (E3A A1)").push("leadership");
@@ -374,8 +377,10 @@ public final class RallyConfig {
                 .define("pathEffects", true);
         THREAT_MEMORY = b.comment("E3B V2: guards remember what nearly killed them (by enemy type) and keep their distance from it")
                 .define("threatMemory", true);
-        OUTNUMBERED_NEEDS_HURT = b.comment("Rank-5 OUTNUMBERED retreat also requires health < 50 % (F525/F526: +2 to +6 survivors of 8 in melee, no row worse)")
-                .define("outnumberedNeedsHurt", false);
+        OUTNUMBERED_NEEDS_HURT = b.comment("Rank-5 OUTNUMBERED retreat also requires health < 50 % (F525/F526: +2 to +6 survivors of 8 in melee, no row worse)",
+                        "On by default since F564 (2026-12-18) as a measured tactical rule (n >= 30, two seeds, regression green, F535);",
+                        "no literal yes from David - he is told in issue #5. false = today's rule")
+                .define("outnumberedNeedsHurt", true);
         MOUNT_BOND_SECONDS = b.comment("E3B V1: seconds ridden for ~63 % of the mount bond (the rest comes from the post-rank-5 path)")
                 .defineInRange("mountBondSeconds", 3600, 60, 1000000);
         MOUNT_BOND_HEALTH = b.comment("2026-11-13 (David): extra max health a fully bonded rider's mount gets (0.5 = +50 %), scaled by the",
@@ -497,8 +502,25 @@ public final class RallyConfig {
                 .defineInRange("ledgerPageSize", 500, 50, 2000); // E3B R6 (B9): 2000 rows came close to the 1 MiB payload cap
         ARROW_TTL_TICKS = b.comment("F504 (O9): arrows (not tridents, not player-owned) that have lain still this many ticks are",
                         "removed, checked once a second per level (event/ArrowCleanup). 0 = off (default). Measured as the sim tag",
-                        "arrows:ttl:N in F406/F492/F501; David approved 100 ticks in issue #5 (2026-12-14), not on by default yet")
-                .defineInRange("arrowTtlTicks", 0, 0, 2000);
+                        "arrows:ttl:N in F406/F492/F501; David approved 100 ticks in issue #5 (2026-12-14); 100 by default since F564")
+                .defineInRange("arrowTtlTicks", 100, 0, 2000);
+        b.pop();
+
+        b.comment("Orders (F564, 2026-12-18): measured order fixes, on by default. Each switch off = the old behaviour").push("orders");
+        FRESH_ADHOC_ORDERS = b.comment("F510: when an ad-hoc unit (guards without a squad) ends, its guards forget which version of that",
+                        "unit's order they applied, so the next unit with the same key is obeyed (chain orders 2-5 went from 0-4 % to",
+                        "~100 %). Measured tactical rule (n >= 30, two seeds, regression green), no literal yes from David: told in #5.",
+                        "Sim tag ord:fresh forces it on, off:freshAdhocOrders off")
+                .define("freshAdhocOrders", true);
+        SLOT_PLAN = b.comment("F546/F549: the guard -> slot map of a HOLD / MOVE / FALLBACK directive is computed once and read by",
+                        "every guard of it (no slot swapped mid-walk). Measured tactical rule (n >= 30, two seeds, regression green),",
+                        "no literal yes from David: told in #5. Sim tag slots:plan forces it on, off:slotPlan off")
+                .define("slotPlan", true);
+        ANCHOR_FIT = b.comment("F552/F556/F558/F560: with no point marked, a group instruction's formation is centred on the group",
+                        "(not row 0 on its centre), except with a live enemy within 32 blocks or when the instruction advances.",
+                        "A marked point is always the anchor as is. David approved the anchor package in #5 (2026-12-18).",
+                        "Sim tag off:anchorFit turns it off for a run")
+                .define("anchorFit", true);
         b.pop();
 
         b.comment("Optional systems (turn off to isolate a problem)").push("systems");

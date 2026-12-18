@@ -496,7 +496,7 @@ public final class FieldManual {
 
     /** F404 (2026-12-05), simulation tag {@code standoff:stale}: the stand-off lets go only when the siege has stalled -
      *  200 ticks without line of sight to the gunner AND 200 ticks without being hurt by a mob. Sight or a hit brings it back.
-     *  Forces the rule on for a run; in the game it is config {@code [combat] standoffStale} (F503, off by default). */
+     *  Forces the rule on for a run; in the game it is config {@code [combat] standoffStale} (F503; on by default since F564). */
     public static boolean simStaleRelease;
     /** F408 (2026-12-06): wait in ticks, set per run by SimExtras from {@code standoff:stale:N} (200 with the bare tag). */
     public static long STALE_TICKS = 200L;
@@ -506,7 +506,7 @@ public final class FieldManual {
 
     /** F503: the rule is on with the sim tag, or with config {@code [combat] standoffStale} unless {@code off:standoffStale}. */
     private static boolean staleOn() {
-        return simStaleRelease || (!simStaleOff && RallyConfig.get(RallyConfig.STANDOFF_STALE::get, Boolean.FALSE));
+        return simStaleRelease || (!simStaleOff && RallyConfig.get(RallyConfig.STANDOFF_STALE::get, Boolean.TRUE));
     }
 
     /** F503: the wait - the sim tag's {@code STALE_TICKS}, else config {@code standoffStaleTicks}. */

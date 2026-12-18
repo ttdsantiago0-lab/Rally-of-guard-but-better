@@ -19,7 +19,7 @@ import java.util.Map;
 /**
  * F504 (O9): the game-side version of the sim tag {@code arrows:ttl:N} ({@code debug/sim/SimArrows}).
  *
- * <p>Config {@code [scale] arrowTtlTicks} (0 = off, the default). Once a second per {@link ServerLevel} every living
+ * <p>Config {@code [scale] arrowTtlTicks} (0 = off; 100 by default since F564). Once a second per {@link ServerLevel} every living
  * {@link AbstractArrow} of the level (tridents excluded) is checked; one that has not moved between two passes is
  * "still" (same rule as SimArrows: {@code AbstractArrow#inGround} is protected in 1.21.1), and once it has been still for
  * at least N ticks it is discarded. Arrows owned by a player are never touched (the player picks them up). The
@@ -32,6 +32,9 @@ public final class ArrowCleanup {
     public static long culled;
     /** Sim override in ticks (tag {@code arrows:game}); 0 = read the config. Reset at the end of every sim run. */
     public static int simTtl;
+    /** F564: sim override - the game loop off for this run (tag {@code off:arrowTtl}, or the sim's own {@code arrows:ttl:N}
+     *  cull, so that measure stays as it was). Reset at the end of every sim run. */
+    public static boolean simOff;
 
     private static final class State {
         final Map<Integer, Vec3> lastPos = new HashMap<>();
@@ -43,7 +46,7 @@ public final class ArrowCleanup {
     /** The ticks in force: the sim's override, else the config; 0 = off. */
     public static int ttl() {
         if (simTtl > 0) return simTtl;
-        return RallyConfig.i(RallyConfig.ARROW_TTL_TICKS, 0);
+        return simOff ? 0 : RallyConfig.i(RallyConfig.ARROW_TTL_TICKS, 100);
     }
 
     @SubscribeEvent

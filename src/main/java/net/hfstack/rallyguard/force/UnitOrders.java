@@ -204,10 +204,10 @@ public final class UnitOrders {
 
     private static void apply(ServerLevel level, Guard guard, String key, UnitOrder order) {
         boolean slotKind = order.kind() == Kind.HOLD || order.kind() == Kind.MOVE || order.kind() == Kind.FALLBACK;
-        SlotPlan plan = simSlotPlan && slotKind && order.anchor() != null ? PLAN.get(key) : null;
+        SlotPlan plan = slotPlanOn() && slotKind && order.anchor() != null ? PLAN.get(key) : null;
         if (plan != null && plan.version() != order.version()) plan = null;
         Vec3 planned = plan == null ? null : plan.spot().get(guard.getUUID());
-        if (planned != null) { // F546 (sim only, slots:plan): the plan of this (key, version) already gives this guard its slot
+        if (planned != null) { // F546 (slots:plan; game default since F564): the plan of this (key, version) already gives this guard its slot
             net.hfstack.rallyguard.debug.sim.SimExtras.count("act:slotPlanHit");
             double tempo = (order.tempo() <= 0 ? 1.0D : order.tempo()) * tempoOf(key);
             SquadDirectives.Directive d = DIRECTIVE.get(key);
@@ -244,7 +244,7 @@ public final class UnitOrders {
                 List<Integer> exposure = formation.exposureOrder(Math.max(1, unit.size()));
                 int slot = exposure.get(Math.min(rankInUnit, exposure.size() - 1));
                 Vec3 spot = slots.get(Math.min(slot, slots.size() - 1));
-                if (simSlotPlan && plan == null) { // F546: first apply of this (key, version) makes the plan; a newcomer (plan without it) keeps today's path
+                if (slotPlanOn() && plan == null) { // F546: first apply of this (key, version) makes the plan; a newcomer (plan without it) keeps today's path
                     SlotPlan made = makePlan(formation, order, unit, slots, exposure);
                     if (PLAN.size() > 4096) PLAN.clear();
                     PLAN.put(key, made);
@@ -285,7 +285,8 @@ public final class UnitOrders {
     }
 
     /**
-     * F546 (sim only, tags {@code slots:plan} / {@code slots:near}; false = the game's behaviour). {@code simSlotPlan}:
+     * F546 (tags {@code slots:plan} / {@code slots:near}; since F564 the plan is also the game's default, key
+     * {@code [orders] slotPlan}; {@code slots:near} stays sim only). {@code simSlotPlan}:
      * the guard -> slot map of a HOLD / MOVE / FALLBACK directive is computed once per (key, version), with today's
      * order and assignment, and read by every other guard of it. {@code simSlotNear} (implies the plan, LINE only):
      * each row (same forward offset) gets the same guards as today's assignment, but inside the row guards sorted by
@@ -293,6 +294,14 @@ public final class UnitOrders {
      */
     public static boolean simSlotPlan = false;
     public static boolean simSlotNear = false;
+    /** F564: sim tag {@code off:slotPlan} - the config key is ignored in this run (slots:plan / slots:near still force it). */
+    public static boolean simSlotPlanOff = false;
+
+    /** F564: the slot plan acts if a sim tag forces it, or config {@code [orders] slotPlan} (on by default) unless off:slotPlan. */
+    public static boolean slotPlanOn() {
+        return simSlotPlan || (!simSlotPlanOff && net.hfstack.rallyguard.config.RallyConfig.get(
+                net.hfstack.rallyguard.config.RallyConfig.SLOT_PLAN::get, Boolean.TRUE));
+    }
 
     private record SlotPlan(long version, Map<UUID, Vec3> spot) {
     }
@@ -391,17 +400,26 @@ public final class UnitOrders {
     }
 
     /**
-     * F510 (sim only, tag {@code ord:fresh}, false = the game's behaviour): unbinding an ad-hoc unit also forgets which
+     * F510 (tag {@code ord:fresh}; the game's default since F564, key {@code [orders] freshAdhocOrders}): unbinding an ad-hoc unit also forgets which
      * version of that key each of its guards applied, and the cached member list of the key. The next ad-hoc unit
      * often gets the SAME key (same first guard) and restarts at version 1, which the old APPLIED entry would discard.
      */
     public static boolean simFreshAdhoc = false;
+    /** F564: sim tag {@code off:freshAdhocOrders} - the config key is ignored in this run (ord:fresh still forces it). */
+    public static boolean simFreshAdhocOff = false;
+
+    /** F564: fresh ad-hoc units act if ord:fresh forces it, or config {@code [orders] freshAdhocOrders} (on by default). */
+    public static boolean freshAdhocOn() {
+        return simFreshAdhoc || (!simFreshAdhocOff && net.hfstack.rallyguard.config.RallyConfig.get(
+                net.hfstack.rallyguard.config.RallyConfig.FRESH_ADHOC_ORDERS::get, Boolean.TRUE));
+    }
 
     public static void unbindAdhoc(String key) {
         java.util.Set<UUID> set = ADHOC_MEMBERS.remove(key);
+        boolean fresh = freshAdhocOn();
         if (set != null) for (UUID id : set) {
             ADHOC.remove(id, key);
-            if (simFreshAdhoc) {
+            if (fresh) {
                 Applied a = APPLIED.get(id);
                 if (a != null && a.key().equals(key)) {
                     APPLIED.remove(id);
@@ -409,7 +427,7 @@ public final class UnitOrders {
                 }
             }
         }
-        if (simFreshAdhoc) MEMBERS.remove(key);
+        if (fresh) MEMBERS.remove(key);
         PLAN.remove(key); // F546
         ORDERS.remove(key);
         DIRECTIVE.remove(key);

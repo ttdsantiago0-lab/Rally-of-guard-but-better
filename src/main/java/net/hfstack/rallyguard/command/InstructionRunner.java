@@ -148,10 +148,10 @@ public final class InstructionRunner {
     /** F506 (sim only): tag {@code off:holdFirm} - the config key is ignored in this run. */
     public static boolean simHoldFirmOff;
 
-    /** F506: hold:firm acts if the sim tag forces it, or the config key is on (off by default; off:holdFirm in sim). */
+    /** F506: hold:firm acts if the sim tag forces it, or the config key is on (on by default since F564; off:holdFirm in sim). */
     public static boolean holdFirmOn() {
         return simHoldFirm || (!simHoldFirmOff && net.hfstack.rallyguard.config.RallyConfig.get(
-                net.hfstack.rallyguard.config.RallyConfig.HOLD_FIRM::get, Boolean.FALSE));
+                net.hfstack.rallyguard.config.RallyConfig.HOLD_FIRM::get, Boolean.TRUE));
     }
     /** F310 (sim only): tag {@code hold:nokite} - an archer under HOLD takes no step back from melee (FieldManual). */
     public static boolean simHoldNoKite;
@@ -667,7 +667,7 @@ public final class InstructionRunner {
     }
 
     /**
-     * F552 (sim only for now, tag ord:anchorFit): the anchor that puts the centre of the formation's slots on
+     * F552 (sim tag ord:anchorFit; in the game since F564 through {@link #fitFor}): the anchor that puts the centre of the formation's slots on
      * {@code centre} (Formation puts row 0 on the anchor and the rest behind it). Pure; any shape; y untouched.
      */
     public static Vec3 fitAnchor(Vec3 centre, float facing, net.hfstack.rallyguard.formation.FormationShape shape,
@@ -684,6 +684,54 @@ public final class InstructionRunner {
         x /= slots.size();
         z /= slots.size();
         return new Vec3(centre.x + (centre.x - x), centre.y, centre.z + (centre.z - z));
+    }
+
+    /** F556/F564: no anchor fit with a live enemy this close (blocks, horizontal) to the group centre. */
+    public static final double FIT_CALM_R = 32.0D;
+
+    /**
+     * F564: the anchor fit decision, one copy for the game ({@code InstructionOrder.execute}, no point marked) and the
+     * sim chain (SimExtras). {@code anchor} = the fitted anchor (or {@code centre} unchanged), {@code shift} = blocks
+     * moved, {@code calmSkip} / {@code advanceSkip} = why it was not fitted.
+     */
+    public record Fit(Vec3 anchor, double shift, boolean calmSkip, boolean advanceSkip) {
+    }
+
+    /**
+     * F564 (was F552/F556/F558 inside SimExtras): with {@code calm} no fit when {@code enemyNear} (a live enemy within
+     * {@link #FIT_CALM_R}); with {@code noAdvance} no fit when the group's mode advances (its own advanceAnchor already
+     * moves the anchor). Otherwise {@link #fitAnchor} with the behaviour's shape and density. Pure apart from the profile.
+     */
+    public static Fit fitFor(Vec3 centre, float facing, InstructionInterpreter.Instruction ins, List<Guard> group,
+                             boolean enemyNear, boolean calm, boolean noAdvance) {
+        if (calm && enemyNear) return new Fit(centre, 0.0D, true, false);
+        InstructionInterpreter.Behavior b = ins == null || group.isEmpty() ? null
+                : InstructionInterpreter.resolve(ins, GroupProfile.of(group));
+        if (noAdvance && b != null) {
+            InstructionInterpreter.Mode m = b.mode();
+            if (m == InstructionInterpreter.Mode.ADVANCE || m == InstructionInterpreter.Mode.ADVANCE_TURNS
+                    || m == InstructionInterpreter.Mode.FLANK_ADVANCE) return new Fit(centre, 0.0D, false, true);
+        }
+        Vec3 fit = b == null || b.shape() == null ? centre : fitAnchor(centre, facing, b.shape(),
+                FormationLayout.DEFAULT.withDensity(b.density() == null ? FormationLayout.Density.NORMAL : b.density()),
+                group.size());
+        return new Fit(fit, Math.hypot(fit.x - centre.x, fit.z - centre.z), false, false);
+    }
+
+    /** F564: a live real enemy of {@code ref} within {@code r} blocks (horizontal) of {@code centre} (one query). */
+    public static boolean enemyWithin(ServerLevel level, Guard ref, Vec3 centre, double r) {
+        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(centre, centre).inflate(r, 12.0D, r),
+                LivingEntity::isAlive)) {
+            if (VeterancyEvents.realEnemy(ref, e) && Math.hypot(e.getX() - centre.x, e.getZ() - centre.z) <= r) return true;
+        }
+        return false;
+    }
+
+    /** F564: config {@code [orders] anchorFit} (on by default; the sim's tag off:anchorFit turns it off for a run). */
+    public static boolean simAnchorFitOff;
+
+    public static boolean anchorFitOn() {
+        return !simAnchorFitOff && RallyConfig.get(RallyConfig.ANCHOR_FIT::get, Boolean.TRUE);
     }
 
     public static Vec3 centre(List<Guard> members) {

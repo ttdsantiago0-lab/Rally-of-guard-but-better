@@ -118,9 +118,9 @@ final class AdvancedCore {
         return Decision.of(Rung.ADVANCE, opener ? DecisionReason.OPEN_ENCOUNTER : DecisionReason.ENGAGE);
     }
 
-    /** F531: {@code [veterancy] outnumberedNeedsHurt}; false (today's rule) if the config isn't readable. */
+    /** F531: {@code [veterancy] outnumberedNeedsHurt}; on by default since F564 (also if the config isn't readable). */
     private static boolean outnumberedNeedsHurt() {
         return net.hfstack.rallyguard.config.RallyConfig.get(
-                net.hfstack.rallyguard.config.RallyConfig.OUTNUMBERED_NEEDS_HURT::get, Boolean.FALSE);
+                net.hfstack.rallyguard.config.RallyConfig.OUTNUMBERED_NEEDS_HURT::get, Boolean.TRUE);
     }
 }

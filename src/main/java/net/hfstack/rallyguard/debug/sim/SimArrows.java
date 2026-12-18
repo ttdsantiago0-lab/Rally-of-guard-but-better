@@ -52,9 +52,11 @@ public final class SimArrows {
             gameCulledAtStart = ArrowCleanup.culled;
             ArrowCleanup.simTtl = GAME_TTL;
             SimExtras.put("arrowTtlCfg", net.hfstack.rallyguard.config.RallyConfig.i(
-                    net.hfstack.rallyguard.config.RallyConfig.ARROW_TTL_TICKS, 0)); // proof: the key itself stays 0
+                    net.hfstack.rallyguard.config.RallyConfig.ARROW_TTL_TICKS, 100)); // proof: the key itself (100 by default since F564)
             return;
         }
+        gameCulledAtStart = ArrowCleanup.culled; // F564: the game loop runs by default; its culls this run are reported
+        if (s.tags().contains("off:arrowTtl")) ArrowCleanup.simOff = true; // F564: the game loop off for this run
         for (String t : s.tags()) {
             if (!t.startsWith("arrows:ttl:")) continue;
             try {
@@ -63,7 +65,10 @@ public final class SimArrows {
                 ttl = -1;
             }
         }
-        if (ttl > 0) SimExtras.put("arrowsTtl", ttl); // proof in the telemetry
+        if (ttl > 0) {
+            SimExtras.put("arrowsTtl", ttl); // proof in the telemetry
+            ArrowCleanup.simOff = true; // F564: the sim's own cull alone, as it was measured (the game loop would double it)
+        }
     }
 
     /** Once a second during the fight (same pass as SimGround): count, stuck count, and the ttl cull. */
@@ -122,8 +127,11 @@ public final class SimArrows {
         if (game) { // F504: what the game loop did over this run
             SimExtras.put("arrowsTtl", ArrowCleanup.ttl());
             SimExtras.put("arrowsCulled", ArrowCleanup.culled - gameCulledAtStart);
-        } else {
+        } else if (ttl > 0) {
             SimExtras.put("arrowsCulled", culled);
+        } else { // F564: no sim cull - what the game loop (config default 100, 0 under off:arrowTtl) did this run
+            SimExtras.put("arrowsTtl", ArrowCleanup.ttl());
+            SimExtras.put("arrowsCulled", ArrowCleanup.culled - gameCulledAtStart);
         }
         restore();
     }
@@ -133,6 +141,7 @@ public final class SimArrows {
         ttl = -1;
         game = false;
         ArrowCleanup.simTtl = 0; // F504: the game loop never stays forced on after a run
+        ArrowCleanup.simOff = false; // F564: nor forced off
         LAST_POS.clear();
         STILL_SINCE.clear();
     }

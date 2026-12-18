@@ -84,6 +84,7 @@ public final class SimExtras {
 
     public static void begin(SimScenario s) {
         scenario = s;
+        SimConfidence.begin(s); // F565: conf:probe (measure only)
         perfStart = net.hfstack.rallyguard.debug.Perf.snapshot(); // E3B S: per-system cost of this run
         net.hfstack.rallyguard.debug.Perf.beginRun(); // F56: per-run worst tick per system and of the server
         ATTRS.clear();
@@ -105,6 +106,9 @@ public final class SimExtras {
         net.hfstack.rallyguard.tactics.Tactics.simPrioReal = s.tags().contains("prio:real"); // F511
         net.hfstack.rallyguard.tactics.Tactics.simPrioShield = s.tags().contains("prio:shield"); // F554
         net.hfstack.rallyguard.force.UnitOrders.simFreshAdhoc = s.tags().contains("ord:fresh"); // F510
+        net.hfstack.rallyguard.force.UnitOrders.simFreshAdhocOff = s.tags().contains("off:freshAdhocOrders"); // F564
+        net.hfstack.rallyguard.force.UnitOrders.simSlotPlanOff = s.tags().contains("off:slotPlan"); // F564
+        net.hfstack.rallyguard.command.InstructionRunner.simAnchorFitOff = s.tags().contains("off:anchorFit"); // F564
         net.hfstack.rallyguard.force.UnitOrders.simSlotNear = s.tags().contains("slots:near"); // F546
         net.hfstack.rallyguard.force.UnitOrders.simSlotPlan = s.tags().contains("slots:plan") || net.hfstack.rallyguard.force.UnitOrders.simSlotNear; // F546
         net.hfstack.rallyguard.combat.FieldManual.simNoScoot = s.tags().contains("off:scoot"); // F106
@@ -643,6 +647,7 @@ public final class SimExtras {
         }
         if (scenario == null) return;
         samples++;
+        SimConfidence.sample(blue, red); // F565: no-op without conf:probe
         for (LivingEntity b : blue) { // F338: which gun goal each blue guard has, once, at its first second with a target
             if (b instanceof Guard g && g.isAlive() && g.getTarget() != null && GUN_GOAL_SEEN.add(g.getUUID())) {
                 if (net.hfstack.rallyguard.compat.ScorchedGunsCompat.hasRawGoal(g)) net.hfstack.rallyguard.debug.SimProbe.count(g, "gun:rawGoal");
@@ -1792,9 +1797,6 @@ public final class SimExtras {
         }
     }
 
-    /** F556 (sim only, ord:anchorFitCalm): no anchor fit with a live red this close (blocks, horizontal) to the centre. */
-    private static final double FIT_CALM_R = 32.0D;
-
     /** Once a second (sample): the next order of the chain once its second has come. */
     private static void chainSample(List<LivingEntity> red) {
         if (chLevel == null || chNext >= CH_NAME.size() || samples < CH_SEC.get(chNext)) return;
@@ -1825,45 +1827,49 @@ public final class SimExtras {
         }
         ordMark(alive); // F235 (no-op without ordResp)
         if (!alive.isEmpty() && ins != null) {
-            // F546 (sim only, ord:anchorCentre): the group centre as anchor, as the game gives (InstructionOrder.execute)
-            Vec3 anchor = scenario.tags().contains("ord:anchorCentre") ? InstructionRunner.centre(alive) : alive.get(0).position();
-            boolean fitSkip = false;
-            if (scenario.tags().contains("ord:anchorCentre") && scenario.tags().contains("ord:anchorFit")
-                    && scenario.tags().contains("ord:anchorFitCalm")) {
-                // F556 (sim only): no fit while a live red is within FIT_CALM_R (horizontal) of the group centre
-                for (LivingEntity r : red) {
-                    if (r.isAlive() && Math.hypot(r.getX() - anchor.x, r.getZ() - anchor.z) <= FIT_CALM_R) { fitSkip = true; break; }
+            // F564: with no ord:anchor* tag the chain takes the GAME's anchor (InstructionOrder.execute, no point marked):
+            // the group centre, fitted through InstructionRunner.fitFor (calm + no-advance) while [orders] anchorFit is on
+            // (off:anchorFit turns it off). Any ord:anchor* tag keeps the old sim arms exactly: first guard as anchor
+            // (ord:anchorFirst or any other ord:anchor* tag without ord:anchorCentre), F546 centre, F552 fit, F556 calm,
+            // F558 no-advance.
+            boolean legacy = false;
+            for (String tg : scenario.tags()) if (tg.startsWith("ord:anchor")) { legacy = true; break; }
+            Vec3 anchor;
+            boolean fit, calm, noAdv;
+            if (legacy) {
+                boolean centred = scenario.tags().contains("ord:anchorCentre");
+                anchor = centred ? InstructionRunner.centre(alive) : alive.get(0).position();
+                fit = centred && scenario.tags().contains("ord:anchorFit");
+                calm = fit && scenario.tags().contains("ord:anchorFitCalm");
+                noAdv = calm && scenario.tags().contains("ord:anchorFitNoAdvance");
+            } else {
+                anchor = InstructionRunner.centre(alive);
+                fit = InstructionRunner.anchorFitOn();
+                calm = fit;
+                noAdv = fit;
+            }
+            if (fit) {
+                boolean near = false;
+                if (calm) for (LivingEntity r : red) {
+                    if (r.isAlive() && Math.hypot(r.getX() - anchor.x, r.getZ() - anchor.z) <= InstructionRunner.FIT_CALM_R) {
+                        near = true;
+                        break;
+                    }
                 }
-                EXTRA.put(p + "FitSkip", fitSkip ? 1.0D : 0.0D);
-                if (fitSkip) {
+                InstructionRunner.Fit f = InstructionRunner.fitFor(anchor, chYaw, ins, alive, near, calm, noAdv);
+                if (calm) EXTRA.put(p + "FitSkip", f.calmSkip() ? 1.0D : 0.0D);
+                if (noAdv && !f.calmSkip()) EXTRA.put(p + "FitSkipAdv", f.advanceSkip() ? 1.0D : 0.0D);
+                if (f.calmSkip()) {
                     EXTRA.put(p + "FitShift", 0.0D);
                     count("act:anchorFitSkip");
-                }
-            }
-            if (!fitSkip && scenario.tags().contains("ord:anchorCentre") && scenario.tags().contains("ord:anchorFit")
-                    && scenario.tags().contains("ord:anchorFitCalm") && scenario.tags().contains("ord:anchorFitNoAdvance")) {
-                // F558 (sim only): no fit when the order's mode advances (its own advanceAnchor already moves the anchor)
-                InstructionInterpreter.Behavior ba = InstructionInterpreter.resolve(ins, GroupProfile.of(alive));
-                InstructionInterpreter.Mode m = ba == null ? null : ba.mode();
-                boolean adv = m == InstructionInterpreter.Mode.ADVANCE || m == InstructionInterpreter.Mode.ADVANCE_TURNS
-                        || m == InstructionInterpreter.Mode.FLANK_ADVANCE;
-                EXTRA.put(p + "FitSkipAdv", adv ? 1.0D : 0.0D);
-                if (adv) {
-                    fitSkip = true;
+                } else if (f.advanceSkip()) {
                     EXTRA.put(p + "FitShift", 0.0D);
                     count("act:anchorFitSkipAdv");
+                } else {
+                    EXTRA.put(p + "FitShift", f.shift());
+                    count("act:anchorFit");
+                    anchor = f.anchor();
                 }
-            }
-            if (!fitSkip && scenario.tags().contains("ord:anchorCentre") && scenario.tags().contains("ord:anchorFit")) {
-                // F552 (sim only): the slots' centre on the group centre, not row 0 on it
-                InstructionInterpreter.Behavior b = InstructionInterpreter.resolve(ins, GroupProfile.of(alive));
-                Vec3 fit = b == null || b.shape() == null ? anchor : InstructionRunner.fitAnchor(anchor, chYaw, b.shape(),
-                        net.hfstack.rallyguard.formation.FormationLayout.DEFAULT.withDensity(
-                                b.density() == null ? net.hfstack.rallyguard.formation.FormationLayout.Density.NORMAL : b.density()),
-                        alive.size());
-                EXTRA.put(p + "FitShift", Math.hypot(fit.x - anchor.x, fit.z - anchor.z));
-                count("act:anchorFit");
-                anchor = fit;
             }
             List<String> started = InstructionRunner.start(chLevel, chOwner, alive, ins, anchor, chYaw);
             boolean loose = false; // F515: "-=FAMILY" = the loose ad-hoc branch (key adhoc#owner#uuid)
@@ -2401,6 +2407,7 @@ public final class SimExtras {
     }
 
     public static void finish(SimRun r) {
+        SimConfidence.finish(); // F565: conf:* keys (nothing without conf:probe)
         holdFinish(); // F173: before blueSide is cleared
         if (ordTick0 >= 0) ordWrite(); // F235
         ordReset(false);
