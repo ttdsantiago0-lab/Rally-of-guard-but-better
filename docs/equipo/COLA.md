@@ -25,7 +25,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 - [[Indicaciones 2026-12-18]] (`docs/equipo/indicaciones/Indicaciones 2026-12-18.md`)
 
-## Vivas (42)
+## Vivas (44)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -71,6 +71,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F575]] | O3 | hecha | 2026-12-18 | Cuerno al ordenar la retirada (D-0030) |
 | [[F576]] | O3 | hecha | 2026-12-18 | Línea de crónica en el chat al cerrar la pelea de una escuadra |
 | [[F578]] | O9 | lanzada | 2026-12-18 | Escala: ¿475 por bando cumple con los valores del juego, sin etiqueta? |
+| [[F580]] | O7 | pendiente | 2026-12-18 | Las cuatro órdenes a 100 con los valores del juego: ¿p90 ≤ 3 s? |
+| [[F581]] | O4 | pendiente | 2026-12-18 | Monturas nuevas 1: ¿lleva un guardia un camello a la pelea? |
 
 ## Cerradas recientes (20 de 548; todas en las notas de objetivo)
 
