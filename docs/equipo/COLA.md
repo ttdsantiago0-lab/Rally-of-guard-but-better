@@ -67,13 +67,12 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F483]] |  | descartada | 2026-12-11 | Escolta roja: 2.º lote `main` contra rama (unión n = 64 por brazo) |
-| [[F560]] | O7 | leído | 2026-12-17 | Ancla sin ajuste al avanzar: 2.º lote |
+| [[F562]] | O7 | pendiente | 2026-12-18 | RETIRARSE en contacto dentro de una cadena: ¿repliegue peleando o huida al refugio? |
 
-## Cerradas recientes (20 de 532; todas en las notas de objetivo)
+## Cerradas recientes (20 de 533; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F541]] | O7 | SE MANTIENE |
 | [[F542]] | O7 | SE MANTIENE ≥ 1,5× |
 | [[F543]] | O7 | CIFRA SIN SESGO |
 | [[F544]] | O7 | NEUTRO |
@@ -92,6 +91,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F557]] | O7 | CONFIRMA SALVO ORDEN 4 |
 | [[F558]] | O7 | REGLA LIMPIA |
 | [[F559]] | O2 | falló el lote (prueba de vida: el tope no muerde) |
+| [[F560]] | O7 | PIERDE LA CALMA DE LA 3 |
 | [[F561]] | O2 | NO PAGA |
 
 ## Objetivos
@@ -108,6 +108,6 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 
 ## Bitácora
 
-[[Turnos 2026-12-08]] · [[Turnos 2026-12-09]] · [[Turnos 2026-12-10]] · [[Turnos 2026-12-11]] · [[Turnos 2026-12-15]] · [[Turnos 2026-12-16]] · [[Turnos 2026-12-17]] (las anteriores en `docs/equipo/turnos/`)
+[[Turnos 2026-12-09]] · [[Turnos 2026-12-10]] · [[Turnos 2026-12-11]] · [[Turnos 2026-12-15]] · [[Turnos 2026-12-16]] · [[Turnos 2026-12-17]] · [[Turnos 2026-12-18]] (las anteriores en `docs/equipo/turnos/`)
 
 <!-- fin del índice: lo que se escriba debajo de esta línea se migra a notas con tools/cola_grafo.py -->
