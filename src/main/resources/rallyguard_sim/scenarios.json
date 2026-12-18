@@ -10921,6 +10921,27 @@
    ],
    "seeds": 30,
    "minutes": 3
+  },
+  "t580-ordenes": {
+   "scenarios": [
+    "t580-avanzar-100",
+    "t580-flanquear-100",
+    "t580-retirarse-100",
+    "t580-mantener-100",
+    "t580-retirarse-16",
+    "t580-avanzar-16"
+   ],
+   "seeds": 30,
+   "minutes": 4
+  },
+  "t581-camello": {
+   "scenarios": [
+    "t581-caballo",
+    "t581-camello",
+    "t581-pie"
+   ],
+   "seeds": 30,
+   "minutes": 3
   }
  },
  "checks": [
@@ -173813,6 +173834,280 @@
    "red": {
     "kind": "vindicator",
     "count": 16,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t580-avanzar-100",
+   "terrain": "flat",
+   "distance": 48,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "instruction:AVANZAR",
+    "instructionAt:10",
+    "ordResp",
+    "nostuck",
+    "refuge:24"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 100,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 100
+   },
+   "minutes": 4,
+   "note": "F580: copia de t571-avanzar-stagger, instruction:AVANZAR, count = 100 v 100"
+  },
+  {
+   "id": "t580-flanquear-100",
+   "terrain": "flat",
+   "distance": 48,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "instruction:FLANQUEAR",
+    "instructionAt:10",
+    "ordResp",
+    "nostuck",
+    "refuge:24"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 100,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 100
+   },
+   "minutes": 4,
+   "note": "F580: copia de t571-avanzar-stagger, instruction:FLANQUEAR, count = 100 v 100"
+  },
+  {
+   "id": "t580-retirarse-100",
+   "terrain": "flat",
+   "distance": 48,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "instruction:RETIRARSE",
+    "instructionAt:10",
+    "ordResp",
+    "nostuck",
+    "refuge:24"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 100,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 100
+   },
+   "minutes": 4,
+   "note": "F580: copia de t571-avanzar-stagger, instruction:RETIRARSE, count = 100 v 100"
+  },
+  {
+   "id": "t580-mantener-100",
+   "terrain": "flat",
+   "distance": 48,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "instruction:MANTENER_LINEA",
+    "instructionAt:10",
+    "ordResp",
+    "nostuck",
+    "refuge:24"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 100,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 100
+   },
+   "minutes": 4,
+   "note": "F580: copia de t571-avanzar-stagger, instruction:MANTENER_LINEA, count = 100 v 100"
+  },
+  {
+   "id": "t580-retirarse-16",
+   "terrain": "flat",
+   "distance": 48,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "instruction:RETIRARSE",
+    "instructionAt:10",
+    "ordResp",
+    "nostuck",
+    "refuge:24"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 16
+   },
+   "minutes": 4,
+   "note": "F580: copia de t571-avanzar-stagger, instruction:RETIRARSE, count = 16 v 16"
+  },
+  {
+   "id": "t580-avanzar-16",
+   "terrain": "flat",
+   "distance": 48,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "instruction:AVANZAR",
+    "instructionAt:10",
+    "ordResp",
+    "nostuck",
+    "refuge:24"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 16
+   },
+   "minutes": 4,
+   "note": "F580: copia de t571-avanzar-stagger, instruction:AVANZAR, count = 16 v 16"
+  },
+  {
+   "id": "t581-caballo",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:pillager",
+    "comp:cab",
+    "food:pack",
+    "off:morale",
+    "lab:C",
+    "family:fuego",
+    "rider:kite",
+    "redHand:scguns:pax",
+    "measuredist",
+    "arena:160",
+    "unit:4"
+   ],
+   "note": "F581: copia de t323-p32-hoy (control)",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield@m=4,archer@m=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 32,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t581-camello",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:pillager",
+    "comp:cab",
+    "food:pack",
+    "off:morale",
+    "lab:C",
+    "family:fuego",
+    "rider:kite",
+    "redHand:scguns:pax",
+    "measuredist",
+    "arena:160",
+    "unit:4",
+    "mount:camel"
+   ],
+   "note": "F581: copia de t323-p32-hoy, tags = ['mount:camel']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield@m=4,archer@m=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 32,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t581-pie",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:pillager",
+    "comp:cab",
+    "food:pack",
+    "off:morale",
+    "lab:C",
+    "family:fuego",
+    "rider:kite",
+    "redHand:scguns:pax",
+    "measuredist",
+    "arena:160",
+    "unit:4"
+   ],
+   "note": "F581: copia de t323-p32-hoy, blueSpec = {'role': 'mix:shield=4,archer=4'}",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 32,
     "role": "native",
     "rank": 0,
     "formation": "LINE",

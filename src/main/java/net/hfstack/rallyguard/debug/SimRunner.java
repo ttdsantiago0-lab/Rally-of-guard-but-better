@@ -38,6 +38,8 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.animal.camel.Camel;
+import net.minecraft.world.entity.animal.horse.AbstractHorse;
 import net.minecraft.world.entity.animal.horse.Horse;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Zombie;
@@ -340,6 +342,7 @@ public final class SimRunner {
         if (vip != null && escortTick()) return;
         if (marchShape != null && tick % 20 == 0) marchTick();
         if (tick % 20 == 0) {
+            rideTick(); // F581: measure only
             adoptConverted();
             reorderTick(); // F167: off without reorder:N
             drive();
@@ -636,6 +639,9 @@ public final class SimRunner {
         for (List<LivingEntity> u : UNITS) u.clear();
         for (Set<UUID> l : LEADERS) l.clear();
         MOUNTS.clear();
+        RIDE_LAST.clear(); // F581
+        RIDE_DIST.clear();
+        camelSitSec = 0;
         SimProbe.begin();
         net.hfstack.rallyguard.debug.sim.SimExtras.begin(scenario); // E3B block S
         net.hfstack.rallyguard.debug.sim.SimGround.begin(level, scenario); // F204: item count; tag noloot
@@ -1427,8 +1433,12 @@ public final class SimRunner {
     }
 
     private static void mount(int side, Guard guard, BlockPos pos) {
-        Horse horse = EntityType.HORSE.spawn(level, pos, MobSpawnType.COMMAND);
+        // F581 (O4, sim only): mount:camel spawns a camel instead of a horse; without the tag this is the old horse.
+        boolean camel = scenario != null && scenario.tags().contains("mount:camel");
+        AbstractHorse horse = camel ? EntityType.CAMEL.spawn(level, pos, MobSpawnType.COMMAND)
+                : EntityType.HORSE.spawn(level, pos, MobSpawnType.COMMAND);
         if (horse == null) return;
+        if (horse instanceof Camel c && c.isCamelSitting()) c.standUpInstantly(); // F581: a sitting camel can't move
         horse.setTamed(true);
         horse.equipSaddle(new ItemStack(Items.SADDLE), null);
         horse.setPersistenceRequired();
@@ -1437,14 +1447,56 @@ public final class SimRunner {
         if (scenario != null) mountSpeed(horse); // F104: mount:speed:<v>, every horse the same base speed
         guard.startRiding(horse, true);
         MOUNTS.add(horse);
+        if (side == 0) RIDE_LAST.put(horse, horse.position()); // F581: riding / distance counters (measure only)
         net.hfstack.rallyguard.debug.sim.SimAiLod.track(horse, side); // F127 (F267: with side)
+    }
+
+    // ==== F581 (O4): does a guard stay in the saddle? Measure only, blue mounts spawned by mount() ====
+    private static final java.util.Map<Entity, Vec3> RIDE_LAST = new java.util.LinkedHashMap<>();
+    private static final java.util.Map<Entity, Double> RIDE_DIST = new java.util.HashMap<>();
+    private static int camelSitSec;
+
+    /** Share (%) of the blue guards spawned in a saddle that still ride one of those mounts. */
+    private static double ridingPct() {
+        if (RIDE_LAST.isEmpty()) return 0.0D;
+        int n = 0;
+        for (Guard g : guardsOf(0)) if (g.getVehicle() != null && RIDE_LAST.containsKey(g.getVehicle())) n++;
+        return 100.0D * n / RIDE_LAST.size();
+    }
+
+    /** Once a second: horizontal distance walked by each living blue mount; riding10 at 10 s of fight. */
+    private static void rideTick() {
+        if (RIDE_LAST.isEmpty()) return;
+        for (java.util.Map.Entry<Entity, Vec3> e : RIDE_LAST.entrySet()) {
+            Entity m = e.getKey();
+            if (!m.isAlive()) continue;
+            Vec3 now = m.position();
+            double dx = now.x - e.getValue().x, dz = now.z - e.getValue().z;
+            RIDE_DIST.merge(m, Math.sqrt(dx * dx + dz * dz), Double::sum);
+            e.setValue(now);
+            if (m instanceof Camel c && c.isVehicle() && c.isCamelSitting()) camelSitSec++;
+        }
+        if (tick == 200) net.hfstack.rallyguard.debug.sim.SimExtras.put("riding10", ridingPct());
+    }
+
+    /** End of run: mountKind (1 = camel, 0 = horse), ridingEnd (%), mountDist (mean blocks per mount). */
+    private static void rideEnd() {
+        if (RIDE_LAST.isEmpty()) return;
+        boolean camel = RIDE_LAST.keySet().iterator().next() instanceof Camel;
+        net.hfstack.rallyguard.debug.sim.SimExtras.put("mountKind", camel ? 1.0D : 0.0D);
+        net.hfstack.rallyguard.debug.sim.SimExtras.put(camel ? "mountKind:camel" : "mountKind:horse", 1.0D);
+        net.hfstack.rallyguard.debug.sim.SimExtras.put("ridingEnd", ridingPct());
+        double sum = 0.0D;
+        for (Entity m : RIDE_LAST.keySet()) sum += RIDE_DIST.getOrDefault(m, 0.0D);
+        net.hfstack.rallyguard.debug.sim.SimExtras.put("mountDist", sum / RIDE_LAST.size());
+        if (camel) net.hfstack.rallyguard.debug.sim.SimExtras.put("camelSitSec", camelSitSec);
     }
 
     /**
      * F104 (O4, sim only): {@code mount:speed:<v>} sets every blue horse's base movement speed to {@code v} (vanilla
      * horses roll 0.1125-0.3375 in finalizeSpawn, which {@code EntityType.spawn} has already run). No tag: untouched.
      */
-    private static void mountSpeed(Horse horse) {
+    private static void mountSpeed(AbstractHorse horse) {
         String v = scenario.tag("mount:speed");
         if (v.isEmpty()) return;
         AttributeInstance inst = horse.getAttribute(Attributes.MOVEMENT_SPEED);
@@ -1482,7 +1534,7 @@ public final class SimRunner {
      * (extra armour points, a stand-in for a better armour than diamond), {@code horseHealth:P} (+P % max health, the
      * strongest "bond" boost), {@code horse:frontShield} (projectiles from the front 120 degrees do nothing).
      */
-    private static void mountKit(Horse horse) {
+    private static void mountKit(AbstractHorse horse) {
         String armor = scenario.tag("horseArmor");
         net.minecraft.world.item.Item it = switch (armor) {
             case "iron" -> Items.IRON_HORSE_ARMOR;
@@ -1497,7 +1549,7 @@ public final class SimRunner {
         if (addAttr(horse, Attributes.MAX_HEALTH, scenario.tag("horseHealth"), true)) horse.setHealth(horse.getMaxHealth());
     }
 
-    private static boolean addAttr(Horse horse, net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> attr,
+    private static boolean addAttr(AbstractHorse horse, net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> attr,
                                    String value, boolean percent) {
         if (value.isEmpty()) return false;
         AttributeInstance inst = horse.getAttribute(attr);
@@ -2026,6 +2078,7 @@ public final class SimRunner {
         net.hfstack.rallyguard.debug.sim.SimExtras.refugeEnd(UNITS.get(0), UNITS.get(1)); // F5
         net.hfstack.rallyguard.debug.sim.SimCombatStats.mountsEnd(MOUNTS); // F2 (2026-11-11): cavalry diagnosis
         mountSpeedReport(); // F104
+        rideEnd(); // F581
         net.hfstack.rallyguard.debug.sim.AttractionProbe.end(UNITS.get(1).isEmpty() || !(UNITS.get(1).get(0) instanceof net.minecraft.world.entity.Mob m0) ? null : m0); // F1
         net.hfstack.rallyguard.debug.sim.SimVillageStats.end(arena, scenario, guardsOf(0), UNITS.get(1)); // F29
         net.hfstack.rallyguard.debug.sim.SimCombatStats.end();

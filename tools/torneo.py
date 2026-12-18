@@ -10015,6 +10015,54 @@ def gen_espera571(seeds=30):
     assert len(presets['t571-espera']['scenarios']) == 6
     save(d); print(','.join(presets))
 
+def gen_orden580(seeds=30):
+    """F580 (O7): las cuatro órdenes a 100 con los valores del juego (leaderWait = stagger, sin etiqueta). Copias de
+    t571-avanzar-stagger cambiando solo instruction:<X> (en su sitio) y el tamaño (azul y rojo): t580-<orden>-100
+    (AVANZAR, FLANQUEAR, RETIRARSE, MANTENER_LINEA) y t580-<retirarse|avanzar>-16 (16 contra 16). Preset
+    t580-ordenes, n = 30, sin mods, seed 82200 pareada. Sin Java."""
+    d = load()
+    src = 't571-avanzar-stagger'
+    filas = tuple((f't580-{k}-{n}', src, {'blue': n, 'red': n}) for k, n in
+                  (('avanzar', 100), ('flanquear', 100), ('retirarse', 100), ('mantener', 100),
+                   ('retirarse', 16), ('avanzar', 16)))
+    ins = {'avanzar': 'AVANZAR', 'flanquear': 'FLANQUEAR', 'retirarse': 'RETIRARSE', 'mantener': 'MANTENER_LINEA'}
+    presets = _copies(d, filas, 't580-', 'F580', lambda sid: 't580-ordenes', seeds)
+    by = {sc['id']: sc for sc in d['scenarios']}
+    base = by[src]
+    for sid, _, ch in filas:  # la instrucción se cambia en su sitio; control: solo instruction: y count difieren
+        sc = by[sid]
+        sc['tags'] = [f'instruction:{ins[sid.split("-")[1]]}' if t.startswith('instruction:') else t for t in sc['tags']]
+        sc['note'] = f'F580: copia de {src}, instruction:{ins[sid.split("-")[1]]}, count = {ch["blue"]} v {ch["red"]}'
+        assert not any(t == 'off:leaderWait' or t.startswith('ord:') for t in sc['tags']), sid
+        a, b = json.loads(json.dumps(sc)), json.loads(json.dumps(base))
+        for x in (a, b):
+            for k in ('id', 'note'):
+                x.pop(k, None)
+            x['blue'].pop('count'); x['red'].pop('count')
+            x['tags'] = [t for t in x['tags'] if not t.startswith('instruction:')]
+        assert a == b, sid
+        assert sum(t.startswith('instruction:') for t in sc['tags']) == 1, sid
+    assert len(presets['t580-ordenes']['scenarios']) == 6
+    save(d); print(','.join(presets))
+
+def gen_camello581(seeds=30):
+    """F581 (O4): ¿lleva un guardia un camello a la pelea? Copias de t323-p32-hoy (F298, 4 escudos + 4 arcos montados
+    contra 32 Pax): t581-caballo (igual), t581-camello (+mount:camel, Java solo sim), t581-pie (mismo rol sin @m).
+    Preset t581-camello, n = 30, mods = bestiario, seed 82300 pareada."""
+    d = load()
+    b = 't323-p32-hoy'
+    by0 = {sc['id']: sc for sc in d['scenarios']}
+    pie = by0[b]['blue']['role'].replace('@m', '')
+    filas = (('t581-caballo', b, {}), ('t581-camello', b, {'tags': ['mount:camel']}),
+             ('t581-pie', b, {'blueSpec': {'role': pie}}))
+    presets = _copies(d, filas, 't581-', 'F581', lambda sid: 't581-camello', seeds)
+    by = {sc['id']: sc for sc in d['scenarios']}
+    assert '@m' not in by['t581-pie']['blue']['role'] and by['t581-pie']['blue']['role'] == 'mix:shield=4,archer=4'
+    assert by['t581-camello']['tags'] == by[b]['tags'] + ['mount:camel'] and 'mount:camel' not in by[b]['tags']
+    assert by['t581-caballo']['tags'] == by[b]['tags'] and by['t581-caballo']['blue'] == by[b]['blue']
+    assert len(presets['t581-camello']['scenarios']) == 3
+    save(d); print(','.join(presets))
+
 def gen_o2juego572(seeds=30):
     """F572 (O2): O2 duro con la clave [combat] standoffStale (F564), sin etiqueta. Copia de gen_asedio428 con
     t324-e4a4, t324-s4a4 (32 Pax) y t110-aldea-juego-sincob (16 Pax) x 2 brazos: -juego (sin etiqueta de stand-off)
@@ -10205,7 +10253,7 @@ if __name__ == '__main__':
                    ('gen-espejo507', gen_espejo507), ('gen-espejo508', gen_espejo508),
                    ('gen-aldea509', gen_aldea509), ('gen-fresh510', gen_fresh510),
                    ('gen-prio511', gen_prio511), ('gen-prio512', gen_prio512),
-                   ('gen-mobprio513', gen_mobprio513), ('gen-squad515', gen_squad515), ('gen-cadena521', gen_cadena521), ('gen-huecos546', gen_huecos546), ('gen-huecos548', gen_huecos548), ('gen-regplan549', gen_regplan549), ('gen-cabtecho550', gen_cabtecho550), ('gen-pared551', gen_pared551), ('gen-aldea553', gen_aldea553), ('gen-blazeprio554', gen_blazeprio554), ('gen-fitcalm556', gen_fitcalm556), ('gen-noadv558', gen_noadv558), ('gen-tope559', gen_tope559), ('gen-tope561', gen_tope561), ('gen-huida562', gen_huida562), ('gen-vida564', gen_vida564), ('gen-confianza565', gen_confianza565), ('gen-huir566', gen_huir566), ('gen-arma567', gen_arma567), ('gen-culata569', gen_culata569), ('gen-aa573', gen_aa573), ('gen-culata574', gen_culata574), ('gen-espera571', gen_espera571), ('gen-o2juego572', gen_o2juego572),
+                   ('gen-mobprio513', gen_mobprio513), ('gen-squad515', gen_squad515), ('gen-cadena521', gen_cadena521), ('gen-huecos546', gen_huecos546), ('gen-huecos548', gen_huecos548), ('gen-regplan549', gen_regplan549), ('gen-cabtecho550', gen_cabtecho550), ('gen-pared551', gen_pared551), ('gen-aldea553', gen_aldea553), ('gen-blazeprio554', gen_blazeprio554), ('gen-fitcalm556', gen_fitcalm556), ('gen-noadv558', gen_noadv558), ('gen-tope559', gen_tope559), ('gen-tope561', gen_tope561), ('gen-huida562', gen_huida562), ('gen-vida564', gen_vida564), ('gen-confianza565', gen_confianza565), ('gen-huir566', gen_huir566), ('gen-arma567', gen_arma567), ('gen-culata569', gen_culata569), ('gen-aa573', gen_aa573), ('gen-culata574', gen_culata574), ('gen-espera571', gen_espera571), ('gen-orden580', gen_orden580), ('gen-camello581', gen_camello581), ('gen-o2juego572', gen_o2juego572),
                    ('gen-mobprio516', gen_mobprio516), ('gen-puente517', gen_puente517),
                    ('gen-mobprio519', gen_mobprio519), ('gen-vetprio522', gen_vetprio522),
                    ('gen-rankmele523', gen_rankmele523), ('gen-outnum524', gen_outnum524),
