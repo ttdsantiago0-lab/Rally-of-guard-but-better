@@ -1,0 +1,12 @@
+{
+  "batch": "20261218-193945-t518-ttl-475",
+  "preset": "t518-ttl-475",
+  "tickrate": "sprint",
+  "runs": 106,
+  "scenarios": {},
+  "findings": [
+    "SIN ENFRENTAMIENTO: t518-475-def - 36 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)",
+    "SIN ENFRENTAMIENTO: t518-475-ttl100 - 36 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)",
+    "SIN ENFRENTAMIENTO: t518-475-game - 34 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)"
+  ]
+}
