@@ -2289,3 +2289,12 @@ semilla. No está en el juego (decide David).
   todo en los arqueros), bajo el umbral. Los defectos de hoy siguen aguantando 112 Pax (100 % / 4,17 de 8).
 - **Confirmado con 2.ª semilla (F555, seed 77900, `tools/torneo-data/F555/`)**: a 144 Pax `paq − def` = −0,13 vivos
   (−0,39 EE); unión n = 60 −0,30 ± 0,22 (−1,34 EE). La tendencia en los arqueros era ruido: el paquete no toca el techo.
+
+## Ronda 562 (F562): RETIRARSE en plena pelea, repliegue peleando contra huida (2026-12-18; `tools/torneo-data/t562/`; solo sim)
+
+- Cadena de 5 órdenes, 128 guardias contra ~860 zombis, n = 30 por brazo, seed 79700 pareada.
+- Confirmado en sim: con `retreat:flee` la infantería cumple la RETIRARSE a +10 s en 99,8 % (contra 81,2 % del
+  repliegue peleando de hoy) y en 3,4 s en lugar de 9,6 s, sin perder guardias. `retreat:deaf` encima no añade nada
+  medible.
+- Precio: la orden siguiente (AVANZAR) tarda más porque los guardias están 15 m más atrás (cumple a +10 s 93 % contra
+  99 %), y el grupo hace 19 % menos daño en la pelea (sin cambio en enemigos vivos al final). No es valor por defecto.
