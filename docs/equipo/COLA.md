@@ -25,7 +25,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 - [[Indicaciones 2026-12-18]] (`docs/equipo/indicaciones/Indicaciones 2026-12-18.md`)
 
-## Vivas (45)
+## Vivas (44)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -70,16 +70,14 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F483]] |  | descartada | 2026-12-11 | Escolta roja: 2.º lote `main` contra rama (unión n = 64 por brazo) |
 | [[F567]] |  | pendiente | 2026-12-18 | `arsenal:hurtEnemy` al juego: el arma del guardia activa su efecto (O11 propuesto) |
 | [[F568]] | O7 | lanzada | 2026-12-18 | HUIR: ¿se repite la diferencia en la orden 4? (2.º lote de F566) |
-| [[F569]] |  | lanzada | 2026-12-18 | Culatazo al juego: el pistolero propio golpea con la culata en cuerpo a cuerpo |
 | [[F570]] | O7 | lanzada | 2026-12-18 | D-0036 con los valores del juego de hoy: ¿se mueve −0,680? |
 | [[F571]] | O7 | pendiente | 2026-12-18 | Saltarse la espera del líder en las órdenes del jugador (al juego) |
 | [[F572]] | O2 | pendiente | 2026-12-18 | O2 con los valores del juego: ¿`standoffStale` por clave da lo mismo que la etiqueta? |
 
-## Cerradas recientes (20 de 538; todas en las notas de objetivo)
+## Cerradas recientes (20 de 539; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F547]] | O10 | Veredicto: NO |
 | [[F548]] | O7 | ANCLA CONFIRMADA · PLAN BARATO |
 | [[F549]] | O8 | (en [[Turnos 2026-12-17]]) PIERDE LA CALMA DE LA 3 |
 | [[F550]] | O4 | NO DAÑA |
@@ -99,6 +97,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F564]] | O2 | (en [[Turnos 2026-12-18]]) órdenes y defectos (F564) = 3. Moral (F565 NO SABE) espera a Fable. |
 | [[F565]] | O7 | (en [[Turnos 2026-12-18]]) órdenes y defectos (F564) = 3. Moral (F565 NO SABE) espera a Fable. |
 | [[F566]] | O7 | (en [[Turnos 2026-12-18]]) **2. [[F566]] NO ES LA MISMA: una métrica de ~10, la orden siguiente (−2 pp, −3,1 EE) con la misma distancia de |
+| [[F569]] |  | NO |
 
 ## Objetivos
 

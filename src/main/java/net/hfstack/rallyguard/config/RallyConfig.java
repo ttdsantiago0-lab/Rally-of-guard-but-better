@@ -208,8 +208,10 @@ public final class RallyConfig {
                 .defineListAllowEmpty("weaponOnHitExclude", List.of("iceandfire:dragonsteel_lightning_sword"), o -> o instanceof String);
         GUN_BUTT = b.comment("F569: an owned guard holding a Scorched Guns gun strikes with the butt (the gun's own melee damage and reach,",
                         "one blow a second) when its target is close; Scorched Guns only gives that blow to players. David approved it",
-                        "(issue #5). false = the gunner just stands there when a target is on top of it")
-                .define("gunButt", true);
+                        "(issue #5). false = the gunner just stands there when a target is on top of it.",
+                        "F569 (t569-culata, n=30 paired, seed 80800): vs vindicators +1.23 alive of 8, z 2.1, below the pre-set",
+                        "2.5 SE bar, so it is NOT a default yet (false) until a repeat batch confirms it; sim tag gun:buttRaw forces it")
+                .define("gunButt", false);
         b.pop();
 
         b.comment("Field manual: what the doctrine tournament PROVED works (docs/MANUAL_DE_CAMPO.md). Each switch off = the old behaviour")
