@@ -25,7 +25,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 - [[Indicaciones 2026-12-18]] (`docs/equipo/indicaciones/Indicaciones 2026-12-18.md`)
 
-## Vivas (44)
+## Vivas (45)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -73,12 +73,12 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F570]] | O7 | lanzada | 2026-12-18 | D-0036 con los valores del juego de hoy: ¿se mueve −0,680? |
 | [[F571]] | O7 | pendiente | 2026-12-18 | Saltarse la espera del líder en las órdenes del jugador (al juego) |
 | [[F572]] | O2 | pendiente | 2026-12-18 | O2 con los valores del juego: ¿`standoffStale` por clave da lo mismo que la etiqueta? |
+| [[F573]] |  | pendiente | 2026-12-18 | Método: ¿la 4.ª fila de un ciclo sale peor por su posición? (prueba A/A) |
 
-## Cerradas recientes (20 de 539; todas en las notas de objetivo)
+## Cerradas recientes (20 de 540; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F548]] | O7 | ANCLA CONFIRMADA · PLAN BARATO |
 | [[F549]] | O8 | (en [[Turnos 2026-12-17]]) PIERDE LA CALMA DE LA 3 |
 | [[F550]] | O4 | NO DAÑA |
 | [[F551]] | O7 | PARED EN PARTE |
@@ -98,6 +98,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F565]] | O7 | (en [[Turnos 2026-12-18]]) órdenes y defectos (F564) = 3. Moral (F565 NO SABE) espera a Fable. |
 | [[F566]] | O7 | (en [[Turnos 2026-12-18]]) **2. [[F566]] NO ES LA MISMA: una métrica de ~10, la orden siguiente (−2 pp, −3,1 EE) con la misma distancia de |
 | [[F569]] |  | NO |
+| [[F574]] |  | (en [[Turnos 2026-12-18]]) 3. F569 NO por la letra: sin intento; gunButt sigue en false hasta F574. |
 
 ## Objetivos
 

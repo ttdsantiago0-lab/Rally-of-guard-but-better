@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-18T18:35:00Z",
+  "ultimo_turno": "2026-12-18T18:48:00Z",
   "dia": "2026-12-18",
   "turnos_hoy": {
     "orquestador": 9,
@@ -508,7 +508,9 @@
     "F564+F565 (un solo ejecutor, 18-dic t4 Fable)",
     "2026-12-18 turno 5 (Opus): ejecutor F566 (orden HUIR, t566-huir seed 80500 + regresion), run 50348638906; F567 escrita sin despachar (RallyConfig)",
     "2026-12-18 turno 6 (Opus): analista F564 (regresion + t564-vida sin leer), run 50357041607; ejecutor F567 (arsenal weaponOnHit al juego) + F568 (2.o lote t566-huir seed 80600), run 50357047108",
-    "F569+F570 (ejecutor run 50359742642, 18-dic t7 Opus); F571 escrita, va tras F569 (RallyConfig)"
+    "F569+F570 (ejecutor run 50359742642, 18-dic t7 Opus); F571 escrita, va tras F569 (RallyConfig)",
+    "F573",
+    "F574"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
