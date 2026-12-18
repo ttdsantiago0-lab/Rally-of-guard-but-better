@@ -25,7 +25,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 - [[Indicaciones 2026-12-18]] (`docs/equipo/indicaciones/Indicaciones 2026-12-18.md`)
 
-## Vivas (41)
+## Vivas (40)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -68,14 +68,12 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F483]] |  | descartada | 2026-12-11 | Escolta roja: 2.º lote `main` contra rama (unión n = 64 por brazo) |
-| [[F566]] | O7 | pendiente | 2026-12-18 | Orden nueva HUIR: directo al refugio sin pararse |
 | [[F567]] |  | pendiente | 2026-12-18 | `arsenal:hurtEnemy` al juego: el arma del guardia activa su efecto (O11 propuesto) |
 
-## Cerradas recientes (20 de 537; todas en las notas de objetivo)
+## Cerradas recientes (20 de 538; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F546]] | O7 | Veredicto: **ERA EL ANCLA (orden 2 y todo 128) · ES EL CAMINO (orden 5 a 256, arcos) · REPARTO NO · PLAN BARATO |
 | [[F547]] | O10 | Veredicto: NO |
 | [[F548]] | O7 | ANCLA CONFIRMADA · PLAN BARATO |
 | [[F549]] | O8 | (en [[Turnos 2026-12-17]]) PIERDE LA CALMA DE LA 3 |
@@ -95,6 +93,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F563]] | O7 | CONFIRMA, EL PRECIO ES DISTANCIA |
 | [[F564]] | O2 | (en [[Turnos 2026-12-18]]) NO SABE |
 | [[F565]] | O7 | (en [[Turnos 2026-12-18]]) NO SABE |
+| [[F566]] | O7 | (en [[Turnos 2026-12-18]]) NO ES LA MISMA |
 
 ## Objetivos
 
