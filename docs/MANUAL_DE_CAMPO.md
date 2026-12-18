@@ -2320,5 +2320,6 @@ semilla. No está en el juego (decide David).
   90 % en 2,5 s en lugar de 4,2 s, sin perder vivos (suben). Precio: pico de tick ~5 ms al dar FLANQUEAR.
 - **Aldea con pistoleros** con los valores del juego: soltar el stand-off rancio por la clave da lo mismo que la
   etiqueta (O2 duro 97 % / 83 % estricta, a cambio de ~1 arquero de 8 en s4a4); aldea de 16 Pax 100 % / 86 % vivos.
-- **Culatazo** contra vindicadores: dos lotes (n = 60) dan +1,9 guardias vivos de 8 y +23 pp de victoria; pasa a
-  valor por defecto en el siguiente turno, con su regresión.
+- **Culatazo** contra vindicadores: dos lotes (n = 60) dan +1,9 guardias vivos de 8 y +23 pp de victoria. Desde F579
+  es valor por defecto (`[combat] gunButt` = true; regresión 0 rojas de 73): el pistolero propio golpea con la culata
+  cuando tiene al enemigo encima, sin tocar la config.
