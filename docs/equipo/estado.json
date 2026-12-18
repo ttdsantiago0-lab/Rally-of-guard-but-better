@@ -5,7 +5,7 @@
   "turnos_hoy": {
     "orquestador": 13,
     "ejecutor": 12,
-    "analista": 14
+    "analista": 15
   },
   "dias_sin_avance": 0,
   "fallos_duros_seguidos": 2,
@@ -1174,7 +1174,7 @@
   "ultimo_por_rol": {
     "orquestador": "2026-12-18T19:33:18Z",
     "ejecutor": "2026-12-18T19:35:38Z",
-    "analista": "2026-12-18T19:32:10Z"
+    "analista": "2026-12-18T19:43:29Z"
   },
   "fable_dia": "2026-12-18",
   "fable_hoy": 2,
