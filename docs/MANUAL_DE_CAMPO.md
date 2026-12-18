@@ -2301,3 +2301,12 @@ semilla. No está en el juego (decide David).
 - 2.º lote (F563, seed 79800; `tools/torneo-data/t563/`): se repite. RETIRARSE con huida cumple a +10 s en 99,8 %
   (repliegue peleando 85,7 %); unión n = 60, +16 pp. La orden siguiente tarda ~5 s más porque hay ~16 m más que
   andar (≈ 3,3 m/s, paso de marcha) y no aparece ningún "sin camino": obedecen, solo están más lejos.
+
+## Ronda 564 (F564): el paquete aprobado pasa a valor por defecto del juego (2026-12-18; `tools/torneo-data/t564/`)
+
+- Encendido por defecto, sin etiquetas: soltar el stand-off rancio (`standoffStale`), mantener firme (`holdFirm`),
+  retirada sorda (`retreatDeaf`), "superados en número" solo si hay heridas (`outnumberedNeedsHurt`), flechas clavadas
+  fuera a los 5 s (`arrowTtlTicks` = 100), órdenes ad hoc frescas (`freshAdhocOrders`), plan de huecos (`slotPlan`) y
+  ancla ajustada al grupo cuando no se marca punto (`anchorFit`, en calma y sin avance).
+- Regresión 0 rojas de 73. Cadena de 5 órdenes a 256 sin marca: todas ≥ 96 %. Aldea dura: 88 % (n = 8).
+- Cada una se apaga con su clave de config; en la sim, `off:<clave>`.
