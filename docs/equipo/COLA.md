@@ -25,7 +25,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 - [[Indicaciones 2026-12-18]] (`docs/equipo/indicaciones/Indicaciones 2026-12-18.md`)
 
-## Vivas (42)
+## Vivas (41)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -69,14 +69,12 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F483]] |  | descartada | 2026-12-11 | Escolta roja: 2.º lote `main` contra rama (unión n = 64 por brazo) |
 | [[F564]] | O2 | lanzada | 2026-12-18 | Lo aprobado en #4 y #5 pasa a valor por defecto, y el ancla entra al juego |
-| [[F565]] | O7 | lanzada | 2026-12-18 | Moral desde el motor, paso 1: ¿sabe el motor quién va ganando? |
 | [[F566]] | O7 | pendiente | 2026-12-18 | Orden nueva HUIR: directo al refugio sin pararse |
 
-## Cerradas recientes (20 de 535; todas en las notas de objetivo)
+## Cerradas recientes (20 de 536; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F544]] | O7 | NEUTRO |
 | [[F545]] | O7 | CONFIRMA |
 | [[F546]] | O7 | Veredicto: **ERA EL ANCLA (orden 2 y todo 128) · ES EL CAMINO (orden 5 a 256, arcos) · REPARTO NO · PLAN BARATO |
 | [[F547]] | O10 | Veredicto: NO |
@@ -96,6 +94,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F561]] | O2 | NO PAGA |
 | [[F562]] | O7 | (en [[Turnos 2026-12-18]]) CUMPLE PERO CUESTA |
 | [[F563]] | O7 | CONFIRMA, EL PRECIO ES DISTANCIA |
+| [[F565]] | O7 | (en [[Turnos 2026-12-18]]) NO SABE |
 
 ## Objetivos
 
