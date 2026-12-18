@@ -73,7 +73,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F571]] | O7 | pendiente | 2026-12-18 | Saltarse la espera del líder en las órdenes del jugador (al juego) |
 | [[F572]] | O2 | pendiente | 2026-12-18 | O2 con los valores del juego: ¿`standoffStale` por clave da lo mismo que la etiqueta? |
 | [[F575]] | O3 | hecha | 2026-12-18 | Cuerno al ordenar la retirada (D-0030) |
-| [[F576]] | O3 | pendiente | 2026-12-18 | Línea de crónica en el chat al cerrar la pelea de una escuadra |
+| [[F576]] | O3 | hecha | 2026-12-18 | Línea de crónica en el chat al cerrar la pelea de una escuadra |
 
 ## Cerradas recientes (20 de 542; todas en las notas de objetivo)
 
