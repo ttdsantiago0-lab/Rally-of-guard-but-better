@@ -1,0 +1,70 @@
+{
+  "batch": "20261218-170617-t564-vida-aldea",
+  "preset": "t564-vida-aldea",
+  "tickrate": "sprint",
+  "runs": 9,
+  "scenarios": {
+    "t564-aldea-e4a4": {
+      "n": 8,
+      "blueWin": {
+        "mean": 0.88,
+        "se": 0.13
+      },
+      "redWin": {
+        "mean": 0.13,
+        "se": 0.13
+      },
+      "blueSurvivors": {
+        "mean": 3.13,
+        "se": 0.64
+      },
+      "redSurvivors": {
+        "mean": 0.75,
+        "se": 0.75
+      },
+      "blueCasualties": {
+        "mean": 4.88,
+        "se": 0.64
+      },
+      "seconds": {
+        "mean": 101.28,
+        "se": 10.22
+      },
+      "blueDamage": {
+        "mean": 467.68,
+        "se": 12.83
+      },
+      "redDamage": {
+        "mean": 204.55,
+        "se": 25.67
+      },
+      "blueAccuracy": {
+        "mean": 0.2,
+        "se": 0.01
+      },
+      "meanEnemyDist": {
+        "mean": 29.75,
+        "se": 1.79
+      },
+      "cohesion": {
+        "mean": 22.07,
+        "se": 1.61
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.14,
+        "se": 0.01
+      },
+      "perfPeakMs": {
+        "mean": 4.91,
+        "se": 1.25
+      },
+      "stuck": 0,
+      "timeouts": 0
+    }
+  },
+  "findings": []
+}
