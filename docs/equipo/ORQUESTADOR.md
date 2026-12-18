@@ -48,3 +48,20 @@ fichas técnicas, segundos lotes y valores por defecto. Opus no tiene tope: mant
 vuelo** (coordinación de grupo, escala, retirada y moral, armas y aldea, caballería, jefes, literatura, guardias contra
 guardias), hasta 4 fichas por turno.
 
+
+## Revisión semanal (David, 2026-12-18)
+
+El **primer turno de Fable de cada domingo (UTC)** no despacha fichas: es la revisión de la semana. Si en
+`docs/equipo/revisiones/` ya hay una revisión con fecha de esta semana, sigue con un turno normal.
+
+1. Lee todo lo de la semana: `OBJETIVOS.md`, `estado.json`, el índice `COLA.md`, la bitácora de los últimos 7 días
+   (`docs/equipo/turnos/`), todas las indicaciones de David, las decisiones de diseño (`diseno/Decisiones/`) y las
+   fichas cerradas en la semana.
+2. Escribe `docs/equipo/revisiones/Revisión AAAA-MM-DD.md` (≤ 60 líneas): qué avanzó (con cifras), qué está atascado y
+   por qué, qué se está midiendo mal o no se mide, qué laboratorio falta abrir, qué indicación de David no se está
+   cumpliendo, y **3–5 cambios concretos** para la semana siguiente (al método, a los objetivos o a las fichas).
+3. Aplica tú mismo los cambios que son tuyos (metas, fichas, prioridades). Los que tocan presupuesto, reglas de parada o
+   decisiones reservadas van a David: abre un issue con la etiqueta `revision-semanal` y el resumen (no bloquea, no
+   pone `pausa`).
+4. Mide la semana contra las metas del motor en tres niveles (indicación 16) y la versión jugable de enero
+   ([[Momentos jugables]]): di en una línea qué porcentaje del camino a la versión jugable se cubrió.
