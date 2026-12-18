@@ -25,7 +25,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 - [[Indicaciones 2026-12-18]] (`docs/equipo/indicaciones/Indicaciones 2026-12-18.md`)
 
-## Vivas (45)
+## Vivas (42)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -68,20 +68,14 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F303]] |  | cerrado | 2026-12-01 | Mazmorras, rojo que aguante: ¿paga la capa de grupo en la cabaña con 16 vindicadores? |
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F483]] |  | descartada | 2026-12-11 | Escolta roja: 2.º lote `main` contra rama (unión n = 64 por brazo) |
-| [[F567]] |  | pendiente | 2026-12-18 | `arsenal:hurtEnemy` al juego: el arma del guardia activa su efecto (O11 propuesto) |
-| [[F571]] | O7 | pendiente | 2026-12-18 | Saltarse la espera del líder en las órdenes del jugador (al juego) |
-| [[F572]] | O2 | pendiente | 2026-12-18 | O2 con los valores del juego: ¿`standoffStale` por clave da lo mismo que la etiqueta? |
 | [[F575]] | O3 | hecha | 2026-12-18 | Cuerno al ordenar la retirada (D-0030) |
 | [[F576]] | O3 | hecha | 2026-12-18 | Línea de crónica en el chat al cerrar la pelea de una escuadra |
 | [[F578]] | O9 | lanzada | 2026-12-18 | Escala: ¿475 por bando cumple con los valores del juego, sin etiqueta? |
 
-## Cerradas recientes (20 de 544; todas en las notas de objetivo)
+## Cerradas recientes (20 de 547; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F553]] | O10 | NO |
-| [[F554]] | O7 | NO CAMBIA |
-| [[F555]] | O4 | NO DAÑA (confirmado) |
 | [[F556]] | O7 | (en [[Turnos 2026-12-17]]) PIERDE LA CALMA DE LA 3 |
 | [[F557]] | O7 | CONFIRMA SALVO ORDEN 4 |
 | [[F558]] | O7 | REGLA LIMPIA |
@@ -93,11 +87,14 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F564]] | O2 | (en [[Turnos 2026-12-18]]) [[F564]], [[F529]]. Viernes: turno normal (la revisión semanal es el domingo 20). Veredictos nuevos desde el turno 13: |
 | [[F565]] | O7 | (en [[Turnos 2026-12-18]]) órdenes y defectos (F564) = 3. Moral (F565 NO SABE) espera a Fable. |
 | [[F566]] | O7 | (en [[Turnos 2026-12-18]]) NO ES LA MISMA (confirmado) |
+| [[F567]] |  | regresión en verde salvo 1 fila de ruido |
 | [[F568]] | O7 | (en [[Turnos 2026-12-18]]) 2. F568 NO ES LA MISMA confirmado al límite: sin intento; HUIR frente a flee queda para Fable. |
 | [[F569]] |  | NO |
 | [[F570]] | O7 | BASE IGUAL |
+| [[F571]] | O7 | QUEDA stagger |
+| [[F572]] | O2 | IGUAL QUE LA ETIQUETA |
 | [[F573]] |  | LIMPIO |
-| [[F574]] |  | (en [[Turnos 2026-12-18]]) 3. F569 NO por la letra: sin intento; gunButt sigue en false hasta F574. |
+| [[F574]] |  | QUEDA |
 | [[F577]] | O7 | BASE CONFIRMADA |
 
 ## Objetivos

@@ -2310,3 +2310,15 @@ semilla. No está en el juego (decide David).
   ancla ajustada al grupo cuando no se marca punto (`anchorFit`, en calma y sin avance).
 - Regresión 0 rojas de 73. Cadena de 5 órdenes a 256 sin marca: todas ≥ 96 %. Aldea dura: 88 % (n = 8).
 - Cada una se apaga con su clave de config; en la sim, `off:<clave>`.
+
+## Rondas 567–574 (F567, F571, F572, F574): arma, órdenes, aldea y culata con los valores del juego (2026-12-18; `tools/torneo-data/t567-arma/`, `t571-espera/`, `t572-o2juego/`, `t574-culata/`)
+
+- **Arma de otro mod en el guardia propio** (`[combat] weaponOnHit`, por defecto): la espada de plata mata zombis 1,4 s
+  antes (de 9,5 a 8,0 s); con la espada de hielo el blanco queda congelado y el grupo recibe la mitad de daño (57 → 22)
+  y vuelve con 1,2 guardias más de 8. La espada de rayo del dragonacero queda excluida (con su efecto empeoraba).
+- **Las órdenes del jugador arrancan antes** (`[orders] leaderWait` = stagger 10): a 100 guardias, AVANZAR llega al
+  90 % en 2,5 s en lugar de 4,2 s, sin perder vivos (suben). Precio: pico de tick ~5 ms al dar FLANQUEAR.
+- **Aldea con pistoleros** con los valores del juego: soltar el stand-off rancio por la clave da lo mismo que la
+  etiqueta (O2 duro 97 % / 83 % estricta, a cambio de ~1 arquero de 8 en s4a4); aldea de 16 Pax 100 % / 86 % vivos.
+- **Culatazo** contra vindicadores: dos lotes (n = 60) dan +1,9 guardias vivos de 8 y +23 pp de victoria; pasa a
+  valor por defecto en el siguiente turno, con su regresión.
