@@ -69,17 +69,16 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F483]] |  | descartada | 2026-12-11 | Escolta roja: 2.º lote `main` contra rama (unión n = 64 por brazo) |
 | [[F567]] |  | pendiente | 2026-12-18 | `arsenal:hurtEnemy` al juego: el arma del guardia activa su efecto (O11 propuesto) |
-| [[F568]] | O7 | lanzada | 2026-12-18 | HUIR: ¿se repite la diferencia en la orden 4? (2.º lote de F566) |
 | [[F570]] | O7 | lanzada | 2026-12-18 | D-0036 con los valores del juego de hoy: ¿se mueve −0,680? |
 | [[F571]] | O7 | pendiente | 2026-12-18 | Saltarse la espera del líder en las órdenes del jugador (al juego) |
 | [[F572]] | O2 | pendiente | 2026-12-18 | O2 con los valores del juego: ¿`standoffStale` por clave da lo mismo que la etiqueta? |
 | [[F573]] |  | lanzada | 2026-12-18 | Método: ¿la 4.ª fila de un ciclo sale peor por su posición? (prueba A/A) |
+| [[F575]] | O3 | pendiente | 2026-12-18 | Cuerno al ordenar la retirada (D-0030) |
 
-## Cerradas recientes (20 de 540; todas en las notas de objetivo)
+## Cerradas recientes (20 de 541; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F549]] | O8 | (en [[Turnos 2026-12-17]]) PIERDE LA CALMA DE LA 3 |
 | [[F550]] | O4 | NO DAÑA |
 | [[F551]] | O7 | PARED EN PARTE |
 | [[F552]] | O7 | NO |
@@ -94,9 +93,10 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F561]] | O2 | NO PAGA |
 | [[F562]] | O7 | (en [[Turnos 2026-12-18]]) CUMPLE PERO CUESTA |
 | [[F563]] | O7 | CONFIRMA, EL PRECIO ES DISTANCIA |
-| [[F564]] | O2 | (en [[Turnos 2026-12-18]]) órdenes y defectos (F564) = 3. Moral (F565 NO SABE) espera a Fable. |
+| [[F564]] | O2 | (en [[Turnos 2026-12-18]]) bitácora de hoy, [[F564]], [[F502]], [[F538]], [[F572]], D-0030, [[Momentos jugables]]. Veredicto nuevo desde el |
 | [[F565]] | O7 | (en [[Turnos 2026-12-18]]) órdenes y defectos (F564) = 3. Moral (F565 NO SABE) espera a Fable. |
 | [[F566]] | O7 | (en [[Turnos 2026-12-18]]) NO ES LA MISMA (confirmado) |
+| [[F568]] | O7 | (en [[Turnos 2026-12-18]]) 2. F568 NO ES LA MISMA confirmado al límite: sin intento; HUIR frente a flee queda para Fable. |
 | [[F569]] |  | NO |
 | [[F574]] |  | (en [[Turnos 2026-12-18]]) 3. F569 NO por la letra: sin intento; gunButt sigue en false hasta F574. |
 
