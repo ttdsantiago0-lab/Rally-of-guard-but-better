@@ -167,8 +167,9 @@ public final class UnitOrders {
         APPLIED.put(guard.getUUID(), new Applied(key, order.version()));
         // E3B R4 (A10): a guard that just joined this unit doesn't run a directive issued long before it came.
         if (!sameUnit && level.getGameTime() - order.issuedTick() > STALE_FOR_NEWCOMER_TICKS) return;
-        // F265/F469 (sim only, ord:nodelay / ord:delaycap / ord:stagger): mark the apply of an InstructionRunner directive ("instr ..." why) for SlotQueue
-        boolean instr = net.hfstack.rallyguard.command.SlotQueue.simInstrDelay() && order.source() == Source.PLAYER
+        // F265/F469/F571: mark the apply of an InstructionRunner directive ("instr ..." why) for SlotQueue, which picks
+        // its first-step wait (sim tags ord:nodelay / ord:delaycap / ord:stagger, else the key [orders] leaderWait)
+        boolean instr = order.source() == Source.PLAYER
                 && order.why() != null && order.why().startsWith("instr ");
         if (instr) net.hfstack.rallyguard.command.SlotQueue.instrApply = true;
         try {

@@ -120,6 +120,10 @@ public final class RallyConfig {
     public static final ModConfigSpec.IntValue ARROW_TTL_TICKS; // F504
     /** F564 (O2): orders - fresh ad-hoc units (F510), one slot plan per directive (F546), anchor fit (F552/F556/F558). */
     public static final ModConfigSpec.BooleanValue FRESH_ADHOC_ORDERS, SLOT_PLAN, ANCHOR_FIT, FLEE_ORDER;
+    /** F571 (O7): how a guard waits before the first step of a player's group instruction (command/SlotQueue):
+     *  delay (the leader's response delay, the old behaviour), none, or stagger (uuid spread over N ticks). */
+    public static final ModConfigSpec.ConfigValue<String> LEADER_WAIT;
+    public static final ModConfigSpec.IntValue LEADER_WAIT_STAGGER_TICKS;
 
     // Field manual (torneo de doctrinas, docs/MANUAL_DE_CAMPO.md; David 2026-11-04)
     public static final ModConfigSpec.DoubleValue FRIEND_CLEARANCE, EAT_BELOW, EAT_CALM_BELOW;
@@ -541,6 +545,14 @@ public final class RallyConfig {
                         "HQ banner, else away from the enemy) without stopping to fight; WITHDRAW (RETIRARSE) stays the fighting",
                         "withdrawal. Off: no Flee button, and a FLEE order is carried out as WITHDRAW")
                 .define("fleeOrder", true);
+        LEADER_WAIT = b.comment("F571 (David, #5 point 4): wait before the first step of a player's group instruction. delay = the",
+                        "leader's response delay (0-40 ticks, the old behaviour); none = no wait; stagger = each guard waits",
+                        "0..leaderWaitStaggerTicks-1 ticks spread by its id, whoever the leader is. Only the player's instructions;",
+                        "unit and force orders keep the leader's delay. Sim tags ord:nodelay / ord:stagger:N force it, off:leaderWait = delay")
+                .define("leaderWait", "stagger", o -> o instanceof String str
+                        && (str.equals("delay") || str.equals("none") || str.equals("stagger")));
+        LEADER_WAIT_STAGGER_TICKS = b.comment("F571: the spread of leaderWait = stagger, in ticks (F469 measured 10)")
+                .defineInRange("leaderWaitStaggerTicks", 10, 1, 40);
         b.pop();
 
         b.comment("Optional systems (turn off to isolate a problem)").push("systems");

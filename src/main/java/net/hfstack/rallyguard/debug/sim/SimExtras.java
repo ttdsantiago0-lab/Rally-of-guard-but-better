@@ -249,6 +249,7 @@ public final class SimExtras {
         net.hfstack.rallyguard.command.SlotQueue.simKeep = s.tags().contains("ord:keep") ? Boolean.TRUE : s.tags().contains("off:ordKeep") ? Boolean.FALSE : null; // F265/F268: null = config key
         net.hfstack.rallyguard.command.SlotQueue.simDelayCap = intTag(s, "ord:delaycap", -1); // F469
         net.hfstack.rallyguard.command.SlotQueue.simStagger = Math.max(0, intTag(s, "ord:stagger", 0)); // F469
+        net.hfstack.rallyguard.command.SlotQueue.simLeaderWaitOff = s.tags().contains("off:leaderWait"); // F571: else the key
         net.hfstack.rallyguard.command.SlotQueue.instrApply = false;
         net.hfstack.rallyguard.combat.Breach.simOff = s.tags().contains("off:breach"); // F53 (door:breach is set by SimRunner)
         net.hfstack.rallyguard.combat.Breach.simNoClose = s.tags().contains("door:noclose"); // F53

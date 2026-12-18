@@ -10879,6 +10879,30 @@
    ],
    "seeds": 30,
    "minutes": 3
+  },
+  "t571-espera": {
+   "scenarios": [
+    "t571-avanzar-delay",
+    "t571-avanzar-none",
+    "t571-avanzar-stagger",
+    "t571-flanquear-delay",
+    "t571-flanquear-none",
+    "t571-flanquear-stagger"
+   ],
+   "seeds": 30,
+   "minutes": 4
+  },
+  "t572-o2juego": {
+   "scenarios": [
+    "t572-e4a4-juego",
+    "t572-e4a4-off",
+    "t572-s4a4-juego",
+    "t572-s4a4-off",
+    "t572-juego-juego",
+    "t572-juego-off"
+   ],
+   "seeds": 30,
+   "minutes": 3
   }
  },
  "checks": [
@@ -173199,6 +173223,395 @@
    "red": {
     "kind": "pillager",
     "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t571-avanzar-delay",
+   "terrain": "flat",
+   "distance": 48,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "instruction:AVANZAR",
+    "instructionAt:10",
+    "ordResp",
+    "nostuck",
+    "refuge:24",
+    "off:leaderWait"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 100,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 100
+   },
+   "minutes": 4,
+   "note": "F571: copia de t353-rr100, tags = ['instruction:AVANZAR', 'instructionAt:10', 'ordResp', 'nostuck', 'refuge:24', 'off:leaderWait']"
+  },
+  {
+   "id": "t571-avanzar-none",
+   "terrain": "flat",
+   "distance": 48,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "instruction:AVANZAR",
+    "instructionAt:10",
+    "ordResp",
+    "nostuck",
+    "refuge:24",
+    "ord:nodelay"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 100,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 100
+   },
+   "minutes": 4,
+   "note": "F571: copia de t353-rr100, tags = ['instruction:AVANZAR', 'instructionAt:10', 'ordResp', 'nostuck', 'refuge:24', 'ord:nodelay']"
+  },
+  {
+   "id": "t571-avanzar-stagger",
+   "terrain": "flat",
+   "distance": 48,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "instruction:AVANZAR",
+    "instructionAt:10",
+    "ordResp",
+    "nostuck",
+    "refuge:24"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 100,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 100
+   },
+   "minutes": 4,
+   "note": "F571: copia de t353-rr100, tags = ['instruction:AVANZAR', 'instructionAt:10', 'ordResp', 'nostuck', 'refuge:24']"
+  },
+  {
+   "id": "t571-flanquear-delay",
+   "terrain": "flat",
+   "distance": 48,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "instruction:FLANQUEAR",
+    "instructionAt:10",
+    "ordResp",
+    "nostuck",
+    "refuge:24",
+    "off:leaderWait"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 100,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 100
+   },
+   "minutes": 4,
+   "note": "F571: copia de t353-rr100, tags = ['instruction:FLANQUEAR', 'instructionAt:10', 'ordResp', 'nostuck', 'refuge:24', 'off:leaderWait']"
+  },
+  {
+   "id": "t571-flanquear-none",
+   "terrain": "flat",
+   "distance": 48,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "instruction:FLANQUEAR",
+    "instructionAt:10",
+    "ordResp",
+    "nostuck",
+    "refuge:24",
+    "ord:nodelay"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 100,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 100
+   },
+   "minutes": 4,
+   "note": "F571: copia de t353-rr100, tags = ['instruction:FLANQUEAR', 'instructionAt:10', 'ordResp', 'nostuck', 'refuge:24', 'ord:nodelay']"
+  },
+  {
+   "id": "t571-flanquear-stagger",
+   "terrain": "flat",
+   "distance": 48,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "off:morale",
+    "probe:hp",
+    "instruction:FLANQUEAR",
+    "instructionAt:10",
+    "ordResp",
+    "nostuck",
+    "refuge:24"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 100,
+    "role": "mixed",
+    "rank": 1
+   },
+   "red": {
+    "count": 100
+   },
+   "minutes": 4,
+   "note": "F571: copia de t353-rr100, tags = ['instruction:FLANQUEAR', 'instructionAt:10', 'ordResp', 'nostuck', 'refuge:24']"
+  },
+  {
+   "id": "t572-e4a4-juego",
+   "terrain": "village",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:pillager",
+    "comp:linea",
+    "food:pack",
+    "off:morale",
+    "lab:C",
+    "family:fuego",
+    "redHand:scguns:pax",
+    "nostuck",
+    "probe:deaths",
+    "off:cover",
+    "melee:sync"
+   ],
+   "note": "F572: copia de t324-e4a4 (control)",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 32,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t572-e4a4-off",
+   "terrain": "village",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:pillager",
+    "comp:linea",
+    "food:pack",
+    "off:morale",
+    "lab:C",
+    "family:fuego",
+    "redHand:scguns:pax",
+    "nostuck",
+    "probe:deaths",
+    "off:cover",
+    "melee:sync",
+    "off:standoffStale"
+   ],
+   "note": "F572: copia de t324-e4a4, tags = ['off:standoffStale']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 32,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t572-s4a4-juego",
+   "terrain": "village",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:pillager",
+    "comp:linea",
+    "food:pack",
+    "off:morale",
+    "lab:C",
+    "family:fuego",
+    "redHand:scguns:pax",
+    "nostuck",
+    "probe:deaths",
+    "off:cover",
+    "melee:sync"
+   ],
+   "note": "F572: copia de t324-s4a4 (control)",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:scutum=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 32,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t572-s4a4-off",
+   "terrain": "village",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:pillager",
+    "comp:linea",
+    "food:pack",
+    "off:morale",
+    "lab:C",
+    "family:fuego",
+    "redHand:scguns:pax",
+    "nostuck",
+    "probe:deaths",
+    "off:cover",
+    "melee:sync",
+    "off:standoffStale"
+   ],
+   "note": "F572: copia de t324-s4a4, tags = ['off:standoffStale']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:scutum=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 32,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t572-juego-juego",
+   "terrain": "village",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:pillager",
+    "comp:linea",
+    "food:pack",
+    "off:morale",
+    "lab:C",
+    "family:fuego",
+    "redHand:scguns:pax",
+    "nostuck",
+    "probe:deaths",
+    "off:cover"
+   ],
+   "note": "F572: copia de t110-aldea-juego-sincob (control)",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 16,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t572-juego-off",
+   "terrain": "village",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:pillager",
+    "comp:linea",
+    "food:pack",
+    "off:morale",
+    "lab:C",
+    "family:fuego",
+    "redHand:scguns:pax",
+    "nostuck",
+    "probe:deaths",
+    "off:cover",
+    "off:standoffStale"
+   ],
+   "note": "F572: copia de t110-aldea-juego-sincob, tags = ['off:standoffStale']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:shield=4,archer=4",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 16,
     "role": "native",
     "rank": 0,
     "formation": "LINE",

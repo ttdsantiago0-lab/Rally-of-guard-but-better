@@ -2145,6 +2145,7 @@ public final class SimRunner {
         net.hfstack.rallyguard.command.SlotQueue.simNoDelay = false; // F469: the instruction delay tags never leak into play
         net.hfstack.rallyguard.command.SlotQueue.simDelayCap = -1;
         net.hfstack.rallyguard.command.SlotQueue.simStagger = 0;
+        net.hfstack.rallyguard.command.SlotQueue.simLeaderWaitOff = false; // F571: back to the [orders] leaderWait key
         net.hfstack.rallyguard.combat.RangedFireGoal.simBowWalk = 0; // F274/F275: never leaks into play
         net.hfstack.rallyguard.tactics.Tactics.simRetreatRepath = null; // F269
         net.hfstack.rallyguard.command.InstructionRunner.simHoldFirm = false; // F310: never leaks into play

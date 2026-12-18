@@ -9956,6 +9956,40 @@ def gen_culata569(seeds=30):
     assert len(presets['t569-culata']['scenarios']) == 4
     save(d); print(','.join(presets))
 
+def gen_espera571(seeds=30):
+    """F571 (O7): la espera del líder en las instrucciones del jugador pasa a la clave [orders] leaderWait (stagger 10
+    por defecto). Copia de gen_ordtope485 (t353-rr100, AVANZAR y FLANQUEAR a 100) con tres brazos sin etiquetas de
+    espera salvo la que fuerza el modo: stagger (nada: la clave), delay (+off:leaderWait), none (+ord:nodelay).
+    Filas t571-<avanzar|flanquear>-<brazo>, preset t571-espera, 4 min, n = 30, sin mods, seed 81000 pareada."""
+    d = load()
+    rows = ()
+    for ins in ('AVANZAR', 'FLANQUEAR'):
+        tags = [f'instruction:{ins}', 'instructionAt:10', 'ordResp', 'nostuck', 'refuge:24']
+        for arm, extra in (('delay', ['off:leaderWait']), ('none', ['ord:nodelay']), ('stagger', [])):
+            rows += ((f't571-{ins.lower()}-{arm}', 't353-rr100', {'tags': tags + extra}),)
+    presets = _copies(d, rows, 't571-', 'F571', lambda sid: 't571-espera', seeds)
+    by = {sc['id']: sc for sc in d['scenarios']}
+    for sid, _, _ in rows:  # control: ninguna otra etiqueta de espera
+        assert not any(t.startswith(('ord:stagger', 'ord:delaycap', 'ord:keep')) for t in by[sid]['tags']), sid
+    assert len(presets['t571-espera']['scenarios']) == 6
+    save(d); print(','.join(presets))
+
+def gen_o2juego572(seeds=30):
+    """F572 (O2): O2 duro con la clave [combat] standoffStale (F564), sin etiqueta. Copia de gen_asedio428 con
+    t324-e4a4, t324-s4a4 (32 Pax) y t110-aldea-juego-sincob (16 Pax) x 2 brazos: -juego (sin etiqueta de stand-off)
+    y -off (+off:standoffStale). 6 filas, preset t572-o2juego, n = 30, mods bestiario, seed 81100 pareada. Sin Java."""
+    d = load()
+    rows = []
+    for name, base in (('e4a4', 't324-e4a4'), ('s4a4', 't324-s4a4'), ('juego', 't110-aldea-juego-sincob')):
+        rows += [(f't572-{name}-juego', base, {}),
+                 (f't572-{name}-off', base, {'tags': ['off:standoffStale']})]
+    presets = _copies(d, tuple(rows), 't572-', 'F572', lambda sid: 't572-o2juego', seeds)
+    by = {sc['id']: sc for sc in d['scenarios']}
+    for sid, _, _ in rows:  # control: sin standoff:stale en ningún brazo
+        assert not any(t.startswith('standoff:stale') for t in by[sid]['tags']), sid
+    assert len(presets['t572-o2juego']['scenarios']) == 6
+    save(d); print(','.join(presets))
+
 def gen_vida564(seeds=8):
     """F564 (O2, O9, O7): prueba de vida del paquete por defecto, SIN ninguna etiqueta del paquete (lo que da la
     configuración del juego). Copias: t564-cadena-256 = t558-calma-256-noadv sin las etiquetas ord:* (cadena en calma a
@@ -10130,7 +10164,7 @@ if __name__ == '__main__':
                    ('gen-espejo507', gen_espejo507), ('gen-espejo508', gen_espejo508),
                    ('gen-aldea509', gen_aldea509), ('gen-fresh510', gen_fresh510),
                    ('gen-prio511', gen_prio511), ('gen-prio512', gen_prio512),
-                   ('gen-mobprio513', gen_mobprio513), ('gen-squad515', gen_squad515), ('gen-cadena521', gen_cadena521), ('gen-huecos546', gen_huecos546), ('gen-huecos548', gen_huecos548), ('gen-regplan549', gen_regplan549), ('gen-cabtecho550', gen_cabtecho550), ('gen-pared551', gen_pared551), ('gen-aldea553', gen_aldea553), ('gen-blazeprio554', gen_blazeprio554), ('gen-fitcalm556', gen_fitcalm556), ('gen-noadv558', gen_noadv558), ('gen-tope559', gen_tope559), ('gen-tope561', gen_tope561), ('gen-huida562', gen_huida562), ('gen-vida564', gen_vida564), ('gen-confianza565', gen_confianza565), ('gen-huir566', gen_huir566), ('gen-arma567', gen_arma567), ('gen-culata569', gen_culata569),
+                   ('gen-mobprio513', gen_mobprio513), ('gen-squad515', gen_squad515), ('gen-cadena521', gen_cadena521), ('gen-huecos546', gen_huecos546), ('gen-huecos548', gen_huecos548), ('gen-regplan549', gen_regplan549), ('gen-cabtecho550', gen_cabtecho550), ('gen-pared551', gen_pared551), ('gen-aldea553', gen_aldea553), ('gen-blazeprio554', gen_blazeprio554), ('gen-fitcalm556', gen_fitcalm556), ('gen-noadv558', gen_noadv558), ('gen-tope559', gen_tope559), ('gen-tope561', gen_tope561), ('gen-huida562', gen_huida562), ('gen-vida564', gen_vida564), ('gen-confianza565', gen_confianza565), ('gen-huir566', gen_huir566), ('gen-arma567', gen_arma567), ('gen-culata569', gen_culata569), ('gen-espera571', gen_espera571), ('gen-o2juego572', gen_o2juego572),
                    ('gen-mobprio516', gen_mobprio516), ('gen-puente517', gen_puente517),
                    ('gen-mobprio519', gen_mobprio519), ('gen-vetprio522', gen_vetprio522),
                    ('gen-rankmele523', gen_rankmele523), ('gen-outnum524', gen_outnum524),

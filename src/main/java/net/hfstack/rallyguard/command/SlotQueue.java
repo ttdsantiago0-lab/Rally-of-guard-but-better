@@ -60,14 +60,26 @@ public final class SlotQueue {
     }
     /** F265: true while {@code UnitOrders} applies a directive issued by {@code InstructionRunner} (set and cleared there). */
     public static boolean instrApply;
+    /** F571 (sim only): tag {@code off:leaderWait} - an instruction's slot waits the leader's delay (the old behaviour),
+     *  whatever the key {@code [orders] leaderWait} says. Read in SimExtras, reset at batch end (SimRunner.finishBatch). */
+    public static boolean simLeaderWaitOff;
 
-    /** E3A A1 leadership delay, or 0 under {@code ord:nodelay} for an instruction's slot (F265); F469 cap / stagger. */
+    /** E3A A1 leadership delay, or 0 under {@code ord:nodelay} for an instruction's slot (F265); F469 cap / stagger;
+     *  F571: with no tag, an instruction's slot follows the key {@code [orders] leaderWait} (default stagger 10). */
     private static int delay(Guard guard) {
         if (instrApply) {
             if (simNoDelay) return 0;
             if (simStagger > 0) return Math.floorMod(guard.getUUID().hashCode(), simStagger);
             if (simDelayCap >= 0)
                 return Math.min(net.hfstack.rallyguard.force.Leadership.responseDelay(guard), simDelayCap);
+            if (!simLeaderWaitOff) {
+                String mode = RallyConfig.get(RallyConfig.LEADER_WAIT::get, "stagger");
+                if ("none".equals(mode)) return 0;
+                if ("stagger".equals(mode)) {
+                    int n = Math.max(1, RallyConfig.i(RallyConfig.LEADER_WAIT_STAGGER_TICKS, 10));
+                    return Math.floorMod(guard.getUUID().hashCode(), n);
+                }
+            }
         }
         return net.hfstack.rallyguard.force.Leadership.responseDelay(guard);
     }
