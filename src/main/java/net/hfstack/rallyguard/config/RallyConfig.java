@@ -126,6 +126,8 @@ public final class RallyConfig {
     public static final ModConfigSpec.IntValue LEADER_WAIT_STAGGER_TICKS;
     /** F575 (D-0030): a goat horn sounds when the player orders a retreat (order/RetreatHorn). */
     public static final ModConfigSpec.BooleanValue RETREAT_HORN;
+    /** F576 (D-0030, D-0034): one chronicle line in the owner's chat when a squad's fight closes. */
+    public static final ModConfigSpec.BooleanValue CHRONICLE_CHAT_LINE;
 
     // Field manual (torneo de doctrinas, docs/MANUAL_DE_CAMPO.md; David 2026-11-04)
     public static final ModConfigSpec.DoubleValue FRIEND_CLEARANCE, EAT_BELOW, EAT_CALM_BELOW;
@@ -561,6 +563,13 @@ public final class RallyConfig {
                         "retreat (Shift+H, the Ledger's Retreat, WITHDRAW or FLEE), heard as far as a goat horn (256 blocks); at most",
                         "once per player every 40 ticks. Never in the simulation or on automatic orders. Off = no sound")
                 .define("retreatHorn", true);
+        b.pop();
+
+        b.comment("Chronicle (D-0030, D-0034, F576, 2026-12-18)").push("chronicle");
+        CHRONICLE_CHAT_LINE = b.comment("When a squad of 2+ guards ends a fight (10 s after the last blow), its owner, if online, gets",
+                        "one grey chat line: length, guards back / at start, outcome, and the guard with the most kills. The",
+                        "same line goes into the captain's story. Never in the simulation. Off = no line")
+                .define("chatLine", true);
         b.pop();
 
         b.comment("Optional systems (turn off to isolate a problem)").push("systems");

@@ -74,7 +74,7 @@ public final class VeterancyEvents {
     private static final float NEAR_DEATH_HEALTH = 6.0F;
     private static final long ASSIST_WINDOW_TICKS = 300L;
 
-    /** guard -> {fight start, last combat tick, near death in this fight (0/1)} */
+    /** guard -> {fight start, last combat tick, near death in this fight (0/1), kills in this fight (F576)} */
     private static final Map<UUID, long[]> FIGHT = new HashMap<>();
     /** guard -> tick it was last counted near death (one count per fight). */
     private static final Map<UUID, Long> NEAR_DEATH = new HashMap<>();
@@ -252,6 +252,9 @@ public final class VeterancyEvents {
                 if (threat >= 3.0D || victim instanceof Player) {
                     r.addStory(level.getDayTime() / 24000L, "kill", victim.getName().getString());
                 }
+                long[] gf = FIGHT.get(g.getUUID()); // F576: kills in this fight (chronicle only, no XP)
+                if (gf != null) gf[3]++;
+                UnitFights.kill(g);
             }
         }
     }
@@ -336,7 +339,7 @@ public final class VeterancyEvents {
             fight = null;
         }
         if (fight == null) {
-            FIGHT.put(guard.getUUID(), new long[]{now, now, 0});
+            FIGHT.put(guard.getUUID(), new long[]{now, now, 0, 0});
             UnitFights.opened(level, guard);
         } else {
             fight[1] = now;
@@ -359,7 +362,7 @@ public final class VeterancyEvents {
             Veterancy.edit(level, guard.getUUID()).addStory(day, "near_death", "");
             capped(level, guard, RallyConfig.i(RallyConfig.XP_NEAR_DEATH_SURVIVED, 15), VeterancyRegistry.Path.SURVIVAL, false);
         }
-        UnitFights.closed(level, guard);
+        UnitFights.closed(level, guard, fight[1]);
     }
 
     /** True while the guard has been in combat within the last 10 s. */
@@ -488,17 +491,66 @@ public final class VeterancyEvents {
      */
     static final class UnitFights {
         private static final Map<SquadDirectives.Directive, int[]> SIZE = new java.util.IdentityHashMap<>();
+        /**
+         * F576 chronicle, keyed by the CAPTAIN (not the directive: a retreat order pushes a new directive mid-fight,
+         * which would lose the record): fight start, size at start, kills per member. Never filled in a simulation.
+         */
+        private static final Map<UUID, Chronicle> CHRON = new HashMap<>();
+
+        private static final class Chronicle {
+            final long start;
+            final int size;
+            long last;
+            final Map<UUID, Integer> kills = new HashMap<>();
+            final Map<UUID, String> names = new HashMap<>();
+
+            Chronicle(long start, int size) {
+                this.start = start;
+                this.size = size;
+                this.last = start;
+            }
+        }
+
+        private static boolean inSim() {
+            return net.hfstack.rallyguard.debug.sim.SimExtras.running() || net.hfstack.rallyguard.debug.SimAutorun.active();
+        }
 
         static void opened(ServerLevel level, Guard guard) {
             SquadDirectives.Directive d = SquadDirectives.of(guard.getUUID());
+            if (d != null && d.captain() != null && !inSim()) {
+                long now = level.getGameTime();
+                Chronicle c = CHRON.get(d.captain());
+                // A record whose captain is out of combat and idle for 30 s is a fight that never closed (captain fell
+                // or never fought): start afresh.
+                if (c != null && !FIGHT.containsKey(d.captain()) && now - c.last > FIGHT_GAP_TICKS * 3) c = null;
+                if (c == null) {
+                    if (CHRON.size() > 2048) CHRON.clear();
+                    CHRON.put(d.captain(), new Chronicle(now, members(level, guard, d).size()));
+                } else {
+                    c.last = now;
+                }
+            }
             if (d == null || SIZE.containsKey(d)) return;
             SIZE.put(d, new int[]{members(level, guard, d).size()});
             if (SIZE.size() > 2048) SIZE.clear();
         }
 
-        static void closed(ServerLevel level, Guard guard) {
+        /** F576: a member of a squad killed an enemy (counted for the captain's chronicle). */
+        static void kill(Guard g) {
+            SquadDirectives.Directive d = SquadDirectives.of(g.getUUID());
+            if (d == null || d.captain() == null) return;
+            Chronicle c = CHRON.get(d.captain());
+            if (c == null) return;
+            c.last = g.level().getGameTime();
+            c.kills.merge(g.getUUID(), 1, Integer::sum);
+            c.names.put(g.getUUID(), g.getName().getString());
+        }
+
+        static void closed(ServerLevel level, Guard guard, long lastTick) {
             SquadDirectives.Directive d = SquadDirectives.of(guard.getUUID());
             if (d == null || d.captain() == null || !d.captain().equals(guard.getUUID())) return;
+            Chronicle chron = CHRON.remove(guard.getUUID());
+            if (chron != null && chron.size >= 2 && !inSim()) chronicle(level, guard, d, chron, lastTick);
             int[] size = SIZE.remove(d);
             if (size == null || size[0] <= 1) return;
             List<Guard> unit = members(level, guard, d);
@@ -522,6 +574,44 @@ public final class VeterancyEvents {
             net.hfstack.rallyguard.debug.SimProbe.commandXp(guard, given);
         }
 
+        /**
+         * F576 (D-0030, D-0034): one grey line in the owner's chat (if online) and the same, short, in the captain's
+         * story. Outcome: "withdrew" while the squad's standing order is RETREAT/ROUTED, else "field clear" when no
+         * real enemy is within 40 blocks now (as command XP reads it), else "still in contact".
+         */
+        private static void chronicle(ServerLevel level, Guard captain, SquadDirectives.Directive d, Chronicle c, long lastTick) {
+            if (!RallyConfig.on(RallyConfig.CHRONICLE_CHAT_LINE)) return;
+            int alive = members(level, captain, d).size();
+            long seconds = Math.max(1L, (lastTick - c.start) / 20L);
+            long day = level.getDayTime() / 24000L;
+            Veterancy.edit(level, captain.getUUID()).addStory(day, "chronicle", alive + "/" + c.size + " · " + seconds + " s");
+            UUID owner = GuardOwnership.getOwner(captain);
+            ServerPlayer player = owner == null ? null : level.getServer().getPlayerList().getPlayer(owner);
+            if (player == null) return;
+            String outcome = d.kind() == SquadDirectives.Kind.RETREAT || d.kind() == SquadDirectives.Kind.ROUTED ? "withdrew"
+                    : net.hfstack.rallyguard.command.InstructionRunner.enemyCentre(level, captain, captain.position()) == null
+                    ? "clear" : "contact";
+            String squad = net.hfstack.rallyguard.contract.SquadRegistry.get(level).squadOf(captain.getUUID())
+                    .map(s -> s.name).filter(n -> n != null && !n.isBlank()).orElse(captain.getName().getString());
+            // Standout: most kills (>= 1); tie -> more health now (a fallen guard counts as 0).
+            UUID best = null;
+            int bestKills = 0;
+            float bestHealth = -1.0F;
+            for (Map.Entry<UUID, Integer> e : c.kills.entrySet()) {
+                int k = e.getValue();
+                float hp = level.getEntity(e.getKey()) instanceof LivingEntity le && le.isAlive() ? le.getHealth() : 0.0F;
+                if (k > bestKills || (k == bestKills && k > 0 && hp > bestHealth)) {
+                    best = e.getKey();
+                    bestKills = k;
+                    bestHealth = hp;
+                }
+            }
+            Component standout = best == null || bestKills < 1 ? Component.empty()
+                    : Component.translatable("rallyguard.chronicle.standout", c.names.getOrDefault(best, "?"), bestKills);
+            player.sendSystemMessage(Component.translatable("rallyguard.chronicle.line", squad, seconds, alive, c.size,
+                    Component.translatable("rallyguard.chronicle." + outcome), standout).withStyle(ChatFormatting.GRAY));
+        }
+
         private static List<Guard> members(ServerLevel level, Guard guard, SquadDirectives.Directive d) {
             List<Guard> out = new java.util.ArrayList<>();
             for (Guard g : net.hfstack.rallyguard.event.GuardStanceHandler.loaded(level.dimension())) {
@@ -533,6 +623,7 @@ public final class VeterancyEvents {
 
         static void clearAll() {
             SIZE.clear();
+            CHRON.clear();
         }
     }
 }
