@@ -69,7 +69,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F320]] |  | cerrado | 2026-12-02 | Regresión tras 4 commits de Java solo-sim (sin Java, sin generador) |
 | [[F483]] |  | descartada | 2026-12-11 | Escolta roja: 2.º lote `main` contra rama (unión n = 64 por brazo) |
 | [[F567]] |  | pendiente | 2026-12-18 | `arsenal:hurtEnemy` al juego: el arma del guardia activa su efecto (O11 propuesto) |
-| [[F568]] | O7 | pendiente | 2026-12-18 | HUIR: ¿se repite la diferencia en la orden 4? (2.º lote de F566) |
+| [[F568]] | O7 | lanzada | 2026-12-18 | HUIR: ¿se repite la diferencia en la orden 4? (2.º lote de F566) |
 
 ## Cerradas recientes (20 de 538; todas en las notas de objetivo)
 
