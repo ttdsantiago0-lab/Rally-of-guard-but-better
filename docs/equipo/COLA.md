@@ -25,7 +25,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 - [[Indicaciones 2026-12-18]] (`docs/equipo/indicaciones/Indicaciones 2026-12-18.md`)
 
-## Vivas (46)
+## Vivas (45)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -73,14 +73,12 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F572]] | O2 | pendiente | 2026-12-18 | O2 con los valores del juego: ¿`standoffStale` por clave da lo mismo que la etiqueta? |
 | [[F575]] | O3 | hecha | 2026-12-18 | Cuerno al ordenar la retirada (D-0030) |
 | [[F576]] | O3 | hecha | 2026-12-18 | Línea de crónica en el chat al cerrar la pelea de una escuadra |
-| [[F577]] | O7 | lanzada | 2026-12-18 | D-0036: 2.ª semilla de la base con los valores del juego |
 | [[F578]] | O9 | lanzada | 2026-12-18 | Escala: ¿475 por bando cumple con los valores del juego, sin etiqueta? |
 
-## Cerradas recientes (20 de 543; todas en las notas de objetivo)
+## Cerradas recientes (20 de 544; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F552]] | O7 | NO |
 | [[F553]] | O10 | NO |
 | [[F554]] | O7 | NO CAMBIA |
 | [[F555]] | O4 | NO DAÑA (confirmado) |
@@ -97,9 +95,10 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F566]] | O7 | (en [[Turnos 2026-12-18]]) NO ES LA MISMA (confirmado) |
 | [[F568]] | O7 | (en [[Turnos 2026-12-18]]) 2. F568 NO ES LA MISMA confirmado al límite: sin intento; HUIR frente a flee queda para Fable. |
 | [[F569]] |  | NO |
-| [[F570]] | O7 | (en [[Turnos 2026-12-18]]) (18-dic), bitácora de hoy, [[F570]]. Viernes: turno normal. Veredictos nuevos desde el turno 12: ninguno con objetivo |
+| [[F570]] | O7 | BASE IGUAL |
 | [[F573]] |  | LIMPIO |
 | [[F574]] |  | (en [[Turnos 2026-12-18]]) 3. F569 NO por la letra: sin intento; gunButt sigue en false hasta F574. |
+| [[F577]] | O7 | BASE CONFIRMADA |
 
 ## Objetivos
 
