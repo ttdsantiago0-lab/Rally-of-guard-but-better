@@ -74,7 +74,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F575]] | O3 | hecha | 2026-12-18 | Cuerno al ordenar la retirada (D-0030) |
 | [[F576]] | O3 | hecha | 2026-12-18 | Línea de crónica en el chat al cerrar la pelea de una escuadra |
 | [[F577]] | O7 | lanzada | 2026-12-18 | D-0036: 2.ª semilla de la base con los valores del juego |
-| [[F578]] | O9 | pendiente | 2026-12-18 | Escala: ¿475 por bando cumple con los valores del juego, sin etiqueta? |
+| [[F578]] | O9 | lanzada | 2026-12-18 | Escala: ¿475 por bando cumple con los valores del juego, sin etiqueta? |
 
 ## Cerradas recientes (20 de 543; todas en las notas de objetivo)
 
