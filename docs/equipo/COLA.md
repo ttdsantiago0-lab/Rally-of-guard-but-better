@@ -94,7 +94,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F562]] | O7 | (en [[Turnos 2026-12-18]]) CUMPLE PERO CUESTA |
 | [[F563]] | O7 | CONFIRMA, EL PRECIO ES DISTANCIA |
 | [[F564]] | O2 | (en [[Turnos 2026-12-18]]) NO SABE |
-| [[F565]] | O7 | (en [[Turnos 2026-12-18]]) 3. F565 NO SABE: el estimador de confianza vuelve a Fable con la fila culpable (Ignis, pelear). |
+| [[F565]] | O7 | (en [[Turnos 2026-12-18]]) NO SABE |
 
 ## Objetivos
 
