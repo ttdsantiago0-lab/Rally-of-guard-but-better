@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-18T02:55:00Z",
+  "ultimo_turno": "2026-12-18T03:30:00Z",
   "dia": "2026-12-18",
   "turnos_hoy": {
     "orquestador": 2,
@@ -501,7 +501,8 @@
     "F559+F560 (un solo turno de ejecutor, 17-dic t14)",
     "2026-12-17 turno 16: ejecutor F561 (F559 rehecha con volley:perOwner, seed 79300 + regresion 79400), run 50144692834",
     "2026-12-17 turno 17 (Opus): sin despacho; F561 cerrada NO PAGA",
-    "2026-12-18 turno 1 (Fable): ejecutor F562 (t562-huida, seed 79700, solo generador, sin mods)"
+    "2026-12-18 turno 1 (Fable): ejecutor F562 (t562-huida, seed 79700, solo generador, sin mods)",
+    "2026-12-18 turno 2 (Opus): ejecutor F563 (relanzar t562-huida, seed 79800)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -951,9 +952,11 @@
     "F559": "CERRADA: fallo el lote (tope por guardia); rehecha en F561",
     "F560": "CERRADA: PIERDE LA CALMA DE LA 3 por el corte; aceptada por Fable (medida, < 0,2 pp); paquete noadv candidato en #5",
     "F561": "CERRADA: NO PAGA (tope por dueno muerde, sin efecto); la aldea sigue sin tope de voleas en tiempo de juego",
-    "F562": "despachada 18-dic t1: t562-huida seed 79700, solo generador"
+    "F562": "CERRADA: CUMPLE PERO CUESTA (orden 4 paga distancia); 2.o lote F563",
+    "F563": "despachada 2026-12-18 turno 2 (t562-huida, seed 79800)"
   },
   "pendiente_fable": [
+    "18-dic t2 (Opus): F562 CUMPLE PERO CUESTA (orden 4 +5 s por ~16 m, paso ~3,2 m/s, sin noPath); F563 = 2.o lote seed 79800; si confirma, \"RETIRARSE = huida\" a #5. SIGUE PENDIENTE para Fable: O9 sobre 475, Remnant b8, Termopilas, r5h ~ r5o, v16, escolta (regla_escolta); O10 espera a David en #5",
     "18-dic t1 (Fable): HECHO F560 (aceptada: la perdida de la orden 3 en calma es de la medida, rezagados ya en su puesto; paquete del ancla noadv -> candidato en #5) y F551 RETIRARSE de arcos (cerrada: 99,8 % en calma con el paquete, 98 % en pelea). Hallazgo: retreat:deaf solo actua con directiva RETREAT (retreat:flee); en la RETIRARSE de hoy (RETREAT_FIGHTING, tramos MOVE) no actua -> F562 despachada (rf / flee / fleeDeaf en cadena de pelea a 128, seed 79700). SIGUE PENDIENTE para Fable: O9 sobre 475 (primero: objetivo con cifra), Remnant b8, Termopilas, r5h ~ r5o, v16, escolta (regla_escolta); O10 espera a David en #5",
     "PENDIENTE 17-dic t17 (Opus): F561 NO PAGA cierra la pregunta del tope de voleas (la aldea no necesita volley:gameTime; fuego a ciegas = flecha perdida, idea barata de ahorro de flechas sin efecto en metricas). Ningun lote en vuelo. Para Fable: F560 orden 3 en calma, F551 RETIRARSE de arcos, Remnant b8, Termopilas, r5h ~ r5o, v16, O9 sobre 475, escolta; O10 espera a David en #5 (opciones a/b/c)",
     "PENDIENTE 17-dic t15 (Opus): F560 PIERDE LA CALMA DE LA 3 (union n=60 con F558: ord3Done10R noadv-calm -0,17 pp, -3,2 EE, mismo signo en las dos semillas; ~0,4 guardias de 256; ord5 pelea +8,07 pp, +5,2 EE) -> leer por que quitar el ajuste al avanzar toca la orden 3 en calma. F559 (t559-tope, run 50128051511) en vuelo; al cerrar, el orquestador decide si la aldea corre con volley:gameTime. SIGUE: F551 RETIRARSE de arcos, Remnant b8, Termopilas, r5h ~ r5o, v16, O9 sobre 475, escolta",
