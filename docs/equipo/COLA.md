@@ -96,7 +96,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F563]] | O7 | CONFIRMA, EL PRECIO ES DISTANCIA |
 | [[F564]] | O2 | (en [[Turnos 2026-12-18]]) órdenes y defectos (F564) = 3. Moral (F565 NO SABE) espera a Fable. |
 | [[F565]] | O7 | (en [[Turnos 2026-12-18]]) órdenes y defectos (F564) = 3. Moral (F565 NO SABE) espera a Fable. |
-| [[F566]] | O7 | (en [[Turnos 2026-12-18]]) **2. [[F566]] NO ES LA MISMA: una métrica de ~10, la orden siguiente (−2 pp, −3,1 EE) con la misma distancia de |
+| [[F566]] | O7 | (en [[Turnos 2026-12-18]]) NO ES LA MISMA (confirmado) |
 | [[F569]] |  | NO |
 | [[F574]] |  | (en [[Turnos 2026-12-18]]) 3. F569 NO por la letra: sin intento; gunButt sigue en false hasta F574. |
 
