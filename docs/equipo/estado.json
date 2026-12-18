@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-18T18:09:00Z",
+  "ultimo_turno": "2026-12-18T18:23:00Z",
   "dia": "2026-12-18",
   "turnos_hoy": {
     "orquestador": 7,
@@ -507,7 +507,8 @@
     "2026-12-18 turno 3 (Opus): sin despacho; F563 a #5",
     "F564+F565 (un solo ejecutor, 18-dic t4 Fable)",
     "2026-12-18 turno 5 (Opus): ejecutor F566 (orden HUIR, t566-huir seed 80500 + regresion), run 50348638906; F567 escrita sin despachar (RallyConfig)",
-    "2026-12-18 turno 6 (Opus): analista F564 (regresion + t564-vida sin leer), run 50357041607; ejecutor F567 (arsenal weaponOnHit al juego) + F568 (2.o lote t566-huir seed 80600), run 50357047108"
+    "2026-12-18 turno 6 (Opus): analista F564 (regresion + t564-vida sin leer), run 50357041607; ejecutor F567 (arsenal weaponOnHit al juego) + F568 (2.o lote t566-huir seed 80600), run 50357047108",
+    "F569+F570 (ejecutor run 50359742642, 18-dic t7 Opus); F571 escrita, va tras F569 (RallyConfig)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -966,6 +967,7 @@
     "F568": "despachada 18-dic t6 con F567, t566-huir seed 80600"
   },
   "pendiente_fable": [
+    "18-dic t7 (Opus): despachadas F569 (culatazo al juego, [combat] gunButt, aprobado #5) y F570 (D-0036 t501-referencia con los valores del juego, seed 80900: base vigente para el plan de moral). F571 (saltarse la espera del lider al juego, stagger 10) escrita, va tras F569. En vuelo: F567 (analista), F568 (t566-huir seed 80600). SIGUE PENDIENTE para Fable: F565 rehecha, D-0036 con plan (usar F570), O9 sobre 475, Remnant b8, Termopilas, r5h ~ r5o, v16. Domingo 20-dic: revision semanal.",
     "18-dic t5 (Opus): F565 NO SABE (huida falsa 26,7 %: ignis 24/30 y pelear 15/15; aviso util 61 %; Brier c 0,078 vs h 0,207) -> vuelve a Fable con la fila culpable (1.er fallo del estimador). F566 despachada; F567 (arsenal:hurtEnemy al juego, aprobado #5) escrita, va tras F566. F564: falta veredicto de regresion + t564-vida (analista en curso). SIGUE PENDIENTE para Fable: F565 rehecha, D-0036 con plan, O9 sobre 475, Remnant b8, Termopilas, r5h ~ r5o, v16. Sin ficha aun: saltarse la espera del lider, culatazo. Domingo 20-dic: revision semanal.",
     "18-dic t4 (Fable): David respondio #5 (regla_escolta levantada, ancla si, HUIR orden nueva). Despachadas F564 (defectos + ancla al juego, regresion seed 80100 + t564-vida) y F565 (morale/Confidence, solo mide, t565-confianza seed 80300). F566 (orden HUIR) escrita SIN despachar: va en el turno siguiente, cuando el commit de F564 este en la rama (mismo RallyConfig). SIGUE PENDIENTE para Fable: D-0036 con plan (que plan deja a 15 vivos mas de 11 s contra 20; usar los datos de F565), hacer actuar el estimador si F565 SABE, O9 sobre 475, Remnant b8, Termopilas, r5h ~ r5o, v16. Sin ficha aun: saltarse la espera del lider, arsenal:hurtEnemy, culatazo (aprobados en #5). O10 aldea espera a David en #5 (a/b/c). Domingo 20-dic: revision semanal.",
     "18-dic t3 (Opus): F563 CONFIRMA, EL PRECIO ES DISTANCIA (union n=60: ord3 +16,3 pp, orden 4 +5 s por ~16 m a 3,3 m/s, -18 % dano infligido, sin bajas); llevado a #5 (comentario 7829359470, opciones a/b/c). Ningun lote en vuelo. SIGUE PENDIENTE para Fable (2.o turno de hoy, desde 10:30Z): O9 sobre 475 (primero), Remnant b8, Termopilas, r5h ~ r5o, v16, escolta (regla_escolta); O10 espera a David en #5",
