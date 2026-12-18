@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-18T03:30:00Z",
+  "ultimo_turno": "2026-12-18T03:45:00Z",
   "dia": "2026-12-18",
   "turnos_hoy": {
     "orquestador": 3,
@@ -502,7 +502,8 @@
     "2026-12-17 turno 16: ejecutor F561 (F559 rehecha con volley:perOwner, seed 79300 + regresion 79400), run 50144692834",
     "2026-12-17 turno 17 (Opus): sin despacho; F561 cerrada NO PAGA",
     "2026-12-18 turno 1 (Fable): ejecutor F562 (t562-huida, seed 79700, solo generador, sin mods)",
-    "2026-12-18 turno 2 (Opus): ejecutor F563 (relanzar t562-huida, seed 79800)"
+    "2026-12-18 turno 2 (Opus): ejecutor F563 (relanzar t562-huida, seed 79800)",
+    "2026-12-18 turno 3 (Opus): sin despacho; F563 a #5"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -956,6 +957,7 @@
     "F563": "despachada 2026-12-18 turno 2 (t562-huida, seed 79800)"
   },
   "pendiente_fable": [
+    "18-dic t3 (Opus): F563 CONFIRMA, EL PRECIO ES DISTANCIA (union n=60: ord3 +16,3 pp, orden 4 +5 s por ~16 m a 3,3 m/s, -18 % dano infligido, sin bajas); llevado a #5 (comentario 7829359470, opciones a/b/c). Ningun lote en vuelo. SIGUE PENDIENTE para Fable (2.o turno de hoy, desde 10:30Z): O9 sobre 475 (primero), Remnant b8, Termopilas, r5h ~ r5o, v16, escolta (regla_escolta); O10 espera a David en #5",
     "18-dic t2 (Opus): F562 CUMPLE PERO CUESTA (orden 4 +5 s por ~16 m, paso ~3,2 m/s, sin noPath); F563 = 2.o lote seed 79800; si confirma, \"RETIRARSE = huida\" a #5. SIGUE PENDIENTE para Fable: O9 sobre 475, Remnant b8, Termopilas, r5h ~ r5o, v16, escolta (regla_escolta); O10 espera a David en #5",
     "18-dic t1 (Fable): HECHO F560 (aceptada: la perdida de la orden 3 en calma es de la medida, rezagados ya en su puesto; paquete del ancla noadv -> candidato en #5) y F551 RETIRARSE de arcos (cerrada: 99,8 % en calma con el paquete, 98 % en pelea). Hallazgo: retreat:deaf solo actua con directiva RETREAT (retreat:flee); en la RETIRARSE de hoy (RETREAT_FIGHTING, tramos MOVE) no actua -> F562 despachada (rf / flee / fleeDeaf en cadena de pelea a 128, seed 79700). SIGUE PENDIENTE para Fable: O9 sobre 475 (primero: objetivo con cifra), Remnant b8, Termopilas, r5h ~ r5o, v16, escolta (regla_escolta); O10 espera a David en #5",
     "PENDIENTE 17-dic t17 (Opus): F561 NO PAGA cierra la pregunta del tope de voleas (la aldea no necesita volley:gameTime; fuego a ciegas = flecha perdida, idea barata de ahorro de flechas sin efecto en metricas). Ningun lote en vuelo. Para Fable: F560 orden 3 en calma, F551 RETIRARSE de arcos, Remnant b8, Termopilas, r5h ~ r5o, v16, O9 sobre 475, escolta; O10 espera a David en #5 (opciones a/b/c)",
