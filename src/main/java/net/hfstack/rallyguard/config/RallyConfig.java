@@ -214,8 +214,9 @@ public final class RallyConfig {
                         "one blow a second) when its target is close; Scorched Guns only gives that blow to players. David approved it",
                         "(issue #5). false = the gunner just stands there when a target is on top of it.",
                         "F569 (t569-culata, n=30 paired, seed 80800): vs vindicators +1.23 alive of 8, z 2.1, below the pre-set",
-                        "2.5 SE bar, so it is NOT a default yet (false) until a repeat batch confirms it; sim tag gun:buttRaw forces it")
-                .define("gunButt", false);
+                        "2.5 SE bar; F574 repeated it (union n = 60: +1.93 alive, 4.8 SE). Sim tag gun:buttRaw forces it on, off:gunButt off.",
+                        "F579: default since F569+F574, n = 60")
+                .define("gunButt", true);
         b.pop();
 
         b.comment("Field manual: what the doctrine tournament PROVED works (docs/MANUAL_DE_CAMPO.md). Each switch off = the old behaviour")
