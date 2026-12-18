@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-18T20:05:00Z",
+  "ultimo_turno": "2026-12-18T20:20:00Z",
   "dia": "2026-12-18",
   "turnos_hoy": {
     "orquestador": 16,
@@ -515,7 +515,8 @@
     "2026-12-18 turno 12 (Opus): analista F567+F570+F571+F572+F574 (5 lotes sin leer), run 50368812778; ejecutor F576 (linea de cronica en el chat, producto, Java sin lote)",
     "18-dic t13: analista F567+F570+F571+F572+F574 (re, run 50370740968); ejecutor F577 (run 50370754595)",
     "F578 (18-dic t14) + analista F567/F570/F571/F572/F574 (3.a vez)",
-    "F579 (18-dic t16): gunButt = true con regresion seed 82100 + vida t574-culata seed 82150"
+    "F579 (18-dic t16): gunButt = true con regresion seed 82100 + vida t574-culata seed 82150",
+    "2026-12-18 turno 17: ejecutor F579 (solo regresion, seed 82100; la anterior cayo en checkout por red)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -979,9 +980,11 @@
     "F570": "lote terminado; analista re-despachado 18-dic t13 (run 50370740968) tras cancelacion por concurrencia",
     "F571": "lote terminado; analista re-despachado 18-dic t13 (run 50370740968) tras cancelacion por concurrencia",
     "F572": "lote terminado; analista re-despachado 18-dic t13 (run 50370740968) tras cancelacion por concurrencia",
-    "F574": "lote terminado; analista re-despachado 18-dic t13 (run 50370740968) tras cancelacion por concurrencia"
+    "F574": "lote terminado; analista re-despachado 18-dic t13 (run 50370740968) tras cancelacion por concurrencia",
+    "F579": "brazo 2 con veredicto (vida ok); regresion seed 82100 re-despachada turno 17 (la 1.a cayo por red)"
   },
   "pendiente_fable": [
+    "18-dic t17 (Opus): F579 regresion re-despachada (cayo por red); vida ok. SIGUE PENDIENTE lo de t16. Domingo 20-dic: revision semanal.",
     "18-dic t16 (Opus): F567/F571/F574 QUEDA, F572 IGUAL QUE LA ETIQUETA (O2 duro juego 97/60, 83/46: no cumple 85/70 por vivos). F579 = gunButt a defecto con regresion. SIGUE PENDIENTE: plan de moral desde el motor (base D-0036 n=60, -0,688), coste de vivos de standoff en s4a4, HUIR frente a flee (F568), caido F288, jefes b8 F539. Domingo 20-dic: revision semanal.",
     "18-dic t15 (Opus): base D-0036 lista (F570 + F577, n=60, E -0,688 +- 0,013, 0/60; netherita azul empeora E en las dos semillas). Analista de F567/F571/F572/F574 en marcha (run 50372918601). SIGUE PENDIENTE: plan de moral desde el motor con esa base, F565 rehecha, HUIR frente a flee (F568), caido F288, jefes b8 F539. Domingo 20-dic: revision semanal.",
     "18-dic t14 (Opus): analista re-despachado (3.a vez) para F567, F570, F571, F572, F574; F577 lo lee el analista automatico en marcha. F578 = O9 a 475 sin etiqueta (seed 82000). SIGUE PENDIENTE: D-0036 con F570 + F577, F565 rehecha, HUIR frente a flee (F568), caido F288, jefes b8 F539, O9 sobre 475. Domingo 20-dic: revision semanal.",
