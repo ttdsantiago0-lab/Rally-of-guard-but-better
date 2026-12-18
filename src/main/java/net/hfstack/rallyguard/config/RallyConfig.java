@@ -124,6 +124,8 @@ public final class RallyConfig {
      *  delay (the leader's response delay, the old behaviour), none, or stagger (uuid spread over N ticks). */
     public static final ModConfigSpec.ConfigValue<String> LEADER_WAIT;
     public static final ModConfigSpec.IntValue LEADER_WAIT_STAGGER_TICKS;
+    /** F575 (D-0030): a goat horn sounds when the player orders a retreat (order/RetreatHorn). */
+    public static final ModConfigSpec.BooleanValue RETREAT_HORN;
 
     // Field manual (torneo de doctrinas, docs/MANUAL_DE_CAMPO.md; David 2026-11-04)
     public static final ModConfigSpec.DoubleValue FRIEND_CLEARANCE, EAT_BELOW, EAT_CALM_BELOW;
@@ -555,6 +557,10 @@ public final class RallyConfig {
                         && (str.equals("delay") || str.equals("none") || str.equals("stagger")));
         LEADER_WAIT_STAGGER_TICKS = b.comment("F571: the spread of leaderWait = stagger, in ticks (F469 measured 10)")
                 .defineInRange("leaderWaitStaggerTicks", 10, 1, 40);
+        RETREAT_HORN = b.comment("D-0030, F575, 2026-12-18: a goat horn (the 'call' variant) sounds at the player when they order a",
+                        "retreat (Shift+H, the Ledger's Retreat, WITHDRAW or FLEE), heard as far as a goat horn (256 blocks); at most",
+                        "once per player every 40 ticks. Never in the simulation or on automatic orders. Off = no sound")
+                .define("retreatHorn", true);
         b.pop();
 
         b.comment("Optional systems (turn off to isolate a problem)").push("systems");

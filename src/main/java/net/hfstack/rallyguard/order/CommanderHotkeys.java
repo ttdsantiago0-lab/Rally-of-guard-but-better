@@ -346,6 +346,7 @@ public final class CommanderHotkeys {
             say(player, Component.translatable("gui.rallyguard.key.nobody"));
             return;
         }
+        RetreatHorn.blow(player); // F575 (D-0030): only the player's order sounds, never RetreatPlanner itself
         say(player, RetreatPlanner.retreat(player, guards)); // point > squad HQ > follow me
     }
 

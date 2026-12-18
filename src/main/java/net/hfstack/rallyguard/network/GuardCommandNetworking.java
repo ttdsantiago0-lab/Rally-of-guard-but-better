@@ -650,6 +650,11 @@ public final class GuardCommandNetworking {
             return;
         }
 
+        String upper = orderId.toUpperCase(Locale.ROOT);
+        if (upper.equals("INSTR_HUIR") || upper.equals("INSTR_RETIRARSE")) {
+            net.hfstack.rallyguard.order.RetreatHorn.blow(player); // F575 (D-0030): FLEE / WITHDRAW from the player
+        }
+
         // E2A block 5: each role carries the order out as it applies to it (OrderSemantics);
         // a fire style a melee guard can't use degrades to the movement it implies.
         List<Component> degraded = new ArrayList<>();
@@ -720,6 +725,7 @@ public final class GuardCommandNetworking {
             return;
         }
 
+        net.hfstack.rallyguard.order.RetreatHorn.blow(player); // F575 (D-0030): the player's retreat order sounds
         // Phase 3H.1: retreat point > squad HQ > follow me (RetreatPlanner). The
         // client's own position (destination) is no longer used as a retreat point.
         feedback(player, RetreatPlanner.retreat(player, guards));
