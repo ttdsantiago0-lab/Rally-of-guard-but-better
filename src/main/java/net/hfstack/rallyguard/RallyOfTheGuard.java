@@ -91,6 +91,7 @@ public final class RallyOfTheGuard {
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.event.PlannerTableHandler());
         NeoForge.EVENT_BUS.register(new RangedFire());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.combat.MasteryEffects()); // E3A A8
+        NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.combat.WeaponOnHit()); // F567: [combat] weaponOnHit
         // E1-E/F: admin tools - /rally debug ..., /rally sim ..., Rally's own perf counters.
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.debug.RallyCommands());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.debug.Perf());

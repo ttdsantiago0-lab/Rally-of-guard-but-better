@@ -36,7 +36,6 @@ public final class SimArsenal {
 
     public static void begin() {
         PENDING.clear();
-        IN_CALL = false;
     }
 
     /**
@@ -46,9 +45,12 @@ public final class SimArsenal {
      * {@code ActivePostHitSwordItem}) never fire for a guard. With the tag, after a blue guard's melee blow that did
      * damage and left the victim alive, {@code Item#hurtEnemy(stack, victim, guard)} is called once. Not
      * {@code postHurtEnemy}: in 1.21 that one spends durability (SwordItem) and Guard Villagers already does.
+     * <p>
+     * F567: the call moved to the game ({@code combat/WeaponOnHit}, key {@code [combat] weaponOnHit}, true). In a sim
+     * run the tag {@code arsenal:hurtEnemy} forces it on and skips the exclusion list (the F270-F276 rows mean the same),
+     * {@code off:weaponOnHit} forces it off, no tag = the config key and its {@code weaponOnHitExclude} list.
      */
-    public static boolean simHurtEnemy = false;
-    private static boolean IN_CALL = false;
+    public static Boolean simForce = null;
 
     /** A blue guard's melee blow landed on a red unit (damage already applied). */
     public static void meleeHit(LivingEntity victim, int tick) {
@@ -57,23 +59,20 @@ public final class SimArsenal {
 
     /** Same, with the guard that struck (F270: {@code arsenal:hurtEnemy}). */
     public static void meleeHit(LivingEntity victim, LivingEntity attacker, int tick) {
-        if (IN_CALL) return; // F270: damage done by the weapon's own effect is not a new blow
+        if (net.hfstack.rallyguard.combat.WeaponOnHit.inCall()) return; // F270: damage done by the weapon's own effect is not a new blow
         SimExtras.count("fx:hits");
         // F271: the "before" picture is taken BEFORE hurtEnemy, or the effect it adds counts as already there.
         Pending before = new Pending(victim, victim.getRemainingFireTicks() > 0,
                 new HashSet<>(victim.getActiveEffectsMap().keySet()), tick);
-        if (simHurtEnemy && attacker != null && victim.isAlive() && victim.getHealth() > 0.0F) {
-            net.minecraft.world.item.ItemStack stack = attacker.getMainHandItem();
-            if (!stack.isEmpty()) {
-                IN_CALL = true;
-                try {
-                    stack.getItem().hurtEnemy(stack, victim, attacker);
-                    SimExtras.count("fx:hurtEnemyCalls");
-                } catch (RuntimeException e) { // the weapon belongs to another mod: never break the run
-                    SimExtras.count("fx:hurtEnemyError");
-                } finally {
-                    IN_CALL = false;
-                }
+        boolean on = simForce != null ? simForce
+                : net.hfstack.rallyguard.config.RallyConfig.on(net.hfstack.rallyguard.config.RallyConfig.WEAPON_ON_HIT);
+        if (on && attacker != null && victim.isAlive() && victim.getHealth() > 0.0F && !attacker.getMainHandItem().isEmpty()) {
+            if (simForce == null && net.hfstack.rallyguard.combat.WeaponOnHit.excluded(attacker.getMainHandItem())) {
+                SimExtras.count("fx:hurtEnemyExcluded");
+            } else {
+                int r = net.hfstack.rallyguard.combat.WeaponOnHit.apply(victim, attacker);
+                if (r > 0) SimExtras.count("fx:hurtEnemyCalls");
+                else if (r < 0) SimExtras.count("fx:hurtEnemyError"); // the weapon belongs to another mod: never break the run
             }
         }
         if (PENDING.size() > 4096) return; // never grows without bound

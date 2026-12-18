@@ -9910,6 +9910,30 @@ def gen_huir566(seeds=30):
     assert len(presets['t566-huir']['scenarios']) == 3
     save(d); print(','.join(presets))
 
+def gen_arma567(seeds=30):
+    """F567 (O11): el efecto del arma (Item#hurtEnemy) pasa al juego con la clave [combat] weaponOnHit (true) y la lista
+    weaponOnHitExclude (rayo del dragonacero). Copias SIN la etiqueta arsenal:hurtEnemy de t298-arma-rayo,
+    t298-arma-plata (F276) y t292-arma-dragonhielo (F271), cada una sin etiqueta (juego: la clave) y con
+    off:weaponOnHit. Ids t567-arma-<rayo|plata|hielo>-<juego|off>, preset t567-arma, n = 30, minutes 3, mods
+    iceandfire,uranus,jupiter,citadel, seed 80700 pareada."""
+    d = load()
+    bases = (('rayo', 't298-arma-rayo'), ('plata', 't298-arma-plata'), ('hielo', 't292-arma-dragonhielo'))
+    by = {sc['id']: sc for sc in d['scenarios']}
+    for _, b in bases:
+        assert 'arsenal:hurtEnemy' not in by[b]['tags'] and 'off:weaponOnHit' not in by[b]['tags'], b
+    filas = tuple((f't567-arma-{w}-{arm}', b, {'tags': t} if t else {})
+                  for w, b in bases for arm, t in (('juego', []), ('off', ['off:weaponOnHit'])))
+    presets = _copies(d, filas, 't567-', 'F567', lambda sid: 't567-arma', seeds)
+    by = {sc['id']: sc for sc in d['scenarios']}
+    for sid, b, ch in filas:  # control del generador: fila = base + etiquetas, nada más cambia
+        a, c = dict(by[sid]), dict(by[b])
+        ta, tc = a.pop('tags'), c.pop('tags')
+        for x in (a, c):
+            x.pop('id'); x.pop('note', None)
+        assert a == c and ta == tc + list(ch.get('tags', ())), sid
+    assert len(presets['t567-arma']['scenarios']) == 6
+    save(d); print(','.join(presets))
+
 def gen_vida564(seeds=8):
     """F564 (O2, O9, O7): prueba de vida del paquete por defecto, SIN ninguna etiqueta del paquete (lo que da la
     configuración del juego). Copias: t564-cadena-256 = t558-calma-256-noadv sin las etiquetas ord:* (cadena en calma a
@@ -10084,7 +10108,7 @@ if __name__ == '__main__':
                    ('gen-espejo507', gen_espejo507), ('gen-espejo508', gen_espejo508),
                    ('gen-aldea509', gen_aldea509), ('gen-fresh510', gen_fresh510),
                    ('gen-prio511', gen_prio511), ('gen-prio512', gen_prio512),
-                   ('gen-mobprio513', gen_mobprio513), ('gen-squad515', gen_squad515), ('gen-cadena521', gen_cadena521), ('gen-huecos546', gen_huecos546), ('gen-huecos548', gen_huecos548), ('gen-regplan549', gen_regplan549), ('gen-cabtecho550', gen_cabtecho550), ('gen-pared551', gen_pared551), ('gen-aldea553', gen_aldea553), ('gen-blazeprio554', gen_blazeprio554), ('gen-fitcalm556', gen_fitcalm556), ('gen-noadv558', gen_noadv558), ('gen-tope559', gen_tope559), ('gen-tope561', gen_tope561), ('gen-huida562', gen_huida562), ('gen-vida564', gen_vida564), ('gen-confianza565', gen_confianza565), ('gen-huir566', gen_huir566),
+                   ('gen-mobprio513', gen_mobprio513), ('gen-squad515', gen_squad515), ('gen-cadena521', gen_cadena521), ('gen-huecos546', gen_huecos546), ('gen-huecos548', gen_huecos548), ('gen-regplan549', gen_regplan549), ('gen-cabtecho550', gen_cabtecho550), ('gen-pared551', gen_pared551), ('gen-aldea553', gen_aldea553), ('gen-blazeprio554', gen_blazeprio554), ('gen-fitcalm556', gen_fitcalm556), ('gen-noadv558', gen_noadv558), ('gen-tope559', gen_tope559), ('gen-tope561', gen_tope561), ('gen-huida562', gen_huida562), ('gen-vida564', gen_vida564), ('gen-confianza565', gen_confianza565), ('gen-huir566', gen_huir566), ('gen-arma567', gen_arma567),
                    ('gen-mobprio516', gen_mobprio516), ('gen-puente517', gen_puente517),
                    ('gen-mobprio519', gen_mobprio519), ('gen-vetprio522', gen_vetprio522),
                    ('gen-rankmele523', gen_rankmele523), ('gen-outnum524', gen_outnum524),

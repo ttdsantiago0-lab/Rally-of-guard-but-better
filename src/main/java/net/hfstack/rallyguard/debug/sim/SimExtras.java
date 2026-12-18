@@ -269,7 +269,7 @@ public final class SimExtras {
         SimOracle.begin(s); // sonda de techo: oracle:aim|cadence|target|kite|all
         SimCombatStats.begin();
         SimArsenal.begin(); // F244
-        SimArsenal.simHurtEnemy = s.tags().contains("arsenal:hurtEnemy"); // F270
+        SimArsenal.simForce = s.tags().contains("arsenal:hurtEnemy") ? Boolean.TRUE : s.tags().contains("off:weaponOnHit") ? Boolean.FALSE : null; // F567: null = config key
         SimDowned.begin(s); // F234: wound:K:P, downed, carry
         SimCombatStats.lureBegin(s.tag("lure")); // F128: bait accounting only
         net.hfstack.rallyguard.combat.Testudo.simOff = s.tags().contains("off:testudo");

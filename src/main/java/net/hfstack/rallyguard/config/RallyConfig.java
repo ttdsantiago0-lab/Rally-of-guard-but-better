@@ -25,6 +25,9 @@ public final class RallyConfig {
     public static final ModConfigSpec.BooleanValue QUICK_RETARGET;
     /** F275 (O7): an archer with a fresh post far away keeps walking instead of repositioning to shoot. */
     public static final ModConfigSpec.BooleanValue BOW_WALK;
+    /** F567 (O11): an owned guard's melee blow also runs its weapon's own on-hit effect, Item#hurtEnemy (combat/WeaponOnHit). */
+    public static final ModConfigSpec.BooleanValue WEAPON_ON_HIT;
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> WEAPON_ON_HIT_EXCLUDE;
     /** F503 (O2): the gun stand-off lets go when the siege has stalled (combat/FieldManual; sim tag standoff:stale). ON since F564. */
     public static final ModConfigSpec.BooleanValue STANDOFF_STALE;
     public static final ModConfigSpec.IntValue STANDOFF_STALE_TICKS;
@@ -190,6 +193,13 @@ public final class RallyConfig {
                 .define("standoffStale", true);
         STANDOFF_STALE_TICKS = b.comment("Ticks of stalled siege before standoffStale lets go (F408: 200)")
                 .defineInRange("standoffStaleTicks", 200, 20, 2000);
+        WEAPON_ON_HIT = b.comment("F567: an owned guard's melee blow also runs its weapon's own on-hit effect (Item#hurtEnemy: Ice and Fire's",
+                        "ice freezes, silver hurts the undead more). Minecraft's mob attack never calls it; only a player's does.",
+                        "David approved it for the game (issue #5, 2026-12-14). false = Guard Villagers' plain blow")
+                .define("weaponOnHit", true);
+        WEAPON_ON_HIT_EXCLUDE = b.comment("F567: item ids whose on-hit effect a guard never runs (F276: the dragonsteel lightning sword's bolt",
+                        "made the fight slower)")
+                .defineListAllowEmpty("weaponOnHitExclude", List.of("iceandfire:dragonsteel_lightning_sword"), o -> o instanceof String);
         b.pop();
 
         b.comment("Field manual: what the doctrine tournament PROVED works (docs/MANUAL_DE_CAMPO.md). Each switch off = the old behaviour")

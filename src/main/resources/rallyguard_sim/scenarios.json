@@ -10857,6 +10857,18 @@
    ],
    "seeds": 30,
    "minutes": 2
+  },
+  "t567-arma": {
+   "scenarios": [
+    "t567-arma-rayo-juego",
+    "t567-arma-rayo-off",
+    "t567-arma-plata-juego",
+    "t567-arma-plata-off",
+    "t567-arma-hielo-juego",
+    "t567-arma-hielo-off"
+   ],
+   "seeds": 30,
+   "minutes": 3
   }
  },
  "checks": [
@@ -172918,6 +172930,147 @@
     "mounted": false
    },
    "note": "F566: copia de t558-pelea-128-noadv, order3 = HUIR"
+  },
+  {
+   "id": "t567-arma-rayo-juego",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "blueHand:iceandfire:dragonsteel_lightning_sword"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "kind": "ravager",
+    "count": 4,
+    "role": "native"
+   },
+   "minutes": 3,
+   "note": "F567: copia de t298-arma-rayo (control)"
+  },
+  {
+   "id": "t567-arma-rayo-off",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "blueHand:iceandfire:dragonsteel_lightning_sword",
+    "off:weaponOnHit"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "kind": "ravager",
+    "count": 4,
+    "role": "native"
+   },
+   "minutes": 3,
+   "note": "F567: copia de t298-arma-rayo, tags = ['off:weaponOnHit']"
+  },
+  {
+   "id": "t567-arma-plata-juego",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "blueHand:iceandfire:silver_sword"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "kind": "iceandfire:dread_thrall",
+    "count": 4,
+    "role": "native"
+   },
+   "minutes": 3,
+   "note": "F567: copia de t298-arma-plata (control)"
+  },
+  {
+   "id": "t567-arma-plata-off",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "blueHand:iceandfire:silver_sword",
+    "off:weaponOnHit"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "kind": "iceandfire:dread_thrall",
+    "count": 4,
+    "role": "native"
+   },
+   "minutes": 3,
+   "note": "F567: copia de t298-arma-plata, tags = ['off:weaponOnHit']"
+  },
+  {
+   "id": "t567-arma-hielo-juego",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "blueHand:iceandfire:dragonsteel_ice_sword"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "kind": "ravager",
+    "count": 4,
+    "role": "native"
+   },
+   "minutes": 3,
+   "note": "F567: copia de t292-arma-dragonhielo (control)"
+  },
+  {
+   "id": "t567-arma-hielo-off",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "off:morale",
+    "blueHand:iceandfire:dragonsteel_ice_sword",
+    "off:weaponOnHit"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 1
+   },
+   "red": {
+    "kind": "ravager",
+    "count": 4,
+    "role": "native"
+   },
+   "minutes": 3,
+   "note": "F567: copia de t292-arma-dragonhielo, tags = ['off:weaponOnHit']"
   }
  ]
 }
