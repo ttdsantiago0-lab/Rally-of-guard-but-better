@@ -70,8 +70,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F483]] |  | descartada | 2026-12-11 | Escolta roja: 2.º lote `main` contra rama (unión n = 64 por brazo) |
 | [[F567]] |  | pendiente | 2026-12-18 | `arsenal:hurtEnemy` al juego: el arma del guardia activa su efecto (O11 propuesto) |
 | [[F568]] | O7 | lanzada | 2026-12-18 | HUIR: ¿se repite la diferencia en la orden 4? (2.º lote de F566) |
-| [[F569]] |  | pendiente | 2026-12-18 | Culatazo al juego: el pistolero propio golpea con la culata en cuerpo a cuerpo |
-| [[F570]] | O7 | pendiente | 2026-12-18 | D-0036 con los valores del juego de hoy: ¿se mueve −0,680? |
+| [[F569]] |  | lanzada | 2026-12-18 | Culatazo al juego: el pistolero propio golpea con la culata en cuerpo a cuerpo |
+| [[F570]] | O7 | lanzada | 2026-12-18 | D-0036 con los valores del juego de hoy: ¿se mueve −0,680? |
 | [[F571]] | O7 | pendiente | 2026-12-18 | Saltarse la espera del líder en las órdenes del jugador (al juego) |
 
 ## Cerradas recientes (20 de 538; todas en las notas de objetivo)
