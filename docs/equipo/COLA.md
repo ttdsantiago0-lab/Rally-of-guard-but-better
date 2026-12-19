@@ -71,7 +71,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F575]] | O3 | hecha | 2026-12-18 | Cuerno al ordenar la retirada (D-0030) |
 | [[F576]] | O3 | hecha | 2026-12-18 | Línea de crónica en el chat al cerrar la pelea de una escuadra |
 | [[F584]] | O3 | pendiente | 2026-12-19 | La crónica en el libro: las últimas peleas de la escuadra en el Ledger |
-| [[F603]] | O4 | pendiente | 2026-12-19 | Anillo con parada para disparar: ¿recupera las flechas que perdió el anillo? |
+| [[F603]] | O4 | lanzada | 2026-12-19 | Anillo con parada para disparar: ¿recupera las flechas que perdió el anillo? |
 
 ## Cerradas recientes (20 de 571; todas en las notas de objetivo)
 
