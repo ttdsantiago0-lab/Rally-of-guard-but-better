@@ -25,7 +25,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 - [[Indicaciones 2026-12-18]] (`docs/equipo/indicaciones/Indicaciones 2026-12-18.md`)
 
-## Vivas (46)
+## Vivas (45)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -71,16 +71,14 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F575]] | O3 | hecha | 2026-12-18 | Cuerno al ordenar la retirada (D-0030) |
 | [[F576]] | O3 | hecha | 2026-12-18 | Línea de crónica en el chat al cerrar la pelea de una escuadra |
 | [[F584]] | O3 | pendiente | 2026-12-19 | La crónica en el libro: las últimas peleas de la escuadra en el Ledger |
-| [[F595]] | O4 | lanzada | 2026-12-19 | O4: ¿la cifra de caballería (aguanta 112 Pax) deriva con los valores del juego de hoy? |
 | [[F597]] | O3 | lanzada | 2026-12-19 | O3: ¿de dónde viene la mejora en casa? (`leaderWait` o `weaponOnHit`) |
 | [[F598]] | O7 | lanzada | 2026-12-19 | Guardias contra guardias: ¿Rally 32 mixto contra GV (≈ 1,49×) sigue con los valores del juego de hoy? |
 | [[F599]] | O5 | lanzada | 2026-12-19 | Jefes: ¿"4 escudos bastan contra el Ancient Remnant" sigue tras F564? |
 
-## Cerradas recientes (20 de 564; todas en las notas de objetivo)
+## Cerradas recientes (20 de 565; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F573]] |  | LIMPIO |
 | [[F574]] |  | QUEDA |
 | [[F577]] | O7 | BASE CONFIRMADA |
 | [[F578]] | O9 | NO MIDE |
@@ -99,6 +97,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F592]] | O7 | CONFIRMA |
 | [[F593]] | O4 | CONFIRMA |
 | [[F594]] | O3 | (en [[Turnos 2026-12-19]]) Veredictos nuevos desde el turno 14: |
+| [[F595]] | O4 | SE MANTIENE |
 | [[F596]] | O2 | CONFIRMA |
 
 ## Objetivos
