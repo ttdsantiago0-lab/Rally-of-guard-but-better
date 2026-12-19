@@ -10284,6 +10284,28 @@ def gen_blazeprio554(seeds=30):
     replace_round(d, 't554-', new, presets)
     save(d); print(','.join(presets))
 
+def gen_causa597(seeds=30):
+    """F597 (O3): ¿de dónde viene la mejora en casa (F594)? Copias exactas de t530-paq-casa-def: casa-def (tal cual),
+    casa-offlw (+ off:leaderWait, F571), casa-offwh (+ off:weaponOnHit, F567). Preset t597-causa, 3 filas, n = 30,
+    2 min, mods=bestiario, seed 72300 pareada (la de F590). Sin Java."""
+    d = load()
+    rows = (('t597-casa-def', 't530-paq-casa-def', {}),
+            ('t597-casa-offlw', 't530-paq-casa-def', {'tags': ['off:leaderWait']}),
+            ('t597-casa-offwh', 't530-paq-casa-def', {'tags': ['off:weaponOnHit']}))
+    presets = _copies(d, rows, 't597-', 'F597', lambda sid: 't597-causa', seeds)
+    by = {sc['id']: sc for sc in d['scenarios']}
+    base = by['t530-paq-casa-def']
+    assert not any(t.startswith('off:') and t != 'off:morale' for t in base['tags'])
+    for sid, _, ch in rows:
+        a = {k: v for k, v in by[sid].items() if k not in ('id', 'note')}
+        b = json.loads(json.dumps({k: v for k, v in base.items() if k not in ('id', 'note')}))
+        b['tags'] = b['tags'] + list(ch.get('tags', ()))
+        if a != b:
+            raise SystemExit(f'F597: {sid} difiere de t530-paq-casa-def + {ch}; no se guarda nada')
+    presets['t597-causa']['minutes'] = 2
+    assert len(presets['t597-causa']['scenarios']) == 3
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -10380,7 +10402,7 @@ if __name__ == '__main__':
                    ('gen-espejo507', gen_espejo507), ('gen-espejo508', gen_espejo508),
                    ('gen-aldea509', gen_aldea509), ('gen-fresh510', gen_fresh510),
                    ('gen-prio511', gen_prio511), ('gen-prio512', gen_prio512),
-                   ('gen-mobprio513', gen_mobprio513), ('gen-squad515', gen_squad515), ('gen-cadena521', gen_cadena521), ('gen-huecos546', gen_huecos546), ('gen-huecos548', gen_huecos548), ('gen-regplan549', gen_regplan549), ('gen-cabtecho550', gen_cabtecho550), ('gen-pared551', gen_pared551), ('gen-aldea553', gen_aldea553), ('gen-blazeprio554', gen_blazeprio554), ('gen-fitcalm556', gen_fitcalm556), ('gen-noadv558', gen_noadv558), ('gen-tope559', gen_tope559), ('gen-tope561', gen_tope561), ('gen-huida562', gen_huida562), ('gen-vida564', gen_vida564), ('gen-confianza565', gen_confianza565), ('gen-confianza582', gen_confianza582), ('gen-plan583', gen_plan583), ('gen-plan587', gen_plan587), ('gen-gap589', gen_gap589), ('gen-gap591', gen_gap591), ('gen-huir566', gen_huir566), ('gen-arma567', gen_arma567), ('gen-culata569', gen_culata569), ('gen-aa573', gen_aa573), ('gen-culata574', gen_culata574), ('gen-espera571', gen_espera571), ('gen-orden580', gen_orden580), ('gen-camello581', gen_camello581), ('gen-o2juego572', gen_o2juego572),
+                   ('gen-mobprio513', gen_mobprio513), ('gen-squad515', gen_squad515), ('gen-cadena521', gen_cadena521), ('gen-huecos546', gen_huecos546), ('gen-huecos548', gen_huecos548), ('gen-regplan549', gen_regplan549), ('gen-cabtecho550', gen_cabtecho550), ('gen-pared551', gen_pared551), ('gen-aldea553', gen_aldea553), ('gen-blazeprio554', gen_blazeprio554), ('gen-fitcalm556', gen_fitcalm556), ('gen-noadv558', gen_noadv558), ('gen-tope559', gen_tope559), ('gen-tope561', gen_tope561), ('gen-huida562', gen_huida562), ('gen-vida564', gen_vida564), ('gen-confianza565', gen_confianza565), ('gen-confianza582', gen_confianza582), ('gen-plan583', gen_plan583), ('gen-plan587', gen_plan587), ('gen-causa597', gen_causa597), ('gen-gap589', gen_gap589), ('gen-gap591', gen_gap591), ('gen-huir566', gen_huir566), ('gen-arma567', gen_arma567), ('gen-culata569', gen_culata569), ('gen-aa573', gen_aa573), ('gen-culata574', gen_culata574), ('gen-espera571', gen_espera571), ('gen-orden580', gen_orden580), ('gen-camello581', gen_camello581), ('gen-o2juego572', gen_o2juego572),
                    ('gen-mobprio516', gen_mobprio516), ('gen-puente517', gen_puente517),
                    ('gen-mobprio519', gen_mobprio519), ('gen-vetprio522', gen_vetprio522),
                    ('gen-rankmele523', gen_rankmele523), ('gen-outnum524', gen_outnum524),
