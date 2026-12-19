@@ -8769,6 +8769,30 @@ def gen_anillo503(seeds=30):
         assert sum(t.startswith('rider:') for t in a['tags']) == 1, sid
     save(d); print(','.join(presets))
 
+def gen_anillo603(seeds=30):
+    """F603 (O4): anillo con parada para disparar (indicación 24, círculo cántabro). Copia de gen_anillo503 con dos
+    contextos (C1 vind80, C2 pax32; C3 fuera, estaba en el techo) y tres brazos: kite (el juego) / ring (F489) /
+    ringStop (Java solo-sim: parada 40 ticks + paso de giro 20 ticks dentro de la banda). 8 arqueros montados
+    (mix:archer@m=8). Filas t603-<ctx>-<brazo>, preset t603-anillo2, n = 30, mods bestiario, seed 83800 pareada."""
+    d = load()
+    ctx = (('vind80', 't52-escape-vindicadores80-cab-pelear', {}),
+           ('pax32', 't50-caballo-pax32-arqueros-1-sinarmadura', {}))
+    rows = []
+    for name, base, extra in ctx:
+        for arm in ('kite', 'ring', 'ringStop'):
+            rows.append((f't603-{name}-{arm}', base, dict(extra, role='mix:archer@m=8', tags=[f'rider:{arm}'])))
+    presets = _copies(d, tuple(rows), 't603-', 'F603', lambda sid: 't603-anillo2', seeds)
+    by = {sc['id']: sc for sc in d['scenarios']}
+    for sid, base, ch in rows:  # control: fila = base + rol + etiqueta
+        a, b = json.loads(json.dumps(by[sid])), json.loads(json.dumps(by[base]))
+        for x in (a, b):
+            x.pop('id'); x.pop('note', None)
+        b['tags'] = b['tags'] + ch['tags']
+        b['blue']['role'] = ch['role']
+        assert a == b, sid
+        assert sum(t.startswith('rider:') for t in a['tags']) == 1, sid
+    save(d); print(','.join(presets))
+
 CADENA486 = 'AVANZAR@10,MANTENER_LINEA@25,RETIRARSE@40,AVANZAR@55,MANTENER_LINEA@70'
 
 def gen_cadena486(seeds=20):
@@ -10459,7 +10483,7 @@ if __name__ == '__main__':
                    ('gen-replica491', gen_replica491), ('gen-vado492', gen_vado492),
                    ('gen-vado494', gen_vado494), ('gen-piezas495', gen_piezas495),
                    ('gen-volea496', gen_volea496), ('gen-cabpiezas497', gen_cabpiezas497),
-                   ('gen-vado498', gen_vado498), ('gen-volea499', gen_volea499), ('gen-anillo503', gen_anillo503),
+                   ('gen-vado498', gen_vado498), ('gen-volea499', gen_volea499), ('gen-anillo503', gen_anillo503), ('gen-anillo603', gen_anillo603),
                    ('gen-cadena486', gen_cadena486), ('gen-ref488', gen_ref488),
                    ('gen-ttl504', gen_ttl504), ('gen-ttl508', gen_ttl508), ('gen-ttl509', gen_ttl509), ('gen-ttl505', gen_ttl505), ('gen-ttl518', gen_ttl518), ('gen-regpaq507', gen_regpaq507), ('gen-regfresh520', gen_regfresh520), ('gen-regpaq535', gen_regpaq535), ('gen-paqctx508', gen_paqctx508), ('gen-paqfuera509', gen_paqfuera509), ('gen-paqfuera530', gen_paqfuera530), ('gen-paqgvg533', gen_paqgvg533), ('gen-equivale540', gen_equivale540),('gen-cabpiezas506', gen_cabpiezas506),
                    ('gen-espejo507', gen_espejo507), ('gen-espejo508', gen_espejo508),

@@ -202,7 +202,7 @@ public final class MountDriver {
         boolean gunner = net.hfstack.rallyguard.combat.FieldManual.gunner(target);
         double near, far;
         String mode = riderMode();
-        if (mode.equals("ring")) return riderRing(level, guard, mount, target, d, gunner);
+        if (mode.equals("ring") || mode.equals("ringStop")) return riderRing(level, guard, mount, target, d, gunner);
         if (mode.equals("standoff") || gunner) {
             near = 48.0D;
             far = 56.0D;
@@ -263,6 +263,7 @@ public final class MountDriver {
             net.hfstack.rallyguard.debug.SimProbe.count(guard, "act:riderOut");
             return true;
         }
+        if (riderMode().equals("ringStop") && ringStopPaused(level, guard, mount)) return true;
         double dx = mount.getX() - target.getX();
         double dz = mount.getZ() - target.getZ();
         // x east, z south: subtracting from atan2(dz, dx) turns counterclockwise on a north-up map.
@@ -273,6 +274,39 @@ public final class MountDriver {
         repath(level, mount, null, x, mount.getY(), z, GALLOP_SPEED);
         net.hfstack.rallyguard.debug.SimProbe.count(guard, "act:ringStep");
         return true;
+    }
+
+    /** F603 (2026-12-19), simulation tag {@code rider:ringStop}: the ring of F489 (David's indication 24, the Cantabrian
+     *  circle) alternating STOP AND SHOOT with ONE TURNING STEP inside the band, per mount: a pause phase of
+     *  {@value #RING_PAUSE_TICKS} ticks (navigation stopped), then a step phase of up to {@value #RING_MOVE_TICKS} ticks
+     *  (the ring's +25 degree repath), and back to pause. Entering the band (or a stale entry: the rider was out of the
+     *  band or the mount is gone) starts in pause. Below and beyond the band it behaves like {@code ring}. Off without the
+     *  tag; no game default. Value: {phase end game time, 1 = step / 0 = pause}. */
+    private static final long RING_PAUSE_TICKS = 40L;
+    private static final long RING_MOVE_TICKS = 20L;
+    /** An entry whose phase ended more than this long ago is stale (drive runs every 10 ticks per guard). */
+    private static final long RING_STALE_TICKS = 40L;
+    private static final java.util.Map<java.util.UUID, long[]> RING_PHASE = new java.util.HashMap<>();
+
+    /** True = pause phase (navigation stopped); false = step phase (the caller repaths around the ring). */
+    private static boolean ringStopPaused(ServerLevel level, Guard guard, PathfinderMob mount) {
+        long now = level.getGameTime();
+        if (RING_PHASE.size() > 256) RING_PHASE.values().removeIf(v -> now > v[0] + RING_STALE_TICKS);
+        long[] ph = RING_PHASE.get(mount.getUUID());
+        if (ph == null || now > ph[0] + RING_STALE_TICKS) {
+            ph = new long[]{now + RING_PAUSE_TICKS, 0L};
+            RING_PHASE.put(mount.getUUID(), ph);
+        } else if (now >= ph[0]) {
+            boolean wasStep = ph[1] == 1L;
+            ph[0] = now + (wasStep ? RING_PAUSE_TICKS : RING_MOVE_TICKS);
+            ph[1] = wasStep ? 0L : 1L;
+        }
+        if (ph[1] == 0L) {
+            mount.getNavigation().stop();
+            net.hfstack.rallyguard.debug.SimProbe.count(guard, "act:ringPause");
+            return true;
+        }
+        return false;
     }
 
     /** F2c (2026-11-12), simulation tag {@code melee:hitrun}: a rider with a melee weapon charges, strikes, rides out

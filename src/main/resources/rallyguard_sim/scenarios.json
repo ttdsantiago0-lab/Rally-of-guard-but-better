@@ -11046,6 +11046,18 @@
    ],
    "seeds": 30,
    "minutes": 3
+  },
+  "t603-anillo2": {
+   "scenarios": [
+    "t603-vind80-kite",
+    "t603-vind80-ring",
+    "t603-vind80-ringStop",
+    "t603-pax32-kite",
+    "t603-pax32-ring",
+    "t603-pax32-ringStop"
+   ],
+   "seeds": 30,
+   "minutes": 2
   }
  },
  "checks": [
@@ -175630,6 +175642,219 @@
    },
    "minutes": 3,
    "note": "F602: copia de t583-p-linea40, tags = ['unit:1', 'unitInstr:U12=HOSTIGAR@0,U13=HOSTIGAR@0,U14=HOSTIGAR@0,U15=HOSTIGAR@0', 'lure:4'], blueSpec = {'role': 'mix:melee=8,archer=7'}"
+  },
+  {
+   "id": "t603-vind80-kite",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:cab",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:50",
+    "rider:kite"
+   ],
+   "note": "F603: copia de t52-escape-vindicadores80-cab-pelear, role = mix:archer@m=8, tags = ['rider:kite']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:archer@m=8",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 80,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t603-vind80-ring",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:cab",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:50",
+    "rider:ring"
+   ],
+   "note": "F603: copia de t52-escape-vindicadores80-cab-pelear, role = mix:archer@m=8, tags = ['rider:ring']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:archer@m=8",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 80,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t603-vind80-ringStop",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:cab",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:50",
+    "rider:ringStop"
+   ],
+   "note": "F603: copia de t52-escape-vindicadores80-cab-pelear, role = mix:archer@m=8, tags = ['rider:ringStop']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:archer@m=8",
+    "rank": 1
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 80,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t603-pax32-kite",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:pillager",
+    "comp:cab",
+    "food:pack",
+    "off:morale",
+    "lab:C",
+    "family:fuego",
+    "lab:A",
+    "redHand:scguns:pax",
+    "rider:kite"
+   ],
+   "note": "F603: copia de t50-caballo-pax32-arqueros-1-sinarmadura, role = mix:archer@m=8, tags = ['rider:kite']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:archer@m=8",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 32,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t603-pax32-ring",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:pillager",
+    "comp:cab",
+    "food:pack",
+    "off:morale",
+    "lab:C",
+    "family:fuego",
+    "lab:A",
+    "redHand:scguns:pax",
+    "rider:ring"
+   ],
+   "note": "F603: copia de t50-caballo-pax32-arqueros-1-sinarmadura, role = mix:archer@m=8, tags = ['rider:ring']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:archer@m=8",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 32,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t603-pax32-ringStop",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "threat:pillager",
+    "comp:cab",
+    "food:pack",
+    "off:morale",
+    "lab:C",
+    "family:fuego",
+    "lab:A",
+    "redHand:scguns:pax",
+    "rider:ringStop"
+   ],
+   "note": "F603: copia de t50-caballo-pax32-arqueros-1-sinarmadura, role = mix:archer@m=8, tags = ['rider:ringStop']",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "mix:archer@m=8",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 32,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
   }
  ]
 }

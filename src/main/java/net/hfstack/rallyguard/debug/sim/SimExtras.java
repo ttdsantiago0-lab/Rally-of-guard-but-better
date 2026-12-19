@@ -2510,7 +2510,7 @@ public final class SimExtras {
         // blocks), so a winning run can be described by its behaviour and not only by the response's label.
         if (buttTagged && !net.hfstack.rallyguard.compat.ScorchedGunsCompat.simButt) EXTRA.put("butt:flagOff", 1.0D); // F328
         buttTagged = false;
-        for (String pre : new String[]{"linkSkipped:", "linkStep:", "death:", "act:", "kit:", "uo:", "butt:", "gun:"}) { // E3-COORD M2, F328, F338
+        for (String pre : new String[]{"linkSkipped:", "linkStep:", "death:", "act:", "kit:", "uo:", "butt:", "gun:", "ring:"}) { // E3-COORD M2, F328, F338, F603
             for (Map.Entry<String, Long> e : net.hfstack.rallyguard.debug.SimProbe.countedWithPrefix(pre, 0).entrySet()) {
                 EXTRA.put(e.getKey(), (double) e.getValue());
             }
