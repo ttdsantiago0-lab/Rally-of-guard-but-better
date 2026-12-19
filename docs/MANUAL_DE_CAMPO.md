@@ -2356,3 +2356,10 @@ semilla. No está en el juego (decide David).
   77 %, con 6 s 77 % y con 7 s 83 %. Uniendo con la ronda 589, a 6 s gana el 80 % de 60 peleas.
 - Regla práctica confirmada: hacen falta **6 s** entre tandas (5 s casi siempre basta), o lo que es lo mismo, que
   queden ≤ 4-5 rojos de la 1.ª tanda cuando llega la 2.ª.
+
+## Ronda 590 (F590): O1, O3 y O6 con los valores del juego tras F564 (2026-12-19; `tools/torneo-data/F590/`; solo sim)
+
+- Sin etiquetas, el paquete de #5 ya por defecto llega a la sim (`arrowsCulled` > 0 en todas las filas con arcos) y
+  ninguna cifra empeora: pax48 93 % / 4,83 vivos de 8, Ignis a6 100 % / 0,79 y a8 100 % / 0,77 vivos/N.
+- Refugiarse en casa sigue siendo lo mejor contra 80: 6,87 vivos de 8 frente a 0,83 peleando (+6,0). En casa hoy salen
+  +1,5 vivos más que el 16-dic en los dos brazos; falta un 2.º lote para darlo por cifra.

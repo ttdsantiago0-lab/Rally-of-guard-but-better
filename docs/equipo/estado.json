@@ -1002,7 +1002,7 @@
     "F586": "despachada 19-dic t2 (ejecutor): Java del cliente sin lote (build)",
     "F587": "despachada 19-dic t3 (ejecutor): t587-plan2, seed 82550",
     "F588": "regresion sobre la cabeza de la rama, seed 82700 (19-dic t4)",
-    "F590": "despachada 19-dic t6 (ejecutor): t530-paq-o1 + t530-paq-casa seed 72300, t332-ignis-curva seed 65300, mods bestiario, sin Java",
+    "F590": "CERRADA: SE MANTIENE en O1, O3 y O6 (casa +1,5 vivos en ambos brazos, 4,3 EE: dato, 2.o lote si se quiere fijar)",
     "F591": "CERRADA: S*=6 s CONFIRMADO (seed 82800)",
     "F589": "CERRADA: UMBRAL EN S*=6 s (n=30, seed 82750); 2.a semilla en F591",
     "F592": "CERRADA: CONFIRMA (union n=60: 2,38/2,40/2,60/2,20 s); O7 4 de 4 ordenes a 100 firme",
