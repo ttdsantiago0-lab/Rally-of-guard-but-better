@@ -10155,6 +10155,35 @@ def gen_gap589(seeds=30):
     assert len(presets['t589-gap']['scenarios']) == 5
     save(d); print(','.join(presets))
 
+def gen_gap591(seeds=30):
+    """F591 (O7): 2.ª semilla del umbral entre tandas (4-7 s). Copias exactas (assert) de t589-gap: g-ref = t589-g-ref,
+    g4 = t589-g4, g6 = t589-g6, g5 / g7 = t589-g6 cambiando SOLO los segundos de redWave:10:6. Preset t591-gap,
+    5 filas, n = 30, 3 min, sin mods, seed 82800 pareada. Sin Java."""
+    d = load()
+    rows = (('t591-g-ref', 't589-g-ref', {}), ('t591-g4', 't589-g4', {}), ('t591-g5', 't589-g6', {}),
+            ('t591-g6', 't589-g6', {}), ('t591-g7', 't589-g6', {}))
+    presets = _copies(d, rows, 't591-', 'F591', lambda sid: 't591-gap', seeds)
+    by = {sc['id']: sc for sc in d['scenarios']}
+    for s in (5, 7):
+        sc = by[f't591-g{s}']
+        i = sc['tags'].index('redWave:10:6')
+        sc['tags'][i] = f'redWave:10:{s}'
+    for sid, base, _ in rows:
+        a = {k: v for k, v in by[sid].items() if k not in ('id', 'note')}
+        b = json.loads(json.dumps({k: v for k, v in by[base].items() if k not in ('id', 'note')}))
+        if sid in ('t591-g5', 't591-g7'):
+            b['tags'] = [f'redWave:10:{sid[len("t591-g"):]}' if t == 'redWave:10:6' else t for t in b['tags']]
+        if a != b:
+            raise SystemExit(f'F591: {sid} difiere de {base}; no se guarda nada')
+        assert 'conf:probe' in by[sid]['tags'], sid
+    assert not any(t.startswith('redWave') for t in by['t591-g-ref']['tags'])
+    for s in (4, 5, 6, 7):
+        tags = by[f't591-g{s}']['tags']
+        assert sum(t.startswith('redWave') for t in tags) == 1 and f'redWave:10:{s}' in tags, s
+    presets['t591-gap']['minutes'] = 3
+    assert len(presets['t591-gap']['scenarios']) == 5
+    save(d); print(','.join(presets))
+
 def gen_plan587(seeds=30):
     """F587 (O7): 2.º lote de D-0036 con plan. Copias exactas (assert) de t583-p-ref, t583-p-linea40 y t583-p-partes
     (gen_plan583, incluida conf:probe), sin añadir ni quitar nada. Preset t587-plan2, 3 filas, n = 30, 3 min, sin
@@ -10351,7 +10380,7 @@ if __name__ == '__main__':
                    ('gen-espejo507', gen_espejo507), ('gen-espejo508', gen_espejo508),
                    ('gen-aldea509', gen_aldea509), ('gen-fresh510', gen_fresh510),
                    ('gen-prio511', gen_prio511), ('gen-prio512', gen_prio512),
-                   ('gen-mobprio513', gen_mobprio513), ('gen-squad515', gen_squad515), ('gen-cadena521', gen_cadena521), ('gen-huecos546', gen_huecos546), ('gen-huecos548', gen_huecos548), ('gen-regplan549', gen_regplan549), ('gen-cabtecho550', gen_cabtecho550), ('gen-pared551', gen_pared551), ('gen-aldea553', gen_aldea553), ('gen-blazeprio554', gen_blazeprio554), ('gen-fitcalm556', gen_fitcalm556), ('gen-noadv558', gen_noadv558), ('gen-tope559', gen_tope559), ('gen-tope561', gen_tope561), ('gen-huida562', gen_huida562), ('gen-vida564', gen_vida564), ('gen-confianza565', gen_confianza565), ('gen-confianza582', gen_confianza582), ('gen-plan583', gen_plan583), ('gen-plan587', gen_plan587), ('gen-gap589', gen_gap589), ('gen-huir566', gen_huir566), ('gen-arma567', gen_arma567), ('gen-culata569', gen_culata569), ('gen-aa573', gen_aa573), ('gen-culata574', gen_culata574), ('gen-espera571', gen_espera571), ('gen-orden580', gen_orden580), ('gen-camello581', gen_camello581), ('gen-o2juego572', gen_o2juego572),
+                   ('gen-mobprio513', gen_mobprio513), ('gen-squad515', gen_squad515), ('gen-cadena521', gen_cadena521), ('gen-huecos546', gen_huecos546), ('gen-huecos548', gen_huecos548), ('gen-regplan549', gen_regplan549), ('gen-cabtecho550', gen_cabtecho550), ('gen-pared551', gen_pared551), ('gen-aldea553', gen_aldea553), ('gen-blazeprio554', gen_blazeprio554), ('gen-fitcalm556', gen_fitcalm556), ('gen-noadv558', gen_noadv558), ('gen-tope559', gen_tope559), ('gen-tope561', gen_tope561), ('gen-huida562', gen_huida562), ('gen-vida564', gen_vida564), ('gen-confianza565', gen_confianza565), ('gen-confianza582', gen_confianza582), ('gen-plan583', gen_plan583), ('gen-plan587', gen_plan587), ('gen-gap589', gen_gap589), ('gen-gap591', gen_gap591), ('gen-huir566', gen_huir566), ('gen-arma567', gen_arma567), ('gen-culata569', gen_culata569), ('gen-aa573', gen_aa573), ('gen-culata574', gen_culata574), ('gen-espera571', gen_espera571), ('gen-orden580', gen_orden580), ('gen-camello581', gen_camello581), ('gen-o2juego572', gen_o2juego572),
                    ('gen-mobprio516', gen_mobprio516), ('gen-puente517', gen_puente517),
                    ('gen-mobprio519', gen_mobprio519), ('gen-vetprio522', gen_vetprio522),
                    ('gen-rankmele523', gen_rankmele523), ('gen-outnum524', gen_outnum524),
