@@ -2332,6 +2332,9 @@ semilla. No está en el juego (decide David).
 - **Camello (solo sim, etiqueta `mount:camel`)**: un guardia sobre camello llega a la pelea y pelea; contra 32 Pax, 4
   escudos + 4 arcos montados vuelven con 7,8 de 8 (caballo 7,2; a pie 6,3). El camello baja y sube al jinete mucho
   más (×5). No es todavía algo del juego: la sim es la que monta el camello.
+- **Camello confirmado con una 2.ª semilla (F593, `tools/torneo-data/20261219-042428-t581-camello/`)**: en 60 peleas
+  por brazo vuelven 7,8 de 8 en camello, 7,2 a caballo y 6,2 a pie; el camello recibe la mitad de daño que el caballo.
+  El servidor va algo más cargado con camellos (p99 ~12-14 ms frente a ~5-7 con caballos), pero no por Rally.
 - **Confirmado con una 2.ª semilla (F592, `tools/torneo-data/20261219-035910-t580-ordenes/`)**: en 60 peleas por orden,
   la típica responde en 2,4 s (AVANZAR, FLANQUEAR), 2,6 s (RETIRARSE) y 2,2 s (MANTENER). RETIRARSE es la única que
   a veces pasa de 3 s (1 de cada 5 peleas, hasta ~4 s).
