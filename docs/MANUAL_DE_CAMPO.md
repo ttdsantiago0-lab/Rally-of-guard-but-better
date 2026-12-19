@@ -2323,3 +2323,12 @@ semilla. No está en el juego (decide David).
 - **Culatazo** contra vindicadores: dos lotes (n = 60) dan +1,9 guardias vivos de 8 y +23 pp de victoria. Desde F579
   es valor por defecto (`[combat] gunButt` = true; regresión 0 rojas de 73): el pistolero propio golpea con la culata
   cuando tiene al enemigo encima, sin tocar la config.
+
+## Rondas 580–581 (F580, F581): las cuatro órdenes a 100 y el camello (2026-12-19; `tools/torneo-data/20261218-203026-t580-ordenes/`, `20261218-203105-t581-camello/`)
+
+- **Las cuatro órdenes responden en menos de 3 s a 100 guardias** con los valores del juego: el 90 % ha girado y va a
+  los 2,3 s (AVANZAR, FLANQUEAR), 2,65 s (RETIRARSE) y 2,1 s (MANTENER LA LÍNEA). Con 16 guardias, RETIRARSE ya
+  llega siempre al 90 % (antes fallaba la mitad de las veces).
+- **Camello (solo sim, etiqueta `mount:camel`)**: un guardia sobre camello llega a la pelea y pelea; contra 32 Pax, 4
+  escudos + 4 arcos montados vuelven con 7,8 de 8 (caballo 7,2; a pie 6,3). El camello baja y sube al jinete mucho
+  más (×5). No es todavía algo del juego: la sim es la que monta el camello.

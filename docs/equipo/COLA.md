@@ -25,7 +25,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 - [[Indicaciones 2026-12-18]] (`docs/equipo/indicaciones/Indicaciones 2026-12-18.md`)
 
-## Vivas (47)
+## Vivas (44)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -70,20 +70,14 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F483]] |  | descartada | 2026-12-11 | Escolta roja: 2.º lote `main` contra rama (unión n = 64 por brazo) |
 | [[F575]] | O3 | hecha | 2026-12-18 | Cuerno al ordenar la retirada (D-0030) |
 | [[F576]] | O3 | hecha | 2026-12-18 | Línea de crónica en el chat al cerrar la pelea de una escuadra |
-| [[F578]] | O9 | lanzada | 2026-12-18 | Escala: ¿475 por bando cumple con los valores del juego, sin etiqueta? |
-| [[F580]] | O7 | lanzada | 2026-12-18 | Las cuatro órdenes a 100 con los valores del juego: ¿p90 ≤ 3 s? |
-| [[F581]] | O4 | lanzada | 2026-12-18 | Monturas nuevas 1: ¿lleva un guardia un camello a la pelea? |
 | [[F582]] | O7 | pendiente | 2026-12-19 | Moral desde el motor, paso 2: la serie cruda y una familia de estimadores elegida fuera de línea |
 | [[F583]] | O7 | pendiente | 2026-12-19 | La organización vence al equipo (D-0036) con plan: ¿qué plan quita a los 20 su número? |
 | [[F584]] | O3 | pendiente | 2026-12-19 | La crónica en el libro: las últimas peleas de la escuadra en el Ledger |
 
-## Cerradas recientes (20 de 548; todas en las notas de objetivo)
+## Cerradas recientes (20 de 551; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F557]] | O7 | CONFIRMA SALVO ORDEN 4 |
-| [[F558]] | O7 | REGLA LIMPIA |
-| [[F559]] | O2 | falló el lote (prueba de vida: el tope no muerde) |
 | [[F560]] | O7 | PIERDE LA CALMA DE LA 3 |
 | [[F561]] | O2 | NO PAGA |
 | [[F562]] | O7 | (en [[Turnos 2026-12-18]]) CUMPLE PERO CUESTA |
@@ -100,7 +94,10 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F573]] |  | LIMPIO |
 | [[F574]] |  | QUEDA |
 | [[F577]] | O7 | BASE CONFIRMADA |
+| [[F578]] | O9 | NO MIDE |
 | [[F579]] |  | falló el lote |
+| [[F580]] | O7 | CUMPLE A 100 |
+| [[F581]] | O4 | SIRVE (con reserva) |
 
 ## Objetivos
 
