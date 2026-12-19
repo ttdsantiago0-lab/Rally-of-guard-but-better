@@ -25,7 +25,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 - [[Indicaciones 2026-12-18]] (`docs/equipo/indicaciones/Indicaciones 2026-12-18.md`)
 
-## Vivas (44)
+## Vivas (43)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -71,14 +71,12 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F575]] | O3 | hecha | 2026-12-18 | Cuerno al ordenar la retirada (D-0030) |
 | [[F576]] | O3 | hecha | 2026-12-18 | Línea de crónica en el chat al cerrar la pelea de una escuadra |
 | [[F584]] | O3 | pendiente | 2026-12-19 | La crónica en el libro: las últimas peleas de la escuadra en el Ledger |
-| [[F597]] | O3 | lanzada | 2026-12-19 | O3: ¿de dónde viene la mejora en casa? (`leaderWait` o `weaponOnHit`) |
 | [[F600]] | O4 | lanzada | 2026-12-19 | O4: ¿los empates de `p144-cab` tras F564 se repiten con otra semilla? |
 
-## Cerradas recientes (20 de 567; todas en las notas de objetivo)
+## Cerradas recientes (20 de 568; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F578]] | O9 | NO MIDE |
 | [[F579]] |  | falló el lote |
 | [[F580]] | O7 | CUMPLE A 100 |
 | [[F581]] | O4 | SIRVE (con reserva) |
@@ -96,6 +94,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F594]] | O3 | (en [[Turnos 2026-12-19]]) Veredictos nuevos desde el turno 14: |
 | [[F595]] | O4 | SE MANTIENE |
 | [[F596]] | O2 | CONFIRMA |
+| [[F597]] | O3 | ES LEADERWAIT: casa def 6,77 de 8, sin leaderWait 5,47 (+1,30, 4,6 EE); sin weaponOnHit 7,00 (−0,7 EE) |
 | [[F598]] | O7 | SE MANTIENE, M\* hoy ≈ 48,4 (≈ 1,51×); unión F413 + F415 + F598 n = 90, 3 semillas: M\* ≈ 47,8 (≈ 1,49×) |
 | [[F599]] | O5 | (en [[Turnos 2026-12-19]]) Veredictos nuevos: |
 
