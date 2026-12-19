@@ -25,7 +25,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 - [[Indicaciones 2026-12-18]] (`docs/equipo/indicaciones/Indicaciones 2026-12-18.md`)
 
-## Vivas (45)
+## Vivas (44)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -72,14 +72,12 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F576]] | O3 | hecha | 2026-12-18 | Línea de crónica en el chat al cerrar la pelea de una escuadra |
 | [[F584]] | O3 | pendiente | 2026-12-19 | La crónica en el libro: las últimas peleas de la escuadra en el Ledger |
 | [[F586]] | O7 | pendiente | 2026-12-19 | Battle Planner v2, paso 1: mesa ampliable (mover el mapa y mesa grande) |
-| [[F591]] | O7 | lanzada | 2026-12-19 | D-0036 por partes: 2.ª semilla del umbral entre tandas (4–7 s) |
 | [[F592]] | O7 | lanzada | 2026-12-19 | Las cuatro órdenes a 100: 2.ª semilla de CUMPLE A 100 |
 
-## Cerradas recientes (20 de 558; todas en las notas de objetivo)
+## Cerradas recientes (20 de 559; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F567]] |  | regresión en verde salvo 1 fila de ruido |
 | [[F568]] | O7 | (en [[Turnos 2026-12-18]]) 2. F568 NO ES LA MISMA confirmado al límite: sin intento; HUIR frente a flee queda para Fable. |
 | [[F569]] |  | NO |
 | [[F570]] | O7 | BASE IGUAL |
@@ -99,6 +97,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F588]] |  | VERDE |
 | [[F589]] | O7 | UMBRAL EN S* = 6 s |
 | [[F590]] | O3 | (en [[Turnos 2026-12-19]]) Veredictos nuevos desde el turno 7: |
+| [[F591]] | O7 | S\* CONFIRMADO = 6 s |
 
 ## Objetivos
 

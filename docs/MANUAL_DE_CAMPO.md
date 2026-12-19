@@ -2346,3 +2346,10 @@ semilla. No está en el juego (decide David).
 - Mismos 15 diamante contra 20 netherite en dos tandas de 10: con 2 s entre tandas el azul gana 17 %, con 4 s 57 %,
   con **6 s 83 %** y con 8 s 93 % (n = 30 cada una). Desde 6 s gana con claridad.
 - La regla práctica: el azul gana si, cuando llega la 2.ª tanda, quedan ≲ 4-5 rojos de la 1.ª en pie.
+
+## Ronda 591 (F591): la separación entre tandas, 2.ª semilla (2026-12-19; `tools/torneo-data/t591/`; solo sim)
+
+- Mismo duelo (15 diamante contra 20 netherite en dos tandas de 10), otra semilla: con 4 s el azul gana 37 %, con 5 s
+  77 %, con 6 s 77 % y con 7 s 83 %. Uniendo con la ronda 589, a 6 s gana el 80 % de 60 peleas.
+- Regla práctica confirmada: hacen falta **6 s** entre tandas (5 s casi siempre basta), o lo que es lo mismo, que
+  queden ≤ 4-5 rojos de la 1.ª tanda cuando llega la 2.ª.
