@@ -73,8 +73,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F584]] | O3 | pendiente | 2026-12-19 | La crónica en el libro: las últimas peleas de la escuadra en el Ledger |
 | [[F586]] | O7 | pendiente | 2026-12-19 | Battle Planner v2, paso 1: mesa ampliable (mover el mapa y mesa grande) |
 | [[F593]] | O4 | lanzada | 2026-12-19 | Camello: 2.ª semilla de SIRVE (con reserva) |
-| [[F594]] | O3 | pendiente | 2026-12-19 | O3: 2.º lote de la mejora en casa (+1,5 vivos de F590) |
-| [[F595]] | O4 | pendiente | 2026-12-19 | O4: ¿la cifra de caballería (aguanta 112 Pax) deriva con los valores del juego de hoy? |
+| [[F594]] | O3 | lanzada | 2026-12-19 | O3: 2.º lote de la mejora en casa (+1,5 vivos de F590) |
+| [[F595]] | O4 | lanzada | 2026-12-19 | O4: ¿la cifra de caballería (aguanta 112 Pax) deriva con los valores del juego de hoy? |
 
 ## Cerradas recientes (20 de 560; todas en las notas de objetivo)
 
