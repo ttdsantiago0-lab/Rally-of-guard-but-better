@@ -2396,3 +2396,12 @@ semilla. No está en el juego (decide David).
 - Rojo por partes (`g6`): la 1.ª tanda quiebra siempre y el azul gana 100 % (83 % sin moral).
 - Precio (`pax48`, 8 reclutas contra 48 pistoleros): w = 0,75 rompe a los reclutas en 7/30 y **mueren todos** en las
   7 (93 → 77 % de victorias). Contra armas de fuego, huir sin destino es peor que aguantar.
+
+## Ronda 603 (F603): el anillo que se para a disparar vale lo mismo que el `kite` (2026-12-19; `tools/torneo-data/t603/`; solo sim)
+
+- 8 arqueros montados, n = 30 pareadas (seed 83800). El anillo a galope (`rider:ring`) pierde porque casi no dispara
+  (0,63 × las flechas de `kite`; −2,7 vivos contra 80 vindicadores, −1,2 contra 32 pistoleros: réplica de F489).
+- Alternar 40 ticks parado disparando y 20 ticks de giro (`rider:ringStop`) recupera las flechas (0,97 × `kite`) y los
+  vivos (−0,2 y −0,3 frente a `kite`, sin significación), pero pierde algo más de caballos (+1,1 por pelea contra masas).
+- Regla de campo: el jinete arquero gana disparando parado; moverse en la banda solo es gratis si no le quita disparos.
+  Sigue `kite` como juego; el círculo con parada queda como opción visible si David la quiere.

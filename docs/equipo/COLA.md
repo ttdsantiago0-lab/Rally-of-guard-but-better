@@ -25,7 +25,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 - [[Indicaciones 2026-12-18]] (`docs/equipo/indicaciones/Indicaciones 2026-12-18.md`)
 
-## Vivas (45)
+## Vivas (44)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -71,15 +71,13 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F575]] | O3 | hecha | 2026-12-18 | Cuerno al ordenar la retirada (D-0030) |
 | [[F576]] | O3 | hecha | 2026-12-18 | Línea de crónica en el chat al cerrar la pelea de una escuadra |
 | [[F584]] | O3 | pendiente | 2026-12-19 | La crónica en el libro: las últimas peleas de la escuadra en el Ledger |
-| [[F603]] | O4 | lanzada | 2026-12-19 | Anillo con parada para disparar: ¿recupera las flechas que perdió el anillo? |
 | [[F604]] | O7 | lanzada | 2026-12-19 | D-0036 con moral: ¿el empate tras el quiebre es del detector `stuck` o de que nadie persigue? |
 | [[F605]] | O5 | lanzada | 2026-12-19 | Jefes: los empates de b8 contra el Remnant, ¿se resuelven con tiempo? |
 
-## Cerradas recientes (20 de 571; todas en las notas de objetivo)
+## Cerradas recientes (20 de 572; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F582]] | O7 | NO SABE |
 | [[F583]] | O7 | GANAN CON PLAN |
 | [[F585]] | O9 | NO MIDE |
 | [[F586]] | O7 | (en [[Turnos 2026-12-19]]) Veredictos nuevos desde el turno 12: |
@@ -99,6 +97,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F600]] | O4 | AZAR |
 | [[F601]] | O7 | (en [[Turnos 2026-12-19]]) Veredictos nuevos desde el turno 24: |
 | [[F602]] | O7 | NO SEPARA |
+| [[F603]] | O4 | IGUAL QUE KITE |
 
 ## Objetivos
 
