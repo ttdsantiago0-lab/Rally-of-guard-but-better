@@ -72,7 +72,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F576]] | O3 | hecha | 2026-12-18 | Línea de crónica en el chat al cerrar la pelea de una escuadra |
 | [[F584]] | O3 | pendiente | 2026-12-19 | La crónica en el libro: las últimas peleas de la escuadra en el Ledger |
 | [[F597]] | O3 | lanzada | 2026-12-19 | O3: ¿de dónde viene la mejora en casa? (`leaderWait` o `weaponOnHit`) |
-| [[F600]] | O4 | pendiente | 2026-12-19 | O4: ¿los empates de `p144-cab` tras F564 se repiten con otra semilla? |
+| [[F600]] | O4 | lanzada | 2026-12-19 | O4: ¿los empates de `p144-cab` tras F564 se repiten con otra semilla? |
 
 ## Cerradas recientes (20 de 567; todas en las notas de objetivo)
 
