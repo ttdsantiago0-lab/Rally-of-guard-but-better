@@ -731,7 +731,10 @@ public final class SimRunner {
         for (int side = 0; side < 2; side++) organize(side);
         if (!escortMode.isEmpty()) setupEscort(bx, bz);
         if (scenario.tags().contains("force") && !noGroup(0) && !noGroup(1)) { // F79: off:group = no force either (F85: red too)
-            setupForces(new Vec3(bx + 0.5, arena.y, bz + 0.5), blueYaw, new Vec3(rx + 0.5, arena.y, rz + 0.5), redYaw);
+            setupForces(new Vec3(bx + 0.5, arena.y, bz + 0.5), blueYaw, new Vec3(rx + 0.5, arena.y, rz + 0.5), redYaw, 1);
+        } else if (scenario.tags().contains("blueforce") && !noGroup(0)) { // F609: the blue force alone (red untouched, off:group:red allowed)
+            setupForces(new Vec3(bx + 0.5, arena.y, bz + 0.5), blueYaw, new Vec3(rx + 0.5, arena.y, rz + 0.5), redYaw, 0);
+            net.hfstack.rallyguard.debug.sim.SimExtras.put("blueForce", 1.0D);
         }
         // E3B block S: group profile, instructions (and later systems) on the organized sides.
         if (noRally(1)) net.hfstack.rallyguard.debug.sim.SimExtras.put("noRallyRed", 1.0D); // F139: proof in the telemetry
@@ -1730,7 +1733,7 @@ public final class SimRunner {
      * (red: {@code rdoctrine:X}), an operation from {@code op:TYPE} (red: {@code rop:TYPE}). The
      * force brain then runs it exactly as in play (roles, rules, operation, captains).
      */
-    private static void setupForces(Vec3 blueAt, float blueYaw, Vec3 redAt, float redYaw) {
+    private static void setupForces(Vec3 blueAt, float blueYaw, Vec3 redAt, float redYaw, int lastSide) { // F609: lastSide 0 = blue only
         int size = 8;
         try {
             if (!scenario.tag("unit").isEmpty()) size = Math.max(2, Integer.parseInt(scenario.tag("unit")));
@@ -1738,7 +1741,7 @@ public final class SimRunner {
         }
         SquadRegistry squads = SquadRegistry.get(level);
         ForceRegistry registry = ForceRegistry.get(level);
-        for (int side = 0; side < 2; side++) {
+        for (int side = 0; side <= lastSide; side++) {
             List<Guard> guards = guardsOf(side);
             if (guards.isEmpty()) continue;
             UUID owner = side == 0 ? SIM_OWNER : SIM_RED;
