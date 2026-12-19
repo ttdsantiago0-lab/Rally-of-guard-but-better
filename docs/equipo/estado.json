@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-19T17:40:00Z",
+  "ultimo_turno": "2026-12-19T17:55:00Z",
   "dia": "2026-12-19",
   "turnos_hoy": {
     "orquestador": 28,
@@ -535,7 +535,8 @@
     "F604,F605 (19-dic t25, Opus; un solo ejecutor): nostuck en D-0036 moral (seed 83600) y Remnant b8 (seed 74300)",
     "F606 (19-dic t26)",
     "19-dic t27: analista F604 (lote t604-nostuck, run 50512534597) + ejecutor F607 (producto, HUIR en selectores)",
-    "F608 (19-dic t28, Opus): ENEMIGO_EN_FUGA tras el quiebre de D-0036, seed 83600"
+    "F608 (19-dic t28, Opus): ENEMIGO_EN_FUGA tras el quiebre de D-0036, seed 83600",
+    "F609 (19-dic t29, Opus): blueforce solo sim + ENEMIGO_EN_FUGA tras el quiebre de D-0036, seed 83600 (sustituye a F608 PARTIDA)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -1027,9 +1028,11 @@
     "F605": "CERRADA: ATASCO REAL -> Fable lee codigo (regla 8)",
     "F606": "lanzada (run 50514013204)",
     "F608": "despachada 19-dic t28 (ejecutor Opus)",
-    "F607": "CERRADA: HECHA (run 50515293143 verde)"
+    "F607": "CERRADA: HECHA (run 50515293143 verde)",
+    "F609": "despachada turno 29 (Java solo sim blueforce + lote t609-fuga)"
   },
   "pendiente_fable": [
+    "19-dic t29 (Opus): F608 PARTIDA (sin fuerza azul) -> F609 con etiqueta blueforce + unit:3; su veredicto dice si la persecucion existe (REMATA) o Fable la diseña (NO SE ACTIVA / PERSIGUE Y NO MATA).",
     "19-dic t28 (Opus): F604 EMPATE REAL (nadie remata al roto). Antes del diseño de persecucion, F608 mide el escenario ENEMIGO_EN_FUGA que ya existe (plan, PURSUE); su veredicto dice si Fable diseña desde cero o arregla el detector. F607 HECHA.",
     "19-dic t27 (Opus): F605 ATASCO REAL (b8 13/30 al tope de 5 min, jefe congelado con 8 guardias pegados y en alcance) = 2.o fallo (F348+F599+F605): el proximo turno de Fable que no sea la revision semanal LEE CODIGO (melee GV con 8 alrededor, GuardMeleeSyncMixin, escudo alzado, Remnant). F604 sin leer (analista despachado). F607 producto: HUIR en la mesa y el selector.",
     "19-dic t26 (Opus): F603 IGUAL QUE KITE (el anillo con parada recupera las flechas; instruccion visible = David). F604/F605 terminaron el lote (analista leyendo). F606 despachada: O3 medido con la orden HUIR real. Para producto: la mesa y el selector de instruccion no ofrecen HUIR (BattlePlannerScreen l.80, GuardCommandScreen l.1335).",

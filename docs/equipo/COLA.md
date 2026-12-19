@@ -72,13 +72,12 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F576]] | O3 | hecha | 2026-12-18 | Línea de crónica en el chat al cerrar la pelea de una escuadra |
 | [[F584]] | O3 | pendiente | 2026-12-19 | La crónica en el libro: las últimas peleas de la escuadra en el Ledger |
 | [[F606]] | O3 | lanzada | 2026-12-19 | O3 con la orden del juego: ¿HUIR salva lo mismo que la etiqueta? |
-| [[F608]] | O7 | pendiente | 2026-12-19 | D-0036 con moral: ¿el escenario ENEMIGO_EN_FUGA que ya existe remata al roto? |
+| [[F609]] | O7 | pendiente | 2026-12-19 | F608 rehecha: fuerza solo azul (`blueforce`) y ¿ENEMIGO_EN_FUGA remata al roto? |
 
-## Cerradas recientes (20 de 575; todas en las notas de objetivo)
+## Cerradas recientes (20 de 576; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F587]] | O7 | CONFIRMA |
 | [[F588]] |  | VERDE |
 | [[F589]] | O7 | UMBRAL EN S* = 6 s |
 | [[F590]] | O3 | (en [[Turnos 2026-12-19]]) Veredictos nuevos desde el turno 10: |
@@ -98,6 +97,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F604]] | O7 | (en [[Turnos 2026-12-19]]) Veredictos nuevos desde el turno 27: |
 | [[F605]] | O5 | (en [[Turnos 2026-12-19]]) Veredictos nuevos desde el turno 26: |
 | [[F607]] | O3 | HECHA |
+| [[F608]] | O7 | (en [[Turnos 2026-12-19]]) Veredictos nuevos desde el turno 28: |
 
 ## Objetivos
 
