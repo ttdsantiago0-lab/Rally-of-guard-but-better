@@ -10107,6 +10107,58 @@ def gen_vida564(seeds=8):
     assert len(presets['t564-vida']['scenarios']) == 2 and len(presets['t564-vida-aldea']['scenarios']) == 1
     save(d); print(','.join(presets))
 
+def gen_confianza582(seeds=30):
+    """F582 (O7): moral desde el motor, paso 2: la serie cruda conf:raw:* (Java solo sim, solo mide, bajo conf:probe).
+    Copias exactas de las 6 filas de F565 (t565-ref, -num, -espejo, -pelear, -pax48, -ignis) + t308-v12 (F283, 8
+    contra 12 vindicadores, Rally completo) y t62-tremor-escudos (O5, 16 escudos netherita+ contra Tremorzilla), estas
+    dos + conf:probe. Presets t582-confianza (sin mods) y t582-confianza-mods (bestiario), n = 30, dos lanzamientos
+    con seed 82400 (ajuste) y 82450 (validación)."""
+    d = load()
+    rows = tuple((f't582-{k}', f't565-{k}', {}) for k in ('ref', 'num', 'espejo', 'pelear', 'pax48', 'ignis')) + \
+        (('t582-v12', 't308-v12', {'tags': ['conf:probe']}), ('t582-tremor', 't62-tremor-escudos', {'tags': ['conf:probe']}))
+    mods = ('t582-pax48', 't582-ignis', 't582-v12', 't582-tremor')
+    presets = _copies(d, rows, 't582-', 'F582',
+                      lambda sid: 't582-confianza-mods' if sid in mods else 't582-confianza', seeds)
+    _check_piezas(d, tuple((sid, base, tuple(ch.get('tags', ()))) for sid, base, ch in rows), 'F582')
+    by = {sc['id']: sc for sc in d['scenarios']}
+    for sid, _, _ in rows:
+        assert 'conf:probe' in by[sid]['tags'], sid
+    presets['t582-confianza']['minutes'] = 4
+    presets['t582-confianza-mods']['minutes'] = 4
+    assert len(presets['t582-confianza']['scenarios']) == 4 and len(presets['t582-confianza-mods']['scenarios']) == 4
+    save(d); print(','.join(presets))
+
+def gen_plan583(seeds=30):
+    """F583 (O7): D-0036 con plan. Cada fila = t501-ref + conf:probe + UNA diferencia (solo etiquetas y terrenos que ya
+    existen): p-ref (control), p-linea (MANTENER_LINEA + hold:firm), p-linea40 (lo mismo, distance 40), p-pasillo
+    (terreno corridors como t134-termopilas-corr-16, azul manteniendo en la boca), p-partes (redWave:10:8, mecanismo de
+    F105). Las filas con instrucción llevan ordResp (solo mide: holdIn* = la orden sigue viva). p-fuerte NO se arma:
+    el terreno fort amuralla la salida del ROJO (SimArena), no hay etiqueta que meta al azul dentro.
+    Preset t583-ref-plan, 5 filas, n = 30, 3 min, sin mods, seed 82500 pareada. Sin Java."""
+    d = load()
+    hold = ['conf:probe', 'instruction:MANTENER_LINEA', 'hold:firm', 'ordResp']
+    rows = (('t583-p-ref', 't501-ref', {'tags': ['conf:probe']}),
+            ('t583-p-linea', 't501-ref', {'tags': hold}),
+            ('t583-p-linea40', 't501-ref', {'tags': hold, 'distance': 40}),
+            ('t583-p-pasillo', 't501-ref', {'tags': hold, 'terrain': 'corridors'}),
+            ('t583-p-partes', 't501-ref', {'tags': ['conf:probe', 'redWave:10:8']}))
+    presets = _copies(d, rows, 't583-', 'F583', lambda sid: 't583-ref-plan', seeds)
+    by = {sc['id']: sc for sc in d['scenarios']}
+    base = by['t501-ref']
+    assert not any(t.startswith(('instruction:', 'hold:', 'redWave', 'conf:', 'ordResp')) for t in base['tags'])
+    for sid, _, ch in rows:
+        a = {k: v for k, v in by[sid].items() if k not in ('id', 'note')}
+        b = json.loads(json.dumps({k: v for k, v in base.items() if k not in ('id', 'note')}))
+        b['tags'] = b['tags'] + list(ch['tags'])
+        for k in ('distance', 'terrain'):
+            if k in ch:
+                b[k] = ch[k]
+        if a != b:
+            raise SystemExit(f'F583: {sid} difiere de t501-ref + {ch}; no se guarda nada')
+    presets['t583-ref-plan']['minutes'] = 3
+    assert len(presets['t583-ref-plan']['scenarios']) == 5
+    save(d); print(','.join(presets))
+
 def gen_confianza565(seeds=30):
     """F565 (O7): ¿sabe el motor quién va ganando? Copias exactas + la etiqueta conf:probe (Java solo sim, solo mide):
     ref = t501-ref, num = t501-mismo-numero, espejo = t512-r5-sinprio, pelear = t97-pelear (8 contra 80
@@ -10253,7 +10305,7 @@ if __name__ == '__main__':
                    ('gen-espejo507', gen_espejo507), ('gen-espejo508', gen_espejo508),
                    ('gen-aldea509', gen_aldea509), ('gen-fresh510', gen_fresh510),
                    ('gen-prio511', gen_prio511), ('gen-prio512', gen_prio512),
-                   ('gen-mobprio513', gen_mobprio513), ('gen-squad515', gen_squad515), ('gen-cadena521', gen_cadena521), ('gen-huecos546', gen_huecos546), ('gen-huecos548', gen_huecos548), ('gen-regplan549', gen_regplan549), ('gen-cabtecho550', gen_cabtecho550), ('gen-pared551', gen_pared551), ('gen-aldea553', gen_aldea553), ('gen-blazeprio554', gen_blazeprio554), ('gen-fitcalm556', gen_fitcalm556), ('gen-noadv558', gen_noadv558), ('gen-tope559', gen_tope559), ('gen-tope561', gen_tope561), ('gen-huida562', gen_huida562), ('gen-vida564', gen_vida564), ('gen-confianza565', gen_confianza565), ('gen-huir566', gen_huir566), ('gen-arma567', gen_arma567), ('gen-culata569', gen_culata569), ('gen-aa573', gen_aa573), ('gen-culata574', gen_culata574), ('gen-espera571', gen_espera571), ('gen-orden580', gen_orden580), ('gen-camello581', gen_camello581), ('gen-o2juego572', gen_o2juego572),
+                   ('gen-mobprio513', gen_mobprio513), ('gen-squad515', gen_squad515), ('gen-cadena521', gen_cadena521), ('gen-huecos546', gen_huecos546), ('gen-huecos548', gen_huecos548), ('gen-regplan549', gen_regplan549), ('gen-cabtecho550', gen_cabtecho550), ('gen-pared551', gen_pared551), ('gen-aldea553', gen_aldea553), ('gen-blazeprio554', gen_blazeprio554), ('gen-fitcalm556', gen_fitcalm556), ('gen-noadv558', gen_noadv558), ('gen-tope559', gen_tope559), ('gen-tope561', gen_tope561), ('gen-huida562', gen_huida562), ('gen-vida564', gen_vida564), ('gen-confianza565', gen_confianza565), ('gen-confianza582', gen_confianza582), ('gen-plan583', gen_plan583), ('gen-huir566', gen_huir566), ('gen-arma567', gen_arma567), ('gen-culata569', gen_culata569), ('gen-aa573', gen_aa573), ('gen-culata574', gen_culata574), ('gen-espera571', gen_espera571), ('gen-orden580', gen_orden580), ('gen-camello581', gen_camello581), ('gen-o2juego572', gen_o2juego572),
                    ('gen-mobprio516', gen_mobprio516), ('gen-puente517', gen_puente517),
                    ('gen-mobprio519', gen_mobprio519), ('gen-vetprio522', gen_vetprio522),
                    ('gen-rankmele523', gen_rankmele523), ('gen-outnum524', gen_outnum524),

@@ -366,6 +366,35 @@ public final class Veterancy {
         return sb.toString();
     }
 
+    /** F584: how many chronicle lines the Ledger shows per guard. */
+    public static final int LEDGER_CHRONICLES = 5;
+
+    /**
+     * F584 (D-0030 "and in the book", D-0034): Ledger field 12 - the guard's last {@value #LEDGER_CHRONICLES}
+     * {@code chronicle} story entries (F576), NEWEST FIRST, as "day^back^seconds" joined by "~" (back = "alive/size").
+     * "" with none, or with {@code [chronicle] ledgerLines} off. Reads only what F576 already stores.
+     */
+    public static String chronicleTag(Guard guard) {
+        if (!RallyConfig.on(RallyConfig.CHRONICLE_LEDGER_LINES)) return "";
+        VeterancyRegistry.Record r = record(guard);
+        if (r == null) return "";
+        StringBuilder sb = new StringBuilder();
+        int n = 0;
+        for (int i = r.story.size() - 1; i >= 0 && n < LEDGER_CHRONICLES; i--) {
+            String[] p = r.story.get(i).split("\\|", 3);
+            if (p.length < 3 || !"chronicle".equals(p[1])) continue;
+            String[] a = p[2].split(" · ", 2); // F576: "<alive>/<size> · <seconds> s"
+            if (a.length < 2) continue;
+            String back = a[0].trim(), secs = a[1].trim();
+            if (secs.endsWith(" s")) secs = secs.substring(0, secs.length() - 2).trim();
+            if (sb.length() > 0) sb.append('~');
+            sb.append(p[0].replaceAll("[~^|]", " ")).append('^').append(back.replaceAll("[~^|]", " ")).append('^')
+                    .append(secs.replaceAll("[~^|]", " "));
+            n++;
+        }
+        return sb.toString();
+    }
+
     private static int pct(double share) {
         return (int) Math.round(Math.max(0.0D, Math.min(1.0D, share)) * 100);
     }

@@ -535,6 +535,8 @@
   "gui.rallyguard.detail.next_rank": "Next: %s (%s/%s XP) - %s",
   "gui.rallyguard.detail.max_rank": "Top rank: further XP feeds the paths (mastery, survival, command, mount, history)",
   "gui.rallyguard.detail.dread": "Remembers: %s (keeps its distance)",
+  "gui.rallyguard.detail.chronicle_header": "Chronicle (latest first):",
+  "gui.rallyguard.detail.chronicle": "Day %s · back %s · %s s",
   "gui.rallyguard.detail.mastery": "Mastery %s: %s %% - %s",
   "gui.rallyguard.weapon.bow": "bow",
   "gui.rallyguard.weapon.crossbow": "crossbow",

@@ -535,6 +535,8 @@
   "gui.rallyguard.detail.next_rank": "Próximo: %s (%s/%s XP) - %s",
   "gui.rallyguard.detail.max_rank": "Posto máximo: o XP alimenta as vias (maestria, sobrevivência, comando, montaria, história)",
   "gui.rallyguard.detail.dread": "Lembra: %s (mantém distância)",
+  "gui.rallyguard.detail.chronicle_header": "Crônica (a mais recente primeiro):",
+  "gui.rallyguard.detail.chronicle": "Dia %s · voltam %s · %s s",
   "gui.rallyguard.detail.mastery": "Maestria %s: %s %% - %s",
   "gui.rallyguard.weapon.bow": "arco",
   "gui.rallyguard.weapon.crossbow": "besta",

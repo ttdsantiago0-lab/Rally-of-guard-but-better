@@ -128,6 +128,7 @@ public final class RallyConfig {
     public static final ModConfigSpec.BooleanValue RETREAT_HORN;
     /** F576 (D-0030, D-0034): one chronicle line in the owner's chat when a squad's fight closes. */
     public static final ModConfigSpec.BooleanValue CHRONICLE_CHAT_LINE;
+    public static final ModConfigSpec.BooleanValue CHRONICLE_LEDGER_LINES;
 
     // Field manual (torneo de doctrinas, docs/MANUAL_DE_CAMPO.md; David 2026-11-04)
     public static final ModConfigSpec.DoubleValue FRIEND_CLEARANCE, EAT_BELOW, EAT_CALM_BELOW;
@@ -571,6 +572,9 @@ public final class RallyConfig {
                         "one grey chat line: length, guards back / at start, outcome, and the guard with the most kills. The",
                         "same line goes into the captain's story. Never in the simulation. Off = no line")
                 .define("chatLine", true);
+        CHRONICLE_LEDGER_LINES = b.comment("F584: hovering a guard in the Ledger lists its last 5 chronicle lines (the fights it led as",
+                        "captain), newest first. Off = no block")
+                .define("ledgerLines", true);
         b.pop();
 
         b.comment("Optional systems (turn off to isolate a problem)").push("systems");

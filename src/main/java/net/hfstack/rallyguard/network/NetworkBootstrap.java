@@ -45,7 +45,8 @@ public final class NetworkBootstrap {
     // "7" (E2A): guard list carries rank / computed captain.
     // "8" (E3A): Battle Planner payloads.
     // "9" (E3B): group card payload (G4); planner state carries profiles, scenarios and fill tables (P).
-    private static final String PROTOCOL_VERSION = "9";
+    // "10" (F584): guard list command tag gains field 12 (last chronicle lines).
+    private static final String PROTOCOL_VERSION = "10";
 
     public static void register(RegisterPayloadHandlersEvent event) {
         PayloadRegistrar registrar = event.registrar(RallyOfTheGuard.MOD_ID).versioned(PROTOCOL_VERSION);

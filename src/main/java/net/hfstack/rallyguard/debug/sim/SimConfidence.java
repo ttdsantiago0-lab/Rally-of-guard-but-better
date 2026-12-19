@@ -21,6 +21,8 @@ import java.util.Map;
  * {@code headBreakAlive}). Breaks are only looked for from the first damage on (before it c is the prior alone).
  * {@code conf:sumErrMax} = largest |c blue + c red − 1| over the run (life proof), {@code conf:n} samples,
  * {@code conf:msPerTick} = sampling cost per server tick of the fight.
+ * F582: also the raw series {@code conf:raw:hb@i}, {@code hr@i} (summed health of living blue / red) and
+ * {@code nb@i}, {@code nr@i} (living counts), i = sample index from the first sample with both sides (0..180).
  */
 public final class SimConfidence {
     private SimConfidence() {
@@ -34,7 +36,9 @@ public final class SimConfidence {
     private static final int BREAK_RUN = 3;
 
     private static boolean on;
-    private static final List<double[]> SUMS = new ArrayList<>(); // per sample {HA, HE}
+    private static final List<double[]> SUMS = new ArrayList<>(); // per sample {HA, HE, nA, nE}
+    /** F582: last sample index written as the raw series (0 = first sample with both sides). */
+    private static final int RAW_MAX = 180;
     private static final Map<String, Double> OUT = new LinkedHashMap<>();
     private static double start;
     private static int nB0, nR0, dmg;
@@ -128,7 +132,7 @@ public final class SimConfidence {
             nB0 = nb;
             nR0 = nr;
         }
-        SUMS.add(new double[]{hb, hr});
+        SUMS.add(new double[]{hb, hr, nb, nr});
         int idx = SUMS.size() - 1;
         double lost = Math.max(0.0D, start - (hb + hr));
         if (dmg < 0 && lost > 0.0D) dmg = idx;
@@ -166,6 +170,14 @@ public final class SimConfidence {
         }
         BLUE.write();
         RED.write();
+        // F582: the raw series, so estimators can be compared offline (tools/confianza.py) without a batch per variant.
+        for (int i = 0; i < SUMS.size() && i <= RAW_MAX; i++) {
+            double[] v = SUMS.get(i);
+            OUT.put("conf:raw:hb@" + i, v[0]);
+            OUT.put("conf:raw:hr@" + i, v[1]);
+            OUT.put("conf:raw:nb@" + i, v[2]);
+            OUT.put("conf:raw:nr@" + i, v[3]);
+        }
         OUT.put("conf:firstDmgS", (double) dmg);
         OUT.put("conf:n", (double) SUMS.size());
         OUT.put("conf:sumErrMax", sumErr);

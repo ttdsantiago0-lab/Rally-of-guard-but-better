@@ -1694,6 +1694,19 @@ public class GuardCommandScreen extends Screen {
                             .withStyle(ChatFormatting.BLUE));
                 }
             }
+            if (!e.field(12).isEmpty()) { // F584: the captain's last fights (newest first), D-0030 "in the book"
+                List<Component> chron = new ArrayList<>();
+                for (String c : e.field(12).split("~")) {
+                    String[] cp = c.split("\\^", -1);
+                    if (cp.length < 3) continue;
+                    chron.add(Component.translatable("gui.rallyguard.detail.chronicle", cp[0], cp[1], cp[2])
+                            .withStyle(ChatFormatting.DARK_AQUA));
+                }
+                if (!chron.isEmpty()) {
+                    lines.add(Component.translatable("gui.rallyguard.detail.chronicle_header").withStyle(ChatFormatting.AQUA));
+                    lines.addAll(chron);
+                }
+            }
             if (!e.field(7).isEmpty() && !"NONE".equals(e.field(7))) {
                 lines.add(Component.translatable("gui.rallyguard.detail.why", Component.translatableWithFallback(
                         "gui.rallyguard.reason." + e.field(7).toLowerCase(Locale.ROOT), e.field(7))).withStyle(ChatFormatting.GRAY));
