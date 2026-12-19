@@ -71,13 +71,12 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F575]] | O3 | hecha | 2026-12-18 | Cuerno al ordenar la retirada (D-0030) |
 | [[F576]] | O3 | hecha | 2026-12-18 | Línea de crónica en el chat al cerrar la pelea de una escuadra |
 | [[F584]] | O3 | pendiente | 2026-12-19 | La crónica en el libro: las últimas peleas de la escuadra en el Ledger |
-| [[F601]] | O7 | lanzada | 2026-12-19 | Moral desde el motor, paso 3: estimador a prueba de refuerzos y la moral ACTÚA en D-0036 |
+| [[F603]] | O4 | pendiente | 2026-12-19 | Anillo con parada para disparar: ¿recupera las flechas que perdió el anillo? |
 
-## Cerradas recientes (20 de 570; todas en las notas de objetivo)
+## Cerradas recientes (20 de 571; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F581]] | O4 | SIRVE (con reserva) |
 | [[F582]] | O7 | NO SABE |
 | [[F583]] | O7 | GANAN CON PLAN |
 | [[F585]] | O9 | NO MIDE |
@@ -96,6 +95,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F598]] | O7 | SE MANTIENE, M\* hoy ≈ 48,4 (≈ 1,51×); unión F413 + F415 + F598 n = 90, 3 semillas: M\* ≈ 47,8 (≈ 1,49×) |
 | [[F599]] | O5 | (en [[Turnos 2026-12-19]]) Veredictos nuevos: |
 | [[F600]] | O4 | AZAR |
+| [[F601]] | O7 | (en [[Turnos 2026-12-19]]) etiqueta; la regresión toca con el 2.º lote de [[F601]] si aprueba. |
 | [[F602]] | O7 | NO SEPARA |
 
 ## Objetivos
