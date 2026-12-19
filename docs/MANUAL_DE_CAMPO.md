@@ -2332,3 +2332,11 @@ semilla. No está en el juego (decide David).
 - **Camello (solo sim, etiqueta `mount:camel`)**: un guardia sobre camello llega a la pelea y pelea; contra 32 Pax, 4
   escudos + 4 arcos montados vuelven con 7,8 de 8 (caballo 7,2; a pie 6,3). El camello baja y sube al jinete mucho
   más (×5). No es todavía algo del juego: la sim es la que monta el camello.
+
+## Rondas 583 y 587 (F583, F587): guardias contra guardias con plan (2026-12-19; `tools/torneo-data/t583/`, `t587/`; solo sim)
+
+- **15 guardias de diamante vencen a 20 de netherite si el rojo llega en dos tandas** (10 y, 8 s después, otros 10):
+  58 de 60 victorias en dos semillas, con ~5 de 15 azules vivos. Todos a la vez, el azul pierde siempre (quedan ~14
+  rojos). Hoy esa llegada por tandas la pone la sim; ninguna orden azul la provoca todavía.
+- Esperar en línea y dejar que el rojo marche 40 bloques bajo las flechas mata a la mitad de los rojos, pero el azul
+  pierde igual (0 de 60).
