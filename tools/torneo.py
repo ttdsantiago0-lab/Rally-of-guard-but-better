@@ -10186,6 +10186,51 @@ def gen_moral601(seeds=30):
     assert len(presets['t601-moral']['scenarios']) == 9 and len(presets['t601-moral-mods']['scenarios']) == 3
     save(d); print(','.join(presets))
 
+def gen_moral604(seeds=30):
+    """F604 (O7): el empate de F601 tras el quiebre, ¿es del detector stuck? Copias exactas (assert) de
+    t601-p-linea40-off y t601-p-linea40-m75 con UNA etiqueta más: nostuck. Preset t604-nostuck, 2 filas, n = 30, 3 min,
+    sin mods, seed 83600 (pareada con F601). Sin Java."""
+    d = load()
+    rows = (('t604-off-ns', 't601-p-linea40-off', {'tags': ['nostuck']}),
+            ('t604-m75-ns', 't601-p-linea40-m75', {'tags': ['nostuck']}))
+    presets = _copies(d, rows, 't604-', 'F604', lambda sid: 't604-nostuck', seeds)
+    by = {sc['id']: sc for sc in d['scenarios']}
+    for sid, base, ch in rows:
+        a = {k: v for k, v in by[sid].items() if k not in ('id', 'note')}
+        b = json.loads(json.dumps({k: v for k, v in by[base].items() if k not in ('id', 'note')}))
+        assert 'nostuck' not in b['tags'], base
+        b['tags'] += ['nostuck']
+        if a != b:
+            raise SystemExit(f'F604: {sid} difiere de {base} + nostuck; no se guarda nada')
+        sc = by[sid]
+        sc['minutes'] = 3
+    assert by['t604-m75-ns']['tags'].count('morale:conf:0.75') == 1
+    assert not any(t.startswith('morale:conf:') for t in by['t604-off-ns']['tags'])
+    presets['t604-nostuck']['minutes'] = 3
+    assert len(presets['t604-nostuck']['scenarios']) == 2
+    save(d); print(','.join(presets))
+
+def gen_rem605(seeds=30):
+    """F605 (O5): los empates de b8 contra el Ancient Remnant, ¿se resuelven con tiempo? Copias exactas (assert) de
+    t378-rem-b4 y t378-rem-b8 con UNA etiqueta más: nostuck. Preset t605-rem-ns, 2 filas, n = 30, 5 min,
+    mods=bestiario, seed 74300 (pareada con F599). Sin Java."""
+    d = load()
+    rows = (('t605-b4-ns', 't378-rem-b4', {'tags': ['nostuck']}),
+            ('t605-b8-ns', 't378-rem-b8', {'tags': ['nostuck']}))
+    presets = _copies(d, rows, 't605-', 'F605', lambda sid: 't605-rem-ns', seeds)
+    by = {sc['id']: sc for sc in d['scenarios']}
+    for sid, base, ch in rows:
+        a = {k: v for k, v in by[sid].items() if k not in ('id', 'note')}
+        b = json.loads(json.dumps({k: v for k, v in by[base].items() if k not in ('id', 'note')}))
+        assert 'nostuck' not in b['tags'], base
+        b['tags'] += ['nostuck']
+        if a != b:
+            raise SystemExit(f'F605: {sid} difiere de {base} + nostuck; no se guarda nada')
+        assert a['minutes'] == 5 and a['red']['kind'] == 'cataclysm:ancient_remnant', sid
+    presets['t605-rem-ns']['minutes'] = 5
+    assert len(presets['t605-rem-ns']['scenarios']) == 2
+    save(d); print(','.join(presets))
+
 def gen_cebo602(seeds=30):
     """F602 (O7): cebo de arqueros contra guardias sin capa de grupo. Base t583-p-linea40 (MANTENER_LINEA + hold:firm a
     40, off:group:red); el azul pasa a mix:melee=8,archer=7 en las tres filas (mixRole: índices 0-7 espada, 8-14 arco,
@@ -10489,7 +10534,7 @@ if __name__ == '__main__':
                    ('gen-espejo507', gen_espejo507), ('gen-espejo508', gen_espejo508),
                    ('gen-aldea509', gen_aldea509), ('gen-fresh510', gen_fresh510),
                    ('gen-prio511', gen_prio511), ('gen-prio512', gen_prio512),
-                   ('gen-mobprio513', gen_mobprio513), ('gen-squad515', gen_squad515), ('gen-cadena521', gen_cadena521), ('gen-huecos546', gen_huecos546), ('gen-huecos548', gen_huecos548), ('gen-regplan549', gen_regplan549), ('gen-cabtecho550', gen_cabtecho550), ('gen-pared551', gen_pared551), ('gen-aldea553', gen_aldea553), ('gen-blazeprio554', gen_blazeprio554), ('gen-fitcalm556', gen_fitcalm556), ('gen-noadv558', gen_noadv558), ('gen-tope559', gen_tope559), ('gen-tope561', gen_tope561), ('gen-huida562', gen_huida562), ('gen-vida564', gen_vida564), ('gen-confianza565', gen_confianza565), ('gen-confianza582', gen_confianza582), ('gen-plan583', gen_plan583), ('gen-moral601', gen_moral601), ('gen-cebo602', gen_cebo602), ('gen-plan587', gen_plan587), ('gen-causa597', gen_causa597), ('gen-gap589', gen_gap589), ('gen-gap591', gen_gap591), ('gen-huir566', gen_huir566), ('gen-arma567', gen_arma567), ('gen-culata569', gen_culata569), ('gen-aa573', gen_aa573), ('gen-culata574', gen_culata574), ('gen-espera571', gen_espera571), ('gen-orden580', gen_orden580), ('gen-camello581', gen_camello581), ('gen-o2juego572', gen_o2juego572),
+                   ('gen-mobprio513', gen_mobprio513), ('gen-squad515', gen_squad515), ('gen-cadena521', gen_cadena521), ('gen-huecos546', gen_huecos546), ('gen-huecos548', gen_huecos548), ('gen-regplan549', gen_regplan549), ('gen-cabtecho550', gen_cabtecho550), ('gen-pared551', gen_pared551), ('gen-aldea553', gen_aldea553), ('gen-blazeprio554', gen_blazeprio554), ('gen-fitcalm556', gen_fitcalm556), ('gen-noadv558', gen_noadv558), ('gen-tope559', gen_tope559), ('gen-tope561', gen_tope561), ('gen-huida562', gen_huida562), ('gen-vida564', gen_vida564), ('gen-confianza565', gen_confianza565), ('gen-confianza582', gen_confianza582), ('gen-plan583', gen_plan583), ('gen-moral601', gen_moral601), ('gen-moral604', gen_moral604), ('gen-rem605', gen_rem605), ('gen-cebo602', gen_cebo602), ('gen-plan587', gen_plan587), ('gen-causa597', gen_causa597), ('gen-gap589', gen_gap589), ('gen-gap591', gen_gap591), ('gen-huir566', gen_huir566), ('gen-arma567', gen_arma567), ('gen-culata569', gen_culata569), ('gen-aa573', gen_aa573), ('gen-culata574', gen_culata574), ('gen-espera571', gen_espera571), ('gen-orden580', gen_orden580), ('gen-camello581', gen_camello581), ('gen-o2juego572', gen_o2juego572),
                    ('gen-mobprio516', gen_mobprio516), ('gen-puente517', gen_puente517),
                    ('gen-mobprio519', gen_mobprio519), ('gen-vetprio522', gen_vetprio522),
                    ('gen-rankmele523', gen_rankmele523), ('gen-outnum524', gen_outnum524),
