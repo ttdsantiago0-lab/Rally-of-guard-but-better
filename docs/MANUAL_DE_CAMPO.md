@@ -2405,3 +2405,9 @@ semilla. No está en el juego (decide David).
   vivos (−0,2 y −0,3 frente a `kite`, sin significación), pero pierde algo más de caballos (+1,1 por pelea contra masas).
 - Regla de campo: el jinete arquero gana disparando parado; moverse en la banda solo es gratis si no le quita disparos.
   Sigue `kite` como juego; el círculo con parada queda como opción visible si David la quiere.
+
+## Ronda 604 (F604): el empate tras el quiebre es real (2026-12-19; `tools/torneo-data/t604/`; solo sim)
+
+Con `morale:conf:0.75` y sin el detector `stuck` (tope 180 s), el rojo de D-0036 quiebra en 12/30 y esas 12 peleas
+quedan congeladas desde los ~30 s hasta el tope: nadie muere, el azul en `hold:firm` no persigue (0 m) y el rojo roto no
+vuelve. Quebrar al enemigo no basta para ganar: hace falta una orden que remate al roto. Pendiente de diseño (Fable).

@@ -1,0 +1,4 @@
+| escenario | n | victoria | vivos | s | mconf:brokenNRed |
+|---|---|---|---|---|---|
+| t604-m75-ns | 30 | 0 | 26 | 85 | 4.9 |
+| t604-off-ns | 30 | 0 | 0 | 22 | 0.0 |
