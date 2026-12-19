@@ -2380,6 +2380,13 @@ semilla. No está en el juego (decide David).
   el puesto ya no espera el retraso del líder). Quitándolo, la casa vuelve a 5,47 de 8 (hoy 6,77; +1,30, 4,6 EE) y el
   rojo hace +36 de daño; el líder muere en 77 % de las peleas frente a 20 %. `weaponOnHit` no influye (−0,23, −0,7 EE).
 
+## Ronda 606 (F606): HUIR, la orden del jugador, salva lo mismo que la etiqueta (2026-12-19; `tools/torneo-data/t606/`; solo sim)
+
+- Confirmado (n = 30 pareadas, seed 72300): contra 80 vindicadores, la orden **HUIR** lleva a la línea a la casa y salva
+  **6,87 de 8** frente a 7,13 con RETIRARSE + `retreat:flee` (−0,27, 0,8 EE): la cifra de O3 es la del juego.
+- El RETIRARSE del juego (repliegue peleando) no llega nunca a la casa y salva 1,10 de 8, lo mismo que pelear: contra
+  una horda cuerpo a cuerpo que te alcanza, la orden que salva es HUIR, no RETIRARSE.
+
 ## Ronda 596 (F596): la aldea con los valores del juego, 2.ª semilla (2026-12-19; `tools/torneo-data/t596-o2juego/`; solo sim)
 
 - Confirmado en dos semillas (81100 y 83000, n = 60): con los valores del juego (`standoffStale` por clave), 8 guardias
