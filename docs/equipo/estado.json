@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-19T04:00:00Z",
+  "ultimo_turno": "2026-12-19T04:06:00Z",
   "dia": "2026-12-19",
   "turnos_hoy": {
     "orquestador": 9,
@@ -1002,10 +1002,12 @@
     "F587": "despachada 19-dic t3 (ejecutor): t587-plan2, seed 82550",
     "F588": "regresion sobre la cabeza de la rama, seed 82700 (19-dic t4)",
     "F590": "despachada 19-dic t6 (ejecutor): t530-paq-o1 + t530-paq-casa seed 72300, t332-ignis-curva seed 65300, mods bestiario, sin Java",
-    "F591": "despachada 19-dic t7 (ejecutor): t591-gap seed 82800, sin Java (2.a semilla de F589, S=4/5/6/7)",
-    "F589": "CERRADA: UMBRAL EN S*=6 s (n=30, seed 82750); 2.a semilla en F591"
+    "F591": "CERRADA: S*=6 s CONFIRMADO (seed 82800)",
+    "F589": "CERRADA: UMBRAL EN S*=6 s (n=30, seed 82750); 2.a semilla en F591",
+    "F592": "despachada 19-dic t8 (ejecutor): t580-ordenes seed 82850, run 50440376519, sin Java"
   },
   "pendiente_fable": [
+    "19-dic t9 (Opus): sin despacho (3 lotes en vuelo: F585, F590 O1/O3, F592; producto ya 2 hoy). SIGUE PENDIENTE lo de t1-t8 (moral regla 8 / D-0036, riding10, O2 duro s4a4, HUIR/flee, F288, jefes b8, orden azul por tandas con meta S*>=6 s de F591). Domingo 20-dic: revision semanal.",
     "19-dic t8 (Opus): F592 (2.a semilla de F580 cuatro ordenes a 100, seed 82850) despachada. SIGUE PENDIENTE lo de t1-t7 (moral regla 8, riding10, O2 duro s4a4, HUIR/flee, F288, jefes b8, orden azul por tandas tras F591). Domingo 20-dic: revision semanal.",
     "19-dic t7 (Opus): F589 UMBRAL S*=6 s; F591 (2.a semilla 4-7 s, seed 82800) despachada para afinar S* antes de la ficha de Fable de la orden azul por tandas. SIGUE PENDIENTE lo de t1-t6. Domingo 20-dic: revision semanal.",
     "19-dic t6 (Opus): F590 (deriva sin etiquetas O1/O3/O6 tras F564) despachada. SIGUE PENDIENTE lo de t1-t5 (moral regla 8, riding10, O2 duro coste s4a4, HUIR/flee, F288, jefes b8, orden azul por tandas tras F589). Domingo 20-dic: revision semanal.",
