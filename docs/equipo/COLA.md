@@ -25,7 +25,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 - [[Indicaciones 2026-12-18]] (`docs/equipo/indicaciones/Indicaciones 2026-12-18.md`)
 
-## Vivas (43)
+## Vivas (44)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -72,6 +72,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F576]] | O3 | hecha | 2026-12-18 | Línea de crónica en el chat al cerrar la pelea de una escuadra |
 | [[F584]] | O3 | pendiente | 2026-12-19 | La crónica en el libro: las últimas peleas de la escuadra en el Ledger |
 | [[F609]] | O7 | lanzada | 2026-12-19 | F608 rehecha: fuerza solo azul (`blueforce`) y ¿ENEMIGO_EN_FUGA remata al roto? |
+| [[F610]] | O3 | pendiente | 2026-12-19 | ¿Dónde paga RETIRARSE? Repliegue peleando contra HUIR según el tamaño del rojo |
 
 ## Cerradas recientes (20 de 577; todas en las notas de objetivo)
 
