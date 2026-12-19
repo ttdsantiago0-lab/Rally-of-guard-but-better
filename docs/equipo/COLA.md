@@ -73,8 +73,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F584]] | O3 | pendiente | 2026-12-19 | La crónica en el libro: las últimas peleas de la escuadra en el Ledger |
 | [[F595]] | O4 | lanzada | 2026-12-19 | O4: ¿la cifra de caballería (aguanta 112 Pax) deriva con los valores del juego de hoy? |
 | [[F597]] | O3 | lanzada | 2026-12-19 | O3: ¿de dónde viene la mejora en casa? (`leaderWait` o `weaponOnHit`) |
-| [[F598]] | O7 | pendiente | 2026-12-19 | Guardias contra guardias: ¿Rally 32 mixto contra GV (≈ 1,49×) sigue con los valores del juego de hoy? |
-| [[F599]] | O5 | pendiente | 2026-12-19 | Jefes: ¿"4 escudos bastan contra el Ancient Remnant" sigue tras F564? |
+| [[F598]] | O7 | lanzada | 2026-12-19 | Guardias contra guardias: ¿Rally 32 mixto contra GV (≈ 1,49×) sigue con los valores del juego de hoy? |
+| [[F599]] | O5 | lanzada | 2026-12-19 | Jefes: ¿"4 escudos bastan contra el Ancient Remnant" sigue tras F564? |
 
 ## Cerradas recientes (20 de 564; todas en las notas de objetivo)
 
