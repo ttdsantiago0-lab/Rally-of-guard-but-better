@@ -1,0 +1,35 @@
+Prueba de vida (conf:raw:* por fila):
+  t582-espejo: 30/30
+  t582-ignis: 30/30
+  t582-num: 30/30
+  t582-pax48: 30/30
+  t582-pelear: 30/30
+  t582-ref: 30/30
+  t582-tremor: 31/31
+  t582-v12: 30/30
+  v1 desde la serie contra conf:c<S> de Java: error máx 0.005077 en 2816 valores (FALLA)
+| candidato | huida falsa % | salvable | salvable ref | Brier c+4 | Brier cabezas | cumple 1/2/3 |
+|---|---|---|---|---|---|---|
+| cum:R2 | 5.6 (12/214) | 0.499 (n 98) | 0.889 | 0.058 | 0.166 | no/sí/sí |
+
+Por fila con cum:R2 (guardias; mobs aparte, como dato):
+| fila | bando | guardia | huida falsa % | salvable | Brier c+4 | Brier cabezas |
+|---|---|---|---|---|---|---|
+| espejo | blue | sí | 0.0 (0/29) | 0.067 | 0.081 | 0.128 |
+| espejo | red | sí | 0.0 (0/1) | 0.131 | 0.081 | 0.128 |
+| ignis | blue | sí | 20.0 (6/30) | nan | 0.099 | 0.012 |
+| ignis | red | no (mob) | nan (0/0) | 1.000 | 0.099 | 0.012 |
+| num | blue | sí | nan (0/0) | 0.458 | 0.051 | 0.212 |
+| num | red | sí | 0.0 (0/30) | nan | 0.051 | 0.212 |
+| pax48 | blue | sí | 0.0 (0/29) | 0.000 | 0.050 | 0.685 |
+| pax48 | red | no (mob) | 100.0 (1/1) | 0.848 | 0.050 | 0.685 |
+| pelear | blue | sí | 100.0 (5/5) | 0.661 | 0.338 | 0.379 |
+| pelear | red | no (mob) | 0.0 (0/7) | 0.283 | 0.338 | 0.379 |
+| ref | blue | sí | nan (0/0) | 0.889 | 0.003 | 0.039 |
+| ref | red | sí | 0.0 (0/30) | nan | 0.003 | 0.039 |
+| tremor | blue | sí | 3.3 (1/30) | nan | 0.027 | 0.003 |
+| tremor | red | no (mob) | nan (0/0) | 1.000 | 0.027 | 0.003 |
+| v12 | blue | sí | 0.0 (0/30) | nan | 0.005 | 0.093 |
+| v12 | red | no (mob) | nan (0/0) | 0.540 | 0.005 | 0.093 |
+
+c mínimo del rojo en ref: 0.627 (media por corrida 0.704)

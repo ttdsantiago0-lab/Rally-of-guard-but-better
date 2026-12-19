@@ -25,7 +25,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 - [[Indicaciones 2026-12-18]] (`docs/equipo/indicaciones/Indicaciones 2026-12-18.md`)
 
-## Vivas (45)
+## Vivas (44)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -70,16 +70,14 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F483]] |  | descartada | 2026-12-11 | Escolta roja: 2.º lote `main` contra rama (unión n = 64 por brazo) |
 | [[F575]] | O3 | hecha | 2026-12-18 | Cuerno al ordenar la retirada (D-0030) |
 | [[F576]] | O3 | hecha | 2026-12-18 | Línea de crónica en el chat al cerrar la pelea de una escuadra |
-| [[F582]] | O7 | lanzada | 2026-12-19 | Moral desde el motor, paso 2: la serie cruda y una familia de estimadores elegida fuera de línea |
 | [[F584]] | O3 | pendiente | 2026-12-19 | La crónica en el libro: las últimas peleas de la escuadra en el Ledger |
 | [[F586]] | O7 | pendiente | 2026-12-19 | Battle Planner v2, paso 1: mesa ampliable (mover el mapa y mesa grande) |
 | [[F587]] | O7 | pendiente | 2026-12-19 | D-0036 con plan, 2.º lote: `p-partes` y `p-linea40` con otra semilla |
 
-## Cerradas recientes (20 de 553; todas en las notas de objetivo)
+## Cerradas recientes (20 de 554; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F562]] | O7 | (en [[Turnos 2026-12-18]]) CUMPLE PERO CUESTA |
 | [[F563]] | O7 | CONFIRMA, EL PRECIO ES DISTANCIA |
 | [[F564]] | O2 | (en [[Turnos 2026-12-18]]) [[F564]], [[F529]]. Viernes: turno normal (la revisión semanal es el domingo 20). Veredictos nuevos desde el turno 13: |
 | [[F565]] | O7 | (en [[Turnos 2026-12-19]]) Lo que este turno decide (moral desde el motor, prioridad 4 del 18-dic). |
@@ -97,6 +95,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F579]] |  | falló el lote |
 | [[F580]] | O7 | CUMPLE A 100 |
 | [[F581]] | O4 | SIRVE (con reserva) |
+| [[F582]] | O7 | NO SABE |
 | [[F583]] | O7 | GANAN CON PLAN |
 | [[F585]] | O9 | (en [[Turnos 2026-12-19]]) [[F585]] (escala, O9, sin Java): |
 
