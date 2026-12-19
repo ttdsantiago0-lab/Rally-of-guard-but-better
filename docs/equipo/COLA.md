@@ -96,7 +96,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F606]] | O3 | CIFRA DEL JUEGO: HUIR 6,87 de 8 frente a flee 7,13 (−0,27, 0,8 EE); RETIRARSE del juego 1,10 |
 | [[F607]] | O3 | HECHA |
 | [[F608]] | O7 | (en [[Turnos 2026-12-19]]) Veredictos nuevos desde el turno 28: |
-| [[F609]] | O7 | (en [[Turnos 2026-12-19]]) NO SE ACTIVA |
+| [[F609]] | O7 | (en [[Turnos 2026-12-19]]) 1. F609 NO SE ACTIVA = 2.º fallo de "rematar al roto" → diagnóstico de Fable (anotado en `pendiente_fable`). |
 
 ## Objetivos
 

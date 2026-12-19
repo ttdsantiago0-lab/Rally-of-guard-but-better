@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-19T17:42:26Z",
+  "ultimo_turno": "2026-12-19T17:54:08Z",
   "dia": "2026-12-19",
   "turnos_hoy": {
     "orquestador": 30,
@@ -1033,6 +1033,7 @@
     "F609": "despachada turno 29 (Java solo sim blueforce + lote t609-fuga)"
   },
   "pendiente_fable": [
+    "19-dic t31 (Opus): F609 NO SE ACTIVA = 2.o fallo de 'rematar al roto' (F604+F609) -> diagnostico de Fable que lee el codigo (tras la revision del domingo y junto al Remnant): Scenarios l. 403 usa f.fleeing() (Tactics l. 203/686, distancia creciente) y no Morale.broken del rojo; prioridad 30 (l. 131) pierde contra CAPITAN_CAIDO/EMBOSCADA/JEFE; uo:FORCE:HOLD pisa MANTENER_LINEA. Falta tambien una etiqueta sim que fuerce PURSUE (prueba de vida de la orden, LEEME regla 8): hoy no existe.",
     "19-dic t30 (Opus): F606 CIFRA DEL JUEGO (RETIRARSE del juego = pelear contra 80). F610 mide donde paga RETIRARSE (16/32/80). F609 con el analista.",
     "19-dic t29 (Opus): F608 PARTIDA (sin fuerza azul) -> F609 con etiqueta blueforce + unit:3; su veredicto dice si la persecucion existe (REMATA) o Fable la diseña (NO SE ACTIVA / PERSIGUE Y NO MATA).",
     "19-dic t28 (Opus): F604 EMPATE REAL (nadie remata al roto). Antes del diseño de persecucion, F608 mide el escenario ENEMIGO_EN_FUGA que ya existe (plan, PURSUE); su veredicto dice si Fable diseña desde cero o arregla el detector. F607 HECHA.",
