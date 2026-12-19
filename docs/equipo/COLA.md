@@ -73,7 +73,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F584]] | O3 | pendiente | 2026-12-19 | La crónica en el libro: las últimas peleas de la escuadra en el Ledger |
 | [[F604]] | O7 | lanzada | 2026-12-19 | D-0036 con moral: ¿el empate tras el quiebre es del detector `stuck` o de que nadie persigue? |
 | [[F605]] | O5 | lanzada | 2026-12-19 | Jefes: los empates de b8 contra el Remnant, ¿se resuelven con tiempo? |
-| [[F606]] | O3 | pendiente | 2026-12-19 | O3 con la orden del juego: ¿HUIR salva lo mismo que la etiqueta? |
+| [[F606]] | O3 | lanzada | 2026-12-19 | O3 con la orden del juego: ¿HUIR salva lo mismo que la etiqueta? |
 
 ## Cerradas recientes (20 de 572; todas en las notas de objetivo)
 
