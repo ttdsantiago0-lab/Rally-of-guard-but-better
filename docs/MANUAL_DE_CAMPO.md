@@ -2340,3 +2340,9 @@ semilla. No está en el juego (decide David).
   rojos). Hoy esa llegada por tandas la pone la sim; ninguna orden azul la provoca todavía.
 - Esperar en línea y dejar que el rojo marche 40 bloques bajo las flechas mata a la mitad de los rojos, pero el azul
   pierde igual (0 de 60).
+
+## Ronda 589 (F589): cuánta separación entre tandas basta (2026-12-19; `tools/torneo-data/t589/`; solo sim)
+
+- Mismos 15 diamante contra 20 netherite en dos tandas de 10: con 2 s entre tandas el azul gana 17 %, con 4 s 57 %,
+  con **6 s 83 %** y con 8 s 93 % (n = 30 cada una). Desde 6 s gana con claridad.
+- La regla práctica: el azul gana si, cuando llega la 2.ª tanda, quedan ≲ 4-5 rojos de la 1.ª en pie.
