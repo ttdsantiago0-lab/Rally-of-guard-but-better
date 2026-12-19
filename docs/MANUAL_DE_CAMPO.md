@@ -2332,6 +2332,9 @@ semilla. No está en el juego (decide David).
 - **Camello (solo sim, etiqueta `mount:camel`)**: un guardia sobre camello llega a la pelea y pelea; contra 32 Pax, 4
   escudos + 4 arcos montados vuelven con 7,8 de 8 (caballo 7,2; a pie 6,3). El camello baja y sube al jinete mucho
   más (×5). No es todavía algo del juego: la sim es la que monta el camello.
+- **Confirmado con una 2.ª semilla (F592, `tools/torneo-data/20261219-035910-t580-ordenes/`)**: en 60 peleas por orden,
+  la típica responde en 2,4 s (AVANZAR, FLANQUEAR), 2,6 s (RETIRARSE) y 2,2 s (MANTENER). RETIRARSE es la única que
+  a veces pasa de 3 s (1 de cada 5 peleas, hasta ~4 s).
 
 ## Rondas 583 y 587 (F583, F587): guardias contra guardias con plan (2026-12-19; `tools/torneo-data/t583/`, `t587/`; solo sim)
 
