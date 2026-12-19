@@ -27,7 +27,15 @@ aparte, como dato; los empates por tiempo no cuentan en 1 ni en 2):
 Elección (fijada antes, con la semilla de ajuste): entre los que cumplen 1 y 3, el de mayor métrica 2; empate (< 0,03)
 -> el más simple: cum, cumS05, cumS10, win10, v1; y R2, R3, R1.
 
+F601: estimador loss (a prueba de refuerzos) y término de bajas, igual que tools/torneo-data/t601/prototipo_fable.py:
+  por bando, C = vida comprometida (la de la muestra 0 + la que entra cuando sube el n.º de vivos), L = suma de bajadas
+  de vida entre muestras (las muestras con llegada no suman), K = cabezas comprometidas; fA = L/C, fN = 1 - n/K;
+  m y c como cum con esos fA, fE (k sobre L y C de los dos bandos); q = c - w·fN; quiebre R2 sobre q con ese fA.
+  Candidatos loss:R2:w con w = 0 / 0,5 / 0,75 (modo moral: tabla por fila y bando con el rango de cada bando).
+  El Java que actúa con esto: debug/sim/SimMoraleConf (etiqueta morale:conf:<w>).
+
 Uso:
+  python3 tools/confianza.py moral [--w=0,0.5,0.75] runs.jsonl [...]      F601: loss:R2:w por fila y bando
   python3 tools/confianza.py ajuste runs.jsonl [runs-mods.jsonl ...]     tabla de los 15 + el elegido
   python3 tools/confianza.py valida --cand=cum:R2 runs.jsonl [...]       solo ese candidato (semilla de validación)
   python3 tools/confianza.py --selftest
@@ -135,6 +143,76 @@ def conf_series(v, est):
 def fA_series(v):
     HA0 = v[0][0]
     return [max(0.0, 1.0 - HA / HA0) if HA0 > 0 else 1.0 for HA, _, _, _ in v]
+
+
+def loss_series(v, w):
+    """F601: (q, fA) por muestra con el estimador loss y el término de bajas w (ver la cabecera)."""
+    HA0, HE0, nA0, nE0 = v[0]
+    cA, cE, kA, kE, lA, lE = HA0, HE0, nA0, nE0, 0.0, 0.0
+    q, fa = [], []
+    for i, (HA, HE, nA, nE) in enumerate(v):
+        if i:
+            pHA, pHE, pnA, pnE = v[i - 1]
+            if nA > pnA:
+                cA += max(0.0, HA - pHA)
+                kA += nA - pnA
+            else:
+                lA += max(0.0, pHA - HA)
+            if nE > pnE:
+                cE += max(0.0, HE - pHE)
+                kE += nE - pnE
+            else:
+                lE += max(0.0, pHE - HE)
+        fA = min(1.0, lA / cA) if cA > 0 else 1.0
+        fE = min(1.0, lE / cE) if cE > 0 else 1.0
+        num = (1 - fA) * fE
+        den = num + (1 - fE) * fA
+        m = 0.5 if den <= 0 else num / den
+        c = (1 - weight(lA + lE, cA + cE)) * prior(HA, nA, HE, nE) + weight(lA + lE, cA + cE) * m
+        fN = 1 - nA / kA if kA > 0 else 1.0
+        q.append(c - w * fN)
+        fa.append(fA)
+    return q, fa
+
+
+def ranks(path='src/main/resources/rallyguard_sim/scenarios.json'):
+    """{id de escenario: (rango azul, rango rojo, tipo rojo)} desde la matriz (vacío si no se puede leer)."""
+    try:
+        d = json.load(open(path))
+    except (OSError, ValueError):
+        return {}
+    return {s['id']: (s.get('blue', {}).get('rank', 0), s.get('red', {}).get('rank', 0),
+                      s.get('red', {}).get('kind', 'guard')) for s in d.get('scenarios', [])}
+
+
+def moral(sd, ws):
+    """F601: por fila (id de escenario) y bando, con loss:R2:w: n, gana, quiebra (ganando), vivos propios / enemigos en
+    el quiebre."""
+    rk = ranks()
+    for w in ws:
+        print(f'\nloss:R2:{w:g}')
+        print('| escenario | bando | rango | guardia | n | gana | quiebra | quiebra ganando | vivos propios @q | vivos enemigos @q |')
+        print('|---|---|---|---|---|---|---|---|---|---|')
+        agg = {}
+        for x in sd:
+            sid = x['run']['scenario']
+            q, fa = loss_series(x['v'], w)
+            b = break_index(q, fa, x['dmg'], 'R2')
+            r = rk.get(sid)
+            guard = x['side'] == 'blue' or (x['guard'] if r is None else r[2] == 'guard')  # tipo rojo desde la matriz
+            a = agg.setdefault((sid, x['side']), [0, 0, 0, 0, 0.0, 0.0, guard])
+            a[0] += 1
+            a[1] += x['won'] == 1
+            if b >= 0:
+                a[2] += 1
+                a[3] += x['won'] == 1
+                a[4] += x['v'][b][2]
+                a[5] += x['v'][b][3]
+        for (sid, side), a in sorted(agg.items()):
+            r = rk.get(sid)
+            rank = '?' if r is None else (r[0] if side == 'blue' else r[1])
+            print(f"| {sid} | {side} | {rank} | {'sí' if a[6] else 'no (mob)'} | {a[0]} | {a[1]} | {a[2]} | {a[3]} | "
+                  f"{a[4] / max(1, a[2]):.1f} | {a[5] / max(1, a[2]):.1f} |")
 
 
 def break_index(c, fA, dmg, rule):
@@ -296,7 +374,7 @@ def main(argv):
         return selftest()
     opts = dict(a[2:].split('=', 1) for a in argv if a.startswith('--') and '=' in a)
     pos = [a for a in argv if not a.startswith('--')]
-    if not pos or pos[0] not in ('ajuste', 'valida'):
+    if not pos or pos[0] not in ('ajuste', 'valida', 'moral'):
         print(__doc__)
         return 2
     mode, paths = pos[0], pos[1:]
@@ -309,6 +387,9 @@ def main(argv):
         print(f'  {sid}: {have[sid]}/{tot[sid]}')
     print(f'  v1 desde la serie contra conf:c<S> de Java: error máx {err:.6f} en {nchk} valores '
           f"({'SIN DATOS' if nchk == 0 else 'OK' if err < 0.001 else 'FALLA'})")
+    if mode == 'moral':
+        moral(sd, [float(x) for x in opts.get('w', '0,0.5,0.75').split(',')])
+        return 0
     if mode == 'ajuste':
         res = table(sd, [(e, r) for e in ESTIMATORS for r in RULES])
         pick = choose(res)
@@ -395,6 +476,36 @@ def selftest():
             ('cum', 'R1'): {'false': 0.0, 'brier': 0.1, 'brierH': 0.2, 'save': 0.58, 'saveBy': {}},
             ('cum', 'R2'): {'false': 9.0, 'brier': 0.1, 'brierH': 0.2, 'save': 0.70, 'saveBy': {}}}
     assert choose(fake) == ('cum', 'R1'), choose(fake)
+    # F601 loss: con refuerzo rojo (10 x 20 más en la muestra 5) cum se ciega (fE = 0) y loss no
+    r = []
+    for i in range(20):
+        t = max(0, i - 1)
+        hb = max(0.0, 200.0 - 4 * t)
+        hr = max(0.0, 200.0 - 8 * t) + (200.0 if i >= 5 else 0.0)
+        nb = int((hb + 19.99) // 20)
+        nr = int((max(0.0, 200.0 - 8 * t) + 19.99) // 20) + (10 if i >= 5 else 0)
+        r.append((hb, hr, nb, nr))
+    vb = side_view(r, 'blue')
+    cb = conf_series(vb, 'cum')
+    qb, fab = loss_series(vb, 0.0)
+    assert cb[8] < 0.30, cb[8]  # cum: HE > HE0 -> fE = 0 -> c azul bajo el umbral aunque el azul pierde la mitad que el rojo
+    assert qb[8] > 0.30, qb[8]  # loss: L rojo / C rojo cuenta lo perdido sobre 400 comprometidos
+    # a mano en la muestra 8: lA = 4·7 = 28 de 200; lE = 8·7 = 56 de 400 (la muestra 5 no suma pérdida)
+    lA, cA = 28.0, 200.0
+    lE = 8.0 * 7 - 8.0
+    cE = 200.0 + (r[5][1] - r[4][1])
+    fA, fE = lA / cA, lE / cE
+    m = (1 - fA) * fE / ((1 - fA) * fE + (1 - fE) * fA)
+    k = weight(lA + lE, cA + cE)
+    want = (1 - k) * prior(r[8][0], r[8][2], r[8][1], r[8][3]) + k * m
+    assert abs(qb[8] - want) < 1e-9, (qb[8], want)
+    # w: el término de bajas resta w·(1 - n/K)
+    qw, _ = loss_series(vb, 0.75)
+    fN = 1 - r[8][2] / 10
+    assert abs(qb[8] - qw[8] - 0.75 * fN) < 1e-12
+    # w = 0 con series sin refuerzo: loss = cum (L = HA0 - HA si la vida no sube)
+    vb0 = side_view(s, 'blue')
+    assert all(abs(a - b) < 1e-9 for a, b in zip(loss_series(vb0, 0.0)[0], conf_series(vb0, 'cum')))
     print('selftest OK')
     return 0
 

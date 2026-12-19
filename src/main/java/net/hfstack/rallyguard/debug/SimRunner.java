@@ -1879,6 +1879,7 @@ public final class SimRunner {
             List<LivingEntity> enemies = UNITS.get(1 - side);
             for (LivingEntity u : UNITS.get(side)) {
                 if (!u.isAlive() || !(u instanceof Mob mob)) continue;
+                if (net.hfstack.rallyguard.debug.sim.SimMoraleConf.skipDrive(u)) continue; // F601 (F87): a broken side is not re-aimed
                 LivingEntity current = mob.getTarget();
                 if (current != null && current.isAlive() && SimProbe.sideOf(current) == 1 - side) continue;
                 if (u instanceof Guard g && !noRally(side)) { // F139: a norally:red guard is handled like a red mob

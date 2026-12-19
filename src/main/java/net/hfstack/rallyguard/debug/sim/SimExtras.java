@@ -85,6 +85,7 @@ public final class SimExtras {
     public static void begin(SimScenario s) {
         scenario = s;
         SimConfidence.begin(s); // F565: conf:probe (measure only)
+        SimMoraleConf.begin(s); // F601: morale:conf:<w> (sim only; nothing without it)
         perfStart = net.hfstack.rallyguard.debug.Perf.snapshot(); // E3B S: per-system cost of this run
         net.hfstack.rallyguard.debug.Perf.beginRun(); // F56: per-run worst tick per system and of the server
         ATTRS.clear();
@@ -649,6 +650,7 @@ public final class SimExtras {
         if (scenario == null) return;
         samples++;
         SimConfidence.sample(blue, red); // F565: no-op without conf:probe
+        SimMoraleConf.sample(blue, red); // F601: no-op without morale:conf:<w>
         for (LivingEntity b : blue) { // F338: which gun goal each blue guard has, once, at its first second with a target
             if (b instanceof Guard g && g.isAlive() && g.getTarget() != null && GUN_GOAL_SEEN.add(g.getUUID())) {
                 if (net.hfstack.rallyguard.compat.ScorchedGunsCompat.hasRawGoal(g)) net.hfstack.rallyguard.debug.SimProbe.count(g, "gun:rawGoal");
@@ -2414,6 +2416,7 @@ public final class SimExtras {
 
     public static void finish(SimRun r) {
         SimConfidence.finish(); // F565: conf:* keys (nothing without conf:probe)
+        SimMoraleConf.finish(); // F601: mconf:* keys (nothing without morale:conf:<w>)
         holdFinish(); // F173: before blueSide is cleared
         if (ordTick0 >= 0) ordWrite(); // F235
         ordReset(false);

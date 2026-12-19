@@ -10128,6 +10128,69 @@ def gen_confianza582(seeds=30):
     assert len(presets['t582-confianza']['scenarios']) == 4 and len(presets['t582-confianza-mods']['scenarios']) == 4
     save(d); print(','.join(presets))
 
+def gen_moral601(seeds=30):
+    """F601 (O7): moral desde el motor, paso 3: la confianza ACTÚA (Java solo sim, etiqueta morale:conf:<w>,
+    debug/sim/SimMoraleConf). Copias exactas (assert) de t583-p-ref, t583-p-linea40, t591-g6 y t582-pax48 (todas ya con
+    conf:probe), cada una en off (sin etiqueta), m50 (morale:conf:0.5) y m75 (morale:conf:0.75). t582-pax48 lleva
+    off:morale: con la moral apagada Morale.breakUnit no hace nada, así que sus TRES brazos la quitan (pareados; el off
+    de pax48 es entonces la moral de hoy encendida) y van al preset t601-moral-mods (bestiario: redHand:scguns:pax pide
+    Scorched Guns, como t582-confianza-mods). El resto en t601-moral (sin mods). n = 30, 3 min, seed 83600 pareada."""
+    d = load()
+    bases = (('p-ref', 't583-p-ref'), ('p-linea40', 't583-p-linea40'), ('g6', 't591-g6'), ('pax48', 't582-pax48'))
+    arms = (('off', []), ('m50', ['morale:conf:0.5']), ('m75', ['morale:conf:0.75']))
+    rows = []
+    for k, base in bases:
+        for arm, tags in arms:
+            ch = {'tags': tags} if tags else {}
+            if k == 'pax48':
+                ch = dict(ch, dropTags=['off:morale'])
+            rows.append((f't601-{k}-{arm}', base, ch))
+    presets = _copies(d, tuple(rows), 't601-', 'F601',
+                      lambda sid: 't601-moral-mods' if '-pax48-' in sid else 't601-moral', seeds)
+    by = {sc['id']: sc for sc in d['scenarios']}
+    for sid, base, ch in rows:
+        a = {k: v for k, v in by[sid].items() if k not in ('id', 'note')}
+        b = json.loads(json.dumps({k: v for k, v in by[base].items() if k not in ('id', 'note')}))
+        b['tags'] = [t for t in b['tags'] if t not in ch.get('dropTags', ())] + list(ch.get('tags', ()))
+        if a != b:
+            raise SystemExit(f'F601: {sid} difiere de {base} + {ch}; no se guarda nada')
+        assert 'conf:probe' in a['tags'] and 'off:morale' not in a['tags'], sid
+        assert sum(t.startswith('morale:conf:') for t in a['tags']) == (0 if sid.endswith('-off') else 1), sid
+    assert 'off:morale' in by['t582-pax48']['tags']
+    for p in presets:
+        presets[p]['minutes'] = 3
+    assert len(presets['t601-moral']['scenarios']) == 9 and len(presets['t601-moral-mods']['scenarios']) == 3
+    save(d); print(','.join(presets))
+
+def gen_cebo602(seeds=30):
+    """F602 (O7): cebo de arqueros contra guardias sin capa de grupo. Base t583-p-linea40 (MANTENER_LINEA + hold:firm a
+    40, off:group:red); el azul pasa a mix:melee=8,archer=7 en las tres filas (mixRole: índices 0-7 espada, 8-14 arco,
+    así lure:N = los últimos N = arqueros) + unit:1 (cada guardia es su unidad; sin unitInstr no hace nada). c0 = control
+    con lure:2 solo para medir; c2 = U14,U15 HOSTIGAR@0 + lure:2; c4 = U12-U15 HOSTIGAR@0 + lure:4. Las unidades sin
+    entrada propia siguen la instrucción general (MANTENER_LINEA), como en t56. Preset t602-cebo-d36, n = 30, 3 min,
+    sin mods, seed 83700. Sin Java."""
+    d = load()
+    mix = 'mix:melee=8,archer=7'
+    rows = (('t602-c0', 't583-p-linea40', {'tags': ['unit:1', 'lure:2'], 'blueSpec': {'role': mix}}),
+            ('t602-c2', 't583-p-linea40', {'tags': ['unit:1', 'unitInstr:U14=HOSTIGAR@0,U15=HOSTIGAR@0', 'lure:2'],
+                                           'blueSpec': {'role': mix}}),
+            ('t602-c4', 't583-p-linea40', {'tags': ['unit:1', 'unitInstr:U12=HOSTIGAR@0,U13=HOSTIGAR@0,U14=HOSTIGAR@0,'
+                                                    'U15=HOSTIGAR@0', 'lure:4'], 'blueSpec': {'role': mix}}))
+    presets = _copies(d, rows, 't602-', 'F602', lambda sid: 't602-cebo-d36', seeds)
+    by = {sc['id']: sc for sc in d['scenarios']}
+    for sid, base, ch in rows:
+        a = {k: v for k, v in by[sid].items() if k not in ('id', 'note')}
+        b = json.loads(json.dumps({k: v for k, v in by[base].items() if k not in ('id', 'note')}))
+        b['tags'] += ch['tags']
+        b['blue']['role'] = mix
+        if a != b:
+            raise SystemExit(f'F602: {sid} difiere de {base} + {ch}; no se guarda nada')
+        assert a['blue']['count'] == 15 and a['distance'] == 40 and 'off:group:red' in a['tags'], sid
+        assert 'instruction:MANTENER_LINEA' in a['tags'] and 'hold:firm' in a['tags'] and 'ordResp' in a['tags'], sid
+    presets['t602-cebo-d36']['minutes'] = 3
+    assert len(presets['t602-cebo-d36']['scenarios']) == 3
+    save(d); print(','.join(presets))
+
 def gen_gap589(seeds=30):
     """F589 (O7): D-0036 por partes, curva de segundos entre tandas. Copias exactas (assert) de t583-p-partes cambiando
     SOLO los segundos de redWave:10:S (g2, g4, g6, g8 = t583-p-partes) y g-ref = copia exacta de t583-p-ref. Preset
@@ -10402,7 +10465,7 @@ if __name__ == '__main__':
                    ('gen-espejo507', gen_espejo507), ('gen-espejo508', gen_espejo508),
                    ('gen-aldea509', gen_aldea509), ('gen-fresh510', gen_fresh510),
                    ('gen-prio511', gen_prio511), ('gen-prio512', gen_prio512),
-                   ('gen-mobprio513', gen_mobprio513), ('gen-squad515', gen_squad515), ('gen-cadena521', gen_cadena521), ('gen-huecos546', gen_huecos546), ('gen-huecos548', gen_huecos548), ('gen-regplan549', gen_regplan549), ('gen-cabtecho550', gen_cabtecho550), ('gen-pared551', gen_pared551), ('gen-aldea553', gen_aldea553), ('gen-blazeprio554', gen_blazeprio554), ('gen-fitcalm556', gen_fitcalm556), ('gen-noadv558', gen_noadv558), ('gen-tope559', gen_tope559), ('gen-tope561', gen_tope561), ('gen-huida562', gen_huida562), ('gen-vida564', gen_vida564), ('gen-confianza565', gen_confianza565), ('gen-confianza582', gen_confianza582), ('gen-plan583', gen_plan583), ('gen-plan587', gen_plan587), ('gen-causa597', gen_causa597), ('gen-gap589', gen_gap589), ('gen-gap591', gen_gap591), ('gen-huir566', gen_huir566), ('gen-arma567', gen_arma567), ('gen-culata569', gen_culata569), ('gen-aa573', gen_aa573), ('gen-culata574', gen_culata574), ('gen-espera571', gen_espera571), ('gen-orden580', gen_orden580), ('gen-camello581', gen_camello581), ('gen-o2juego572', gen_o2juego572),
+                   ('gen-mobprio513', gen_mobprio513), ('gen-squad515', gen_squad515), ('gen-cadena521', gen_cadena521), ('gen-huecos546', gen_huecos546), ('gen-huecos548', gen_huecos548), ('gen-regplan549', gen_regplan549), ('gen-cabtecho550', gen_cabtecho550), ('gen-pared551', gen_pared551), ('gen-aldea553', gen_aldea553), ('gen-blazeprio554', gen_blazeprio554), ('gen-fitcalm556', gen_fitcalm556), ('gen-noadv558', gen_noadv558), ('gen-tope559', gen_tope559), ('gen-tope561', gen_tope561), ('gen-huida562', gen_huida562), ('gen-vida564', gen_vida564), ('gen-confianza565', gen_confianza565), ('gen-confianza582', gen_confianza582), ('gen-plan583', gen_plan583), ('gen-moral601', gen_moral601), ('gen-cebo602', gen_cebo602), ('gen-plan587', gen_plan587), ('gen-causa597', gen_causa597), ('gen-gap589', gen_gap589), ('gen-gap591', gen_gap591), ('gen-huir566', gen_huir566), ('gen-arma567', gen_arma567), ('gen-culata569', gen_culata569), ('gen-aa573', gen_aa573), ('gen-culata574', gen_culata574), ('gen-espera571', gen_espera571), ('gen-orden580', gen_orden580), ('gen-camello581', gen_camello581), ('gen-o2juego572', gen_o2juego572),
                    ('gen-mobprio516', gen_mobprio516), ('gen-puente517', gen_puente517),
                    ('gen-mobprio519', gen_mobprio519), ('gen-vetprio522', gen_vetprio522),
                    ('gen-rankmele523', gen_rankmele523), ('gen-outnum524', gen_outnum524),
