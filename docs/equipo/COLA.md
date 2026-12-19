@@ -25,7 +25,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 - [[Indicaciones 2026-12-18]] (`docs/equipo/indicaciones/Indicaciones 2026-12-18.md`)
 
-## Vivas (45)
+## Vivas (44)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -71,16 +71,13 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F575]] | O3 | hecha | 2026-12-18 | Cuerno al ordenar la retirada (D-0030) |
 | [[F576]] | O3 | hecha | 2026-12-18 | Línea de crónica en el chat al cerrar la pelea de una escuadra |
 | [[F584]] | O3 | pendiente | 2026-12-19 | La crónica en el libro: las últimas peleas de la escuadra en el Ledger |
-| [[F604]] | O7 | lanzada | 2026-12-19 | D-0036 con moral: ¿el empate tras el quiebre es del detector `stuck` o de que nadie persigue? |
 | [[F606]] | O3 | lanzada | 2026-12-19 | O3 con la orden del juego: ¿HUIR salva lo mismo que la etiqueta? |
-| [[F607]] | O3 | pendiente | 2026-12-19 | HUIR en la mesa y en el selector de instrucción |
+| [[F608]] | O7 | pendiente | 2026-12-19 | D-0036 con moral: ¿el escenario ENEMIGO_EN_FUGA que ya existe remata al roto? |
 
-## Cerradas recientes (20 de 573; todas en las notas de objetivo)
+## Cerradas recientes (20 de 575; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F585]] | O9 | NO MIDE |
-| [[F586]] | O7 | (en [[Turnos 2026-12-19]]) Veredictos nuevos desde el turno 12: |
 | [[F587]] | O7 | CONFIRMA |
 | [[F588]] |  | VERDE |
 | [[F589]] | O7 | UMBRAL EN S* = 6 s |
@@ -98,7 +95,9 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F601]] | O7 | (en [[Turnos 2026-12-19]]) Veredictos nuevos desde el turno 24: |
 | [[F602]] | O7 | NO SEPARA |
 | [[F603]] | O4 | IGUAL QUE KITE |
+| [[F604]] | O7 | (en [[Turnos 2026-12-19]]) Veredictos nuevos desde el turno 27: |
 | [[F605]] | O5 | (en [[Turnos 2026-12-19]]) Veredictos nuevos desde el turno 26: |
+| [[F607]] | O3 | HECHA |
 
 ## Objetivos
 
