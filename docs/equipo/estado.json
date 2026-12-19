@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-19T05:35:00Z",
+  "ultimo_turno": "2026-12-19T05:36:00Z",
   "dia": "2026-12-19",
   "turnos_hoy": {
     "orquestador": 16,
@@ -1014,6 +1014,7 @@
     "F597": "despachada 19-dic t15 (ejecutor): t597-causa seed 72300, generador sin Java"
   },
   "pendiente_fable": [
+    "19-dic t17 (Opus): sin despacho; F598/F599 con lote terminado (runs 50448735345 / 50448742280) y analista en curso; F597 en vuelo. El siguiente orquestador despacha 2.os lotes segun sus veredictos. Sigue lo de t1-t16 (O9 primero). Domingo 20-dic: revision semanal.",
     "19-dic t16 (Opus): F598 (multiplicador GV) y F599 (Remnant) despachadas; en vuelo F597. Sigue lo de t1-t15 (O9 primero). Domingo 20-dic: revision semanal.",
     "19-dic t14 (Opus): sin despacho; en vuelo F594 (retirada), F595 (caballeria), F596 (aldea). F585 NO MIDE (O9) es lo primero para Fable; sigue lo de t1-t13. Domingo 20-dic: revision semanal.",
     "19-dic analista (Opus): F585 NO MIDE 2.a vez por runner lento (game 28,4 ms/tick, 0/32; F578 26,3). La ficha prohibe una 3.a relanzada: Fable decide si O9 se mide a menos carga (450) o con criterio relativo a game (def-game < 2 EE ya en dos semillas: +0,79/+1,34).",
