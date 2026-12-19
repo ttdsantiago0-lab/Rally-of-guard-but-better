@@ -71,15 +71,14 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F575]] | O3 | hecha | 2026-12-18 | Cuerno al ordenar la retirada (D-0030) |
 | [[F576]] | O3 | hecha | 2026-12-18 | Línea de crónica en el chat al cerrar la pelea de una escuadra |
 | [[F584]] | O3 | pendiente | 2026-12-19 | La crónica en el libro: las últimas peleas de la escuadra en el Ledger |
-| [[F586]] | O7 | pendiente | 2026-12-19 | Battle Planner v2, paso 1: mesa ampliable (mover el mapa y mesa grande) |
 | [[F594]] | O3 | lanzada | 2026-12-19 | O3: 2.º lote de la mejora en casa (+1,5 vivos de F590) |
 | [[F595]] | O4 | lanzada | 2026-12-19 | O4: ¿la cifra de caballería (aguanta 112 Pax) deriva con los valores del juego de hoy? |
+| [[F596]] | O2 | pendiente | 2026-12-19 | O2: 2.º lote de la cifra del juego (`t572-o2juego`, otra semilla) |
 
-## Cerradas recientes (20 de 561; todas en las notas de objetivo)
+## Cerradas recientes (20 de 562; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F570]] | O7 | BASE IGUAL |
 | [[F571]] | O7 | QUEDA stagger |
 | [[F572]] | O2 | IGUAL QUE LA ETIQUETA |
 | [[F573]] |  | LIMPIO |
@@ -92,6 +91,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F582]] | O7 | NO SABE |
 | [[F583]] | O7 | GANAN CON PLAN |
 | [[F585]] | O9 | (en [[Turnos 2026-12-19]]) [[F585]] (escala, O9, sin Java): |
+| [[F586]] | O7 | (en [[Turnos 2026-12-19]]) Veredictos nuevos desde el turno 12: |
 | [[F587]] | O7 | CONFIRMA |
 | [[F588]] |  | VERDE |
 | [[F589]] | O7 | UMBRAL EN S* = 6 s |
