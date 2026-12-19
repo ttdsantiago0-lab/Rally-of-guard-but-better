@@ -71,15 +71,14 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F575]] | O3 | hecha | 2026-12-18 | Cuerno al ordenar la retirada (D-0030) |
 | [[F576]] | O3 | hecha | 2026-12-18 | Línea de crónica en el chat al cerrar la pelea de una escuadra |
 | [[F584]] | O3 | pendiente | 2026-12-19 | La crónica en el libro: las últimas peleas de la escuadra en el Ledger |
-| [[F594]] | O3 | lanzada | 2026-12-19 | O3: 2.º lote de la mejora en casa (+1,5 vivos de F590) |
 | [[F595]] | O4 | lanzada | 2026-12-19 | O4: ¿la cifra de caballería (aguanta 112 Pax) deriva con los valores del juego de hoy? |
 | [[F596]] | O2 | lanzada | 2026-12-19 | O2: 2.º lote de la cifra del juego (`t572-o2juego`, otra semilla) |
+| [[F597]] | O3 | pendiente | 2026-12-19 | O3: ¿de dónde viene la mejora en casa? (`leaderWait` o `weaponOnHit`) |
 
-## Cerradas recientes (20 de 562; todas en las notas de objetivo)
+## Cerradas recientes (20 de 563; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F571]] | O7 | QUEDA stagger |
 | [[F572]] | O2 | IGUAL QUE LA ETIQUETA |
 | [[F573]] |  | LIMPIO |
 | [[F574]] |  | QUEDA |
@@ -99,6 +98,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F591]] | O7 | S\* CONFIRMADO = 6 s |
 | [[F592]] | O7 | CONFIRMA |
 | [[F593]] | O4 | CONFIRMA |
+| [[F594]] | O3 | (en [[Turnos 2026-12-19]]) Veredictos nuevos desde el turno 14: |
 
 ## Objetivos
 
