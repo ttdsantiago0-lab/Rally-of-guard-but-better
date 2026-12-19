@@ -10982,6 +10982,17 @@
    ],
    "seeds": 30,
    "minutes": 3
+  },
+  "t589-gap": {
+   "scenarios": [
+    "t589-g-ref",
+    "t589-g2",
+    "t589-g4",
+    "t589-g6",
+    "t589-g8"
+   ],
+   "seeds": 30,
+   "minutes": 3
   }
  },
  "checks": [
@@ -174656,6 +174667,155 @@
    },
    "minutes": 3,
    "note": "F587: copia de t583-p-partes (control)"
+  },
+  {
+   "id": "t589-g-ref",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red",
+    "tier:diamond",
+    "redTier:netherite",
+    "conf:probe"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 15,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1",
+    "rank": 5
+   },
+   "red": {
+    "count": 20,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1",
+    "rank": 0
+   },
+   "minutes": 3,
+   "note": "F589: copia de t583-p-ref (control)"
+  },
+  {
+   "id": "t589-g2",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red",
+    "tier:diamond",
+    "redTier:netherite",
+    "conf:probe",
+    "redWave:10:2"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 15,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1",
+    "rank": 5
+   },
+   "red": {
+    "count": 20,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1",
+    "rank": 0
+   },
+   "minutes": 3,
+   "note": "F589: copia de t583-p-partes (control)"
+  },
+  {
+   "id": "t589-g4",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red",
+    "tier:diamond",
+    "redTier:netherite",
+    "conf:probe",
+    "redWave:10:4"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 15,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1",
+    "rank": 5
+   },
+   "red": {
+    "count": 20,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1",
+    "rank": 0
+   },
+   "minutes": 3,
+   "note": "F589: copia de t583-p-partes (control)"
+  },
+  {
+   "id": "t589-g6",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red",
+    "tier:diamond",
+    "redTier:netherite",
+    "conf:probe",
+    "redWave:10:6"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 15,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1",
+    "rank": 5
+   },
+   "red": {
+    "count": 20,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1",
+    "rank": 0
+   },
+   "minutes": 3,
+   "note": "F589: copia de t583-p-partes (control)"
+  },
+  {
+   "id": "t589-g8",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red",
+    "tier:diamond",
+    "redTier:netherite",
+    "conf:probe",
+    "redWave:10:8"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 15,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1",
+    "rank": 5
+   },
+   "red": {
+    "count": 20,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1",
+    "rank": 0
+   },
+   "minutes": 3,
+   "note": "F589: copia de t583-p-partes (control)"
   }
  ]
 }
