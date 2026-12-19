@@ -14,6 +14,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.texture.DynamicTexture;
@@ -24,6 +25,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.neoforge.network.PacketDistributor;
+import org.lwjgl.glfw.GLFW;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
@@ -110,6 +112,11 @@ public class BattlePlannerScreen extends Screen {
     private int scale = 2;
     private int cursor;
     private int[] lastHeight = new int[MAP_PX];
+    // F586: the table moves (middle-drag / arrows), "⌖" recentres on the player, "▢" hides both panels.
+    // Client only: the plan stores world coordinates, so the centre never travels to the server.
+    private double playerX, playerZ;
+    private boolean panning;
+    private boolean bigTable;
 
     // Tokens: cached local offsets (blocks, already rotated) per unit path; rebuilt on each state.
     private final Map<String, List<double[]>> tokenDots = new HashMap<>();
@@ -138,14 +145,17 @@ public class BattlePlannerScreen extends Screen {
         } else if (payload.open()) {
             BattlePlannerScreen screen = new BattlePlannerScreen();
             screen.accept(s);
-            screen.centreX = s.has("px") ? s.get("px").getAsDouble() : 0;
-            screen.centreZ = s.has("pz") ? s.get("pz").getAsDouble() : 0;
+            screen.centreX = screen.playerX;
+            screen.centreZ = screen.playerZ;
             mc.setScreen(screen);
         }
     }
 
     private void accept(JsonObject s) {
         state = s;
+        // F586: a new state updates where the player is, never the table's centre (moved or not).
+        if (s.has("px")) playerX = s.get("px").getAsDouble();
+        if (s.has("pz")) playerZ = s.get("pz").getAsDouble();
         if (s.has("message")) message = s.get("message").getAsString();
         if (selectedForce.isEmpty() && s.has("active")) selectedForce = s.get("active").getAsString();
         if (selectedForce.isEmpty() && !forces().isEmpty()) selectedForce = forces().get(0).get("squad").getAsString();
@@ -241,10 +251,12 @@ public class BattlePlannerScreen extends Screen {
     }
 
     private int mapSize() {
+        if (bigTable) return Math.max(96, Math.min(this.width - 16, this.height - 64));
         return Math.max(96, Math.min(this.width - 2 * 166 - 16, this.height - 64));
     }
 
     private int mapX() {
+        if (bigTable) return (this.width - mapSize()) / 2;
         return 170 + (this.width - 2 * 170 - mapSize()) / 2;
     }
 
@@ -270,6 +282,8 @@ public class BattlePlannerScreen extends Screen {
     private void rebuild() {
         if (nameBox != null) nameDraft = nameBox.getValue();
         this.clearWidgets();
+        buildMapButtons();
+        if (bigTable) return; // F586: big table - no side panels (the plan being edited is kept as is)
         int y = 24;
         // Forces
         for (JsonObject f : forces()) {
@@ -326,10 +340,37 @@ public class BattlePlannerScreen extends Screen {
                 case FILL -> buildFillTab(y);
             }
         }
-        // Map zoom
-        addRenderableWidget(Button.builder(Component.literal("+"), b -> zoom(-1)).bounds(mapX(), mapY() + mapSize() + 4, 16, 14).build());
-        addRenderableWidget(Button.builder(Component.literal("-"), b -> zoom(1)).bounds(mapX() + 18, mapY() + mapSize() + 4, 16, 14).build());
         buildPlanPanel();
+    }
+
+    /** Under the map: zoom +/-, recentre on the player (⌖), big table on/off (▢). */
+    private void buildMapButtons() {
+        int y = mapY() + mapSize() + 4;
+        addRenderableWidget(Button.builder(Component.literal("+"), b -> zoom(-1)).bounds(mapX(), y, 16, 14).build());
+        addRenderableWidget(Button.builder(Component.literal("-"), b -> zoom(1)).bounds(mapX() + 18, y, 16, 14).build());
+        addRenderableWidget(Button.builder(Component.literal("⌖"), b -> recentre())
+                .tooltip(Tooltip.create(Component.translatable("gui.rallyguard.planner.recentre")))
+                .bounds(mapX() + 36, y, 16, 14).build());
+        addRenderableWidget(Button.builder(Component.literal("▢"), b -> {
+                    bigTable = !bigTable;
+                    setFocused(null); // a stale name box must not swallow the arrow keys
+                    rebuild();
+                })
+                .tooltip(Tooltip.create(Component.translatable(bigTable ? "gui.rallyguard.planner.small_table"
+                        : "gui.rallyguard.planner.big_table")))
+                .bounds(mapX() + 54, y, 16, 14).build());
+    }
+
+    private void recentre() {
+        moveTable(playerX - centreX, playerZ - centreZ);
+    }
+
+    /** Shifts the table's centre by (dx, dz) blocks; the map repaints from the top at the usual per-frame cost. */
+    private void moveTable(double dx, double dz) {
+        if (dx == 0 && dz == 0) return;
+        centreX += dx;
+        centreZ += dz;
+        cursor = 0;
     }
 
     /** Units tab: one row per unit (click cycles its declared role); the selected unit's card is drawn below. */
@@ -786,6 +827,10 @@ public class BattlePlannerScreen extends Screen {
     @Override
     public boolean mouseClicked(double mx, double my, int button) {
         if (super.mouseClicked(mx, my, button)) return true;
+        if (button == GLFW.GLFW_MOUSE_BUTTON_MIDDLE && overMap(mx, my)) {
+            panning = true; // F586: middle-drag moves the table
+            return true;
+        }
         if (overMap(mx, my)) {
             String token = button == 0 ? tokenAt(mx, my) : null;
             if (token != null) {
@@ -807,7 +852,46 @@ public class BattlePlannerScreen extends Screen {
     }
 
     @Override
+    public boolean mouseDragged(double mx, double my, int button, double dragX, double dragY) {
+        if (panning && button == GLFW.GLFW_MOUSE_BUTTON_MIDDLE) {
+            double ppb = pxPerBlock();
+            moveTable(-dragX / ppb, -dragY / ppb); // the ground follows the mouse
+            return true;
+        }
+        return super.mouseDragged(mx, my, button, dragX, dragY);
+    }
+
+    @Override
+    public boolean mouseScrolled(double mx, double my, double scrollX, double scrollY) {
+        if (overMap(mx, my) && scrollY != 0) {
+            zoom(scrollY > 0 ? -1 : 1); // wheel up = closer (same scales as +/-)
+            return true;
+        }
+        return super.mouseScrolled(mx, my, scrollX, scrollY);
+    }
+
+    @Override
+    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+        // F586: arrows move the table 8 blocks x scale, unless a text box is being typed in.
+        if (!(getFocused() instanceof EditBox)) {
+            double step = 8.0 * scale;
+            switch (keyCode) {
+                case GLFW.GLFW_KEY_LEFT -> { moveTable(-step, 0); return true; }
+                case GLFW.GLFW_KEY_RIGHT -> { moveTable(step, 0); return true; }
+                case GLFW.GLFW_KEY_UP -> { moveTable(0, -step); return true; }
+                case GLFW.GLFW_KEY_DOWN -> { moveTable(0, step); return true; }
+                default -> { }
+            }
+        }
+        return super.keyPressed(keyCode, scanCode, modifiers);
+    }
+
+    @Override
     public boolean mouseReleased(double mx, double my, int button) {
+        if (button == GLFW.GLFW_MOUSE_BUTTON_MIDDLE && panning) {
+            panning = false;
+            return true;
+        }
         if (dragFrom != null && button == 0) {
             String dragged = dragFrom;
             dragFrom = null;
@@ -858,13 +942,17 @@ public class BattlePlannerScreen extends Screen {
         g.fill(0, 0, this.width, this.height, WOOD_DARK);
         g.fill(2, 2, this.width - 2, this.height - 2, WOOD);
         for (int y = 6; y < this.height; y += 9) g.fill(2, y, this.width - 2, y + 1, WOOD_LIGHT); // grain
+        if (!bigTable) drawPanelBackgrounds(g);
+        int ms = mapSize();
+        g.fill(mapX() - 4, mapY() - 4, mapX() + ms + 4, mapY() + ms + 4, WOOD_DARK);
+        g.fill(mapX() - 2, mapY() - 2, mapX() + ms + 2, mapY() + ms + 2, PARCHMENT_DARK);
+    }
+
+    private void drawPanelBackgrounds(GuiGraphics g) {
         g.fill(left() - 3, 20, left() + 157, this.height - 6, PARCHMENT_DARK);
         g.fill(left() - 2, 21, left() + 156, this.height - 7, PARCHMENT);
         g.fill(right() - 3, 20, right() + 159, this.height - 6, PARCHMENT_DARK);
         g.fill(right() - 2, 21, right() + 158, this.height - 7, PARCHMENT);
-        int ms = mapSize();
-        g.fill(mapX() - 4, mapY() - 4, mapX() + ms + 4, mapY() + ms + 4, WOOD_DARK);
-        g.fill(mapX() - 2, mapY() - 2, mapX() + ms + 2, mapY() + ms + 2, PARCHMENT_DARK);
     }
 
     @Override
@@ -884,7 +972,7 @@ public class BattlePlannerScreen extends Screen {
             String scn = strOf(f, "scenario", "");
             Component status = Component.translatable("gui.rallyguard.planner.status", strOf(f, "general", ""),
                     strOf(f, "operation", ""), strOf(f, "plan", ""), intOf(f, "phase", -1) + 1);
-            g.drawString(this.font, status, mapX() + 40, mapY() + ms + 7, 0xF0E0C0, true);
+            g.drawString(this.font, status, mapX() + 74, mapY() + ms + 7, 0xF0E0C0, true);
             if (!scn.isEmpty()) {
                 g.drawString(this.font, Component.translatable("gui.rallyguard.planner.scenario_running",
                         Component.translatable("gui.rallyguard.scenario." + scn.toLowerCase(Locale.ROOT))),
@@ -1041,6 +1129,10 @@ public class BattlePlannerScreen extends Screen {
 
     /** Text on the parchment panels: the selected unit's card, the phases timeline, links, messages. */
     private void drawPanels(GuiGraphics g, @Nullable JsonObject f) {
+        if (bigTable) {
+            drawMessages(g, f);
+            return;
+        }
         if (f != null && tab == Tab.UNITS) {
             int y = 24 + 16 * Math.min(4, forces().size()) + 18 + 50 + 18;
             for (JsonObject u : units()) {
@@ -1087,6 +1179,11 @@ public class BattlePlannerScreen extends Screen {
         }
         g.drawString(this.font, Component.translatable("gui.rallyguard.planner.value", fmt(TRIGGERS[trigger], value)),
                 right() + 118, valueY(), INK, false);
+        drawMessages(g, f);
+    }
+
+    /** Over and under the map (kept with the big table): fills made by the running plan, messages, warnings. */
+    private void drawMessages(GuiGraphics g, @Nullable JsonObject f) {
         // Fills made by the running plan
         if (f != null && f.has("fills") && !f.getAsJsonObject("fills").entrySet().isEmpty()) {
             int fy = mapY() + mapSize() - 10;
