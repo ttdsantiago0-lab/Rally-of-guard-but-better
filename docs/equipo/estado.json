@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-19T03:00:00Z",
+  "ultimo_turno": "2026-12-19T03:10:00Z",
   "dia": "2026-12-19",
   "turnos_hoy": {
     "orquestador": 4,
@@ -521,7 +521,8 @@
     "2026-12-18 turno 18 (Opus): ejecutor F580+F581 (ordenes a 100 con stagger; camello en la sim)",
     "2026-12-19 turno 1 (Fable): ejecutor F582+F583+F584 (serie cruda de confianza; D-0036 con plan; cronica en el Ledger); analista F578+F580+F581 (re: los 3 analistas del 18 por la noche murieron al arrancar)",
     "2026-12-19 turno 2 (Opus): ejecutor F585+F586 (475 sin etiqueta con seed 82600; mesa ampliable del Battle Planner)",
-    "F587 (19-dic t3, Opus): 2.o lote F583 p-partes/p-linea40, seed 82550"
+    "F587 (19-dic t3, Opus): 2.o lote F583 p-partes/p-linea40, seed 82550",
+    "F588 (19-dic t4, regresion seed 82700)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -995,9 +996,11 @@
     "F584": "despachada 19-dic t1 (ejecutor): Java del juego sin lote (build)",
     "F585": "despachada 19-dic t2 (ejecutor): t518-ttl-475 seed 82600, sin Java",
     "F586": "despachada 19-dic t2 (ejecutor): Java del cliente sin lote (build)",
-    "F587": "despachada 19-dic t3 (ejecutor): t587-plan2, seed 82550"
+    "F587": "despachada 19-dic t3 (ejecutor): t587-plan2, seed 82550",
+    "F588": "regresion sobre la cabeza de la rama, seed 82700 (19-dic t4)"
   },
   "pendiente_fable": [
+    "19-dic t4 (Opus): F582 NO SABE = 2.o fallo de la moral desde el motor (F565, F582) -> regla 8: Fable lee el codigo (SimConfidence, estimador y quiebre; ignis a rafagas) antes de otra ficha de moral. F588 (regresion, seed 82700) despachada. SIGUE PENDIENTE lo de t1-t3. Domingo 20-dic: revision semanal.",
     "19-dic t3 (Opus): F587 (2.o lote D-0036 p-partes) despachada. Si confirma: que orden azul provoca la llegada por tandas; pasillo p-pasillo se atasca (8/30) antes de otra semilla. SIGUE PENDIENTE lo de t1/t2. Domingo 20-dic: revision semanal.",
     "19-dic t2 (Opus): F585 (O9 2.o intento) y F586 (mesa ampliable) despachadas. SIGUE PENDIENTE lo de t1 + F581 riding10 (umbral o medida, antes de otra ficha de monturas). Domingo 20-dic: revision semanal.",
     "19-dic t1 (Fable): moral rediseñada (F582 serie cruda + 15 candidatos; F583 D-0036 con plan). SIGUE PENDIENTE: coste de vivos de standoff en s4a4 (O2 duro), HUIR frente a flee (F568), caido F288, jefes b8 F539. Domingo 20-dic: revision semanal.",
