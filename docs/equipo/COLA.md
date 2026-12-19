@@ -73,7 +73,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F584]] | O3 | pendiente | 2026-12-19 | La crónica en el libro: las últimas peleas de la escuadra en el Ledger |
 | [[F595]] | O4 | lanzada | 2026-12-19 | O4: ¿la cifra de caballería (aguanta 112 Pax) deriva con los valores del juego de hoy? |
 | [[F596]] | O2 | lanzada | 2026-12-19 | O2: 2.º lote de la cifra del juego (`t572-o2juego`, otra semilla) |
-| [[F597]] | O3 | pendiente | 2026-12-19 | O3: ¿de dónde viene la mejora en casa? (`leaderWait` o `weaponOnHit`) |
+| [[F597]] | O3 | lanzada | 2026-12-19 | O3: ¿de dónde viene la mejora en casa? (`leaderWait` o `weaponOnHit`) |
 
 ## Cerradas recientes (20 de 563; todas en las notas de objetivo)
 
