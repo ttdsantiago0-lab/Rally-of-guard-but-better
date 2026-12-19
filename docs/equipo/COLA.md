@@ -73,7 +73,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F584]] | O3 | pendiente | 2026-12-19 | La crónica en el libro: las últimas peleas de la escuadra en el Ledger |
 | [[F586]] | O7 | pendiente | 2026-12-19 | Battle Planner v2, paso 1: mesa ampliable (mover el mapa y mesa grande) |
 | [[F589]] | O7 | lanzada | 2026-12-19 | D-0036 por partes: ¿cuántos segundos entre tandas bastan? |
-| [[F590]] | O3 | pendiente | 2026-12-19 | Cifras del juego tras F564 en O1, O3 y O6: ¿derivaron sin etiquetas? |
+| [[F590]] | O3 | lanzada | 2026-12-19 | Cifras del juego tras F564 en O1, O3 y O6: ¿derivaron sin etiquetas? |
 
 ## Cerradas recientes (20 de 556; todas en las notas de objetivo)
 
