@@ -2366,3 +2366,10 @@ semilla. No está en el juego (decide David).
   ninguna cifra empeora: pax48 93 % / 4,83 vivos de 8, Ignis a6 100 % / 0,79 y a8 100 % / 0,77 vivos/N.
 - Refugiarse en casa sigue siendo lo mejor contra 80: 6,87 vivos de 8 frente a 0,83 peleando (+6,0). En casa hoy salen
   +1,5 vivos más que el 16-dic en los dos brazos; falta un 2.º lote para darlo por cifra.
+
+## Ronda 594 (F594): la mejora en casa, 2.ª semilla (2026-12-19; `tools/torneo-data/F594/`; solo sim)
+
+- Confirmado en dos semillas (72300 y 73300, n = 60 pareadas con F530/F534): retirarse a la casa con puerta salva hoy
+  **7,18 de 8** (antes 5,37; +1,82, 8,6 EE), frente a 0,87 peleando. Entran los mismos (`refugeBlueIn` 0,67): la
+  ganancia es menos daño recibido (rojo −49) y más vida. Peleando no cambia. La causa está entre ee3b9ae4 y aa7be257
+  y no está identificada.
