@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-19T05:55:00Z",
+  "ultimo_turno": "2026-12-19T06:10:00Z",
   "dia": "2026-12-19",
   "turnos_hoy": {
     "orquestador": 18,
@@ -1012,9 +1012,11 @@
     "F593": "CONFIRMA 19-dic (analista Opus): union n=60 camello-pie +1,65 (7,6 EE), camello-caballo +0,65 (5,6 EE); srv p99 camello alto se repite (no Rally)",
     "F594": "CERRADA: CIFRA NUEVA en O3 (casa 7,18 de 8, union n=60); causa en F597",
     "F595": "SE MANTIENE 19-dic (analista Opus); p144-cab no mide (2 atascadas)",
-    "F597": "despachada 19-dic t15 (ejecutor): t597-causa seed 72300, generador sin Java"
+    "F597": "despachada 19-dic t15 (ejecutor): t597-causa seed 72300, generador sin Java",
+    "F598": "CERRADA: SE MANTIENE 19-dic (M* 48,4; union 3 semillas 47,8 = 1,49x)"
   },
   "pendiente_fable": [
+    "19-dic t19 (Opus): sin despacho; F598 SE MANTIENE (1,49x, 3 semillas); F597 en analisis (run 50451693561), F600 en vuelo. Lo de valor es de Fable: moral/D-0036 tras F582 NO SABE (regla 8), orden azul por tandas (S*=6 s), O9 a menos carga (F585), HUIR/flee, jefes b8. Domingo 20-dic: revision semanal.",
     "19-dic t18 (Opus): F599 SE MANTIENE; analista F598 re-despachado (run 50450710568, el del aviso se cancelo); F600 (cab p144 2.a semilla) despachada; F597 en vuelo. Domingo 20-dic: revision semanal.",
     "19-dic t17 (Opus): sin despacho; F598/F599 con lote terminado (runs 50448735345 / 50448742280) y analista en curso; F597 en vuelo. El siguiente orquestador despacha 2.os lotes segun sus veredictos. Sigue lo de t1-t16 (O9 primero). Domingo 20-dic: revision semanal.",
     "19-dic t16 (Opus): F598 (multiplicador GV) y F599 (Remnant) despachadas; en vuelo F597. Sigue lo de t1-t15 (O9 primero). Domingo 20-dic: revision semanal.",
