@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-19T16:25:00Z",
+  "ultimo_turno": "2026-12-19T16:35:00Z",
   "dia": "2026-12-19",
   "turnos_hoy": {
     "orquestador": 23,
@@ -1020,6 +1020,7 @@
     "F603": "despachada 19-dic t23 (ejecutor): t603-anillo2, seed 83800, mods bestiario"
   },
   "pendiente_fable": [
+    "19-dic t24 (Opus): F601 SALVA parcial (rojo quiebra 16/30 con w=0,75 y huye, pero empate a ~60 s, 0 victorias azules; pax48 en vuelo). Sin despacho; 2 labs en vuelo (moral pax48, caballeria F603). Para Fable: convertir el empate en victoria (persecucion del roto por el plan azul), pasillo atascado de F583, donde muere el arquero en s4a4, HUIR/flee, empates b8. Metodo: filas con morale:conf llevan la etiqueta nostuck (el arnes repite y oculta los empates tras quiebre). Domingo 20-dic: revision semanal.",
     "19-dic t23 (Opus): F602 NO SEPARA; F603 (anillo con parada) despachada; 2 labs en vuelo (moral F601, caballeria F603). Quedan para Fable: veredicto F601, pasillo atascado de F583, donde muere el arquero en s4a4, HUIR/flee, empates b8. Domingo 20-dic: revision semanal.",
     "19-dic t22 (Fable): regla 8 en moral hecha (estimador ciego a refuerzos; F601 lo corrige y hace actuar la moral, F602 cebo contra guardias). O9/F585 no se relanza (475 vigente). Coste s4a4 de standoffStale aceptado. Quedan: leer veredictos de F601/F602, jefes b8 (F599), HUIR/flee, donde muere el arquero en s4a4. Domingo 20-dic: revision semanal.",
     "19-dic t21 (Opus): sin despacho y 0 lotes en vuelo (F600 cerrada AZAR). Toda la cola viva con valor es de Fable: moral/D-0036 tras F582 NO SABE (regla 8, indicacion 4 de 18-dic), O9 tras F585 NO MIDE x2 (menos carga o criterio relativo a game), coste s4a4 de standoffStale (F596: -1,25 vivos / +32 pp estricta), orden azul por tandas S*=6 s, HUIR/flee, empates b8 (F599). Siguiente Fable elegible desde 10:21Z (latido 11:23Z); domingo 20-dic revision semanal.",
