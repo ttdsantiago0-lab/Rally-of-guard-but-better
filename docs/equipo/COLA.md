@@ -72,7 +72,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F576]] | O3 | hecha | 2026-12-18 | Línea de crónica en el chat al cerrar la pelea de una escuadra |
 | [[F584]] | O3 | pendiente | 2026-12-19 | La crónica en el libro: las últimas peleas de la escuadra en el Ledger |
 | [[F586]] | O7 | pendiente | 2026-12-19 | Battle Planner v2, paso 1: mesa ampliable (mover el mapa y mesa grande) |
-| [[F587]] | O7 | pendiente | 2026-12-19 | D-0036 con plan, 2.º lote: `p-partes` y `p-linea40` con otra semilla |
+| [[F587]] | O7 | lanzada | 2026-12-19 | D-0036 con plan, 2.º lote: `p-partes` y `p-linea40` con otra semilla |
 
 ## Cerradas recientes (20 de 554; todas en las notas de objetivo)
 
