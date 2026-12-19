@@ -77,7 +77,7 @@ public class BattlePlannerScreen extends Screen {
     private static final String[] ROLES = {"", "ANVIL", "HAMMER", "SCREEN", "SUPPORT", "FLANK", "RESERVE"};
     private static final String[] OPS = {"HOLD_LINE", "FALLBACK_FIGHTING", "ADVANCE_BY_TURNS", "FLANK", "ORDERLY_RETREAT", "STOP"};
     private static final String[] TEMPOS = {"NORMAL", "LENTO", "RAPIDO", "ASALTO"};
-    private static final String[] INSTRUCTIONS = {"HOSTIGAR", "MANTENER_LINEA", "AVANZAR", "RETIRARSE", "FLANQUEAR"};
+    private static final String[] INSTRUCTIONS = {"HOSTIGAR", "MANTENER_LINEA", "AVANZAR", "RETIRARSE", "HUIR", "FLANQUEAR"};
     private static final int[] IMPORTANCE = {-1, 0, 25, 50, 75, 100};
     private static final double[] RETREAT_AT = {0, 0.25, 0.4, 0.6};
 

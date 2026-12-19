@@ -70,7 +70,7 @@ public final class Scenarios {
     /** What a role does in a response. INSTR_X starts instruction X ({@link InstructionInterpreter.Instruction}). */
     public static final List<String> ACTIONS = List.of("NONE", "HOLD", "FALLBACK", "RETREAT_HQ", "ATTACK", "SCREEN_HQ",
             "VOLLEY", "COVER", "PURSUE", "REFORM", "DELAY", "INSTR_HOSTIGAR", "INSTR_MANTENER_LINEA", "INSTR_AVANZAR",
-            "INSTR_RETIRARSE", "INSTR_FLANQUEAR");
+            "INSTR_RETIRARSE", "INSTR_HUIR", "INSTR_FLANQUEAR");
 
     /**
      * One scenario response of a plan.

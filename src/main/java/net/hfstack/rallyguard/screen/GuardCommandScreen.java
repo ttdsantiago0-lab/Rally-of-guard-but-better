@@ -1332,7 +1332,7 @@ public class GuardCommandScreen extends Screen {
                 b -> sendIssueOrder("LAYOUT_LOAD_" + cycle(LOADS, load)), left + 2 * (w + BTN_GAP), barY, w);
     }
 
-    private static final String[] INSTRUCTIONS = {"HOSTIGAR", "MANTENER_LINEA", "AVANZAR", "RETIRARSE", "FLANQUEAR", "NONE"};
+    private static final String[] INSTRUCTIONS = {"HOSTIGAR", "MANTENER_LINEA", "AVANZAR", "RETIRARSE", "HUIR", "FLANQUEAR", "NONE"};
     private static final String[] DENSITIES = {"CERRADA", "NORMAL", "ABIERTA"};
     private static final String[] LOADS = {"EQUILIBRADA", "CENTRO", "ALA_IZQUIERDA", "ALA_DERECHA", "AMBAS_ALAS"};
 
