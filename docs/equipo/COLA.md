@@ -90,7 +90,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F581]] | O4 | SIRVE (con reserva) |
 | [[F582]] | O7 | NO SABE |
 | [[F583]] | O7 | GANAN CON PLAN |
-| [[F585]] | O9 | (en [[Turnos 2026-12-19]]) [[F585]] (escala, O9, sin Java): |
+| [[F585]] | O9 | NO MIDE |
 | [[F586]] | O7 | (en [[Turnos 2026-12-19]]) Veredictos nuevos desde el turno 12: |
 | [[F587]] | O7 | CONFIRMA |
 | [[F588]] |  | VERDE |
