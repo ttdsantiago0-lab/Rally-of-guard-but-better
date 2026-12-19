@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-19T04:06:00Z",
+  "ultimo_turno": "2026-12-19T04:25:00Z",
   "dia": "2026-12-19",
   "turnos_hoy": {
     "orquestador": 10,
@@ -525,7 +525,8 @@
     "F588 (19-dic t4, regresion seed 82700)",
     "F589 (19-dic t5)",
     "F590 (19-dic t6, Opus): cifras del juego tras F564 en O1/O3/O6, sin Java",
-    "F591 (19-dic t7)"
+    "F591 (19-dic t7)",
+    "F593 (19-dic t10, Opus): 2.a semilla de F581 camello, seed 82900, mods bestiario"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -1004,9 +1005,11 @@
     "F590": "despachada 19-dic t6 (ejecutor): t530-paq-o1 + t530-paq-casa seed 72300, t332-ignis-curva seed 65300, mods bestiario, sin Java",
     "F591": "CERRADA: S*=6 s CONFIRMADO (seed 82800)",
     "F589": "CERRADA: UMBRAL EN S*=6 s (n=30, seed 82750); 2.a semilla en F591",
-    "F592": "despachada 19-dic t8 (ejecutor): t580-ordenes seed 82850, run 50440376519, sin Java"
+    "F592": "CERRADA: CONFIRMA (union n=60: 2,38/2,40/2,60/2,20 s); O7 4 de 4 ordenes a 100 firme",
+    "F593": "despachada 19-dic t10 (Opus): t581-camello seed 82900, mods bestiario"
   },
   "pendiente_fable": [
+    "19-dic t10 (Opus): F592 CONFIRMA (4 de 4 ordenes a 100 firme; RETIRARSE p90 3,61 = dato). F593 (2.a semilla camello F581) despachada. SIGUE PENDIENTE lo de t1-t9 (moral regla 8 / D-0036, riding10, O2 duro s4a4, HUIR/flee, F288, jefes b8, orden azul por tandas con meta S*>=6 s). Domingo 20-dic: revision semanal.",
     "19-dic t9 (Opus): sin despacho (3 lotes en vuelo: F585, F590 O1/O3, F592; producto ya 2 hoy). SIGUE PENDIENTE lo de t1-t8 (moral regla 8 / D-0036, riding10, O2 duro s4a4, HUIR/flee, F288, jefes b8, orden azul por tandas con meta S*>=6 s de F591). Domingo 20-dic: revision semanal.",
     "19-dic t8 (Opus): F592 (2.a semilla de F580 cuatro ordenes a 100, seed 82850) despachada. SIGUE PENDIENTE lo de t1-t7 (moral regla 8, riding10, O2 duro s4a4, HUIR/flee, F288, jefes b8, orden azul por tandas tras F591). Domingo 20-dic: revision semanal.",
     "19-dic t7 (Opus): F589 UMBRAL S*=6 s; F591 (2.a semilla 4-7 s, seed 82800) despachada para afinar S* antes de la ficha de Fable de la orden azul por tandas. SIGUE PENDIENTE lo de t1-t6. Domingo 20-dic: revision semanal.",
