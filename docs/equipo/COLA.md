@@ -25,7 +25,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 - [[Indicaciones 2026-12-18]] (`docs/equipo/indicaciones/Indicaciones 2026-12-18.md`)
 
-## Vivas (44)
+## Vivas (45)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -73,12 +73,12 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F582]] | O7 | lanzada | 2026-12-19 | Moral desde el motor, paso 2: la serie cruda y una familia de estimadores elegida fuera de línea |
 | [[F583]] | O7 | lanzada | 2026-12-19 | La organización vence al equipo (D-0036) con plan: ¿qué plan quita a los 20 su número? |
 | [[F584]] | O3 | pendiente | 2026-12-19 | La crónica en el libro: las últimas peleas de la escuadra en el Ledger |
+| [[F586]] | O7 | pendiente | 2026-12-19 | Battle Planner v2, paso 1: mesa ampliable (mover el mapa y mesa grande) |
 
-## Cerradas recientes (20 de 551; todas en las notas de objetivo)
+## Cerradas recientes (20 de 552; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F560]] | O7 | PIERDE LA CALMA DE LA 3 |
 | [[F561]] | O2 | NO PAGA |
 | [[F562]] | O7 | (en [[Turnos 2026-12-18]]) CUMPLE PERO CUESTA |
 | [[F563]] | O7 | CONFIRMA, EL PRECIO ES DISTANCIA |
@@ -98,6 +98,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F579]] |  | falló el lote |
 | [[F580]] | O7 | CUMPLE A 100 |
 | [[F581]] | O4 | SIRVE (con reserva) |
+| [[F585]] | O9 | (en [[Turnos 2026-12-19]]) [[F585]] (escala, O9, sin Java): |
 
 ## Objetivos
 

@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-19T02:50:00Z",
+  "ultimo_turno": "2026-12-19T02:45:00Z",
   "dia": "2026-12-19",
   "turnos_hoy": {
     "orquestador": 2,
@@ -519,7 +519,8 @@
     "F579 (18-dic t16): gunButt = true con regresion seed 82100 + vida t574-culata seed 82150",
     "2026-12-18 turno 17: ejecutor F579 (solo regresion, seed 82100; la anterior cayo en checkout por red)",
     "2026-12-18 turno 18 (Opus): ejecutor F580+F581 (ordenes a 100 con stagger; camello en la sim)",
-    "2026-12-19 turno 1 (Fable): ejecutor F582+F583+F584 (serie cruda de confianza; D-0036 con plan; cronica en el Ledger); analista F578+F580+F581 (re: los 3 analistas del 18 por la noche murieron al arrancar)"
+    "2026-12-19 turno 1 (Fable): ejecutor F582+F583+F584 (serie cruda de confianza; D-0036 con plan; cronica en el Ledger); analista F578+F580+F581 (re: los 3 analistas del 18 por la noche murieron al arrancar)",
+    "2026-12-19 turno 2 (Opus): ejecutor F585+F586 (475 sin etiqueta con seed 82600; mesa ampliable del Battle Planner)"
   ],
   "lotes_en_curso": {
     "F72": "incompleta 26/30; F72c (seed 10226) la completa",
@@ -990,9 +991,12 @@
     "F578": "lote terminado sin veredicto; analista re-despachado 19-dic t1",
     "F582": "despachada 19-dic t1 (ejecutor, con F583 y F584): t582-confianza(+mods) seeds 82400 y 82450",
     "F583": "despachada 19-dic t1 (ejecutor): t583-ref-plan seed 82500, sin Java",
-    "F584": "despachada 19-dic t1 (ejecutor): Java del juego sin lote (build)"
+    "F584": "despachada 19-dic t1 (ejecutor): Java del juego sin lote (build)",
+    "F585": "despachada 19-dic t2 (ejecutor): t518-ttl-475 seed 82600, sin Java",
+    "F586": "despachada 19-dic t2 (ejecutor): Java del cliente sin lote (build)"
   },
   "pendiente_fable": [
+    "19-dic t2 (Opus): F585 (O9 2.o intento) y F586 (mesa ampliable) despachadas. SIGUE PENDIENTE lo de t1 + F581 riding10 (umbral o medida, antes de otra ficha de monturas). Domingo 20-dic: revision semanal.",
     "19-dic t1 (Fable): moral rediseñada (F582 serie cruda + 15 candidatos; F583 D-0036 con plan). SIGUE PENDIENTE: coste de vivos de standoff en s4a4 (O2 duro), HUIR frente a flee (F568), caido F288, jefes b8 F539. Domingo 20-dic: revision semanal.",
     "18-dic t18 (Opus): F579 A DEFECTO. F580 (4 ordenes a 100) y F581 (camello) despachadas; F578 en vuelo. SIGUE PENDIENTE lo de t16. Domingo 20-dic: revision semanal.",
     "18-dic t17 (Opus): F579 regresion re-despachada (cayo por red); vida ok. SIGUE PENDIENTE lo de t16. Domingo 20-dic: revision semanal.",
