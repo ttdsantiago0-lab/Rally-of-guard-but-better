@@ -25,7 +25,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 - [[Indicaciones 2026-12-18]] (`docs/equipo/indicaciones/Indicaciones 2026-12-18.md`)
 
-## Vivas (44)
+## Vivas (47)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -73,6 +73,9 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F578]] | O9 | lanzada | 2026-12-18 | Escala: ¿475 por bando cumple con los valores del juego, sin etiqueta? |
 | [[F580]] | O7 | lanzada | 2026-12-18 | Las cuatro órdenes a 100 con los valores del juego: ¿p90 ≤ 3 s? |
 | [[F581]] | O4 | lanzada | 2026-12-18 | Monturas nuevas 1: ¿lleva un guardia un camello a la pelea? |
+| [[F582]] | O7 | pendiente | 2026-12-19 | Moral desde el motor, paso 2: la serie cruda y una familia de estimadores elegida fuera de línea |
+| [[F583]] | O7 | pendiente | 2026-12-19 | La organización vence al equipo (D-0036) con plan: ¿qué plan quita a los 20 su número? |
+| [[F584]] | O3 | pendiente | 2026-12-19 | La crónica en el libro: las últimas peleas de la escuadra en el Ledger |
 
 ## Cerradas recientes (20 de 548; todas en las notas de objetivo)
 
@@ -86,7 +89,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F562]] | O7 | (en [[Turnos 2026-12-18]]) CUMPLE PERO CUESTA |
 | [[F563]] | O7 | CONFIRMA, EL PRECIO ES DISTANCIA |
 | [[F564]] | O2 | (en [[Turnos 2026-12-18]]) [[F564]], [[F529]]. Viernes: turno normal (la revisión semanal es el domingo 20). Veredictos nuevos desde el turno 13: |
-| [[F565]] | O7 | (en [[Turnos 2026-12-18]]) órdenes y defectos (F564) = 3. Moral (F565 NO SABE) espera a Fable. |
+| [[F565]] | O7 | (en [[Turnos 2026-12-19]]) Lo que este turno decide (moral desde el motor, prioridad 4 del 18-dic). |
 | [[F566]] | O7 | (en [[Turnos 2026-12-18]]) NO ES LA MISMA (confirmado) |
 | [[F567]] |  | regresión en verde salvo 1 fila de ruido |
 | [[F568]] | O7 | (en [[Turnos 2026-12-18]]) 2. F568 NO ES LA MISMA confirmado al límite: sin intento; HUIR frente a flee queda para Fable. |
@@ -113,6 +116,6 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 
 ## Bitácora
 
-[[Turnos 2026-12-09]] · [[Turnos 2026-12-10]] · [[Turnos 2026-12-11]] · [[Turnos 2026-12-15]] · [[Turnos 2026-12-16]] · [[Turnos 2026-12-17]] · [[Turnos 2026-12-18]] (las anteriores en `docs/equipo/turnos/`)
+[[Turnos 2026-12-10]] · [[Turnos 2026-12-11]] · [[Turnos 2026-12-15]] · [[Turnos 2026-12-16]] · [[Turnos 2026-12-17]] · [[Turnos 2026-12-18]] · [[Turnos 2026-12-19]] (las anteriores en `docs/equipo/turnos/`)
 
 <!-- fin del índice: lo que se escriba debajo de esta línea se migra a notas con tools/cola_grafo.py -->
