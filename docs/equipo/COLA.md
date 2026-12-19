@@ -72,14 +72,13 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F576]] | O3 | hecha | 2026-12-18 | Línea de crónica en el chat al cerrar la pelea de una escuadra |
 | [[F584]] | O3 | pendiente | 2026-12-19 | La crónica en el libro: las últimas peleas de la escuadra en el Ledger |
 | [[F604]] | O7 | lanzada | 2026-12-19 | D-0036 con moral: ¿el empate tras el quiebre es del detector `stuck` o de que nadie persigue? |
-| [[F605]] | O5 | lanzada | 2026-12-19 | Jefes: los empates de b8 contra el Remnant, ¿se resuelven con tiempo? |
 | [[F606]] | O3 | lanzada | 2026-12-19 | O3 con la orden del juego: ¿HUIR salva lo mismo que la etiqueta? |
+| [[F607]] | O3 | pendiente | 2026-12-19 | HUIR en la mesa y en el selector de instrucción |
 
-## Cerradas recientes (20 de 572; todas en las notas de objetivo)
+## Cerradas recientes (20 de 573; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F583]] | O7 | GANAN CON PLAN |
 | [[F585]] | O9 | NO MIDE |
 | [[F586]] | O7 | (en [[Turnos 2026-12-19]]) Veredictos nuevos desde el turno 12: |
 | [[F587]] | O7 | CONFIRMA |
@@ -99,6 +98,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F601]] | O7 | (en [[Turnos 2026-12-19]]) Veredictos nuevos desde el turno 24: |
 | [[F602]] | O7 | NO SEPARA |
 | [[F603]] | O4 | IGUAL QUE KITE |
+| [[F605]] | O5 | (en [[Turnos 2026-12-19]]) Veredictos nuevos desde el turno 26: |
 
 ## Objetivos
 
