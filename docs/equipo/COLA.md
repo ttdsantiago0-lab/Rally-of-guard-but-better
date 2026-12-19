@@ -96,7 +96,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F594]] | O3 | (en [[Turnos 2026-12-19]]) Veredictos nuevos desde el turno 14: |
 | [[F595]] | O4 | SE MANTIENE |
 | [[F596]] | O2 | CONFIRMA |
-| [[F598]] | O7 | (en [[Turnos 2026-12-19]]) Veredictos nuevos: |
+| [[F598]] | O7 | SE MANTIENE, M\* hoy ≈ 48,4 (≈ 1,51×); unión F413 + F415 + F598 n = 90, 3 semillas: M\* ≈ 47,8 (≈ 1,49×) |
 | [[F599]] | O5 | (en [[Turnos 2026-12-19]]) Veredictos nuevos: |
 
 ## Objetivos
