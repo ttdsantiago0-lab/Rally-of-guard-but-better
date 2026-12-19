@@ -2418,3 +2418,13 @@ semilla. No está en el juego (decide David).
 Con `morale:conf:0.75` y sin el detector `stuck` (tope 180 s), el rojo de D-0036 quiebra en 12/30 y esas 12 peleas
 quedan congeladas desde los ~30 s hasta el tope: nadie muere, el azul en `hold:firm` no persigue (0 m) y el rojo roto no
 vuelve. Quebrar al enemigo no basta para ganar: hace falta una orden que remate al roto. Pendiente de diseño (Fable).
+
+## Ronda 610 (F610): RETIRARSE no se distingue de PELEAR contra vindicadores (2026-12-19; `tools/torneo-data/t610-donde/`; solo sim)
+
+- Confirmado (n = 30 pareadas por fila, seed 73300; línea de 8 con casa a 16 bloques): con 16, 32 y 80 vindicadores,
+  el repliegue peleando (RETIRARSE) salva lo mismo que pelear (5,47 / 4,17 / 1,03 frente a 5,43 / 3,57 / 1,07 de 8) y
+  con 80 mata 14 rojos menos.
+- HUIR salva ~7 de 8 en los tres tamaños (7,23 / 7,03 / 7,03) pero no mata a nadie (empate). Con 80, HUIR del juego
+  queda en 6,95 de 8 (n = 60, dos semillas).
+- Para el jugador: contra 16–32 cuerpo a cuerpo, pelear gana a costa de 2–3 guardias más que huir; contra 80, solo HUIR
+  salva. RETIRARSE, tal como está, no añade nada en ninguno de los tres.

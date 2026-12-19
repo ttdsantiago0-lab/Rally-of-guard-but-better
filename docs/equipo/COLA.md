@@ -25,7 +25,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 - [[Indicaciones 2026-12-18]] (`docs/equipo/indicaciones/Indicaciones 2026-12-18.md`)
 
-## Vivas (43)
+## Vivas (42)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -71,13 +71,11 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F575]] | O3 | hecha | 2026-12-18 | Cuerno al ordenar la retirada (D-0030) |
 | [[F576]] | O3 | hecha | 2026-12-18 | Línea de crónica en el chat al cerrar la pelea de una escuadra |
 | [[F584]] | O3 | pendiente | 2026-12-19 | La crónica en el libro: las últimas peleas de la escuadra en el Ledger |
-| [[F610]] | O3 | lanzada | 2026-12-19 | ¿Dónde paga RETIRARSE? Repliegue peleando contra HUIR según el tamaño del rojo |
 
-## Cerradas recientes (20 de 578; todas en las notas de objetivo)
+## Cerradas recientes (20 de 579; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F590]] | O3 | (en [[Turnos 2026-12-19]]) Veredictos nuevos desde el turno 10: |
 | [[F591]] | O7 | S\* CONFIRMADO = 6 s |
 | [[F592]] | O7 | CONFIRMA |
 | [[F593]] | O4 | CONFIRMA |
@@ -97,6 +95,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F607]] | O3 | HECHA |
 | [[F608]] | O7 | (en [[Turnos 2026-12-19]]) Veredictos nuevos desde el turno 28: |
 | [[F609]] | O7 | (en [[Turnos 2026-12-19]]) 1. F609 NO SE ACTIVA = 2.º fallo de "rematar al roto" → diagnóstico de Fable (anotado en `pendiente_fable`). |
+| [[F610]] | O3 | RETIRARSE = PELEAR (ni "tiene sitio" ni "nunca paga" tal como estaban dichos) |
 
 ## Objetivos
 
