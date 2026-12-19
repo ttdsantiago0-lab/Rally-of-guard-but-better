@@ -2386,3 +2386,13 @@ semilla. No está en el juego (decide David).
   limpian la aldea de 16 Pax el **100 %** con 6,93 vivos; contra 32 Pax ganan e4a4 93 % (4,27 vivos) y s4a4 82 %
   (3,77). Soltar el stand-off tras ~10 s sin ver al enemigo convierte asedios agotados en victorias (+32 a +43 pp) a
   cambio de ~1 arquero de 8 en s4a4 (−1,25, 3,9 EE): mueren cruzando la calle hacia los pistoleros.
+
+## Ronda 601 (F601): la moral que actúa, quiebre por confianza y bajas (2026-12-19; `tools/torneo-data/t601/`; solo sim)
+
+- Etiqueta `morale:conf:<w>`: un bando de guardias quiebra cuando `q = c − w·fN` < 0,30 dos segundos seguidos (con
+  ≥ 20 % de vida perdida); los rango ≥ 3 nunca rompen. Nada a defecto (la moral es decisión de David).
+- `p-linea40` (20 reclutas rojos contra 15 veteranos con plan): w = 0,75 quiebra al rojo en 16/30 con 13 de 20 vivos;
+  Ē −0,34 → −0,06 (4,6 EE), pero acaba en empate (0 victorias azules): nadie persigue al roto. w = 0,5 casi no actúa.
+- Rojo por partes (`g6`): la 1.ª tanda quiebra siempre y el azul gana 100 % (83 % sin moral).
+- Precio (`pax48`, 8 reclutas contra 48 pistoleros): w = 0,75 rompe a los reclutas en 7/30 y **mueren todos** en las
+  7 (93 → 77 % de victorias). Contra armas de fuego, huir sin destino es peor que aguantar.
