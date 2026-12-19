@@ -10128,6 +10128,25 @@ def gen_confianza582(seeds=30):
     assert len(presets['t582-confianza']['scenarios']) == 4 and len(presets['t582-confianza-mods']['scenarios']) == 4
     save(d); print(','.join(presets))
 
+def gen_plan587(seeds=30):
+    """F587 (O7): 2.º lote de D-0036 con plan. Copias exactas (assert) de t583-p-ref, t583-p-linea40 y t583-p-partes
+    (gen_plan583, incluida conf:probe), sin añadir ni quitar nada. Preset t587-plan2, 3 filas, n = 30, 3 min, sin
+    mods, seed 82550 pareada. Sin Java."""
+    d = load()
+    rows = tuple((f't587-{k}', f't583-{k}', {}) for k in ('p-ref', 'p-linea40', 'p-partes'))
+    presets = _copies(d, rows, 't587-', 'F587', lambda sid: 't587-plan2', seeds)
+    by = {sc['id']: sc for sc in d['scenarios']}
+    for sid, base, _ in rows:
+        a = {k: v for k, v in by[sid].items() if k not in ('id', 'note')}
+        b = {k: v for k, v in by[base].items() if k not in ('id', 'note')}
+        if a != b:
+            raise SystemExit(f'F587: {sid} difiere de {base}; no se guarda nada')
+        assert 'conf:probe' in by[sid]['tags'], sid
+    assert 'redWave:10:8' in by['t587-p-partes']['tags'] and by['t587-p-linea40']['distance'] == 40
+    presets['t587-plan2']['minutes'] = 3
+    assert len(presets['t587-plan2']['scenarios']) == 3
+    save(d); print(','.join(presets))
+
 def gen_plan583(seeds=30):
     """F583 (O7): D-0036 con plan. Cada fila = t501-ref + conf:probe + UNA diferencia (solo etiquetas y terrenos que ya
     existen): p-ref (control), p-linea (MANTENER_LINEA + hold:firm), p-linea40 (lo mismo, distance 40), p-pasillo
@@ -10305,7 +10324,7 @@ if __name__ == '__main__':
                    ('gen-espejo507', gen_espejo507), ('gen-espejo508', gen_espejo508),
                    ('gen-aldea509', gen_aldea509), ('gen-fresh510', gen_fresh510),
                    ('gen-prio511', gen_prio511), ('gen-prio512', gen_prio512),
-                   ('gen-mobprio513', gen_mobprio513), ('gen-squad515', gen_squad515), ('gen-cadena521', gen_cadena521), ('gen-huecos546', gen_huecos546), ('gen-huecos548', gen_huecos548), ('gen-regplan549', gen_regplan549), ('gen-cabtecho550', gen_cabtecho550), ('gen-pared551', gen_pared551), ('gen-aldea553', gen_aldea553), ('gen-blazeprio554', gen_blazeprio554), ('gen-fitcalm556', gen_fitcalm556), ('gen-noadv558', gen_noadv558), ('gen-tope559', gen_tope559), ('gen-tope561', gen_tope561), ('gen-huida562', gen_huida562), ('gen-vida564', gen_vida564), ('gen-confianza565', gen_confianza565), ('gen-confianza582', gen_confianza582), ('gen-plan583', gen_plan583), ('gen-huir566', gen_huir566), ('gen-arma567', gen_arma567), ('gen-culata569', gen_culata569), ('gen-aa573', gen_aa573), ('gen-culata574', gen_culata574), ('gen-espera571', gen_espera571), ('gen-orden580', gen_orden580), ('gen-camello581', gen_camello581), ('gen-o2juego572', gen_o2juego572),
+                   ('gen-mobprio513', gen_mobprio513), ('gen-squad515', gen_squad515), ('gen-cadena521', gen_cadena521), ('gen-huecos546', gen_huecos546), ('gen-huecos548', gen_huecos548), ('gen-regplan549', gen_regplan549), ('gen-cabtecho550', gen_cabtecho550), ('gen-pared551', gen_pared551), ('gen-aldea553', gen_aldea553), ('gen-blazeprio554', gen_blazeprio554), ('gen-fitcalm556', gen_fitcalm556), ('gen-noadv558', gen_noadv558), ('gen-tope559', gen_tope559), ('gen-tope561', gen_tope561), ('gen-huida562', gen_huida562), ('gen-vida564', gen_vida564), ('gen-confianza565', gen_confianza565), ('gen-confianza582', gen_confianza582), ('gen-plan583', gen_plan583), ('gen-plan587', gen_plan587), ('gen-huir566', gen_huir566), ('gen-arma567', gen_arma567), ('gen-culata569', gen_culata569), ('gen-aa573', gen_aa573), ('gen-culata574', gen_culata574), ('gen-espera571', gen_espera571), ('gen-orden580', gen_orden580), ('gen-camello581', gen_camello581), ('gen-o2juego572', gen_o2juego572),
                    ('gen-mobprio516', gen_mobprio516), ('gen-puente517', gen_puente517),
                    ('gen-mobprio519', gen_mobprio519), ('gen-vetprio522', gen_vetprio522),
                    ('gen-rankmele523', gen_rankmele523), ('gen-outnum524', gen_outnum524),
