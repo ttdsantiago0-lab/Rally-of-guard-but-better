@@ -2374,6 +2374,12 @@ semilla. No está en el juego (decide David).
   ganancia es menos daño recibido (rojo −49) y más vida. Peleando no cambia. La causa está entre ee3b9ae4 y aa7be257
   y no está identificada.
 
+## Ronda 597 (F597): de dónde viene la mejora en casa (2026-12-19; `tools/torneo-data/t597/`; solo sim)
+
+- Confirmado (n = 30 pareadas, seed 72300): la mejora de la retirada a la casa es de `[orders] leaderWait` ([[F571]]:
+  el puesto ya no espera el retraso del líder). Quitándolo, la casa vuelve a 5,47 de 8 (hoy 6,77; +1,30, 4,6 EE) y el
+  rojo hace +36 de daño; el líder muere en 77 % de las peleas frente a 20 %. `weaponOnHit` no influye (−0,23, −0,7 EE).
+
 ## Ronda 596 (F596): la aldea con los valores del juego, 2.ª semilla (2026-12-19; `tools/torneo-data/t596-o2juego/`; solo sim)
 
 - Confirmado en dos semillas (81100 y 83000, n = 60): con los valores del juego (`standoffStale` por clave), 8 guardias
