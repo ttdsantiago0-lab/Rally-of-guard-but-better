@@ -2373,3 +2373,10 @@ semilla. No está en el juego (decide David).
   **7,18 de 8** (antes 5,37; +1,82, 8,6 EE), frente a 0,87 peleando. Entran los mismos (`refugeBlueIn` 0,67): la
   ganancia es menos daño recibido (rojo −49) y más vida. Peleando no cambia. La causa está entre ee3b9ae4 y aa7be257
   y no está identificada.
+
+## Ronda 596 (F596): la aldea con los valores del juego, 2.ª semilla (2026-12-19; `tools/torneo-data/t596-o2juego/`; solo sim)
+
+- Confirmado en dos semillas (81100 y 83000, n = 60): con los valores del juego (`standoffStale` por clave), 8 guardias
+  limpian la aldea de 16 Pax el **100 %** con 6,93 vivos; contra 32 Pax ganan e4a4 93 % (4,27 vivos) y s4a4 82 %
+  (3,77). Soltar el stand-off tras ~10 s sin ver al enemigo convierte asedios agotados en victorias (+32 a +43 pp) a
+  cambio de ~1 arquero de 8 en s4a4 (−1,25, 3,9 EE): mueren cruzando la calle hacia los pistoleros.
