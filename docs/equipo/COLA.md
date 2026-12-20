@@ -71,7 +71,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F575]] | O3 | hecha | 2026-12-18 | Cuerno al ordenar la retirada (D-0030) |
 | [[F576]] | O3 | hecha | 2026-12-18 | Línea de crónica en el chat al cerrar la pelea de una escuadra |
 | [[F584]] | O3 | pendiente | 2026-12-19 | La crónica en el libro: las últimas peleas de la escuadra en el Ledger |
-| [[F613]] | O11 | pendiente | 2026-12-20 | Rematar al roto, versión de juego: memoria de hostilidad de 60 s (`[combat] routTarget`), 2.º lote |
+| [[F613]] | O11 | lanzada | 2026-12-20 | Rematar al roto, versión de juego: memoria de hostilidad de 60 s (`[combat] routTarget`), 2.º lote |
 | [[F614]] | O7 | pendiente | 2026-12-20 | Battle Planner v2, paso 2: pintar dónde forma cada escuadrón |
 
 ## Cerradas recientes (20 de 581; todas en las notas de objetivo)
