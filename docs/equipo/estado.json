@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-20T16:40:00Z",
+  "ultimo_turno": "2026-12-20T17:00:00Z",
   "dia": "2026-12-20",
   "turnos_hoy": {
     "orquestador": 4,
@@ -62,7 +62,7 @@
       "estancado": true
     },
     "O11": {
-      "cifra": "ABIERTO 20-dic (revision semanal): D-0036, 15 diamante con Rally contra 20 netherita solo individual: base E -0,688, 0/60 (F570 + F577). Si el rojo llega en 2 tandas separadas >= 6 s: 80 % / E +0,166 (F589 + F591); a 8 s 58/60 (F583 + F587), pero la separacion es una etiqueta del rojo, no una orden azul. Meta: >= 60 % y E > 0 con un plan que ejecuta el azul. | 20-dic t2 (Fable): causa leida, el guardia roto suelta el blanco y isHostileGuard lo vuelve invisible; F612 despachada (rout:target + AVANZAR@15, seed 83600); sin intento",
+      "cifra": "ABIERTO 20-dic (revision semanal): D-0036, 15 diamante con Rally contra 20 netherita solo individual: base E -0,688, 0/60 (F570 + F577). Si el rojo llega en 2 tandas separadas >= 6 s: 80 % / E +0,166 (F589 + F591); a 8 s 58/60 (F583 + F587), pero la separacion es una etiqueta del rojo, no una orden azul. Meta: >= 60 % y E > 0 con un plan que ejecuta el azul. | 20-dic t2 (Fable): causa leida, el guardia roto suelta el blanco y isHostileGuard lo vuelve invisible; F612 despachada (rout:target + AVANZAR@15, seed 83600); sin intento | F613 REMATA EN JUEGO (20-dic, seed 84700): game 11/14 con quiebre, ctl 0/12; falta quebrar, no rematar; issue #7 (routTarget = David); sin intento",
       "intentos": 0,
       "estancado": false
     }
@@ -87,17 +87,17 @@
     "F609 (19-dic t29, Opus): blueforce solo sim + ENEMIGO_EN_FUGA tras el quiebre de D-0036, seed 83600 (sustituye a F608 PARTIDA)",
     "F610 (19-dic t30, Opus): donde paga RETIRARSE, rojo 16/32/80 x huir/rf/pelea, seed 73300 (2.o lote de F606)",
     "F611,F612 (20-dic t2, Fable; un solo ejecutor): retreat:stand en O3 (seed 73300) y rout:target en O11 (seed 83600)",
-    "F613,F614 (20-dic t3, Opus; un solo ejecutor): rout version de juego seed 84700 + Battle Planner v2 paso 2"
+    "F613,F614 (20-dic t3, Opus; un solo ejecutor): rout version de juego seed 84700 + Battle Planner v2 paso 2",
+    "F615 (20-dic t4, Opus): producto, modo general paso 1 (D-0021), sin lote"
   ],
   "lotes_en_curso": {
     "F611": "despachada 20-dic t2 (ejecutor Opus): Java solo sim retreat:stand + lote t611-stand, seed 73300",
-    "F613": "despachada 20-dic t3 (ejecutor Opus): clave [combat] routTarget (false) con memoria 60 s + lote t613-rout, seed 84700",
-    "F614": "despachada 20-dic t3 (ejecutor Opus): producto, Battle Planner v2 paso 2 (pintar donde forma cada escuadron), sin lote"
+    "F615": "despachada 20-dic t4 (ejecutor Opus): producto, modo general paso 1 (tecla Y + hoja de letras + teclas del numerico), sin lote"
   },
   "pendiente_fable": [
     "ORDEN DE LA REVISION 2026-12-20 (cada turno de Fable toma los 2 primeros sin resolver, con sub-agentes para leer codigo en paralelo; al resolver uno, se borra de aqui). Lo anterior: estado_archivo_2026-12-20.json",
     "1. Tras F611 (RETIRARSE plantada en el refugio): leer el veredicto; si TIENE SITIO, 2.o lote + destino HQ para RETIRARSE en el juego (InstructionRunner l. 441-445 solo lo da a HUIR, contra D-0030; ficha de producto que Opus puede despachar ya si F611 no esta en vuelo sobre ese archivo). Si LLEGA Y NO PAGA: contexto tiradores o fundir con HUIR (David).",
-    "2. F612 REMATA (18/20 con quiebre); version de juego en F613 (en vuelo). Queda: por que unit:15 sola cuesta 3,4 azules a los 15 s y con rout:target es el mejor brazo (F612 rout-avz 26/30); ENEMIGO_EN_FUGA lee geometria (Tactics l. 203/686), no Morale.broken; no hay PURSUE real; pursuitMeters no mide persecucion (quitarla o renombrarla).",
+    "2. F612 REMATA (18/20 con quiebre); version de juego F613 REMATA EN JUEGO (11/14, ctl 0/12; issue #7). Queda: por que unit:15 sola cuesta 3,4 azules a los 15 s y con rout:target es el mejor brazo (F612 rout-avz 26/30); ENEMIGO_EN_FUGA lee geometria (Tactics l. 203/686), no Morale.broken; no hay PURSUE real; pursuitMeters no mide persecucion (quitarla o renombrarla).",
     "3. Orden azul que separa al rojo >= 6 s (F589 + F591: S* = 6 s; F602 el cebo no separa; p-pasillo de F583 atascado 8/30 sin diagnosticar) -> O11 y plan 2 de la indicacion 21.",
     "4. Moral desde el motor (F565 + F582, 2.o fallo; F601 salva con precio pax48 -17 pp): falta el termino de bajas de D-0031 y el estimador es ciego a refuerzos. Por defecto = David.",
     "5. El caido y su rescate (F234 + F272 + F288, 3 fallos): pieza de la escena 1 de Momentos jugables, sin tocar desde el 1-dic.",
