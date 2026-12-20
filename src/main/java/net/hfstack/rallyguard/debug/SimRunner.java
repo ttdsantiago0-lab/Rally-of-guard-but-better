@@ -691,6 +691,9 @@ public final class SimRunner {
         net.hfstack.rallyguard.command.InstructionInterpreter.simArriveHoldLos = scenario.tags().contains("retreat:arriveHold:los"); // F449
         net.hfstack.rallyguard.command.InstructionInterpreter.simArriveHold = scenario.tags().contains("retreat:arriveHold")
                 || net.hfstack.rallyguard.command.InstructionInterpreter.simArriveHoldLos; // F436
+        net.hfstack.rallyguard.command.InstructionInterpreter.simRetreatStand = scenario.tags().contains("retreat:stand"); // F611
+        net.hfstack.rallyguard.event.GuardStanceHandler.simRoutTarget = scenario.tags().contains("rout:target"); // F612
+        if (net.hfstack.rallyguard.event.GuardStanceHandler.simRoutTarget) net.hfstack.rallyguard.debug.sim.SimExtras.put("act:routTarget", 0);
         if (arena.terrainBlocks() > 0) net.hfstack.rallyguard.debug.sim.SimExtras.put("terrainBlocks", arena.terrainBlocks());
 
         Vec3 lodBack = Vec3.directionFromRotation(0, blueYaw + 180.0F).multiply(1, 0, 1).normalize(); // F127: observer
@@ -2230,6 +2233,8 @@ public final class SimRunner {
         net.hfstack.rallyguard.command.InstructionInterpreter.simFleeCompact = false; // F54
         net.hfstack.rallyguard.command.InstructionInterpreter.simArriveHold = false; // F436
         net.hfstack.rallyguard.command.InstructionInterpreter.simArriveHoldLos = false; // F449
+        net.hfstack.rallyguard.command.InstructionInterpreter.simRetreatStand = false; // F611
+        net.hfstack.rallyguard.event.GuardStanceHandler.simRoutTarget = false; // F612
         net.hfstack.rallyguard.combat.FieldManual.simNoCreepers = false;
         net.hfstack.rallyguard.combat.FieldManual.simNoShieldUp = false;
         net.hfstack.rallyguard.combat.FieldManual.simNoLeftHand = false;

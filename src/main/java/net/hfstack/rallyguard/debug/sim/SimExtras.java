@@ -55,6 +55,13 @@ public final class SimExtras {
         EXTRA.merge(key, 1.0D, Double::sum);
     }
 
+    /** F611 (sim only, tag retreat:stand): a RETIRARSE unit reached the refuge and planted itself - {@code act:standArrive}
+     *  + 1 and {@code standArriveAt} = the fight second of the first one. */
+    public static void standArrive() {
+        EXTRA.merge("act:standArrive", 1.0D, Double::sum);
+        EXTRA.putIfAbsent("standArriveAt", (double) samples);
+    }
+
     /** F436 (sim only, tag retreat:arriveHold): a flee unit planted itself at the point - {@code act:arriveHold} + 1 and
      *  {@code arriveHoldAt} = the fight second of the first one. */
     public static void arriveHold() {
@@ -2383,6 +2390,7 @@ public final class SimExtras {
         EXTRA.putIfAbsent("refugeLeftFar", 0.0D);
         if (net.hfstack.rallyguard.command.InstructionInterpreter.simArriveHold) EXTRA.putIfAbsent("act:arriveHold", 0.0D);
         if (net.hfstack.rallyguard.command.InstructionInterpreter.simArriveHoldLos) EXTRA.putIfAbsent("act:arriveHoldBlocked", 0.0D); // F449
+        if (net.hfstack.rallyguard.command.InstructionInterpreter.simRetreatStand) EXTRA.putIfAbsent("act:standArrive", 0.0D); // F611
         if (!RELAYS.isEmpty()) { // F15: always written with relays, so 0 is visible
             EXTRA.putIfAbsent("relayMounted", 0.0D);
             EXTRA.putIfAbsent("refugeLeft", 0.0D);

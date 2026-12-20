@@ -471,6 +471,27 @@ public final class InstructionRunner {
                         : new Action(UnitOrders.Kind.FALLBACK, to, yaw(centre, to), null);
             }
             case RETREAT_FIGHTING -> {
+              if (InstructionInterpreter.simRetreatStand && retreatPoint != null) {
+                // F611 (sim only, tag retreat:stand): fall back to the refuge with FALLBACK (squad RETREAT directive: the
+                // retreatDeaf rule still lets a guard answer whoever is on top of it), and on arrival plant the unit there for
+                // good (HOLD at the point, free fire, members in HOLD_FIRM so Tactics.holdFirm drops any target more than
+                // 4 blocks from the post and walks them back). Without the tag this branch never runs.
+                Vec3 to = retreatPoint;
+                if (!u.arriveHold && arrived(members, centre, to)) {
+                    Vec3 from = enemy == null ? gr.anchor.add(fwd.scale(20)) : enemy.centre;
+                    u.arriveHold = true;
+                    u.arriveAt = to;
+                    u.arriveFace = yaw(to, from);
+                    for (Guard g : members) HOLD_BACK.remove(g.getUUID());
+                    net.hfstack.rallyguard.debug.sim.SimExtras.standArrive();
+                }
+                if (u.arriveHold) {
+                    for (Guard g : members) HOLD_FIRM.put(g.getUUID(), u.key);
+                    a = new Action(UnitOrders.Kind.HOLD, u.arriveAt, u.arriveFace, net.hfstack.rallyguard.combat.FireMode.NORMAL);
+                } else {
+                    a = new Action(UnitOrders.Kind.FALLBACK, to, yaw(centre, to), null);
+                }
+              } else {
                 // 2026-11-11: fighting withdrawal - hold and fire, fall back a bound still firing, repeat; never stop
                 // fighting while the enemy can reach us, run on once it can't. MOVE, not FALLBACK: a FALLBACK becomes a squad
                 // RETREAT directive, and a retreating guard stops fighting (what round 39 measured).
@@ -511,6 +532,7 @@ public final class InstructionRunner {
                     a = Action.hold(centre, face, b.fire());
                     rf(u, "hold");
                 }
+              }
             }
             case COVER_FLANKS -> {
                 if ((now - gr.start) / 20.0D >= Math.max(1, b.cycle())) {
@@ -594,8 +616,13 @@ public final class InstructionRunner {
         u.lastSig = sig;
         rf(u, "issued:" + a.kind); // F16d
         Vec3 at = a.at == null ? null : a.kind == UnitOrders.Kind.ATTACK_AREA ? a.at : groundOf(level, a.at, ref);
+        // F611 (sim only, tags retreat:stand + retreat:compact): the planted unit stands as a TESTUDO block (4 x 2) so it
+        // fits in the refuge house (5 blocks wide inside); otherwise the instruction's own shape.
+        net.hfstack.rallyguard.formation.FormationShape shapeNow = b.mode() == InstructionInterpreter.Mode.RETREAT_FIGHTING
+                && u.arriveHold && InstructionInterpreter.simFleeCompact
+                ? net.hfstack.rallyguard.formation.FormationShape.TESTUDO : b.shape();
         UnitOrders.UnitOrder issuedOrder = UnitOrders.issue(level, u.key, a.kind, UnitOrders.Source.PLAYER, at, a.facing,
-                b.shape(), a.fire, 16.0D, "instr " + gr.instruction.name().toLowerCase(Locale.ROOT), layout, b.tempo());
+                shapeNow, a.fire, 16.0D, "instr " + gr.instruction.name().toLowerCase(Locale.ROOT), layout, b.tempo());
         u.lastVersion = issuedOrder.version();
         issued++;
         if (simOrdNow) { // F265: every member takes the directive this tick (SlotQueue still hands out 12 slots per tick)

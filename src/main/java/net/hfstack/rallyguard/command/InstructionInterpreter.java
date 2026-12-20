@@ -139,6 +139,9 @@ public final class InstructionInterpreter {
      *  plants itself when the enemy centre is visible from the point (block ray at eye height); otherwise it keeps the
      *  FALLBACK that tick and looks again on the next ones. */
     public static boolean simArriveHoldLos;
+    /** F611, simulation only (tag {@code retreat:stand}): a RETREAT_FIGHTING unit falls back to the retreat point with
+     *  FALLBACK and, once there, HOLDs at the point for good with its members under HOLD_FIRM (see InstructionRunner). */
+    public static boolean simRetreatStand;
 
     /** Before 2026-11-11: shields and riders stopped fighting while they withdrew (round 39: worse than fighting). */
     static Map<GroupProfile.Family, Behavior> oldRetreat() {
