@@ -99,6 +99,9 @@ public class BattlePlannerScreen extends Screen {
     private final Map<String, Integer> importance = new LinkedHashMap<>();
     private final Map<String, String> fillSub = new LinkedHashMap<>();
     private final Map<String, JsonObject> scenarioEdits = new LinkedHashMap<>();
+    // F614: painted posts, unit path -> {x, z, yaw} (where that unit forms in a HOLD phase / a plan without phases).
+    private final Map<String, double[]> posts = new LinkedHashMap<>();
+    private static final int MAX_POSTS = 16;
     private int objective, trigger, linkType, linkTrigger, linkFrom, linkTo, retreatAt, loadIndex, tempo, instruction;
     private double value = 30, linkValue = 0.4;
     private double ax = Double.NaN, az, bx = Double.NaN, bz;
@@ -120,6 +123,10 @@ public class BattlePlannerScreen extends Screen {
 
     // Tokens: cached local offsets (blocks, already rotated) per unit path; rebuilt on each state.
     private final Map<String, List<double[]>> tokenDots = new HashMap<>();
+    // F614: the same dots before rotation (blocks, x = right, z = forward), to draw them at a painted post's facing.
+    private final Map<String, List<double[]>> tokenLocal = new HashMap<>();
+    // F614: a Shift + left-drag stroke in progress (world start), NaN = none.
+    private double paintX = Double.NaN, paintZ;
     // Drag and drop
     @Nullable
     private String dragFrom;
@@ -167,6 +174,7 @@ public class BattlePlannerScreen extends Screen {
     /** Each unit's dots: the rows of its formation and density, rotated by its facing (blocks). */
     private void cacheTokens() {
         tokenDots.clear();
+        tokenLocal.clear();
         for (JsonObject u : units()) {
             int count = Math.min(64, intOf(u, "count", 0));
             if (count <= 0) continue;
@@ -188,6 +196,7 @@ public class BattlePlannerScreen extends Screen {
             List<double[]> world = new ArrayList<>(local.size());
             for (double[] o : local) world.add(new double[]{rx * o[0] + fx * o[1], rz * o[0] + fz * o[1]});
             tokenDots.put(strOf(u, "path", ""), world);
+            tokenLocal.put(strOf(u, "path", ""), local);
         }
     }
 
@@ -705,6 +714,16 @@ public class BattlePlannerScreen extends Screen {
         JsonArray scn = new JsonArray();
         scenarioEdits.values().forEach(scn::add);
         p.add("scenarios", scn);
+        JsonArray ps = new JsonArray(); // F614
+        for (Map.Entry<String, double[]> e : posts.entrySet()) {
+            JsonObject q = new JsonObject();
+            q.addProperty("path", e.getKey());
+            q.addProperty("x", Math.round(e.getValue()[0] * 10) / 10.0);
+            q.addProperty("z", Math.round(e.getValue()[1] * 10) / 10.0);
+            q.addProperty("yaw", Math.round(e.getValue()[2] * 10) / 10.0);
+            ps.add(q);
+        }
+        if (!ps.isEmpty()) p.add("posts", ps);
         return p;
     }
 
@@ -716,6 +735,15 @@ public class BattlePlannerScreen extends Screen {
         importance.clear();
         fillSub.clear();
         scenarioEdits.clear();
+        posts.clear();
+        if (p.has("posts")) { // F614 (an old plan has none)
+            for (JsonElement e : p.getAsJsonArray("posts")) {
+                JsonObject q = e.getAsJsonObject();
+                if (posts.size() >= MAX_POSTS || !q.has("path")) continue;
+                posts.put(q.get("path").getAsString(), new double[]{q.has("x") ? q.get("x").getAsDouble() : 0,
+                        q.has("z") ? q.get("z").getAsDouble() : 0, q.has("yaw") ? q.get("yaw").getAsDouble() : 0});
+            }
+        }
         if (p.has("phases")) for (JsonElement e : p.getAsJsonArray("phases")) phases.add(e.getAsJsonObject());
         if (p.has("links")) for (JsonElement e : p.getAsJsonArray("links")) links.add(e.getAsJsonObject());
         if (p.has("importance")) {
@@ -831,6 +859,22 @@ public class BattlePlannerScreen extends Screen {
             panning = true; // F586: middle-drag moves the table
             return true;
         }
+        if (overMap(mx, my) && hasShiftDown()) { // F614: Shift = painting where the selected unit forms
+            if (button == 0 && unit(selectedUnit) != null) {
+                paintX = toWorldX(mx);
+                paintZ = toWorldZ(my);
+                return true;
+            }
+            if (button == 1) {
+                String painted = postAt(mx, my);
+                if (painted != null) {
+                    posts.remove(painted);
+                    message = Component.translatable("gui.rallyguard.planner.post_cleared", shortPath(painted)).getString();
+                    rebuild();
+                    return true;
+                }
+            }
+        }
         if (overMap(mx, my)) {
             String token = button == 0 ? tokenAt(mx, my) : null;
             if (token != null) {
@@ -858,6 +902,7 @@ public class BattlePlannerScreen extends Screen {
             moveTable(-dragX / ppb, -dragY / ppb); // the ground follows the mouse
             return true;
         }
+        if (!Double.isNaN(paintX) && button == 0) return true; // F614: the stroke is drawn from the mouse position
         return super.mouseDragged(mx, my, button, dragX, dragY);
     }
 
@@ -890,6 +935,22 @@ public class BattlePlannerScreen extends Screen {
     public boolean mouseReleased(double mx, double my, int button) {
         if (button == GLFW.GLFW_MOUSE_BUTTON_MIDDLE && panning) {
             panning = false;
+            return true;
+        }
+        if (!Double.isNaN(paintX) && button == 0) { // F614: the stroke ends - store the selected unit's post
+            double x0 = paintX, z0 = paintZ;
+            paintX = Double.NaN;
+            JsonObject u = unit(selectedUnit);
+            if (u == null) return true;
+            String path = strOf(u, "path", selectedUnit);
+            double[] post = stroke(path, x0, z0, toWorldX(mx), toWorldZ(my));
+            if (!posts.containsKey(path) && posts.size() >= MAX_POSTS) {
+                message = Component.translatable("gui.rallyguard.planner.post_full", MAX_POSTS).getString();
+            } else {
+                posts.put(path, post);
+                message = Component.translatable("gui.rallyguard.planner.post_set", shortPath(path)).getString();
+            }
+            rebuild();
             return true;
         }
         if (dragFrom != null && button == 0) {
@@ -989,6 +1050,7 @@ public class BattlePlannerScreen extends Screen {
                 g.drawString(this.font, h.get("name").getAsString(), sx + 5, sz - 4, 0xFFD700, true);
             }
         }
+        drawPosts(g);
         if (!Double.isNaN(ax)) drawPoint(g, ax, az, "A", 0xFFFFFFFF);
         if (!Double.isNaN(bx)) drawPoint(g, bx, bz, "B", 0xFFFFFF55);
         if (dragFrom != null) {
@@ -1239,6 +1301,9 @@ public class BattlePlannerScreen extends Screen {
             }
             g.drawString(this.font, fit(caps.toString(), 152), x, row + 10, INK_SOFT, false);
         }
+        // F614: how to paint where this unit forms.
+        g.drawString(this.font, fit(Component.translatable("gui.rallyguard.planner.post_help").getString(), 152), x, row + 20,
+                INK_SOFT, false);
     }
 
     private int bar(GuiGraphics g, int x, int y, String key, int value, int color) {
@@ -1272,6 +1337,78 @@ public class BattlePlannerScreen extends Screen {
 
     private boolean inMap(int sx, int sz) {
         return sx >= mapX() && sx < mapX() + mapSize() && sz >= mapY() && sz < mapY() + mapSize();
+    }
+
+    /**
+     * F614: a stroke from (x0, z0) to (x1, z1) -> {centre x, centre z, yaw}. Centre = the stroke's middle; the unit faces
+     * perpendicular to it, to the LEFT of the drawing direction (left to right on screen = facing up the map, north).
+     * A stroke under 2 blocks is just a point: it keeps the facing the post (or else the unit) had.
+     */
+    private double[] stroke(String path, double x0, double z0, double x1, double z1) {
+        double dx = x1 - x0, dz = z1 - z0;
+        if (dx * dx + dz * dz < 4.0) {
+            double[] old = posts.get(path);
+            JsonObject u = unit(path);
+            double keep = old != null ? old[2] : u != null && u.has("yaw") ? u.get("yaw").getAsDouble() : 0;
+            return new double[]{x1, z1, keep};
+        }
+        // Screen x = world +X, screen y = world +Z; the left of direction (dx, dz) there is (dz, -dx).
+        return new double[]{(x0 + x1) / 2.0, (z0 + z1) / 2.0, yaw(0, 0, dz, -dx)};
+    }
+
+    /** F614: the painted post under the mouse (within 7 px of its centre), or null. */
+    @Nullable
+    private String postAt(double mx, double my) {
+        String best = null;
+        double bestD = 49;
+        for (Map.Entry<String, double[]> e : posts.entrySet()) {
+            double dx = toScreenX(e.getValue()[0]) - mx, dz = toScreenZ(e.getValue()[1]) - my;
+            double d = dx * dx + dz * dz;
+            if (d < bestD) {
+                bestD = d;
+                best = e.getKey();
+            }
+        }
+        return best;
+    }
+
+    /** F614: every painted post (hollow dots in the unit's formation, a facing tick) and the stroke being drawn. */
+    private void drawPosts(GuiGraphics g) {
+        for (Map.Entry<String, double[]> e : posts.entrySet()) {
+            boolean sel = e.getKey().equalsIgnoreCase(selectedUnit);
+            drawGhost(g, e.getKey(), e.getValue()[0], e.getValue()[1], e.getValue()[2], sel ? 0xFFFFFFFF : 0xFFE8C04A,
+                    shortPath(e.getKey()));
+        }
+        if (!Double.isNaN(paintX)) {
+            JsonObject u = unit(selectedUnit);
+            if (u == null) return;
+            String path = strOf(u, "path", selectedUnit);
+            double x1 = toWorldX(mouseNowX), z1 = toWorldZ(mouseNowY);
+            line(g, toScreenX(paintX), toScreenZ(paintZ), mouseNowX, mouseNowY, 0xFFFFFFFF);
+            double[] p = stroke(path, paintX, paintZ, x1, z1);
+            drawGhost(g, path, p[0], p[1], p[2], 0xFFAAFFAA, "");
+        }
+    }
+
+    /** F614: a unit's dots at (wx, wz) facing {@code yawDeg}, drawn as small hollow squares (no transparency needed). */
+    private void drawGhost(GuiGraphics g, String path, double wx, double wz, double yawDeg, int color, String label) {
+        int sx = toScreenX(wx), sz = toScreenZ(wz);
+        double yaw = Math.toRadians(yawDeg);
+        double fx = -Math.sin(yaw), fz = Math.cos(yaw), rx = -fz, rz = fx;
+        double ppb = pxPerBlock();
+        List<double[]> local = tokenLocal.getOrDefault(path, List.of(new double[]{0, 0}));
+        for (double[] o : local) {
+            double ox = rx * o[0] + fx * o[1], oz = rz * o[0] + fz * o[1];
+            int px = sx + (int) Math.round(ox * ppb), pz = sz + (int) Math.round(oz * ppb);
+            if (!inMap(px, pz)) continue;
+            g.fill(px - 1, pz - 1, px + 2, pz, color);       // top edge
+            g.fill(px - 1, pz + 1, px + 2, pz + 2, color);   // bottom edge
+            g.fill(px - 1, pz, px, pz + 1, color);           // left
+            g.fill(px + 1, pz, px + 2, pz + 1, color);       // right
+        }
+        if (!inMap(sx, sz)) return;
+        line(g, sx, sz, sx + (int) Math.round(fx * 8), sz + (int) Math.round(fz * 8), color); // facing tick
+        if (!label.isEmpty()) g.drawString(this.font, fit(label, 60), sx + 4, sz - 10, color, true);
     }
 
     private void drawPoint(GuiGraphics g, double wx, double wz, String label, int color) {

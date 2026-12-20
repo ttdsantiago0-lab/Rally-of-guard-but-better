@@ -113,8 +113,19 @@ public final class Plans {
      */
     public record Plan(String name, String force, Doctrine doctrine, double retreatAt, Map<String, String> roles,
                        List<Phase> phases, List<Link> links, Map<String, Integer> importance, Map<String, List<String>> fill,
-                       Map<String, String> tempo, List<Scenarios.Entry> scenarios) {
+                       Map<String, String> tempo, List<Scenarios.Entry> scenarios, List<Post> posts) {
     }
+
+    /**
+     * F614 (Battle Planner v2, step 2): where one unit forms in a HOLD phase (or in a plan without phases), painted on
+     * the table - its centre and facing ({@code yaw}, same convention as everywhere: forward = (-sin, cos)). The unit
+     * keeps its own shape and layout. Old plans without {@code posts} read as an empty list.
+     */
+    public record Post(String path, double x, double z, float yaw) {
+    }
+
+    /** F614: most painted posts in a plan. */
+    public static final int MAX_POSTS = 16;
 
     /** What each link needs from its DESTINATION group (any one of them). */
     public static EnumSet<Capability> needs(LinkType t) {
@@ -233,7 +244,18 @@ public final class Plans {
             }
         }
         List<Scenarios.Entry> scenarios = o.has("scenarios") ? Scenarios.parse(o.getAsJsonArray("scenarios")) : Scenarios.defaults();
-        return new Plan(name, force, doctrine, retreatAt, roles, phases, links, importance, fill, tempo, scenarios);
+        List<Post> posts = new ArrayList<>(); // F614
+        if (o.has("posts") && o.get("posts").isJsonArray()) {
+            Set<String> seen = new HashSet<>();
+            for (JsonElement e : o.getAsJsonArray("posts")) {
+                if (posts.size() >= MAX_POSTS) break;
+                JsonObject q = e.getAsJsonObject();
+                String path = str(q, "path", "");
+                if (path.isEmpty() || !seen.add(path.toLowerCase(Locale.ROOT))) continue; // one post per unit
+                posts.add(new Post(path, num(q, "x", 0), num(q, "z", 0), (float) num(q, "yaw", 0)));
+            }
+        }
+        return new Plan(name, force, doctrine, retreatAt, roles, phases, links, importance, fill, tempo, scenarios, posts);
     }
 
     /** E3B P1: a link's "params" object (≤ 12 entries, values ≤ 64 characters). */
@@ -278,6 +300,16 @@ public final class Plans {
                 throw new IllegalArgumentException("far");
             }
         }
+        for (Post q : plan.posts()) { // F614: a painted post is always a real point
+            if (!net.hfstack.rallyguard.network.NetSafety.near(player, q.x(), q.z())) throw new IllegalArgumentException("far");
+        }
+    }
+
+    /** F614: the plan's painted posts by lower-case unit path. */
+    static Map<String, Post> postsByPath(Plan plan) {
+        Map<String, Post> out = new HashMap<>();
+        for (Post q : plan.posts()) out.put(q.path().toLowerCase(Locale.ROOT), q);
+        return out;
     }
 
     // ==== Running ====
@@ -459,6 +491,10 @@ public final class Plans {
                               Map<String, SituationReports.Report> reports, long now) {
         a.phase = index;
         a.phaseStart = now;
+        if (index == 0 && a.plan.phases().isEmpty()) { // F614: a plan without phases still forms its painted units
+            holdPosts(level, force, a.plan, units);
+            return;
+        }
         if (index >= a.plan.phases().size()) return; // plan finished: the last phase's state stays
         Phase p = a.plan.phases().get(index);
         Vec3 point = new Vec3(p.x(), centreY(reports), p.z());
@@ -475,7 +511,10 @@ public final class Plans {
                     net.hfstack.rallyguard.command.InstructionRunner.start(level, force.owner, all, instr, point, p.yaw());
                 }
             }
-            case HOLD -> Operations.start(level, force, Operations.Type.HOLD_LINE, point, p.yaw());
+            case HOLD -> {
+                Operations.start(level, force, Operations.Type.HOLD_LINE, point, p.yaw());
+                Operations.posts(force, postsByPath(a.plan)); // F614: painted units hold their own post
+            }
             case ATTACK_ZONE -> Operations.startTo(level, force, Operations.Type.ADVANCE_BY_TURNS, centre,
                     Operations.facing(centre, point), point); // E3B R4 (B6): stops and holds at the zone
             case RETREAT -> Operations.start(level, force, Operations.Type.ORDERLY_RETREAT, centre, Operations.facing(point, centre));
@@ -497,6 +536,22 @@ public final class Plans {
                 Operations.stop(force);
                 patrol(level, force, a, units, now);
             }
+        }
+    }
+
+    /**
+     * F614: a plan without phases - each unit with a painted post holds it (its own shape and layout, through the
+     * same unit order every operation uses); the others are left as they are, as before.
+     */
+    private static void holdPosts(ServerLevel level, ForceRegistry.Force force, Plan plan, List<Forces.UnitView> units) {
+        Map<String, Post> posts = postsByPath(plan);
+        if (posts.isEmpty()) return;
+        for (Forces.UnitView u : units) {
+            Post q = posts.get(u.path().toLowerCase(Locale.ROOT));
+            if (q == null) continue;
+            UnitOrders.issue(level, UnitOrders.unitKey(force.owner, u.path()), UnitOrders.Kind.HOLD, UnitOrders.Source.PLAN,
+                    Operations.postAnchor(level, q, u), q.yaw(), Operations.roleShape(u.role()),
+                    null, 0, "plan post");
         }
     }
 
@@ -731,6 +786,18 @@ public final class Plans {
         p.tempo().forEach(tempo::addProperty);
         o.add("tempo", tempo);
         o.add("scenarios", Scenarios.toJson(p.scenarios()));
+        if (!p.posts().isEmpty()) { // F614
+            JsonArray posts = new JsonArray();
+            for (Post q : p.posts()) {
+                JsonObject j = new JsonObject();
+                j.addProperty("path", q.path());
+                j.addProperty("x", q.x());
+                j.addProperty("z", q.z());
+                j.addProperty("yaw", q.yaw());
+                posts.add(j);
+            }
+            o.add("posts", posts);
+        }
         return o;
     }
 

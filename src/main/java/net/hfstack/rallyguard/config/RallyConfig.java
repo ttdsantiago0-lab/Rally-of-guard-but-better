@@ -21,6 +21,8 @@ public final class RallyConfig {
     public static final ModConfigSpec.BooleanValue FINITE_ARROWS;
     /** F232 (O7): staggered melee blows (combat/MeleeWindows + mixin/sim/GuardMeleeSyncMixin). */
     public static final ModConfigSpec.BooleanValue MELEE_SYNC;
+    /** F613 (O11): a broken enemy guard that was hostile to us in the last 60 s stays a target (combat/HostileMemory). */
+    public static final ModConfigSpec.BooleanValue ROUT_TARGET;
     /** F382 (O7): an archer that switches target on an i-frame conflict shoots after 2 ticks, not 10 (combat/FireWindows). */
     public static final ModConfigSpec.BooleanValue QUICK_RETARGET;
     /** F275 (O7): an archer with a fresh post far away keeps walking instead of repositioning to shoot. */
@@ -218,6 +220,11 @@ public final class RallyConfig {
                         "2.5 SE bar; F574 repeated it (union n = 60: +1.93 alive, 4.8 SE). Sim tag gun:buttRaw forces it on, off:gunButt off.",
                         "F579: default since F569+F574, n = 60")
                 .define("gunButt", true);
+        ROUT_TARGET = b.comment("F613: an enemy guard whose morale breaks drops its target, so Rally stops treating it as hostile and",
+                        "it walks away alive. On = it stays a target for our guards if it attacked our side in the last 60 s (a guard",
+                        "of another player that panics without ever attacking us is still left alone). F612 (sim, n = 30): the line",
+                        "finishes the rout without leaving its post. Off by default: morale is David's decision. Sim tag rout:game forces it on")
+                .define("routTarget", false);
         b.pop();
 
         b.comment("Field manual: what the doctrine tournament PROVED works (docs/MANUAL_DE_CAMPO.md). Each switch off = the old behaviour")

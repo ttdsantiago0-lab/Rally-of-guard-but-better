@@ -315,6 +315,7 @@ public final class GuardStanceHandler {
         net.hfstack.rallyguard.command.GroupProfile.clearAll();
         net.hfstack.rallyguard.network.NetSafety.clearAll();
         net.hfstack.rallyguard.morale.Morale.clearAll();
+        net.hfstack.rallyguard.combat.HostileMemory.clearAll(); // F613
         HqRegistry.clearSelections();
         SLICES.clear();
     }
@@ -459,6 +460,7 @@ public final class GuardStanceHandler {
     private void maintain(ServerLevel level, Guard guard, Stance stance, DirectiveRegistry.Directive directive) {
         if (KamikazeOrder.isRunning(guard)) return; // KamikazeOrder steers it alone
         LivingEntity current = guard.getTarget();
+        if (routGame()) noteHostility(guard, current); // F613: before any early return (only with the key / rout:game)
         if (GuardPack.isOutOfAmmo(guard)) { // E2A B2: falling back to restock
             if (current != null) CommandTargeting.disengage(guard);
             return;
@@ -525,7 +527,7 @@ public final class GuardStanceHandler {
         // HurtByTargetGoal ignores Guard attackers, so without this two armies would
         // never fight back at each other.
         LivingEntity hurtBy = guard.getLastHurtByMob();
-        if (hurtBy != null && (CommandTargeting.isHostileGuard(guard, hurtBy) || routTarget(guard, hurtBy))
+        if (hurtBy != null && (hostile(guard, hurtBy) || routTarget(guard, hurtBy))
                 && CommandTargeting.wouldAccept(guard, hurtBy)
                 && CommandTargeting.inReach(guard, hurtBy, AGGRO_RADIUS)) {
             guard.setTarget(hurtBy); // it is getLastHurtByMob(), so even DEFENSIVE allows it
@@ -627,8 +629,8 @@ public final class GuardStanceHandler {
         if (Engagement.isSaturated(guard, candidate)) return false; // spread the fight
 
         if (stance == Stance.AGGRESSIVE) {
-            return candidate instanceof Monster || CommandTargeting.isHostileGuard(guard, candidate)
-                    || routTarget(guard, candidate); // F612 (sim only, tag rout:target)
+            return candidate instanceof Monster || hostile(guard, candidate)
+                    || routTarget(guard, candidate); // F612 (sim tag rout:target) / F613 ([combat] routTarget, sim rout:game)
         }
 
         // RUTHLESS: any other living entity - Players are still excluded as a deliberate
@@ -637,23 +639,64 @@ public final class GuardStanceHandler {
         return !(candidate instanceof Player);
     }
 
-    /** F612, simulation only (tag {@code rout:target}): a broken enemy guard stays an eligible target. */
+    /** F612, simulation only (tag {@code rout:target}): a broken enemy guard stays an eligible target (no memory asked). */
     public static boolean simRoutTarget;
+    /** F613, simulation only (tag {@code rout:game}): forces {@code [combat] routTarget} on for the run. */
+    public static boolean simRoutGame;
 
-    /**
-     * F612 (sim only, tag rout:target): a real enemy's guard whose morale is broken drops its target, so
-     * {@link CommandTargeting#isHostileGuard} no longer sees it; under the tag it still counts as a target.
-     * Without the tag this is always false.
-     */
-    private static boolean routTarget(Guard guard, LivingEntity candidate) {
-        return simRoutTarget && candidate instanceof Guard other
-                && net.hfstack.rallyguard.veterancy.VeterancyEvents.realEnemy(guard, other)
-                && net.hfstack.rallyguard.morale.Morale.state(other).broken();
+    /** F613: the game version is on - {@code [combat] routTarget} (default false) or the sim tag {@code rout:game}. */
+    private static boolean routGame() {
+        return simRoutGame || net.hfstack.rallyguard.config.RallyConfig.get(
+                net.hfstack.rallyguard.config.RallyConfig.ROUT_TARGET::get, Boolean.FALSE);
     }
 
-    /** F612: {@code extra.act:routTarget} + 1 when a broken enemy guard (that isHostileGuard alone would skip) is set as target. */
+    /** {@link CommandTargeting#isHostileGuard}, and with F613 on it also notes the hostility in {@code HostileMemory}. */
+    private static boolean hostile(Guard guard, LivingEntity other) {
+        boolean h = CommandTargeting.isHostileGuard(guard, other);
+        if (h && routGame()) {
+            net.hfstack.rallyguard.combat.HostileMemory.remember(guard.level().dimension(), other.getUUID(),
+                    GuardOwnership.getOwner(guard), guard.level().getGameTime());
+        }
+        return h;
+    }
+
+    /**
+     * F613 (stance loop, once a second per owned guard): notes who is hostile right now - the guard that hurt this one,
+     * and, seen from the other side, this guard itself when its target is another commander's guard (the same test as
+     * isHostileGuard run from the victim). Enemy guards are owned guards too, so every attacker passes through here
+     * while it is still fighting, before its morale can break.
+     */
+    private static void noteHostility(Guard guard, LivingEntity current) {
+        LivingEntity hurtBy = guard.getLastHurtByMob();
+        if (hurtBy != null) hostile(guard, hurtBy);
+        if (current instanceof Guard victim && CommandTargeting.isHostileGuard(victim, guard)) {
+            net.hfstack.rallyguard.combat.HostileMemory.remember(guard.level().dimension(), guard.getUUID(),
+                    GuardOwnership.getOwner(victim), guard.level().getGameTime());
+        }
+    }
+
+    /**
+     * A real enemy's guard whose morale is broken drops its target, so {@link CommandTargeting#isHostileGuard} no
+     * longer sees it. F612 (sim tag rout:target): it still counts as a target. F613 (game, {@code [combat] routTarget},
+     * sim tag rout:game): it counts only if {@code HostileMemory} says it was hostile to our commander in the last
+     * 60 s. Without the key and both tags this is always false (the code before F612).
+     */
+    private static boolean routTarget(Guard guard, LivingEntity candidate) {
+        boolean game = !simRoutTarget && routGame();
+        if (!simRoutTarget && !game) return false;
+        if (!(candidate instanceof Guard other)
+                || !net.hfstack.rallyguard.veterancy.VeterancyEvents.realEnemy(guard, other)
+                || !net.hfstack.rallyguard.morale.Morale.state(other).broken()) return false;
+        if (!game) return true;
+        if (net.hfstack.rallyguard.combat.HostileMemory.wasHostile(guard.level().dimension(), other.getUUID(),
+                GuardOwnership.getOwner(guard), guard.level().getGameTime())) return true;
+        if (simRoutGame) net.hfstack.rallyguard.debug.sim.SimExtras.count("act:routMemMiss"); // per check, sim only
+        return false;
+    }
+
+    /** F612/F613: {@code extra.act:routTarget} + 1 when a broken enemy guard (that isHostileGuard alone would skip) is set as target. */
     private static void countRout(Guard guard, LivingEntity target) {
-        if (simRoutTarget && !CommandTargeting.isHostileGuard(guard, target) && routTarget(guard, target)) {
+        if ((simRoutTarget || simRoutGame) && !CommandTargeting.isHostileGuard(guard, target) && routTarget(guard, target)) {
             net.hfstack.rallyguard.debug.sim.SimExtras.count("act:routTarget");
         }
     }

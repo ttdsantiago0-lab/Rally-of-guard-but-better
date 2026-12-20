@@ -56,6 +56,8 @@ public final class Operations {
         /** E3B R4 (B6): where an ATTACK_ZONE advance stops (null = until contact). */
         @Nullable
         Vec3 goal;
+        /** F614: painted posts of a plan's HOLD phase, by lower-case unit path (those units hold there, not in the line). */
+        Map<String, Plans.Post> posts = Map.of();
 
         Op(Type type, Vec3 anchor, float facing, long now) {
             this.type = type;
@@ -77,6 +79,26 @@ public final class Operations {
         Op op = new Op(type, anchor, facingYaw, level.getGameTime());
         op.goal = goal;
         OPS.put(ForceBrain.forceKey(force), op);
+    }
+
+    /** F614: the running operation's painted posts (only HOLD_LINE uses them); issued on the next step. */
+    static void posts(ForceRegistry.Force force, Map<String, Plans.Post> posts) {
+        Op op = OPS.get(ForceBrain.forceKey(force));
+        if (op != null) op.posts = posts == null ? Map.of() : posts;
+    }
+
+    /** F614: a painted post on the ground, at the height of the unit (its first member) - as the patrol does. */
+    static Vec3 postAnchor(ServerLevel level, Plans.Post q, Forces.UnitView u) {
+        return UnitOrders.ground(level, new Vec3(q.x(), u.members().isEmpty() ? 64 : u.members().get(0).getY(), q.z()));
+    }
+
+    /** The formation a unit of {@code role} takes in an operation (anvil/support/screen LINE, hammer V, flank/reserve COLUMN). */
+    static FormationShape roleShape(String role) {
+        return switch (role == null ? "" : role) {
+            case "HAMMER" -> FormationShape.V;
+            case "FLANK", "RESERVE" -> FormationShape.COLUMN;
+            default -> FormationShape.LINE;
+        };
     }
 
     public static void stop(ForceRegistry.Force force) {
@@ -181,15 +203,19 @@ public final class Operations {
         String key = UnitOrders.unitKey(force.owner, u.path());
         boolean shooters = u.capabilities().contains(Capability.RANGED_SUPPORT);
         FireMode supportStyle = countRanged(u) >= 4 ? FireMode.VOLLEY : doctrine == Doctrine.HARASS ? FireMode.RETREATING : FireMode.STILL;
-        FormationShape shape = switch (role) {
-            case "HAMMER" -> FormationShape.V;
-            case "FLANK", "RESERVE" -> FormationShape.COLUMN;
-            default -> FormationShape.LINE;
-        };
+        FormationShape shape = roleShape(role);
         Vec3 slot = lineSlot(op.anchor, role, fwd, right, u.path());
         String why = op.type.name().toLowerCase(Locale.ROOT);
         switch (op.type) {
-            case HOLD_LINE -> hold(level, key, slot, op.facing, shape, shooters ? supportStyle : null, why);
+            case HOLD_LINE -> {
+                Plans.Post post = op.posts.get(u.path().toLowerCase(Locale.ROOT));
+                if (post != null) { // F614: a painted post replaces the unit's place in the line and its facing
+                    UnitOrders.issue(level, key, UnitOrders.Kind.HOLD, UnitOrders.Source.FORCE, postAnchor(level, post, u),
+                            post.yaw(), shape, shooters ? supportStyle : null, 0, "plan post");
+                } else {
+                    hold(level, key, slot, op.facing, shape, shooters ? supportStyle : null, why);
+                }
+            }
             case FALLBACK_FIGHTING -> UnitOrders.issue(level, key, UnitOrders.Kind.FALLBACK, UnitOrders.Source.FORCE,
                     UnitOrders.ground(level, slot), op.facing, shape, shooters ? FireMode.RETREATING : null, 0, why);
             case ADVANCE_BY_TURNS -> {
