@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-20T02:40:00Z",
+  "ultimo_turno": "2026-12-20T16:45:00Z",
   "dia": "2026-12-20",
   "turnos_hoy": {
     "orquestador": 2,
@@ -21,7 +21,7 @@
       "estancado": false
     },
     "O3": {
-      "cifra": "(historia completa en OBJETIVOS.md, objetivos/O3.md y estado_archivo_2026-12-20.json) ... | F530 NO DANA (16-dic, seed 72300): casa +0,17, casa - pelear paq +4,60 (15,3 EE); sin intento | F534 despachada (16-dic t21): 2.o lote seed 73300 | F534 CONFIRMA NO DANA (16-dic, seed 73300): casa +0,07; union n=60 casa +0,13, casa - pelear paq +4,48; sin intento | F590 despachada (19-dic t6): cifra del juego sin etiquetas tras F564 (seed 72300 / 65300, pareada con F530/F502); sin intento | F594 despachada (19-dic t12): 2.o lote casa seed 73300 pareado con F534; sin intento | F594 CIFRA NUEVA (19-dic, seed 73300 pareada con F534): casa def 5,37 -> 7,50 (+2,13, 9,3 EE); union con F590 n=60 7,18 de 8 (+1,82, 8,6 EE) frente a pelear 0,87; refugeBlueIn 0,67; causa no identificada; avance, intentos 0 | F597 despachada (19-dic t15): causa de la mejora en casa, off:leaderWait / off:weaponOnHit, seed 72300 | F597 ES LEADERWAIT (19-dic, seed 72300, n=30): casa def 6,77 vs off:leaderWait 5,47 (+1,30, 4,6 EE); weaponOnHit sin efecto; mejora explicada por F571; sin intento | F606 despachada (19-dic t26): O3 con la orden HUIR del juego (sin retreat:flee) y RETIRARSE sin etiqueta, seed 72300; sin intento | F610 despachada (19-dic t30): donde paga RETIRARSE (rojo 16/32/80) + 2.o lote de F606, seed 73300; sin intento | F610 RETIRARSE = PELEAR (19-dic, seed 73300): rojo 16/32/80 rf-pelea vivos +0,03/+0,60 (2,2 EE)/-0,03; HUIR del juego union n=60 6,95 de 8 (cifra confirmada); sin intento",
+      "cifra": "(historia completa en OBJETIVOS.md, objetivos/O3.md y estado_archivo_2026-12-20.json) ... | F530 NO DANA (16-dic, seed 72300): casa +0,17, casa - pelear paq +4,60 (15,3 EE); sin intento | F534 despachada (16-dic t21): 2.o lote seed 73300 | F534 CONFIRMA NO DANA (16-dic, seed 73300): casa +0,07; union n=60 casa +0,13, casa - pelear paq +4,48; sin intento | F590 despachada (19-dic t6): cifra del juego sin etiquetas tras F564 (seed 72300 / 65300, pareada con F530/F502); sin intento | F594 despachada (19-dic t12): 2.o lote casa seed 73300 pareado con F534; sin intento | F594 CIFRA NUEVA (19-dic, seed 73300 pareada con F534): casa def 5,37 -> 7,50 (+2,13, 9,3 EE); union con F590 n=60 7,18 de 8 (+1,82, 8,6 EE) frente a pelear 0,87; refugeBlueIn 0,67; causa no identificada; avance, intentos 0 | F597 despachada (19-dic t15): causa de la mejora en casa, off:leaderWait / off:weaponOnHit, seed 72300 | F597 ES LEADERWAIT (19-dic, seed 72300, n=30): casa def 6,77 vs off:leaderWait 5,47 (+1,30, 4,6 EE); weaponOnHit sin efecto; mejora explicada por F571; sin intento | F606 despachada (19-dic t26): O3 con la orden HUIR del juego (sin retreat:flee) y RETIRARSE sin etiqueta, seed 72300; sin intento | F610 despachada (19-dic t30): donde paga RETIRARSE (rojo 16/32/80) + 2.o lote de F606, seed 73300; sin intento | F610 RETIRARSE = PELEAR (19-dic, seed 73300): rojo 16/32/80 rf-pelea vivos +0,03/+0,60 (2,2 EE)/-0,03; HUIR del juego union n=60 6,95 de 8 (cifra confirmada); sin intento | 20-dic t2 (Fable): causa leida, RETIRARSE = saltos MOVE -> HOLD de escuadra, el goal de melee devuelve al enemigo, sin estado de llegada; F611 despachada (retreat:stand: replegarse y plantarse en el refugio con correa, seed 73300); sin intento",
       "intentos": 0,
       "estancado": false
     },
@@ -62,7 +62,7 @@
       "estancado": true
     },
     "O11": {
-      "cifra": "ABIERTO 20-dic (revision semanal): D-0036, 15 diamante con Rally contra 20 netherita solo individual: base E -0,688, 0/60 (F570 + F577). Si el rojo llega en 2 tandas separadas >= 6 s: 80 % / E +0,166 (F589 + F591); a 8 s 58/60 (F583 + F587), pero la separacion es una etiqueta del rojo, no una orden azul. Meta: >= 60 % y E > 0 con un plan que ejecuta el azul.",
+      "cifra": "ABIERTO 20-dic (revision semanal): D-0036, 15 diamante con Rally contra 20 netherita solo individual: base E -0,688, 0/60 (F570 + F577). Si el rojo llega en 2 tandas separadas >= 6 s: 80 % / E +0,166 (F589 + F591); a 8 s 58/60 (F583 + F587), pero la separacion es una etiqueta del rojo, no una orden azul. Meta: >= 60 % y E > 0 con un plan que ejecuta el azul. | 20-dic t2 (Fable): causa leida, el guardia roto suelta el blanco y isHostileGuard lo vuelve invisible; F612 despachada (rout:target + AVANZAR@15, seed 83600); sin intento",
       "intentos": 0,
       "estancado": false
     }
@@ -85,29 +85,17 @@
     "19-dic t27: analista F604 (lote t604-nostuck, run 50512534597) + ejecutor F607 (producto, HUIR en selectores)",
     "F608 (19-dic t28, Opus): ENEMIGO_EN_FUGA tras el quiebre de D-0036, seed 83600",
     "F609 (19-dic t29, Opus): blueforce solo sim + ENEMIGO_EN_FUGA tras el quiebre de D-0036, seed 83600 (sustituye a F608 PARTIDA)",
-    "F610 (19-dic t30, Opus): donde paga RETIRARSE, rojo 16/32/80 x huir/rf/pelea, seed 73300 (2.o lote de F606)"
+    "F610 (19-dic t30, Opus): donde paga RETIRARSE, rojo 16/32/80 x huir/rf/pelea, seed 73300 (2.o lote de F606)",
+    "F611,F612 (20-dic t2, Fable; un solo ejecutor): retreat:stand en O3 (seed 73300) y rout:target en O11 (seed 83600)"
   ],
   "lotes_en_curso": {
-    "F592": "CERRADA: CONFIRMA (union n=60: 2,38/2,40/2,60/2,20 s); O7 4 de 4 ordenes a 100 firme",
-    "F593": "CONFIRMA 19-dic (analista Opus): union n=60 camello-pie +1,65 (7,6 EE), camello-caballo +0,65 (5,6 EE); srv p99 camello alto se repite (no Rally)",
-    "F594": "CERRADA: CIFRA NUEVA en O3 (casa 7,18 de 8, union n=60); causa en F597",
-    "F595": "SE MANTIENE 19-dic (analista Opus); p144-cab no mide (2 atascadas)",
-    "F597": "despachada 19-dic t15 (ejecutor): t597-causa seed 72300, generador sin Java",
-    "F598": "CERRADA: SE MANTIENE 19-dic (M* 48,4; union 3 semillas 47,8 = 1,49x)",
-    "F602": "CERRADA: NO SEPARA (19-dic, seed 83700)",
-    "F603": "despachada 19-dic t23 (ejecutor): t603-anillo2, seed 83800, mods bestiario",
-    "F601": "CERRADA: SALVA con precio (pax48 m75 -17 pp, 2,0 EE)",
-    "F604": "lote terminado (run 50512534597); analista despachado t27",
-    "F605": "CERRADA: ATASCO REAL -> Fable lee codigo (regla 8)",
-    "F606": "lanzada (run 50514013204)",
-    "F608": "despachada 19-dic t28 (ejecutor Opus)",
-    "F607": "CERRADA: HECHA (run 50515293143 verde)",
-    "F609": "despachada turno 29 (Java solo sim blueforce + lote t609-fuga)"
+    "F611": "despachada 20-dic t2 (ejecutor Opus): Java solo sim retreat:stand + lote t611-stand, seed 73300",
+    "F612": "despachada 20-dic t2 (ejecutor Opus): Java solo sim rout:target + lote t612-rout, seed 83600"
   },
   "pendiente_fable": [
     "ORDEN DE LA REVISION 2026-12-20 (cada turno de Fable toma los 2 primeros sin resolver, con sub-agentes para leer codigo en paralelo; al resolver uno, se borra de aqui). Lo anterior: estado_archivo_2026-12-20.json",
-    "1. RETIRARSE del juego = pelear (F606 + F610, 2.o fallo): leer el repliegue peleando (act:retreat entra en la casa 23/12/1 de 30 con rojo 16/32/80 sin salvar mas; en 80 mata 14 rojos menos). Decidir rediseno o contexto (tiradores). Riesgo de producto: el jugador que pulsa RETIRARSE ante una horda pierde a todos (1,10 de 8; HUIR 6,95).",
-    "2. Rematar al roto (F604 + F609, 2.o fallo) -> O11: Scenarios l. 403 usa f.fleeing() (Tactics l. 203/686, distancia creciente) y no Morale.broken del rojo; prioridad 30 (l. 131) pierde contra CAPITAN_CAIDO/EMBOSCADA/JEFE; uo:FORCE:HOLD pisa MANTENER_LINEA. Falta etiqueta sim que fuerce PURSUE (prueba de vida).",
+    "1. Tras F611 (RETIRARSE plantada en el refugio): leer el veredicto; si TIENE SITIO, 2.o lote + destino HQ para RETIRARSE en el juego (InstructionRunner l. 441-445 solo lo da a HUIR, contra D-0030; ficha de producto que Opus puede despachar ya si F611 no esta en vuelo sobre ese archivo). Si LLEGA Y NO PAGA: contexto tiradores o fundir con HUIR (David).",
+    "2. Tras F612 (el roto invisible): si REMATA, version de juego con memoria de hostilidad (~60 s) y cifra de O11; si SOLO CON ORDEN, salida acotada de holdFirm o instruccion PERSEGUIR. Pendiente aparte: ENEMIGO_EN_FUGA lee geometria (Tactics l. 203/686), no Morale.broken; no hay PURSUE real (ATTACK_AREA una vez); pursuitMeters no mide persecucion (quitarla o renombrarla).",
     "3. Orden azul que separa al rojo >= 6 s (F589 + F591: S* = 6 s; F602 el cebo no separa; p-pasillo de F583 atascado 8/30 sin diagnosticar) -> O11 y plan 2 de la indicacion 21.",
     "4. Moral desde el motor (F565 + F582, 2.o fallo; F601 salva con precio pax48 -17 pp): falta el termino de bajas de D-0031 y el estimador es ciego a refuerzos. Por defecto = David.",
     "5. El caido y su rescate (F234 + F272 + F288, 3 fallos): pieza de la escena 1 de Momentos jugables, sin tocar desde el 1-dic.",
