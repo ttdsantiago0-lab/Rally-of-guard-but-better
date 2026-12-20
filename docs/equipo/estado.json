@@ -3,7 +3,7 @@
   "ultimo_turno": "2026-12-20T02:40:00Z",
   "dia": "2026-12-20",
   "turnos_hoy": {
-    "orquestador": 1,
+    "orquestador": 2,
     "ejecutor": 0,
     "analista": 0
   },
@@ -116,12 +116,12 @@
     "8. Baja prioridad (no gastar turno de Fable salvo que lo de arriba este en vuelo): Remnant b8 atascado (F348 + F599 + F605, O5 cerrado); Termopilas (F462 + F517); r5h ~ r5o en AdvancedCore; v16 de mazmorra en techo; O9 por encima de 475; arquero de s4a4 (F596); HUIR frente a flee (F568); cola p90 de RETIRARSE 3,61 s; umbral riding10; tope de voleas F484."
   ],
   "ultimo_por_rol": {
-    "orquestador": "2026-12-20T02:00:37Z",
+    "orquestador": "2026-12-20T16:14:32Z",
     "ejecutor": "2026-12-19T17:42:51Z",
     "analista": "2026-12-19T18:34:27Z"
   },
   "fable_dia": "2026-12-20",
-  "fable_hoy": 1,
-  "ultimo_fable": "2026-12-20T02:00:37Z",
+  "fable_hoy": 2,
+  "ultimo_fable": "2026-12-20T16:14:32Z",
   "regla_escolta": "LEVANTADA por David (#5, 18-dic 16:15Z); aplicada en F564. Historia: estado_archivo_2026-12-20.json"
 }
