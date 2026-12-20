@@ -93,7 +93,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F608]] | O7 | (en [[Turnos 2026-12-19]]) Veredictos nuevos desde el turno 28: |
 | [[F609]] | O7 | (en [[Turnos 2026-12-19]]) 1. F609 NO SE ACTIVA = 2.º fallo de "rematar al roto" → diagnóstico de Fable (anotado en `pendiente_fable`). |
 | [[F610]] | O3 | RETIRARSE = PELEAR (ni "tiene sitio" ni "nunca paga" tal como estaban dichos) |
-| [[F611]] | O3 | (en [[Turnos 2026-12-20]]) Veredicto nuevo: [[F613]] REMATA EN JUEGO (sin intento en O11; falta quebrar, no rematar; issue #7). [[F611]] sigue en |
+| [[F611]] | O3 | NO LLEGA |
 | [[F612]] | O11 | (en [[Turnos 2026-12-20]]) REMATA |
 | [[F613]] | O11 | (en [[Turnos 2026-12-20]]) Veredicto nuevo: [[F613]] REMATA EN JUEGO (sin intento en O11; falta quebrar, no rematar; issue #7). [[F611]] sigue en |
 | [[F615]] | O7 | Veredicto: HECHA |
