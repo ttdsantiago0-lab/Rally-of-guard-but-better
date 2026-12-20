@@ -2428,3 +2428,11 @@ vuelve. Quebrar al enemigo no basta para ganar: hace falta una orden que remate 
   queda en 6,95 de 8 (n = 60, dos semillas).
 - Para el jugador: contra 16–32 cuerpo a cuerpo, pelear gana a costa de 2–3 guardias más que huir; contra 80, solo HUIR
   salva. RETIRARSE, tal como está, no añade nada en ninguno de los tres.
+
+## Ronda 612 (F612): el enemigo quebrado era invisible; si sigue siendo blanco, la línea lo remata (2026-12-20; `tools/torneo-data/t612/`; solo sim)
+
+Mismo escenario que F604 (moral m75, sin `stuck`, seed 83600, n = 30). Con `rout:target` el guardia enemigo roto sigue
+siendo blanco de la postura AGRESIVA: en las corridas con quiebre el azul gana 18/20 (control 0/20, todas al tope) y
+quedan 0,1 rojos vivos frente a 9,1; Ē +0,30 frente a −0,02. Rematan los arcos desde la línea (muertes rojas por flecha
+18,5 frente a 9,4), sin abandonar `MANTENER_LINEA`. Con la unidad y AVANZAR@15 encima: 26/30, Ē +0,75. Solo sim: la
+versión del juego (memoria de hostilidad) y el valor por defecto quedan pendientes; la moral es de David.
