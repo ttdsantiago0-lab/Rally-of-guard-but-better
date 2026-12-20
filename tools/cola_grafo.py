@@ -63,7 +63,7 @@ def migrate(legacy, start_date):
             if m_new:
                 fid = m_new.group(1)
                 p = os.path.join(D_F, fname(fid) + '.md')
-                obj = re.findall(r'\bO\d\b', h.split('→', 1)[1]) if '→' in h else []
+                obj = re.findall(r'\bO\d+\b', h.split('→', 1)[1]) if '→' in h else []
                 if read(p):   # same id written again: keep it as follow-up
                     append(p, f'### {h}\n_(de [[{log_name}]])_\n{b}', '')
                 else:
@@ -127,7 +127,7 @@ def summary(line):
 def objetivos():
     rows = {}
     for l in read(os.path.join(EQ, 'OBJETIVOS.md')).split('\n'):
-        m = re.match(r'\|\s*(O\d)\s*\|(.*)\|\s*$', l)
+        m = re.match(r'\|\s*(O\d+)\s*\|(.*)\|\s*$', l)
         if m:
             rows[m.group(1)] = [c.strip() for c in m.group(2).split('|')]
     return rows

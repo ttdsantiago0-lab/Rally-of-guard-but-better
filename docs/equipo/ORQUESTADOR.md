@@ -65,3 +65,19 @@ El **primer turno de Fable de cada domingo (UTC)** no despacha fichas: es la rev
    pone `pausa`).
 4. Mide la semana contra las metas del motor en tres niveles (indicación 16) y la versión jugable de enero
    ([[Momentos jugables]]): di en una línea qué porcentaje del camino a la versión jugable se cubrió.
+
+## Reglas de la revisión del 2026-12-20 (orquestador; David puede revertirlas)
+
+1. **Sin lotes de relleno.** "Al menos 3 lotes en vuelo" vale mientras haya preguntas. Una segunda semilla o una
+   deriva solo se despacha si (a) es el 2.º lote que la norma pide para un valor por defecto, o (b) cambió un valor
+   por defecto en ese camino desde la última medida. Como mucho **una** ficha de deriva por semana, con todos los
+   laboratorios juntos. Si no hay pregunta, se despacha el carril de producto o nada.
+2. **Turno sin decisión = 3 líneas** en la bitácora. No se copian las cifras vigentes ni la lista de Fable.
+3. **La cola de Fable es `estado.json.pendiente_fable`, ordenada y corta** (≤ 10 puntos). Cada turno de Fable toma los
+   dos primeros, lee el código con sub-agentes en paralelo y borra de la lista lo resuelto. Opus añade al final, una
+   línea por capacidad, sin repetir.
+4. **`estado.json` se mantiene pequeño:** listas de ≤ 30 entradas y la cifra de cada objetivo en ≤ 1500 caracteres. La
+   historia vive en las fichas, la bitácora y `estado_archivo_<fecha>.json`.
+5. **Antes de despachar, comprobar que el escenario puede responder** (tiene fuerza azul, la etiqueta actúa en la sim,
+   la celda existe): [[F553]], [[F559]] y [[F608]] costaron un ciclo cada una por no mirarlo.
+

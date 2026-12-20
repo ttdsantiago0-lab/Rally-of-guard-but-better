@@ -108,9 +108,11 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[O7]] · Laboratorio de estrategias reales; pregunta de fondo (David, 2026-11-21): **poco
 - [[O8]] · Coste a escala (**David, 2026-11-21: criterio por media + p99 aceptado; banderas
 - [[O9]] · Batalla grande a la vista (David, 2026-11-21)
+- [[O10]] · Batallas fuera de vista (David, 2026-11-21)
+- [[O11]] · La organización vence al equipo (D-0036; abierto en la revisión del 2026-12-20, 
 
 ## Bitácora
 
-[[Turnos 2026-12-10]] · [[Turnos 2026-12-11]] · [[Turnos 2026-12-15]] · [[Turnos 2026-12-16]] · [[Turnos 2026-12-17]] · [[Turnos 2026-12-18]] · [[Turnos 2026-12-19]] (las anteriores en `docs/equipo/turnos/`)
+[[Turnos 2026-12-11]] · [[Turnos 2026-12-15]] · [[Turnos 2026-12-16]] · [[Turnos 2026-12-17]] · [[Turnos 2026-12-18]] · [[Turnos 2026-12-19]] · [[Turnos 2026-12-20]] (las anteriores en `docs/equipo/turnos/`)
 
 <!-- fin del índice: lo que se escriba debajo de esta línea se migra a notas con tools/cola_grafo.py -->
