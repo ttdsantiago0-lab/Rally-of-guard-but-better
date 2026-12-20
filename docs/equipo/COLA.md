@@ -71,8 +71,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F575]] | O3 | hecha | 2026-12-18 | Cuerno al ordenar la retirada (D-0030) |
 | [[F576]] | O3 | hecha | 2026-12-18 | Línea de crónica en el chat al cerrar la pelea de una escuadra |
 | [[F584]] | O3 | pendiente | 2026-12-19 | La crónica en el libro: las últimas peleas de la escuadra en el Ledger |
-| [[F611]] | O3 | pendiente | 2026-12-20 | RETIRARSE rediseñada: replegarse al refugio y plantarse en la puerta (`retreat:stand`) |
-| [[F612]] | O11 | pendiente | 2026-12-20 | El roto es invisible: ¿rematan los 15 si el guardia enemigo quebrado sigue siendo blanco? (`rout:target`) |
+| [[F611]] | O3 | lanzada | 2026-12-20 | RETIRARSE rediseñada: replegarse al refugio y plantarse en la puerta (`retreat:stand`) |
+| [[F612]] | O11 | lanzada | 2026-12-20 | El roto es invisible: ¿rematan los 15 si el guardia enemigo quebrado sigue siendo blanco? (`rout:target`) |
 
 ## Cerradas recientes (20 de 579; todas en las notas de objetivo)
 
