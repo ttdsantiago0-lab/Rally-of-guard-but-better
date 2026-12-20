@@ -2436,3 +2436,12 @@ siendo blanco de la postura AGRESIVA: en las corridas con quiebre el azul gana 1
 quedan 0,1 rojos vivos frente a 9,1; Ē +0,30 frente a −0,02. Rematan los arcos desde la línea (muertes rojas por flecha
 18,5 frente a 9,4), sin abandonar `MANTENER_LINEA`. Con la unidad y AVANZAR@15 encima: 26/30, Ē +0,75. Solo sim: la
 versión del juego (memoria de hostilidad) y el valor por defecto quedan pendientes; la moral es de David.
+
+## Ronda 613 (F613): rematar al roto también con la regla del juego (memoria de hostilidad) (2026-12-20; `tools/torneo-data/t613/`; solo sim)
+
+- Confirmado (n = 30 pareadas, seed 84700, mismo escenario que F612): con `[combat] routTarget` (memoria de 60 s: el
+  roto cuenta como blanco solo si fue hostil contra nosotros) el azul gana 11/14 corridas con quiebre (control 0/12,
+  todas al tope) y quedan 0,21 rojos vivos frente a 8,42; la etiqueta de sim da 13/18 y 0,33 (diferencia 0,7 EE).
+  La memoria nunca descartó a un roto real (`routMemMiss` 0). Rematan los arcos sin salir de la línea.
+- Segundo lote de F612: rematar al roto está confirmado con dos semillas. Solo paga si el enemigo se quiebra; el que no
+  se quiebra gana igual. La clave sigue en `false` hasta que David la active (va con la moral).
