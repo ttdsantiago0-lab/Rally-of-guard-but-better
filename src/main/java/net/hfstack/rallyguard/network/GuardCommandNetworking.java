@@ -650,7 +650,17 @@ public final class GuardCommandNetworking {
         if (guards.isEmpty()) {
             return;
         }
+        issueResolvedOrder(player, guards, orderId, true);
+    }
 
+    /**
+     * F615: the Ledger's order path for guards already resolved (general-mode keys use it with the hotkey scope, so a
+     * shortcut does exactly what the Ledger button does). {@code refreshList} = send the Ledger list afterwards.
+     */
+    public static void issueResolvedOrder(ServerPlayer player, List<Guard> guards, String orderId, boolean refreshList) {
+        if (OrderRegistry.get(orderId) == null || guards.isEmpty()) {
+            return;
+        }
         String upper = orderId.toUpperCase(Locale.ROOT);
         if (upper.equals("INSTR_HUIR") || upper.equals("INSTR_RETIRARSE")) {
             net.hfstack.rallyguard.order.RetreatHorn.blow(player); // F575 (D-0030): FLEE / WITHDRAW from the player
@@ -687,7 +697,7 @@ public final class GuardCommandNetworking {
         }
         for (Component line : degraded) feedback(player, line);
 
-        sendGuardList(player);
+        if (refreshList) sendGuardList(player);
     }
 
     /**

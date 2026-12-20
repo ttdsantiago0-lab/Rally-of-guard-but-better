@@ -73,6 +73,12 @@ public final class CommanderHotkeys {
 
     public static final String KEY_ORDER = "ORDER";
     public static final String KEY_FIRE = "FIRE";
+    /** F615 (D-0021): general-mode shortcut, {@code MODE:<ORDER>}; only {@link #MODE_ORDERS} is accepted. */
+    public static final String KEY_MODE = "MODE:";
+    /** General-mode whitelist: shortcut -> an order already in {@link OrderRegistry} (FIRE = the H toggle). */
+    private static final Map<String, String> MODE_ORDERS = Map.of(
+            "HOLD", "HOLD", "REFORM", "REFORM", "RECALL", "RECALL",
+            "RETIRARSE", "INSTR_RETIRARSE", "HUIR", "INSTR_HUIR");
 
     public static final double REACH = 64.0D;
     public static final double FOLLOWER_RADIUS = 64.0D;
@@ -92,11 +98,33 @@ public final class CommanderHotkeys {
             else net.hfstack.rallyguard.force.PlannerService.operationShortcut(player, n);
             return;
         }
+        if (key.startsWith(KEY_MODE)) {
+            generalMode(player, key.substring(KEY_MODE.length()));
+            return;
+        }
         if (KEY_ORDER.equals(key)) {
             if (sneaking) manage(player); else command(player);
         } else if (KEY_FIRE.equals(key)) {
             if (sneaking) retreat(player); else toggleFire(player);
         }
+    }
+
+    // ==== General mode (F615) ====
+
+    /** Runs a whitelisted order on {@link #scope} through the Ledger's own order path (horn, roles, feedback). */
+    private static void generalMode(ServerPlayer player, String shortcut) {
+        if ("FIRE".equals(shortcut)) {
+            toggleFire(player);
+            return;
+        }
+        String orderId = MODE_ORDERS.get(shortcut);
+        if (orderId == null) return; // not on the whitelist: ignored
+        List<Guard> guards = scope(player);
+        if (guards.isEmpty()) {
+            say(player, Component.translatable("gui.rallyguard.key.nobody"));
+            return;
+        }
+        net.hfstack.rallyguard.network.GuardCommandNetworking.issueResolvedOrder(player, guards, orderId, false);
     }
 
     // ==== Who obeys ====
