@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-20T17:00:00Z",
+  "ultimo_turno": "2026-12-20T17:20:00Z",
   "dia": "2026-12-20",
   "turnos_hoy": {
     "orquestador": 5,
@@ -91,8 +91,7 @@
     "F615 (20-dic t4, Opus): producto, modo general paso 1 (D-0021), sin lote"
   ],
   "lotes_en_curso": {
-    "F611": "despachada 20-dic t2 (ejecutor Opus): Java solo sim retreat:stand + lote t611-stand, seed 73300",
-    "F615": "despachada 20-dic t4 (ejecutor Opus): producto, modo general paso 1 (tecla Y + hoja de letras + teclas del numerico), sin lote"
+    "F611": "despachada 20-dic t2 (ejecutor Opus): Java solo sim retreat:stand + lote t611-stand, seed 73300"
   },
   "pendiente_fable": [
     "ORDEN DE LA REVISION 2026-12-20 (cada turno de Fable toma los 2 primeros sin resolver, con sub-agentes para leer codigo en paralelo; al resolver uno, se borra de aqui). Lo anterior: estado_archivo_2026-12-20.json",
