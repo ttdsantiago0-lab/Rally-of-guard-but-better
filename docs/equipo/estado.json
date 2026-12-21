@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-21T20:31:00Z",
+  "ultimo_turno": "2026-12-21T20:50:00Z",
   "dia": "2026-12-21",
   "turnos_hoy": {
     "orquestador": 7,
@@ -99,7 +99,7 @@
   "pendiente_fable": [
     "ORDEN DE LA REVISION 2026-12-20 (cada turno de Fable toma los 2 primeros sin resolver, con sub-agentes para leer codigo en paralelo; al resolver uno, se borra de aqui). Lo anterior: estado_archivo_2026-12-20.json",
     "1. EN VUELO F621 (21-dic t7): el cebo de F602 fallo por nacer en la fila (drive() da al rojo uno de sus 3 azules mas cercanos, tope 3, y no suelta blanco vivo); cebo montado 45 bloques delante + medida lure:arr11S. p-pasillo no se relanza (geometria). Si NO SEPARA: queda terreno o moral.",
-    "2. EN VUELO F622 (21-dic t7): el portador no sale por la puerta cerrada del refugio (refugeDoorOpen 0 en 19/19; inferido); carry:v2 + fila stand:gap. Si CAPACIDAD OK: cifra de doctrina a David y ficha de producto del caido en el juego (hoy no hay codigo de juego).",
+    "2. F622 NO ERA LA PUERTA (21-dic, seed 31300): con carry:v2 (puerta abierta) carga 39 %, en 11/18 cada orden de moverse da camino nulo; hueco sin puerta (stand:gap) si da camino, carga 60 %; carry:v2 quita la asfixia. Leer por que el pathfinder del portador da null con la puerta abierta (SimDowned / navegacion cargando).",
     "3. Moral desde el motor (F565 + F582, 2.o fallo; F601 salva con precio pax48 -17 pp): falta el termino de bajas de D-0031 y el estimador es ciego a refuerzos. Por defecto = David.",
     "4. Escena 1 (salida de cuatro) sin fila donde retirarse sea la jugada (F239 + F241: pelear gana) y sin medir con las ordenes del juego de hoy (HUIR, cuerno, leaderWait). Disenar el ensayo de la sesion 1.",
     "5. Fidelidad al plan (indicaciones 20-21): 3 planes a 16/64/100 guardias, sin medida todavia; las cadenas de ordenes ya cumplen (F510-F592).",
