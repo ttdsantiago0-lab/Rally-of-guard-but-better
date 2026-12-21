@@ -95,7 +95,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F618]] | O7 | NO PISA |
 | [[F619]] | O3 | NO PISA |
 | [[F620]] | O3 | NO PAGA |
-| [[F621]] | O11 | (en [[Turnos 2026-12-21]]) Veredicto nuevo: [[F622]] NO ERA LA PUERTA (sin intento); punto 2 de `pendiente_fable` reescrito con el dato (camino nulo con puerta abierta vs hueco)… |
+| [[F621]] | O11 | (en [[Turnos 2026-12-21]]) NO |
 | [[F622]] | O3 | (en [[Turnos 2026-12-21]]) Veredicto nuevo: [[F622]] NO ERA LA PUERTA (sin intento); punto 2 de `pendiente_fable` reescrito con el dato (camino nulo con puerta abierta vs hueco)… |
 
 ## Objetivos

@@ -2455,3 +2455,14 @@ versión del juego (memoria de hostilidad) y el valor por defecto quedan pendien
   fuego amigo azul casi se duplica dentro (7,7 → 14,8 golpes con 16).
 - Regla de campo: contra cuerpo a cuerpo numeroso, un cuarto pequeño con una entrada no es un paso estrecho defendible;
   o se pelea en abierto, o se huye, o se cierra la puerta (F616: 8/8 vivos, 0 bajas enemigas).
+
+## Ronda 621 (F621): un cebo no parte a una fuerza grande; la línea que espera lejos sí gana (2026-12-21; `tools/torneo-data/t621/`; solo sim)
+
+- 15 guardias en diamante (8 espadas, 3 arcos, 4 arqueros a caballo) contra 20 en netherita con Rally individual,
+  seed 85100, n = 30 pareadas. Mandar a los 4 jinetes a hostigar, en la fila o 45 bloques por delante, hunde al azul:
+  1–2 victorias de 30 (Ē −0,14 a −0,34). El enemigo entero persigue al cebo y luego llega igual a la línea, que tiene
+  4 arcos menos.
+- Los mismos 15 quietos en la línea (MANTENER_LINEA, `holdFirm`), con el enemigo a 80 bloques: 30/30, Ē +0,58, 1.er
+  contacto a los 14 s. A 36 bloques y sin caballos ([[F602]]) la misma línea ganaba 1/30. Pendiente: 2.ª semilla y
+  saber si es la distancia o los caballos.
+- Regla provisional: contra más enemigos mejor armados, no se dividen los arqueros; se espera lejos y se tira.
