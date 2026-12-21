@@ -2445,3 +2445,13 @@ versión del juego (memoria de hostilidad) y el valor por defecto quedan pendien
   La memoria nunca descartó a un roto real (`routMemMiss` 0). Rematan los arcos sin salir de la línea.
 - Segundo lote de F612: rematar al roto está confirmado con dos semillas. Solo paga si el enemigo se quiebra; el que no
   se quiebra gana igual. La clave sigue en `false` hasta que David la active (va con la moral).
+
+## Ronda 620 (F620): plantarse tras un hueco estrecho es una trampa para el azul (2026-12-21; `tools/torneo-data/t620/`; solo sim)
+
+- 8 guardias (4 escudos + 4 arcos) plantados 2 bloques dentro de un refugio con un hueco de 1 × 2 sin puerta, contra
+  16 / 32 / 80 vindicadores (seed 73300, n = 30 pareadas): vivos 0,77 / 0 / 0 frente a 5,03 / 3,63 / 1,13 peleando en
+  abierto y 7,07 / 7,53 / 6,60 huyendo. Matan más que huir (7,8 / 2,4 / 1,9 rojos) pero mucho menos que pelear.
+- El enemigo no entra de uno en uno: llena la casa (6,9 / 21 / 39 rojos dentro al final) y todo acaba en 15–23 s. El
+  fuego amigo azul casi se duplica dentro (7,7 → 14,8 golpes con 16).
+- Regla de campo: contra cuerpo a cuerpo numeroso, un cuarto pequeño con una entrada no es un paso estrecho defendible;
+  o se pelea en abierto, o se huye, o se cierra la puerta (F616: 8/8 vivos, 0 bajas enemigas).
