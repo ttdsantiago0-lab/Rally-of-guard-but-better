@@ -72,8 +72,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F576]] | O3 | hecha | 2026-12-18 | Línea de crónica en el chat al cerrar la pelea de una escuadra |
 | [[F584]] | O3 | pendiente | 2026-12-19 | La crónica en el libro: las últimas peleas de la escuadra en el Ledger |
 | [[F614]] | O7 | pendiente | 2026-12-20 | Battle Planner v2, paso 2: pintar dónde forma cada escuadrón |
-| [[F621]] | O11 | pendiente | 2026-12-21 | D-0036: un cebo montado que empieza adelantado, ¿parte a los 20? |
-| [[F622]] | O3 | pendiente | 2026-12-21 | El caído, capacidad 4: el portador no sale porque la puerta del refugio está cerrada |
+| [[F621]] | O11 | lanzada | 2026-12-21 | D-0036: un cebo montado que empieza adelantado, ¿parte a los 20? |
+| [[F622]] | O3 | lanzada | 2026-12-21 | El caído, capacidad 4: el portador no sale porque la puerta del refugio está cerrada |
 
 ## Cerradas recientes (20 de 588; todas en las notas de objetivo)
 
