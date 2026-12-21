@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-21T03:10:00Z",
+  "ultimo_turno": "2026-12-21T03:25:00Z",
   "dia": "2026-12-21",
   "turnos_hoy": {
     "orquestador": 3,
@@ -21,7 +21,7 @@
       "estancado": false
     },
     "O3": {
-      "cifra": "(historia completa en OBJETIVOS.md, objetivos/O3.md y estado_archivo_2026-12-20.json) ... | F530 NO DANA (16-dic, seed 72300): casa +0,17, casa - pelear paq +4,60 (15,3 EE); sin intento | F534 despachada (16-dic t21): 2.o lote seed 73300 | F534 CONFIRMA NO DANA (16-dic, seed 73300): casa +0,07; union n=60 casa +0,13, casa - pelear paq +4,48; sin intento | F590 despachada (19-dic t6): cifra del juego sin etiquetas tras F564 (seed 72300 / 65300, pareada con F530/F502); sin intento | F594 despachada (19-dic t12): 2.o lote casa seed 73300 pareado con F534; sin intento | F594 CIFRA NUEVA (19-dic, seed 73300 pareada con F534): casa def 5,37 -> 7,50 (+2,13, 9,3 EE); union con F590 n=60 7,18 de 8 (+1,82, 8,6 EE) frente a pelear 0,87; refugeBlueIn 0,67; causa no identificada; avance, intentos 0 | F597 despachada (19-dic t15): causa de la mejora en casa, off:leaderWait / off:weaponOnHit, seed 72300 | F597 ES LEADERWAIT (19-dic, seed 72300, n=30): casa def 6,77 vs off:leaderWait 5,47 (+1,30, 4,6 EE); weaponOnHit sin efecto; mejora explicada por F571; sin intento | F606 despachada (19-dic t26): O3 con la orden HUIR del juego (sin retreat:flee) y RETIRARSE sin etiqueta, seed 72300; sin intento | F610 despachada (19-dic t30): donde paga RETIRARSE (rojo 16/32/80) + 2.o lote de F606, seed 73300; sin intento | F610 RETIRARSE = PELEAR (19-dic, seed 73300): rojo 16/32/80 rf-pelea vivos +0,03/+0,60 (2,2 EE)/-0,03; HUIR del juego union n=60 6,95 de 8 (cifra confirmada); sin intento | 20-dic t2 (Fable): causa leida, RETIRARSE = saltos MOVE -> HOLD de escuadra, el goal de melee devuelve al enemigo, sin estado de llegada; F611 despachada (retreat:stand: replegarse y plantarse en el refugio con correa, seed 73300); sin intento | F611 NO LLEGA (20-dic, seed 73300, n=30 pareadas): retreat:stand vivos stand-pelea -0,87/-0,57/-0,20 (R16/32/80), refugeBlueIn>0 25/13/4 de 30, salidas por blanco 18,7/20,4/11,5 por corrida (= rf de F610: la correa HOLD_FIRM no retiene); 3.er resultado sin valor de RETIRARSE -> lista de David; sin intento | 21-dic t1 (Fable): causa leida, la correa real es la puerta de blancos a 16 bloques (leashFor), holdFirm pierde; F611 ademas plantaba en el centro con la puerta cerrada; F616 despachada (stand:leash: correa 3 + vista, 2 bloques dentro de la puerta abierta, seed 73300); sin intento",
+      "cifra": "(historia completa en OBJETIVOS.md, objetivos/O3.md y estado_archivo_2026-12-20.json) ... F610 despachada (19-dic t30): donde paga RETIRARSE (rojo 16/32/80) + 2.o lote de F606, seed 73300; sin intento | F610 RETIRARSE = PELEAR (19-dic, seed 73300): rojo 16/32/80 rf-pelea vivos +0,03/+0,60 (2,2 EE)/-0,03; HUIR del juego union n=60 6,95 de 8 (cifra confirmada); sin intento | 20-dic t2 (Fable): causa leida, RETIRARSE = saltos MOVE -> HOLD de escuadra, el goal de melee devuelve al enemigo, sin estado de llegada; F611 despachada (retreat:stand: replegarse y plantarse en el refugio con correa, seed 73300); sin intento | F611 NO LLEGA (20-dic, seed 73300, n=30 pareadas): retreat:stand vivos stand-pelea -0,87/-0,57/-0,20 (R16/32/80), refugeBlueIn>0 25/13/4 de 30, salidas por blanco 18,7/20,4/11,5 por corrida (= rf de F610: la correa HOLD_FIRM no retiene); 3.er resultado sin valor de RETIRARSE -> lista de David; sin intento | 21-dic t1 (Fable): causa leida, la correa real es la puerta de blancos a 16 bloques (leashFor), holdFirm pierde; F611 ademas plantaba en el centro con la puerta cerrada; F616 despachada (stand:leash: correa 3 + vista, 2 bloques dentro de la puerta abierta, seed 73300); sin intento | F616 RETIENE Y NO PAGA (21-dic, seed 73300): correa retiene 30/30, puerta cerrada 30/30, mata 0 = HUIR mejor; F620 escrita (hueco sin puerta); sin intento",
       "intentos": 0,
       "estancado": false
     },
@@ -69,7 +69,7 @@
   },
   "decisiones_pendientes": [
     "Lo anterior al 2026-12-20: estado_archivo_2026-12-20.json. Abiertas hoy: O10 tabla de aldea (a/b/c) en #5; issue #6 (revision semanal del 20-dic, no bloquea) (turnos de Fable, concurrencia de equipo.yml, pruebas a mano de F575/F576/F584/F586/F607, tabla de moral F601).",
-    "RETIRARSE: 3 resultados sin valor (F606/F610 = pelear, F611 no llega). Diagnostico de Fable hecho (21-dic): F616 es la ultima prueba contra cuerpo a cuerpo. Si no es TIENE SITIO, issue a David: (a) fundir RETIRARSE con HUIR, (b) dejarla solo para tiradores."
+    "RETIRARSE: F606/F610 = pelear, F611 no llega, F616 RETIENE Y NO PAGA pero la puerta acabo cerrada 30/30 (no midio el paso estrecho). F620 (hueco sin puerta) es la prueba que F616 no pudo hacer; si no es TIENE SITIO, issue a David: (a) fundir RETIRARSE con HUIR, (b) dejarla solo para tiradores. Sin mas vueltas de Fable."
   ],
   "despachadas": [
     "F589 (19-dic t5)",
@@ -93,9 +93,7 @@
     "F616,F617 (21-dic t1, Fable; un solo ejecutor): stand:leash en O3 (seed 73300) y sim:clean en O11 (seed 83600)",
     "F618,F619 (21-dic t3, Opus): carril de producto D-0034, niebla en la mesa + aviso de plan caido; un solo ejecutor, sin lote"
   ],
-  "lotes_en_curso": {
-    "F616": "despachada 21-dic t1 (preset t616-puerta, seed 73300)"
-  },
+  "lotes_en_curso": {},
   "pendiente_fable": [
     "ORDEN DE LA REVISION 2026-12-20 (cada turno de Fable toma los 2 primeros sin resolver, con sub-agentes para leer codigo en paralelo; al resolver uno, se borra de aqui). Lo anterior: estado_archivo_2026-12-20.json",
     "1. Orden azul que separa al rojo >= 6 s (F589 + F591: S* = 6 s; F602 el cebo no separa; p-pasillo de F583 atascado 8/30 sin diagnosticar) -> O11 y plan 2 de la indicacion 21.",
@@ -103,7 +101,7 @@
     "3. Moral desde el motor (F565 + F582, 2.o fallo; F601 salva con precio pax48 -17 pp): falta el termino de bajas de D-0031 y el estimador es ciego a refuerzos. Por defecto = David.",
     "4. Escena 1 (salida de cuatro) sin fila donde retirarse sea la jugada (F239 + F241: pelear gana) y sin medir con las ordenes del juego de hoy (HUIR, cuerno, leaderWait). Disenar el ensayo de la sesion 1.",
     "5. Fidelidad al plan (indicaciones 20-21): 3 planes a 16/64/100 guardias, sin medida todavia; las cadenas de ordenes ya cumplen (F510-F592).",
-    "6. Segun veredicto de F616 (NO RETIENE vuelve aqui una vez). F617 EN LA CORRIDA (21-dic): no hay fuga de estado; el arranque intacto de rout-avz es unit:15 sin instruccion inicial; unit-c - ctl-c E -0,22 (2,8 EE) = coste de la escuadra real, sin causa leida. Persecucion real: ENEMIGO_EN_FUGA lee geometria y solo corre dentro de un plan con fuerza; no hay PURSUE.",
+    "6. F616 RETIENE (puerta cerrada); F620 decide RETIRARSE sin Fable. F617 EN LA CORRIDA (21-dic): no hay fuga de estado; el arranque intacto de rout-avz es unit:15 sin instruccion inicial; unit-c - ctl-c E -0,22 (2,8 EE) = coste de la escuadra real, sin causa leida. Persecucion real: ENEMIGO_EN_FUGA lee geometria y solo corre dentro de un plan con fuerza; no hay PURSUE.",
     "7. Baja prioridad (no gastar turno de Fable salvo que lo de arriba este en vuelo): Remnant b8 atascado (F348 + F599 + F605, O5 cerrado); Termopilas (F462 + F517); r5h ~ r5o en AdvancedCore; v16 de mazmorra en techo; O9 por encima de 475; arquero de s4a4 (F596); HUIR frente a flee (F568); cola p90 de RETIRARSE 3,61 s; umbral riding10; tope de voleas F484; renombrar pursuitMeters; refugeLeaveCause y holdDrift miden desde el centro / la orden, no desde el puesto."
   ],
   "ultimo_por_rol": {
@@ -114,5 +112,8 @@
   "fable_dia": "2026-12-21",
   "fable_hoy": 1,
   "ultimo_fable": "2026-12-21T02:21:56Z",
-  "regla_escolta": "LEVANTADA por David (#5, 18-dic 16:15Z); aplicada en F564. Historia: estado_archivo_2026-12-20.json"
+  "regla_escolta": "LEVANTADA por David (#5, 18-dic 16:15Z); aplicada en F564. Historia: estado_archivo_2026-12-20.json",
+  "por_despachar": [
+    "F620 (21-dic t4, Opus): hueco sin puerta stand:gap en O3, seed 73300; esperar a que el ejecutor de F618+F619 (run 50717174757, en cola) arranque o termine: otro despacho de ejecutor lo cancelaria"
+  ]
 }
