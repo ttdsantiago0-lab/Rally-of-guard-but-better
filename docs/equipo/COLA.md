@@ -25,7 +25,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 - [[Indicaciones 2026-12-18]] (`docs/equipo/indicaciones/Indicaciones 2026-12-18.md`)
 
-## Vivas (44)
+## Vivas (46)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -73,6 +73,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F584]] | O3 | pendiente | 2026-12-19 | La crónica en el libro: las últimas peleas de la escuadra en el Ledger |
 | [[F614]] | O7 | pendiente | 2026-12-20 | Battle Planner v2, paso 2: pintar dónde forma cada escuadrón |
 | [[F616]] | O3 | lanzada | 2026-12-21 | RETIRARSE a la puerta con correa de verdad (`stand:leash`) |
+| [[F618]] | O7 | pendiente | 2026-12-21 | Niebla en la mesa, paso 1: lo lejano se ve congelado con la hora del último parte |
+| [[F619]] | O3 | pendiente | 2026-12-21 | "El plan cayó": aviso en el chat cuando una fuerza abandona su plan |
 
 ## Cerradas recientes (20 de 584; todas en las notas de objetivo)
 

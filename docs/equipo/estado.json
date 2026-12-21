@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-21T02:22:00Z",
+  "ultimo_turno": "2026-12-21T03:10:00Z",
   "dia": "2026-12-21",
   "turnos_hoy": {
     "orquestador": 2,
@@ -90,11 +90,11 @@
     "F611,F612 (20-dic t2, Fable; un solo ejecutor): retreat:stand en O3 (seed 73300) y rout:target en O11 (seed 83600)",
     "F613,F614 (20-dic t3, Opus; un solo ejecutor): rout version de juego seed 84700 + Battle Planner v2 paso 2",
     "F615 (20-dic t4, Opus): producto, modo general paso 1 (D-0021), sin lote",
-    "F616,F617 (21-dic t1, Fable; un solo ejecutor): stand:leash en O3 (seed 73300) y sim:clean en O11 (seed 83600)"
+    "F616,F617 (21-dic t1, Fable; un solo ejecutor): stand:leash en O3 (seed 73300) y sim:clean en O11 (seed 83600)",
+    "F618,F619 (21-dic t3, Opus): carril de producto D-0034, niebla en la mesa + aviso de plan caido; un solo ejecutor, sin lote"
   ],
   "lotes_en_curso": {
-    "F616": "despachada 21-dic t1 (preset t616-puerta, seed 73300)",
-    "F617": "despachada 21-dic t1 (preset t617-limpia, seed 83600)"
+    "F616": "despachada 21-dic t1 (preset t616-puerta, seed 73300)"
   },
   "pendiente_fable": [
     "ORDEN DE LA REVISION 2026-12-20 (cada turno de Fable toma los 2 primeros sin resolver, con sub-agentes para leer codigo en paralelo; al resolver uno, se borra de aqui). Lo anterior: estado_archivo_2026-12-20.json",
@@ -103,7 +103,7 @@
     "3. Moral desde el motor (F565 + F582, 2.o fallo; F601 salva con precio pax48 -17 pp): falta el termino de bajas de D-0031 y el estimador es ciego a refuerzos. Por defecto = David.",
     "4. Escena 1 (salida de cuatro) sin fila donde retirarse sea la jugada (F239 + F241: pelear gana) y sin medir con las ordenes del juego de hoy (HUIR, cuerno, leaderWait). Disenar el ensayo de la sesion 1.",
     "5. Fidelidad al plan (indicaciones 20-21): 3 planes a 16/64/100 guardias, sin medida todavia; las cadenas de ordenes ya cumplen (F510-F592).",
-    "6. Segun veredictos de F616 (NO RETIENE vuelve aqui una vez) y F617 (EN LA CORRIDA vuelve aqui; FUGA DE ESTADO: decir que filas con instrucciones quedan contaminadas y disenar la regresion de base nueva). Persecucion real: ENEMIGO_EN_FUGA lee geometria y solo corre dentro de un plan con fuerza; no hay PURSUE.",
+    "6. Segun veredicto de F616 (NO RETIENE vuelve aqui una vez). F617 EN LA CORRIDA (21-dic): no hay fuga de estado; el arranque intacto de rout-avz es unit:15 sin instruccion inicial; unit-c - ctl-c E -0,22 (2,8 EE) = coste de la escuadra real, sin causa leida. Persecucion real: ENEMIGO_EN_FUGA lee geometria y solo corre dentro de un plan con fuerza; no hay PURSUE.",
     "7. Baja prioridad (no gastar turno de Fable salvo que lo de arriba este en vuelo): Remnant b8 atascado (F348 + F599 + F605, O5 cerrado); Termopilas (F462 + F517); r5h ~ r5o en AdvancedCore; v16 de mazmorra en techo; O9 por encima de 475; arquero de s4a4 (F596); HUIR frente a flee (F568); cola p90 de RETIRARSE 3,61 s; umbral riding10; tope de voleas F484; renombrar pursuitMeters; refugeLeaveCause y holdDrift miden desde el centro / la orden, no desde el puesto."
   ],
   "ultimo_por_rol": {
