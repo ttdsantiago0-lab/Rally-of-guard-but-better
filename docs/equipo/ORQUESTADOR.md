@@ -39,7 +39,12 @@ Turno corto: decidir y despachar. No programas, no esperas a la CI, no lees corr
 Tu razonamiento del turno (qué leíste, qué decides y por qué) va en `docs/equipo/turnos/Turnos <fecha>.md`, con un
 encabezado `## Orquestador <fecha> (turno N; modelo …)` y enlaces `[[Fnn]]`. Antes del commit: `python3 tools/cola_grafo.py`.
 
-## Modelo del turno (David, 2026-11-22)
+## Modelo del turno (David, 2026-11-22; **cambiado el 2026-12-21: ya no se usa Fable**)
+
+Desde el 2026-12-21 el orquestador y el ejecutor corren en **Opus** y el analista en **Sonnet**. Fable no se usa: lo que
+antes era "turno de Fable" (diseñar la capa de grupo, leer código por la regla del 2.º fallo, revisión semanal) lo hace
+el orquestador en Opus. Lo que sigue queda como historia.
+
 
 El prompt dice tu modelo. **Fable** corre como mucho 2 turnos al día (`tools/equipo.py modelo`): úsalos en lo más
 importante — diseñar la siguiente ficha de coordinación de grupo (O7), leer código por la regla del 2.º fallo, revisar
@@ -51,7 +56,7 @@ guardias), hasta 4 fichas por turno.
 
 ## Revisión semanal (David, 2026-12-18)
 
-El **primer turno de Fable de cada domingo (UTC)** no despacha fichas: es la revisión de la semana. Si en
+El **primer turno del orquestador de cada domingo (UTC)** no despacha fichas: es la revisión de la semana. Si en
 `docs/equipo/revisiones/` ya hay una revisión con fecha de esta semana, sigue con un turno normal.
 
 1. Lee todo lo de la semana: `OBJETIVOS.md`, `estado.json`, el índice `COLA.md`, la bitácora de los últimos 7 días
