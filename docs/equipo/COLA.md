@@ -25,7 +25,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 - [[Indicaciones 2026-12-18]] (`docs/equipo/indicaciones/Indicaciones 2026-12-18.md`)
 
-## Vivas (43)
+## Vivas (44)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -72,6 +72,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F576]] | O3 | hecha | 2026-12-18 | Línea de crónica en el chat al cerrar la pelea de una escuadra |
 | [[F584]] | O3 | pendiente | 2026-12-19 | La crónica en el libro: las últimas peleas de la escuadra en el Ledger |
 | [[F614]] | O7 | pendiente | 2026-12-20 | Battle Planner v2, paso 2: pintar dónde forma cada escuadrón |
+| [[F623]] | O11 | pendiente | 2026-12-21 | D-0036: ¿gana el control de F621 por la distancia o por los caballos? 2.ª semilla |
 
 ## Cerradas recientes (20 de 590; todas en las notas de objetivo)
 
@@ -95,7 +96,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F618]] | O7 | NO PISA |
 | [[F619]] | O3 | NO PISA |
 | [[F620]] | O3 | NO PAGA |
-| [[F621]] | O11 | (en [[Turnos 2026-12-21]]) NO |
+| [[F621]] | O11 | (en [[Turnos 2026-12-21]]) Veredicto nuevo: [[F621]] NO (intento 1 en O11, ya anotado por el analista). Su control `m0` ganó 30/30, Ē +0,582. |
 | [[F622]] | O3 | (en [[Turnos 2026-12-21]]) Veredicto nuevo: [[F622]] NO ERA LA PUERTA (sin intento); punto 2 de `pendiente_fable` reescrito con el dato (camino nulo con puerta abierta vs hueco)… |
 
 ## Objetivos
