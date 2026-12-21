@@ -25,7 +25,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 - [[Indicaciones 2026-12-18]] (`docs/equipo/indicaciones/Indicaciones 2026-12-18.md`)
 
-## Vivas (45)
+## Vivas (44)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -73,13 +73,11 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F584]] | O3 | pendiente | 2026-12-19 | La crónica en el libro: las últimas peleas de la escuadra en el Ledger |
 | [[F614]] | O7 | pendiente | 2026-12-20 | Battle Planner v2, paso 2: pintar dónde forma cada escuadrón |
 | [[F616]] | O3 | lanzada | 2026-12-21 | RETIRARSE a la puerta con correa de verdad (`stand:leash`) |
-| [[F617]] | O11 | lanzada | 2026-12-21 | ¿Se cuela estado de una corrida a la siguiente? `unit:15` y AVANZAR con la sim limpia (`sim:clean`) |
 
-## Cerradas recientes (20 de 583; todas en las notas de objetivo)
+## Cerradas recientes (20 de 584; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F595]] | O4 | SE MANTIENE |
 | [[F596]] | O2 | CONFIRMA |
 | [[F597]] | O3 | ES LEADERWAIT: casa def 6,77 de 8, sin leaderWait 5,47 (+1,30, 4,6 EE); sin weaponOnHit 7,00 (−0,7 EE) |
 | [[F598]] | O7 | SE MANTIENE, M\* hoy ≈ 48,4 (≈ 1,51×); unión F413 + F415 + F598 n = 90, 3 semillas: M\* ≈ 47,8 (≈ 1,49×) |
@@ -99,6 +97,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F612]] | O11 | (en [[Turnos 2026-12-20]]) REMATA |
 | [[F613]] | O11 | (en [[Turnos 2026-12-20]]) Veredicto nuevo: [[F613]] REMATA EN JUEGO (sin intento en O11; falta quebrar, no rematar; issue #7). [[F611]] sigue en |
 | [[F615]] | O7 | Veredicto: HECHA |
+| [[F617]] | O11 | EN LA CORRIDA |
 
 ## Objetivos
 
