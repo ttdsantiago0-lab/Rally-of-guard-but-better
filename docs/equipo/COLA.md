@@ -25,7 +25,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 - [[Indicaciones 2026-12-18]] (`docs/equipo/indicaciones/Indicaciones 2026-12-18.md`)
 
-## Vivas (46)
+## Vivas (44)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -72,16 +72,12 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F576]] | O3 | hecha | 2026-12-18 | Línea de crónica en el chat al cerrar la pelea de una escuadra |
 | [[F584]] | O3 | pendiente | 2026-12-19 | La crónica en el libro: las últimas peleas de la escuadra en el Ledger |
 | [[F614]] | O7 | pendiente | 2026-12-20 | Battle Planner v2, paso 2: pintar dónde forma cada escuadrón |
-| [[F618]] | O7 | lanzada | 2026-12-21 | Niebla en la mesa, paso 1: lo lejano se ve congelado con la hora del último parte |
-| [[F619]] | O3 | lanzada | 2026-12-21 | "El plan cayó": aviso en el chat cuando una fuerza abandona su plan |
 | [[F620]] | O3 | pendiente | 2026-12-21 | RETIRARSE a un hueco sin puerta (`stand:gap`) |
 
-## Cerradas recientes (20 de 585; todas en las notas de objetivo)
+## Cerradas recientes (20 de 587; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F597]] | O3 | ES LEADERWAIT: casa def 6,77 de 8, sin leaderWait 5,47 (+1,30, 4,6 EE); sin weaponOnHit 7,00 (−0,7 EE) |
-| [[F598]] | O7 | SE MANTIENE, M\* hoy ≈ 48,4 (≈ 1,51×); unión F413 + F415 + F598 n = 90, 3 semillas: M\* ≈ 47,8 (≈ 1,49×) |
 | [[F599]] | O5 | (en [[Turnos 2026-12-19]]) Veredictos nuevos: |
 | [[F600]] | O4 | AZAR |
 | [[F601]] | O7 | (en [[Turnos 2026-12-19]]) Veredictos nuevos desde el turno 24: |
@@ -100,6 +96,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F615]] | O7 | Veredicto: HECHA |
 | [[F616]] | O3 | RETIENE Y NO PAGA |
 | [[F617]] | O11 | EN LA CORRIDA |
+| [[F618]] | O7 | NO PISA |
+| [[F619]] | O3 | NO PISA |
 
 ## Objetivos
 
