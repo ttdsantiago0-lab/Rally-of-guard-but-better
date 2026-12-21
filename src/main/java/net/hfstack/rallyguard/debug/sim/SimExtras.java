@@ -142,6 +142,7 @@ public final class SimExtras {
         net.hfstack.rallyguard.command.InstructionRunner.simHoldFirm = s.tags().contains("hold:firm"); // F310
         net.hfstack.rallyguard.command.InstructionRunner.simHoldFirmOff = s.tags().contains("off:holdFirm"); // F506
         net.hfstack.rallyguard.command.InstructionRunner.simHoldNoKite = s.tags().contains("hold:nokite"); // F310
+        net.hfstack.rallyguard.order.CommandTargeting.simStandLeash = s.tags().contains("stand:leash"); // F616
         net.hfstack.rallyguard.compat.ScorchedGunsCompat.simButt = s.tags().contains("gun:butt"); // F326 (sim only)
         buttTagged = s.tags().contains("gun:butt"); // F328
         net.hfstack.rallyguard.compat.ScorchedGunsCompat.simOwnGoal = s.tags().contains("gun:own"); // F338 (sim only)
@@ -304,6 +305,7 @@ public final class SimExtras {
         resetPursuit(); // F87
         resetPlanUnits(); // F164
         EXTRA.clear();
+        if (net.hfstack.rallyguard.order.CommandTargeting.simStandLeash) EXTRA.put("act:gateLeash", 0.0D); // F616: 0 is measured
         highGroundY = Integer.MIN_VALUE; // F115
         highAlive = 0;
         highUp = 0;
@@ -370,6 +372,13 @@ public final class SimExtras {
             try {
                 Vec3 back = Vec3.directionFromRotation(0, blueYaw + 180.0F).multiply(1, 0, 1).normalize();
                 InstructionRunner.retreatPoint = blueAt.add(back.scale(Double.parseDouble(refuge)));
+                net.minecraft.core.BlockPos door = net.hfstack.rallyguard.debug.SimRunner.refugeDoor();
+                if (net.hfstack.rallyguard.order.CommandTargeting.simStandLeash && door != null) {
+                    // F616 (sim only, tag stand:leash): the stand point is 2 blocks inside the refuge door, not the centre
+                    double in = Math.signum(InstructionRunner.retreatPoint.z - (door.getZ() + 0.5D));
+                    InstructionRunner.retreatPoint = new Vec3(door.getX() + 0.5D, InstructionRunner.retreatPoint.y, door.getZ() + 0.5D + 2.0D * in);
+                    EXTRA.put("standPointInDoor", 2.0D);
+                }
             } catch (NumberFormatException ignored) {
                 // no refuge
             }

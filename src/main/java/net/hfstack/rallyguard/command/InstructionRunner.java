@@ -920,6 +920,17 @@ public final class InstructionRunner {
         InstructionInterpreter.reset();
     }
 
+    /**
+     * F617 (sim only, tag {@code sim:clean}; never called in the game): empties EVERY static per-guard / per-unit map
+     * of this class (units with {@link #stop}, doctrine, hold-back, hold-firm, the sim's real bounds and flank sides)
+     * so nothing of one sim run reaches the next. {@link #release} only clears guards still in DOCTRINE.
+     */
+    public static void simReset() {
+        clearAll();
+        SIM_REAL_BOUNDS.clear();
+        SIM_FLANK_SIDE.clear();
+    }
+
     /** The subgroups currently under an instruction, for /rally debug and the card: "key=INSTR/FAMILY". */
     public static List<String> describe() {
         List<String> out = new ArrayList<>();

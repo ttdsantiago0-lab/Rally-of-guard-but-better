@@ -214,6 +214,13 @@ public final class GuardStanceHandler {
         double leash = CommandTargeting.leashFor(guard);
         if (post != null && newTarget.distanceToSqr(Vec3.atCenterOf(post)) > leash * leash
                 && !net.hfstack.rallyguard.veterancy.Veterancy.isReckless(guard)) { // E2A: reckless ignores the leash
+            if (CommandTargeting.standLeashed(guard)) net.hfstack.rallyguard.debug.sim.SimExtras.count("act:gateLeash"); // F616
+            event.setCanceled(true);
+            return;
+        }
+        if (CommandTargeting.standLeashed(guard) && !guard.getSensing().hasLineOfSight(newTarget)) {
+            // F616 (sim only, tag stand:leash): a planted guard never takes a target it cannot see (no walking out to look)
+            net.hfstack.rallyguard.debug.sim.SimExtras.count("act:gateLeash");
             event.setCanceled(true);
             return;
         }
@@ -490,6 +497,13 @@ public final class GuardStanceHandler {
         BlockPos post = CommandTargeting.postOf(guard);
         double leash = CommandTargeting.leashFor(guard);
         if (current != null && post != null && current.distanceToSqr(Vec3.atCenterOf(post)) > leash * leash) {
+            if (CommandTargeting.standLeashed(guard)) net.hfstack.rallyguard.debug.sim.SimExtras.count("act:gateLeash"); // F616
+            CommandTargeting.disengage(guard);
+            current = null;
+        }
+        // F616 (sim only, tag stand:leash): a planted guard does not keep a target it cannot see
+        if (current != null && CommandTargeting.standLeashed(guard) && !guard.getSensing().hasLineOfSight(current)) {
+            net.hfstack.rallyguard.debug.sim.SimExtras.count("act:gateLeash");
             CommandTargeting.disengage(guard);
             current = null;
         }

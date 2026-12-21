@@ -58,6 +58,8 @@ public final class SimArena {
     public boolean villageRowB;
     /** F44: set per run by the runner (sim tag {@code village:openDoors}): house doors are placed open. */
     public boolean villageOpenDoors;
+    /** F616 (sim tag {@code stand:leash}): the refuge house's door is placed open (closed without the tag, as in F50). */
+    public boolean refugeOpenDoor;
     /** F50: the refuge house's door (lower half) while one is built this run, else null; interior bounds inclusive. */
     @Nullable
     public BlockPos refugeDoor;
@@ -402,7 +404,7 @@ public final class SimArena {
         BlockPos door = new BlockPos(hx, y, hz + wz * toBlue);
         if (Math.abs(door.getZ() - cz) >= half()) return;
         BlockState d = Blocks.OAK_DOOR.defaultBlockState().setValue(DoorBlock.FACING, toBlue > 0 ? Direction.SOUTH : Direction.NORTH)
-                .setValue(DoorBlock.OPEN, false);
+                .setValue(DoorBlock.OPEN, refugeOpenDoor); // F616: open under stand:leash
         place(door, d.setValue(DoorBlock.HALF, DoubleBlockHalf.LOWER));
         place(door.above(), d.setValue(DoorBlock.HALF, DoubleBlockHalf.UPPER));
         place(door.above(2), wall); // the lintel

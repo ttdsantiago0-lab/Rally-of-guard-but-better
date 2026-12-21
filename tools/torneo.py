@@ -10613,6 +10613,71 @@ def gen_rout613(seeds=30):
     assert len(presets['t613-rout']['scenarios']) == 3
     save(d); print(','.join(presets))
 
+def gen_puerta616(seeds=30):
+    """F616 (O3): RETIRARSE a la puerta con correa de verdad (stand:leash, Java solo sim: correa 3 para el cuerpo a
+    cuerpo plantado, sin blanco fuera de la vista, punto 2 bloques dentro de la puerta, puerta abierta). Copias exactas
+    (assert) de F611 para R en {16, 32, 80}: pelea = t611-rR-pelea, huir = t611-rR-huir, puerta = t611-rR-stand +
+    stand:leash + hold:nokite. Preset t616-puerta, 9 filas, n = 30, 2 min, mods=bestiario, seed 73300."""
+    d = load()
+    rows = []
+    for r in (16, 32, 80):
+        rows += [(f't616-r{r}-pelea', f't611-r{r}-pelea', {}), (f't616-r{r}-huir', f't611-r{r}-huir', {}),
+                 (f't616-r{r}-puerta', f't611-r{r}-stand', {'tags': ['stand:leash', 'hold:nokite']})]
+    presets = _copies(d, tuple(rows), 't616-', 'F616', lambda sid: 't616-puerta', seeds)
+    by = {sc['id']: sc for sc in d['scenarios']}
+    for sid, base, ch in rows:
+        a = {k: v for k, v in by[sid].items() if k not in ('id', 'note')}
+        b = json.loads(json.dumps({k: v for k, v in by[base].items() if k not in ('id', 'note')}))
+        for t in ch.get('tags', ()):
+            assert t not in b['tags'], (base, t)
+        b['tags'] += list(ch.get('tags', ()))
+        if a != b:
+            raise SystemExit(f'F616: {sid} difiere de {base} + {ch}; no se guarda nada')
+        assert a['minutes'] == 2 and 'refuge:house' in a['tags'], sid
+    assert 'retreat:stand' in by['t616-r16-puerta']['tags'] and 'stand:leash' not in by['t616-r16-pelea']['tags']
+    assert by['t616-r80-puerta']['red']['count'] == 80
+    presets['t616-puerta']['minutes'] = 2
+    assert len(presets['t616-puerta']['scenarios']) == 9
+    save(d); print(','.join(presets))
+
+def gen_limpia617(seeds=30):
+    """F617 (O11): ¿se cuela estado de una corrida a la siguiente? sim:clean (Java solo sim: InstructionRunner.simReset
+    al empezar y al terminar la corrida). Copias exactas (assert) de t604-m75-ns, filas en este orden (la CI corre las
+    filas del preset en orden para cada semilla): ctl, ctl-c, unit-c, avz-c, rout-unit-c, rout-avz-c, avz (sucia),
+    rout-avz (sucia, justo detrás de avz como en F612). Preset t617-limpia, 8 filas, n = 30, 3 min, sin mods,
+    seed 83600 (pareada con F601/F604/F609/F612)."""
+    d = load()
+    base = 't604-m75-ns'
+    c = ['sim:clean']
+    unit = ['unit:15', 'unitInstr:U1=MANTENER_LINEA@0']
+    avz = ['unit:15', 'unitInstr:U1=AVANZAR@15']
+    rows = (('t617-ctl', base, {}),
+            ('t617-ctl-c', base, {'tags': c}),
+            ('t617-unit-c', base, {'tags': c + unit}),
+            ('t617-avz-c', base, {'tags': c + avz}),
+            ('t617-rout-unit-c', base, {'tags': c + unit + ['rout:target']}),
+            ('t617-rout-avz-c', base, {'tags': c + avz + ['rout:target']}),
+            ('t617-avz', base, {'tags': avz}),
+            ('t617-rout-avz', base, {'tags': avz + ['rout:target']}))
+    presets = _copies(d, rows, 't617-', 'F617', lambda sid: 't617-limpia', seeds)
+    by = {sc['id']: sc for sc in d['scenarios']}
+    for sid, b0, ch in rows:
+        a = {k: v for k, v in by[sid].items() if k not in ('id', 'note')}
+        b = json.loads(json.dumps({k: v for k, v in by[b0].items() if k not in ('id', 'note')}))
+        for t in ch.get('tags', ()):
+            assert not any(x.split(':')[0] == t.split(':')[0] for x in b['tags']), (b0, t)
+        b['tags'] += list(ch.get('tags', ()))
+        if a != b:
+            raise SystemExit(f'F617: {sid} difiere de {b0} + {ch}; no se guarda nada')
+        assert a['minutes'] == 3 and 'instruction:MANTENER_LINEA' in a['tags'], sid
+    # las filas sucias 7 y 8 son las de F612 (avz, rout-avz) salvo el id
+    for mine, old in (('t617-avz', 't612-avz'), ('t617-rout-avz', 't612-rout-avz')):
+        if old in by:
+            assert sorted(by[mine]['tags']) == sorted(by[old]['tags']), (mine, old)
+    presets['t617-limpia']['minutes'] = 3
+    assert presets['t617-limpia']['scenarios'] == [r[0] for r in rows]
+    save(d); print(','.join(presets))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     for _n, _f in (('gen-ordmantener322', gen_ordmantener322), ('gen-cabhoy323', gen_cabhoy323),
@@ -10709,7 +10774,7 @@ if __name__ == '__main__':
                    ('gen-espejo507', gen_espejo507), ('gen-espejo508', gen_espejo508),
                    ('gen-aldea509', gen_aldea509), ('gen-fresh510', gen_fresh510),
                    ('gen-prio511', gen_prio511), ('gen-prio512', gen_prio512),
-                   ('gen-mobprio513', gen_mobprio513), ('gen-squad515', gen_squad515), ('gen-cadena521', gen_cadena521), ('gen-huecos546', gen_huecos546), ('gen-huecos548', gen_huecos548), ('gen-regplan549', gen_regplan549), ('gen-cabtecho550', gen_cabtecho550), ('gen-pared551', gen_pared551), ('gen-aldea553', gen_aldea553), ('gen-blazeprio554', gen_blazeprio554), ('gen-fitcalm556', gen_fitcalm556), ('gen-noadv558', gen_noadv558), ('gen-tope559', gen_tope559), ('gen-tope561', gen_tope561), ('gen-huida562', gen_huida562), ('gen-vida564', gen_vida564), ('gen-confianza565', gen_confianza565), ('gen-confianza582', gen_confianza582), ('gen-plan583', gen_plan583), ('gen-moral601', gen_moral601), ('gen-moral604', gen_moral604), ('gen-fuga609', gen_fuga609), ('gen-rem605', gen_rem605), ('gen-cebo602', gen_cebo602), ('gen-plan587', gen_plan587), ('gen-causa597', gen_causa597), ('gen-o3juego606', gen_o3juego606), ('gen-donde610', gen_donde610), ('gen-stand611', gen_stand611), ('gen-rout612', gen_rout612), ('gen-rout613', gen_rout613), ('gen-gap589', gen_gap589), ('gen-gap591', gen_gap591), ('gen-huir566', gen_huir566), ('gen-arma567', gen_arma567), ('gen-culata569', gen_culata569), ('gen-aa573', gen_aa573), ('gen-culata574', gen_culata574), ('gen-espera571', gen_espera571), ('gen-orden580', gen_orden580), ('gen-camello581', gen_camello581), ('gen-o2juego572', gen_o2juego572),
+                   ('gen-mobprio513', gen_mobprio513), ('gen-squad515', gen_squad515), ('gen-cadena521', gen_cadena521), ('gen-huecos546', gen_huecos546), ('gen-huecos548', gen_huecos548), ('gen-regplan549', gen_regplan549), ('gen-cabtecho550', gen_cabtecho550), ('gen-pared551', gen_pared551), ('gen-aldea553', gen_aldea553), ('gen-blazeprio554', gen_blazeprio554), ('gen-fitcalm556', gen_fitcalm556), ('gen-noadv558', gen_noadv558), ('gen-tope559', gen_tope559), ('gen-tope561', gen_tope561), ('gen-huida562', gen_huida562), ('gen-vida564', gen_vida564), ('gen-confianza565', gen_confianza565), ('gen-confianza582', gen_confianza582), ('gen-plan583', gen_plan583), ('gen-moral601', gen_moral601), ('gen-moral604', gen_moral604), ('gen-fuga609', gen_fuga609), ('gen-rem605', gen_rem605), ('gen-cebo602', gen_cebo602), ('gen-plan587', gen_plan587), ('gen-causa597', gen_causa597), ('gen-o3juego606', gen_o3juego606), ('gen-donde610', gen_donde610), ('gen-stand611', gen_stand611), ('gen-rout612', gen_rout612), ('gen-rout613', gen_rout613), ('gen-puerta616', gen_puerta616), ('gen-limpia617', gen_limpia617), ('gen-gap589', gen_gap589), ('gen-gap591', gen_gap591), ('gen-huir566', gen_huir566), ('gen-arma567', gen_arma567), ('gen-culata569', gen_culata569), ('gen-aa573', gen_aa573), ('gen-culata574', gen_culata574), ('gen-espera571', gen_espera571), ('gen-orden580', gen_orden580), ('gen-camello581', gen_camello581), ('gen-o2juego572', gen_o2juego572),
                    ('gen-mobprio516', gen_mobprio516), ('gen-puente517', gen_puente517),
                    ('gen-mobprio519', gen_mobprio519), ('gen-vetprio522', gen_vetprio522),
                    ('gen-rankmele523', gen_rankmele523), ('gen-outnum524', gen_outnum524),

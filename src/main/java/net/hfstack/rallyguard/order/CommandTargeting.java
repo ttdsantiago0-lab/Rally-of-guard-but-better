@@ -145,8 +145,19 @@ public final class CommandTargeting {
         return net.hfstack.rallyguard.force.Leadership.pursuitFactor(guard);
     }
 
+    /** F616 (sim only, tag {@code stand:leash}; always false in the game): a melee guard of a unit planted by an
+     *  instruction ({@code InstructionRunner.holdFirm}) gets the testudo's short leash, and a planted guard (melee or
+     *  bow) takes no target it cannot see (GuardStanceHandler). Off without the tag. */
+    public static boolean simStandLeash;
+
+    /** F616: whether the stand:leash rule applies to this guard (tag on and its unit planted by an instruction). */
+    public static boolean standLeashed(Guard guard) {
+        return simStandLeash && net.hfstack.rallyguard.command.InstructionRunner.holdFirm(guard.getUUID());
+    }
+
     public static double leashFor(Guard guard) {
         WeaponProfile weapon = WeaponProfile.forGuard(guard);
+        if (weapon == null && standLeashed(guard)) return net.hfstack.rallyguard.combat.Testudo.LEASH; // F616 (sim only)
         // 2026-11-06 escort v1: a melee escort stays close to the one it escorts (its post rides along with it).
         if (weapon == null && !Escort.old() && Escort.escorting(guard)) return Escort.LEASH;
         // 2026-11-06 testudo: a shield in the block fights what reaches its place, it never breaks ranks to chase

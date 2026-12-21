@@ -107,6 +107,14 @@ public final class SimRunner {
     private static ServerPlayer player;
     private static ServerLevel level;
     private static SimArena arena;
+    /** F617: this run has the tag sim:clean (InstructionRunner.simReset at start and end). */
+    private static boolean simClean;
+
+    /** F616: the refuge house's door this run (null when none is built). */
+    @javax.annotation.Nullable
+    public static net.minecraft.core.BlockPos refugeDoor() {
+        return arena == null ? null : arena.refugeDoor;
+    }
     private static SimScenario.Matrix matrix;
     private static final Deque<Job> QUEUE = new ArrayDeque<>();
     private static final List<SimRun> RUNS = new ArrayList<>();
@@ -642,6 +650,8 @@ public final class SimRunner {
         RIDE_LAST.clear(); // F581
         RIDE_DIST.clear();
         camelSitSec = 0;
+        simClean = scenario.tags().contains("sim:clean"); // F617
+        if (simClean) net.hfstack.rallyguard.command.InstructionRunner.simReset(); // F617: before any guard is made
         SimProbe.begin();
         net.hfstack.rallyguard.debug.sim.SimExtras.begin(scenario); // E3B block S
         net.hfstack.rallyguard.debug.sim.SimGround.begin(level, scenario); // F204: item count; tag noloot
@@ -682,6 +692,7 @@ public final class SimRunner {
         if (repaired > 0) net.hfstack.rallyguard.debug.sim.SimExtras.put("arenaRepaired", repaired);
         arena.villageRowB = scenario.tags().contains("village:rowB"); // F29: the village without row A
         arena.villageOpenDoors = scenario.tags().contains("village:openDoors"); // F44: doors placed open
+        arena.refugeOpenDoor = scenario.tags().contains("stand:leash"); // F616: the refuge door placed open
         net.hfstack.rallyguard.combat.Breach.reset(scenario.tags().contains("door:breach")); // F46: open the door in the way
         arena.terrain(terrain, bx, bz, rx, rz, job.seed());
         if (scenario.tags().contains("refuge:house")) refugeHouse(bx, bz, blueYaw); // F50: the refuge is a house with a door
@@ -2127,6 +2138,8 @@ public final class SimRunner {
         List<Guard> simGuards = new ArrayList<>(guardsOf(0));
         simGuards.addAll(guardsOf(1));
         net.hfstack.rallyguard.command.InstructionRunner.release(simGuards); // E3B G3
+        if (simClean) net.hfstack.rallyguard.command.InstructionRunner.simReset(); // F617 (tag sim:clean)
+        simClean = false;
         net.hfstack.rallyguard.force.ForceBrain.forget(SIM_OWNER, SIM_SQUAD); // E3B R4: no state carried between runs
         net.hfstack.rallyguard.force.ForceBrain.forget(SIM_RED, SIM_RED_SQUAD);
         if (ForceRegistry.get(level).dissolve(SIM_OWNER, SIM_SQUAD)) {
@@ -2237,6 +2250,7 @@ public final class SimRunner {
         net.hfstack.rallyguard.command.InstructionInterpreter.simArriveHold = false; // F436
         net.hfstack.rallyguard.command.InstructionInterpreter.simArriveHoldLos = false; // F449
         net.hfstack.rallyguard.command.InstructionInterpreter.simRetreatStand = false; // F611
+        net.hfstack.rallyguard.order.CommandTargeting.simStandLeash = false; // F616: never leaks into play
         net.hfstack.rallyguard.event.GuardStanceHandler.simRoutTarget = false; // F612
         net.hfstack.rallyguard.event.GuardStanceHandler.simRoutGame = false; // F613
         net.hfstack.rallyguard.combat.FieldManual.simNoCreepers = false;
