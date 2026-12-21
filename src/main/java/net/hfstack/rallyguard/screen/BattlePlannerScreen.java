@@ -1018,6 +1018,7 @@ public class BattlePlannerScreen extends Screen {
 
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float delta) {
+        fogRefresh();
         buildMap();
         mouseNowX = mouseX;
         mouseNowY = mouseY;
@@ -1071,7 +1072,8 @@ public class BattlePlannerScreen extends Screen {
         if (!inMap(sx, sz)) return;
         String path = strOf(u, "path", "");
         String arch = strOf(u, "arch", "");
-        int color = arch.isEmpty() ? 0xFF5599FF : GuardCommandScreen.archetypeColor(arch);
+        long age = longOf(u, "age");
+        int color = age > 0 ? FOG_GREY : arch.isEmpty() ? 0xFF5599FF : GuardCommandScreen.archetypeColor(arch);
         boolean selected = path.equalsIgnoreCase(selectedUnit);
         List<double[]> dots = tokenDots.get(path);
         double ppb = pxPerBlock();
@@ -1107,21 +1109,62 @@ public class BattlePlannerScreen extends Screen {
         } else {
             g.fill(sx - 2, sz - 2, sx + 3, sz + 3, 0xFF8A7A6A);
         }
-        g.drawString(this.font, fit(shortPath(path), 60), sx + 6, sz + 8, selected ? 0xFFFFFF : 0xF0E6D0, true);
+        g.drawString(this.font, fit(shortPath(path), 60), sx + 6, sz + 8, selected ? 0xFFFFFF : age > 0 ? 0xA0A0A0 : 0xF0E6D0, true);
+        if (age > 0) g.drawString(this.font, ageLabel(age), sx + 6, sz + 17, 0xA0A0A0, true); // F618: last report's age
+    }
+
+    /** F618: fog - the grey of a token known only by an old report. */
+    private static final int FOG_GREY = 0xFF8A8A8A;
+    private long lastFogRefresh;
+
+    private static long longOf(JsonObject o, String key) {
+        try {
+            return o.has(key) ? o.get(key).getAsLong() : 0L;
+        } catch (RuntimeException e) {
+            return 0L;
+        }
+    }
+
+    /** F618: "N s ago" / "N min ago". */
+    private static Component ageLabel(long seconds) {
+        return seconds < 60 ? Component.translatable("gui.rallyguard.planner.fog_age_s", seconds)
+                : Component.translatable("gui.rallyguard.planner.fog_age_min", seconds / 60);
+    }
+
+    /**
+     * F618: while the fog hides something, ask the server for the state every 5 s so a courier's arrival shows
+     * (never while typing in a text box: the refresh rebuilds the widgets).
+     */
+    private void fogRefresh() {
+        if (!state.has("fog") || !state.get("fog").getAsBoolean() || getFocused() instanceof EditBox) return;
+        long t = System.currentTimeMillis();
+        if (t - lastFogRefresh < 5000L) return;
+        boolean fogged = false;
+        for (JsonObject f : forces()) {
+            for (String list : new String[]{"units", "enemies"}) {
+                if (!f.has(list)) continue;
+                for (JsonElement e : f.getAsJsonArray(list)) if (longOf(e.getAsJsonObject(), "age") > 0) fogged = true;
+            }
+        }
+        if (!fogged) return;
+        lastFogRefresh = t;
+        send("refresh", new JsonObject());
     }
 
     private void drawEnemy(GuiGraphics g, JsonObject en) {
         int sx = toScreenX(en.get("x").getAsDouble()), sz = toScreenZ(en.get("z").getAsDouble());
         if (!inMap(sx, sz)) return;
-        g.fill(sx - 3, sz - 3, sx + 4, sz + 4, 0xFF400000);
-        g.fill(sx - 2, sz - 2, sx + 3, sz + 3, 0xFFFF3333);
+        long age = longOf(en, "age");
+        g.fill(sx - 3, sz - 3, sx + 4, sz + 4, age > 0 ? 0xFF303030 : 0xFF400000);
+        g.fill(sx - 2, sz - 2, sx + 3, sz + 3, age > 0 ? FOG_GREY : 0xFFFF3333);
         StringBuilder label = new StringBuilder(String.valueOf(intOf(en, "count", 0)));
         int ranged = intOf(en, "ranged", 0), flyers = intOf(en, "flyers", 0), bosses = intOf(en, "bosses", 0);
         if (ranged > 0) label.append(" ➶").append(ranged);
         if (flyers > 0) label.append(" ✈").append(flyers);
         if (bosses > 0) label.append(" ☠").append(bosses);
         if (en.has("fleeing") && en.get("fleeing").getAsBoolean()) label.append(" ⇢");
-        g.drawString(this.font, label.toString(), sx + 5, sz - 4, 0xFF7070, true);
+        g.drawString(this.font, label.toString(), sx + 5, sz - 4, age > 0 ? 0xA0A0A0 : 0xFF7070, true);
+        if (age > 0) g.drawString(this.font, ageLabel(age), sx + 5, sz + 5, 0xA0A0A0, true); // F618
     }
 
     /** The plan's links as arrows from the reference unit to the acting one (AMBUSH: to its wait point). */

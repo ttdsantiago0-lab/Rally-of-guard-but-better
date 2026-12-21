@@ -115,6 +115,13 @@ public final class RallyConfig {
     // E3B P - Battle Planner v2
     public static final ModConfigSpec.BooleanValue PLANNER_V2_LINKS, SCENARIOS_ENABLED, FILL_POLICY;
     public static final ModConfigSpec.IntValue SCENARIO_AMBUSH_RANGE, SCENARIO_WAVE_SIZE, SCENARIO_STRUCTURE_RADIUS;
+    /** F618 (D-0034): fog on the planning table - far units show their last report, renewed by a courier. */
+    public static final ModConfigSpec.BooleanValue PLANNER_FOG;
+    public static final ModConfigSpec.IntValue FOG_LIVE_RADIUS;
+    public static final ModConfigSpec.DoubleValue FOG_COURIER_SPEED;
+    /** F619 (D-0034): "the plan fell" - a chat line when a force falls back on its own. */
+    public static final ModConfigSpec.BooleanValue PLAN_FELL_NOTICE;
+    public static final ModConfigSpec.IntValue PLAN_FELL_DELAY;
 
     // Scale (E1-E)
     public static final ModConfigSpec.IntValue MAX_GUARDS_PER_TICK;
@@ -528,6 +535,21 @@ public final class RallyConfig {
                 .defineInRange("waveSize", 12, 4, 200);
         SCENARIO_STRUCTURE_RADIUS = b.comment("Enemies this close to the force's HQ (blocks) start DEFENSA_DE_ESTRUCTURA")
                 .defineInRange("structureRadius", 32, 8, 128);
+        PLANNER_FOG = b.comment("F618 (D-0034): fog on the planning table. Units (and the enemies they report) farther than fogLiveRadius",
+                        "from the player show their last known report, greyed, with its age; a courier renews it every",
+                        "distance / fogCourierSpeed seconds (at least 5 s) with the picture from when it left. Orders still arrive",
+                        "at once. false = the table sees everything live, as before")
+                .define("fog", true);
+        FOG_LIVE_RADIUS = b.comment("F618: units within this many blocks of the player are seen live on the table")
+                .defineInRange("fogLiveRadius", 96, 16, 1024);
+        FOG_COURIER_SPEED = b.comment("F618: the courier's speed in blocks per second (8 = a rider)")
+                .defineInRange("fogCourierSpeed", 8.0D, 1.0D, 100.0D);
+        PLAN_FELL_NOTICE = b.comment("F619 (D-0034): when a force falls back on its own (plan casualties or the force-retreat rule), its",
+                        "owner, if online, gets one chat line after planFellDelay seconds ('<force>: the plan fell (...)'), and",
+                        "another when it regroups and re-enters its plan's phase. At most one per force every 30 s; never in the sim")
+                .define("planFellNotice", true);
+        PLAN_FELL_DELAY = b.comment("F619: seconds between the retreat starting and its chat line (no line if the retreat ended first)")
+                .defineInRange("planFellDelay", 3, 0, 60);
         b.pop();
 
         b.comment("Scale").push("scale");

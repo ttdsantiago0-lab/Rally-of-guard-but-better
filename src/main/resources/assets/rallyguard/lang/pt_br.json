@@ -585,5 +585,13 @@
   "gui.rallyguard.capability.recon": "reconhecimento (batedores)",
   "gui.rallyguard.capability.engineer": "engenheiro (declarado)",
   "gui.rallyguard.capability.logistics": "logística",
-  "gui.rallyguard.capability.assassin": "assassino"
+  "gui.rallyguard.capability.assassin": "assassino",
+  "gui.rallyguard.planner.fog_age_s": "há %s s",
+  "gui.rallyguard.planner.fog_age_min": "há %s min",
+  "rallyguard.planfell.fell": "%s: o plano caiu (%s), recuando para o QG",
+  "rallyguard.planfell.fell_nohq": "%s: o plano caiu (%s), recuando",
+  "rallyguard.planfell.retreat": "%s: recuando para o QG (%s)",
+  "rallyguard.planfell.retreat_nohq": "%s: recuando (%s)",
+  "rallyguard.planfell.cause.casualties": "baixas %s %%",
+  "rallyguard.planfell.regrouped": "%s: reagrupados, voltando ao plano (fase %s)"
 }

@@ -196,6 +196,8 @@ public final class PlannerService {
         JsonObject state = new JsonObject();
         JsonArray forcesJson = new JsonArray();
         JsonArray warnings = new JsonArray();
+        // F618 (D-0034): fog - far units and enemies show their last report (only what the table sees changes)
+        PlannerFog.Pass fog = PlannerFog.on() ? PlannerFog.begin(player.getUUID(), player.getX(), player.getZ(), now) : null;
         for (ForceRegistry.Force f : ForceRegistry.get(level).ownedBy(player.getUUID())) {
             JsonObject fj = new JsonObject();
             fj.addProperty("squad", f.squad);
@@ -267,6 +269,13 @@ public final class PlannerService {
                 ej.addProperty("fleeing", e.fleeing());
                 enemies.add(ej);
             }
+            if (fog != null) {
+                enemies = fog.enemies(ForceBrain.forceKey(f), enemies, uj); // before the units: their live positions
+                for (com.google.gson.JsonElement e : uj) {
+                    JsonObject o = e.getAsJsonObject();
+                    fog.unit(ForceBrain.forceKey(f) + "/" + o.get("path").getAsString(), o);
+                }
+            }
             fj.add("enemies", enemies);
             // E3B P1/P2: fills made, the scenario running and how often each one fired.
             JsonObject fills = new JsonObject();
@@ -283,7 +292,9 @@ public final class PlannerService {
             }
             forcesJson.add(fj);
         }
+        if (fog != null) fog.end();
         state.add("forces", forcesJson);
+        state.addProperty("fog", fog != null);
         JsonArray hqs = new JsonArray();
         for (HqRegistry.Hq hq : HqRegistry.get(level).ownedBy(player.getUUID())) {
             if (!hq.dimension.equals(level.dimension().location().toString())) continue;

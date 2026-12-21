@@ -585,5 +585,13 @@
   "gui.rallyguard.capability.recon": "reconocimiento (exploradores)",
   "gui.rallyguard.capability.engineer": "ingeniero (declarado)",
   "gui.rallyguard.capability.logistics": "logística",
-  "gui.rallyguard.capability.assassin": "asesino"
+  "gui.rallyguard.capability.assassin": "asesino",
+  "gui.rallyguard.planner.fog_age_s": "hace %s s",
+  "gui.rallyguard.planner.fog_age_min": "hace %s min",
+  "rallyguard.planfell.fell": "%s: el plan cayó (%s), nos retiramos al HQ",
+  "rallyguard.planfell.fell_nohq": "%s: el plan cayó (%s), nos replegamos",
+  "rallyguard.planfell.retreat": "%s: nos retiramos al HQ (%s)",
+  "rallyguard.planfell.retreat_nohq": "%s: nos replegamos (%s)",
+  "rallyguard.planfell.cause.casualties": "bajas %s %%",
+  "rallyguard.planfell.regrouped": "%s: reagrupados, volvemos al plan (fase %s)"
 }

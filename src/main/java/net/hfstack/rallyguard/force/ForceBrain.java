@@ -123,6 +123,7 @@ public final class ForceBrain {
 
         Map<String, ForceRules.Rule> winners = new HashMap<>();
         boolean retreatWanted = false;
+        ForceRules.Rule retreatRule = null; // F619: which rule asked for it (read only, for the chat line)
         for (ForceRules.Rule rule : rules) {
             if (rule.scope() == ForceRules.Scope.FORCE) {
                 ForceRules.State st = ForceRules.state(fkey, rule);
@@ -130,6 +131,7 @@ public final class ForceBrain {
                 if (!st.active()) continue;
                 if (rule.action() == ForceRules.Action.RETREAT_HQ) {
                     retreatWanted = true; // A3: a force retreat is ORDERLY - support first, the line covering it
+                    if (retreatRule == null) retreatRule = rule;
                     continue;
                 }
                 for (Forces.UnitView u : units) winners.merge(u.path(), rule, ForceBrain::better);
@@ -164,6 +166,11 @@ public final class ForceBrain {
             if (win == null) free.add(u);
         }
         boolean retreating = forceRetreat(level, force, fkey, retreatWanted, units, reports, now);
+        // F619 (D-0034): "the plan fell" - reads the retreat's edges only, never changes a decision
+        if (!RETREATS.containsKey(fkey)) PlanFellNotice.ended(force);
+        else if (!retreating) PlanFellNotice.ended(force); // the player took over: no line
+        else if (RETREATS.get(fkey).start == now) PlanFellNotice.started(level, force, retreatRule, forceCasualties, units, now);
+        else PlanFellNotice.running(level, force, now);
         Operations.step(level, force, free, roles, reports, now);
         Plans.step(level, force, units, roles, reports, now, retreating);
         Perf.add(Perf.Sys.FORCES_APPLY, ta);
@@ -184,6 +191,7 @@ public final class ForceBrain {
                 if (!r.cancelled) {
                     Operations.restore(level, force, r.saved);
                     Plans.reenter(force);
+                    PlanFellNotice.reentered(level, force, Plans.activePhase(force)); // F619: "regrouped, back to the plan"
                 }
             }
             return false;
@@ -214,6 +222,7 @@ public final class ForceBrain {
         String prefix = UnitOrders.unitKey(owner, squad);
         LAST_ACTION.keySet().removeIf(k -> k.equals(prefix) || k.startsWith(prefix + "/"));
         RETREATS.remove(prefix);
+        PlanFellNotice.forget(prefix);
         ForceRules.forgetPrefix(prefix);
         UnitOrders.forgetPrefix(prefix);
         Operations.forget(prefix);
@@ -295,6 +304,7 @@ public final class ForceBrain {
     public static void clearAll() {
         LAST_ACTION.clear();
         RETREATS.clear();
+        PlanFellNotice.clearAll();
         ForceRules.clearAll();
         SituationReports.clearAll();
         UnitOrders.clearAll();

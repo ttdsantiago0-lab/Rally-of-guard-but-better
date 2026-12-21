@@ -585,5 +585,13 @@
   "gui.rallyguard.capability.recon": "recon (scouts)",
   "gui.rallyguard.capability.engineer": "engineer (declared)",
   "gui.rallyguard.capability.logistics": "logistics",
-  "gui.rallyguard.capability.assassin": "assassin"
+  "gui.rallyguard.capability.assassin": "assassin",
+  "gui.rallyguard.planner.fog_age_s": "%s s ago",
+  "gui.rallyguard.planner.fog_age_min": "%s min ago",
+  "rallyguard.planfell.fell": "%s: the plan fell (%s), falling back to the HQ",
+  "rallyguard.planfell.fell_nohq": "%s: the plan fell (%s), pulling back",
+  "rallyguard.planfell.retreat": "%s: falling back to the HQ (%s)",
+  "rallyguard.planfell.retreat_nohq": "%s: pulling back (%s)",
+  "rallyguard.planfell.cause.casualties": "casualties %s %%",
+  "rallyguard.planfell.regrouped": "%s: regrouped, back to the plan (phase %s)"
 }
