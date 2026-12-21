@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-21T03:25:00Z",
+  "ultimo_turno": "2026-12-21T03:40:00Z",
   "dia": "2026-12-21",
   "turnos_hoy": {
     "orquestador": 4,
@@ -91,7 +91,8 @@
     "F613,F614 (20-dic t3, Opus; un solo ejecutor): rout version de juego seed 84700 + Battle Planner v2 paso 2",
     "F615 (20-dic t4, Opus): producto, modo general paso 1 (D-0021), sin lote",
     "F616,F617 (21-dic t1, Fable; un solo ejecutor): stand:leash en O3 (seed 73300) y sim:clean en O11 (seed 83600)",
-    "F618,F619 (21-dic t3, Opus): carril de producto D-0034, niebla en la mesa + aviso de plan caido; un solo ejecutor, sin lote"
+    "F618,F619 (21-dic t3, Opus): carril de producto D-0034, niebla en la mesa + aviso de plan caido; un solo ejecutor, sin lote",
+    "F620 (21-dic t5, Opus): stand:gap en O3, seed 73300; decide RETIRARSE sin Fable"
   ],
   "lotes_en_curso": {},
   "pendiente_fable": [
@@ -113,7 +114,5 @@
   "fable_hoy": 1,
   "ultimo_fable": "2026-12-21T02:21:56Z",
   "regla_escolta": "LEVANTADA por David (#5, 18-dic 16:15Z); aplicada en F564. Historia: estado_archivo_2026-12-20.json",
-  "por_despachar": [
-    "F620 (21-dic t4, Opus): hueco sin puerta stand:gap en O3, seed 73300; esperar a que el ejecutor de F618+F619 (run 50717174757, en cola) arranque o termine: otro despacho de ejecutor lo cancelaria"
-  ]
+  "por_despachar": []
 }
