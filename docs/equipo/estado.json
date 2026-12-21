@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-21T21:10:00Z",
+  "ultimo_turno": "2026-12-21T21:20:00Z",
   "dia": "2026-12-21",
   "turnos_hoy": {
     "orquestador": 10,
@@ -62,8 +62,8 @@
       "estancado": true
     },
     "O11": {
-      "cifra": "(historia completa en OBJETIVOS.md, objetivos/O11.md y estado_archivo_2026-12-20.json) ... | F617 EN LA CORRIDA (21-dic, seed 83600, n=30 pareadas): sin fuga de estado; rout-avz sucia 22/30 = limpia 21/30 (Ē +0,44); el arranque intacto es de unit:15 sin instruccion inicial (avz-c 17/30 vida 300 a 1 s, 1.er contacto 19 s); unit-c - ctl-c Ē -0,22 (2,8 EE); sin intento | F621 despachada (21-dic t7): cebo montado adelantado, seed 85100; sin intento | F621 NO (21-dic, seed 85100): cebo adelantado arrastra a los 20 pero la linea pierde (m-fwd 2/30 E -0,143; p-fwd 2/30 E -0,182); intento 1. HALLAZGO: control m0 (distancia 80, 4 arqueros montados en fila, MANTENER_LINEA + holdFirm) 30/30 E +0,582 = meta en cifra en 1 lote; falta 2a semilla y separar distancia de caballo (F602 c0 a 36 y a pie: 1/30) | F623 despachada (21-dic t9): 2.a semilla de m0 + distancia 40/80 x caballo, seed 85900 | F623 CONFIRMA m80 (21-dic, seed 85900, n=30 pareadas): m80 29/30 (97 %), E +0,618 (36 EE); con F621 m0 recontado (27/30, E +0,585) 56/60, E +0,60 = META EN CIFRA en sim con ordenes del juego (reservas: drive() del rojo; regresion no corrida). Factor: distancia +0,656 (27 EE), montura +0,282 (10,5 EE), interaccion +0,578 (11 EE): a 40 los jinetes no cambian nada (m40 = p40 = 0/30); p80 33 % E +0,05 no cumple. AVANCE, sin intento | F624 despachada (21-dic t10, Opus): regresion sobre la cabeza (seed 86100) que pide la meta de O11; VERDE -> O11 cumplido; sin intento | F624 VERDE (21-dic, seed 86100, db5a9afa): regresion 0 rojas de 73 (265/296 victorias con empates); db5a9afa base limpia; META DE O11 CUMPLIDA (56/60, E +0,60 con ordenes del juego + regresion verde; reserva drive() del rojo); sin intento",
-      "intentos": 1,
+      "cifra": "(historia en objetivos/O11.md y estado_archivo_2026-12-20.json) | F621 NO (21-dic, seed 85100): cebo adelantado arrastra a los 20 pero la linea pierde (m-fwd 2/30 E -0,143; p-fwd 2/30 E -0,182); intento 1. HALLAZGO: control m0 (distancia 80, 4 arqueros montados en fila, MANTENER_LINEA + holdFirm) 30/30 E +0,582 = meta en cifra en 1 lote; falta 2a semilla y separar distancia de caballo (F602 c0 a 36 y a pie: 1/30) | F623 despachada (21-dic t9): 2.a semilla de m0 + distancia 40/80 x caballo, seed 85900 | F623 CONFIRMA m80 (21-dic, seed 85900, n=30 pareadas): m80 29/30 (97 %), E +0,618 (36 EE); con F621 m0 recontado (27/30, E +0,585) 56/60, E +0,60 = META EN CIFRA en sim con ordenes del juego (reservas: drive() del rojo; regresion no corrida). Factor: distancia +0,656 (27 EE), montura +0,282 (10,5 EE), interaccion +0,578 (11 EE): a 40 los jinetes no cambian nada (m40 = p40 = 0/30); p80 33 % E +0,05 no cumple. AVANCE, sin intento | F624 despachada (21-dic t10, Opus): regresion sobre la cabeza (seed 86100) que pide la meta de O11; VERDE -> O11 cumplido; sin intento | F624 VERDE (21-dic, seed 86100, db5a9afa): regresion 0 rojas de 73 (265/296 victorias con empates); db5a9afa base limpia; META DE O11 CUMPLIDA (56/60, E +0,60 con ordenes del juego + regresion verde; reserva drive() del rojo); sin intento | 21-dic t11: CUMPLIDO (56/60, E +0,60 + regresion verde F624); intentos 0",
+      "intentos": 0,
       "estancado": false
     }
   },
@@ -106,6 +106,7 @@
     "4. Escena 1 (salida de cuatro) sin fila donde retirarse sea la jugada (F239 + F241: pelear gana) y sin medir con las ordenes del juego de hoy (HUIR, cuerno, leaderWait). Disenar el ensayo de la sesion 1.",
     "5. Fidelidad al plan (indicaciones 20-21): 3 planes a 16/64/100 guardias, sin medida todavia; las cadenas de ordenes ya cumplen (F510-F592).",
     "6. F616/F620: RETIRARSE no paga, decidido en issue #8 (David). F617 EN LA CORRIDA (21-dic): no hay fuga de estado; el arranque intacto de rout-avz es unit:15 sin instruccion inicial; unit-c - ctl-c E -0,22 (2,8 EE) = coste de la escuadra real, sin causa leida. Persecucion real: ENEMIGO_EN_FUGA lee geometria y solo corre dentro de un plan con fuerza; no hay PURSUE.",
+    "8. O11 CUMPLIDO (21-dic, F623 + F624) con reserva: el rojo lo mueve drive() de la sim. Pregunta abierta (no urgente): se sostiene m80 si el rojo avanza con ordenes del juego (Rally solo individual sin drive())? Disenar el escenario antes de despachar.",
     "7. Baja prioridad (no gastar turno de Fable salvo que lo de arriba este en vuelo): Remnant b8 atascado (F348 + F599 + F605, O5 cerrado); Termopilas (F462 + F517); r5h ~ r5o en AdvancedCore; v16 de mazmorra en techo; O9 por encima de 475; arquero de s4a4 (F596); HUIR frente a flee (F568); cola p90 de RETIRARSE 3,61 s; umbral riding10; tope de voleas F484; renombrar pursuitMeters; refugeLeaveCause y holdDrift miden desde el centro / la orden, no desde el puesto."
   ],
   "ultimo_por_rol": {
