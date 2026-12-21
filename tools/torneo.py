@@ -10667,6 +10667,67 @@ def gen_hueco620(seeds=30):
     assert len(presets['t620-hueco']['scenarios']) == 9
     save(d); print(','.join(presets))
 
+def gen_cebo621(seeds=30):
+    """F621 (O11): un cebo montado que empieza adelantado. Copias (assert) de t583-p-linea40 con distance 80, unit:1,
+    lure:4 y azul mix:melee=8,archer=3,archer@m=4 (mixRole: 0-7 espada, 8-10 arco, 11-14 arco a caballo = U12-U15 =
+    lure:4). m0 = control; m-fila = U12-U15 HOSTIGAR@0; m-fwd = + lure:fwd:45 (Java solo sim: los lure:N nacen 45
+    bloques por delante, hacia el rojo); p-fwd = m-fwd con los 4 a pie (archer=7). Preset t621-cebo-fwd, n = 30,
+    3 min, sin mods, seed 85100."""
+    d = load()
+    base = 't583-p-linea40'
+    mm, mp = 'mix:melee=8,archer=3,archer@m=4', 'mix:melee=8,archer=7'
+    hos = 'unitInstr:U12=HOSTIGAR@0,U13=HOSTIGAR@0,U14=HOSTIGAR@0,U15=HOSTIGAR@0'
+    rows = (('t621-m0', base, {'tags': ['unit:1', 'lure:4'], 'blueSpec': {'role': mm}, 'distance': 80}),
+            ('t621-m-fila', base, {'tags': ['unit:1', hos, 'lure:4'], 'blueSpec': {'role': mm}, 'distance': 80}),
+            ('t621-m-fwd', base, {'tags': ['unit:1', hos, 'lure:4', 'lure:fwd:45'], 'blueSpec': {'role': mm},
+                                  'distance': 80}),
+            ('t621-p-fwd', base, {'tags': ['unit:1', hos, 'lure:4', 'lure:fwd:45'], 'blueSpec': {'role': mp},
+                                  'distance': 80}))
+    presets = _copies(d, rows, 't621-', 'F621', lambda sid: 't621-cebo-fwd', seeds)
+    by = {sc['id']: sc for sc in d['scenarios']}
+    for sid, b0, ch in rows:
+        a = {k: v for k, v in by[sid].items() if k not in ('id', 'note')}
+        b = json.loads(json.dumps({k: v for k, v in by[b0].items() if k not in ('id', 'note')}))
+        for t in ch['tags']:
+            assert not any(x.startswith('lure:') or x.startswith('unit') for x in b['tags']), (b0, t)
+        b['tags'] += ch['tags']
+        b['blue']['role'] = ch['blueSpec']['role']
+        b['distance'] = 80
+        if a != b:
+            raise SystemExit(f'F621: {sid} difiere de {b0} + {ch}; no se guarda nada')
+        assert a['blue']['count'] == 15 and 'off:group:red' in a['tags'] and a['minutes'] == 3, sid
+        assert 'instruction:MANTENER_LINEA' in a['tags'] and 'hold:firm' in a['tags'] and 'ordResp' in a['tags'], sid
+    presets['t621-cebo-fwd']['minutes'] = 3
+    assert len(presets['t621-cebo-fwd']['scenarios']) == 4
+    save(d); print(','.join(presets))
+
+def gen_caido622(seeds=30):
+    """F622 (O3): el caído con la puerta abierta. Copias exactas (assert) de t313: util = t313-vind-utilitaria-ign,
+    mor = t313-vind-moralista-ign (control: F288 + medidas nuevas carrierNoPath / carrierPostLost / carryDoor*),
+    mor-gap = mor + stand:gap (hueco sin puerta de F620), mor-v2 = mor + carry:v2 (Java solo sim: puerta abierta cada
+    10 ticks con portador, orden de moverse cada 10 ticks, cargado en la posición del portador, sin IN_WALL al
+    cargado). Preset t622-caido-puerta, n = 30, 2 min, sin mods, seed 31300 (pareada con F288)."""
+    d = load()
+    rows = (('t622-util', 't313-vind-utilitaria-ign', {}),
+            ('t622-mor', 't313-vind-moralista-ign', {}),
+            ('t622-mor-gap', 't313-vind-moralista-ign', {'tags': ['stand:gap']}),
+            ('t622-mor-v2', 't313-vind-moralista-ign', {'tags': ['carry:v2']}))
+    presets = _copies(d, rows, 't622-', 'F622', lambda sid: 't622-caido-puerta', seeds)
+    by = {sc['id']: sc for sc in d['scenarios']}
+    for sid, base, ch in rows:
+        a = {k: v for k, v in by[sid].items() if k not in ('id', 'note')}
+        b = json.loads(json.dumps({k: v for k, v in by[base].items() if k not in ('id', 'note')}))
+        for t in ch.get('tags', ()):
+            assert t not in b['tags'], (base, t)
+        b['tags'] += list(ch.get('tags', ()))
+        if a != b:
+            raise SystemExit(f'F622: {sid} difiere de {base} + {ch}; no se guarda nada')
+        assert a['minutes'] == 2 and 'refuge:house' in a['tags'] and 'downed' in a['tags'], sid
+    assert 'carry' not in by['t622-util']['tags'] and 'carry' in by['t622-mor-v2']['tags']
+    presets['t622-caido-puerta']['minutes'] = 2
+    assert len(presets['t622-caido-puerta']['scenarios']) == 4
+    save(d); print(','.join(presets))
+
 def gen_limpia617(seeds=30):
     """F617 (O11): ¿se cuela estado de una corrida a la siguiente? sim:clean (Java solo sim: InstructionRunner.simReset
     al empezar y al terminar la corrida). Copias exactas (assert) de t604-m75-ns, filas en este orden (la CI corre las
@@ -10801,7 +10862,7 @@ if __name__ == '__main__':
                    ('gen-espejo507', gen_espejo507), ('gen-espejo508', gen_espejo508),
                    ('gen-aldea509', gen_aldea509), ('gen-fresh510', gen_fresh510),
                    ('gen-prio511', gen_prio511), ('gen-prio512', gen_prio512),
-                   ('gen-mobprio513', gen_mobprio513), ('gen-squad515', gen_squad515), ('gen-cadena521', gen_cadena521), ('gen-huecos546', gen_huecos546), ('gen-huecos548', gen_huecos548), ('gen-regplan549', gen_regplan549), ('gen-cabtecho550', gen_cabtecho550), ('gen-pared551', gen_pared551), ('gen-aldea553', gen_aldea553), ('gen-blazeprio554', gen_blazeprio554), ('gen-fitcalm556', gen_fitcalm556), ('gen-noadv558', gen_noadv558), ('gen-tope559', gen_tope559), ('gen-tope561', gen_tope561), ('gen-huida562', gen_huida562), ('gen-vida564', gen_vida564), ('gen-confianza565', gen_confianza565), ('gen-confianza582', gen_confianza582), ('gen-plan583', gen_plan583), ('gen-moral601', gen_moral601), ('gen-moral604', gen_moral604), ('gen-fuga609', gen_fuga609), ('gen-rem605', gen_rem605), ('gen-cebo602', gen_cebo602), ('gen-plan587', gen_plan587), ('gen-causa597', gen_causa597), ('gen-o3juego606', gen_o3juego606), ('gen-donde610', gen_donde610), ('gen-stand611', gen_stand611), ('gen-rout612', gen_rout612), ('gen-rout613', gen_rout613), ('gen-puerta616', gen_puerta616), ('gen-hueco620', gen_hueco620), ('gen-limpia617', gen_limpia617), ('gen-gap589', gen_gap589), ('gen-gap591', gen_gap591), ('gen-huir566', gen_huir566), ('gen-arma567', gen_arma567), ('gen-culata569', gen_culata569), ('gen-aa573', gen_aa573), ('gen-culata574', gen_culata574), ('gen-espera571', gen_espera571), ('gen-orden580', gen_orden580), ('gen-camello581', gen_camello581), ('gen-o2juego572', gen_o2juego572),
+                   ('gen-mobprio513', gen_mobprio513), ('gen-squad515', gen_squad515), ('gen-cadena521', gen_cadena521), ('gen-huecos546', gen_huecos546), ('gen-huecos548', gen_huecos548), ('gen-regplan549', gen_regplan549), ('gen-cabtecho550', gen_cabtecho550), ('gen-pared551', gen_pared551), ('gen-aldea553', gen_aldea553), ('gen-blazeprio554', gen_blazeprio554), ('gen-fitcalm556', gen_fitcalm556), ('gen-noadv558', gen_noadv558), ('gen-tope559', gen_tope559), ('gen-tope561', gen_tope561), ('gen-huida562', gen_huida562), ('gen-vida564', gen_vida564), ('gen-confianza565', gen_confianza565), ('gen-confianza582', gen_confianza582), ('gen-plan583', gen_plan583), ('gen-moral601', gen_moral601), ('gen-moral604', gen_moral604), ('gen-fuga609', gen_fuga609), ('gen-rem605', gen_rem605), ('gen-cebo602', gen_cebo602), ('gen-plan587', gen_plan587), ('gen-causa597', gen_causa597), ('gen-o3juego606', gen_o3juego606), ('gen-donde610', gen_donde610), ('gen-stand611', gen_stand611), ('gen-rout612', gen_rout612), ('gen-rout613', gen_rout613), ('gen-puerta616', gen_puerta616), ('gen-hueco620', gen_hueco620), ('gen-cebo621', gen_cebo621), ('gen-caido622', gen_caido622), ('gen-limpia617', gen_limpia617), ('gen-gap589', gen_gap589), ('gen-gap591', gen_gap591), ('gen-huir566', gen_huir566), ('gen-arma567', gen_arma567), ('gen-culata569', gen_culata569), ('gen-aa573', gen_aa573), ('gen-culata574', gen_culata574), ('gen-espera571', gen_espera571), ('gen-orden580', gen_orden580), ('gen-camello581', gen_camello581), ('gen-o2juego572', gen_o2juego572),
                    ('gen-mobprio516', gen_mobprio516), ('gen-puente517', gen_puente517),
                    ('gen-mobprio519', gen_mobprio519), ('gen-vetprio522', gen_vetprio522),
                    ('gen-rankmele523', gen_rankmele523), ('gen-outnum524', gen_outnum524),

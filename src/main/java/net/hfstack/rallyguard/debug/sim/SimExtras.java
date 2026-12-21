@@ -281,7 +281,7 @@ public final class SimExtras {
         SimArsenal.begin(); // F244
         SimArsenal.simForce = s.tags().contains("arsenal:hurtEnemy") ? Boolean.TRUE : s.tags().contains("off:weaponOnHit") ? Boolean.FALSE : null; // F567: null = config key
         SimDowned.begin(s); // F234: wound:K:P, downed, carry
-        SimCombatStats.lureBegin(s.tag("lure")); // F128: bait accounting only
+        SimCombatStats.lureBegin(SimCombatStats.lureSpec(s)); // F128: bait accounting only (F621: lure:fwd:D skipped)
         net.hfstack.rallyguard.combat.Testudo.simOff = s.tags().contains("off:testudo");
         net.hfstack.rallyguard.combat.FieldManual.simNoThreats = s.tags().contains("off:threats");
         net.hfstack.rallyguard.combat.FieldManual.simNoKite = s.tags().contains("off:kite");

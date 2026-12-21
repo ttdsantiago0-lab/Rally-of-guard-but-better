@@ -713,7 +713,23 @@ public final class SimRunner {
 
         Vec3 lodBack = Vec3.directionFromRotation(0, blueYaw + 180.0F).multiply(1, 0, 1).normalize(); // F127: observer
         net.hfstack.rallyguard.debug.sim.SimAiLod.begin(scenario, bx + 0.5 + lodBack.x * 16, bz + 0.5 + lodBack.z * 16);
-        List<Vec3> bluePos = slots(scenario.blue(), new Vec3(bx + 0.5, arena.y, bz + 0.5), blueYaw);
+        List<Vec3> bluePos = new java.util.ArrayList<>(slots(scenario.blue(), new Vec3(bx + 0.5, arena.y, bz + 0.5), blueYaw));
+        int lureFwd = net.hfstack.rallyguard.debug.sim.SimCombatStats.lureFwd(scenario); // F621: bait starts D ahead
+        if (lureFwd > 0) {
+            int lureN = 0;
+            try {
+                String ls = net.hfstack.rallyguard.debug.sim.SimCombatStats.lureSpec(scenario);
+                if (!ls.isEmpty()) lureN = Math.max(0, Integer.parseInt(ls.trim()));
+            } catch (NumberFormatException ignored) {
+                // lure:bad is already recorded by lureBegin
+            }
+            double ddx = rx - bx, ddz = rz - bz, len = Math.sqrt(ddx * ddx + ddz * ddz);
+            if (lureN > 0 && len > 0) {
+                for (int i = Math.max(0, bluePos.size() - lureN); i < bluePos.size(); i++)
+                    bluePos.set(i, bluePos.get(i).add(ddx / len * lureFwd, 0, ddz / len * lureFwd));
+                net.hfstack.rallyguard.debug.sim.SimExtras.put("lure:fwd", lureFwd);
+            }
+        }
         SimScenario.Side redFirst = setupRedWave(scenario.red()); // F99: redWave:K:S holds K reds back S seconds
         List<Vec3> redPos = slots(redFirst, new Vec3(rx + 0.5, arena.y, rz + 0.5), redYaw);
         int n = Math.max(bluePos.size(), redPos.size());

@@ -397,6 +397,25 @@ public final class SimCombatStats {
     private static final java.util.List<UUID> LURE = new java.util.ArrayList<>();
     private static final Set<UUID> LURE_PULLED = new HashSet<>(), LURE_BAIT_HIT = new HashSet<>();
 
+    /** F621: the {@code lure:N} tag's N text, skipping {@code lure:fwd:D} (both start with "lure:"). */
+    public static String lureSpec(SimScenario s) {
+        for (String t : s.tags()) if (t.startsWith("lure:") && !t.startsWith("lure:fwd:")) return t.substring(5);
+        return "";
+    }
+
+    /** F621, simulation only: {@code lure:fwd:D} = the bait (lure:N) spawns D blocks ahead of its slot, toward red; 0 = off. */
+    public static int lureFwd(SimScenario s) {
+        for (String t : s.tags()) {
+            if (!t.startsWith("lure:fwd:")) continue;
+            try {
+                return Math.max(0, Integer.parseInt(t.substring(9).trim()));
+            } catch (NumberFormatException e) {
+                SimExtras.put("lure:fwdBad", 1.0D);
+            }
+        }
+        return 0;
+    }
+
     /** {@code lure:N} = the last N blue guards in spawn order count as "bait" (no tag: every guard is "main"). */
     public static void lureBegin(String spec) {
         lureN = 0;
@@ -409,6 +428,9 @@ public final class SimCombatStats {
         lureContactAt = lurePulledAtContact = lureGapS = lureRedAtReturn = lureBaitDeadAt = -1;
         lurePulledMax = lureMainPeak = 0;
         lureContactRedS = 0;
+        lureArr1At = lureArr11At = -1; // F621
+        lureBaitDist1 = -1;
+        LURE_ARR.clear();
         LURE.clear();
         LURE_PULLED.clear();
         LURE_BAIT_HIT.clear();
@@ -428,6 +450,18 @@ public final class SimCombatStats {
             else main.add(g);
         }
         if (lureN > 0 && lureBaitDeadAt < 0 && baitAlive < LURE.size()) lureBaitDeadAt = lureSec;
+        if (lureSec == 1 && lureN > 0 && !main.isEmpty()) { // F621 proof of life: mean distance bait -> nearest main guard
+            double sum = 0;
+            int k = 0;
+            for (Guard g : blue) {
+                if (!LURE.contains(g.getUUID())) continue;
+                double best = Double.MAX_VALUE;
+                for (Guard m : main) best = Math.min(best, g.distanceToSqr(m));
+                sum += Math.sqrt(best);
+                k++;
+            }
+            if (k > 0) lureBaitDist1 = Math.round(10.0D * sum / k) / 10.0D;
+        }
         int pulled = 0, onMain = 0, neverPulledAlive = 0;
         boolean returned = false;
         for (LivingEntity e : red) {
@@ -437,6 +471,10 @@ public final class SimCombatStats {
             for (Guard g : main) best = Math.min(best, g.distanceToSqr(e));
             if (best <= 36.0D) {
                 onMain++;
+                if (LURE_ARR.add(e.getUUID())) { // F621: distinct reds that reached the line, and when
+                    if (LURE_ARR.size() == 1) lureArr1At = lureSec;
+                    if (LURE_ARR.size() == 11) lureArr11At = lureSec;
+                }
                 if (LURE_PULLED.contains(e.getUUID())) returned = true;
             } else if (best > 64.0D && e instanceof Mob m && m.getTarget() != null && LURE.contains(m.getTarget().getUUID())) {
                 pulled++;
@@ -459,13 +497,19 @@ public final class SimCombatStats {
     }
 
     private static int lureLastBaitAlive, lureLastNeverPulled;
+    private static int lureArr1At, lureArr11At; // F621
+    private static double lureBaitDist1;
+    private static final Set<UUID> LURE_ARR = new HashSet<>();
 
     private static void lureEnd() {
         SimExtras.put("lure:contactRedS", lureContactRedS); // every arm
         SimExtras.put("lure:mainPeak", lureMainPeak);
         if (lureContactAt >= 0) SimExtras.put("lure:contactAt", lureContactAt);
+        SimExtras.put("lure:arrN", LURE_ARR.size()); // F621, every arm: distinct reds within 6 of a main guard
+        SimExtras.put("lure:arr11S", lureArr11At >= 0 ? lureArr11At - lureArr1At : -1); // F621: 1st -> 11th arrival (s)
         if (lureN <= 0) return;
         SimExtras.put("lure:n", LURE.size());
+        if (lureBaitDist1 >= 0) SimExtras.put("lure:baitDist1", lureBaitDist1); // F621
         if (lureContactAt >= 0) {
             SimExtras.put("lure:pulledAtContact", lurePulledAtContact);
             SimExtras.put("lure:gapS", lureGapS >= 0 ? lureGapS : lureSec - lureContactAt);

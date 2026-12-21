@@ -11186,6 +11186,26 @@
    ],
    "seeds": 30,
    "minutes": 2
+  },
+  "t621-cebo-fwd": {
+   "scenarios": [
+    "t621-m0",
+    "t621-m-fila",
+    "t621-m-fwd",
+    "t621-p-fwd"
+   ],
+   "seeds": 30,
+   "minutes": 3
+  },
+  "t622-caido-puerta": {
+   "scenarios": [
+    "t622-util",
+    "t622-mor",
+    "t622-mor-gap",
+    "t622-mor-v2"
+   ],
+   "seeds": 30,
+   "minutes": 2
   }
  },
  "checks": [
@@ -178328,6 +178348,328 @@
    "red": {
     "kind": "vindicator",
     "count": 80,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t621-m0",
+   "terrain": "flat",
+   "distance": 80,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red",
+    "tier:diamond",
+    "redTier:netherite",
+    "conf:probe",
+    "instruction:MANTENER_LINEA",
+    "hold:firm",
+    "ordResp",
+    "unit:1",
+    "lure:4"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 15,
+    "role": "mix:melee=8,archer=3,archer@m=4",
+    "rank": 5
+   },
+   "red": {
+    "count": 20,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1",
+    "rank": 0
+   },
+   "minutes": 3,
+   "note": "F621: copia de t583-p-linea40, tags = ['unit:1', 'lure:4'], blueSpec = {'role': 'mix:melee=8,archer=3,archer@m=4'}, distance = 80"
+  },
+  {
+   "id": "t621-m-fila",
+   "terrain": "flat",
+   "distance": 80,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red",
+    "tier:diamond",
+    "redTier:netherite",
+    "conf:probe",
+    "instruction:MANTENER_LINEA",
+    "hold:firm",
+    "ordResp",
+    "unit:1",
+    "unitInstr:U12=HOSTIGAR@0,U13=HOSTIGAR@0,U14=HOSTIGAR@0,U15=HOSTIGAR@0",
+    "lure:4"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 15,
+    "role": "mix:melee=8,archer=3,archer@m=4",
+    "rank": 5
+   },
+   "red": {
+    "count": 20,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1",
+    "rank": 0
+   },
+   "minutes": 3,
+   "note": "F621: copia de t583-p-linea40, tags = ['unit:1', 'unitInstr:U12=HOSTIGAR@0,U13=HOSTIGAR@0,U14=HOSTIGAR@0,U15=HOSTIGAR@0', 'lure:4'], blueSpec = {'role': 'mix:melee=8,archer=3,archer@m=4'}, distance = 80"
+  },
+  {
+   "id": "t621-m-fwd",
+   "terrain": "flat",
+   "distance": 80,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red",
+    "tier:diamond",
+    "redTier:netherite",
+    "conf:probe",
+    "instruction:MANTENER_LINEA",
+    "hold:firm",
+    "ordResp",
+    "unit:1",
+    "unitInstr:U12=HOSTIGAR@0,U13=HOSTIGAR@0,U14=HOSTIGAR@0,U15=HOSTIGAR@0",
+    "lure:4",
+    "lure:fwd:45"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 15,
+    "role": "mix:melee=8,archer=3,archer@m=4",
+    "rank": 5
+   },
+   "red": {
+    "count": 20,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1",
+    "rank": 0
+   },
+   "minutes": 3,
+   "note": "F621: copia de t583-p-linea40, tags = ['unit:1', 'unitInstr:U12=HOSTIGAR@0,U13=HOSTIGAR@0,U14=HOSTIGAR@0,U15=HOSTIGAR@0', 'lure:4', 'lure:fwd:45'], blueSpec = {'role': 'mix:melee=8,archer=3,archer@m=4'}, distance = 80"
+  },
+  {
+   "id": "t621-p-fwd",
+   "terrain": "flat",
+   "distance": 80,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red",
+    "tier:diamond",
+    "redTier:netherite",
+    "conf:probe",
+    "instruction:MANTENER_LINEA",
+    "hold:firm",
+    "ordResp",
+    "unit:1",
+    "unitInstr:U12=HOSTIGAR@0,U13=HOSTIGAR@0,U14=HOSTIGAR@0,U15=HOSTIGAR@0",
+    "lure:4",
+    "lure:fwd:45"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 15,
+    "role": "mix:melee=8,archer=7",
+    "rank": 5
+   },
+   "red": {
+    "count": 20,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1",
+    "rank": 0
+   },
+   "minutes": 3,
+   "note": "F621: copia de t583-p-linea40, tags = ['unit:1', 'unitInstr:U12=HOSTIGAR@0,U13=HOSTIGAR@0,U14=HOSTIGAR@0,U15=HOSTIGAR@0', 'lure:4', 'lure:fwd:45'], blueSpec = {'role': 'mix:melee=8,archer=7'}, distance = 80"
+  },
+  {
+   "id": "t622-util",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:40",
+    "nostuck",
+    "refuge:house",
+    "instruction:RETIRARSE",
+    "instructionAt:0",
+    "retreat:flee",
+    "retreat:repath",
+    "wound:1:25",
+    "downed",
+    "downed:ignored"
+   ],
+   "note": "F622: copia de t313-vind-utilitaria-ign (control)",
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "mix:shield=2,archer=2",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:vindicator",
+    "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t622-mor",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:40",
+    "nostuck",
+    "refuge:house",
+    "instruction:RETIRARSE",
+    "instructionAt:0",
+    "retreat:flee",
+    "retreat:repath",
+    "wound:1:25",
+    "downed",
+    "carry",
+    "downed:ignored"
+   ],
+   "note": "F622: copia de t313-vind-moralista-ign (control)",
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "mix:shield=2,archer=2",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:vindicator",
+    "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t622-mor-gap",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:40",
+    "nostuck",
+    "refuge:house",
+    "instruction:RETIRARSE",
+    "instructionAt:0",
+    "retreat:flee",
+    "retreat:repath",
+    "wound:1:25",
+    "downed",
+    "carry",
+    "downed:ignored",
+    "stand:gap"
+   ],
+   "note": "F622: copia de t313-vind-moralista-ign, tags = ['stand:gap']",
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "mix:shield=2,archer=2",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:vindicator",
+    "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t622-mor-v2",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:40",
+    "nostuck",
+    "refuge:house",
+    "instruction:RETIRARSE",
+    "instructionAt:0",
+    "retreat:flee",
+    "retreat:repath",
+    "wound:1:25",
+    "downed",
+    "carry",
+    "downed:ignored",
+    "carry:v2"
+   ],
+   "note": "F622: copia de t313-vind-moralista-ign, tags = ['carry:v2']",
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "mix:shield=2,archer=2",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:vindicator",
+    "count": 8,
     "role": "native",
     "rank": 0,
     "formation": "LINE",
