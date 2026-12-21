@@ -693,6 +693,7 @@ public final class SimRunner {
         arena.villageRowB = scenario.tags().contains("village:rowB"); // F29: the village without row A
         arena.villageOpenDoors = scenario.tags().contains("village:openDoors"); // F44: doors placed open
         arena.refugeOpenDoor = scenario.tags().contains("stand:leash"); // F616: the refuge door placed open
+        arena.refugeGap = scenario.tags().contains("stand:gap"); // F620: the refuge doorway left open (no door)
         net.hfstack.rallyguard.combat.Breach.reset(scenario.tags().contains("door:breach")); // F46: open the door in the way
         arena.terrain(terrain, bx, bz, rx, rz, job.seed());
         if (scenario.tags().contains("refuge:house")) refugeHouse(bx, bz, blueYaw); // F50: the refuge is a house with a door
@@ -1041,7 +1042,8 @@ public final class SimRunner {
     /** F50: at the end - is the refuge door open (0/1), how many living reds and what share of blue are inside. */
     private static void refugeHouseEnd() {
         net.minecraft.world.level.block.state.BlockState door = level.getBlockState(arena.refugeDoor);
-        boolean open = door.getBlock() instanceof net.minecraft.world.level.block.DoorBlock
+        boolean open = arena.refugeGap // F620: a doorway with no door is always open
+                || door.getBlock() instanceof net.minecraft.world.level.block.DoorBlock
                 && door.getValue(net.minecraft.world.level.block.DoorBlock.OPEN);
         net.hfstack.rallyguard.debug.sim.SimExtras.put("refugeDoorOpen", open ? 1 : 0);
         int redIn = 0, blueIn = 0, deadIn = 0, deadOut = 0, outAlive = 0;
