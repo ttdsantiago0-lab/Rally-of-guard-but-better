@@ -2466,3 +2466,16 @@ versión del juego (memoria de hostilidad) y el valor por defecto quedan pendien
   contacto a los 14 s. A 36 bloques y sin caballos ([[F602]]) la misma línea ganaba 1/30. Pendiente: 2.ª semilla y
   saber si es la distancia o los caballos.
 - Regla provisional: contra más enemigos mejor armados, no se dividen los arqueros; se espera lejos y se tira.
+
+## Ronda 623 (F623): esperar lejos con jinetes gana; ni la distancia sola ni los caballos solos bastan (2026-12-21; `tools/torneo-data/t623/`; solo sim)
+
+- Mismo duelo que la ronda 621 (15 en diamante contra 20 en netherita con Rally individual), seed 85900, n = 30
+  pareadas, 2×2 distancia × caballo. Línea quieta (MANTENER_LINEA, `holdFirm`) con 4 arqueros a caballo y el enemigo a
+  80 bloques: 29/30, Ē +0,62, 12,5 vivos de 15. Con la ronda 621: **56 de 60 en dos semillas, Ē +0,60**.
+- A 80 bloques pero a pie: 10/30, Ē +0,05 (un empate largo, 27 % atascos). A 40 bloques, con o sin caballos: 0/30,
+  Ē −0,33; el contacto llega a los 5 s en vez de a los 14–15 s.
+- La distancia es la condición (+0,66 de Ē); los jinetes solo suman cuando hay tiempo de tirar antes del choque
+  (+0,57 a 80, 0 a 40).
+- Regla: contra más enemigos mejor armados, ponte lejos (≥ 80 bloques) con los arqueros montados en la línea y
+  espera. A corta distancia, montar a los arqueros no salva la pelea. (Reserva: en la sim el rojo elige blanco con
+  `drive()`; no hay regresión de esta cifra.)
