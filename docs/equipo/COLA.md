@@ -25,7 +25,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 - [[Indicaciones 2026-12-18]] (`docs/equipo/indicaciones/Indicaciones 2026-12-18.md`)
 
-## Vivas (45)
+## Vivas (44)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -73,13 +73,11 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F584]] | O3 | pendiente | 2026-12-19 | La crónica en el libro: las últimas peleas de la escuadra en el Ledger |
 | [[F614]] | O7 | pendiente | 2026-12-20 | Battle Planner v2, paso 2: pintar dónde forma cada escuadrón |
 | [[F621]] | O11 | lanzada | 2026-12-21 | D-0036: un cebo montado que empieza adelantado, ¿parte a los 20? |
-| [[F622]] | O3 | lanzada | 2026-12-21 | El caído, capacidad 4: el portador no sale porque la puerta del refugio está cerrada |
 
-## Cerradas recientes (20 de 588; todas en las notas de objetivo)
+## Cerradas recientes (20 de 589; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F600]] | O4 | AZAR |
 | [[F601]] | O7 | (en [[Turnos 2026-12-19]]) Veredictos nuevos desde el turno 24: |
 | [[F602]] | O7 | NO SEPARA |
 | [[F603]] | O4 | IGUAL QUE KITE |
@@ -99,6 +97,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F618]] | O7 | NO PISA |
 | [[F619]] | O3 | NO PISA |
 | [[F620]] | O3 | NO PAGA |
+| [[F622]] | O3 | (en [[Turnos 2026-12-21]]) NO ERA LA PUERTA |
 
 ## Objetivos
 
