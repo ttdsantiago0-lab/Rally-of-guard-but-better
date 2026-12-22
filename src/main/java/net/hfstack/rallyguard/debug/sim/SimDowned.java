@@ -24,7 +24,9 @@ import java.util.function.Predicate;
  * F234 (O3, SIMULATION ONLY; nothing of this exists in play - a downed state for the player's guards is David's
  * decision, D-0030). Tags, read by SimExtras.begin:
  * <ul>
- *   <li>{@code wound:K:P} - the first K blue guards (bows / crossbows first) start the fight at P % health;</li>
+ *   <li>{@code wound:K:P} - the first K blue guards (bows / crossbows first) start the fight at P % health;
+ *       {@code wound:K:P:melee} (F628) puts the guards without a projectile weapon first instead; extra
+ *       {@code woundMelee} = how many wounded guards have no projectile weapon;</li>
  *   <li>{@code downed} - a blue guard that would take a lethal blow is left at 1 health, with no AI and not moving
  *       (it is "out of combat"); the next blow of any kind kills it;</li>
  *   <li>{@code carry} (with {@code downed}) - the nearest healthy shield guard walks to a downed guard and, within
@@ -80,6 +82,7 @@ public final class SimDowned {
 
     public static int woundK = 0;
     public static int woundPct = 100;
+    public static boolean woundMeleeFirst = false; // F628: wound:K:P:melee
     public static boolean downed = false;
     public static boolean carry = false;
     public static boolean ignored = false; // F272: downed:ignored
@@ -125,12 +128,14 @@ public final class SimDowned {
         lifeTicks = 0;
         woundK = 0;
         woundPct = 100;
+        woundMeleeFirst = false;
         String w = s.tag("wound");
         if (!w.isEmpty()) {
             try {
                 String[] p = w.split(":");
                 woundK = Math.max(0, Integer.parseInt(p[0]));
                 woundPct = p.length > 1 ? Math.max(1, Math.min(100, Integer.parseInt(p[1]))) : 25;
+                woundMeleeFirst = p.length > 2 && "melee".equals(p[2]);
             } catch (NumberFormatException ignored) {
                 woundK = 0;
             }
@@ -530,14 +535,18 @@ public final class SimDowned {
     private static void wound(List<Guard> blue) {
         if (woundK <= 0) return;
         List<Guard> order = new ArrayList<>();
-        for (Guard g : blue) if (g.getMainHandItem().getItem() instanceof ProjectileWeaponItem) order.add(g);
+        // F628: wound:K:P:melee puts the guards WITHOUT a projectile weapon first (the front rank); without it, bows first.
+        for (Guard g : blue) if ((g.getMainHandItem().getItem() instanceof ProjectileWeaponItem) != woundMeleeFirst) order.add(g);
         for (Guard g : blue) if (!order.contains(g)) order.add(g);
+        int melee = 0;
         for (int i = 0; i < Math.min(woundK, order.size()); i++) {
             Guard g = order.get(i);
             g.setHealth(Math.max(1.0F, g.getMaxHealth() * woundPct / 100.0F));
             WOUNDED.add(g.getUUID());
+            if (!(g.getMainHandItem().getItem() instanceof ProjectileWeaponItem)) melee++;
         }
         SimExtras.put("woundK", WOUNDED.size());
+        SimExtras.put("woundMelee", melee);
     }
 
     /** At the end of a run with a refuge: the F234 extras. {@code all} = every blue unit of the run (dead included). */
