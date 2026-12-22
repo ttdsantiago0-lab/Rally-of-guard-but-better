@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-22T09:40:00Z",
+  "ultimo_turno": "2026-12-22T09:22:57Z",
   "dia": "2026-12-22",
   "turnos_hoy": {
     "orquestador": 25,
@@ -76,7 +76,6 @@
     "O7 ESTANCADO (22-dic t25): pinza (F643-F646) y plan 2 (F647/F648) llegan y se ejecutan pero cuestan frente al asalto concentrado. En #8: (a) aceptar 'concentrar gana' como veredicto del catalogo, (b) alas montadas (indicacion 21), (c) otro escenario donde el rojo empuje al centro."
   ],
   "despachadas": [
-    "F616,F617 (21-dic t1, Fable; un solo ejecutor): stand:leash en O3 (seed 73300) y sim:clean en O11 (seed 83600)",
     "F618,F619 (21-dic t3, Opus): carril de producto D-0034, niebla en la mesa + aviso de plan caido; un solo ejecutor, sin lote",
     "F620 (21-dic t5, Opus): stand:gap en O3, seed 73300; decide RETIRARSE sin Fable",
     "F621,F622 (21-dic t7, Fable; un solo ejecutor): cebo montado adelantado en D-0036 (seed 85100) y el caido con la puerta abierta carry:v2 (seed 31300)",
@@ -105,7 +104,8 @@
     "F646 (22-dic t22, Opus): pinza con marcha que se defiende si la golpean (pincer:march:guard), m20 y r14, seed 89900",
     "F647 (22-dic t23, Opus): plan 2 de fidelidad, linea U1 + dos alas AMBUSH U2/U3 (plan:anvil2) contra 24 vindicadores y 20 guardias, seed 90100",
     "F648 (22-dic t24, Opus): plan 2 contra rojo superior (32/40 guardias rango 5), solo generador, seed 90200",
-    "F649 (22-dic t25, Opus): producto, alarma de contacto en el chat con atraso (D-0034), sin lote"
+    "F649 (22-dic t25, Opus): producto, alarma de contacto en el chat con atraso (D-0034), sin lote",
+    "F650 (22-dic t26, Opus): producto, niebla paso 2, parte interceptado (D-0034), sin lote"
   ],
   "lotes_en_curso": {},
   "pendiente_fable": [
