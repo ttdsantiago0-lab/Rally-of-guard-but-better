@@ -198,6 +198,15 @@ public final class PlannerService {
         JsonArray warnings = new JsonArray();
         // F618 (D-0034): fog - far units and enemies show their last report (only what the table sees changes)
         PlannerFog.Pass fog = PlannerFog.on() ? PlannerFog.begin(player.getUUID(), player.getX(), player.getZ(), now) : null;
+        if (fog != null) { // F650: every enemy the player's forces know about, live, can catch a courier on its way
+            List<double[]> threats = new ArrayList<>();
+            for (ForceRegistry.Force f : ForceRegistry.get(level).ownedBy(player.getUUID())) {
+                for (SituationReports.KnownEnemy e : SituationReports.knownEnemies(ForceBrain.forceKey(f), now)) {
+                    threats.add(new double[]{e.centre().x, e.centre().z});
+                }
+            }
+            fog.threats(threats);
+        }
         for (ForceRegistry.Force f : ForceRegistry.get(level).ownedBy(player.getUUID())) {
             JsonObject fj = new JsonObject();
             fj.addProperty("squad", f.squad);

@@ -1110,7 +1110,7 @@ public class BattlePlannerScreen extends Screen {
             g.fill(sx - 2, sz - 2, sx + 3, sz + 3, 0xFF8A7A6A);
         }
         g.drawString(this.font, fit(shortPath(path), 60), sx + 6, sz + 8, selected ? 0xFFFFFF : age > 0 ? 0xA0A0A0 : 0xF0E6D0, true);
-        if (age > 0) g.drawString(this.font, ageLabel(age), sx + 6, sz + 17, 0xA0A0A0, true); // F618: last report's age
+        if (age > 0) g.drawString(this.font, ageLabel(age, longOf(u, "lost")), sx + 6, sz + 17, 0xA0A0A0, true); // F618/F650
     }
 
     /** F618: fog - the grey of a token known only by an old report. */
@@ -1125,10 +1125,14 @@ public class BattlePlannerScreen extends Screen {
         }
     }
 
-    /** F618: "N s ago" / "N min ago". */
-    private static Component ageLabel(long seconds) {
-        return seconds < 60 ? Component.translatable("gui.rallyguard.planner.fog_age_s", seconds)
+    /** F618: "N s ago" / "N min ago"; F650: "· report lost" / "· N reports lost" when couriers were intercepted. */
+    private static Component ageLabel(long seconds, long lost) {
+        net.minecraft.network.chat.MutableComponent c = seconds < 60
+                ? Component.translatable("gui.rallyguard.planner.fog_age_s", seconds)
                 : Component.translatable("gui.rallyguard.planner.fog_age_min", seconds / 60);
+        if (lost == 1) c.append(Component.translatable("gui.rallyguard.planner.fog_lost"));
+        else if (lost > 1) c.append(Component.translatable("gui.rallyguard.planner.fog_lost_n", lost));
+        return c;
     }
 
     /**
@@ -1164,7 +1168,7 @@ public class BattlePlannerScreen extends Screen {
         if (bosses > 0) label.append(" ☠").append(bosses);
         if (en.has("fleeing") && en.get("fleeing").getAsBoolean()) label.append(" ⇢");
         g.drawString(this.font, label.toString(), sx + 5, sz - 4, age > 0 ? 0xA0A0A0 : 0xFF7070, true);
-        if (age > 0) g.drawString(this.font, ageLabel(age), sx + 5, sz + 5, 0xA0A0A0, true); // F618
+        if (age > 0) g.drawString(this.font, ageLabel(age, longOf(en, "lost")), sx + 5, sz + 5, 0xA0A0A0, true); // F618/F650
     }
 
     /** The plan's links as arrows from the reference unit to the acting one (AMBUSH: to its wait point). */

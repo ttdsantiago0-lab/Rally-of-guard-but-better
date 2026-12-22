@@ -8,8 +8,10 @@ import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -23,6 +25,12 @@ import java.util.UUID;
  * fresh photo and delivers it {@code max(5 s, distance / fogCourierSpeed)} later; when it arrives the next one
  * leaves (evaluated lazily, every time the state is sent). The first time a thing is seen there is no older
  * report, so today's picture is the baseline. Everything is forgotten when the player logs out.
+ * <p>
+ * F650 (D-0034 "if they intercept it, you never learn"): when a courier leaves, it is decided at once (no
+ * randomness) whether it gets caught on the way: yes if any enemy known to the player's forces stands within
+ * {@code fogInterceptRadius} of the straight way origin -> player and at least {@code fogInterceptClear} from the
+ * origin (caught on the road, not at the gate). An intercepted courier never delivers: the shown photo stays, the
+ * thing's {@code lost} count goes up (reset by the next delivered report) and the next courier leaves as usual.
  */
 public final class PlannerFog {
     private PlannerFog() {
@@ -38,6 +46,8 @@ public final class PlannerFog {
         Photo shown;
         Photo transit;
         long arrival;
+        boolean intercepted; // F650: the courier in transit will never arrive
+        int lost;            // F650: reports lost in a row since the last delivered one
     }
 
     private static final Map<UUID, Map<String, Track>> MEMORY = new HashMap<>();
@@ -52,6 +62,7 @@ public final class PlannerFog {
         private final Set<String> touched = new HashSet<>();
         private final double px, pz, liveR2;
         private final long now;
+        private final List<double[]> threats = new ArrayList<>();
 
         Pass(UUID player, double px, double pz, long now) {
             this.tracks = MEMORY.computeIfAbsent(player, k -> new HashMap<>());
@@ -60,6 +71,28 @@ public final class PlannerFog {
             double r = RallyConfig.i(RallyConfig.FOG_LIVE_RADIUS, 96);
             this.liveR2 = r * r;
             this.now = now;
+        }
+
+        /** F650: the live (x, z) of every enemy the player's forces know about (what can catch a courier). */
+        void threats(List<double[]> points) {
+            threats.clear();
+            threats.addAll(points);
+        }
+
+        /** F650: does a courier leaving from (ox, oz) towards the player get caught on the way? */
+        private boolean caught(double ox, double oz) {
+            if (threats.isEmpty() || !RallyConfig.on(RallyConfig.FOG_INTERCEPT)) return false;
+            double r = RallyConfig.i(RallyConfig.FOG_INTERCEPT_RADIUS, 12);
+            double clear = RallyConfig.i(RallyConfig.FOG_INTERCEPT_CLEAR, 24);
+            double sx = px - ox, sz = pz - oz, len2 = sx * sx + sz * sz;
+            for (double[] t : threats) {
+                double tx = t[0] - ox, tz = t[1] - oz;
+                if (tx * tx + tz * tz < clear * clear) continue; // still at the gate: the fight, not the road
+                double k = len2 <= 1.0E-9D ? 0.0D : Math.max(0.0D, Math.min(1.0D, (tx * sx + tz * sz) / len2));
+                double dx = tx - k * sx, dz = tz - k * sz;
+                if (dx * dx + dz * dz <= r * r) return true;
+            }
+            return false;
         }
 
         boolean live(double x, double z) {
@@ -73,30 +106,40 @@ public final class PlannerFog {
         }
 
         /**
-         * The photo to show for {@code key} (the live one if {@code live}), {@code courierDistance} the courier's way.
-         * Returns the shown data and its age in seconds (0 = live) in {@code age[0]}.
+         * The photo to show for {@code key} (the live one if {@code live}); a courier leaves from (ox, oz).
+         * Returns the shown data, its age in seconds (0 = live) in {@code age[0]} and the reports lost in a row
+         * (F650) in {@code age[1]}.
          */
-        private JsonElement view(String key, JsonElement livePhoto, boolean live, double courierDistance, long[] age) {
+        private JsonElement view(String key, JsonElement livePhoto, boolean live, double ox, double oz, long[] age) {
             touched.add(key);
             Track t = tracks.computeIfAbsent(key, k -> new Track());
             if (live) {
                 t.shown = new Photo(livePhoto, now);
                 t.transit = null;
+                t.lost = 0;
                 age[0] = 0;
+                age[1] = 0;
                 return livePhoto;
             }
             if (t.shown == null) t.shown = new Photo(livePhoto, now); // first sight: no older report exists
             if (t.transit != null && now >= t.arrival) {
-                t.shown = t.transit; // the courier arrived with the picture from when it left
+                if (t.intercepted) {
+                    t.lost++; // F650: never arrived - nobody tells you
+                } else {
+                    t.shown = t.transit; // the courier arrived with the picture from when it left
+                    t.lost = 0;
+                }
                 t.transit = null;
             }
             if (t.transit == null) {
                 double speed = RallyConfig.d(RallyConfig.FOG_COURIER_SPEED, 8.0D);
-                double seconds = Math.max(5.0D, courierDistance / Math.max(0.1D, speed));
+                double seconds = Math.max(5.0D, distance(ox, oz) / Math.max(0.1D, speed));
                 t.transit = new Photo(livePhoto, now);
                 t.arrival = now + Math.round(seconds * 20.0D);
+                t.intercepted = caught(ox, oz);
             }
             age[0] = Math.max(0L, (now - t.shown.tick()) / 20L);
+            age[1] = t.lost;
             return t.shown.data();
         }
 
@@ -106,8 +149,8 @@ public final class PlannerFog {
             double x = o.get("x").getAsDouble(), z = o.get("z").getAsDouble();
             JsonObject photo = new JsonObject();
             for (String f : FROZEN) if (o.has(f)) photo.add(f, o.get(f).deepCopy());
-            long[] age = new long[1];
-            JsonObject shown = view("u:" + key, photo, live(x, z), distance(x, z), age).getAsJsonObject();
+            long[] age = new long[2];
+            JsonObject shown = view("u:" + key, photo, live(x, z), x, z, age).getAsJsonObject();
             if (age[0] > 0) {
                 for (String f : FROZEN) {
                     o.remove(f);
@@ -115,6 +158,7 @@ public final class PlannerFog {
                 }
             }
             o.addProperty("age", age[0]);
+            if (age[1] > 0) o.addProperty("lost", age[1]); // F650: only sent when something was lost
         }
 
         /**
@@ -143,7 +187,7 @@ public final class PlannerFog {
                 }
                 cx /= n;
                 cz /= n;
-                return report(forceKey, liveEnemies, live(cx, cz), distance(cx, cz));
+                return report(forceKey, liveEnemies, live(cx, cz), cx, cz);
             }
             cx /= n;
             cz /= n;
@@ -159,13 +203,16 @@ public final class PlannerFog {
                     uz = u.get("z").getAsDouble();
                 }
             }
-            return report(forceKey, liveEnemies, live(cx, cz), distance(ux, uz));
+            return report(forceKey, liveEnemies, live(cx, cz), ux, uz);
         }
 
-        private JsonArray report(String forceKey, JsonArray liveEnemies, boolean live, double way) {
-            long[] age = new long[1];
-            JsonArray shown = view("e:" + forceKey, liveEnemies.deepCopy(), live, way, age).getAsJsonArray().deepCopy();
-            for (JsonElement e : shown) e.getAsJsonObject().addProperty("age", age[0]);
+        private JsonArray report(String forceKey, JsonArray liveEnemies, boolean live, double ox, double oz) {
+            long[] age = new long[2];
+            JsonArray shown = view("e:" + forceKey, liveEnemies.deepCopy(), live, ox, oz, age).getAsJsonArray().deepCopy();
+            for (JsonElement e : shown) {
+                e.getAsJsonObject().addProperty("age", age[0]);
+                if (age[1] > 0) e.getAsJsonObject().addProperty("lost", age[1]); // F650
+            }
             return shown;
         }
 

@@ -594,6 +594,8 @@
   "gui.rallyguard.capability.assassin": "assassino",
   "gui.rallyguard.planner.fog_age_s": "há %s s",
   "gui.rallyguard.planner.fog_age_min": "há %s min",
+  "gui.rallyguard.planner.fog_lost": " · relatório perdido",
+  "gui.rallyguard.planner.fog_lost_n": " · %s relatórios perdidos",
   "rallyguard.planfell.fell": "%s: o plano caiu (%s), recuando para o QG",
   "rallyguard.planfell.fell_nohq": "%s: o plano caiu (%s), recuando",
   "rallyguard.planfell.retreat": "%s: recuando para o QG (%s)",

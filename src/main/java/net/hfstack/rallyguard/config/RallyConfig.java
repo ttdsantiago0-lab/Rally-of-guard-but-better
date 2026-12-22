@@ -121,6 +121,9 @@ public final class RallyConfig {
     public static final ModConfigSpec.BooleanValue PLANNER_FOG;
     public static final ModConfigSpec.IntValue FOG_LIVE_RADIUS;
     public static final ModConfigSpec.DoubleValue FOG_COURIER_SPEED;
+    public static final ModConfigSpec.BooleanValue FOG_INTERCEPT;
+    public static final ModConfigSpec.IntValue FOG_INTERCEPT_RADIUS;
+    public static final ModConfigSpec.IntValue FOG_INTERCEPT_CLEAR;
     /** F619 (D-0034): "the plan fell" - a chat line when a force falls back on its own. */
     public static final ModConfigSpec.BooleanValue PLAN_FELL_NOTICE;
     public static final ModConfigSpec.IntValue PLAN_FELL_DELAY;
@@ -555,6 +558,13 @@ public final class RallyConfig {
                 .defineInRange("fogLiveRadius", 96, 16, 1024);
         FOG_COURIER_SPEED = b.comment("F618: the courier's speed in blocks per second (8 = a rider)")
                 .defineInRange("fogCourierSpeed", 8.0D, 1.0D, 100.0D);
+        FOG_INTERCEPT = b.comment("F650 (D-0034): a courier whose way to the player passes near an enemy your forces know about is",
+                        "intercepted and never arrives: the table keeps the old report and says 'report lost'. false = F618's fog")
+                .define("fogIntercept", true);
+        FOG_INTERCEPT_RADIUS = b.comment("F650: an enemy this close (blocks) to the courier's way catches it")
+                .defineInRange("fogInterceptRadius", 12, 1, 128);
+        FOG_INTERCEPT_CLEAR = b.comment("F650: enemies closer than this (blocks) to where the courier leaves don't count (it leaves the fight)")
+                .defineInRange("fogInterceptClear", 24, 0, 256);
         PLAN_FELL_NOTICE = b.comment("F619 (D-0034): when a force falls back on its own (plan casualties or the force-retreat rule), its",
                         "owner, if online, gets one chat line after planFellDelay seconds ('<force>: the plan fell (...)'), and",
                         "another when it regroups and re-enters its plan's phase. At most one per force every 30 s; never in the sim")
