@@ -74,11 +74,10 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F584]] | O3 | hecha | 2026-12-19 | La crónica en el libro: las últimas peleas de la escuadra en el Ledger |
 | [[F614]] | O7 | hecha | 2026-12-20 | Battle Planner v2, paso 2: pintar dónde forma cada escuadrón |
 
-## Cerradas recientes (20 de 604; todas en las notas de objetivo)
+## Cerradas recientes (20 de 605; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F617]] | O11 | EN LA CORRIDA |
 | [[F618]] | O7 | NO PISA |
 | [[F619]] | O3 | NO PISA |
 | [[F620]] | O3 | NO PAGA |
@@ -98,6 +97,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F634]] | O11 | Veredicto (analista Sonnet, 2026-12-22, lote 20261222-054450-t634-linea, commit e537e0c4, `tools/torneo-data/t634/`): ABRE FUEGO (criterio cumplido, m… |
 | [[F635]] | O11 | NO PAGA |
 | [[F636]] | O11 | NO PAGA |
+| [[F637]] | O7 | (en [[Turnos 2026-12-22]]) Orquestador 2026-12-22 (turno 13; modelo Opus 5.5) — F636 NO PAGA, O11 estancado; despacha [[F637]] |
 
 ## Objetivos
 

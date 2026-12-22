@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-22T06:01:06Z",
+  "ultimo_turno": "2026-12-22T06:40:00Z",
   "dia": "2026-12-22",
   "turnos_hoy": {
     "orquestador": 12,
@@ -62,19 +62,19 @@
       "estancado": true
     },
     "O11": {
-      "cifra": "(historia en objetivos/O11.md y fichas) ... O11; VERDE -> O11 cumplido; sin intento | F624 VERDE (21-dic, seed 86100, db5a9afa): regresion 0 rojas de 73 (265/296 victorias con empates); db5a9afa base limpia; META DE O11 CUMPLIDA (56/60, E +0,60 con ordenes del juego + regresion verde; reserva drive() del rojo); sin intento | 21-dic t11: CUMPLIDO (56/60, E +0,60 + regresion verde F624); intentos 0 | F631 despachada (22-dic t7): reserva drive(): rojo con redInstruction:AVANZAR contra m80, seed 86900; sin intento | F631 NO MIDE (22-dic): unidad roja muere a los 2 s y AVANZAR no llega en 45 s; F632 despachada (t8): arreglo + nostuck, seed 87300; sin intento | F632 NO MIDE (22-dic, seed 87300): orden roja viva, sin contacto (0 tiros); 2.o fallo; lectura t9: rojo mixto = RANGED/ADVANCE_TURNS se planta a reach*0,8 sin ATTACK_AREA, INFANTRY ancla 10 vs carga 6; F633 despachada (adv:stallCharge), seed 87300; sin intento | F633 NO SE SOSTIENE (22-dic, seed 87300): rojo con AVANZAR + adv:stallCharge gana 97 % (E -0,51); sin carga ni rojo ni azul disparan (0 flechas en 180 s, redFamily INFANTRY/ADVANCE). La reserva es real: m80 solo gana si el rojo no carga. F634 despachada (t10): arqueros de MANTENER_LINEA abren fuego en alcance (hold:engageNear), seed 87300; intentos 1 | F634 ABRE FUEGO (22-dic, seed 87300): engageNear +0,296 Ē (5,3 EE) pero 1/30; quema el cebo (baitDeadAt 43 vs 107, gapS 0 vs 10); sin intento | F635 despachada (t11): hold:engageNear:foot, seed 87300; intentos 1 | F635 NO PAGA (22-dic, seed 87300): engageNear:foot +0,079 Ē (1,1 EE) frente a engageNear, gapS 0, cebo muere a 55 s; intentos 2 | F636 despachada (t12): fuego solo de cerca hold:engageNear:foot:16/24, seed 87300; si TANDA SI VICTORIA NO -> intentos 3",
-      "intentos": 2,
-      "estancado": false
+      "cifra": "00; sin intento | F632 NO MIDE (22-dic, seed 87300): orden roja viva, sin contacto (0 tiros); 2.o fallo; lectura t9: rojo mixto = RANGED/ADVANCE_TURNS se planta a reach*0,8 sin ATTACK_AREA, INFANTRY ancla 10 vs carga 6; F633 despachada (adv:stallCharge), seed 87300; sin intento | F633 NO SE SOSTIENE (22-dic, seed 87300): rojo con AVANZAR + adv:stallCharge gana 97 % (E -0,51); sin carga ni rojo ni azul disparan (0 flechas en 180 s, redFamily INFANTRY/ADVANCE). La reserva es real: m80 solo gana si el rojo no carga. F634 despachada (t10): arqueros de MANTENER_LINEA abren fuego en alcance (hold:engageNear), seed 87300; intentos 1 | F634 ABRE FUEGO (22-dic, seed 87300): engageNear +0,296 Ē (5,3 EE) pero 1/30; quema el cebo (baitDeadAt 43 vs 107, gapS 0 vs 10); sin intento | F635 despachada (t11): hold:engageNear:foot, seed 87300; intentos 1 | F635 NO PAGA (22-dic, seed 87300): engageNear:foot +0,079 Ē (1,1 EE) frente a engageNear, gapS 0, cebo muere a 55 s; intentos 2 | F636 despachada (t12): fuego solo de cerca hold:engageNear:foot:16/24, seed 87300; si TANDA SI VICTORIA NO -> intentos 3 | F636 NO PAGA (22-dic, seed 87300): fuego a <=16/24 -0,44 E (7 EE) frente a engageNear, primer tiro a 76-85 s; 3.er fallo de 'la linea frena la carga roja' -> ESTANCADO (la cifra del juego 56/60 sigue cumplida; estancada la reserva drive())",
+      "intentos": 3,
+      "estancado": true
     }
   },
   "decisiones_pendientes": [
     "Lo anterior al 2026-12-20: estado_archivo_2026-12-20.json. Abiertas hoy: O10 tabla de aldea (a/b/c) en #5; issue #6 (revision semanal del 20-dic, no bloquea) (turnos de Fable, concurrencia de equipo.yml, pruebas a mano de F575/F576/F584/F586/F607, tabla de moral F601).",
     "RETIRARSE: F606/F610 = pelear, F611 no llega, F616 puerta cerrada, F620 NO PAGA (hueco peor que pelear) -> issue #8 a David: (a) fundir RETIRARSE con HUIR, (b) dejarla solo para tiradores. Sin mas fichas ni Fable hasta su respuesta.",
     "Portador del caido: F622/F625/F626 = 3 fallos sin causa probada -> issue #8 (comentario 22-dic t4, opciones a-d). Sin mas fichas del portador hasta su respuesta.",
-    "Escena 1: F627 EMPATE; F628 HAY ESCENA solo en v8; F629 NO CONFIRMA por poco (union n=60 +0,37 ~4 EE, huir no gana) -> comentario en #8 (22-dic t7). Sin mas fichas de la escena 1 hasta su respuesta."
+    "Escena 1: F627 EMPATE; F628 HAY ESCENA solo en v8; F629 NO CONFIRMA por poco (union n=60 +0,37 ~4 EE, huir no gana) -> comentario en #8 (22-dic t7). Sin mas fichas de la escena 1 hasta su respuesta.",
+    "O11 ESTANCADO (22-dic t13): reserva drive() sin avance en F634/F635/F636; la cifra del juego (56/60, F623) sigue cumplida. Va a la lista del proximo issue; opciones: aceptar la reserva / leer isHostileGuard (hostilidad de bando antes del primer golpe) / cuerpo a cuerpo de hold:firm."
   ],
   "despachadas": [
-    "F598,F599 (un solo turno de ejecutor, 19-dic t16)",
     "19-dic t18: analista F598 (re: aviso cancelado) + ejecutor F600",
     "F601+F602 (19-dic t22, Fable; un solo ejecutor)",
     "F603 (19-dic t23, Opus): anillo con parada para disparar, rider:ringStop + export ring:, seed 83800",
@@ -103,7 +103,8 @@
     "F633 (22-dic t9, Opus): AVANZAR se planta; telemetria del rojo + adv:stallCharge, seed 87300 pareada con F632",
     "F634 (22-dic t10, Opus): hold:engageNear, linea que no dispara al rojo que avanza, seed 87300",
     "F635 (22-dic t11, Opus): hold:engageNear:foot, los montados del cebo no toman blanco, seed 87300",
-    "F636 (22-dic t12, Opus): hold:engageNear:foot:R (R 16/24), la linea abre fuego solo de cerca, seed 87300"
+    "F636 (22-dic t12, Opus): hold:engageNear:foot:R (R 16/24), la linea abre fuego solo de cerca, seed 87300",
+    "F637 (22-dic t13, Opus): plan 1 sostener y luego avanzar contra guardias 16/64 + horda, con/sin adv:stallCharge, seed 89300"
   ],
   "lotes_en_curso": {},
   "pendiente_fable": [
@@ -112,7 +113,7 @@
     "5. Fidelidad al plan (indicaciones 20-21): 3 planes a 16/64/100 guardias, sin medida todavia; las cadenas de ordenes ya cumplen (F510-F592).",
     "6. F616/F620: RETIRARSE no paga, decidido en issue #8 (David). F617 EN LA CORRIDA (21-dic): no hay fuga de estado; el arranque intacto de rout-avz es unit:15 sin instruccion inicial; unit-c - ctl-c E -0,22 (2,8 EE) = coste de la escuadra real, sin causa leida. Persecucion real: ENEMIGO_EN_FUGA lee geometria y solo corre dentro de un plan con fuerza; no hay PURSUE.",
     "7. Baja prioridad (no gastar turno de Fable salvo que lo de arriba este en vuelo): Remnant b8 atascado (F348 + F599 + F605, O5 cerrado); Termopilas (F462 + F517); r5h ~ r5o en AdvancedCore; v16 de mazmorra en techo; O9 por encima de 475; arquero de s4a4 (F596); HUIR frente a flee (F568); cola p90 de RETIRARSE 3,61 s; umbral riding10; tope de voleas F484; renombrar pursuitMeters; refugeLeaveCause y holdDrift miden desde el centro / la orden, no desde el puesto.",
-    "8. O11 reserva drive(): F633 = rojo con AVANZAR + carga gana 97 %; causa de las 0 flechas = isHostileGuard (guardia ajeno no es hostil hasta que apunta; tambien en el juego). F634 engageNear abre fuego (+5,3 EE) pero quema el cebo; F635 NO PAGA (solo a pie no salva el cebo: el fuego lejano vuelve hostil a todo el azul y el rojo se vuelca sobre el cebo); F636 en vuelo (fuego solo a <=16/24). Defecto del juego por medir despues: AVANZAR de infanteria se planta a 10 sin cargar (ancla 10 vs counter 6)."
+    "8. O11 ESTANCADO (22-dic): F634 abre fuego pero quema el cebo, F635 y F636 NO PAGAN. Lo que queda por leer: isHostileGuard (guardia ajeno no es hostil hasta que apunta, tambien en el juego). AVANZAR de infanteria se planta a 10 sin cargar: lo mide F637 (plan 1 de fidelidad)."
   ],
   "ultimo_por_rol": {
     "orquestador": "2026-12-22T06:11:06Z",
