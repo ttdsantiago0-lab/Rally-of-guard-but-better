@@ -689,6 +689,10 @@ public final class InstructionRunner {
     private static void engageNear(ServerLevel level, List<Guard> members, Vec3 centre) {
         List<LivingEntity> foes = null;
         for (Guard g : members) {
+            if (InstructionInterpreter.simEngageNearFoot && g.isPassenger()) { // F635: mounted members keep their script
+                net.hfstack.rallyguard.debug.sim.SimExtras.count("act:engageNearSkipMounted");
+                continue;
+            }
             LivingEntity t = g.getTarget();
             if (t != null && t.isAlive()) continue;
             net.hfstack.rallyguard.combat.WeaponProfile w = net.hfstack.rallyguard.combat.WeaponProfile.forGuard(g);

@@ -149,6 +149,9 @@ public final class InstructionInterpreter {
     /** F634, simulation only (tag {@code hold:engageNear}): each step of a HOLD unit hands every member with a missile
      *  weapon and no live target the nearest real enemy within its reach (see InstructionRunner.engageNear). Off in the game. */
     public static boolean simEngageNear;
+    /** F635, simulation only (tag {@code hold:engageNear:foot}): like {@link #simEngageNear} but members riding a mount
+     *  ({@code isPassenger()}) are skipped, so a mounted lure keeps to its script. A dismounted member counts as on foot. */
+    public static boolean simEngageNearFoot;
 
     /** Before 2026-11-11: shields and riders stopped fighting while they withdrew (round 39: worse than fighting). */
     static Map<GroupProfile.Family, Behavior> oldRetreat() {
