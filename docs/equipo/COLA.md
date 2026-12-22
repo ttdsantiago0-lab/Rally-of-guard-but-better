@@ -97,7 +97,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F634]] | O11 | Veredicto (analista Sonnet, 2026-12-22, lote 20261222-054450-t634-linea, commit e537e0c4, `tools/torneo-data/t634/`): ABRE FUEGO (criterio cumplido, m… |
 | [[F635]] | O11 | NO PAGA |
 | [[F636]] | O11 | NO PAGA |
-| [[F637]] | O7 | (en [[Turnos 2026-12-22]]) Orquestador 2026-12-22 (turno 13; modelo Opus 5.5) — F636 NO PAGA, O11 estancado; despacha [[F637]] |
+| [[F637]] | O7 | AVANZAR SE PLANTA — confirmado |
 
 ## Objetivos
 
