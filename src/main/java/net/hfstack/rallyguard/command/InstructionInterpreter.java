@@ -144,8 +144,18 @@ public final class InstructionInterpreter {
     public static boolean simRetreatStand;
     /** F633, simulation only (tag {@code adv:stallCharge}): an ADVANCE / ADVANCE_TURNS unit whose anchor stopped (or in
      *  contact) and that neither dealt nor took a hit for {@code max(2, cycle)} s charges the enemy centre (ATTACK_AREA),
-     *  and keeps charging while it sees an enemy (see InstructionRunner). Off in the game. */
+     *  and keeps charging while it sees an enemy (see InstructionRunner). The tag forces it on; game default via stallChargeOn (F639). */
     public static boolean simStallCharge;
+    /** F639 (sim tag {@code off:advanceCharge}): forces the stall charge off, over the config key. */
+    public static boolean simStallChargeOff;
+
+    /** F639: the stall charge is on with the tag {@code adv:stallCharge}, or with {@code [groups] advanceCharge} unless
+     *  the tag {@code off:advanceCharge} forces it off (same pattern as meleeSync / off:meleeSync). */
+    public static boolean stallChargeOn() {
+        if (simStallCharge) return true;
+        if (simStallChargeOff) return false;
+        return net.hfstack.rallyguard.config.RallyConfig.on(net.hfstack.rallyguard.config.RallyConfig.ADVANCE_CHARGE);
+    }
     /** F634, simulation only (tag {@code hold:engageNear}): each step of a HOLD unit hands every member with a missile
      *  weapon and no live target the nearest real enemy within its reach (see InstructionRunner.engageNear). Off in the game. */
     public static boolean simEngageNear;

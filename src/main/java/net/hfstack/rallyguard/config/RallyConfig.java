@@ -97,6 +97,8 @@ public final class RallyConfig {
 
     // E3B G - groups, layout, profile, instructions
     public static final ModConfigSpec.BooleanValue LAYOUT_ENABLED, PROFILE_ENABLED, INSTRUCTIONS_ENABLED;
+    /** F639 (O7): a stalled ADVANCE unit charges the enemy centre (command/InstructionRunner; F633/F637/F638). */
+    public static final ModConfigSpec.BooleanValue ADVANCE_CHARGE;
     public static final ModConfigSpec.IntValue LAYOUT_TRANSITION_SECONDS, PROFILE_MIN_IDENTITY, PROFILE_HIGH_ARMOR;
     public static final ModConfigSpec.ConfigValue<List<? extends Double>> PROFILE_WEIGHTS;
     public static final ModConfigSpec.DoubleValue PROFILE_QUALITY_CAP;
@@ -488,6 +490,10 @@ public final class RallyConfig {
                 .defineInRange("qualityCap", 0.15D, 0.0D, 0.15D);
         INSTRUCTIONS_ENABLED = b.comment("General instructions interpreted per subgroup profile (config/rallyguard-instructions.json)")
                 .define("instructionsEnabled", true);
+        ADVANCE_CHARGE = b.comment("F639 (2026-12-22, measured tactical rule, F633/F637/F638): an ADVANCE unit whose anchor stopped (or in",
+                        "contact) and that neither dealt nor took a hit for max(2, cycle) s charges the enemy centre, and keeps",
+                        "charging while it sees an enemy. Applies to every ADVANCE instruction. Off = the old stalled advance")
+                .define("advanceCharge", true);
         b.pop();
 
         b.comment("E3B M: morale and cohesion (docs/MORAL_Y_COHESION.md). Morale changes DECISIONS, never health, damage or speed")

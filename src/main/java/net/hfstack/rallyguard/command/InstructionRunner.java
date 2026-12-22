@@ -125,7 +125,7 @@ public final class InstructionRunner {
         @Nullable
         Vec3 arriveAt;
         float arriveFace;
-        /** F633 (sim only, tag adv:stallCharge): the stalled ADVANCE unit is charging, for good while it sees an enemy. */
+        /** F633/F639 ([groups] advanceCharge): the stalled ADVANCE unit is charging, for good while it sees an enemy. */
         boolean stallCharging;
 
         Unit(String key, Group group, boolean adhoc, ResourceKey<Level> dimension) {
@@ -408,8 +408,8 @@ public final class InstructionRunner {
                 advanceAnchor(gr, b, enemy, fwd, now);
                 Vec3 spot = gr.anchor.add(fwd.scale(b.offset() < 0 ? b.offset() : 0));
                 boolean contact = enemy != null && horizontal(enemy.centre, centre) <= Math.max(b.counter(), reach * b.far());
-                if (InstructionInterpreter.simStallCharge && enemy != null && !u.stallCharging) {
-                    // F633 (sim only, tag adv:stallCharge): the anchor did not move in the last cycle (or we are in
+                if (InstructionInterpreter.stallChargeOn() && enemy != null && !u.stallCharging) { // F639: config key
+                    // F633/F639 (key [groups] advanceCharge, tags adv:stallCharge / off:advanceCharge): the anchor did not move in the last cycle (or we are in
                     // contact) and no member dealt or took a hit for max(2, cycle) s -> charge, and keep charging.
                     int cycle = Math.max(2, b.cycle());
                     boolean stalled = contact || now - gr.lastAdvance >= cycle * 20L;

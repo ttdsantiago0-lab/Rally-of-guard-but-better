@@ -11333,6 +11333,15 @@
    ],
    "seeds": 30,
    "minutes": 3
+  },
+  "t639-vida": {
+   "scenarios": [
+    "t639-g16",
+    "t639-g64",
+    "t639-g16-off"
+   ],
+   "seeds": 8,
+   "minutes": 3
   }
  },
  "checks": [
@@ -180676,6 +180685,115 @@
    },
    "minutes": 3,
    "note": "F637: copia de t633-avz, dropTags = ['instruction:', 'redInstruction:', 'redTier:', 'off:group:red', 'mirror'], tags = ['ordChain:MANTENER_LINEA@0,AVANZAR@20', 'adv:stallCharge'], distance = 60, blue = 16, red = 24, blueSpec = {'role': 'mix:melee=10,archer=6', 'rank': 5}, redSpec = {'kind': 'zombie', 'role': 'native', 'rank': 0, 'formation': 'LINE', 'fireMode': 'NORMAL', 'mounted': False}"
+  },
+  {
+   "id": "t639-g16",
+   "terrain": "flat",
+   "distance": 60,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red",
+    "tier:diamond",
+    "conf:probe",
+    "hold:firm",
+    "ordResp",
+    "unit:1",
+    "lure:4",
+    "nostuck",
+    "ordChain:MANTENER_LINEA@0,AVANZAR@20",
+    "redInstruction:MANTENER_LINEA",
+    "redTier:diamond"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mix:melee=10,archer=6",
+    "rank": 5
+   },
+   "red": {
+    "count": 16,
+    "role": "mix:melee=10,archer=6",
+    "rank": 0
+   },
+   "minutes": 3,
+   "note": "F639: copia de t637-g16 (control)"
+  },
+  {
+   "id": "t639-g64",
+   "terrain": "flat",
+   "distance": 60,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red",
+    "tier:diamond",
+    "conf:probe",
+    "hold:firm",
+    "ordResp",
+    "unit:1",
+    "lure:4",
+    "nostuck",
+    "ordChain:MANTENER_LINEA@0,AVANZAR@20",
+    "redInstruction:MANTENER_LINEA",
+    "redTier:diamond"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "mix:melee=40,archer=24",
+    "rank": 5
+   },
+   "red": {
+    "count": 64,
+    "role": "mix:melee=40,archer=24",
+    "rank": 0
+   },
+   "minutes": 5,
+   "note": "F639: copia de t637-g64 (control)"
+  },
+  {
+   "id": "t639-g16-off",
+   "terrain": "flat",
+   "distance": 60,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red",
+    "tier:diamond",
+    "conf:probe",
+    "hold:firm",
+    "ordResp",
+    "unit:1",
+    "lure:4",
+    "nostuck",
+    "ordChain:MANTENER_LINEA@0,AVANZAR@20",
+    "redInstruction:MANTENER_LINEA",
+    "redTier:diamond",
+    "off:advanceCharge"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mix:melee=10,archer=6",
+    "rank": 5
+   },
+   "red": {
+    "count": 16,
+    "role": "mix:melee=10,archer=6",
+    "rank": 0
+   },
+   "minutes": 3,
+   "note": "F639: copia de t637-g16, tags = ['off:advanceCharge']"
   }
  ]
 }
