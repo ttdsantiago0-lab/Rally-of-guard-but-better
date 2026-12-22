@@ -73,13 +73,12 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F576]] | O3 | hecha | 2026-12-18 | Línea de crónica en el chat al cerrar la pelea de una escuadra |
 | [[F584]] | O3 | hecha | 2026-12-19 | La crónica en el libro: las últimas peleas de la escuadra en el Ledger |
 | [[F614]] | O7 | hecha | 2026-12-20 | Battle Planner v2, paso 2: pintar dónde forma cada escuadrón |
-| [[F638]] | O7 | lanzada | 2026-12-22 | 2.º lote de F637: AVANZAR se planta, otra semilla |
+| [[F639]] | O7 | pendiente | 2026-12-22 | AVANZAR carga cuando se planta: `[instructions] advanceCharge` a valor por defecto |
 
-## Cerradas recientes (20 de 605; todas en las notas de objetivo)
+## Cerradas recientes (20 de 606; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F618]] | O7 | NO PISA |
 | [[F619]] | O3 | NO PISA |
 | [[F620]] | O3 | NO PAGA |
 | [[F621]] | O11 | (en [[Turnos 2026-12-21]]) Veredicto nuevo: [[F623]] CONFIRMA `m80` (56/60, Ē +0,60 con [[F621]] `m0`): la meta de O11 se cumple en cifra con |
@@ -99,6 +98,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F635]] | O11 | NO PAGA |
 | [[F636]] | O11 | NO PAGA |
 | [[F637]] | O7 | AVANZAR SE PLANTA — confirmado |
+| [[F638]] | O7 | (en [[Turnos 2026-12-22]]) CONFIRMA |
 
 ## Objetivos
 
