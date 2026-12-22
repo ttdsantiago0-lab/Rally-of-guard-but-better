@@ -71,15 +71,14 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F483]] |  | descartada | 2026-12-11 | Escolta roja: 2.º lote `main` contra rama (unión n = 64 por brazo) |
 | [[F575]] | O3 | hecha | 2026-12-18 | Cuerno al ordenar la retirada (D-0030) |
 | [[F576]] | O3 | hecha | 2026-12-18 | Línea de crónica en el chat al cerrar la pelea de una escuadra |
-| [[F584]] | O3 | pendiente | 2026-12-19 | La crónica en el libro: las últimas peleas de la escuadra en el Ledger |
-| [[F614]] | O7 | pendiente | 2026-12-20 | Battle Planner v2, paso 2: pintar dónde forma cada escuadrón |
-| [[F626]] | O3 | lanzada | 2026-12-22 | El caído, capacidad 6: el portador no recibe objetivo (los goals de GV le paran la navegación) |
+| [[F584]] | O3 | hecha | 2026-12-19 | La crónica en el libro: las últimas peleas de la escuadra en el Ledger |
+| [[F614]] | O7 | hecha | 2026-12-20 | Battle Planner v2, paso 2: pintar dónde forma cada escuadrón |
+| [[F627]] | O3 | pendiente | 2026-12-22 | Ensayo de la escena 1: la salida de cuatro con herido y la orden HUIR del juego |
 
-## Cerradas recientes (20 de 593; todas en las notas de objetivo)
+## Cerradas recientes (20 de 594; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F605]] | O5 | (en [[Turnos 2026-12-19]]) Veredictos nuevos desde el turno 26: |
 | [[F606]] | O3 | CIFRA DEL JUEGO: HUIR 6,87 de 8 frente a flee 7,13 (−0,27, 0,8 EE); RETIRARSE del juego 1,10 |
 | [[F607]] | O3 | HECHA |
 | [[F608]] | O7 | (en [[Turnos 2026-12-19]]) Veredictos nuevos desde el turno 28: |
@@ -99,6 +98,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F623]] | O11 | CONFIRMA m80 |
 | [[F624]] | O11 | VERDE |
 | [[F625]] | O3 | (en [[Turnos 2026-12-22]]) Veredicto nuevo: [[F625]] NO ERA EL DESTINO (sin intento en O3). Es el 2.º fallo de la capacidad (F622, F625): |
+| [[F626]] | O3 | (en [[Turnos 2026-12-22]]) Veredicto nuevo: [[F626]] NO ERA EL OBJETIVO (carga 40 %; con el objetivo vetado `carrierPathStolen` sube). Es el |
 
 ## Objetivos
 
