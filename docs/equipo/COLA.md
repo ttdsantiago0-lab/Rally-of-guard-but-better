@@ -73,13 +73,12 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F576]] | O3 | hecha | 2026-12-18 | Línea de crónica en el chat al cerrar la pelea de una escuadra |
 | [[F584]] | O3 | pendiente | 2026-12-19 | La crónica en el libro: las últimas peleas de la escuadra en el Ledger |
 | [[F614]] | O7 | pendiente | 2026-12-20 | Battle Planner v2, paso 2: pintar dónde forma cada escuadrón |
-| [[F625]] | O3 | lanzada | 2026-12-22 | El caído, capacidad 5: el destino del portador sube al tejado cuando el caído está en la puerta |
+| [[F626]] | O3 | pendiente | 2026-12-22 | El caído, capacidad 6: el portador no recibe objetivo (los goals de GV le paran la navegación) |
 
-## Cerradas recientes (20 de 592; todas en las notas de objetivo)
+## Cerradas recientes (20 de 593; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F604]] | O7 | (en [[Turnos 2026-12-19]]) Veredictos nuevos desde el turno 27: |
 | [[F605]] | O5 | (en [[Turnos 2026-12-19]]) Veredictos nuevos desde el turno 26: |
 | [[F606]] | O3 | CIFRA DEL JUEGO: HUIR 6,87 de 8 frente a flee 7,13 (−0,27, 0,8 EE); RETIRARSE del juego 1,10 |
 | [[F607]] | O3 | HECHA |
@@ -96,9 +95,10 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F619]] | O3 | NO PISA |
 | [[F620]] | O3 | NO PAGA |
 | [[F621]] | O11 | (en [[Turnos 2026-12-21]]) Veredicto nuevo: [[F623]] CONFIRMA `m80` (56/60, Ē +0,60 con [[F621]] `m0`): la meta de O11 se cumple en cifra con |
-| [[F622]] | O3 | (en [[Turnos 2026-12-21]]) Veredicto nuevo: [[F622]] NO ERA LA PUERTA (sin intento); punto 2 de `pendiente_fable` reescrito con el dato (camino nulo con puerta abierta vs hueco)… |
+| [[F622]] | O3 | (en [[Turnos 2026-12-22]]) Veredicto nuevo: [[F625]] NO ERA EL DESTINO (sin intento en O3). Es el 2.º fallo de la capacidad (F622, F625): |
 | [[F623]] | O11 | CONFIRMA m80 |
 | [[F624]] | O11 | VERDE |
+| [[F625]] | O3 | (en [[Turnos 2026-12-22]]) Veredicto nuevo: [[F625]] NO ERA EL DESTINO (sin intento en O3). Es el 2.º fallo de la capacidad (F622, F625): |
 
 ## Objetivos
 

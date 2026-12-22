@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-22T04:30:00Z",
+  "ultimo_turno": "2026-12-22T04:20:00Z",
   "dia": "2026-12-22",
   "turnos_hoy": {
     "orquestador": 2,
@@ -21,7 +21,7 @@
       "estancado": false
     },
     "O3": {
-      "cifra": "(historia completa en OBJETIVOS.md, objetivos/O3.md y estado_archivo_2026-12-20.json) ... F611 NO LLEGA (20-dic, seed 73300, n=30 pareadas): retreat:stand vivos stand-pelea -0,87/-0,57/-0,20 (R16/32/80), refugeBlueIn>0 25/13/4 de 30, salidas por blanco 18,7/20,4/11,5 por corrida (= rf de F610: la correa HOLD_FIRM no retiene); 3.er resultado sin valor de RETIRARSE -> lista de David; sin intento | 21-dic t1 (Fable): causa leida, la correa real es la puerta de blancos a 16 bloques (leashFor), holdFirm pierde; F611 ademas plantaba en el centro con la puerta cerrada; F616 despachada (stand:leash: correa 3 + vista, 2 bloques dentro de la puerta abierta, seed 73300); sin intento | F616 RETIENE Y NO PAGA (21-dic, seed 73300): correa retiene 30/30, puerta cerrada 30/30, mata 0 = HUIR mejor; F620 escrita (hueco sin puerta); sin intento | F622 despachada (21-dic t7): el caido con carry:v2, seed 31300; sin intento | F622 NO ERA LA PUERTA (21-dic, seed 31300): carga mor/gap/v2 42/60/39 %, downedBack v2 17 %; con puerta abierta cada orden da camino nulo (11/18), hueco sin puerta si da camino; carry:v2 quita la asfixia (0 inWall); a Fable; sin intento | F625 despachada (22-dic t2, Opus): destino caminable del portador (carry:v3), seed 31300; sin intento",
+      "cifra": "(historia completa en OBJETIVOS.md, objetivos/O3.md y estado_archivo_2026-12-20.json) ... F611 NO LLEGA (20-dic, seed 73300, n=30 pareadas): retreat:stand vivos stand-pelea -0,87/-0,57/-0,20 (R16/32/80), refugeBlueIn>0 25/13/4 de 30, salidas por blanco 18,7/20,4/11,5 por corrida (= rf de F610: la correa HOLD_FIRM no retiene); 3.er resultado sin valor de RETIRARSE -> lista de David; sin intento | 21-dic t1 (Fable): causa leida, la correa real es la puerta de blancos a 16 bloques (leashFor), holdFirm pierde; F611 ademas plantaba en el centro con la puerta cerrada; F616 despachada (stand:leash: correa 3 + vista, 2 bloques dentro de la puerta abierta, seed 73300); sin intento | F616 RETIENE Y NO PAGA (21-dic, seed 73300): correa retiene 30/30, puerta cerrada 30/30, mata 0 = HUIR mejor; F620 escrita (hueco sin puerta); sin intento | F622 despachada (21-dic t7): el caido con carry:v2, seed 31300; sin intento | F622 NO ERA LA PUERTA (21-dic, seed 31300): carga mor/gap/v2 42/60/39 %, downedBack v2 17 %; con puerta abierta cada orden da camino nulo (11/18), hueco sin puerta si da camino; carry:v2 quita la asfixia (0 inWall); a Fable; sin intento | F625 despachada (22-dic t2, Opus): destino caminable del portador (carry:v3), seed 31300; sin intento | F625 NO ERA EL DESTINO (22-dic, seed 31300): mor-v3 carga 53 %, downedBack 42 %, carryTargetLifted/downedInDoor 0; 2.o fallo de la capacidad; sin intento | 22-dic t3 (Opus, lectura): congelado = rojo cerca (minEnemyDist 4,31 vs 5,98); GuardMeleeGoal pisa y para la navegacion del portador; F626 despachada (carry:v4, portador sin objetivo), seed 31300; sin intento",
       "intentos": 0,
       "estancado": false
     },
@@ -96,13 +96,14 @@
     "F621,F622 (21-dic t7, Fable; un solo ejecutor): cebo montado adelantado en D-0036 (seed 85100) y el caido con la puerta abierta carry:v2 (seed 31300)",
     "F623 (21-dic t9, Opus): 2.a semilla del control m0 de F621 + distancia 40/80 x caballo si/no, seed 85900, sin Java",
     "F624 (21-dic t10, Opus): regresion tras 18 commits de Java, cierra la meta de O11, seed 86100",
-    "F625 (22-dic t2, Opus): el caido, destino caminable del portador (carry:v3) + nulo vs parcial, seed 31300"
+    "F625 (22-dic t2, Opus): el caido, destino caminable del portador (carry:v3) + nulo vs parcial, seed 31300",
+    "F626 (22-dic t3, Opus): el portador no acepta objetivo (carry:v4) + carrierTargetSet/PathStolen, seed 31300"
   ],
   "lotes_en_curso": {},
   "pendiente_fable": [
     "ORDEN DE LA REVISION 2026-12-20 (cada turno de Fable toma los 2 primeros sin resolver, con sub-agentes para leer codigo en paralelo; al resolver uno, se borra de aqui). Lo anterior: estado_archivo_2026-12-20.json",
     "1. F621 NO (21-dic, seed 85100): el cebo no parte al rojo con fuerza (lo arrastra entero y la linea pierde igual). PERO el control m0 (distance 80, 4 archer@m en fila, MANTENER_LINEA + holdFirm) gano 30/30, E +0,582: confirmar con 2a semilla y filas distancia 36/80 x caballo si/no antes de mover O11. | F623 despachada (21-dic t9, Opus): 2.a semilla + distancia x caballo; Fable solo si F623 no confirma. | F623 CONFIRMA (21-dic): m80 29/30 E +0,618; union 56/60 E +0,60; la distancia carga y el caballo solo a 80 (interaccion 11 EE). Resuelto para Fable: no hace falta diagnostico.",
-    "2. F622 NO ERA LA PUERTA (21-dic, seed 31300): con carry:v2 (puerta abierta) carga 39 %, en 11/18 cada orden de moverse da camino nulo; hueco sin puerta (stand:gap) si da camino, carga 60 %; carry:v2 quita la asfixia. Leer por que el pathfinder del portador da null con la puerta abierta (SimDowned / navegacion cargando). | 22-dic t2 (Opus, lectura): causa probable = destino dg.blockPosition() en la celda de la puerta; createPath sube el bloque 'solido' hasta encima del tejado (y+4) -> camino parcial; F625 despachada (carry:v3, destino caminable vecino), seed 31300.",
+    "2. Portador del caido: F622 + F625 = 2 fallos (no era la puerta ni el destino). 22-dic t3 (Opus): congela con rojo cerca; causa probable GuardMeleeGoal (objetivo de GV pisa y para la navegacion); F626 despachada (carry:v4). Si NO, 3.er fallo -> lista de David.",
     "3. Moral desde el motor (F565 + F582, 2.o fallo; F601 salva con precio pax48 -17 pp): falta el termino de bajas de D-0031 y el estimador es ciego a refuerzos. Por defecto = David.",
     "4. Escena 1 (salida de cuatro) sin fila donde retirarse sea la jugada (F239 + F241: pelear gana) y sin medir con las ordenes del juego de hoy (HUIR, cuerno, leaderWait). Disenar el ensayo de la sesion 1.",
     "5. Fidelidad al plan (indicaciones 20-21): 3 planes a 16/64/100 guardias, sin medida todavia; las cadenas de ordenes ya cumplen (F510-F592).",
