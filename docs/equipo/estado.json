@@ -3,7 +3,7 @@
   "ultimo_turno": "2026-12-22T08:00:00Z",
   "dia": "2026-12-22",
   "turnos_hoy": {
-    "orquestador": 16,
+    "orquestador": 17,
     "ejecutor": 16,
     "analista": 17
   },
@@ -116,7 +116,7 @@
     "8. O11 ESTANCADO (22-dic): F634 abre fuego pero quema el cebo, F635 y F636 NO PAGAN. Lo que queda por leer: isHostileGuard (guardia ajeno no es hostil hasta que apunta, tambien en el juego). AVANZAR de infanteria se planta a 10 sin cargar: lo mide F637 (plan 1 de fidelidad). F637+F638: AVANZAR se planta confirmado (2 semillas), al juego en F639; queda por que el primer golpe tarda ~80 s tras la orden (cierre ~0,5 b/s desde 60). F640/F641: la misma causa bloquea la PINZA (plan sin enemigo conocido); F641 prueba war:foreign."
   ],
   "ultimo_por_rol": {
-    "orquestador": "2026-12-22T07:29:41Z",
+    "orquestador": "2026-12-22T07:40:17Z",
     "ejecutor": "2026-12-22T07:31:48Z",
     "analista": "2026-12-22T07:38:55Z"
   },
