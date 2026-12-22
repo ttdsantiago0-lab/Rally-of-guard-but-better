@@ -1,0 +1,72 @@
+{
+  "batch": "20261222-051028-t631-rojo-orden",
+  "preset": "t631-rojo-orden",
+  "tickrate": "sprint",
+  "runs": 91,
+  "scenarios": {
+    "t631-drv": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.97,
+        "se": 0.03
+      },
+      "redWin": {
+        "mean": 0.03,
+        "se": 0.03
+      },
+      "blueSurvivors": {
+        "mean": 11.97,
+        "se": 0.5
+      },
+      "redSurvivors": {
+        "mean": 0.27,
+        "se": 0.27
+      },
+      "blueCasualties": {
+        "mean": 3.03,
+        "se": 0.5
+      },
+      "seconds": {
+        "mean": 30.74,
+        "se": 0.89
+      },
+      "blueDamage": {
+        "mean": 454.08,
+        "se": 4.99
+      },
+      "redDamage": {
+        "mean": 134.04,
+        "se": 9.6
+      },
+      "blueAccuracy": {
+        "mean": 0.8,
+        "se": 0.01
+      },
+      "meanEnemyDist": {
+        "mean": 32.08,
+        "se": 0.47
+      },
+      "cohesion": {
+        "mean": 10.52,
+        "se": 0.23
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.16,
+        "se": 0.02
+      },
+      "perfPeakMs": {
+        "mean": 1.53,
+        "se": 0.08
+      },
+      "stuck": 0,
+      "timeouts": 0
+    }
+  },
+  "findings": [
+    "SIN ENFRENTAMIENTO: t631-avz - 60 corrida(s) sin daño entre bandos (excluidas de las tasas; revisar hostilidad/objetivos)"
+  ]
+}
