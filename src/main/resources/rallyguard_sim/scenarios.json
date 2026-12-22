@@ -11274,6 +11274,14 @@
    ],
    "seeds": 30,
    "minutes": 3
+  },
+  "t632-rojo-orden": {
+   "scenarios": [
+    "t632-drv",
+    "t632-avz"
+   ],
+   "seeds": 30,
+   "minutes": 3
   }
  },
  "checks": [
@@ -179770,6 +179778,77 @@
    },
    "minutes": 3,
    "note": "F631: copia de t623-m80, dropTags = ['off:group:red'], tags = ['redInstruction:AVANZAR']"
+  },
+  {
+   "id": "t632-drv",
+   "terrain": "flat",
+   "distance": 80,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red",
+    "tier:diamond",
+    "redTier:netherite",
+    "conf:probe",
+    "instruction:MANTENER_LINEA",
+    "hold:firm",
+    "ordResp",
+    "unit:1",
+    "lure:4",
+    "nostuck"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 15,
+    "role": "mix:melee=8,archer=3,archer@m=4",
+    "rank": 5
+   },
+   "red": {
+    "count": 20,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1",
+    "rank": 0
+   },
+   "minutes": 3,
+   "note": "F632: copia de t631-drv, tags = ['nostuck']"
+  },
+  {
+   "id": "t632-avz",
+   "terrain": "flat",
+   "distance": 80,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red",
+    "tier:diamond",
+    "redTier:netherite",
+    "conf:probe",
+    "instruction:MANTENER_LINEA",
+    "hold:firm",
+    "ordResp",
+    "unit:1",
+    "lure:4",
+    "redInstruction:AVANZAR",
+    "nostuck"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 15,
+    "role": "mix:melee=8,archer=3,archer@m=4",
+    "rank": 5
+   },
+   "red": {
+    "count": 20,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1",
+    "rank": 0
+   },
+   "minutes": 3,
+   "note": "F632: copia de t631-drv, tags = ['redInstruction:AVANZAR', 'nostuck']"
   }
  ]
 }

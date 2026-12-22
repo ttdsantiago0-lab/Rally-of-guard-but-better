@@ -815,6 +815,7 @@ public final class InstructionRunner {
             String[] parts = what.substring(4).split(":");
             String why = parts.length >= 3 ? parts[0] + ":" + parts[1] + ":" + parts[2] : what.substring(4);
             net.hfstack.rallyguard.debug.sim.SimExtras.instrEnd(why);
+            net.hfstack.rallyguard.debug.sim.SimExtras.redInstrEnd(u.group.owner, why); // F632: the red unit's end, apart from blue's
         }
         rfAdd(u, what, 1L);
     }

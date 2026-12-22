@@ -1024,6 +1024,7 @@ public final class SimExtras {
     private static String redInstruction = "";
     private static boolean redInstructed;
     private static int redOrderedAt = -1;
+    private static boolean redInstrEndSeen; // F632
 
     /**
      * F631 (D-0036): every red guard becomes one unit under instruction X through the same path as blue's general
@@ -1040,8 +1041,22 @@ public final class SimExtras {
         List<String> started = InstructionRunner.start(level, redOwner, red, i, redAt, redYaw);
         if (started.isEmpty()) return;
         redInstructed = true;
-        redOrderedAt = samples + 2; // counted 2 s in (the unit has taken its first steps)
+        redOrderedAt = samples; // F632: counted at 2, 10 and 30 s from here (redOrdered = redOrdered2, as in F631)
+        redInstrEndSeen = false;
         EXTRA.put("redInstr:" + redInstruction, 1.0D);
+    }
+
+    /**
+     * F632 (sim telemetry only): why a unit of the red owner (SIM_RED) ended, cut like {@link #instrEnd}
+     * ({@code redInstrEnd:<why>}), and the second of the first one ({@code redInstrEndSec}, seconds since redSetup).
+     */
+    public static void redInstrEnd(UUID owner, String why) {
+        if (!running() || !net.hfstack.rallyguard.debug.SimRunner.SIM_RED.equals(owner)) return;
+        EXTRA.merge("redInstrEnd:" + why, 1.0D, Double::sum);
+        if (!redInstrEndSeen && redOrderedAt >= 0) {
+            redInstrEndSeen = true;
+            EXTRA.put("redInstrEndSec", (double) (samples - redOrderedAt));
+        }
     }
 
     /** F631: the red guards follow an instruction - SimRunner.drive leaves side 1 alone (as with redHeld). */
@@ -1049,13 +1064,18 @@ public final class SimExtras {
         return redInstructed;
     }
 
-    /** F631: once, 2 s after the start, how many living red guards are still in a running instruction unit. */
+    /**
+     * F631: how many living red guards are still in a running instruction unit, 2 s after redSetup ({@code redOrdered}).
+     * F632: also at 2 / 10 / 30 s ({@code redOrdered2}, {@code redOrdered10}, {@code redOrdered30}).
+     */
     private static void redOrderedTick(List<LivingEntity> red) {
-        if (redOrderedAt < 0 || samples < redOrderedAt) return;
-        redOrderedAt = -1;
+        if (redOrderedAt < 0) return;
+        int at = samples - redOrderedAt;
+        if (at != 2 && at != 10 && at != 30) return;
         int n = 0;
         for (LivingEntity r : red) if (r instanceof Guard g && g.isAlive() && InstructionRunner.simHasGuard(g.getUUID())) n++;
-        EXTRA.put("redOrdered", (double) n);
+        if (at == 2) EXTRA.put("redOrdered", (double) n);
+        EXTRA.put("redOrdered" + at, (double) n);
     }
 
     /**
@@ -2635,6 +2655,7 @@ public final class SimExtras {
         redHeld = false;
         redInstructed = false; // F631
         redOrderedAt = -1;
+        redInstrEndSeen = false; // F632
         redFleeing = false;
         samples = 0;
         firstContact = -1;

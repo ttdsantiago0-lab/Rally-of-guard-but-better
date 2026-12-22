@@ -1855,6 +1855,9 @@ public final class SimRunner {
         long now = level.getGameTime();
         for (int side = 0; side < 2; side++) {
             if (side == 0 && net.hfstack.rallyguard.debug.sim.SimExtras.blueInstructed()) continue; // E3B G3: the instruction decides
+            // F632: the same for red - F631's ATTACK push below (pushOrder -> UnitOrders.notePlayerOrder ->
+            // InstructionRunner.release) ended the red unit at the first fight tick ("end:released"), and free() unposted it
+            if (side == 1 && net.hfstack.rallyguard.debug.sim.SimExtras.redInstructed()) continue;
             if (side == 0 && "defend".equals(escortMode)) continue; // escort: DEFEND decides
             if (side == 0 && startMarch()) continue; // march: the formation decides
             if (noRally(side)) continue; // F75: native AI alone
