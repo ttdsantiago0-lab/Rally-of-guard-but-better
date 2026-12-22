@@ -537,7 +537,12 @@ public final class VeterancyEvents {
                     c = new Chronicle(now, unit.size(), GuardOwnership.getOwner(guard));
                     for (Guard g : unit) c.roster.put(g.getUUID(), g.getName().getString());
                     CHRON.put(d.captain(), c);
-                    if (c.size >= 2) BattleReport.opened(c.owner, now, c.roster); // F630
+                    if (c.size >= 2) {
+                        BattleReport.opened(c.owner, now, c.roster); // F630
+                        Guard cap = level.getEntity(d.captain()) instanceof Guard g && g.isAlive() ? g : guard;
+                        ContactAlarm.opened(level, c.owner, d.captain(), cap, squadName(level, d.captain(),
+                                c.roster.getOrDefault(d.captain(), cap.getName().getString())), now); // F649
+                    }
                 } else {
                     c.last = now;
                 }
@@ -678,6 +683,7 @@ public final class VeterancyEvents {
             SIZE.clear();
             CHRON.clear();
             BattleReport.clear();
+            ContactAlarm.clearAll(); // F649
         }
     }
 }

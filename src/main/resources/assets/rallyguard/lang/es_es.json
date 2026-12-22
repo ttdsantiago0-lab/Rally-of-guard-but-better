@@ -599,5 +599,15 @@
   "rallyguard.planfell.retreat": "%s: nos retiramos al HQ (%s)",
   "rallyguard.planfell.retreat_nohq": "%s: nos replegamos (%s)",
   "rallyguard.planfell.cause.casualties": "bajas %s %%",
-  "rallyguard.planfell.regrouped": "%s: reagrupados, volvemos al plan (fase %s)"
+  "rallyguard.planfell.regrouped": "%s: reagrupados, volvemos al plan (fase %s)",
+  "rallyguard.alarm.contact": "[Alarma] %s: contacto, ~%s enemigos, a %s bloques al %s",
+  "rallyguard.alarm.contact_nocount": "[Alarma] %s: contacto, a %s bloques al %s",
+  "rallyguard.alarm.point.n": "norte",
+  "rallyguard.alarm.point.ne": "noreste",
+  "rallyguard.alarm.point.e": "este",
+  "rallyguard.alarm.point.se": "sureste",
+  "rallyguard.alarm.point.s": "sur",
+  "rallyguard.alarm.point.sw": "suroeste",
+  "rallyguard.alarm.point.w": "oeste",
+  "rallyguard.alarm.point.nw": "noroeste"
 }

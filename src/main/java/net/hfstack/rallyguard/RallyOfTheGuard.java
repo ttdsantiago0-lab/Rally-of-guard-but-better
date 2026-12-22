@@ -90,6 +90,7 @@ public final class RallyOfTheGuard {
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.force.ForceCommands());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.event.PlannerTableHandler());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.force.PlannerFog.Events()); // F618: fog memory per player, off on logout
+        NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.veterancy.ContactAlarm.Events()); // F649: contact alarm in the chat
         NeoForge.EVENT_BUS.register(new RangedFire());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.combat.MasteryEffects()); // E3A A8
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.combat.WeaponOnHit()); // F567: [combat] weaponOnHit

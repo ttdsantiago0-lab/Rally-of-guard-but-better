@@ -142,6 +142,9 @@ public final class RallyConfig {
     public static final ModConfigSpec.BooleanValue CHRONICLE_LEDGER_LINES;
     /** F630 (D-0021): one battle report when a battle of 2+ squads of the same owner ends. */
     public static final ModConfigSpec.BooleanValue CHRONICLE_BATTLE_REPORT;
+    /** F649 (D-0034): a delayed chat alarm when a far squad makes contact (veterancy/ContactAlarm). */
+    public static final ModConfigSpec.BooleanValue CONTACT_ALARM;
+    public static final ModConfigSpec.IntValue CONTACT_ALARM_DELAY, CONTACT_ALARM_RADIUS, CONTACT_ALARM_COOLDOWN;
 
     // Field manual (torneo de doctrinas, docs/MANUAL_DE_CAMPO.md; David 2026-11-04)
     public static final ModConfigSpec.DoubleValue FRIEND_CLEARANCE, EAT_BELOW, EAT_CALM_BELOW;
@@ -617,6 +620,17 @@ public final class RallyConfig {
                         "enemies killed, each squad (hardest hit first), the fallen, the guard with the most kills. Never in",
                         "the simulation. Off = no report (the per-squad chronicle lines are unaffected)")
                 .define("battleReport", true);
+        CONTACT_ALARM = b.comment("F649 (D-0034): when a squad of 2+ guards starts a fight, its owner, if online, in the same dimension and",
+                        "farther than contactAlarmRadius blocks, gets one yellow chat line contactAlarmDelay seconds later: squad,",
+                        "~enemies within 16 blocks, distance and 8-point bearing (data from the moment of contact). At most one per",
+                        "squad every contactAlarmCooldown s and 3 per player per minute. Never in the simulation. Off = no alarm")
+                .define("contactAlarm", true);
+        CONTACT_ALARM_DELAY = b.comment("F649: seconds between the contact and its alarm line")
+                .defineInRange("contactAlarmDelay", 4, 0, 30);
+        CONTACT_ALARM_RADIUS = b.comment("F649: no alarm if the player is this close (blocks) to the squad's captain: you see it")
+                .defineInRange("contactAlarmRadius", 48, 0, 1024);
+        CONTACT_ALARM_COOLDOWN = b.comment("F649: seconds between two alarms of the same squad (captain)")
+                .defineInRange("contactAlarmCooldown", 60, 0, 3600);
         b.pop();
 
         b.comment("Optional systems (turn off to isolate a problem)").push("systems");
