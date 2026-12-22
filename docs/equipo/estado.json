@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-22T04:40:00Z",
+  "ultimo_turno": "2026-12-22T05:10:00Z",
   "dia": "2026-12-22",
   "turnos_hoy": {
     "orquestador": 4,
@@ -21,7 +21,7 @@
       "estancado": false
     },
     "O3": {
-      "cifra": "(historia en objetivos/O3.md y estado_archivo_2026-12-20.json) ...ta de blancos a 16 bloques (leashFor), holdFirm pierde; F611 ademas plantaba en el centro con la puerta cerrada; F616 despachada (stand:leash: correa 3 + vista, 2 bloques dentro de la puerta abierta, seed 73300); sin intento | F616 RETIENE Y NO PAGA (21-dic, seed 73300): correa retiene 30/30, puerta cerrada 30/30, mata 0 = HUIR mejor; F620 escrita (hueco sin puerta); sin intento | F622 despachada (21-dic t7): el caido con carry:v2, seed 31300; sin intento | F622 NO ERA LA PUERTA (21-dic, seed 31300): carga mor/gap/v2 42/60/39 %, downedBack v2 17 %; con puerta abierta cada orden da camino nulo (11/18), hueco sin puerta si da camino; carry:v2 quita la asfixia (0 inWall); a Fable; sin intento | F625 despachada (22-dic t2, Opus): destino caminable del portador (carry:v3), seed 31300; sin intento | F625 NO ERA EL DESTINO (22-dic, seed 31300): mor-v3 carga 53 %, downedBack 42 %, carryTargetLifted/downedInDoor 0; 2.o fallo de la capacidad; sin intento | 22-dic t3 (Opus, lectura): congelado = rojo cerca (minEnemyDist 4,31 vs 5,98); GuardMeleeGoal pisa y para la navegacion del portador; F626 despachada (carry:v4, portador sin objetivo), seed 31300; sin intento | F626 NO ERA EL OBJETIVO (22-dic, seed 31300): carga v4 40 %, PathStolen sube; 3.er fallo -> issue #8 (opciones a-d); sin intento | F627 despachada (22-dic t4): ensayo escena 1 con herido wound:1:30 y HUIR, p24/v8/p48, seed 87100",
+      "cifra": "(historia en objetivos/O3.md y estado_archivo_2026-12-20.json) ...ta de blancos a 16 bloques (leashFor), holdFirm pierde; F611 ademas plantaba en el centro con la puerta cerrada; F616 despachada (stand:leash: correa 3 + vista, 2 bloques dentro de la puerta abierta, seed 73300); sin intento | F616 RETIENE Y NO PAGA (21-dic, seed 73300): correa retiene 30/30, puerta cerrada 30/30, mata 0 = HUIR mejor; F620 escrita (hueco sin puerta); sin intento | F622 despachada (21-dic t7): el caido con carry:v2, seed 31300; sin intento | F622 NO ERA LA PUERTA (21-dic, seed 31300): carga mor/gap/v2 42/60/39 %, downedBack v2 17 %; con puerta abierta cada orden da camino nulo (11/18), hueco sin puerta si da camino; carry:v2 quita la asfixia (0 inWall); a Fable; sin intento | F625 despachada (22-dic t2, Opus): destino caminable del portador (carry:v3), seed 31300; sin intento | F625 NO ERA EL DESTINO (22-dic, seed 31300): mor-v3 carga 53 %, downedBack 42 %, carryTargetLifted/downedInDoor 0; 2.o fallo de la capacidad; sin intento | 22-dic t3 (Opus, lectura): congelado = rojo cerca (minEnemyDist 4,31 vs 5,98); GuardMeleeGoal pisa y para la navegacion del portador; F626 despachada (carry:v4, portador sin objetivo), seed 31300; sin intento | F626 NO ERA EL OBJETIVO (22-dic, seed 31300): carga v4 40 %, PathStolen sube; 3.er fallo -> issue #8 (opciones a-d); sin intento | F627 despachada (22-dic t4): ensayo escena 1 con herido wound:1:30 y HUIR, p24/v8/p48, seed 87100 | F627 EMPATE (22-dic, seed 87100): herido arquero vive 90/90 en pelear (techo); v8 huir +1,03 companeros sin ganar; a David en #8; sin intento | F628 despachada (22-dic t5): herido escudo wound:1:30:melee, seed 87100; sin intento",
       "intentos": 0,
       "estancado": false
     },
@@ -70,7 +70,8 @@
   "decisiones_pendientes": [
     "Lo anterior al 2026-12-20: estado_archivo_2026-12-20.json. Abiertas hoy: O10 tabla de aldea (a/b/c) en #5; issue #6 (revision semanal del 20-dic, no bloquea) (turnos de Fable, concurrencia de equipo.yml, pruebas a mano de F575/F576/F584/F586/F607, tabla de moral F601).",
     "RETIRARSE: F606/F610 = pelear, F611 no llega, F616 puerta cerrada, F620 NO PAGA (hueco peor que pelear) -> issue #8 a David: (a) fundir RETIRARSE con HUIR, (b) dejarla solo para tiradores. Sin mas fichas ni Fable hasta su respuesta.",
-    "Portador del caido: F622/F625/F626 = 3 fallos sin causa probada -> issue #8 (comentario 22-dic t4, opciones a-d). Sin mas fichas del portador hasta su respuesta."
+    "Portador del caido: F622/F625/F626 = 3 fallos sin causa probada -> issue #8 (comentario 22-dic t4, opciones a-d). Sin mas fichas del portador hasta su respuesta.",
+    "Escena 1: F627 EMPATE en p24/v8/p48 (herido arquero no muere) -> comentario en #8 (22-dic t5) con opciones a-d; F628 en vuelo."
   ],
   "despachadas": [
     "F589 (19-dic t5)",
@@ -99,13 +100,14 @@
     "F624 (21-dic t10, Opus): regresion tras 18 commits de Java, cierra la meta de O11, seed 86100",
     "F625 (22-dic t2, Opus): el caido, destino caminable del portador (carry:v3) + nulo vs parcial, seed 31300",
     "F626 (22-dic t3, Opus): el portador no acepta objetivo (carry:v4) + carrierTargetSet/PathStolen, seed 31300",
-    "F627 (22-dic t4, Opus): ensayo escena 1, salida de cuatro con herido wound:1:30 x {pelear, HUIR}, p24/v8/p48, seed 87100, sin Java"
+    "F627 (22-dic t4, Opus): ensayo escena 1, salida de cuatro con herido wound:1:30 x {pelear, HUIR}, p24/v8/p48, seed 87100, sin Java",
+    "F628 (22-dic t5, Opus): escena 1 con el herido en primera linea (wound:1:30:melee), seed 87100 pareada con F627"
   ],
   "lotes_en_curso": {},
   "pendiente_fable": [
     "ORDEN DE LA REVISION 2026-12-20 (cada turno de Fable toma los 2 primeros sin resolver, con sub-agentes para leer codigo en paralelo; al resolver uno, se borra de aqui). Lo anterior: estado_archivo_2026-12-20.json",
     "3. Moral desde el motor (F565 + F582, 2.o fallo; F601 salva con precio pax48 -17 pp): falta el termino de bajas de D-0031 y el estimador es ciego a refuerzos. Por defecto = David.",
-    "4. Escena 1: F627 despachada (22-dic t4, Opus): salida de cuatro con herido + HUIR, p24/v8/p48, seed 87100. Si ningun rojo da HAY ESCENA, a la lista de David.",
+    "4. Escena 1: F627 EMPATE (herido arquero en techo), a David en #8; F628 (herido escudo) en vuelo. Si F628 tampoco da HAY ESCENA, esperar a David.",
     "5. Fidelidad al plan (indicaciones 20-21): 3 planes a 16/64/100 guardias, sin medida todavia; las cadenas de ordenes ya cumplen (F510-F592).",
     "6. F616/F620: RETIRARSE no paga, decidido en issue #8 (David). F617 EN LA CORRIDA (21-dic): no hay fuga de estado; el arranque intacto de rout-avz es unit:15 sin instruccion inicial; unit-c - ctl-c E -0,22 (2,8 EE) = coste de la escuadra real, sin causa leida. Persecucion real: ENEMIGO_EN_FUGA lee geometria y solo corre dentro de un plan con fuerza; no hay PURSUE.",
     "8. O11 CUMPLIDO (21-dic, F623 + F624) con reserva: el rojo lo mueve drive() de la sim. Pregunta abierta (no urgente): se sostiene m80 si el rojo avanza con ordenes del juego (Rally solo individual sin drive())? Disenar el escenario antes de despachar.",
