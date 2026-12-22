@@ -2349,6 +2349,16 @@ public final class SimRunner {
             event.setCanceled(true);
     }
 
+    /** F626 (sim only, tag carry): a carrier's non-null targets are counted and, under carry:v4, refused. HIGHEST so
+     *  no later handler sees it uncancelled (none uncancels: GuardStanceHandler#onChangeTarget only cancels). */
+    @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.HIGHEST)
+    public void onCarrierChangeTarget(net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent event) {
+        if (!SimProbe.active || !net.hfstack.rallyguard.debug.sim.SimDowned.carry) return;
+        if (!(event.getEntity() instanceof Guard g) || SimProbe.sideOf(g) != 0) return;
+        if (net.hfstack.rallyguard.debug.sim.SimDowned.carrierTarget(g, event.getNewAboutToBeSetTarget()))
+            event.setCanceled(true);
+    }
+
     @SubscribeEvent
     public void onDamage(LivingDamageEvent.Post event) {
         if (!SimProbe.active) return;

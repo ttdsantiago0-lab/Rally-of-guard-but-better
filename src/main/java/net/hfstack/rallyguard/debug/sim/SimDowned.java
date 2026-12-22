@@ -67,6 +67,12 @@ import java.util.function.Predicate;
  * lifts a "solid" target block such as a door, checked in the 1.21.1 bytecode); {@code downedInDoor} (a guard falls
  * within 1 block of the refuge door). Tag {@code carry:v3} (implies {@code carry:v2}): the carrier walks to the
  * nearest WALKABLE cell around the downed guard instead of its block ({@code carryTargetMoved} when they differ).
+ * <p>F626 (with {@code carry}): {@code carrierTargetSet} (a picked carrier not yet carrying is about to get a non-null
+ * target, LivingChangeTargetEvent before any cancel) and {@code carrierPathStolen} (in this class's tick, the
+ * navigation of a carrier not yet carrying is finished, or aims more than 2 blocks from its downed guard). Tag
+ * {@code carry:v4} (implies {@code carry:v2}, not {@code carry:v3}): a carrier's non-null targets are refused
+ * ({@code carrierTargetRefused}) - Guard Villagers' target goals would start GuardMeleeGoal, whose start() replaces
+ * the path and whose stop() stops the navigation (MeleeAttackGoal, checked in the 1.21.1 bytecode).
  */
 public final class SimDowned {
     private SimDowned() {
@@ -79,6 +85,7 @@ public final class SimDowned {
     public static boolean ignored = false; // F272: downed:ignored
     public static boolean carryV2 = false; // F622: carry:v2
     public static boolean carryV3 = false; // F625: carry:v3 (implies carry:v2)
+    public static boolean carryV4 = false; // F626: carry:v4 (implies carry:v2, not carry:v3)
 
     private static final double SPEED = 1.25D;
     private static final double CARRY_SPEED = SPEED * 0.6D;
@@ -132,7 +139,8 @@ public final class SimDowned {
         carry = downed && s.tags().contains("carry");
         ignored = downed && s.tags().contains("downed:ignored");
         carryV3 = carry && s.tags().contains("carry:v3");
-        carryV2 = carry && (carryV3 || s.tags().contains("carry:v2"));
+        carryV4 = carry && s.tags().contains("carry:v4");
+        carryV2 = carry && (carryV3 || carryV4 || s.tags().contains("carry:v2"));
         if (downed) {
             SimExtras.put("downedAt", -1);
             SimExtras.put("carryStart", -1);
@@ -152,6 +160,8 @@ public final class SimDowned {
             SimExtras.put("carrierPostLost", 0);
             SimExtras.put("carryDoorChecks", 0);
             SimExtras.put("carryDoorOpen", 0);
+            SimExtras.put("carrierTargetSet", 0); // F626
+            SimExtras.put("carrierPathStolen", 0);
             if (carryV2) {
                 SimExtras.put("carryV2", 1);
                 SimExtras.put("carryDoorOpened", 0);
@@ -160,6 +170,10 @@ public final class SimDowned {
             if (carryV3) {
                 SimExtras.put("carryV3", 1);
                 SimExtras.put("carryTargetMoved", 0);
+            }
+            if (carryV4) {
+                SimExtras.put("carryV4", 1);
+                SimExtras.put("carrierTargetRefused", 0);
             }
         }
     }
@@ -180,6 +194,21 @@ public final class SimDowned {
     /** F272 (downed:ignored): true when a red unit is about to target a downed guard (SimRunner cancels it). */
     public static boolean refuseTarget(LivingEntity mob, LivingEntity newTarget) {
         return ignored && newTarget != null && isDowned(newTarget);
+    }
+
+    /** F626: LivingChangeTargetEvent on a blue guard (SimRunner, sim only). Counts a non-null target about to be set
+     *  on a carrier not yet carrying; true (cancel it) under carry:v4 for any carrier. Null always passes. */
+    public static boolean carrierTarget(LivingEntity guard, LivingEntity newTarget) {
+        if (!carry || newTarget == null || guard == null || CARRIER_OF.isEmpty()) return false;
+        UUID id = guard.getUUID();
+        for (Map.Entry<UUID, UUID> e : CARRIER_OF.entrySet()) {
+            if (!id.equals(e.getValue())) continue;
+            if (!CARRYING.contains(e.getKey())) SimExtras.count("carrierTargetSet");
+            if (!carryV4) return false;
+            SimExtras.count("carrierTargetRefused");
+            return true;
+        }
+        return false;
     }
 
     private static boolean shield(Guard g) {
@@ -332,6 +361,9 @@ public final class SimDowned {
                 } else {
                     boolean stopped = c.getNavigation().isDone();
                     if (stopped) SimExtras.count("carrierFrozen");
+                    BlockPos aim = c.getNavigation().getTargetPos(); // F626: is its path still towards the downed guard?
+                    if (stopped || aim == null || Vec3.atBottomCenterOf(aim).distanceToSqr(dg.position()) > 4.0D)
+                        SimExtras.count("carrierPathStolen");
                     Integer picked = PICK_TICK.get(d);
                     int since = picked == null ? 0 : tick - picked;
                     if (carryV2) { // F622: a fresh move order to the downed guard every 10 ticks (its post is already there)
