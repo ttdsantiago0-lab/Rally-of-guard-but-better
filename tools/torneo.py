@@ -10737,6 +10737,31 @@ def gen_dist623(seeds=30):
     assert len(presets['t623-dist-caballo']['scenarios']) == 4
     save(d); print(','.join(presets))
 
+def gen_rojo631(seeds=30):
+    """F631 (O11, D-0036): ¿se sostiene m80 si el rojo avanza con una orden del juego y no con drive()? Copias (assert)
+    de t623-m80: drv = sin cambios (control, rojo por drive()); avz = off:group:red -> redInstruction:AVANZAR (Java solo
+    sim: los guardias rojos, una unidad con la instrucción por el mismo camino que la azul; drive() salta el rojo).
+    Preset t631-rojo-orden, n = 30, 3 min, sin mods, seed 86900."""
+    d = load()
+    base = 't623-m80'
+    rows = (('t631-drv', base, {}),
+            ('t631-avz', base, {'dropTags': ['off:group:red'], 'tags': ['redInstruction:AVANZAR']}))
+    presets = _copies(d, rows, 't631-', 'F631', lambda sid: 't631-rojo-orden', seeds)
+    by = {sc['id']: sc for sc in d['scenarios']}
+    strip = lambda sc: {k: v for k, v in sc.items() if k not in ('id', 'note')}
+    if strip(by['t631-drv']) != strip(by[base]):
+        raise SystemExit('F631: t631-drv difiere de t623-m80; no se guarda nada')
+    a, b = strip(by['t631-avz']), json.loads(json.dumps(strip(by[base])))
+    assert b['tags'].count('off:group:red') == 1 and not any(t.startswith('off:group:red:') for t in b['tags']), base
+    b['tags'] = [t for t in b['tags'] if t != 'off:group:red'] + ['redInstruction:AVANZAR']
+    if a != b:
+        raise SystemExit('F631: t631-avz difiere de t623-m80 + redInstruction:AVANZAR - off:group:red; no se guarda nada')
+    assert a['distance'] == 80 and a['minutes'] == 3 and a['blue']['count'] == 15 and a['red']['count'] == 20
+    assert 'instruction:MANTENER_LINEA' in a['tags'] and 'hold:firm' in a['tags']
+    presets['t631-rojo-orden']['minutes'] = 3
+    assert len(presets['t631-rojo-orden']['scenarios']) == 2
+    save(d); print(','.join(presets))
+
 def gen_caido622(seeds=30):
     """F622 (O3): el caído con la puerta abierta. Copias exactas (assert) de t313: util = t313-vind-utilitaria-ign,
     mor = t313-vind-moralista-ign (control: F288 + medidas nuevas carrierNoPath / carrierPostLost / carryDoor*),
@@ -11028,7 +11053,7 @@ if __name__ == '__main__':
                    ('gen-espejo507', gen_espejo507), ('gen-espejo508', gen_espejo508),
                    ('gen-aldea509', gen_aldea509), ('gen-fresh510', gen_fresh510),
                    ('gen-prio511', gen_prio511), ('gen-prio512', gen_prio512),
-                   ('gen-mobprio513', gen_mobprio513), ('gen-squad515', gen_squad515), ('gen-cadena521', gen_cadena521), ('gen-huecos546', gen_huecos546), ('gen-huecos548', gen_huecos548), ('gen-regplan549', gen_regplan549), ('gen-cabtecho550', gen_cabtecho550), ('gen-pared551', gen_pared551), ('gen-aldea553', gen_aldea553), ('gen-blazeprio554', gen_blazeprio554), ('gen-fitcalm556', gen_fitcalm556), ('gen-noadv558', gen_noadv558), ('gen-tope559', gen_tope559), ('gen-tope561', gen_tope561), ('gen-huida562', gen_huida562), ('gen-vida564', gen_vida564), ('gen-confianza565', gen_confianza565), ('gen-confianza582', gen_confianza582), ('gen-plan583', gen_plan583), ('gen-moral601', gen_moral601), ('gen-moral604', gen_moral604), ('gen-fuga609', gen_fuga609), ('gen-rem605', gen_rem605), ('gen-cebo602', gen_cebo602), ('gen-plan587', gen_plan587), ('gen-causa597', gen_causa597), ('gen-o3juego606', gen_o3juego606), ('gen-donde610', gen_donde610), ('gen-stand611', gen_stand611), ('gen-rout612', gen_rout612), ('gen-rout613', gen_rout613), ('gen-puerta616', gen_puerta616), ('gen-hueco620', gen_hueco620), ('gen-cebo621', gen_cebo621), ('gen-dist623', gen_dist623), ('gen-caido622', gen_caido622), ('gen-caido625', gen_caido625), ('gen-caido626', gen_caido626), ('gen-escena627', gen_escena627), ('gen-escena628', gen_escena628), ('gen-escena629', gen_escena629), ('gen-limpia617', gen_limpia617), ('gen-gap589', gen_gap589), ('gen-gap591', gen_gap591), ('gen-huir566', gen_huir566), ('gen-arma567', gen_arma567), ('gen-culata569', gen_culata569), ('gen-aa573', gen_aa573), ('gen-culata574', gen_culata574), ('gen-espera571', gen_espera571), ('gen-orden580', gen_orden580), ('gen-camello581', gen_camello581), ('gen-o2juego572', gen_o2juego572),
+                   ('gen-mobprio513', gen_mobprio513), ('gen-squad515', gen_squad515), ('gen-cadena521', gen_cadena521), ('gen-huecos546', gen_huecos546), ('gen-huecos548', gen_huecos548), ('gen-regplan549', gen_regplan549), ('gen-cabtecho550', gen_cabtecho550), ('gen-pared551', gen_pared551), ('gen-aldea553', gen_aldea553), ('gen-blazeprio554', gen_blazeprio554), ('gen-fitcalm556', gen_fitcalm556), ('gen-noadv558', gen_noadv558), ('gen-tope559', gen_tope559), ('gen-tope561', gen_tope561), ('gen-huida562', gen_huida562), ('gen-vida564', gen_vida564), ('gen-confianza565', gen_confianza565), ('gen-confianza582', gen_confianza582), ('gen-plan583', gen_plan583), ('gen-moral601', gen_moral601), ('gen-moral604', gen_moral604), ('gen-fuga609', gen_fuga609), ('gen-rem605', gen_rem605), ('gen-cebo602', gen_cebo602), ('gen-plan587', gen_plan587), ('gen-causa597', gen_causa597), ('gen-o3juego606', gen_o3juego606), ('gen-donde610', gen_donde610), ('gen-stand611', gen_stand611), ('gen-rout612', gen_rout612), ('gen-rout613', gen_rout613), ('gen-puerta616', gen_puerta616), ('gen-hueco620', gen_hueco620), ('gen-cebo621', gen_cebo621), ('gen-dist623', gen_dist623), ('gen-rojo631', gen_rojo631), ('gen-caido622', gen_caido622), ('gen-caido625', gen_caido625), ('gen-caido626', gen_caido626), ('gen-escena627', gen_escena627), ('gen-escena628', gen_escena628), ('gen-escena629', gen_escena629), ('gen-limpia617', gen_limpia617), ('gen-gap589', gen_gap589), ('gen-gap591', gen_gap591), ('gen-huir566', gen_huir566), ('gen-arma567', gen_arma567), ('gen-culata569', gen_culata569), ('gen-aa573', gen_aa573), ('gen-culata574', gen_culata574), ('gen-espera571', gen_espera571), ('gen-orden580', gen_orden580), ('gen-camello581', gen_camello581), ('gen-o2juego572', gen_o2juego572),
                    ('gen-mobprio516', gen_mobprio516), ('gen-puente517', gen_puente517),
                    ('gen-mobprio519', gen_mobprio519), ('gen-vetprio522', gen_vetprio522),
                    ('gen-rankmele523', gen_rankmele523), ('gen-outnum524', gen_outnum524),

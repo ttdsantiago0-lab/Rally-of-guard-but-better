@@ -776,6 +776,7 @@ public final class SimRunner {
         if (noRallyFight()) net.hfstack.rallyguard.debug.sim.SimExtras.put("noRallyFight", 1.0D); // F205: proof in the telemetry
         if (noRally(0)) net.hfstack.rallyguard.debug.sim.SimExtras.put("noRally", 1.0D); // F75: proof in the telemetry
         else net.hfstack.rallyguard.debug.sim.SimExtras.setup(level, SIM_OWNER, guardsOf(0), new Vec3(bx + 0.5, arena.y, bz + 0.5), blueYaw);
+        if (!noRally(1)) net.hfstack.rallyguard.debug.sim.SimExtras.redSetup(level, SIM_RED, guardsOf(1), new Vec3(rx + 0.5, arena.y, rz + 0.5), redYaw); // F631
         if (scenario.tags().contains("off:group")) { // F79: proof in the telemetry - every group piece this tag switches off
             for (String piece : new String[]{"captain", "formation", "orders", "force", "fireWindows", "sharedTarget"})
                 net.hfstack.rallyguard.debug.sim.SimExtras.put("offGroup:" + piece, 1.0D);
@@ -1912,6 +1913,7 @@ public final class SimRunner {
             if (side == 0 && marchShape != null) continue; // march: posted in the formation, they fight from it
             if (side == 0 && noRally(side) && !noRallyFight()) continue; // F75: native AI alone (F139: native red still gets a target below; F205: norally:fight, native blue too)
             if (side == 1 && net.hfstack.rallyguard.debug.sim.SimExtras.redHeld()) continue; // E3B P2: an ambush waits
+            if (side == 1 && net.hfstack.rallyguard.debug.sim.SimExtras.redInstructed()) continue; // F631: the instruction decides
             if (side == 1 && net.hfstack.rallyguard.debug.sim.SimExtras.redFleeing()) continue; // F87: redflee is not undone
             if (net.hfstack.rallyguard.debug.sim.AttractionProbe.on) continue; // F1: the probe must see the mob's own choice
             List<LivingEntity> enemies = UNITS.get(1 - side);

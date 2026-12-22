@@ -138,6 +138,8 @@ public final class RallyConfig {
     /** F576 (D-0030, D-0034): one chronicle line in the owner's chat when a squad's fight closes. */
     public static final ModConfigSpec.BooleanValue CHRONICLE_CHAT_LINE;
     public static final ModConfigSpec.BooleanValue CHRONICLE_LEDGER_LINES;
+    /** F630 (D-0021): one battle report when a battle of 2+ squads of the same owner ends. */
+    public static final ModConfigSpec.BooleanValue CHRONICLE_BATTLE_REPORT;
 
     // Field manual (torneo de doctrinas, docs/MANUAL_DE_CAMPO.md; David 2026-11-04)
     public static final ModConfigSpec.DoubleValue FRIEND_CLEARANCE, EAT_BELOW, EAT_CALM_BELOW;
@@ -604,6 +606,11 @@ public final class RallyConfig {
         CHRONICLE_LEDGER_LINES = b.comment("F584: hovering a guard in the Ledger lists its last 5 chronicle lines (the fights it led as",
                         "captain), newest first. Off = no block")
                 .define("ledgerLines", true);
+        CHRONICLE_BATTLE_REPORT = b.comment("F630 (D-0021): when 2+ squads of the same owner fought and none of them has fought for 15 s, the",
+                        "owner, if online, gets one battle report (up to 6 lines): length, squads, guards back / at start,",
+                        "enemies killed, each squad (hardest hit first), the fallen, the guard with the most kills. Never in",
+                        "the simulation. Off = no report (the per-squad chronicle lines are unaffected)")
+                .define("battleReport", true);
         b.pop();
 
         b.comment("Optional systems (turn off to isolate a problem)").push("systems");

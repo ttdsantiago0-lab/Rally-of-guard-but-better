@@ -293,6 +293,9 @@ public final class SimExtras {
         brokenAt60 = Double.NaN;
         brokenMax = 0;
         instruction = s.tag("instruction").toUpperCase(Locale.ROOT);
+        redInstruction = s.tag("redInstruction").toUpperCase(Locale.ROOT); // F631
+        redInstructed = false;
+        redOrderedAt = -1;
         chainBegin(s.tag("ordChain")); // F486: a chain of general instructions (measure only); sets instruction to the 1st
         unitBegin(s.tag("unitInstr")); // F16
         minDistSum = 0;
@@ -688,6 +691,7 @@ public final class SimExtras {
             holdMark(alive); // F173
         }
         chainSample(red); // F486: the next order of an ordChain run, at its second
+        redOrderedTick(red); // F631
         settleTick(blue); // F174
         advTick(blue); // F178
         Vec3 rp = InstructionRunner.retreatPoint;
@@ -1016,6 +1020,43 @@ public final class SimExtras {
     }
     private static boolean redHeld;
     private static boolean redFleeing;
+    /** F631 (sim only, tag {@code redInstruction:X}): the general instruction given to the red guards, as blue's. */
+    private static String redInstruction = "";
+    private static boolean redInstructed;
+    private static int redOrderedAt = -1;
+
+    /**
+     * F631 (D-0036): every red guard becomes one unit under instruction X through the same path as blue's general
+     * {@code instruction} ({@link InstructionRunner#start}, owner SIM_RED; red guards have no squad path, so they form
+     * one ad-hoc unit). Called by SimRunner after the sides are organized. Measure {@code redInstr:X} = 1 when armed.
+     */
+    public static void redSetup(ServerLevel level, UUID redOwner, List<Guard> red, Vec3 redAt, float redYaw) {
+        if (scenario == null || redInstruction.isEmpty() || red.isEmpty()) return;
+        InstructionInterpreter.Instruction i = InstructionInterpreter.parse(redInstruction);
+        if (i == null) {
+            EXTRA.put("redInstrBad", 1.0D);
+            return;
+        }
+        List<String> started = InstructionRunner.start(level, redOwner, red, i, redAt, redYaw);
+        if (started.isEmpty()) return;
+        redInstructed = true;
+        redOrderedAt = samples + 2; // counted 2 s in (the unit has taken its first steps)
+        EXTRA.put("redInstr:" + redInstruction, 1.0D);
+    }
+
+    /** F631: the red guards follow an instruction - SimRunner.drive leaves side 1 alone (as with redHeld). */
+    public static boolean redInstructed() {
+        return redInstructed;
+    }
+
+    /** F631: once, 2 s after the start, how many living red guards are still in a running instruction unit. */
+    private static void redOrderedTick(List<LivingEntity> red) {
+        if (redOrderedAt < 0 || samples < redOrderedAt) return;
+        redOrderedAt = -1;
+        int n = 0;
+        for (LivingEntity r : red) if (r instanceof Guard g && g.isAlive() && InstructionRunner.simHasGuard(g.getUUID())) n++;
+        EXTRA.put("redOrdered", (double) n);
+    }
 
     /**
      * F87: true from {@code redflee:T} on. Before F87 SimRunner.drive handed every fleeing red guard a blue target again
@@ -2592,6 +2633,8 @@ public final class SimExtras {
         }
         redSide = List.of();
         redHeld = false;
+        redInstructed = false; // F631
+        redOrderedAt = -1;
         redFleeing = false;
         samples = 0;
         firstContact = -1;
