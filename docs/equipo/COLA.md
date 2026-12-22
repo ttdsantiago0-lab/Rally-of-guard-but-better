@@ -97,7 +97,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F629]] | O3 | NO CONFIRMA |
 | [[F630]] | O7 | HECHA |
 | [[F631]] | O11 | NO MIDE |
-| [[F632]] | O11 | (en [[Turnos 2026-12-22]]) Orquestador 2026-12-22 (turno 8; modelo Opus 5.5) — F631 NO MIDE: causa leída; despacha [[F632]] |
+| [[F632]] | O11 | NO MIDE |
 
 ## Objetivos
 
