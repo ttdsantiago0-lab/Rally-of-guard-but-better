@@ -152,6 +152,9 @@ public final class InstructionInterpreter {
     /** F635, simulation only (tag {@code hold:engageNear:foot}): like {@link #simEngageNear} but members riding a mount
      *  ({@code isPassenger()}) are skipped, so a mounted lure keeps to its script. A dismounted member counts as on foot. */
     public static boolean simEngageNearFoot;
+    /** F636, simulation only (tag {@code hold:engageNear:foot:R}, R integer > 0): like {@link #simEngageNearFoot} but a
+     *  member only takes a target within {@code min(weapon reach, R)} blocks of itself. 0 = the weapon's full reach. */
+    public static double simEngageNearReach;
 
     /** Before 2026-11-11: shields and riders stopped fighting while they withdrew (round 39: worse than fighting). */
     static Map<GroupProfile.Family, Behavior> oldRetreat() {

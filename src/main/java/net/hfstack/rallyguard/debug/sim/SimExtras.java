@@ -69,6 +69,13 @@ public final class SimExtras {
         EXTRA.putIfAbsent("arriveHoldAt", (double) samples);
     }
 
+    /** F634/F636 (sim only, tag hold:engageNear*): a HOLD member took a target through engageNear - {@code act:engageNear}
+     *  + 1 and {@code lure:firstBlueShotS} = the fight second of the first one. */
+    public static void engageNear() {
+        EXTRA.merge("act:engageNear", 1.0D, Double::sum);
+        EXTRA.putIfAbsent("lure:firstBlueShotS", (double) samples);
+    }
+
     /** A value already put this run, or -1. */
     public static double get(String key) {
         Double v = EXTRA.get(key);

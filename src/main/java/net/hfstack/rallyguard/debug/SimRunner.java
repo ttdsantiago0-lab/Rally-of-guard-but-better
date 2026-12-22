@@ -706,7 +706,17 @@ public final class SimRunner {
         net.hfstack.rallyguard.command.InstructionInterpreter.simRetreatStand = scenario.tags().contains("retreat:stand"); // F611
         net.hfstack.rallyguard.command.InstructionInterpreter.simStallCharge = scenario.tags().contains("adv:stallCharge"); // F633
         if (net.hfstack.rallyguard.command.InstructionInterpreter.simStallCharge) net.hfstack.rallyguard.debug.sim.SimExtras.put("act:stallCharge", 0);
-        net.hfstack.rallyguard.command.InstructionInterpreter.simEngageNearFoot = scenario.tags().contains("hold:engageNear:foot"); // F635
+        net.hfstack.rallyguard.command.InstructionInterpreter.simEngageNearReach = 0.0D; // F636: tag hold:engageNear:foot:R
+        try {
+            String r = scenario.tag("hold:engageNear:foot");
+            if (!r.isEmpty()) net.hfstack.rallyguard.command.InstructionInterpreter.simEngageNearReach = Math.max(0, Integer.parseInt(r.trim()));
+        } catch (NumberFormatException e) {
+            net.hfstack.rallyguard.debug.sim.SimExtras.put("engageNearReach:bad", 1.0D);
+        }
+        net.hfstack.rallyguard.command.InstructionInterpreter.simEngageNearFoot = scenario.tags().contains("hold:engageNear:foot") // F635
+                || net.hfstack.rallyguard.command.InstructionInterpreter.simEngageNearReach > 0.0D; // F636
+        if (net.hfstack.rallyguard.command.InstructionInterpreter.simEngageNearReach > 0.0D)
+            net.hfstack.rallyguard.debug.sim.SimExtras.put("engageNearReach", net.hfstack.rallyguard.command.InstructionInterpreter.simEngageNearReach);
         net.hfstack.rallyguard.command.InstructionInterpreter.simEngageNear = scenario.tags().contains("hold:engageNear") // F634
                 || net.hfstack.rallyguard.command.InstructionInterpreter.simEngageNearFoot;
         if (net.hfstack.rallyguard.command.InstructionInterpreter.simEngageNear) net.hfstack.rallyguard.debug.sim.SimExtras.put("act:engageNear", 0);
@@ -2283,6 +2293,7 @@ public final class SimRunner {
         net.hfstack.rallyguard.command.InstructionInterpreter.simStallCharge = false; // F633: never leaks into play
         net.hfstack.rallyguard.command.InstructionInterpreter.simEngageNear = false; // F634: never leaks into play
         net.hfstack.rallyguard.command.InstructionInterpreter.simEngageNearFoot = false; // F635: never leaks into play
+        net.hfstack.rallyguard.command.InstructionInterpreter.simEngageNearReach = 0.0D; // F636: never leaks into play
         net.hfstack.rallyguard.order.CommandTargeting.simStandLeash = false; // F616: never leaks into play
         net.hfstack.rallyguard.event.GuardStanceHandler.simRoutTarget = false; // F612
         net.hfstack.rallyguard.event.GuardStanceHandler.simRoutGame = false; // F613

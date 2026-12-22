@@ -704,6 +704,7 @@ public final class InstructionRunner {
                         e -> e.isAlive() && VeterancyEvents.realEnemy(ref, e));
             }
             double reach = w.maxRange();
+            if (InstructionInterpreter.simEngageNearReach > 0.0D) reach = Math.min(reach, InstructionInterpreter.simEngageNearReach); // F636
             net.minecraft.core.BlockPos post = net.hfstack.rallyguard.order.CommandTargeting.postOf(g);
             double leash = net.hfstack.rallyguard.order.CommandTargeting.leashFor(g);
             LivingEntity best = null;
@@ -719,7 +720,7 @@ public final class InstructionRunner {
             }
             if (best == null) continue;
             net.hfstack.rallyguard.order.CommandTargeting.issue(g, best);
-            if (g.getTarget() == best) net.hfstack.rallyguard.debug.sim.SimExtras.count("act:engageNear");
+            if (g.getTarget() == best) net.hfstack.rallyguard.debug.sim.SimExtras.engageNear(); // F634 count + F636 first second
         }
     }
 
