@@ -3,7 +3,7 @@
   "ultimo_turno": "2026-12-22T05:40:00Z",
   "dia": "2026-12-22",
   "turnos_hoy": {
-    "orquestador": 8,
+    "orquestador": 9,
     "ejecutor": 8,
     "analista": 8
   },
@@ -115,7 +115,7 @@
     "8. O11 reserva drive(): F631/F632 NO MIDE; leido en t9 (AVANZAR de unidad mixta se planta; INFANTRY ancla 10 vs carga 6, defecto del juego); F633 despachada; leer su veredicto."
   ],
   "ultimo_por_rol": {
-    "orquestador": "2026-12-22T05:24:38Z",
+    "orquestador": "2026-12-22T05:37:18Z",
     "ejecutor": "2026-12-22T05:27:49Z",
     "analista": "2026-12-22T05:36:17Z"
   },
