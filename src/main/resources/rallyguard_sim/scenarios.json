@@ -11426,6 +11426,18 @@
    ],
    "seeds": 30,
    "minutes": 4
+  },
+  "t648-yunque-sup": {
+   "scenarios": [
+    "t648-r32-asalto",
+    "t648-r32-linea",
+    "t648-r32-yunque",
+    "t648-r40-asalto",
+    "t648-r40-linea",
+    "t648-r40-yunque"
+   ],
+   "seeds": 30,
+   "minutes": 5
   }
  },
  "checks": [
@@ -182056,6 +182068,200 @@
     "count": 20,
     "role": "melee",
     "rank": 0
+   }
+  },
+  {
+   "id": "t648-r32-asalto",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 5,
+   "tags": [
+    "blueforce",
+    "unit:8",
+    "noscn",
+    "tier:diamond",
+    "mirror",
+    "nostuck",
+    "nodrive",
+    "off:group:red",
+    "war:foreign",
+    "redTier:diamond",
+    "plan:assault"
+   ],
+   "note": "F648: plan 2 (linea + dos alas AMBUSH) contra rojo superior 32 guardias rango 5, brazo asalto",
+   "blue": {
+    "kind": "guard",
+    "count": 24,
+    "role": "mix:melee=1,archer=1",
+    "rank": 5
+   },
+   "red": {
+    "count": 32,
+    "role": "melee",
+    "rank": 5
+   }
+  },
+  {
+   "id": "t648-r32-linea",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 5,
+   "tags": [
+    "blueforce",
+    "unit:8",
+    "noscn",
+    "tier:diamond",
+    "mirror",
+    "nostuck",
+    "nodrive",
+    "off:group:red",
+    "war:foreign",
+    "redTier:diamond",
+    "plan:hold"
+   ],
+   "note": "F648: plan 2 (linea + dos alas AMBUSH) contra rojo superior 32 guardias rango 5, brazo linea",
+   "blue": {
+    "kind": "guard",
+    "count": 24,
+    "role": "mix:melee=1,archer=1",
+    "rank": 5
+   },
+   "red": {
+    "count": 32,
+    "role": "melee",
+    "rank": 5
+   }
+  },
+  {
+   "id": "t648-r32-yunque",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 5,
+   "tags": [
+    "blueforce",
+    "unit:8",
+    "noscn",
+    "tier:diamond",
+    "mirror",
+    "nostuck",
+    "nodrive",
+    "off:group:red",
+    "war:foreign",
+    "redTier:diamond",
+    "plan:anvil2",
+    "ambushwait:20:0"
+   ],
+   "note": "F648: plan 2 (linea + dos alas AMBUSH) contra rojo superior 32 guardias rango 5, brazo yunque",
+   "blue": {
+    "kind": "guard",
+    "count": 24,
+    "role": "mix:melee=1,archer=1",
+    "rank": 5
+   },
+   "red": {
+    "count": 32,
+    "role": "melee",
+    "rank": 5
+   }
+  },
+  {
+   "id": "t648-r40-asalto",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 5,
+   "tags": [
+    "blueforce",
+    "unit:8",
+    "noscn",
+    "tier:diamond",
+    "mirror",
+    "nostuck",
+    "nodrive",
+    "off:group:red",
+    "war:foreign",
+    "redTier:diamond",
+    "plan:assault"
+   ],
+   "note": "F648: plan 2 (linea + dos alas AMBUSH) contra rojo superior 40 guardias rango 5, brazo asalto",
+   "blue": {
+    "kind": "guard",
+    "count": 24,
+    "role": "mix:melee=1,archer=1",
+    "rank": 5
+   },
+   "red": {
+    "count": 40,
+    "role": "melee",
+    "rank": 5
+   }
+  },
+  {
+   "id": "t648-r40-linea",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 5,
+   "tags": [
+    "blueforce",
+    "unit:8",
+    "noscn",
+    "tier:diamond",
+    "mirror",
+    "nostuck",
+    "nodrive",
+    "off:group:red",
+    "war:foreign",
+    "redTier:diamond",
+    "plan:hold"
+   ],
+   "note": "F648: plan 2 (linea + dos alas AMBUSH) contra rojo superior 40 guardias rango 5, brazo linea",
+   "blue": {
+    "kind": "guard",
+    "count": 24,
+    "role": "mix:melee=1,archer=1",
+    "rank": 5
+   },
+   "red": {
+    "count": 40,
+    "role": "melee",
+    "rank": 5
+   }
+  },
+  {
+   "id": "t648-r40-yunque",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 5,
+   "tags": [
+    "blueforce",
+    "unit:8",
+    "noscn",
+    "tier:diamond",
+    "mirror",
+    "nostuck",
+    "nodrive",
+    "off:group:red",
+    "war:foreign",
+    "redTier:diamond",
+    "plan:anvil2",
+    "ambushwait:20:0"
+   ],
+   "note": "F648: plan 2 (linea + dos alas AMBUSH) contra rojo superior 40 guardias rango 5, brazo yunque",
+   "blue": {
+    "kind": "guard",
+    "count": 24,
+    "role": "mix:melee=1,archer=1",
+    "rank": 5
+   },
+   "red": {
+    "count": 40,
+    "role": "melee",
+    "rank": 5
    }
   }
  ]
