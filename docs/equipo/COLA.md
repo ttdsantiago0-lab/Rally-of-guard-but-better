@@ -26,7 +26,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-12-18]] (`docs/equipo/indicaciones/Indicaciones 2026-12-18.md`)
 - [[Indicaciones 2026-12-21]] (`docs/equipo/indicaciones/Indicaciones 2026-12-21.md`)
 
-## Vivas (44)
+## Vivas (43)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -73,13 +73,11 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F576]] | O3 | hecha | 2026-12-18 | Línea de crónica en el chat al cerrar la pelea de una escuadra |
 | [[F584]] | O3 | hecha | 2026-12-19 | La crónica en el libro: las últimas peleas de la escuadra en el Ledger |
 | [[F614]] | O7 | hecha | 2026-12-20 | Battle Planner v2, paso 2: pintar dónde forma cada escuadrón |
-| [[F647]] | O7 | lanzada | 2026-12-22 | Plan 2: la línea aguanta y dos alas escondidas saltan a la vez |
 
-## Cerradas recientes (20 de 614; todas en las notas de objetivo)
+## Cerradas recientes (20 de 615; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F627]] | O3 | (en [[Turnos 2026-12-22]]) Veredicto nuevo: [[F627]] EMPATE en p24 / v8 / p48 (sin intento en O3). `woundAlive` en el techo: `SimDowned.wound` |
 | [[F628]] | O3 | HAY ESCENA solo en v8 |
 | [[F629]] | O3 | NO CONFIRMA |
 | [[F630]] | O7 | HECHA |
@@ -99,6 +97,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F644]] | O7 | LLEGA Y CUESTA |
 | [[F645]] | O7 | CUESTA |
 | [[F646]] | O7 | INTERMEDIO (ni PAGA ni IGUAL; el catálogo de la pinza no se cierra) |
+| [[F647]] | O7 | ESCENARIO SIN DISCRIMINACIÓN |
 
 ## Objetivos
 
