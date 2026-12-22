@@ -97,7 +97,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F631]] | O11 | NO MIDE |
 | [[F632]] | O11 | NO MIDE |
 | [[F633]] | O11 | (en [[Turnos 2026-12-22]]) Veredicto nuevo: [[F633]] NO SE SOSTIENE: con `adv:stallCharge` el rojo carga y gana 97 % (Ē −0,51); la lectura del |
-| [[F634]] | O11 | (en [[Turnos 2026-12-22]]) Orquestador 2026-12-22 (turno 10; modelo Opus 5.5) — F633 NO SE SOSTIENE; despacha [[F634]] |
+| [[F634]] | O11 | Veredicto (analista Sonnet, 2026-12-22, lote 20261222-054450-t634-linea, commit e537e0c4, `tools/torneo-data/t634/`): ABRE FUEGO (criterio cumplido, m… |
 
 ## Objetivos
 
