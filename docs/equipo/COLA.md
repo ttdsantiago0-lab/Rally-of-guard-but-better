@@ -74,7 +74,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F584]] | O3 | hecha | 2026-12-19 | La crónica en el libro: las últimas peleas de la escuadra en el Ledger |
 | [[F614]] | O7 | hecha | 2026-12-20 | Battle Planner v2, paso 2: pintar dónde forma cada escuadrón |
 | [[F630]] | O7 | pendiente | 2026-12-22 | Informe de batalla al final (D-0021) |
-| [[F631]] | O11 | pendiente | 2026-12-22 | D-0036: ¿se sostiene m80 si el rojo avanza con una orden del juego y no con `drive()`? |
+| [[F631]] | O11 | lanzada | 2026-12-22 | D-0036: ¿se sostiene m80 si el rojo avanza con una orden del juego y no con `drive()`? |
 
 ## Cerradas recientes (20 de 597; todas en las notas de objetivo)
 
