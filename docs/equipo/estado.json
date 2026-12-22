@@ -3,7 +3,7 @@
   "ultimo_turno": "2026-12-22T06:01:06Z",
   "dia": "2026-12-22",
   "turnos_hoy": {
-    "orquestador": 11,
+    "orquestador": 12,
     "ejecutor": 11,
     "analista": 11
   },
@@ -115,7 +115,7 @@
     "8. O11 reserva drive(): F633 = rojo con AVANZAR + carga gana 97 %; causa de las 0 flechas = isHostileGuard (guardia ajeno no es hostil hasta que apunta; tambien en el juego). F634 engageNear abre fuego (+5,3 EE) pero quema el cebo; F635 NO PAGA (solo a pie no salva el cebo: el fuego lejano vuelve hostil a todo el azul y el rojo se vuelca sobre el cebo); F636 en vuelo (fuego solo a <=16/24). Defecto del juego por medir despues: AVANZAR de infanteria se planta a 10 sin cargar (ancla 10 vs counter 6)."
   ],
   "ultimo_por_rol": {
-    "orquestador": "2026-12-22T05:59:35Z",
+    "orquestador": "2026-12-22T06:11:06Z",
     "ejecutor": "2026-12-22T06:01:33Z",
     "analista": "2026-12-22T06:10:02Z"
   },
