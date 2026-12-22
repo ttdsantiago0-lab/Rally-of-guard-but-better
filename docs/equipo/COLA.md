@@ -24,8 +24,9 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-25]] (`docs/equipo/indicaciones/Indicaciones 2026-11-25.md`)
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 - [[Indicaciones 2026-12-18]] (`docs/equipo/indicaciones/Indicaciones 2026-12-18.md`)
+- [[Indicaciones 2026-12-21]] (`docs/equipo/indicaciones/Indicaciones 2026-12-21.md`)
 
-## Vivas (43)
+## Vivas (44)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -72,6 +73,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F576]] | O3 | hecha | 2026-12-18 | Línea de crónica en el chat al cerrar la pelea de una escuadra |
 | [[F584]] | O3 | pendiente | 2026-12-19 | La crónica en el libro: las últimas peleas de la escuadra en el Ledger |
 | [[F614]] | O7 | pendiente | 2026-12-20 | Battle Planner v2, paso 2: pintar dónde forma cada escuadrón |
+| [[F625]] | O3 | pendiente | 2026-12-22 | El caído, capacidad 5: el destino del portador sube al tejado cuando el caído está en la puerta |
 
 ## Cerradas recientes (20 de 592; todas en las notas de objetivo)
 
@@ -114,6 +116,6 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 
 ## Bitácora
 
-[[Turnos 2026-12-15]] · [[Turnos 2026-12-16]] · [[Turnos 2026-12-17]] · [[Turnos 2026-12-18]] · [[Turnos 2026-12-19]] · [[Turnos 2026-12-20]] · [[Turnos 2026-12-21]] (las anteriores en `docs/equipo/turnos/`)
+[[Turnos 2026-12-16]] · [[Turnos 2026-12-17]] · [[Turnos 2026-12-18]] · [[Turnos 2026-12-19]] · [[Turnos 2026-12-20]] · [[Turnos 2026-12-21]] · [[Turnos 2026-12-22]] (las anteriores en `docs/equipo/turnos/`)
 
 <!-- fin del índice: lo que se escriba debajo de esta línea se migra a notas con tools/cola_grafo.py -->
