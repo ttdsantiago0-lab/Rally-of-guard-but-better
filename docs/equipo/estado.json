@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-22T08:00:00Z",
+  "ultimo_turno": "2026-12-22T08:30:00Z",
   "dia": "2026-12-22",
   "turnos_hoy": {
     "orquestador": 17,
@@ -41,7 +41,7 @@
       "estancado": false
     },
     "O7": {
-      "cifra": "(historia: fichas y estado_archivo_2026-12-20.json) ...19-dic t18: analista de F598 re-despachado (el del aviso se cancelo, run 50449312171) | F601 + F602 despachadas (19-dic t22): moral actua en sim (morale:conf, estimador loss) con D-0036 linea a 40, seed 83600; cebo de arqueros contra 20 sin capa de grupo, seed 83700; sin intento | F602 NO SEPARA (19-dic, seed 83700): el cebo no parte a los 20; sin intento | F601 SALVA con precio (19-dic): pax48 m75 -17 pp; sin intento | F604 despachada (19-dic t25): nostuck en p-linea40 off/m75, seed 83600; sin intento | F630 despachada (22-dic t7): producto, informe de batalla (D-0021), sin lote | F637 AVANZAR SE PLANTA (22-dic, seed 89300): plan 1 llega al contacto 26 %/0 % (g16/g64) sin etiqueta, 100 %/100 % con adv:stallCharge; avance, intentos 0 | F638 despachada (22-dic t14): 2.o lote seed 89500 | F638 CONFIRMA (22-dic, seed 89500): contacto 23 %/0 % sin etiqueta, 100 %/100 % con adv:stallCharge; dos semillas; avance, intentos 0 | F639 despachada (t15): advanceCharge a valor por defecto + regresion seed 89700 | F639 QUEDA POR DEFECTO (22-dic): advanceCharge=true, vida g16 9/9 g64 8/8, regresion 0 rojas pero no pisa; F640 despachada (t16): plan 3 PINCER (alas a la vez) contra guardias/vindicadores, seed 89900; sin intento | F640 NO MIDE (22-dic, seed 89900): pinza 8/30 g, 0/30 v; causa leida: rojo que espera no es hostil (isHostileGuard), el plan no ve enemigo; intentos 1 | F641 despachada (t17): war:foreign solo sim, seed 89900",
+      "cifra": "... ua en sim (morale:conf, estimador loss) con D-0036 linea a 40, seed 83600; cebo de arqueros contra 20 sin capa de grupo, seed 83700; sin intento | F602 NO SEPARA (19-dic, seed 83700): el cebo no parte a los 20; sin intento | F601 SALVA con precio (19-dic): pax48 m75 -17 pp; sin intento | F604 despachada (19-dic t25): nostuck en p-linea40 off/m75, seed 83600; sin intento | F630 despachada (22-dic t7): producto, informe de batalla (D-0021), sin lote | F637 AVANZAR SE PLANTA (22-dic, seed 89300): plan 1 llega al contacto 26 %/0 % (g16/g64) sin etiqueta, 100 %/100 % con adv:stallCharge; avance, intentos 0 | F638 despachada (22-dic t14): 2.o lote seed 89500 | F638 CONFIRMA (22-dic, seed 89500): contacto 23 %/0 % sin etiqueta, 100 %/100 % con adv:stallCharge; dos semillas; avance, intentos 0 | F639 despachada (t15): advanceCharge a valor por defecto + regresion seed 89700 | F639 QUEDA POR DEFECTO (22-dic): advanceCharge=true, vida g16 9/9 g64 8/8, regresion 0 rojas pero no pisa; F640 despachada (t16): plan 3 PINCER (alas a la vez) contra guardias/vindicadores, seed 89900; sin intento | F640 NO MIDE (22-dic, seed 89900): pinza 8/30 g, 0/30 v; causa leida: rojo que espera no es hostil (isHostileGuard), el plan no ve enemigo; intentos 1 | F641 despachada (t17): war:foreign solo sim, seed 89900 | F641 GUERRA DESBLOQUEA + DESCOMPASADA (22-dic): war:foreign gana 30/30 en 14 s, pinza = asalto, contacto -1; sin intento | F642 despachada (t18): distancia 60, rojo 10/14, seed 89900",
       "intentos": 1,
       "estancado": false
     },
@@ -75,7 +75,6 @@
     "O11 ESTANCADO (22-dic t13): reserva drive() sin avance en F634/F635/F636; la cifra del juego (56/60, F623) sigue cumplida. Va a la lista del proximo issue; opciones: aceptar la reserva / leer isHostileGuard (hostilidad de bando antes del primer golpe) / cuerpo a cuerpo de hold:firm."
   ],
   "despachadas": [
-    "F606 (19-dic t26)",
     "19-dic t27: analista F604 (lote t604-nostuck, run 50512534597) + ejecutor F607 (producto, HUIR en selectores)",
     "F608 (19-dic t28, Opus): ENEMIGO_EN_FUGA tras el quiebre de D-0036, seed 83600",
     "F609 (19-dic t29, Opus): blueforce solo sim + ENEMIGO_EN_FUGA tras el quiebre de D-0036, seed 83600 (sustituye a F608 PARTIDA)",
@@ -104,7 +103,8 @@
     "F638 (22-dic t14, Opus): 2.o lote de F637 (t637-plan1, seed 89500)",
     "F639 (22-dic t15, Opus): [instructions] advanceCharge a valor por defecto + regresion seed 89700 + t639-vida seed 89750",
     "F640 (22-dic t16, Opus): plan 3 de fidelidad, enlace PINCER (plan:pincer + u1ContactS + pincerBoth), 16 azules en 2 alas vs 10 guardias / 12 vindicadores, seed 89900",
-    "F641 (22-dic t17, Opus): war:foreign solo sim (guardia ajeno hostil desde el principio), pinza/asalto contra 10 guardias en linea, seed 89900 pareada con F640"
+    "F641 (22-dic t17, Opus): war:foreign solo sim (guardia ajeno hostil desde el principio), pinza/asalto contra 10 guardias en linea, seed 89900 pareada con F640",
+    "F642 (22-dic t18, Opus): pinza con war:foreign a distancia 60 (rojo 10/14), arreglo de u1ContactS/u2ContactS, seed 89900"
   ],
   "lotes_en_curso": {},
   "pendiente_fable": [
@@ -113,7 +113,7 @@
     "5. Fidelidad al plan (indicaciones 20-21): 3 planes a 16/64/100 guardias, sin medida todavia; las cadenas de ordenes ya cumplen (F510-F592). Plan 1 medido (F637/F638, al juego en F639); plan 3 (PINCER) en F640; falta plan 2 (cebo + retirada a una linea). Regresion sin fila con AVANZAR (F639 no pisa).",
     "6. F616/F620: RETIRARSE no paga, decidido en issue #8 (David). F617 EN LA CORRIDA (21-dic): no hay fuga de estado; el arranque intacto de rout-avz es unit:15 sin instruccion inicial; unit-c - ctl-c E -0,22 (2,8 EE) = coste de la escuadra real, sin causa leida. Persecucion real: ENEMIGO_EN_FUGA lee geometria y solo corre dentro de un plan con fuerza; no hay PURSUE.",
     "7. Baja prioridad (no gastar turno de Fable salvo que lo de arriba este en vuelo): Remnant b8 atascado (F348 + F599 + F605, O5 cerrado); Termopilas (F462 + F517); r5h ~ r5o en AdvancedCore; v16 de mazmorra en techo; O9 por encima de 475; arquero de s4a4 (F596); HUIR frente a flee (F568); cola p90 de RETIRARSE 3,61 s; umbral riding10; tope de voleas F484; renombrar pursuitMeters; refugeLeaveCause y holdDrift miden desde el centro / la orden, no desde el puesto.",
-    "8. O11 ESTANCADO (22-dic): F634 abre fuego pero quema el cebo, F635 y F636 NO PAGAN. Lo que queda por leer: isHostileGuard (guardia ajeno no es hostil hasta que apunta, tambien en el juego). AVANZAR de infanteria se planta a 10 sin cargar: lo mide F637 (plan 1 de fidelidad). F637+F638: AVANZAR se planta confirmado (2 semillas), al juego en F639; queda por que el primer golpe tarda ~80 s tras la orden (cierre ~0,5 b/s desde 60). F640/F641: la misma causa bloquea la PINZA (plan sin enemigo conocido); F641 prueba war:foreign."
+    "8. O11 ESTANCADO (22-dic): F634 abre fuego pero quema el cebo, F635 y F636 NO PAGAN. Lo que queda por leer: isHostileGuard (guardia ajeno no es hostil hasta que apunta, tambien en el juego). AVANZAR de infanteria se planta a 10 sin cargar: lo mide F637 (plan 1 de fidelidad). F637+F638: AVANZAR se planta confirmado (2 semillas), al juego en F639; queda por que el primer golpe tarda ~80 s tras la orden (cierre ~0,5 b/s desde 60). F640/F641: la misma causa bloquea la PINZA (plan sin enemigo conocido); F641 prueba war:foreign. F641: war:foreign desbloquea el blanco (no la vista del plan: realEnemy ya ve al rojo); misma etiqueta es candidata para el cebo de O11 si David acepta 'guardia ajeno = enemigo'."
   ],
   "ultimo_por_rol": {
     "orquestador": "2026-12-22T07:40:17Z",
