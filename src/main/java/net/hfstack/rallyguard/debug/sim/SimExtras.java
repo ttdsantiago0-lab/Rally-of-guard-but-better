@@ -1193,6 +1193,7 @@ public final class SimExtras {
      */
     private static void planTick(ServerLevel level, int tick, int formTicks, List<Guard> blue) {
         int t = tick - formTicks;
+        planNowS = Math.max(0, t) / 20; // F642: the fight second for a wing's first blow (planUnitsHit)
         UUID owner = net.hfstack.rallyguard.debug.SimRunner.SIM_OWNER;
         String squad = net.hfstack.rallyguard.debug.SimRunner.SIM_SQUAD;
         // E3B C1: seconds until blue's force knows of any enemy (recon-* scenarios).
@@ -1307,6 +1308,8 @@ public final class SimExtras {
     private static int planSpringS = -1, planU1AtSpring = -1, planU2ContactS = -1, planU1FirstDeathS = -1;
     /** F640: first second a live U1 guard is <= 4 blocks from a live red (-1 = never), like u2ContactS. */
     private static int planU1ContactS = -1;
+    /** F642: current fight second (t / 20), set by planTick; read by planUnitsHit. */
+    private static int planNowS;
 
     private static void resetPlanUnits() {
         PLAN_U1.clear();
@@ -1347,6 +1350,17 @@ public final class SimExtras {
         }
         if (planU2ContactS < 0 && inContact(PLAN_U2)) planU2ContactS = s;
         if (planU1ContactS < 0 && inContact(PLAN_U1)) planU1ContactS = s; // F640
+    }
+
+    /**
+     * F642: a blue-red blow (melee or projectile, given or taken) also counts as a wing's contact. F641's war:foreign
+     * fights were all arrows at ~32 blocks (meanEnemyDist 31.9, every death by arrow): no guard ever came within 4
+     * blocks, so u1ContactS / u2ContactS stayed -1. Telemetry only; first event wins (proximity or blow).
+     */
+    private static void planUnitsHit(LivingEntity victim, @javax.annotation.Nullable net.minecraft.world.entity.Entity attacker) {
+        if (PLAN_U1.isEmpty() && PLAN_U2.isEmpty()) return;
+        if (planU1ContactS < 0 && (PLAN_U1.contains(victim) || (attacker != null && PLAN_U1.contains(attacker)))) planU1ContactS = planNowS;
+        if (planU2ContactS < 0 && (PLAN_U2.contains(victim) || (attacker != null && PLAN_U2.contains(attacker)))) planU2ContactS = planNowS;
     }
 
     /** True if a live guard of the list is within 4 blocks of a live red. */
@@ -2940,6 +2954,7 @@ public final class SimExtras {
 
     /** SimRunner (blue-red damage): first contact, damage dealt and taken per unit. */
     public static void unitDamage(LivingEntity victim, @javax.annotation.Nullable net.minecraft.world.entity.Entity attacker, float amount) {
+        planUnitsHit(victim, attacker); // F642: blows count as a wing's contact too
         if (UNIT_OF.isEmpty()) return;
         Integer kv = UNIT_OF.get(victim.getUUID());
         Integer ka = attacker == null ? null : UNIT_OF.get(attacker.getUUID());
