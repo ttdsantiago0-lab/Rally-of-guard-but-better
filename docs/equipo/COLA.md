@@ -26,7 +26,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-12-18]] (`docs/equipo/indicaciones/Indicaciones 2026-12-18.md`)
 - [[Indicaciones 2026-12-21]] (`docs/equipo/indicaciones/Indicaciones 2026-12-21.md`)
 
-## Vivas (44)
+## Vivas (43)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -73,13 +73,11 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F576]] | O3 | hecha | 2026-12-18 | Línea de crónica en el chat al cerrar la pelea de una escuadra |
 | [[F584]] | O3 | hecha | 2026-12-19 | La crónica en el libro: las últimas peleas de la escuadra en el Ledger |
 | [[F614]] | O7 | hecha | 2026-12-20 | Battle Planner v2, paso 2: pintar dónde forma cada escuadrón |
-| [[F628]] | O3 | lanzada | 2026-12-22 | Escena 1 con el herido en primera línea: escudo al 30 % |
 
-## Cerradas recientes (20 de 595; todas en las notas de objetivo)
+## Cerradas recientes (20 de 596; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F607]] | O3 | HECHA |
 | [[F608]] | O7 | (en [[Turnos 2026-12-19]]) Veredictos nuevos desde el turno 28: |
 | [[F609]] | O7 | (en [[Turnos 2026-12-19]]) 1. F609 NO SE ACTIVA = 2.º fallo de "rematar al roto" → diagnóstico de Fable (anotado en `pendiente_fable`). |
 | [[F610]] | O3 | RETIRARSE = PELEAR (ni "tiene sitio" ni "nunca paga" tal como estaban dichos) |
@@ -99,6 +97,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F625]] | O3 | (en [[Turnos 2026-12-22]]) Veredicto nuevo: [[F625]] NO ERA EL DESTINO (sin intento en O3). Es el 2.º fallo de la capacidad (F622, F625): |
 | [[F626]] | O3 | (en [[Turnos 2026-12-22]]) Veredicto nuevo: [[F626]] NO ERA EL OBJETIVO (carga 40 %; con el objetivo vetado `carrierPathStolen` sube). Es el |
 | [[F627]] | O3 | (en [[Turnos 2026-12-22]]) Veredicto nuevo: [[F627]] EMPATE en p24 / v8 / p48 (sin intento en O3). `woundAlive` en el techo: `SimDowned.wound` |
+| [[F628]] | O3 | HAY ESCENA solo en v8 |
 
 ## Objetivos
 
