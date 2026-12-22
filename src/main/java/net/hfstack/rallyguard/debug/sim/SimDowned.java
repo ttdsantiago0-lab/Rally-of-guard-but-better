@@ -62,6 +62,11 @@ import java.util.function.Predicate;
  * the carrier walks to its downed guard with a fresh move order every 10 ticks while more than 2 blocks away (no
  * 40-tick retry); the carried guard sits at the carrier's exact position, and {@code IN_WALL} damage to a carried
  * guard is cancelled ({@code carryWallSaved}). Without {@code carry:v2} the F288 behaviour is unchanged.
+ * <p>F625 (with {@code carry}): {@code carrierNullPath} / {@code carrierPartial} split {@code carrierNoPath};
+ * {@code carryTargetLifted} (a path towards the downed guard ends more than 1 block above it - GroundPathNavigation
+ * lifts a "solid" target block such as a door, checked in the 1.21.1 bytecode); {@code downedInDoor} (a guard falls
+ * within 1 block of the refuge door). Tag {@code carry:v3} (implies {@code carry:v2}): the carrier walks to the
+ * nearest WALKABLE cell around the downed guard instead of its block ({@code carryTargetMoved} when they differ).
  */
 public final class SimDowned {
     private SimDowned() {
@@ -73,6 +78,7 @@ public final class SimDowned {
     public static boolean carry = false;
     public static boolean ignored = false; // F272: downed:ignored
     public static boolean carryV2 = false; // F622: carry:v2
+    public static boolean carryV3 = false; // F625: carry:v3 (implies carry:v2)
 
     private static final double SPEED = 1.25D;
     private static final double CARRY_SPEED = SPEED * 0.6D;
@@ -125,7 +131,8 @@ public final class SimDowned {
         downed = s.tags().contains("downed");
         carry = downed && s.tags().contains("carry");
         ignored = downed && s.tags().contains("downed:ignored");
-        carryV2 = carry && s.tags().contains("carry:v2");
+        carryV3 = carry && s.tags().contains("carry:v3");
+        carryV2 = carry && (carryV3 || s.tags().contains("carry:v2"));
         if (downed) {
             SimExtras.put("downedAt", -1);
             SimExtras.put("carryStart", -1);
@@ -138,6 +145,10 @@ public final class SimDowned {
             SimExtras.put("carryWalkTicks", 0);
             SimExtras.put("carrierFrozen", 0);
             SimExtras.put("carrierNoPath", 0); // F622
+            SimExtras.put("carrierNullPath", 0); // F625
+            SimExtras.put("carrierPartial", 0);
+            SimExtras.put("carryTargetLifted", 0);
+            SimExtras.put("downedInDoor", 0);
             SimExtras.put("carrierPostLost", 0);
             SimExtras.put("carryDoorChecks", 0);
             SimExtras.put("carryDoorOpen", 0);
@@ -145,6 +156,10 @@ public final class SimDowned {
                 SimExtras.put("carryV2", 1);
                 SimExtras.put("carryDoorOpened", 0);
                 SimExtras.put("carryWallSaved", 0);
+            }
+            if (carryV3) {
+                SimExtras.put("carryV3", 1);
+                SimExtras.put("carryTargetMoved", 0);
             }
         }
     }
@@ -199,6 +214,12 @@ public final class SimDowned {
         guard.getNavigation().stop();
         guard.setDeltaMovement(Vec3.ZERO);
         SimExtras.count("downedCount");
+        if (carry) { // F625: did it fall at the refuge door?
+            BlockPos door = net.hfstack.rallyguard.debug.SimRunner.refugeDoor();
+            BlockPos at = guard.blockPosition();
+            if (door != null && Math.abs(at.getX() - door.getX()) <= 1 && Math.abs(at.getY() - door.getY()) <= 1
+                    && Math.abs(at.getZ() - door.getZ()) <= 1) SimExtras.count("downedInDoor");
+        }
         if (SimExtras.get("downedAt") < 0) SimExtras.put("downedAt", tick);
         if (ignored && event.getSource().getEntity() instanceof net.minecraft.world.entity.Mob m
                 && m.getTarget() == guard) { // F272: the one that felled it lets go at once
@@ -281,8 +302,9 @@ public final class SimDowned {
                 SCREEN_TICK.remove(c.getUUID());
                 // F288: move the carrier's POST to the downed guard (a path alone is never walked on its own post)
                 if (!HOME.containsKey(c.getUUID())) HOME.put(c.getUUID(), CommandTargeting.postOf(c));
-                GIVEN.put(c.getUUID(), GuardModes.postAndMove(c, dg.position(), SPEED));
-                pathCheck(c); // F622
+                Vec3 goal = carryV3 ? Vec3.atBottomCenterOf(approach(c, dg)) : dg.position(); // F625
+                GIVEN.put(c.getUUID(), GuardModes.postAndMove(c, goal, SPEED));
+                pathCheck(c, dg); // F622
                 PICK_TICK.put(d, tick);
                 SimExtras.put("carrierPicked", 1);
             }
@@ -305,7 +327,7 @@ public final class SimDowned {
                     BlockPos home = HOME.get(c.getUUID());
                     if (home != null) {
                         GIVEN.put(c.getUUID(), GuardModes.postAndMove(c, Vec3.atBottomCenterOf(home), CARRY_SPEED)); // F288
-                        pathCheck(c); // F622
+                        pathCheck(c, null); // F622
                     }
                 } else {
                     boolean stopped = c.getNavigation().isDone();
@@ -314,12 +336,12 @@ public final class SimDowned {
                     int since = picked == null ? 0 : tick - picked;
                     if (carryV2) { // F622: a fresh move order to the downed guard every 10 ticks (its post is already there)
                         if (tick % 10 == 0) {
-                            MountDriver.moveTo(c, dg.blockPosition(), SPEED);
-                            pathCheck(c);
+                            MountDriver.moveTo(c, carryV3 ? approach(c, dg) : dg.blockPosition(), SPEED); // F625
+                            pathCheck(c, dg);
                         }
                     } else if (stopped && since >= 40 && since % 40 == 0) {
                         GIVEN.put(c.getUUID(), GuardModes.postAndMove(c, dg.position(), SPEED)); // F288 retry
-                        pathCheck(c); // F622
+                        pathCheck(c, dg); // F622
                     }
                     continue;
                 }
@@ -338,17 +360,49 @@ public final class SimDowned {
             if (!atHome && tick % 10 == 0 && c.getNavigation().isDone()
                     && !c.blockPosition().equals(post)) {
                 MountDriver.moveTo(c, post, CARRY_SPEED); // F288: re-route only
-                pathCheck(c); // F622
+                pathCheck(c, null); // F622
             }
             if (atHome) releaseScreen(c.getUUID(), byId); // F288: carry over, the screen goes back
             else screen(tick, c, blue, red);
         }
     }
 
-    /** F622: after a move order to a carrier - no path, or a path that cannot reach its end. */
-    private static void pathCheck(Guard c) {
+    /** F622: after a move order to a carrier - no path, or a path that cannot reach its end. F625: which of the two,
+     *  and (towards a downed guard {@code dg}) whether the path ends more than 1 block above it. */
+    private static void pathCheck(Guard c, Guard dg) {
         net.minecraft.world.level.pathfinder.Path p = c.getNavigation().getPath();
         if (p == null || !p.canReach()) SimExtras.count("carrierNoPath");
+        if (p == null) SimExtras.count("carrierNullPath");
+        else if (!p.canReach()) SimExtras.count("carrierPartial");
+        if (p != null && dg != null) {
+            net.minecraft.world.level.pathfinder.Node end = p.getEndNode();
+            if (end != null && end.y > dg.blockPosition().getY() + 1) SimExtras.count("carryTargetLifted");
+        }
+    }
+
+    /** F625 (carry:v3): the WALKABLE cell nearest the carrier among the downed guard's cell and its neighbours
+     *  (same y, y-1, y+1), as Guard#canTeleportTo tests it; the downed guard's own block if none is. */
+    private static BlockPos approach(Guard c, Guard dg) {
+        BlockPos base = dg.blockPosition();
+        BlockPos best = null;
+        double bestD = Double.MAX_VALUE;
+        for (int dy = -1; dy <= 1; dy++) {
+            for (int dx = -1; dx <= 1; dx++) {
+                for (int dz = -1; dz <= 1; dz++) {
+                    BlockPos cell = base.offset(dx, dy, dz);
+                    if (net.minecraft.world.level.pathfinder.WalkNodeEvaluator.getPathTypeStatic(c, cell)
+                            != net.minecraft.world.level.pathfinder.PathType.WALKABLE) continue;
+                    double d = c.distanceToSqr(Vec3.atBottomCenterOf(cell));
+                    if (d < bestD) {
+                        bestD = d;
+                        best = cell;
+                    }
+                }
+            }
+        }
+        if (best == null) return base;
+        if (!best.equals(base)) SimExtras.count("carryTargetMoved");
+        return best;
     }
 
     /** F622: every 10 ticks with a carrier picked - is the refuge door open (proof); under carry:v2 open it. */

@@ -11216,6 +11216,15 @@
    ],
    "seeds": 30,
    "minutes": 3
+  },
+  "t625-caido-destino": {
+   "scenarios": [
+    "t625-mor",
+    "t625-mor-v2",
+    "t625-mor-v3"
+   ],
+   "seeds": 30,
+   "minutes": 2
   }
  },
  "checks": [
@@ -178822,6 +178831,144 @@
    },
    "minutes": 3,
    "note": "F623: copia de t583-p-linea40, tags = ['unit:1', 'lure:4'], blueSpec = {'role': 'mix:melee=8,archer=7'}"
+  },
+  {
+   "id": "t625-mor",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:40",
+    "nostuck",
+    "refuge:house",
+    "instruction:RETIRARSE",
+    "instructionAt:0",
+    "retreat:flee",
+    "retreat:repath",
+    "wound:1:25",
+    "downed",
+    "carry",
+    "downed:ignored"
+   ],
+   "note": "F625: copia de t622-mor (control)",
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "mix:shield=2,archer=2",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:vindicator",
+    "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t625-mor-v2",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:40",
+    "nostuck",
+    "refuge:house",
+    "instruction:RETIRARSE",
+    "instructionAt:0",
+    "retreat:flee",
+    "retreat:repath",
+    "wound:1:25",
+    "downed",
+    "carry",
+    "downed:ignored",
+    "carry:v2"
+   ],
+   "note": "F625: copia de t622-mor-v2 (control)",
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "mix:shield=2,archer=2",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:vindicator",
+    "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t625-mor-v3",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:40",
+    "nostuck",
+    "refuge:house",
+    "instruction:RETIRARSE",
+    "instructionAt:0",
+    "retreat:flee",
+    "retreat:repath",
+    "wound:1:25",
+    "downed",
+    "carry",
+    "downed:ignored",
+    "carry:v2",
+    "carry:v3"
+   ],
+   "note": "F625: copia de t622-mor-v2, tags = ['carry:v3']",
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "mix:shield=2,archer=2",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:vindicator",
+    "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
   }
  ]
 }
