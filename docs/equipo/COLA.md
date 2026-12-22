@@ -97,7 +97,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F638]] | O7 | (en [[Turnos 2026-12-22]]) CONFIRMA |
 | [[F639]] | O7 | Veredicto (analista, 2026-12-22): prueba de vida completa; regresión VERDE pero NO PISA → `advanceCharge = true` se queda por defecto, sin cerrar la d… |
 | [[F640]] | O7 | NO MIDE |
-| [[F641]] | O7 | (en [[Turnos 2026-12-22]]) Orquestador 2026-12-22 (turno 17; modelo Opus 5.5) — F640 NO MIDE; causa leída; despacha [[F641]] |
+| [[F641]] | O7 | GUERRA DESBLOQUEA + DESCOMPASADA |
 
 ## Objetivos
 
