@@ -11291,6 +11291,16 @@
    ],
    "seeds": 30,
    "minutes": 3
+  },
+  "t634-linea": {
+   "scenarios": [
+    "t634-avz",
+    "t634-avz-sc",
+    "t634-avz-en",
+    "t634-avz-sc-en"
+   ],
+   "seeds": 30,
+   "minutes": 3
   }
  },
  "checks": [
@@ -179966,6 +179976,154 @@
    },
    "minutes": 3,
    "note": "F633: copia de t632-avz, tags = ['adv:stallCharge']"
+  },
+  {
+   "id": "t634-avz",
+   "terrain": "flat",
+   "distance": 80,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red",
+    "tier:diamond",
+    "redTier:netherite",
+    "conf:probe",
+    "instruction:MANTENER_LINEA",
+    "hold:firm",
+    "ordResp",
+    "unit:1",
+    "lure:4",
+    "redInstruction:AVANZAR",
+    "nostuck"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 15,
+    "role": "mix:melee=8,archer=3,archer@m=4",
+    "rank": 5
+   },
+   "red": {
+    "count": 20,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1",
+    "rank": 0
+   },
+   "minutes": 3,
+   "note": "F634: copia de t633-avz (control)"
+  },
+  {
+   "id": "t634-avz-sc",
+   "terrain": "flat",
+   "distance": 80,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red",
+    "tier:diamond",
+    "redTier:netherite",
+    "conf:probe",
+    "instruction:MANTENER_LINEA",
+    "hold:firm",
+    "ordResp",
+    "unit:1",
+    "lure:4",
+    "redInstruction:AVANZAR",
+    "nostuck",
+    "adv:stallCharge"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 15,
+    "role": "mix:melee=8,archer=3,archer@m=4",
+    "rank": 5
+   },
+   "red": {
+    "count": 20,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1",
+    "rank": 0
+   },
+   "minutes": 3,
+   "note": "F634: copia de t633-avz-sc (control)"
+  },
+  {
+   "id": "t634-avz-en",
+   "terrain": "flat",
+   "distance": 80,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red",
+    "tier:diamond",
+    "redTier:netherite",
+    "conf:probe",
+    "instruction:MANTENER_LINEA",
+    "hold:firm",
+    "ordResp",
+    "unit:1",
+    "lure:4",
+    "redInstruction:AVANZAR",
+    "nostuck",
+    "hold:engageNear"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 15,
+    "role": "mix:melee=8,archer=3,archer@m=4",
+    "rank": 5
+   },
+   "red": {
+    "count": 20,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1",
+    "rank": 0
+   },
+   "minutes": 3,
+   "note": "F634: copia de t633-avz, tags = ['hold:engageNear']"
+  },
+  {
+   "id": "t634-avz-sc-en",
+   "terrain": "flat",
+   "distance": 80,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red",
+    "tier:diamond",
+    "redTier:netherite",
+    "conf:probe",
+    "instruction:MANTENER_LINEA",
+    "hold:firm",
+    "ordResp",
+    "unit:1",
+    "lure:4",
+    "redInstruction:AVANZAR",
+    "nostuck",
+    "adv:stallCharge",
+    "hold:engageNear"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 15,
+    "role": "mix:melee=8,archer=3,archer@m=4",
+    "rank": 5
+   },
+   "red": {
+    "count": 20,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1",
+    "rank": 0
+   },
+   "minutes": 3,
+   "note": "F634: copia de t633-avz-sc, tags = ['hold:engageNear']"
   }
  ]
 }

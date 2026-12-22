@@ -620,6 +620,7 @@ public final class InstructionRunner {
         }
         if (b.mode() == InstructionInterpreter.Mode.HOLD) { // F310: HOLD_FIRM is kept while the unit holds
             for (Guard g : members) HOLD_FIRM.put(g.getUUID(), u.key);
+            if (InstructionInterpreter.simEngageNear) engageNear(level, members, centre); // F634 (sim only)
         }
 
         String sig = a.kind + "|" + (a.at == null ? "-" : Math.round(a.at.x / 4) + "," + Math.round(a.at.z / 4)) + "|" + a.fire;
@@ -677,6 +678,45 @@ public final class InstructionRunner {
         if (enemy != null && horizontal(enemy.centre, gr.anchor) <= 10.0D) return;
         gr.lastAdvance = now;
         gr.anchor = gr.anchor.add(fwd.scale(Math.max(4.0D, Math.abs(b.offset()))));
+    }
+
+    /**
+     * F634 (sim tag hold:engageNear): every member of a HOLD unit with a missile weapon and no live target gets, through
+     * {@link net.hfstack.rallyguard.order.CommandTargeting#issue}, the nearest living real enemy within its weapon reach
+     * (and within its post leash, else the stance loop drops it the next second). Hold fire and wouldAccept are
+     * respected; no post moves, melee members are untouched. One entity query per unit and step.
+     */
+    private static void engageNear(ServerLevel level, List<Guard> members, Vec3 centre) {
+        List<LivingEntity> foes = null;
+        for (Guard g : members) {
+            LivingEntity t = g.getTarget();
+            if (t != null && t.isAlive()) continue;
+            net.hfstack.rallyguard.combat.WeaponProfile w = net.hfstack.rallyguard.combat.WeaponProfile.forGuard(g);
+            if (w == null) continue;
+            if (net.hfstack.rallyguard.contract.DirectiveRegistry.get(level).directiveOf(g.getUUID()).holdFire()) continue;
+            if (foes == null) {
+                Guard ref = g;
+                foes = level.getEntitiesOfClass(LivingEntity.class, new AABB(centre, centre).inflate(64.0D, 16.0D, 64.0D),
+                        e -> e.isAlive() && VeterancyEvents.realEnemy(ref, e));
+            }
+            double reach = w.maxRange();
+            net.minecraft.core.BlockPos post = net.hfstack.rallyguard.order.CommandTargeting.postOf(g);
+            double leash = net.hfstack.rallyguard.order.CommandTargeting.leashFor(g);
+            LivingEntity best = null;
+            double bestD = Double.MAX_VALUE;
+            for (LivingEntity e : foes) {
+                if (!e.isAlive()) continue;
+                double d = e.distanceToSqr(g);
+                if (d > reach * reach || d >= bestD) continue;
+                if (post != null && e.distanceToSqr(Vec3.atCenterOf(post)) > leash * leash) continue;
+                if (!net.hfstack.rallyguard.order.CommandTargeting.wouldAccept(g, e)) continue;
+                best = e;
+                bestD = d;
+            }
+            if (best == null) continue;
+            net.hfstack.rallyguard.order.CommandTargeting.issue(g, best);
+            if (g.getTarget() == best) net.hfstack.rallyguard.debug.sim.SimExtras.count("act:engageNear");
+        }
     }
 
     /** F633 (sim tag adv:stallCharge): whether some member dealt or took a hit from a mob in the last {@code ticks}. */

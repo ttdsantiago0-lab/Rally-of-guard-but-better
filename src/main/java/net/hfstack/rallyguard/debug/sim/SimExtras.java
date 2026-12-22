@@ -693,6 +693,7 @@ public final class SimExtras {
         chainSample(red); // F486: the next order of an ordChain run, at its second
         redOrderedTick(red); // F631
         redGapTick(blue, red); // F633
+        blueTgtTick(blue, red); // F634
         settleTick(blue); // F174
         advTick(blue); // F178
         Vec3 rp = InstructionRunner.retreatPoint;
@@ -1080,6 +1081,51 @@ public final class SimExtras {
         Vec3 bc = aliveCentre(blue), rc = aliveCentre(red);
         if (bc == null || rc == null) return;
         EXTRA.put("redGap" + samples, Math.sqrt((bc.x - rc.x) * (bc.x - rc.x) + (bc.z - rc.z) * (bc.z - rc.z)));
+    }
+
+    /** F634 (sim telemetry only): at fight second 30 / 60 / 90, the living blue guards with a live target
+     *  ({@code blueTgt30/60/90}) and, for each one without, why it has none ({@code blueNoTgt:<cause>} + 1), checked in
+     *  this order against the nearest living red: holdFire (directive), noneInReach (no red within its weapon reach, or
+     *  16 blocks without a missile weapon), wouldAccept (CommandTargeting refuses it), leash (beyond the post leash),
+     *  notHostile (CommandTargeting.isHostileGuard false: the red guard is not targeting our side, so no stance scan
+     *  picks it), other. Every row. */
+    private static void blueTgtTick(List<LivingEntity> blue, List<LivingEntity> red) {
+        if (samples != 30 && samples != 60 && samples != 90) return;
+        int with = 0;
+        for (LivingEntity b : blue) {
+            if (!(b instanceof Guard g) || !g.isAlive()) continue;
+            LivingEntity t = g.getTarget();
+            if (t != null && t.isAlive()) {
+                with++;
+                continue;
+            }
+            EXTRA.merge("blueNoTgt:" + noTargetCause(g, red), 1.0D, Double::sum);
+        }
+        EXTRA.put("blueTgt" + samples, (double) with);
+    }
+
+    private static String noTargetCause(Guard g, List<LivingEntity> red) {
+        if (!(g.level() instanceof ServerLevel level)) return "other";
+        if (net.hfstack.rallyguard.contract.DirectiveRegistry.get(level).directiveOf(g.getUUID()).holdFire()) return "holdFire";
+        net.hfstack.rallyguard.combat.WeaponProfile w = net.hfstack.rallyguard.combat.WeaponProfile.forGuard(g);
+        double reach = w == null ? 16.0D : w.maxRange();
+        LivingEntity nearest = null;
+        double best = Double.MAX_VALUE;
+        for (LivingEntity r : red) {
+            if (!r.isAlive()) continue;
+            double d = r.distanceToSqr(g);
+            if (d < best) {
+                best = d;
+                nearest = r;
+            }
+        }
+        if (nearest == null || best > reach * reach) return "noneInReach";
+        if (!net.hfstack.rallyguard.order.CommandTargeting.wouldAccept(g, nearest)) return "wouldAccept";
+        net.minecraft.core.BlockPos post = net.hfstack.rallyguard.order.CommandTargeting.postOf(g);
+        double leash = net.hfstack.rallyguard.order.CommandTargeting.leashFor(g);
+        if (post != null && nearest.distanceToSqr(Vec3.atCenterOf(post)) > leash * leash) return "leash";
+        if (!net.hfstack.rallyguard.order.CommandTargeting.isHostileGuard(g, nearest)) return "notHostile";
+        return "other";
     }
 
     @javax.annotation.Nullable
