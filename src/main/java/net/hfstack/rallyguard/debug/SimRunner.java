@@ -704,6 +704,8 @@ public final class SimRunner {
         net.hfstack.rallyguard.command.InstructionInterpreter.simArriveHold = scenario.tags().contains("retreat:arriveHold")
                 || net.hfstack.rallyguard.command.InstructionInterpreter.simArriveHoldLos; // F436
         net.hfstack.rallyguard.command.InstructionInterpreter.simRetreatStand = scenario.tags().contains("retreat:stand"); // F611
+        net.hfstack.rallyguard.command.InstructionInterpreter.simStallCharge = scenario.tags().contains("adv:stallCharge"); // F633
+        if (net.hfstack.rallyguard.command.InstructionInterpreter.simStallCharge) net.hfstack.rallyguard.debug.sim.SimExtras.put("act:stallCharge", 0);
         net.hfstack.rallyguard.event.GuardStanceHandler.simRoutTarget = scenario.tags().contains("rout:target"); // F612
         net.hfstack.rallyguard.event.GuardStanceHandler.simRoutGame = scenario.tags().contains("rout:game"); // F613
         if (net.hfstack.rallyguard.event.GuardStanceHandler.simRoutTarget
@@ -2273,6 +2275,7 @@ public final class SimRunner {
         net.hfstack.rallyguard.command.InstructionInterpreter.simArriveHold = false; // F436
         net.hfstack.rallyguard.command.InstructionInterpreter.simArriveHoldLos = false; // F449
         net.hfstack.rallyguard.command.InstructionInterpreter.simRetreatStand = false; // F611
+        net.hfstack.rallyguard.command.InstructionInterpreter.simStallCharge = false; // F633: never leaks into play
         net.hfstack.rallyguard.order.CommandTargeting.simStandLeash = false; // F616: never leaks into play
         net.hfstack.rallyguard.event.GuardStanceHandler.simRoutTarget = false; // F612
         net.hfstack.rallyguard.event.GuardStanceHandler.simRoutGame = false; // F613

@@ -125,6 +125,8 @@ public final class InstructionRunner {
         @Nullable
         Vec3 arriveAt;
         float arriveFace;
+        /** F633 (sim only, tag adv:stallCharge): the stalled ADVANCE unit is charging, for good while it sees an enemy. */
+        boolean stallCharging;
 
         Unit(String key, Group group, boolean adhoc, ResourceKey<Level> dimension) {
             this.key = key;
@@ -192,6 +194,7 @@ public final class InstructionRunner {
             for (Guard g : e.getValue()) u.simIds.add(g.getUUID()); // F16e
             UNITS.put(key, u);
             rf(u, "start"); // F16d
+            net.hfstack.rallyguard.debug.sim.SimExtras.redUnit(owner, u.family.name(), u.behavior.mode().name()); // F633
             for (Guard g : e.getValue()) {
                 DOCTRINE.put(g.getUUID(), u.behavior.doctrine());
                 if (!u.behavior.engage()) HOLD_BACK.add(g.getUUID());
@@ -405,7 +408,19 @@ public final class InstructionRunner {
                 advanceAnchor(gr, b, enemy, fwd, now);
                 Vec3 spot = gr.anchor.add(fwd.scale(b.offset() < 0 ? b.offset() : 0));
                 boolean contact = enemy != null && horizontal(enemy.centre, centre) <= Math.max(b.counter(), reach * b.far());
-                if (enemy != null && b.counter() > 0 && horizontal(enemy.centre, centre) <= b.counter()) {
+                if (InstructionInterpreter.simStallCharge && enemy != null && !u.stallCharging) {
+                    // F633 (sim only, tag adv:stallCharge): the anchor did not move in the last cycle (or we are in
+                    // contact) and no member dealt or took a hit for max(2, cycle) s -> charge, and keep charging.
+                    int cycle = Math.max(2, b.cycle());
+                    boolean stalled = contact || now - gr.lastAdvance >= cycle * 20L;
+                    if (stalled && !recentFight(members, cycle * 20)) {
+                        u.stallCharging = true;
+                        net.hfstack.rallyguard.debug.sim.SimExtras.count("act:stallCharge");
+                    }
+                }
+                if (enemy != null && u.stallCharging) {
+                    a = new Action(UnitOrders.Kind.ATTACK_AREA, enemy.centre, yaw(centre, enemy.centre), null);
+                } else if (enemy != null && b.counter() > 0 && horizontal(enemy.centre, centre) <= b.counter()) {
                     a = new Action(UnitOrders.Kind.ATTACK_AREA, enemy.centre, yaw(centre, enemy.centre), null);
                 } else if (b.mode() == InstructionInterpreter.Mode.ADVANCE_TURNS && (contact || (now / 20L / Math.max(2, b.cycle())) % 2 == 1)) {
                     a = Action.hold(centre, gr.facing, net.hfstack.rallyguard.combat.FireMode.VOLLEY);
@@ -615,6 +630,7 @@ public final class InstructionRunner {
         }
         u.lastSig = sig;
         rf(u, "issued:" + a.kind); // F16d
+        net.hfstack.rallyguard.debug.sim.SimExtras.redAct(gr.owner, a.kind.name()); // F633: red's directives by kind
         Vec3 at = a.at == null ? null : a.kind == UnitOrders.Kind.ATTACK_AREA ? a.at : groundOf(level, a.at, ref);
         // F611 (sim only, tags retreat:stand + retreat:compact): the planted unit stands as a TESTUDO block (4 x 2) so it
         // fits in the refuge house (5 blocks wide inside); otherwise the instruction's own shape.
@@ -661,6 +677,15 @@ public final class InstructionRunner {
         if (enemy != null && horizontal(enemy.centre, gr.anchor) <= 10.0D) return;
         gr.lastAdvance = now;
         gr.anchor = gr.anchor.add(fwd.scale(Math.max(4.0D, Math.abs(b.offset()))));
+    }
+
+    /** F633 (sim tag adv:stallCharge): whether some member dealt or took a hit from a mob in the last {@code ticks}. */
+    private static boolean recentFight(List<Guard> members, int ticks) {
+        for (Guard g : members) {
+            if (g.getLastHurtByMob() != null && g.tickCount - g.getLastHurtByMobTimestamp() < ticks) return true;
+            if (g.getLastHurtMob() != null && g.tickCount - g.getLastHurtMobTimestamp() < ticks) return true;
+        }
+        return false;
     }
 
     // ==== Helpers ====

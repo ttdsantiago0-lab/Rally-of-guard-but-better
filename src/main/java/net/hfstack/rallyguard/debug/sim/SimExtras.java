@@ -692,6 +692,7 @@ public final class SimExtras {
         }
         chainSample(red); // F486: the next order of an ordChain run, at its second
         redOrderedTick(red); // F631
+        redGapTick(blue, red); // F633
         settleTick(blue); // F174
         advTick(blue); // F178
         Vec3 rp = InstructionRunner.retreatPoint;
@@ -1057,6 +1058,41 @@ public final class SimExtras {
             redInstrEndSeen = true;
             EXTRA.put("redInstrEndSec", (double) (samples - redOrderedAt));
         }
+    }
+
+    /** F633 (sim telemetry only): a red (SIM_RED) unit started - {@code redFamily:<F>} and {@code redMode:<M>} + 1. */
+    public static void redUnit(UUID owner, String family, String mode) {
+        if (!running() || !net.hfstack.rallyguard.debug.SimRunner.SIM_RED.equals(owner)) return;
+        EXTRA.merge("redFamily:" + family, 1.0D, Double::sum);
+        EXTRA.merge("redMode:" + mode, 1.0D, Double::sum);
+    }
+
+    /** F633 (sim telemetry only): a red (SIM_RED) unit issued a directive of this kind - {@code redAct:<KIND>} + 1. */
+    public static void redAct(UUID owner, String kind) {
+        if (!running() || !net.hfstack.rallyguard.debug.SimRunner.SIM_RED.equals(owner)) return;
+        EXTRA.merge("redAct:" + kind, 1.0D, Double::sum);
+    }
+
+    /** F633 (sim telemetry only): horizontal distance between the living red and blue centres at fight second 30 / 60 /
+     *  90 ({@code redGap30/60/90}; absent when a side is gone). Every row, with or without redInstruction. */
+    private static void redGapTick(List<LivingEntity> blue, List<LivingEntity> red) {
+        if (samples != 30 && samples != 60 && samples != 90) return;
+        Vec3 bc = aliveCentre(blue), rc = aliveCentre(red);
+        if (bc == null || rc == null) return;
+        EXTRA.put("redGap" + samples, Math.sqrt((bc.x - rc.x) * (bc.x - rc.x) + (bc.z - rc.z) * (bc.z - rc.z)));
+    }
+
+    @javax.annotation.Nullable
+    private static Vec3 aliveCentre(List<LivingEntity> side) {
+        double x = 0, z = 0;
+        int n = 0;
+        for (LivingEntity e : side) {
+            if (!e.isAlive()) continue;
+            x += e.getX();
+            z += e.getZ();
+            n++;
+        }
+        return n == 0 ? null : new Vec3(x / n, 0, z / n);
     }
 
     /** F631: the red guards follow an instruction - SimRunner.drive leaves side 1 alone (as with redHeld). */
