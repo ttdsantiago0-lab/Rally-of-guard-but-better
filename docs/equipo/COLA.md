@@ -26,7 +26,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-12-18]] (`docs/equipo/indicaciones/Indicaciones 2026-12-18.md`)
 - [[Indicaciones 2026-12-21]] (`docs/equipo/indicaciones/Indicaciones 2026-12-21.md`)
 
-## Vivas (44)
+## Vivas (43)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -73,13 +73,11 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F576]] | O3 | hecha | 2026-12-18 | Línea de crónica en el chat al cerrar la pelea de una escuadra |
 | [[F584]] | O3 | hecha | 2026-12-19 | La crónica en el libro: las últimas peleas de la escuadra en el Ledger |
 | [[F614]] | O7 | hecha | 2026-12-20 | Battle Planner v2, paso 2: pintar dónde forma cada escuadrón |
-| [[F640]] | O7 | lanzada | 2026-12-22 | Plan 3 "dos grupos atacan a la vez desde dos lados": ¿llegan juntas las alas de la PINZA? |
 
-## Cerradas recientes (20 de 607; todas en las notas de objetivo)
+## Cerradas recientes (20 de 608; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F620]] | O3 | NO PAGA |
 | [[F621]] | O11 | (en [[Turnos 2026-12-21]]) Veredicto nuevo: [[F623]] CONFIRMA `m80` (56/60, Ē +0,60 con [[F621]] `m0`): la meta de O11 se cumple en cifra con |
 | [[F622]] | O3 | (en [[Turnos 2026-12-22]]) Veredicto nuevo: [[F625]] NO ERA EL DESTINO (sin intento en O3). Es el 2.º fallo de la capacidad (F622, F625): |
 | [[F623]] | O11 | CONFIRMA m80 |
@@ -99,6 +97,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F637]] | O7 | AVANZAR SE PLANTA — confirmado |
 | [[F638]] | O7 | (en [[Turnos 2026-12-22]]) CONFIRMA |
 | [[F639]] | O7 | Veredicto (analista, 2026-12-22): prueba de vida completa; regresión VERDE pero NO PISA → `advanceCharge = true` se queda por defecto, sin cerrar la d… |
+| [[F640]] | O7 | NO MIDE |
 
 ## Objetivos
 
