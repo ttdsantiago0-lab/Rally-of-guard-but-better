@@ -11390,6 +11390,18 @@
    ],
    "seeds": 30,
    "minutes": 4
+  },
+  "t645-pinzarojomelee": {
+   "scenarios": [
+    "t645-m14-asalto",
+    "t645-m14-pinza-hold",
+    "t645-m14-pinza-march",
+    "t645-m20-asalto",
+    "t645-m20-pinza-hold",
+    "t645-m20-pinza-march"
+   ],
+   "seeds": 30,
+   "minutes": 4
   }
  },
  "checks": [
@@ -181422,6 +181434,210 @@
    "red": {
     "count": 14,
     "role": "mix:melee=4,archer=3",
+    "rank": 0
+   }
+  },
+  {
+   "id": "t645-m14-asalto",
+   "terrain": "flat",
+   "distance": 60,
+   "position": "front",
+   "minutes": 4,
+   "tags": [
+    "blueforce",
+    "unit:8",
+    "nodrive",
+    "noscn",
+    "tier:diamond",
+    "mirror",
+    "off:group:red",
+    "redInstruction:MANTENER_LINEA",
+    "redTier:diamond",
+    "nostuck",
+    "plan:assault",
+    "war:foreign"
+   ],
+   "note": "F645: copia de t644-asalto con rojo role = melee, count = 14",
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mix:melee=1,archer=1",
+    "rank": 5
+   },
+   "red": {
+    "count": 14,
+    "role": "melee",
+    "rank": 0
+   }
+  },
+  {
+   "id": "t645-m14-pinza-hold",
+   "terrain": "flat",
+   "distance": 60,
+   "position": "front",
+   "minutes": 4,
+   "tags": [
+    "blueforce",
+    "unit:8",
+    "nodrive",
+    "noscn",
+    "tier:diamond",
+    "mirror",
+    "off:group:red",
+    "redInstruction:MANTENER_LINEA",
+    "redTier:diamond",
+    "nostuck",
+    "plan:pincer",
+    "war:foreign",
+    "pincer:hold"
+   ],
+   "note": "F645: copia de t644-pinza-hold con rojo role = melee, count = 14",
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mix:melee=1,archer=1",
+    "rank": 5
+   },
+   "red": {
+    "count": 14,
+    "role": "melee",
+    "rank": 0
+   }
+  },
+  {
+   "id": "t645-m14-pinza-march",
+   "terrain": "flat",
+   "distance": 60,
+   "position": "front",
+   "minutes": 4,
+   "tags": [
+    "blueforce",
+    "unit:8",
+    "nodrive",
+    "noscn",
+    "tier:diamond",
+    "mirror",
+    "off:group:red",
+    "redInstruction:MANTENER_LINEA",
+    "redTier:diamond",
+    "nostuck",
+    "plan:pincer",
+    "war:foreign",
+    "pincer:hold",
+    "pincer:march"
+   ],
+   "note": "F645: copia de t644-pinza-march con rojo role = melee, count = 14",
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mix:melee=1,archer=1",
+    "rank": 5
+   },
+   "red": {
+    "count": 14,
+    "role": "melee",
+    "rank": 0
+   }
+  },
+  {
+   "id": "t645-m20-asalto",
+   "terrain": "flat",
+   "distance": 60,
+   "position": "front",
+   "minutes": 4,
+   "tags": [
+    "blueforce",
+    "unit:8",
+    "nodrive",
+    "noscn",
+    "tier:diamond",
+    "mirror",
+    "off:group:red",
+    "redInstruction:MANTENER_LINEA",
+    "redTier:diamond",
+    "nostuck",
+    "plan:assault",
+    "war:foreign"
+   ],
+   "note": "F645: copia de t644-asalto con rojo role = melee, count = 20",
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mix:melee=1,archer=1",
+    "rank": 5
+   },
+   "red": {
+    "count": 20,
+    "role": "melee",
+    "rank": 0
+   }
+  },
+  {
+   "id": "t645-m20-pinza-hold",
+   "terrain": "flat",
+   "distance": 60,
+   "position": "front",
+   "minutes": 4,
+   "tags": [
+    "blueforce",
+    "unit:8",
+    "nodrive",
+    "noscn",
+    "tier:diamond",
+    "mirror",
+    "off:group:red",
+    "redInstruction:MANTENER_LINEA",
+    "redTier:diamond",
+    "nostuck",
+    "plan:pincer",
+    "war:foreign",
+    "pincer:hold"
+   ],
+   "note": "F645: copia de t644-pinza-hold con rojo role = melee, count = 20",
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mix:melee=1,archer=1",
+    "rank": 5
+   },
+   "red": {
+    "count": 20,
+    "role": "melee",
+    "rank": 0
+   }
+  },
+  {
+   "id": "t645-m20-pinza-march",
+   "terrain": "flat",
+   "distance": 60,
+   "position": "front",
+   "minutes": 4,
+   "tags": [
+    "blueforce",
+    "unit:8",
+    "nodrive",
+    "noscn",
+    "tier:diamond",
+    "mirror",
+    "off:group:red",
+    "redInstruction:MANTENER_LINEA",
+    "redTier:diamond",
+    "nostuck",
+    "plan:pincer",
+    "war:foreign",
+    "pincer:hold",
+    "pincer:march"
+   ],
+   "note": "F645: copia de t644-pinza-march con rojo role = melee, count = 20",
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mix:melee=1,archer=1",
+    "rank": 5
+   },
+   "red": {
+    "count": 20,
+    "role": "melee",
     "rank": 0
    }
   }
