@@ -74,11 +74,10 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F584]] | O3 | hecha | 2026-12-19 | La crónica en el libro: las últimas peleas de la escuadra en el Ledger |
 | [[F614]] | O7 | hecha | 2026-12-20 | Battle Planner v2, paso 2: pintar dónde forma cada escuadrón |
 
-## Cerradas recientes (20 de 608; todas en las notas de objetivo)
+## Cerradas recientes (20 de 609; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F621]] | O11 | (en [[Turnos 2026-12-21]]) Veredicto nuevo: [[F623]] CONFIRMA `m80` (56/60, Ē +0,60 con [[F621]] `m0`): la meta de O11 se cumple en cifra con |
 | [[F622]] | O3 | (en [[Turnos 2026-12-22]]) Veredicto nuevo: [[F625]] NO ERA EL DESTINO (sin intento en O3). Es el 2.º fallo de la capacidad (F622, F625): |
 | [[F623]] | O11 | CONFIRMA m80 |
 | [[F624]] | O11 | VERDE |
@@ -98,6 +97,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F638]] | O7 | (en [[Turnos 2026-12-22]]) CONFIRMA |
 | [[F639]] | O7 | Veredicto (analista, 2026-12-22): prueba de vida completa; regresión VERDE pero NO PISA → `advanceCharge = true` se queda por defecto, sin cerrar la d… |
 | [[F640]] | O7 | NO MIDE |
+| [[F641]] | O7 | (en [[Turnos 2026-12-22]]) Orquestador 2026-12-22 (turno 17; modelo Opus 5.5) — F640 NO MIDE; causa leída; despacha [[F641]] |
 
 ## Objetivos
 
