@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-22T06:40:00Z",
+  "ultimo_turno": "2026-12-22T07:00:00Z",
   "dia": "2026-12-22",
   "turnos_hoy": {
     "orquestador": 13,
@@ -41,7 +41,7 @@
       "estancado": false
     },
     "O7": {
-      "cifra": "(historia completa en OBJETIVOS.md, objetivos/O7.md y estado_archivo_2026-12-20.json) ... | F587 CONFIRMA (19-dic, seed 82550): p-partes 29/30, E +0,309; union n=60 58/60, E +0,319 (EE 0,019): 15 diamante vencen a 20 netherite si llegan en 2 tandas (plan del rojo); p-linea40 union -0,3625, no HAY PLAN; avance | F587 avance anotado (19-dic t5): intentos 0 | F589 despachada (19-dic t5): curva redWave:10:S S=0/2/4/6/8, seed 82750; sin intento | F592 despachada (19-dic t8): 2.a semilla de F580 (t580-ordenes, seed 82850); sin intento salvo NO CONFIRMA | F591 S* CONFIRMADO = 6 s (19-dic, seed 82800): g5 77 % / E +0,127 (3,1 EE), g6 77 % / +0,140; union con F589 g6 80 % / +0,166 (5,6 EE); meta para Fable >= 6 s o <= ~4-5 rojos de la 1.a tanda; sin intento | F598 despachada (19-dic t16): deriva del multiplicador contra GV tras F564, t433-qr-gv32aj seed 47400; sin intento | 19-dic t18: analista de F598 re-despachado (el del aviso se cancelo, run 50449312171) | F601 + F602 despachadas (19-dic t22): moral actua en sim (morale:conf, estimador loss) con D-0036 linea a 40, seed 83600; cebo de arqueros contra 20 sin capa de grupo, seed 83700; sin intento | F602 NO SEPARA (19-dic, seed 83700): el cebo no parte a los 20; sin intento | F601 SALVA con precio (19-dic): pax48 m75 -17 pp; sin intento | F604 despachada (19-dic t25): nostuck en p-linea40 off/m75, seed 83600; sin intento | F630 despachada (22-dic t7): producto, informe de batalla (D-0021), sin lote",
+      "cifra": "(historia completa en OBJETIVOS.md, objetivos/O7.md y estado_archivo_2026-12-20.json) ...40 union -0,3625, no HAY PLAN; avance | F587 avance anotado (19-dic t5): intentos 0 | F589 despachada (19-dic t5): curva redWave:10:S S=0/2/4/6/8, seed 82750; sin intento | F592 despachada (19-dic t8): 2.a semilla de F580 (t580-ordenes, seed 82850); sin intento salvo NO CONFIRMA | F591 S* CONFIRMADO = 6 s (19-dic, seed 82800): g5 77 % / E +0,127 (3,1 EE), g6 77 % / +0,140; union con F589 g6 80 % / +0,166 (5,6 EE); meta para Fable >= 6 s o <= ~4-5 rojos de la 1.a tanda; sin intento | F598 despachada (19-dic t16): deriva del multiplicador contra GV tras F564, t433-qr-gv32aj seed 47400; sin intento | 19-dic t18: analista de F598 re-despachado (el del aviso se cancelo, run 50449312171) | F601 + F602 despachadas (19-dic t22): moral actua en sim (morale:conf, estimador loss) con D-0036 linea a 40, seed 83600; cebo de arqueros contra 20 sin capa de grupo, seed 83700; sin intento | F602 NO SEPARA (19-dic, seed 83700): el cebo no parte a los 20; sin intento | F601 SALVA con precio (19-dic): pax48 m75 -17 pp; sin intento | F604 despachada (19-dic t25): nostuck en p-linea40 off/m75, seed 83600; sin intento | F630 despachada (22-dic t7): producto, informe de batalla (D-0021), sin lote | F637 AVANZAR SE PLANTA (22-dic, seed 89300): plan 1 llega al contacto 26 %/0 % (g16/g64) sin etiqueta, 100 %/100 % con adv:stallCharge; avance, intentos 0 | F638 despachada (22-dic t14): 2.o lote seed 89500",
       "intentos": 0,
       "estancado": false
     },
@@ -75,7 +75,6 @@
     "O11 ESTANCADO (22-dic t13): reserva drive() sin avance en F634/F635/F636; la cifra del juego (56/60, F623) sigue cumplida. Va a la lista del proximo issue; opciones: aceptar la reserva / leer isHostileGuard (hostilidad de bando antes del primer golpe) / cuerpo a cuerpo de hold:firm."
   ],
   "despachadas": [
-    "19-dic t18: analista F598 (re: aviso cancelado) + ejecutor F600",
     "F601+F602 (19-dic t22, Fable; un solo ejecutor)",
     "F603 (19-dic t23, Opus): anillo con parada para disparar, rider:ringStop + export ring:, seed 83800",
     "F604,F605 (19-dic t25, Opus; un solo ejecutor): nostuck en D-0036 moral (seed 83600) y Remnant b8 (seed 74300)",
@@ -104,7 +103,8 @@
     "F634 (22-dic t10, Opus): hold:engageNear, linea que no dispara al rojo que avanza, seed 87300",
     "F635 (22-dic t11, Opus): hold:engageNear:foot, los montados del cebo no toman blanco, seed 87300",
     "F636 (22-dic t12, Opus): hold:engageNear:foot:R (R 16/24), la linea abre fuego solo de cerca, seed 87300",
-    "F637 (22-dic t13, Opus): plan 1 sostener y luego avanzar contra guardias 16/64 + horda, con/sin adv:stallCharge, seed 89300"
+    "F637 (22-dic t13, Opus): plan 1 sostener y luego avanzar contra guardias 16/64 + horda, con/sin adv:stallCharge, seed 89300",
+    "F638 (22-dic t14, Opus): 2.o lote de F637 (t637-plan1, seed 89500)"
   ],
   "lotes_en_curso": {},
   "pendiente_fable": [
