@@ -1282,6 +1282,10 @@ public final class SimExtras {
                         }
                     }
                     if (kind.equals("ambush")) ambushTeleport(level, squad, blue, c, enemy); // F168: off without ambushwait
+                    if (kind.equals("anvil2")) { // F647: both hidden wings, U2 on the left and U3 mirrored on the right
+                        EXTRA.put("ambushWaitTeleported", (double) (teleportWing(level, unit(squad, 2), blue, ambushWait(c, enemy, 1))
+                                + teleportWing(level, unit(squad, 3), blue, ambushWait(c, enemy, -1))));
+                    }
                     net.hfstack.rallyguard.force.Plans.execute(level, f, net.hfstack.rallyguard.force.Plans.parse(
                             planJson(kind, squad, c, enemy, facing)));
                     EXTRA.put("planStarted", 1.0D);
@@ -1337,6 +1341,10 @@ public final class SimExtras {
     // u1FirstDeathS (-1 = none); missingCapS = seconds the AMBUSH link was skipped for missing_cap (Plans steps a force
     // once a second, so the counter is seconds). Kept apart from UNIT_OF: unitTracking() changes InstructionRunner.
     private static final List<Guard> PLAN_U1 = new java.util.ArrayList<>(), PLAN_U2 = new java.util.ArrayList<>();
+    /** F647: U3 (the right wing of plan:anvil2), same measures as U2; tracked in every arm with unit:N. */
+    private static final List<Guard> PLAN_U3 = new java.util.ArrayList<>();
+    /** F647: first second U2 / U3 sprang its AMBUSH (-1 = never) and whether it was by discovery (1) or trigger (0). */
+    private static int planU3ContactS = -1, planSprung2S = -1, planSprung3S = -1, planDisc2, planDisc3;
     private static int planSpringS = -1, planU1AtSpring = -1, planU2ContactS = -1, planU1FirstDeathS = -1;
     /** F640: first second a live U1 guard is <= 4 blocks from a live red (-1 = never), like u2ContactS. */
     private static int planU1ContactS = -1;
@@ -1346,6 +1354,12 @@ public final class SimExtras {
     private static void resetPlanUnits() {
         PLAN_U1.clear();
         PLAN_U2.clear();
+        PLAN_U3.clear();
+        planU3ContactS = -1;
+        planSprung2S = -1;
+        planSprung3S = -1;
+        planDisc2 = 0;
+        planDisc3 = 0;
         planSpringS = -1;
         planU1AtSpring = -1;
         planU2ContactS = -1;
@@ -1357,11 +1371,12 @@ public final class SimExtras {
         resetPlanUnits();
         if (scenario == null || scenario.tag("unit").isEmpty()) return;
         net.hfstack.rallyguard.contract.SquadRegistry squads = net.hfstack.rallyguard.contract.SquadRegistry.get(level);
-        String u1 = unit(squad, 1), u2 = unit(squad, 2);
+        String u1 = unit(squad, 1), u2 = unit(squad, 2), u3 = unit(squad, 3);
         for (Guard g : blue) {
             String path = squads.pathOf(g.getUUID()).orElse("");
             if (path.equalsIgnoreCase(u1)) PLAN_U1.add(g);
             else if (path.equalsIgnoreCase(u2)) PLAN_U2.add(g);
+            else if (path.equalsIgnoreCase(u3)) PLAN_U3.add(g); // F647
         }
     }
 
@@ -1369,6 +1384,22 @@ public final class SimExtras {
         int n = 0;
         for (Guard g : gs) if (!g.isAlive()) n++;
         return n;
+    }
+
+    /**
+     * F647 (telemetry only, sim): PlanV2.ambush calls this when the AMBUSH link of unit {@code path} springs; the first
+     * spring of U2 / U3 is kept as sprungS2 / sprungS3 (fight seconds) and discovered2 / discovered3.
+     */
+    public static void ambushSprungAt(String path, boolean discovered) {
+        if (!running()) return;
+        String squad = net.hfstack.rallyguard.debug.SimRunner.SIM_SQUAD;
+        if (planSprung2S < 0 && path.equalsIgnoreCase(unit(squad, 2))) {
+            planSprung2S = planNowS;
+            planDisc2 = discovered ? 1 : 0;
+        } else if (planSprung3S < 0 && path.equalsIgnoreCase(unit(squad, 3))) {
+            planSprung3S = planNowS;
+            planDisc3 = discovered ? 1 : 0;
+        }
     }
 
     private static void planUnitsTick(int s) {
@@ -1382,6 +1413,7 @@ public final class SimExtras {
         }
         if (planU2ContactS < 0 && inContact(PLAN_U2)) planU2ContactS = s;
         if (planU1ContactS < 0 && inContact(PLAN_U1)) planU1ContactS = s; // F640
+        if (planU3ContactS < 0 && inContact(PLAN_U3)) planU3ContactS = s; // F647
     }
 
     /**
@@ -1393,6 +1425,7 @@ public final class SimExtras {
         if (PLAN_U1.isEmpty() && PLAN_U2.isEmpty()) return;
         if (planU1ContactS < 0 && (PLAN_U1.contains(victim) || (attacker != null && PLAN_U1.contains(attacker)))) planU1ContactS = planNowS;
         if (planU2ContactS < 0 && (PLAN_U2.contains(victim) || (attacker != null && PLAN_U2.contains(attacker)))) planU2ContactS = planNowS;
+        if (planU3ContactS < 0 && (PLAN_U3.contains(victim) || (attacker != null && PLAN_U3.contains(attacker)))) planU3ContactS = planNowS; // F647
     }
 
     /** True if a live guard of the list is within 4 blocks of a live red. */
@@ -1416,6 +1449,13 @@ public final class SimExtras {
         EXTRA.put("u1DeadAtSpring", (double) planU1AtSpring);
         EXTRA.put("u2ContactS", (double) planU2ContactS);
         EXTRA.put("u1ContactS", (double) planU1ContactS); // F640
+        EXTRA.put("u3Size", (double) PLAN_U3.size()); // F647
+        EXTRA.put("u3Dead", (double) deadOf(PLAN_U3));
+        EXTRA.put("u3ContactS", (double) planU3ContactS);
+        EXTRA.put("sprungS2", (double) planSprung2S);
+        EXTRA.put("sprungS3", (double) planSprung3S);
+        EXTRA.put("discovered2", (double) planDisc2);
+        EXTRA.put("discovered3", (double) planDisc3);
         EXTRA.put("u1FirstDeathS", (double) planU1FirstDeathS);
         EXTRA.put("missingCapS", (double) net.hfstack.rallyguard.debug.SimProbe.counted("linkSkipped:AMBUSH:missing_cap", 0));
         resetPlanUnits();
@@ -1514,20 +1554,31 @@ public final class SimExtras {
      */
     @javax.annotation.Nullable
     private static Vec3 ambushWait(Vec3 c, @javax.annotation.Nullable Vec3 enemy) {
+        return ambushWait(c, enemy, 1);
+    }
+
+    /** F647: {@code sign} = 1 for the left wait point, -1 for its mirror on the right of the blue -> red axis. */
+    @javax.annotation.Nullable
+    private static Vec3 ambushWait(Vec3 c, @javax.annotation.Nullable Vec3 enemy, int sign) {
         double[] aw = tagNums("ambushwait");
         if (aw[0] < 0 || enemy == null) return null;
         Vec3 axis = enemy.subtract(c).multiply(1, 0, 1);
         if (axis.lengthSqr() < 1.0E-4D) return null;
         axis = axis.normalize();
         Vec3 left = new Vec3(axis.z, 0, -axis.x);
-        return c.add(left.scale(aw[0])).subtract(axis.scale(Math.max(0, aw[1])));
+        return c.add(left.scale(sign * aw[0])).subtract(axis.scale(Math.max(0, aw[1])));
     }
 
     /** F168: puts the ambusher unit (the link's acting unit, else U2) at its wait point when the plan starts. */
     private static void ambushTeleport(ServerLevel level, String squad, List<Guard> blue, Vec3 c, @javax.annotation.Nullable Vec3 enemy) {
         Vec3 w = ambushWait(c, enemy);
         if (w == null) return;
-        String path = linkTo != null ? linkTo : unit(squad, 2);
+        EXTRA.put("ambushWaitTeleported", (double) teleportWing(level, linkTo != null ? linkTo : unit(squad, 2), blue, w));
+    }
+
+    /** F168 / F647: puts the live guards of unit {@code path} around {@code w}; returns how many (0 if {@code w} is null). */
+    private static int teleportWing(ServerLevel level, String path, List<Guard> blue, @javax.annotation.Nullable Vec3 w) {
+        if (w == null) return 0;
         net.hfstack.rallyguard.contract.SquadRegistry squads = net.hfstack.rallyguard.contract.SquadRegistry.get(level);
         int i = 0;
         for (Guard g : blue) {
@@ -1537,7 +1588,7 @@ public final class SimExtras {
             g.teleportTo(w.x + ox, g.getY(), w.z + oz);
             i++;
         }
-        EXTRA.put("ambushWaitTeleported", (double) i);
+        return i;
     }
 
     private static String planJson(String kind, String squad, Vec3 c, @javax.annotation.Nullable Vec3 enemy, float facing) {
@@ -1562,6 +1613,16 @@ public final class SimExtras {
                 String wait = w == null ? "" : String.format(Locale.ROOT, ",\"wx\":\"%.1f\",\"wz\":\"%.1f\"", w.x, w.z);
                 links = "{\"type\":\"AMBUSH\",\"from\":\"" + u1 + "\",\"to\":\"" + u2
                         + "\"," + trig + ",\"params\":{\"side\":\"LEFT\"" + wait + "}}";
+            }
+            case "anvil2" -> { // F647: plan 2, U1 holds the line and two hidden wings spring on U1's contact (4 s)
+                Vec3 wl = ambushWait(c, enemy, 1), wr = ambushWait(c, enemy, -1);
+                String w2 = wl == null ? "" : String.format(Locale.ROOT, ",\"wx\":\"%.1f\",\"wz\":\"%.1f\"", wl.x, wl.z);
+                String w3 = wr == null ? "" : String.format(Locale.ROOT, ",\"wx\":\"%.1f\",\"wz\":\"%.1f\"", wr.x, wr.z);
+                String wing2 = unit(squad, 2);
+                links = "{\"type\":\"AMBUSH\",\"from\":\"" + u1 + "\",\"to\":\"" + wing2
+                        + "\",\"trigger\":\"CONTACT\",\"value\":4,\"params\":{\"side\":\"LEFT\"" + w2 + "}},"
+                        + "{\"type\":\"AMBUSH\",\"from\":\"" + u1 + "\",\"to\":\"" + u3
+                        + "\",\"trigger\":\"CONTACT\",\"value\":4,\"params\":{\"side\":\"RIGHT\"" + w3 + "}}";
             }
             case "lane" -> links = "{\"type\":\"OPEN_LANE\",\"from\":\"" + u1 + "\",\"to\":\"" + u2
                     + "\",\"trigger\":\"TIME\",\"value\":3,\"params\":{\"lateral\":\"0\",\"width\":\"4\",\"close\":\"25\"}}";

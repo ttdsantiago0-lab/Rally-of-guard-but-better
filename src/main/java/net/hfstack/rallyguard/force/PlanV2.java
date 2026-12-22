@@ -273,6 +273,7 @@ final class PlanV2 {
             st.phase = 2;
             st.since = now;
             for (Guard g : to.members()) SimProbe.count(g, discovered ? "ambushDiscovered" : "ambushSprung");
+            net.hfstack.rallyguard.debug.sim.SimExtras.ambushSprungAt(to.path(), discovered); // F647: telemetry only (sim)
             return true;
         }
         if (st.phase == 2 && (now - st.since > 200 || (st.point != null && here.distanceToSqr(st.point) < 16 * 16))) {

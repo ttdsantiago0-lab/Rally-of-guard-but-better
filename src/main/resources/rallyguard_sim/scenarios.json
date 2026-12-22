@@ -11414,6 +11414,18 @@
    ],
    "seeds": 30,
    "minutes": 4
+  },
+  "t647-yunque": {
+   "scenarios": [
+    "t647-v-asalto",
+    "t647-v-linea",
+    "t647-v-yunque",
+    "t647-g-asalto",
+    "t647-g-linea",
+    "t647-g-yunque"
+   ],
+   "seeds": 30,
+   "minutes": 4
   }
  },
  "checks": [
@@ -181858,6 +181870,191 @@
    "red": {
     "count": 14,
     "role": "mix:melee=4,archer=3",
+    "rank": 0
+   }
+  },
+  {
+   "id": "t647-v-asalto",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 4,
+   "tags": [
+    "blueforce",
+    "unit:8",
+    "noscn",
+    "tier:diamond",
+    "mirror",
+    "nostuck",
+    "nodrive",
+    "plan:assault"
+   ],
+   "note": "F647: plan 2 (linea + dos alas AMBUSH) frente a asalto y linea, rojo v",
+   "blue": {
+    "kind": "guard",
+    "count": 24,
+    "role": "mix:melee=1,archer=1",
+    "rank": 5
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 24,
+    "role": "melee"
+   }
+  },
+  {
+   "id": "t647-v-linea",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 4,
+   "tags": [
+    "blueforce",
+    "unit:8",
+    "noscn",
+    "tier:diamond",
+    "mirror",
+    "nostuck",
+    "nodrive",
+    "plan:hold"
+   ],
+   "note": "F647: plan 2 (linea + dos alas AMBUSH) frente a asalto y linea, rojo v",
+   "blue": {
+    "kind": "guard",
+    "count": 24,
+    "role": "mix:melee=1,archer=1",
+    "rank": 5
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 24,
+    "role": "melee"
+   }
+  },
+  {
+   "id": "t647-v-yunque",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 4,
+   "tags": [
+    "blueforce",
+    "unit:8",
+    "noscn",
+    "tier:diamond",
+    "mirror",
+    "nostuck",
+    "nodrive",
+    "plan:anvil2",
+    "ambushwait:20:0"
+   ],
+   "note": "F647: plan 2 (linea + dos alas AMBUSH) frente a asalto y linea, rojo v",
+   "blue": {
+    "kind": "guard",
+    "count": 24,
+    "role": "mix:melee=1,archer=1",
+    "rank": 5
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 24,
+    "role": "melee"
+   }
+  },
+  {
+   "id": "t647-g-asalto",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 4,
+   "tags": [
+    "blueforce",
+    "unit:8",
+    "noscn",
+    "tier:diamond",
+    "mirror",
+    "nostuck",
+    "nodrive",
+    "off:group:red",
+    "war:foreign",
+    "redTier:diamond",
+    "plan:assault"
+   ],
+   "note": "F647: plan 2 (linea + dos alas AMBUSH) frente a asalto y linea, rojo g",
+   "blue": {
+    "kind": "guard",
+    "count": 24,
+    "role": "mix:melee=1,archer=1",
+    "rank": 5
+   },
+   "red": {
+    "count": 20,
+    "role": "melee",
+    "rank": 0
+   }
+  },
+  {
+   "id": "t647-g-linea",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 4,
+   "tags": [
+    "blueforce",
+    "unit:8",
+    "noscn",
+    "tier:diamond",
+    "mirror",
+    "nostuck",
+    "nodrive",
+    "off:group:red",
+    "war:foreign",
+    "redTier:diamond",
+    "plan:hold"
+   ],
+   "note": "F647: plan 2 (linea + dos alas AMBUSH) frente a asalto y linea, rojo g",
+   "blue": {
+    "kind": "guard",
+    "count": 24,
+    "role": "mix:melee=1,archer=1",
+    "rank": 5
+   },
+   "red": {
+    "count": 20,
+    "role": "melee",
+    "rank": 0
+   }
+  },
+  {
+   "id": "t647-g-yunque",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 4,
+   "tags": [
+    "blueforce",
+    "unit:8",
+    "noscn",
+    "tier:diamond",
+    "mirror",
+    "nostuck",
+    "nodrive",
+    "off:group:red",
+    "war:foreign",
+    "redTier:diamond",
+    "plan:anvil2",
+    "ambushwait:20:0"
+   ],
+   "note": "F647: plan 2 (linea + dos alas AMBUSH) frente a asalto y linea, rojo g",
+   "blue": {
+    "kind": "guard",
+    "count": 24,
+    "role": "mix:melee=1,archer=1",
+    "rank": 5
+   },
+   "red": {
+    "count": 20,
+    "role": "melee",
     "rank": 0
    }
   }
