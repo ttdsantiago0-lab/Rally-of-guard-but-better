@@ -11352,6 +11352,16 @@
    ],
    "seeds": 30,
    "minutes": 3
+  },
+  "t641-guerra": {
+   "scenarios": [
+    "t641-g-asalto",
+    "t641-g-pinza",
+    "t641-g-asalto-w",
+    "t641-g-pinza-w"
+   ],
+   "seeds": 30,
+   "minutes": 3
   }
  },
  "checks": [
@@ -180921,6 +180931,136 @@
     "kind": "vindicator",
     "count": 12,
     "role": "melee"
+   }
+  },
+  {
+   "id": "t641-g-asalto",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "blueforce",
+    "unit:8",
+    "nodrive",
+    "noscn",
+    "tier:diamond",
+    "mirror",
+    "off:group:red",
+    "redInstruction:MANTENER_LINEA",
+    "redTier:diamond",
+    "nostuck",
+    "plan:assault"
+   ],
+   "note": "F641: copia de t640-g-asalto (control)",
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mix:melee=1,archer=1",
+    "rank": 5
+   },
+   "red": {
+    "count": 10,
+    "role": "mix:melee=6,archer=4",
+    "rank": 0
+   }
+  },
+  {
+   "id": "t641-g-pinza",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "blueforce",
+    "unit:8",
+    "nodrive",
+    "noscn",
+    "tier:diamond",
+    "mirror",
+    "off:group:red",
+    "redInstruction:MANTENER_LINEA",
+    "redTier:diamond",
+    "nostuck",
+    "plan:pincer"
+   ],
+   "note": "F641: copia de t640-g-pinza (control)",
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mix:melee=1,archer=1",
+    "rank": 5
+   },
+   "red": {
+    "count": 10,
+    "role": "mix:melee=6,archer=4",
+    "rank": 0
+   }
+  },
+  {
+   "id": "t641-g-asalto-w",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "blueforce",
+    "unit:8",
+    "nodrive",
+    "noscn",
+    "tier:diamond",
+    "mirror",
+    "off:group:red",
+    "redInstruction:MANTENER_LINEA",
+    "redTier:diamond",
+    "nostuck",
+    "plan:assault",
+    "war:foreign"
+   ],
+   "note": "F641: copia de t640-g-asalto con war:foreign",
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mix:melee=1,archer=1",
+    "rank": 5
+   },
+   "red": {
+    "count": 10,
+    "role": "mix:melee=6,archer=4",
+    "rank": 0
+   }
+  },
+  {
+   "id": "t641-g-pinza-w",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "blueforce",
+    "unit:8",
+    "nodrive",
+    "noscn",
+    "tier:diamond",
+    "mirror",
+    "off:group:red",
+    "redInstruction:MANTENER_LINEA",
+    "redTier:diamond",
+    "nostuck",
+    "plan:pincer",
+    "war:foreign"
+   ],
+   "note": "F641: copia de t640-g-pinza con war:foreign",
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mix:melee=1,archer=1",
+    "rank": 5
+   },
+   "red": {
+    "count": 10,
+    "role": "mix:melee=6,archer=4",
+    "rank": 0
    }
   }
  ]

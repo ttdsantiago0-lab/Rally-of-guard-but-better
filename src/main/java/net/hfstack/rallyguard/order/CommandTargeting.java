@@ -180,6 +180,12 @@ public final class CommandTargeting {
      *  one village but means two players' armies would never fight back at each other.
      *  Requiring the other guard to actually be targeting our side - not merely to have
      *  hit us once - keeps a stray arrow from a friend's army from starting a war. */
+    /** F641, simulation only (tag {@code war:foreign}): every guard of another, non-allied owner counts as hostile at
+     *  once, both sides, without waiting for it to target our side. Off in the game. */
+    public static boolean simWarForeign;
+    /** F641: guards that already counted {@code act:warForeign} this run (one count per guard); cleared by SimRunner. */
+    public static final java.util.Set<UUID> WAR_FOREIGN_SEEN = new java.util.HashSet<>();
+
     public static boolean isHostileGuard(Guard guard, LivingEntity other) {
         if (!(other instanceof Guard enemy) || enemy == guard) return false;
         UUID ours = GuardOwnership.getOwner(guard);
@@ -189,6 +195,10 @@ public final class CommandTargeting {
         Player ourCommander = guard.level().getPlayerByUUID(ours);
         Player theirCommander = guard.level().getPlayerByUUID(theirs);
         if (ourCommander != null && theirCommander != null && ourCommander.isAlliedTo(theirCommander)) return false;
+        if (simWarForeign) { // F641 (sim tag war:foreign): declared war, a foreign non-allied guard is hostile from the start
+            if (WAR_FOREIGN_SEEN.add(guard.getUUID())) net.hfstack.rallyguard.debug.sim.SimExtras.count("act:warForeign");
+            return true;
+        }
 
         LivingEntity theirTarget = enemy.getTarget();
         if (theirTarget == null) return false;

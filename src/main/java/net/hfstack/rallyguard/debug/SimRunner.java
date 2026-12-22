@@ -706,6 +706,8 @@ public final class SimRunner {
         net.hfstack.rallyguard.command.InstructionInterpreter.simRetreatStand = scenario.tags().contains("retreat:stand"); // F611
         net.hfstack.rallyguard.command.InstructionInterpreter.simStallCharge = scenario.tags().contains("adv:stallCharge"); // F633
         net.hfstack.rallyguard.command.InstructionInterpreter.simStallChargeOff = scenario.tags().contains("off:advanceCharge"); // F639
+        net.hfstack.rallyguard.order.CommandTargeting.simWarForeign = scenario.tags().contains("war:foreign"); // F641
+        net.hfstack.rallyguard.order.CommandTargeting.WAR_FOREIGN_SEEN.clear(); // F641
         if (net.hfstack.rallyguard.command.InstructionInterpreter.stallChargeOn()) net.hfstack.rallyguard.debug.sim.SimExtras.put("act:stallCharge", 0); // F639: also untagged
         net.hfstack.rallyguard.command.InstructionInterpreter.simEngageNearReach = 0.0D; // F636: tag hold:engageNear:foot:R
         try {
@@ -2293,6 +2295,8 @@ public final class SimRunner {
         net.hfstack.rallyguard.command.InstructionInterpreter.simRetreatStand = false; // F611
         net.hfstack.rallyguard.command.InstructionInterpreter.simStallCharge = false; // F633: never leaks into play
         net.hfstack.rallyguard.command.InstructionInterpreter.simStallChargeOff = false; // F639: never leaks into play
+        net.hfstack.rallyguard.order.CommandTargeting.simWarForeign = false; // F641: never leaks into play
+        net.hfstack.rallyguard.order.CommandTargeting.WAR_FOREIGN_SEEN.clear(); // F641
         net.hfstack.rallyguard.command.InstructionInterpreter.simEngageNear = false; // F634: never leaks into play
         net.hfstack.rallyguard.command.InstructionInterpreter.simEngageNearFoot = false; // F635: never leaks into play
         net.hfstack.rallyguard.command.InstructionInterpreter.simEngageNearReach = 0.0D; // F636: never leaks into play
