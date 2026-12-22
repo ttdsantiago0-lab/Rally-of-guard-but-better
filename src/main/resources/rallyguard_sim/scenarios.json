@@ -11342,6 +11342,16 @@
    ],
    "seeds": 8,
    "minutes": 3
+  },
+  "t640-pinza": {
+   "scenarios": [
+    "t640-g-asalto",
+    "t640-g-pinza",
+    "t640-v-asalto",
+    "t640-v-pinza"
+   ],
+   "seeds": 30,
+   "minutes": 3
   }
  },
  "checks": [
@@ -180794,6 +180804,124 @@
    },
    "minutes": 3,
    "note": "F639: copia de t637-g16, tags = ['off:advanceCharge']"
+  },
+  {
+   "id": "t640-g-asalto",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "blueforce",
+    "unit:8",
+    "nodrive",
+    "noscn",
+    "tier:diamond",
+    "mirror",
+    "off:group:red",
+    "redInstruction:MANTENER_LINEA",
+    "redTier:diamond",
+    "nostuck",
+    "plan:assault"
+   ],
+   "note": "F640: plan 3 PINCER frente a asalto, base planner2-ambush, rojo g",
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mix:melee=1,archer=1",
+    "rank": 5
+   },
+   "red": {
+    "count": 10,
+    "role": "mix:melee=6,archer=4",
+    "rank": 0
+   }
+  },
+  {
+   "id": "t640-g-pinza",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "blueforce",
+    "unit:8",
+    "nodrive",
+    "noscn",
+    "tier:diamond",
+    "mirror",
+    "off:group:red",
+    "redInstruction:MANTENER_LINEA",
+    "redTier:diamond",
+    "nostuck",
+    "plan:pincer"
+   ],
+   "note": "F640: plan 3 PINCER frente a asalto, base planner2-ambush, rojo g",
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mix:melee=1,archer=1",
+    "rank": 5
+   },
+   "red": {
+    "count": 10,
+    "role": "mix:melee=6,archer=4",
+    "rank": 0
+   }
+  },
+  {
+   "id": "t640-v-asalto",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "force",
+    "unit:8",
+    "nodrive",
+    "noscn",
+    "tier:diamond",
+    "plan:assault"
+   ],
+   "note": "F640: plan 3 PINCER frente a asalto, base planner2-ambush, rojo v",
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mix:melee=1,archer=1",
+    "rank": 5
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 12,
+    "role": "melee"
+   }
+  },
+  {
+   "id": "t640-v-pinza",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "force",
+    "unit:8",
+    "nodrive",
+    "noscn",
+    "tier:diamond",
+    "plan:pincer"
+   ],
+   "note": "F640: plan 3 PINCER frente a asalto, base planner2-ambush, rojo v",
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mix:melee=1,archer=1",
+    "rank": 5
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 12,
+    "role": "melee"
+   }
   }
  ]
 }

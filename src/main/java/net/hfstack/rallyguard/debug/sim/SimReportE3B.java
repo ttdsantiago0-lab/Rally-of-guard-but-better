@@ -60,6 +60,7 @@ final class SimReportE3B {
                     case "ambush" -> "ambushSprung";
                     case "lane" -> "lanePassed";
                     case "delay" -> "delaySteps";
+                    case "pincer" -> "pincerBoth"; // F640
                     default -> "";
                 };
                 double v = metric.isEmpty() ? Double.NaN : stat(rs, metric).mean();

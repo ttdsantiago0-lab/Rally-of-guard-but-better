@@ -196,7 +196,7 @@ final class PlanV2 {
             case OPEN_LANE -> lane(level, force, a, link, st, from, fr, tr, toKey, now);
             case COUNTERATTACK -> counter(level, force, a, link, st, reports, tr, toKey, now);
             case DELAY -> delay(level, force, a, link, st, from, fr, tr, to, toKey, now);
-            case PINCER -> pincer(level, force, a, link, st, from, fr, tr, toKey, now);
+            case PINCER -> pincer(level, force, a, link, st, from, fr, tr, to, toKey, now);
             case MOVING_SCREEN -> screen(level, force, link, st, tr, to, toKey, now);
             case SIGNAL_RESERVE -> signalReserve(level, force, a, link, st, tr, toKey, now);
             default -> false;
@@ -402,7 +402,7 @@ final class PlanV2 {
 
     private static boolean pincer(ServerLevel level, ForceRegistry.Force force, Plans.Active a, Plans.Link link, LinkState st,
                                   @Nullable Forces.UnitView from, @Nullable SituationReports.Report fr,
-                                  @Nullable SituationReports.Report tr, String toKey, long now) {
+                                  @Nullable SituationReports.Report tr, @Nullable Forces.UnitView to, String toKey, long now) {
         if (from == null || fr == null || tr == null || fr.centre() == null || tr.centre() == null) return false;
         String fromKey = UnitOrders.unitKey(force.owner, from.path());
         Vec3 enemy = enemyFor(force, fr, now);
@@ -423,6 +423,10 @@ final class PlanV2 {
         }
         boolean both = fr.centre().distanceToSqr(pa) < 49 && tr.centre().distanceToSqr(pb) < 49;
         if (st.phase == 1 && (both || now - st.since > 20L * (long) link.num("wait", 20))) {
+            // F640: telemetry only (sim), did both wings reach their points or did the wait run out
+            String probe = both ? "pincerBoth" : "pincerTimedOut";
+            for (Guard g : from.members()) SimProbe.count(g, probe);
+            if (to != null) for (Guard g : to.members()) SimProbe.count(g, probe);
             for (String key : new String[]{fromKey, toKey}) {
                 UnitOrders.issue(level, key, UnitOrders.Kind.ATTACK_AREA, UnitOrders.Source.PLAN, enemy, 0, FormationShape.V, null,
                         16.0D, "plan pincer strike", null, Plans.Tempo.ASALTO.factor);

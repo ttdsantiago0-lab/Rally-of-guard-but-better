@@ -1011,7 +1011,7 @@ public final class SimExtras {
     private static final java.util.Set<UUID> GUN_GOAL_SEEN = new java.util.HashSet<>();
     private static final String[] COUNTERS = {"terrainReads", "coreDecisions", "outnumberedRetreats", "rungChanges",
             "rallies", "pursuitDeaths", "morale_ROTO", "morale_DESTROZADO", "morale_VACILANTE",
-            "fills", "reconSightings", "ambushSprung", "ambushDiscovered", "lanePassed", "laneTimedOut", "delaySteps", "pursuitLimited",
+            "fills", "reconSightings", "ambushSprung", "ambushDiscovered", "lanePassed", "laneTimedOut", "delaySteps", "pursuitLimited", "pincerBoth", "pincerTimedOut",
             "reorderFreed", "reorderPushed"}; // F167
 
     // ==== E3B P: planner v2 and scenarios ====
@@ -1305,6 +1305,8 @@ public final class SimExtras {
     // once a second, so the counter is seconds). Kept apart from UNIT_OF: unitTracking() changes InstructionRunner.
     private static final List<Guard> PLAN_U1 = new java.util.ArrayList<>(), PLAN_U2 = new java.util.ArrayList<>();
     private static int planSpringS = -1, planU1AtSpring = -1, planU2ContactS = -1, planU1FirstDeathS = -1;
+    /** F640: first second a live U1 guard is <= 4 blocks from a live red (-1 = never), like u2ContactS. */
+    private static int planU1ContactS = -1;
 
     private static void resetPlanUnits() {
         PLAN_U1.clear();
@@ -1312,6 +1314,7 @@ public final class SimExtras {
         planSpringS = -1;
         planU1AtSpring = -1;
         planU2ContactS = -1;
+        planU1ContactS = -1;
         planU1FirstDeathS = -1;
     }
 
@@ -1342,18 +1345,19 @@ public final class SimExtras {
             planSpringS = s;
             planU1AtSpring = dead1;
         }
-        if (planU2ContactS < 0) {
-            for (Guard g : PLAN_U2) {
-                if (!g.isAlive()) continue;
-                for (LivingEntity r : redSide) {
-                    if (r.isAlive() && g.distanceToSqr(r) <= 16.0D) {
-                        planU2ContactS = s;
-                        break;
-                    }
-                }
-                if (planU2ContactS >= 0) break;
+        if (planU2ContactS < 0 && inContact(PLAN_U2)) planU2ContactS = s;
+        if (planU1ContactS < 0 && inContact(PLAN_U1)) planU1ContactS = s; // F640
+    }
+
+    /** True if a live guard of the list is within 4 blocks of a live red. */
+    private static boolean inContact(List<Guard> gs) {
+        for (Guard g : gs) {
+            if (!g.isAlive()) continue;
+            for (LivingEntity r : redSide) {
+                if (r.isAlive() && g.distanceToSqr(r) <= 16.0D) return true;
             }
         }
+        return false;
     }
 
     private static void planUnitsFinish() {
@@ -1365,6 +1369,7 @@ public final class SimExtras {
         EXTRA.put("springS", (double) planSpringS);
         EXTRA.put("u1DeadAtSpring", (double) planU1AtSpring);
         EXTRA.put("u2ContactS", (double) planU2ContactS);
+        EXTRA.put("u1ContactS", (double) planU1ContactS); // F640
         EXTRA.put("u1FirstDeathS", (double) planU1FirstDeathS);
         EXTRA.put("missingCapS", (double) net.hfstack.rallyguard.debug.SimProbe.counted("linkSkipped:AMBUSH:missing_cap", 0));
         resetPlanUnits();
@@ -1516,6 +1521,8 @@ public final class SimExtras {
                     + "\",\"trigger\":\"TIME\",\"value\":3,\"params\":{\"lateral\":\"0\",\"width\":\"4\",\"close\":\"25\"}}";
             case "delay" -> links = "{\"type\":\"DELAY\",\"from\":\"" + u1 + "\",\"to\":\"" + u2
                     + "\",\"trigger\":\"CONTACT\",\"value\":2,\"params\":{\"steps\":\"3\",\"every\":\"6\"}}";
+            case "pincer" -> links = "{\"type\":\"PINCER\",\"from\":\"" + u1 + "\",\"to\":\"" + u2
+                    + "\",\"trigger\":\"NONE\"}"; // F640: plan 3, both wings strike together
             case "counter" -> links = "{\"type\":\"COUNTERATTACK\",\"from\":\"" + u1 + "\",\"to\":\"" + u2
                     + "\",\"params\":{\"share\":\"0.5\",\"over\":\"8\"}}";
             default -> {
