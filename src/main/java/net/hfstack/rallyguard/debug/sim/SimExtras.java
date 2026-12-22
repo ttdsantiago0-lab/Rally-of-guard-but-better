@@ -153,6 +153,7 @@ public final class SimExtras {
         net.hfstack.rallyguard.force.UnitOrders.simSlotNear = s.tags().contains("slots:near"); // F546
         net.hfstack.rallyguard.force.Plans.simPincerHold = s.tags().contains("pincer:hold"); // F643
         net.hfstack.rallyguard.force.Plans.simPincerMarch = s.tags().contains("pincer:march"); // F644
+        net.hfstack.rallyguard.force.Plans.simPincerMarchGuard = s.tags().contains("pincer:march:guard"); // F646
         net.hfstack.rallyguard.force.UnitOrders.simSlotPlan = s.tags().contains("slots:plan") || net.hfstack.rallyguard.force.UnitOrders.simSlotNear; // F546
         net.hfstack.rallyguard.combat.FieldManual.simNoScoot = s.tags().contains("off:scoot"); // F106
         net.hfstack.rallyguard.combat.FieldManual.simNoLowRetreat = s.tags().contains("off:lowRetreat"); // F159

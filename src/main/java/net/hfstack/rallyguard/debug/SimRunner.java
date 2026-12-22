@@ -2322,6 +2322,8 @@ public final class SimRunner {
         net.hfstack.rallyguard.force.Plans.simPincerHold = false; // F643: never leaks into play
         net.hfstack.rallyguard.force.Plans.simPincerMarch = false; // F644: never leaks into play
         net.hfstack.rallyguard.force.Plans.SIM_MARCH_HELD.clear(); // F644
+        net.hfstack.rallyguard.force.Plans.simPincerMarchGuard = false; // F646: never leaks into play
+        net.hfstack.rallyguard.force.Plans.SIM_PINCER_WING.clear(); // F646
         net.hfstack.rallyguard.force.UnitOrders.simFreshAdhocOff = false; // F564
         net.hfstack.rallyguard.force.UnitOrders.simSlotPlanOff = false; // F564
         net.hfstack.rallyguard.command.InstructionRunner.simAnchorFitOff = false; // F564
@@ -2423,6 +2425,11 @@ public final class SimRunner {
             if (a == 1 && direct != null && direct != by && !(direct instanceof Projectile)
                     && "scguns".equals(BuiltInRegistries.ENTITY_TYPE.getKey(direct.getType()).getNamespace())) SimProbe.hits[1]++; // F66.7: SG bullets
             net.hfstack.rallyguard.debug.sim.SimCombatStats.damage(event.getEntity(), by, event.getSource(), event.getNewDamage(), v, a, tick);
+            if (v == 0 && !net.hfstack.rallyguard.force.Plans.SIM_PINCER_WING.isEmpty()
+                    && net.hfstack.rallyguard.force.Plans.SIM_PINCER_WING.contains(event.getEntity().getUUID())) { // F646: wing hurt in phase 1
+                double prev = net.hfstack.rallyguard.debug.sim.SimExtras.get("pincerMarchHurt");
+                net.hfstack.rallyguard.debug.sim.SimExtras.put("pincerMarchHurt", Math.max(prev, 0.0D) + event.getNewDamage());
+            }
             if (a == 0 && v == 1 && by instanceof Guard g && event.getSource().getDirectEntity() == by) // F244: melee blow
                 net.hfstack.rallyguard.debug.sim.SimArsenal.meleeHit(event.getEntity(),
                         event.getSource().is(net.minecraft.world.damagesource.DamageTypes.MOB_ATTACK) ? g : null, tick); // F270

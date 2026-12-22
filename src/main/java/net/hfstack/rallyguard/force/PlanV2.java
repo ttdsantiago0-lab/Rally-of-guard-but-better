@@ -437,6 +437,11 @@ final class PlanV2 {
                 Math.sqrt(tr.centre().distanceToSqr(gb)));
         // F644: telemetry always (sim only, no decision) - share of the wings' guards holding a target this second
         if (st.phase == 1) {
+            if (net.hfstack.rallyguard.debug.sim.SimExtras.running()) { // F646: who counts for pincerMarchHurt
+                Plans.SIM_PINCER_WING.clear();
+                for (Guard g : from.members()) if (g.isAlive()) Plans.SIM_PINCER_WING.add(g.getUUID());
+                if (to != null) for (Guard g : to.members()) if (g.isAlive()) Plans.SIM_PINCER_WING.add(g.getUUID());
+            }
             int wing = 0, aimed = 0;
             for (Guard g : from.members()) if (g.isAlive()) { wing++; if (g.getTarget() != null) aimed++; }
             if (to != null) for (Guard g : to.members()) if (g.isAlive()) { wing++; if (g.getTarget() != null) aimed++; }
@@ -479,6 +484,19 @@ final class PlanV2 {
             if (!g.isAlive()) continue;
             java.util.UUID id = g.getUUID();
             double dx = g.getX() - point.x, dz = g.getZ() - point.z;
+            // F646 (sim, tag pincer:march:guard): a guard hurt by a live mob in the last 40 ticks defends itself - its
+            // hold is lifted (pincerMarchSelfDef + 1 per release) and it is not held again until those 40 ticks pass;
+            // its target comes through the normal gate (GuardStanceHandler), never set here
+            if (Plans.simPincerMarchGuard) {
+                net.minecraft.world.entity.LivingEntity by = g.getLastHurtByMob();
+                if (by != null && by.isAlive() && g.tickCount - g.getLastHurtByMobTimestamp() <= 40) {
+                    if (Plans.SIM_MARCH_HELD.remove(id)) {
+                        d.setHoldFire(id, false);
+                        if (net.hfstack.rallyguard.debug.sim.SimExtras.running()) net.hfstack.rallyguard.debug.sim.SimExtras.count("pincerMarchSelfDef");
+                    }
+                    continue;
+                }
+            }
             if (dx * dx + dz * dz > 49.0D) {
                 if (Plans.SIM_MARCH_HELD.contains(id) || d.directiveOf(id).holdFire()) continue; // held already, or not ours
                 d.setHoldFire(id, true);

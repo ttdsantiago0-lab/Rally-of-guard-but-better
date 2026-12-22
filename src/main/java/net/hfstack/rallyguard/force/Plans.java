@@ -673,11 +673,21 @@ public final class Plans {
      *  everywhere else (nothing changes). */
     public static boolean simPincerMarch = false;
 
+    /** F646: simulation only (tag {@code pincer:march:guard}, needs {@code pincer:hold} + {@code pincer:march}; set in
+     *  SimExtras.begin, cleared in SimRunner): a marching wing guard hurt by a mob in the last 40 ticks is not held (its
+     *  hold is lifted if it was). False everywhere else (nothing changes). */
+    public static boolean simPincerMarchGuard = false;
+
+    /** F646: telemetry only (sim) - live wing guards of a PINCER in phase 1, refreshed every pincer step, cleared at the
+     *  strike and at the next run's setup ({@code pincerMarchHurt} = damage they take from the other side). */
+    public static final java.util.Set<java.util.UUID> SIM_PINCER_WING = new java.util.HashSet<>();
+
     /** F644: guards this simulation put under hold fire (only these are ever lifted by it). */
     public static final java.util.Set<java.util.UUID> SIM_MARCH_HELD = new java.util.HashSet<>();
 
     /** F644: lift every hold fire {@link #SIM_MARCH_HELD} set (strike, or the next run's setup). */
     public static void simMarchRelease(net.minecraft.server.level.ServerLevel level) {
+        SIM_PINCER_WING.clear(); // F646: the wings are no longer in phase 1
         if (SIM_MARCH_HELD.isEmpty()) return;
         net.hfstack.rallyguard.contract.DirectiveRegistry d = net.hfstack.rallyguard.contract.DirectiveRegistry.get(level);
         for (java.util.UUID id : SIM_MARCH_HELD) d.setHoldFire(id, false);
