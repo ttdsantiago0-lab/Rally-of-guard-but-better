@@ -2320,6 +2320,8 @@ public final class SimRunner {
         net.hfstack.rallyguard.force.UnitOrders.simSlotPlan = false; // F546: never leaks into play
         net.hfstack.rallyguard.force.UnitOrders.simSlotNear = false; // F546
         net.hfstack.rallyguard.force.Plans.simPincerHold = false; // F643: never leaks into play
+        net.hfstack.rallyguard.force.Plans.simPincerMarch = false; // F644: never leaks into play
+        net.hfstack.rallyguard.force.Plans.SIM_MARCH_HELD.clear(); // F644
         net.hfstack.rallyguard.force.UnitOrders.simFreshAdhocOff = false; // F564
         net.hfstack.rallyguard.force.UnitOrders.simSlotPlanOff = false; // F564
         net.hfstack.rallyguard.command.InstructionRunner.simAnchorFitOff = false; // F564

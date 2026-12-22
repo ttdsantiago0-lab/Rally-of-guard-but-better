@@ -667,6 +667,23 @@ public final class Plans {
      *  fixed in phase 0. False everywhere else (nothing changes). */
     public static boolean simPincerHold = false;
 
+    /** F644: simulation only (tag {@code pincer:march}, needs {@code pincer:hold}; set in SimExtras.begin, cleared in
+     *  SimRunner): in phase 1 a PINCER wing guard more than 7 blocks from its point is put under hold fire (it takes no
+     *  target on the march), lifted when it gets within 7, at "plan pincer strike" and at the next run's setup. False
+     *  everywhere else (nothing changes). */
+    public static boolean simPincerMarch = false;
+
+    /** F644: guards this simulation put under hold fire (only these are ever lifted by it). */
+    public static final java.util.Set<java.util.UUID> SIM_MARCH_HELD = new java.util.HashSet<>();
+
+    /** F644: lift every hold fire {@link #SIM_MARCH_HELD} set (strike, or the next run's setup). */
+    public static void simMarchRelease(net.minecraft.server.level.ServerLevel level) {
+        if (SIM_MARCH_HELD.isEmpty()) return;
+        net.hfstack.rallyguard.contract.DirectiveRegistry d = net.hfstack.rallyguard.contract.DirectiveRegistry.get(level);
+        for (java.util.UUID id : SIM_MARCH_HELD) d.setHoldFire(id, false);
+        SIM_MARCH_HELD.clear();
+    }
+
     /** E3-COORD M2: any guard of the link's units (only to attribute sim counters to a side). */
     @Nullable
     private static tallestegg.guardvillagers.common.entities.Guard probeGuard(@Nullable Forces.UnitView to, @Nullable Forces.UnitView from, List<Forces.UnitView> units) {

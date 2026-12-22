@@ -435,6 +435,18 @@ final class PlanV2 {
         // F643: telemetry always (sim only, no decision) - each wing's distance to its point, the last value stays
         net.hfstack.rallyguard.debug.sim.SimExtras.pincerDist(Math.sqrt(fr.centre().distanceToSqr(ga)),
                 Math.sqrt(tr.centre().distanceToSqr(gb)));
+        // F644: telemetry always (sim only, no decision) - share of the wings' guards holding a target this second
+        if (st.phase == 1) {
+            int wing = 0, aimed = 0;
+            for (Guard g : from.members()) if (g.isAlive()) { wing++; if (g.getTarget() != null) aimed++; }
+            if (to != null) for (Guard g : to.members()) if (g.isAlive()) { wing++; if (g.getTarget() != null) aimed++; }
+            net.hfstack.rallyguard.debug.sim.SimExtras.pincerWingTgt(aimed, wing);
+        }
+        // F644 (sim, tags pincer:hold + pincer:march): a wing guard far from its point takes no target on the march
+        if (st.phase == 1 && !both && Plans.simPincerHold && Plans.simPincerMarch) {
+            pincerMarch(level, from.members(), ga);
+            if (to != null) pincerMarch(level, to.members(), gb);
+        }
         boolean reasserted = false;
         if (st.phase == 1 && !both) {
             // F643: did another order overwrite a wing's MOVE? counted always (once per overwriting version); the MOVE
@@ -447,6 +459,7 @@ final class PlanV2 {
             String probe = both ? "pincerBoth" : "pincerTimedOut";
             for (Guard g : from.members()) SimProbe.count(g, probe);
             if (to != null) for (Guard g : to.members()) SimProbe.count(g, probe);
+            Plans.simMarchRelease(level); // F644: the strike gets its fire back (no-op without pincer:march)
             for (String key : new String[]{fromKey, toKey}) {
                 UnitOrders.issue(level, key, UnitOrders.Kind.ATTACK_AREA, UnitOrders.Source.PLAN, enemy, 0, FormationShape.V, null,
                         16.0D, "plan pincer strike", null, Plans.Tempo.ASALTO.factor);
@@ -455,6 +468,27 @@ final class PlanV2 {
             return true;
         }
         return reasserted;
+    }
+
+    /** F644 (sim only, tags pincer:hold + pincer:march): each live wing guard more than 7 blocks (horizontal) from its
+     *  point is put under hold fire and dropped from its target ({@code pincerMarchHeld} + 1 per guard put on hold);
+     *  within 7 its hold is lifted. Only hold fire this simulation set is ever lifted; mode and posts are untouched. */
+    private static void pincerMarch(ServerLevel level, List<Guard> members, Vec3 point) {
+        net.hfstack.rallyguard.contract.DirectiveRegistry d = net.hfstack.rallyguard.contract.DirectiveRegistry.get(level);
+        for (Guard g : members) {
+            if (!g.isAlive()) continue;
+            java.util.UUID id = g.getUUID();
+            double dx = g.getX() - point.x, dz = g.getZ() - point.z;
+            if (dx * dx + dz * dz > 49.0D) {
+                if (Plans.SIM_MARCH_HELD.contains(id) || d.directiveOf(id).holdFire()) continue; // held already, or not ours
+                d.setHoldFire(id, true);
+                Plans.SIM_MARCH_HELD.add(id);
+                if (g.getTarget() != null) net.hfstack.rallyguard.order.CommandTargeting.disengage(g);
+                if (net.hfstack.rallyguard.debug.sim.SimExtras.running()) net.hfstack.rallyguard.debug.sim.SimExtras.count("pincerMarchHeld");
+            } else if (Plans.SIM_MARCH_HELD.remove(id)) {
+                d.setHoldFire(id, false);
+            }
+        }
     }
 
     /** F643: one wing of a PINCER in phase 1. If its current unit order is not its own pincer MOVE, counts

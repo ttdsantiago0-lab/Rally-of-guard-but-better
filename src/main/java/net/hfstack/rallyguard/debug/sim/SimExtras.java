@@ -89,6 +89,19 @@ public final class SimExtras {
         EXTRA.put("pincerDistB", Math.round(b * 10.0D) / 10.0D);
     }
 
+    private static int wingTgtN; // F644
+    private static double wingTgtSum; // F644
+
+    /** F644 (telemetry only): one phase-1 second of a PINCER - {@code aimed} of {@code wing} live wing guards hold a
+     *  target; {@code pincerWingTgt} = mean of the per-second shares, {@code pincerWingTgtN} = seconds sampled. */
+    public static void pincerWingTgt(int aimed, int wing) {
+        if (!running() || wing <= 0) return;
+        wingTgtSum += (double) aimed / wing;
+        wingTgtN++;
+        EXTRA.put("pincerWingTgt", Math.round(wingTgtSum / wingTgtN * 1000.0D) / 1000.0D);
+        EXTRA.put("pincerWingTgtN", (double) wingTgtN);
+    }
+
     /** A value already put this run, or -1. */
     public static double get(String key) {
         Double v = EXTRA.get(key);
@@ -139,6 +152,7 @@ public final class SimExtras {
         net.hfstack.rallyguard.command.InstructionRunner.simAnchorFitOff = s.tags().contains("off:anchorFit"); // F564
         net.hfstack.rallyguard.force.UnitOrders.simSlotNear = s.tags().contains("slots:near"); // F546
         net.hfstack.rallyguard.force.Plans.simPincerHold = s.tags().contains("pincer:hold"); // F643
+        net.hfstack.rallyguard.force.Plans.simPincerMarch = s.tags().contains("pincer:march"); // F644
         net.hfstack.rallyguard.force.UnitOrders.simSlotPlan = s.tags().contains("slots:plan") || net.hfstack.rallyguard.force.UnitOrders.simSlotNear; // F546
         net.hfstack.rallyguard.combat.FieldManual.simNoScoot = s.tags().contains("off:scoot"); // F106
         net.hfstack.rallyguard.combat.FieldManual.simNoLowRetreat = s.tags().contains("off:lowRetreat"); // F159
@@ -329,6 +343,8 @@ public final class SimExtras {
         resetPursuit(); // F87
         resetPlanUnits(); // F164
         EXTRA.clear();
+        wingTgtN = 0; // F644
+        wingTgtSum = 0.0D;
         if (net.hfstack.rallyguard.order.CommandTargeting.simStandLeash) EXTRA.put("act:gateLeash", 0.0D); // F616: 0 is measured
         highGroundY = Integer.MIN_VALUE; // F115
         highAlive = 0;
@@ -367,6 +383,7 @@ public final class SimExtras {
     }
 
     public static void setup(ServerLevel level, UUID blueOwner, List<Guard> blue, Vec3 blueAt, float blueYaw) {
+        net.hfstack.rallyguard.force.Plans.simMarchRelease(level); // F644: lift a previous run's march holds
         if (scenario == null || blue.isEmpty()) return;
         // F33: tag nogrief = mobGriefing off for this run (the boss cannot break the floor), restored in finish
         if (scenario.tags().contains("nogrief") && griefServer == null
