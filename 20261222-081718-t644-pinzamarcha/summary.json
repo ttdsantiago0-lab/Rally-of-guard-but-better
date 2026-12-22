@@ -1,0 +1,192 @@
+{
+  "batch": "20261222-081718-t644-pinzamarcha",
+  "preset": "t644-pinzamarcha",
+  "tickrate": "sprint",
+  "runs": 91,
+  "scenarios": {
+    "t644-asalto": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.98,
+        "se": 0.02
+      },
+      "redWin": {
+        "mean": 0.02,
+        "se": 0.02
+      },
+      "blueSurvivors": {
+        "mean": 13.9,
+        "se": 0.44
+      },
+      "redSurvivors": {
+        "mean": 0.03,
+        "se": 0.03
+      },
+      "blueCasualties": {
+        "mean": 2.1,
+        "se": 0.44
+      },
+      "seconds": {
+        "mean": 55.5,
+        "se": 6.37
+      },
+      "blueDamage": {
+        "mean": 323.79,
+        "se": 1.09
+      },
+      "redDamage": {
+        "mean": 94.39,
+        "se": 9.93
+      },
+      "blueAccuracy": {
+        "mean": 0.8,
+        "se": 0.01
+      },
+      "meanEnemyDist": {
+        "mean": 52.77,
+        "se": 0.38
+      },
+      "cohesion": {
+        "mean": 7.66,
+        "se": 0.1
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.1,
+        "se": 0.02
+      },
+      "perfPeakMs": {
+        "mean": 3.69,
+        "se": 0.98
+      },
+      "stuck": 0,
+      "timeouts": 1
+    },
+    "t644-pinza-hold": {
+      "n": 30,
+      "blueWin": {
+        "mean": 1.0,
+        "se": 0.0
+      },
+      "redWin": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "blueSurvivors": {
+        "mean": 13.63,
+        "se": 0.25
+      },
+      "redSurvivors": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "blueCasualties": {
+        "mean": 2.37,
+        "se": 0.25
+      },
+      "seconds": {
+        "mean": 24.67,
+        "se": 0.37
+      },
+      "blueDamage": {
+        "mean": 327.08,
+        "se": 1.39
+      },
+      "redDamage": {
+        "mean": 83.25,
+        "se": 4.37
+      },
+      "blueAccuracy": {
+        "mean": 0.72,
+        "se": 0.01
+      },
+      "meanEnemyDist": {
+        "mean": 49.44,
+        "se": 0.72
+      },
+      "cohesion": {
+        "mean": 12.52,
+        "se": 0.22
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.17,
+        "se": 0.01
+      },
+      "perfPeakMs": {
+        "mean": 2.56,
+        "se": 0.45
+      },
+      "stuck": 0,
+      "timeouts": 0
+    },
+    "t644-pinza-march": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.88,
+        "se": 0.05
+      },
+      "redWin": {
+        "mean": 0.12,
+        "se": 0.05
+      },
+      "blueSurvivors": {
+        "mean": 10.07,
+        "se": 0.76
+      },
+      "redSurvivors": {
+        "mean": 0.77,
+        "se": 0.29
+      },
+      "blueCasualties": {
+        "mean": 5.93,
+        "se": 0.76
+      },
+      "seconds": {
+        "mean": 66.01,
+        "se": 14.49
+      },
+      "blueDamage": {
+        "mean": 323.53,
+        "se": 2.18
+      },
+      "redDamage": {
+        "mean": 178.78,
+        "se": 16.92
+      },
+      "blueAccuracy": {
+        "mean": 0.77,
+        "se": 0.01
+      },
+      "meanEnemyDist": {
+        "mean": 40.79,
+        "se": 1.25
+      },
+      "cohesion": {
+        "mean": 11.73,
+        "se": 0.64
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.13,
+        "se": 0.01
+      },
+      "perfPeakMs": {
+        "mean": 3.14,
+        "se": 0.6
+      },
+      "stuck": 0,
+      "timeouts": 5
+    }
+  },
+  "findings": []
+}
