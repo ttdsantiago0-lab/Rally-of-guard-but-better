@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-22T08:35:00Z",
+  "ultimo_turno": "2026-12-22T08:45:00Z",
   "dia": "2026-12-22",
   "turnos_hoy": {
     "orquestador": 21,
@@ -41,8 +41,8 @@
       "estancado": false
     },
     "O7": {
-      "cifra": "(antes: objetivos/O7.md) ... | F639 QUEDA POR DEFECTO (22-dic): advanceCharge=true, vida g16 9/9 g64 8/8, regresion 0 rojas pero no pisa; F640 despachada (t16): plan 3 PINCER (alas a la vez) contra guardias/vindicadores, seed 89900; sin intento | F640 NO MIDE (22-dic, seed 89900): pinza 8/30 g, 0/30 v; causa leida: rojo que espera no es hostil (isHostileGuard), el plan no ve enemigo; intentos 1 | F641 despachada (t17): war:foreign solo sim, seed 89900 | F641 GUERRA DESBLOQUEA + DESCOMPASADA (22-dic): war:foreign gana 30/30 en 14 s, pinza = asalto, contacto -1; sin intento | F642 despachada (t18): distancia 60, rojo 10/14, seed 89900 | F642 DESCOMPASADA (22-dic, seed 89900): pincerBoth 0/60, alas a ~32 bloques; intentos 2 (2.o fallo) | t19 lectura: la fase HOLD_LINE del plan pisa el MOVE unico de la pinza; F643 despachada (pincer:hold), seed 89900 | F643 SE SOSTIENE PERO NO LLEGA (22-dic, seed 89900): causa hold_line cierta (20/30), alas a ~17 b (antes ~35), pincerBoth 3/30; NO medido con causa = avance (regla de O7, 21-nov), intentos 0 | F644 despachada (t20): pincer:march, ala sin blanco en marcha, seed 89900 | F644 LLEGA Y CUESTA (22-dic, seed 89900): pincerBoth 7->90 %, pero vivos 13,9 (asalto) -> 10,1, 66 s; cifra de fidelidad del plan 3 = 90 %; avance, intentos 0 | F645 despachada (t21): misma pinza contra rojo solo melee 14/20, seed 89900; sin intento",
-      "intentos": 0,
+      "cifra": "(antes: objetivos/O7.md) ... ndicadores, seed 89900; sin intento | F640 NO MIDE (22-dic, seed 89900): pinza 8/30 g, 0/30 v; causa leida: rojo que espera no es hostil (isHostileGuard), el plan no ve enemigo; intentos 1 | F641 despachada (t17): war:foreign solo sim, seed 89900 | F641 GUERRA DESBLOQUEA + DESCOMPASADA (22-dic): war:foreign gana 30/30 en 14 s, pinza = asalto, contacto -1; sin intento | F642 despachada (t18): distancia 60, rojo 10/14, seed 89900 | F642 DESCOMPASADA (22-dic, seed 89900): pincerBoth 0/60, alas a ~32 bloques; intentos 2 (2.o fallo) | t19 lectura: la fase HOLD_LINE del plan pisa el MOVE unico de la pinza; F643 despachada (pincer:hold), seed 89900 | F643 SE SOSTIENE PERO NO LLEGA (22-dic, seed 89900): causa hold_line cierta (20/30), alas a ~17 b (antes ~35), pincerBoth 3/30; NO medido con causa = avance (regla de O7, 21-nov), intentos 0 | F644 despachada (t20): pincer:march, ala sin blanco en marcha, seed 89900 | F644 LLEGA Y CUESTA (22-dic, seed 89900): pincerBoth 7->90 %, pero vivos 13,9 (asalto) -> 10,1, 66 s; cifra de fidelidad del plan 3 = 90 %; avance, intentos 0 | F645 despachada (t21): misma pinza contra rojo solo melee 14/20, seed 89900; sin intento | F645 CUESTA (22-dic, seed 89900): pinza que llega contra rojo melee m14/m20 Ē 0,946/0,844 vs asalto 1,000 (-5,4/-15,6 EE); el precio no son los arqueros rojos sino el ala retenida que no se defiende (codigo pincerMarch); intentos 1 | F646 despachada (t22): pincer:march:guard, seed 89900",
+      "intentos": 1,
       "estancado": false
     },
     "O8": {
@@ -75,7 +75,6 @@
     "O11 ESTANCADO (22-dic t13): reserva drive() sin avance en F634/F635/F636; la cifra del juego (56/60, F623) sigue cumplida. Va a la lista del proximo issue; opciones: aceptar la reserva / leer isHostileGuard (hostilidad de bando antes del primer golpe) / cuerpo a cuerpo de hold:firm."
   ],
   "despachadas": [
-    "F610 (19-dic t30, Opus): donde paga RETIRARSE, rojo 16/32/80 x huir/rf/pelea, seed 73300 (2.o lote de F606)",
     "F611,F612 (20-dic t2, Fable; un solo ejecutor): retreat:stand en O3 (seed 73300) y rout:target en O11 (seed 83600)",
     "F613,F614 (20-dic t3, Opus; un solo ejecutor): rout version de juego seed 84700 + Battle Planner v2 paso 2",
     "F615 (20-dic t4, Opus): producto, modo general paso 1 (D-0021), sin lote",
@@ -104,13 +103,14 @@
     "F642 (22-dic t18, Opus): pinza con war:foreign a distancia 60 (rojo 10/14), arreglo de u1ContactS/u2ContactS, seed 89900",
     "F643 (22-dic t19, Opus, lectura de codigo regla 8): pinza que sostiene su MOVE (pincer:hold), seed 89900",
     "F644 (22-dic t20, Opus): pinza con ala que no se para a pelear (pincer:march + pincer:hold), seed 89900",
-    "F645 (22-dic t21, Opus): pinza que llega contra rojo solo melee (m14/m20) x asalto/hold/march, seed 89900, sin Java"
+    "F645 (22-dic t21, Opus): pinza que llega contra rojo solo melee (m14/m20) x asalto/hold/march, seed 89900, sin Java",
+    "F646 (22-dic t22, Opus): pinza con marcha que se defiende si la golpean (pincer:march:guard), m20 y r14, seed 89900"
   ],
   "lotes_en_curso": {},
   "pendiente_fable": [
     "ORDEN DE LA REVISION 2026-12-20 (cada turno de Fable toma los 2 primeros sin resolver, con sub-agentes para leer codigo en paralelo; al resolver uno, se borra de aqui). Lo anterior: estado_archivo_2026-12-20.json",
     "3. Moral desde el motor (F565 + F582, 2.o fallo; F601 salva con precio pax48 -17 pp): falta el termino de bajas de D-0031 y el estimador es ciego a refuerzos. Por defecto = David.",
-    "5. Fidelidad al plan (indicaciones 20-21): 3 planes a 16/64/100 guardias, sin medida todavia; las cadenas de ordenes ya cumplen (F510-F592). Plan 1 medido (F637/F638, al juego en F639); plan 3 (PINCER) en F640; falta plan 2 (cebo + retirada a una linea). Regresion sin fila con AVANZAR (F639 no pisa). | 22-dic t19: 2.o fallo de PINCER leido: HOLD_LINE de la fase pisa el MOVE unico (F643). | F643: con pincer:hold las alas aun no llegan (3/30); F644 prueba la causa 4 (se paran a pelear). | F644: con pincer:march llegan (90 %) pero cuesta 3,8 vivos contra rojo con arqueros; F645 lo mide contra rojo melee.",
+    "5. Fidelidad al plan (indicaciones 20-21): 3 planes a 16/64/100 guardias, sin medida todavia; las cadenas de ordenes ya cumplen (F510-F592). Plan 1 medido (F637/F638, al juego en F639); plan 3 (PINCER) en F640; falta plan 2 (cebo + retirada a una linea). Regresion sin fila con AVANZAR (F639 no pisa). | 22-dic t19: 2.o fallo de PINCER leido: HOLD_LINE de la fase pisa el MOVE unico (F643). | F643: con pincer:hold las alas aun no llegan (3/30); F644 prueba la causa 4 (se paran a pelear). | F644: con pincer:march llegan (90 %) pero cuesta 3,8 vivos contra rojo con arqueros; F645 lo mide contra rojo melee. | F645: la marcha cuesta tambien contra melee; F646 prueba que el ala se defienda.",
     "6. F616/F620: RETIRARSE no paga, decidido en issue #8 (David). F617 EN LA CORRIDA (21-dic): no hay fuga de estado; el arranque intacto de rout-avz es unit:15 sin instruccion inicial; unit-c - ctl-c E -0,22 (2,8 EE) = coste de la escuadra real, sin causa leida. Persecucion real: ENEMIGO_EN_FUGA lee geometria y solo corre dentro de un plan con fuerza; no hay PURSUE.",
     "7. Baja prioridad (no gastar turno de Fable salvo que lo de arriba este en vuelo): Remnant b8 atascado (F348 + F599 + F605, O5 cerrado); Termopilas (F462 + F517); r5h ~ r5o en AdvancedCore; v16 de mazmorra en techo; O9 por encima de 475; arquero de s4a4 (F596); HUIR frente a flee (F568); cola p90 de RETIRARSE 3,61 s; umbral riding10; tope de voleas F484; renombrar pursuitMeters; refugeLeaveCause y holdDrift miden desde el centro / la orden, no desde el puesto.",
     "8. O11 ESTANCADO (22-dic): F634 abre fuego pero quema el cebo, F635 y F636 NO PAGAN. Lo que queda por leer: isHostileGuard (guardia ajeno no es hostil hasta que apunta, tambien en el juego). AVANZAR de infanteria se planta a 10 sin cargar: lo mide F637 (plan 1 de fidelidad). F637+F638: AVANZAR se planta confirmado (2 semillas), al juego en F639; queda por que el primer golpe tarda ~80 s tras la orden (cierre ~0,5 b/s desde 60). F640/F641: la misma causa bloquea la PINZA (plan sin enemigo conocido); F641 prueba war:foreign. F641: war:foreign desbloquea el blanco (no la vista del plan: realEnemy ya ve al rojo); misma etiqueta es candidata para el cebo de O11 si David acepta 'guardia ajeno = enemigo'."
