@@ -26,7 +26,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-12-18]] (`docs/equipo/indicaciones/Indicaciones 2026-12-18.md`)
 - [[Indicaciones 2026-12-21]] (`docs/equipo/indicaciones/Indicaciones 2026-12-21.md`)
 
-## Vivas (45)
+## Vivas (44)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -73,14 +73,12 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F576]] | O3 | hecha | 2026-12-18 | Línea de crónica en el chat al cerrar la pelea de una escuadra |
 | [[F584]] | O3 | hecha | 2026-12-19 | La crónica en el libro: las últimas peleas de la escuadra en el Ledger |
 | [[F614]] | O7 | hecha | 2026-12-20 | Battle Planner v2, paso 2: pintar dónde forma cada escuadrón |
-| [[F630]] | O7 | pendiente | 2026-12-22 | Informe de batalla al final (D-0021) |
 | [[F631]] | O11 | lanzada | 2026-12-22 | D-0036: ¿se sostiene m80 si el rojo avanza con una orden del juego y no con `drive()`? |
 
-## Cerradas recientes (20 de 597; todas en las notas de objetivo)
+## Cerradas recientes (20 de 598; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F609]] | O7 | (en [[Turnos 2026-12-19]]) 1. F609 NO SE ACTIVA = 2.º fallo de "rematar al roto" → diagnóstico de Fable (anotado en `pendiente_fable`). |
 | [[F610]] | O3 | RETIRARSE = PELEAR (ni "tiene sitio" ni "nunca paga" tal como estaban dichos) |
 | [[F611]] | O3 | NO LLEGA |
 | [[F612]] | O11 | (en [[Turnos 2026-12-20]]) REMATA |
@@ -100,6 +98,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F627]] | O3 | (en [[Turnos 2026-12-22]]) Veredicto nuevo: [[F627]] EMPATE en p24 / v8 / p48 (sin intento en O3). `woundAlive` en el techo: `SimDowned.wound` |
 | [[F628]] | O3 | HAY ESCENA solo en v8 |
 | [[F629]] | O3 | NO CONFIRMA |
+| [[F630]] | O7 | HECHA |
 
 ## Objetivos
 
