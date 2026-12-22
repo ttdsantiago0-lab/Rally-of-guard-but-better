@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-22T05:40:00Z",
+  "ultimo_turno": "2026-12-22T05:55:00Z",
   "dia": "2026-12-22",
   "turnos_hoy": {
     "orquestador": 9,
@@ -62,8 +62,8 @@
       "estancado": true
     },
     "O11": {
-      "cifra": "a en objetivos/O11.md y estado_archivo_2026-12-20.json) | F621 NO (21-dic, seed 85100): cebo adelantado arrastra a los 20 pero la linea pierde (m-fwd 2/30 E -0,143; p-fwd 2/30 E -0,182); intento 1. HALLAZGO: control m0 (distancia 80, 4 arqueros montados en fila, MANTENER_LINEA + holdFirm) 30/30 E +0,582 = meta en cifra en 1 lote; falta 2a semilla y separar distancia de caballo (F602 c0 a 36 y a pie: 1/30) | F623 despachada (21-dic t9): 2.a semilla de m0 + distancia 40/80 x caballo, seed 85900 | F623 CONFIRMA m80 (21-dic, seed 85900, n=30 pareadas): m80 29/30 (97 %), E +0,618 (36 EE); con F621 m0 recontado (27/30, E +0,585) 56/60, E +0,60 = META EN CIFRA en sim con ordenes del juego (reservas: drive() del rojo; regresion no corrida). Factor: distancia +0,656 (27 EE), montura +0,282 (10,5 EE), interaccion +0,578 (11 EE): a 40 los jinetes no cambian nada (m40 = p40 = 0/30); p80 33 % E +0,05 no cumple. AVANCE, sin intento | F624 despachada (21-dic t10, Opus): regresion sobre la cabeza (seed 86100) que pide la meta de O11; VERDE -> O11 cumplido; sin intento | F624 VERDE (21-dic, seed 86100, db5a9afa): regresion 0 rojas de 73 (265/296 victorias con empates); db5a9afa base limpia; META DE O11 CUMPLIDA (56/60, E +0,60 con ordenes del juego + regresion verde; reserva drive() del rojo); sin intento | 21-dic t11: CUMPLIDO (56/60, E +0,60 + regresion verde F624); intentos 0 | F631 despachada (22-dic t7): reserva drive(): rojo con redInstruction:AVANZAR contra m80, seed 86900; sin intento | F631 NO MIDE (22-dic): unidad roja muere a los 2 s y AVANZAR no llega en 45 s; F632 despachada (t8): arreglo + nostuck, seed 87300; sin intento | F632 NO MIDE (22-dic, seed 87300): orden roja viva, sin contacto (0 tiros); 2.o fallo; lectura t9: rojo mixto = RANGED/ADVANCE_TURNS se planta a reach*0,8 sin ATTACK_AREA, INFANTRY ancla 10 vs carga 6; F633 despachada (adv:stallCharge), seed 87300; sin intento",
-      "intentos": 0,
+      "cifra": "a en objetivos/O11.md y estado_archivo_2026-12-20.json) | F621 NO (21-dic, seed 85100): cebo adelantado arrastra a los 20 pero la linea pierde (m-fwd 2/30 E -0,143; p-fwd 2/30 E -0,182); intento 1. HALLAZGO: control m0 (distancia 80, 4 arqueros montados en fila, MANTENER_LINEA + holdFirm) 30/30 E +0,582 = meta en cifra en 1 lote; falta 2a semilla y separar distancia de caballo (F602 c0 a 36 y a pie: 1/30) | F623 despachada (21-dic t9): 2.a semilla de m0 + distancia 40/80 x caballo, seed 85900 | F623 CONFIRMA m80 (21-dic, seed 85900, n=30 pareadas): m80 29/30 (97 %), E +0,618 (36 EE); con F621 m0 recontado (27/30, E +0,585) 56/60, E +0,60 = META EN CIFRA en sim con ordenes del juego (reservas: drive() del rojo; regresion no corrida). Factor: distancia +0,656 (27 EE), montura +0,282 (10,5 EE), interaccion +0,578 (11 EE): a 40 los jinetes no cambian nada (m40 = p40 = 0/30); p80 33 % E +0,05 no cumple. AVANCE, sin intento | F624 despachada (21-dic t10, Opus): regresion sobre la cabeza (seed 86100) que pide la meta de O11; VERDE -> O11 cumplido; sin intento | F624 VERDE (21-dic, seed 86100, db5a9afa): regresion 0 rojas de 73 (265/296 victorias con empates); db5a9afa base limpia; META DE O11 CUMPLIDA (56/60, E +0,60 con ordenes del juego + regresion verde; reserva drive() del rojo); sin intento | 21-dic t11: CUMPLIDO (56/60, E +0,60 + regresion verde F624); intentos 0 | F631 despachada (22-dic t7): reserva drive(): rojo con redInstruction:AVANZAR contra m80, seed 86900; sin intento | F631 NO MIDE (22-dic): unidad roja muere a los 2 s y AVANZAR no llega en 45 s; F632 despachada (t8): arreglo + nostuck, seed 87300; sin intento | F632 NO MIDE (22-dic, seed 87300): orden roja viva, sin contacto (0 tiros); 2.o fallo; lectura t9: rojo mixto = RANGED/ADVANCE_TURNS se planta a reach*0,8 sin ATTACK_AREA, INFANTRY ancla 10 vs carga 6; F633 despachada (adv:stallCharge), seed 87300; sin intento | F633 NO SE SOSTIENE (22-dic, seed 87300): rojo con AVANZAR + adv:stallCharge gana 97 % (E -0,51); sin carga ni rojo ni azul disparan (0 flechas en 180 s, redFamily INFANTRY/ADVANCE). La reserva es real: m80 solo gana si el rojo no carga. F634 despachada (t10): arqueros de MANTENER_LINEA abren fuego en alcance (hold:engageNear), seed 87300; intentos 1",
+      "intentos": 1,
       "estancado": false
     }
   },
@@ -74,7 +74,6 @@
     "Escena 1: F627 EMPATE; F628 HAY ESCENA solo en v8; F629 NO CONFIRMA por poco (union n=60 +0,37 ~4 EE, huir no gana) -> comentario en #8 (22-dic t7). Sin mas fichas de la escena 1 hasta su respuesta."
   ],
   "despachadas": [
-    "F591 (19-dic t7)",
     "F593 (19-dic t10, Opus): 2.a semilla de F581 camello, seed 82900, mods bestiario",
     "F597 (19-dic t15, Opus): causa de la mejora en casa de O3 (leaderWait / weaponOnHit), seed 72300",
     "F598,F599 (un solo turno de ejecutor, 19-dic t16)",
@@ -103,7 +102,8 @@
     "F629 (22-dic t6, Opus): 2.o lote de F628 v8 (escudo herido, pelear/HUIR), seed 88100, sin Java",
     "F630,F631 (22-dic t7, Opus; un solo ejecutor): informe de batalla (producto) + rojo con orden del juego en O11, seed 86900",
     "F632 (22-dic t8, Opus): reintento de F631 con la unidad roja viva y nostuck, seed 87300",
-    "F633 (22-dic t9, Opus): AVANZAR se planta; telemetria del rojo + adv:stallCharge, seed 87300 pareada con F632"
+    "F633 (22-dic t9, Opus): AVANZAR se planta; telemetria del rojo + adv:stallCharge, seed 87300 pareada con F632",
+    "F634 (22-dic t10, Opus): hold:engageNear, linea que no dispara al rojo que avanza, seed 87300"
   ],
   "lotes_en_curso": {},
   "pendiente_fable": [
@@ -112,7 +112,7 @@
     "5. Fidelidad al plan (indicaciones 20-21): 3 planes a 16/64/100 guardias, sin medida todavia; las cadenas de ordenes ya cumplen (F510-F592).",
     "6. F616/F620: RETIRARSE no paga, decidido en issue #8 (David). F617 EN LA CORRIDA (21-dic): no hay fuga de estado; el arranque intacto de rout-avz es unit:15 sin instruccion inicial; unit-c - ctl-c E -0,22 (2,8 EE) = coste de la escuadra real, sin causa leida. Persecucion real: ENEMIGO_EN_FUGA lee geometria y solo corre dentro de un plan con fuerza; no hay PURSUE.",
     "7. Baja prioridad (no gastar turno de Fable salvo que lo de arriba este en vuelo): Remnant b8 atascado (F348 + F599 + F605, O5 cerrado); Termopilas (F462 + F517); r5h ~ r5o en AdvancedCore; v16 de mazmorra en techo; O9 por encima de 475; arquero de s4a4 (F596); HUIR frente a flee (F568); cola p90 de RETIRARSE 3,61 s; umbral riding10; tope de voleas F484; renombrar pursuitMeters; refugeLeaveCause y holdDrift miden desde el centro / la orden, no desde el puesto.",
-    "8. O11 reserva drive(): F631/F632 NO MIDE; leido en t9 (AVANZAR de unidad mixta se planta; INFANTRY ancla 10 vs carga 6, defecto del juego); F633 despachada; leer su veredicto."
+    "8. O11 reserva drive(): F633 = rojo con AVANZAR + carga gana 97 %; la linea azul no dispara a quien se acerca sin atacar (0 flechas). F634 en vuelo (hold:engageNear). Defecto del juego por medir despues: AVANZAR de infanteria se planta a 10 sin cargar (ancla 10 vs counter 6)."
   ],
   "ultimo_por_rol": {
     "orquestador": "2026-12-22T05:37:18Z",

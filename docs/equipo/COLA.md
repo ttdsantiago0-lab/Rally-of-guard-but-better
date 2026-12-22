@@ -26,7 +26,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-12-18]] (`docs/equipo/indicaciones/Indicaciones 2026-12-18.md`)
 - [[Indicaciones 2026-12-21]] (`docs/equipo/indicaciones/Indicaciones 2026-12-21.md`)
 
-## Vivas (44)
+## Vivas (43)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -73,14 +73,11 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F576]] | O3 | hecha | 2026-12-18 | Línea de crónica en el chat al cerrar la pelea de una escuadra |
 | [[F584]] | O3 | hecha | 2026-12-19 | La crónica en el libro: las últimas peleas de la escuadra en el Ledger |
 | [[F614]] | O7 | hecha | 2026-12-20 | Battle Planner v2, paso 2: pintar dónde forma cada escuadrón |
-| [[F633]] | O11 | lanzada | 2026-12-22 | AVANZAR se planta y nadie dispara: carga al quedar parado (`adv:stallCharge`) |
 
-## Cerradas recientes (20 de 600; todas en las notas de objetivo)
+## Cerradas recientes (20 de 602; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F612]] | O11 | (en [[Turnos 2026-12-20]]) REMATA |
-| [[F613]] | O11 | (en [[Turnos 2026-12-20]]) Veredicto nuevo: [[F613]] REMATA EN JUEGO (sin intento en O11; falta quebrar, no rematar; issue #7). [[F611]] sigue en |
 | [[F615]] | O7 | Veredicto: HECHA |
 | [[F616]] | O3 | RETIENE Y NO PAGA |
 | [[F617]] | O11 | EN LA CORRIDA |
@@ -99,6 +96,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F630]] | O7 | HECHA |
 | [[F631]] | O11 | NO MIDE |
 | [[F632]] | O11 | NO MIDE |
+| [[F633]] | O11 | (en [[Turnos 2026-12-22]]) Veredicto nuevo: [[F633]] NO SE SOSTIENE: con `adv:stallCharge` el rojo carga y gana 97 % (Ē −0,51); la lectura del |
+| [[F634]] | O11 | (en [[Turnos 2026-12-22]]) Orquestador 2026-12-22 (turno 10; modelo Opus 5.5) — F633 NO SE SOSTIENE; despacha [[F634]] |
 
 ## Objetivos
 
