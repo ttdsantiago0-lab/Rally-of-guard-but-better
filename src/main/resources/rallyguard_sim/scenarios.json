@@ -11321,6 +11321,18 @@
    ],
    "seeds": 30,
    "minutes": 3
+  },
+  "t637-plan1": {
+   "scenarios": [
+    "t637-g16",
+    "t637-g64",
+    "t637-h16",
+    "t637-g16-sc",
+    "t637-g64-sc",
+    "t637-h16-sc"
+   ],
+   "seeds": 30,
+   "minutes": 3
   }
  },
  "checks": [
@@ -180445,6 +180457,225 @@
    },
    "minutes": 3,
    "note": "F636: copia de t635-avz-sc, tags = ['hold:engageNear:foot:24']"
+  },
+  {
+   "id": "t637-g16",
+   "terrain": "flat",
+   "distance": 60,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red",
+    "tier:diamond",
+    "conf:probe",
+    "hold:firm",
+    "ordResp",
+    "unit:1",
+    "lure:4",
+    "nostuck",
+    "ordChain:MANTENER_LINEA@0,AVANZAR@20",
+    "redInstruction:MANTENER_LINEA",
+    "redTier:diamond"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mix:melee=10,archer=6",
+    "rank": 5
+   },
+   "red": {
+    "count": 16,
+    "role": "mix:melee=10,archer=6",
+    "rank": 0
+   },
+   "minutes": 3,
+   "note": "F637: copia de t633-avz, dropTags = ['instruction:', 'redInstruction:', 'redTier:'], tags = ['ordChain:MANTENER_LINEA@0,AVANZAR@20', 'redInstruction:MANTENER_LINEA', 'redTier:diamond'], distance = 60, blue = 16, red = 16, blueSpec = {'role': 'mix:melee=10,archer=6', 'rank': 5}, redSpec = {'role': 'mix:melee=10,archer=6', 'rank': 0}"
+  },
+  {
+   "id": "t637-g64",
+   "terrain": "flat",
+   "distance": 60,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red",
+    "tier:diamond",
+    "conf:probe",
+    "hold:firm",
+    "ordResp",
+    "unit:1",
+    "lure:4",
+    "nostuck",
+    "ordChain:MANTENER_LINEA@0,AVANZAR@20",
+    "redInstruction:MANTENER_LINEA",
+    "redTier:diamond"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "mix:melee=40,archer=24",
+    "rank": 5
+   },
+   "red": {
+    "count": 64,
+    "role": "mix:melee=40,archer=24",
+    "rank": 0
+   },
+   "minutes": 5,
+   "note": "F637: copia de t633-avz, dropTags = ['instruction:', 'redInstruction:', 'redTier:'], tags = ['ordChain:MANTENER_LINEA@0,AVANZAR@20', 'redInstruction:MANTENER_LINEA', 'redTier:diamond'], distance = 60, blue = 64, red = 64, minutes = 5, blueSpec = {'role': 'mix:melee=40,archer=24', 'rank': 5}, redSpec = {'role': 'mix:melee=40,archer=24', 'rank': 0}"
+  },
+  {
+   "id": "t637-h16",
+   "terrain": "flat",
+   "distance": 60,
+   "position": "front",
+   "tags": [
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "tier:diamond",
+    "conf:probe",
+    "hold:firm",
+    "ordResp",
+    "unit:1",
+    "lure:4",
+    "nostuck",
+    "ordChain:MANTENER_LINEA@0,AVANZAR@20"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mix:melee=10,archer=6",
+    "rank": 5
+   },
+   "red": {
+    "count": 24,
+    "role": "native",
+    "rank": 0,
+    "kind": "zombie",
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "minutes": 3,
+   "note": "F637: copia de t633-avz, dropTags = ['instruction:', 'redInstruction:', 'redTier:', 'off:group:red', 'mirror'], tags = ['ordChain:MANTENER_LINEA@0,AVANZAR@20'], distance = 60, blue = 16, red = 24, blueSpec = {'role': 'mix:melee=10,archer=6', 'rank': 5}, redSpec = {'kind': 'zombie', 'role': 'native', 'rank': 0, 'formation': 'LINE', 'fireMode': 'NORMAL', 'mounted': False}"
+  },
+  {
+   "id": "t637-g16-sc",
+   "terrain": "flat",
+   "distance": 60,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red",
+    "tier:diamond",
+    "conf:probe",
+    "hold:firm",
+    "ordResp",
+    "unit:1",
+    "lure:4",
+    "nostuck",
+    "ordChain:MANTENER_LINEA@0,AVANZAR@20",
+    "redInstruction:MANTENER_LINEA",
+    "redTier:diamond",
+    "adv:stallCharge"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mix:melee=10,archer=6",
+    "rank": 5
+   },
+   "red": {
+    "count": 16,
+    "role": "mix:melee=10,archer=6",
+    "rank": 0
+   },
+   "minutes": 3,
+   "note": "F637: copia de t633-avz, dropTags = ['instruction:', 'redInstruction:', 'redTier:'], tags = ['ordChain:MANTENER_LINEA@0,AVANZAR@20', 'redInstruction:MANTENER_LINEA', 'redTier:diamond', 'adv:stallCharge'], distance = 60, blue = 16, red = 16, blueSpec = {'role': 'mix:melee=10,archer=6', 'rank': 5}, redSpec = {'role': 'mix:melee=10,archer=6', 'rank': 0}"
+  },
+  {
+   "id": "t637-g64-sc",
+   "terrain": "flat",
+   "distance": 60,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red",
+    "tier:diamond",
+    "conf:probe",
+    "hold:firm",
+    "ordResp",
+    "unit:1",
+    "lure:4",
+    "nostuck",
+    "ordChain:MANTENER_LINEA@0,AVANZAR@20",
+    "redInstruction:MANTENER_LINEA",
+    "redTier:diamond",
+    "adv:stallCharge"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 64,
+    "role": "mix:melee=40,archer=24",
+    "rank": 5
+   },
+   "red": {
+    "count": 64,
+    "role": "mix:melee=40,archer=24",
+    "rank": 0
+   },
+   "minutes": 5,
+   "note": "F637: copia de t633-avz, dropTags = ['instruction:', 'redInstruction:', 'redTier:'], tags = ['ordChain:MANTENER_LINEA@0,AVANZAR@20', 'redInstruction:MANTENER_LINEA', 'redTier:diamond', 'adv:stallCharge'], distance = 60, blue = 64, red = 64, minutes = 5, blueSpec = {'role': 'mix:melee=40,archer=24', 'rank': 5}, redSpec = {'role': 'mix:melee=40,archer=24', 'rank': 0}"
+  },
+  {
+   "id": "t637-h16-sc",
+   "terrain": "flat",
+   "distance": 60,
+   "position": "front",
+   "tags": [
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "tier:diamond",
+    "conf:probe",
+    "hold:firm",
+    "ordResp",
+    "unit:1",
+    "lure:4",
+    "nostuck",
+    "ordChain:MANTENER_LINEA@0,AVANZAR@20",
+    "adv:stallCharge"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mix:melee=10,archer=6",
+    "rank": 5
+   },
+   "red": {
+    "count": 24,
+    "role": "native",
+    "rank": 0,
+    "kind": "zombie",
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "minutes": 3,
+   "note": "F637: copia de t633-avz, dropTags = ['instruction:', 'redInstruction:', 'redTier:', 'off:group:red', 'mirror'], tags = ['ordChain:MANTENER_LINEA@0,AVANZAR@20', 'adv:stallCharge'], distance = 60, blue = 16, red = 24, blueSpec = {'role': 'mix:melee=10,archer=6', 'rank': 5}, redSpec = {'kind': 'zombie', 'role': 'native', 'rank': 0, 'formation': 'LINE', 'fireMode': 'NORMAL', 'mounted': False}"
   }
  ]
 }
