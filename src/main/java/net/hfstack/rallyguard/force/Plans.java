@@ -662,6 +662,11 @@ public final class Plans {
     @Nullable
     public static Boolean fillOverride = null;
 
+    /** F643: simulation only (tag {@code pincer:hold}, set in SimExtras.begin, cleared in SimRunner): a PINCER wing in
+     *  phase 1 gets its MOVE back when another order overwrote it, and "both arrived" is measured against the points
+     *  fixed in phase 0. False everywhere else (nothing changes). */
+    public static boolean simPincerHold = false;
+
     /** E3-COORD M2: any guard of the link's units (only to attribute sim counters to a side). */
     @Nullable
     private static tallestegg.guardvillagers.common.entities.Guard probeGuard(@Nullable Forces.UnitView to, @Nullable Forces.UnitView from, List<Forces.UnitView> units) {

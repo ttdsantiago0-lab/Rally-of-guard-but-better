@@ -65,6 +65,10 @@ final class PlanV2 {
         int steps;
         long lastStep;
         boolean done;
+        /** F643: PINCER points fixed when phase 0 issued the wings' MOVEs. */
+        @Nullable Vec3 pa, pb;
+        /** F643: last overwriting order version already counted per wing (pincerLostTo, once per version). */
+        long lostVerA = -1, lostVerB = -1;
     }
 
     static boolean handles(Plans.LinkType t) {
@@ -419,9 +423,25 @@ final class PlanV2 {
                     Operations.facing(pb, enemy), FormationShape.COLUMN, null, 0, "plan pincer B", null, Plans.Tempo.RAPIDO.factor);
             st.phase = 1;
             st.since = now;
+            st.pa = pa; // F643
+            st.pb = pb;
+            net.hfstack.rallyguard.debug.sim.SimExtras.pincerStart(); // F643: telemetry only (sim)
             return true;
         }
-        boolean both = fr.centre().distanceToSqr(pa) < 49 && tr.centre().distanceToSqr(pb) < 49;
+        // F643 (sim, tag pincer:hold): measure against the points fixed in phase 0, not points that move with the enemy
+        Vec3 ga = Plans.simPincerHold && st.pa != null ? st.pa : pa;
+        Vec3 gb = Plans.simPincerHold && st.pb != null ? st.pb : pb;
+        boolean both = fr.centre().distanceToSqr(ga) < 49 && tr.centre().distanceToSqr(gb) < 49;
+        // F643: telemetry always (sim only, no decision) - each wing's distance to its point, the last value stays
+        net.hfstack.rallyguard.debug.sim.SimExtras.pincerDist(Math.sqrt(fr.centre().distanceToSqr(ga)),
+                Math.sqrt(tr.centre().distanceToSqr(gb)));
+        boolean reasserted = false;
+        if (st.phase == 1 && !both) {
+            // F643: did another order overwrite a wing's MOVE? counted always (once per overwriting version); the MOVE
+            // is issued again only with the tag
+            reasserted |= pincerKeep(level, fromKey, "plan pincer A", ga, enemy, true, st);
+            reasserted |= pincerKeep(level, toKey, "plan pincer B", gb, enemy, false, st);
+        }
         if (st.phase == 1 && (both || now - st.since > 20L * (long) link.num("wait", 20))) {
             // F640: telemetry only (sim), did both wings reach their points or did the wait run out
             String probe = both ? "pincerBoth" : "pincerTimedOut";
@@ -434,7 +454,28 @@ final class PlanV2 {
             st.done = true;
             return true;
         }
-        return false;
+        return reasserted;
+    }
+
+    /** F643: one wing of a PINCER in phase 1. If its current unit order is not its own pincer MOVE, counts
+     *  {@code pincerLostTo:<why>} once per overwriting version (sim telemetry) and, only with {@link Plans#simPincerHold},
+     *  issues the MOVE to the fixed point again ({@code pincerReassert}). True if it issued. */
+    private static boolean pincerKeep(ServerLevel level, String key, String own, Vec3 point, Vec3 enemy, boolean wingA,
+                                      LinkState st) {
+        UnitOrders.UnitOrder cur = UnitOrders.current(key);
+        if (cur != null && own.equals(cur.why())) return false;
+        long ver = cur == null ? 0 : cur.version();
+        if ((wingA ? st.lostVerA : st.lostVerB) != ver) {
+            if (wingA) st.lostVerA = ver;
+            else st.lostVerB = ver;
+            String why = cur == null ? "none" : cur.why().trim().replace(' ', '_');
+            if (net.hfstack.rallyguard.debug.sim.SimExtras.running()) net.hfstack.rallyguard.debug.sim.SimExtras.count("pincerLostTo:" + why);
+        }
+        if (!Plans.simPincerHold) return false;
+        UnitOrders.issue(level, key, UnitOrders.Kind.MOVE, UnitOrders.Source.PLAN, UnitOrders.ground(level, point),
+                Operations.facing(point, enemy), FormationShape.COLUMN, null, 0, own, null, Plans.Tempo.RAPIDO.factor);
+        if (net.hfstack.rallyguard.debug.sim.SimExtras.running()) net.hfstack.rallyguard.debug.sim.SimExtras.count("pincerReassert");
+        return true;
     }
 
     private static boolean screen(ServerLevel level, ForceRegistry.Force force, Plans.Link link, LinkState st,

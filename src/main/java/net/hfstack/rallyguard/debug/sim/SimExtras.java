@@ -76,6 +76,19 @@ public final class SimExtras {
         EXTRA.putIfAbsent("lure:firstBlueShotS", (double) samples);
     }
 
+    /** F643 (telemetry only): a PINCER issued its wings' MOVEs - {@code pincerStartS} = the fight second of the first. */
+    public static void pincerStart() {
+        if (running()) EXTRA.putIfAbsent("pincerStartS", (double) planNowS);
+    }
+
+    /** F643 (telemetry only): each PINCER wing's distance to its point, overwritten every second of phase 1 (the last
+     *  value is the one at resolution, or the end of the run). */
+    public static void pincerDist(double a, double b) {
+        if (!running()) return;
+        EXTRA.put("pincerDistA", Math.round(a * 10.0D) / 10.0D);
+        EXTRA.put("pincerDistB", Math.round(b * 10.0D) / 10.0D);
+    }
+
     /** A value already put this run, or -1. */
     public static double get(String key) {
         Double v = EXTRA.get(key);
@@ -125,6 +138,7 @@ public final class SimExtras {
         net.hfstack.rallyguard.force.UnitOrders.simSlotPlanOff = s.tags().contains("off:slotPlan"); // F564
         net.hfstack.rallyguard.command.InstructionRunner.simAnchorFitOff = s.tags().contains("off:anchorFit"); // F564
         net.hfstack.rallyguard.force.UnitOrders.simSlotNear = s.tags().contains("slots:near"); // F546
+        net.hfstack.rallyguard.force.Plans.simPincerHold = s.tags().contains("pincer:hold"); // F643
         net.hfstack.rallyguard.force.UnitOrders.simSlotPlan = s.tags().contains("slots:plan") || net.hfstack.rallyguard.force.UnitOrders.simSlotNear; // F546
         net.hfstack.rallyguard.combat.FieldManual.simNoScoot = s.tags().contains("off:scoot"); // F106
         net.hfstack.rallyguard.combat.FieldManual.simNoLowRetreat = s.tags().contains("off:lowRetreat"); // F159
@@ -2726,6 +2740,7 @@ public final class SimExtras {
             if (n > 0) EXTRA.put(c + "Red", (double) n);
         }
         planUnitsFinish(); // F164 (after the linkSkipped: counters)
+        if (scenario != null && scenario.tag("plan").equalsIgnoreCase("pincer")) EXTRA.putIfAbsent("pincerStartS", -1.0D); // F643
         for (net.hfstack.rallyguard.force.Scenarios.Kind k : net.hfstack.rallyguard.force.Scenarios.Kind.values()) {
             long n = net.hfstack.rallyguard.debug.SimProbe.counted("scn:" + k.name(), 0);
             if (n > 0) EXTRA.put("scn_" + k.name(), (double) n);
