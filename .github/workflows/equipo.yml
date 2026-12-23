@@ -28,7 +28,8 @@ permissions:
   actions: write
 
 concurrency:
-  group: equipo-${{ github.event.inputs.rol || 'orquestador' }}
+  # 2026-12-23: el analista corre en su propio grupo por turno (antes se cancelaban avisos pendientes).
+  group: ${{ github.event.inputs.rol == 'analista' && format('equipo-analista-{0}', github.run_id) || format('equipo-{0}', github.event.inputs.rol || 'orquestador') }}
   cancel-in-progress: false
 
 jobs:
