@@ -726,9 +726,11 @@ public final class SimRunner {
         if (net.hfstack.rallyguard.command.InstructionInterpreter.simEngageNearFoot) net.hfstack.rallyguard.debug.sim.SimExtras.put("act:engageNearSkipMounted", 0);
         net.hfstack.rallyguard.event.GuardStanceHandler.simRoutTarget = scenario.tags().contains("rout:target"); // F612
         net.hfstack.rallyguard.event.GuardStanceHandler.simRoutGame = scenario.tags().contains("rout:game"); // F613
+        net.hfstack.rallyguard.event.GuardStanceHandler.simRoutOff = scenario.tags().contains("off:routTarget"); // F652
+        // F652: act:routTarget starts at 0 in every run with the rule on (the key's default too, not only the tags)
         if (net.hfstack.rallyguard.event.GuardStanceHandler.simRoutTarget
-                || net.hfstack.rallyguard.event.GuardStanceHandler.simRoutGame) net.hfstack.rallyguard.debug.sim.SimExtras.put("act:routTarget", 0);
-        if (net.hfstack.rallyguard.event.GuardStanceHandler.simRoutGame) net.hfstack.rallyguard.debug.sim.SimExtras.put("act:routMemMiss", 0);
+                || net.hfstack.rallyguard.event.GuardStanceHandler.routGame()) net.hfstack.rallyguard.debug.sim.SimExtras.put("act:routTarget", 0);
+        if (net.hfstack.rallyguard.event.GuardStanceHandler.routGame()) net.hfstack.rallyguard.debug.sim.SimExtras.put("act:routMemMiss", 0);
         if (arena.terrainBlocks() > 0) net.hfstack.rallyguard.debug.sim.SimExtras.put("terrainBlocks", arena.terrainBlocks());
 
         Vec3 lodBack = Vec3.directionFromRotation(0, blueYaw + 180.0F).multiply(1, 0, 1).normalize(); // F127: observer
@@ -2304,6 +2306,7 @@ public final class SimRunner {
         net.hfstack.rallyguard.order.CommandTargeting.simStandLeash = false; // F616: never leaks into play
         net.hfstack.rallyguard.event.GuardStanceHandler.simRoutTarget = false; // F612
         net.hfstack.rallyguard.event.GuardStanceHandler.simRoutGame = false; // F613
+        net.hfstack.rallyguard.event.GuardStanceHandler.simRoutOff = false; // F652
         net.hfstack.rallyguard.combat.FieldManual.simNoCreepers = false;
         net.hfstack.rallyguard.combat.FieldManual.simNoShieldUp = false;
         net.hfstack.rallyguard.combat.FieldManual.simNoLeftHand = false;

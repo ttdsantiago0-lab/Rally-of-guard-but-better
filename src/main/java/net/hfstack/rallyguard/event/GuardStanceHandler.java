@@ -467,7 +467,7 @@ public final class GuardStanceHandler {
     private void maintain(ServerLevel level, Guard guard, Stance stance, DirectiveRegistry.Directive directive) {
         if (KamikazeOrder.isRunning(guard)) return; // KamikazeOrder steers it alone
         LivingEntity current = guard.getTarget();
-        if (routGame()) noteHostility(guard, current); // F613: before any early return (only with the key / rout:game)
+        if (routGame()) noteHostility(guard, current); // F613: before any early return (only with the rule on)
         if (GuardPack.isOutOfAmmo(guard)) { // E2A B2: falling back to restock
             if (current != null) CommandTargeting.disengage(guard);
             return;
@@ -658,8 +658,13 @@ public final class GuardStanceHandler {
     /** F613, simulation only (tag {@code rout:game}): forces {@code [combat] routTarget} on for the run. */
     public static boolean simRoutGame;
 
-    /** F613: the game version is on - {@code [combat] routTarget} (default false) or the sim tag {@code rout:game}. */
-    private static boolean routGame() {
+    /** F652, simulation only (tag {@code off:routTarget}): forces {@code [combat] routTarget} off for the run (wins). */
+    public static boolean simRoutOff;
+
+    /** F613/F652: the game version is on - {@code [combat] routTarget} (default true since F652) or the sim tag
+     *  {@code rout:game}; the sim tag {@code off:routTarget} forces it off. */
+    public static boolean routGame() {
+        if (simRoutOff) return false;
         return simRoutGame || net.hfstack.rallyguard.config.RallyConfig.get(
                 net.hfstack.rallyguard.config.RallyConfig.ROUT_TARGET::get, Boolean.FALSE);
     }
@@ -704,13 +709,16 @@ public final class GuardStanceHandler {
         if (!game) return true;
         if (net.hfstack.rallyguard.combat.HostileMemory.wasHostile(guard.level().dimension(), other.getUUID(),
                 GuardOwnership.getOwner(guard), guard.level().getGameTime())) return true;
-        if (simRoutGame) net.hfstack.rallyguard.debug.sim.SimExtras.count("act:routMemMiss"); // per check, sim only
+        if (net.hfstack.rallyguard.debug.SimRunner.running()) {
+            net.hfstack.rallyguard.debug.sim.SimExtras.count("act:routMemMiss"); // per check, sim only (F652: also untagged)
+        }
         return false;
     }
 
     /** F612/F613: {@code extra.act:routTarget} + 1 when a broken enemy guard (that isHostileGuard alone would skip) is set as target. */
     private static void countRout(Guard guard, LivingEntity target) {
-        if ((simRoutTarget || simRoutGame) && !CommandTargeting.isHostileGuard(guard, target) && routTarget(guard, target)) {
+        if ((simRoutTarget || routGame()) && net.hfstack.rallyguard.debug.SimRunner.running() // F652: any sim run with the rule on
+                && !CommandTargeting.isHostileGuard(guard, target) && routTarget(guard, target)) {
             net.hfstack.rallyguard.debug.sim.SimExtras.count("act:routTarget");
         }
     }

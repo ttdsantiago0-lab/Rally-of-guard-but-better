@@ -240,8 +240,10 @@ public final class RallyConfig {
         ROUT_TARGET = b.comment("F613: an enemy guard whose morale breaks drops its target, so Rally stops treating it as hostile and",
                         "it walks away alive. On = it stays a target for our guards if it attacked our side in the last 60 s (a guard",
                         "of another player that panics without ever attacking us is still left alone). F612 (sim, n = 30): the line",
-                        "finishes the rout without leaving its post. Off by default: morale is David's decision. Sim tag rout:game forces it on")
-                .define("routTarget", false);
+                        "finishes the rout without leaving its post. Sim tag rout:game forces it on, off:routTarget off.",
+                        "F652 (David, #7, 2026-12-23): ON by default - F613 (seed 84700, n = 30): with the 60 s memory the line wins",
+                        "11 of the 14 runs with a rout (reds alive 0.21 vs 8.42 in the control), no memory misses, the line holds")
+                .define("routTarget", true);
         b.pop();
 
         b.comment("Field manual: what the doctrine tournament PROVED works (docs/MANUAL_DE_CAMPO.md). Each switch off = the old behaviour")
