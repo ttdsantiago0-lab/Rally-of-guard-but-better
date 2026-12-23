@@ -26,7 +26,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-12-18]] (`docs/equipo/indicaciones/Indicaciones 2026-12-18.md`)
 - [[Indicaciones 2026-12-21]] (`docs/equipo/indicaciones/Indicaciones 2026-12-21.md`)
 
-## Vivas (43)
+## Vivas (44)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -73,13 +73,12 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F576]] | O3 | hecha | 2026-12-18 | Línea de crónica en el chat al cerrar la pelea de una escuadra |
 | [[F584]] | O3 | hecha | 2026-12-19 | La crónica en el libro: las últimas peleas de la escuadra en el Ledger |
 | [[F614]] | O7 | hecha | 2026-12-20 | Battle Planner v2, paso 2: pintar dónde forma cada escuadrón |
+| [[F652]] | O11 | pendiente | 2026-12-23 | `[combat] routTarget = true` por defecto + regresión |
 
-## Cerradas recientes (20 de 618; todas en las notas de objetivo)
+## Cerradas recientes (20 de 620; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F631]] | O11 | NO MIDE |
-| [[F632]] | O11 | NO MIDE |
 | [[F633]] | O11 | (en [[Turnos 2026-12-22]]) Veredicto nuevo: [[F633]] NO SE SOSTIENE: con `adv:stallCharge` el rojo carga y gana 97 % (Ē −0,51); la lectura del |
 | [[F634]] | O11 | Veredicto (analista Sonnet, 2026-12-22, lote 20261222-054450-t634-linea, commit e537e0c4, `tools/torneo-data/t634/`): ABRE FUEGO (criterio cumplido, m… |
 | [[F635]] | O11 | NO PAGA |
@@ -98,6 +97,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F648]] | O7 | CUESTA |
 | [[F649]] | O7 | HECHA |
 | [[F650]] | O7 | confirmado: el lote corre, NO PISA la niebla |
+| [[F651]] | O3 | HECHA |
+| [[F653]] | O3 | HECHA |
 
 ## Objetivos
 
@@ -115,6 +116,6 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 
 ## Bitácora
 
-[[Turnos 2026-12-16]] · [[Turnos 2026-12-17]] · [[Turnos 2026-12-18]] · [[Turnos 2026-12-19]] · [[Turnos 2026-12-20]] · [[Turnos 2026-12-21]] · [[Turnos 2026-12-22]] (las anteriores en `docs/equipo/turnos/`)
+[[Turnos 2026-12-17]] · [[Turnos 2026-12-18]] · [[Turnos 2026-12-19]] · [[Turnos 2026-12-20]] · [[Turnos 2026-12-21]] · [[Turnos 2026-12-22]] · [[Turnos 2026-12-23]] (las anteriores en `docs/equipo/turnos/`)
 
 <!-- fin del índice: lo que se escriba debajo de esta línea se migra a notas con tools/cola_grafo.py -->
