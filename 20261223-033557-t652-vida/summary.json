@@ -1,0 +1,133 @@
+{
+  "batch": "20261223-033557-t652-vida",
+  "preset": "t652-vida",
+  "tickrate": "sprint",
+  "runs": 17,
+  "scenarios": {
+    "t652-def": {
+      "n": 8,
+      "blueWin": {
+        "mean": 0.38,
+        "se": 0.13
+      },
+      "redWin": {
+        "mean": 0.63,
+        "se": 0.13
+      },
+      "blueSurvivors": {
+        "mean": 7.25,
+        "se": 2.18
+      },
+      "redSurvivors": {
+        "mean": 3.63,
+        "se": 1.4
+      },
+      "blueCasualties": {
+        "mean": 7.75,
+        "se": 2.18
+      },
+      "seconds": {
+        "mean": 102.74,
+        "se": 29.27
+      },
+      "blueDamage": {
+        "mean": 392.92,
+        "se": 30.57
+      },
+      "redDamage": {
+        "mean": 229.26,
+        "se": 36.04
+      },
+      "blueAccuracy": {
+        "mean": 0.8,
+        "se": 0.02
+      },
+      "meanEnemyDist": {
+        "mean": 39.08,
+        "se": 6.51
+      },
+      "cohesion": {
+        "mean": 4.9,
+        "se": 0.16
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.12,
+        "se": 0.02
+      },
+      "perfPeakMs": {
+        "mean": 2.02,
+        "se": 0.81
+      },
+      "stuck": 0,
+      "timeouts": 4
+    },
+    "t652-off": {
+      "n": 8,
+      "blueWin": {
+        "mean": 0.25,
+        "se": 0.09
+      },
+      "redWin": {
+        "mean": 0.75,
+        "se": 0.09
+      },
+      "blueSurvivors": {
+        "mean": 4.63,
+        "se": 1.81
+      },
+      "redSurvivors": {
+        "mean": 9.25,
+        "se": 0.53
+      },
+      "blueCasualties": {
+        "mean": 10.38,
+        "se": 1.81
+      },
+      "seconds": {
+        "mean": 100.11,
+        "se": 30.21
+      },
+      "blueDamage": {
+        "mean": 276.51,
+        "se": 12.06
+      },
+      "redDamage": {
+        "mean": 279.33,
+        "se": 30.34
+      },
+      "blueAccuracy": {
+        "mean": 0.85,
+        "se": 0.02
+      },
+      "meanEnemyDist": {
+        "mean": 17.12,
+        "se": 1.23
+      },
+      "cohesion": {
+        "mean": 4.47,
+        "se": 0.19
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.09,
+        "se": 0.02
+      },
+      "perfPeakMs": {
+        "mean": 0.88,
+        "se": 0.11
+      },
+      "stuck": 0,
+      "timeouts": 4
+    }
+  },
+  "findings": [
+    "t652-def: el ganador cambia entre sprint y velocidad normal con la misma semilla (la IA no es determinista; si se repite en varios lotes, revisar)"
+  ]
+}
