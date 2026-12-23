@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-23T03:50:00Z",
+  "ultimo_turno": "2026-12-23T04:10:00Z",
   "dia": "2026-12-23",
   "turnos_hoy": {
     "orquestador": 3,
@@ -62,13 +62,13 @@
       "estancado": true
     },
     "O11": {
-      "cifra": "ed 87300): orden roja viva, sin contacto (0 tiros); 2.o fallo; lectura t9: rojo mixto = RANGED/ADVANCE_TURNS se planta a reach*0,8 sin ATTACK_AREA, INFANTRY ancla 10 vs carga 6; F633 despachada (adv:stallCharge), seed 87300; sin intento | F633 NO SE SOSTIENE (22-dic, seed 87300): rojo con AVANZAR + adv:stallCharge gana 97 % (E -0,51); sin carga ni rojo ni azul disparan (0 flechas en 180 s, redFamily INFANTRY/ADVANCE). La reserva es real: m80 solo gana si el rojo no carga. F634 despachada (t10): arqueros de MANTENER_LINEA abren fuego en alcance (hold:engageNear), seed 87300; intentos 1 | F634 ABRE FUEGO (22-dic, seed 87300): engageNear +0,296 Ē (5,3 EE) pero 1/30; quema el cebo (baitDeadAt 43 vs 107, gapS 0 vs 10); sin intento | F635 despachada (t11): hold:engageNear:foot, seed 87300; intentos 1 | F635 NO PAGA (22-dic, seed 87300): engageNear:foot +0,079 Ē (1,1 EE) frente a engageNear, gapS 0, cebo muere a 55 s; intentos 2 | F636 despachada (t12): fuego solo de cerca hold:engageNear:foot:16/24, seed 87300; si TANDA SI VICTORIA NO -> intentos 3 | F636 NO PAGA (22-dic, seed 87300): fuego a <=16/24 -0,44 E (7 EE) frente a engageNear, primer tiro a 76-85 s; 3.er fallo de 'la linea frena la carga roja' -> ESTANCADO (la cifra del juego 56/60 sigue cumplida; estancada la reserva drive()) | F652 despachada (23-dic t2): routTarget por defecto (David #7) + regresion seed 90700; sin intento",
+      "cifra": "ed 87300): orden roja viva, sin contacto (0 tiros); 2.o fallo; lectura t9: rojo mixto = RANGED/ADVANCE_TURNS se planta a reach*0,8 sin ATTACK_AREA, INFANTRY ancla 10 vs carga 6; F633 despachada (adv:stallCharge), seed 87300; sin intento | F633 NO SE SOSTIENE (22-dic, seed 87300): rojo con AVANZAR + adv:stallCharge gana 97 % (E -0,51); sin carga ni rojo ni azul disparan (0 flechas en 180 s, redFamily INFANTRY/ADVANCE). La reserva es real: m80 solo gana si el rojo no carga. F634 despachada (t10): arqueros de MANTENER_LINEA abren fuego en alcance (hold:engageNear), seed 87300; intentos 1 | F634 ABRE FUEGO (22-dic, seed 87300): engageNear +0,296 Ē (5,3 EE) pero 1/30; quema el cebo (baitDeadAt 43 vs 107, gapS 0 vs 10); sin intento | F635 despachada (t11): hold:engageNear:foot, seed 87300; intentos 1 | F635 NO PAGA (22-dic, seed 87300): engageNear:foot +0,079 Ē (1,1 EE) frente a engageNear, gapS 0, cebo muere a 55 s; intentos 2 | F636 despachada (t12): fuego solo de cerca hold:engageNear:foot:16/24, seed 87300; si TANDA SI VICTORIA NO -> intentos 3 | F636 NO PAGA (22-dic, seed 87300): fuego a <=16/24 -0,44 E (7 EE) frente a engageNear, primer tiro a 76-85 s; 3.er fallo de 'la linea frena la carga roja' -> ESTANCADO (la cifra del juego 56/60 sigue cumplida; estancada la reserva drive()) | F652 despachada (23-dic t2): routTarget por defecto (David #7) + regresion seed 90700; sin intento | F652 VERDE (23-dic, seed 90700, 0 rojas): routTarget por defecto, #7 cerrado; sin intento",
       "intentos": 3,
       "estancado": true
     }
   },
   "decisiones_pendientes": [
-    "Lo anterior al 2026-12-20: estado_archivo_2026-12-20.json. Abiertas hoy: O10 tabla de aldea (a/b/c) en #5; issue #6 respondido 23-dic (Fable fuera, concurrencia arreglada, lista a mano = F653); #7 routTarget SI (F652, cierra tras regresion); #8 RETIRARSE = HUIR (F651), siguen abiertos en #8 portador, escena 1 y O7.",
+    "Lo anterior al 2026-12-20: estado_archivo_2026-12-20.json. Abiertas hoy: O10 tabla de aldea (a/b/c) en #5; issue #6 respondido 23-dic (Fable fuera, concurrencia arreglada, lista a mano = F653); #7 CERRADO 23-dic t4 (F652 regresion verde, routTarget por defecto); #8 RETIRARSE = HUIR (F651), siguen abiertos en #8 portador, escena 1 y O7.",
     "Portador del caido: F622/F625/F626 = 3 fallos sin causa probada -> issue #8 (comentario 22-dic t4, opciones a-d). Sin mas fichas del portador hasta su respuesta.",
     "Escena 1: F627 EMPATE; F628 HAY ESCENA solo en v8; F629 NO CONFIRMA por poco (union n=60 +0,37 ~4 EE, huir no gana) -> comentario en #8 (22-dic t7). Sin mas fichas de la escena 1 hasta su respuesta.",
     "O11 ESTANCADO (22-dic t13): reserva drive() sin avance en F634/F635/F636; cifra del juego (56/60, F623) cumplida. Causa leida 23-dic t3: isHostileGuard solo ve al guardia ajeno mientras apunta a nuestro bando. En #8 (23-dic t3): (a) aceptar la reserva, (b) guerra declarada = war:foreign al juego tras medir, (c) cuerpo a cuerpo de hold:firm.",
