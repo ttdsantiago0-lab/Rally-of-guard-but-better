@@ -112,6 +112,7 @@
   "gui.rallyguard.tip.muster": "Form up in this shape on the marked formation point (or on you) and hold it.",
   "gui.rallyguard.tip.order_retreat": "Break off and fall back: to the marked point if there is one; otherwise to their squad's HQ (banner); otherwise they follow you.",
   "gui.rallyguard.tip.order_flee": "Straight to the refuge without fighting. To save your people now.",
+  "gui.rallyguard.tip.order_withdraw": "Flee to the squad's refuge without fighting; they only answer whoever hits them. Sounds the horn.",
   "gui.rallyguard.command.kamikaze_waiting": "%s is holding its charge: friends are too close to the target.",
   "gui.rallyguard.order.follow": "Follow",
   "gui.rallyguard.order.advance": "Advance",

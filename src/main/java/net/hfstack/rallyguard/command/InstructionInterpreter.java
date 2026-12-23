@@ -46,8 +46,8 @@ public final class InstructionInterpreter {
 
     /**
      * General instructions (lang: gui.rallyguard.instr.*). HUIR (F566, David #5 2026-12-18): flee straight to the
-     * refuge without fighting - the behaviour the sim tag {@code retreat:flee} gives RETIRARSE (F562). Not in the
-     * table/file: {@link #resolve} builds it; with {@code [orders] fleeOrder} off it resolves as RETIRARSE.
+     * refuge without fighting - the behaviour the sim tag {@code retreat:flee} gives RETIRARSE (F562). Since F651 (David
+     * #8) RETIRARSE itself flees and HUIR is only an alias of it (old saves, shortcuts and files keep working).
      */
     public enum Instruction { HOSTIGAR, MANTENER_LINEA, AVANZAR, RETIRARSE, FLANQUEAR, HUIR }
 
@@ -103,16 +103,26 @@ public final class InstructionInterpreter {
     }
 
     public static Behavior resolve(Instruction instruction, GroupProfile.Family family) {
-        if (simOldRetreat && instruction == Instruction.RETIRARSE) return oldRetreat().get(family);
-        if (instruction == Instruction.HUIR) {
-            // F566: the game's FLEE order; with the key off it is a WITHDRAW
-            return fleeOn() ? flee(family) : resolve(Instruction.RETIRARSE, family);
+        if (instruction == Instruction.HUIR) instruction = Instruction.RETIRARSE; // F651: HUIR is an alias of RETIRARSE
+        if (instruction == Instruction.RETIRARSE) {
+            // F651 (David #8, 2026-12-23, option 1): one retreat - WITHDRAW = FLEE straight to the refuge, only
+            // answering whoever hits. The fighting withdrawal never paid (F606-F620); it stays for the labs only.
+            if (simOldRetreat) return oldRetreat().get(family);
+            if (simFightRetreat) return table().get(Instruction.RETIRARSE).get(family);
+            return flee(family);
         }
-        if (simFlee && instruction == Instruction.RETIRARSE) return flee(family);
         return table().get(instruction).get(family);
     }
 
-    /** F566: {@code [orders] fleeOrder} (the FLEE order exists; off = it is carried out as RETIRARSE). */
+    /** F651: true for RETIRARSE and its alias HUIR (the same order since F651). */
+    public static boolean isRetreat(@Nullable Instruction instruction) {
+        return instruction == Instruction.RETIRARSE || instruction == Instruction.HUIR;
+    }
+
+    /**
+     * F566: {@code [orders] fleeOrder}. Since F651 RETIRARSE always flees and HUIR is its alias, so this key no longer
+     * changes any behaviour (kept so old config files still load).
+     */
     public static boolean fleeOn() {
         return net.hfstack.rallyguard.config.RallyConfig.on(net.hfstack.rallyguard.config.RallyConfig.FLEE_ORDER);
     }
@@ -129,6 +139,9 @@ public final class InstructionInterpreter {
     public static boolean simOldRetreat;
     /** Simulation only (tag {@code retreat:flee}): everyone runs to the retreat point and only answers whoever hits them. */
     public static boolean simFlee;
+    /** F651, simulation only (tag {@code retreat:fight}): RETIRARSE is the fighting withdrawal of the table/file again
+     *  (the game default before F651), so the labs can still compare it. */
+    public static boolean simFightRetreat;
     /** F54, simulation only (tag {@code retreat:compact}): the flee arrives as a TESTUDO block (8 = 4 x 2, 1 block apart)
      *  instead of a 17.5-block COLUMN, so it fits in a house. */
     public static boolean simFleeCompact;

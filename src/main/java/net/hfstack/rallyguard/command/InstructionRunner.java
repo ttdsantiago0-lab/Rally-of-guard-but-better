@@ -453,7 +453,7 @@ public final class InstructionRunner {
             case RETREAT_FAST -> a = new Action(UnitOrders.Kind.RETREAT_HQ, null, 0, null);
             case RETREAT_TO_POINT -> { // F5: run to the refuge without fighting (engage=false)
                 Vec3 to = retreatPoint;
-                if (to == null && gr.instruction == InstructionInterpreter.Instruction.HUIR) {
+                if (to == null && InstructionInterpreter.isRetreat(gr.instruction)) { // F651: RETIRARSE = HUIR
                     // F566: the game's FLEE goes to the squad's HQ banner when it has one (the sim's refuge wins above)
                     net.minecraft.core.BlockPos hq = UnitOrders.hqOf(level, ref);
                     if (hq != null) to = Vec3.atBottomCenterOf(hq);

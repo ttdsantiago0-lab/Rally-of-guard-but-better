@@ -508,6 +508,11 @@ public final class Plans {
                 List<tallestegg.guardvillagers.common.entities.Guard> all = new ArrayList<>();
                 for (Forces.UnitView u : units) all.addAll(u.members());
                 if (instr != null && !all.isEmpty()) {
+                    if (net.hfstack.rallyguard.command.InstructionInterpreter.isRetreat(instr)
+                            && !net.hfstack.rallyguard.debug.SimRunner.running()) {
+                        // F651 (D-0030): a WITHDRAW the player painted on the battle table sounds the horn, once
+                        net.hfstack.rallyguard.order.RetreatHorn.blow(level.getServer().getPlayerList().getPlayer(force.owner));
+                    }
                     net.hfstack.rallyguard.command.InstructionRunner.start(level, force.owner, all, instr, point, p.yaw());
                 }
             }

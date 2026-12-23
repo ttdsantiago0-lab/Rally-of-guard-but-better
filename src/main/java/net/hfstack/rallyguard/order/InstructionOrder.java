@@ -35,8 +35,8 @@ public final class InstructionOrder implements OrderExecutor {
     @Override
     public void execute(ServerPlayer player, List<Guard> guards) {
         InstructionInterpreter.Instruction instruction = this.instruction;
-        if (instruction == InstructionInterpreter.Instruction.HUIR && !InstructionInterpreter.fleeOn()) {
-            instruction = InstructionInterpreter.Instruction.RETIRARSE; // F566: [orders] fleeOrder off
+        if (instruction == InstructionInterpreter.Instruction.HUIR) {
+            instruction = InstructionInterpreter.Instruction.RETIRARSE; // F651: HUIR is an alias of RETIRARSE
         }
         UnitOrders.notePlayerOrder(guards); // ends whatever instruction they had (and counts as the player's word)
         if (instruction == null) {

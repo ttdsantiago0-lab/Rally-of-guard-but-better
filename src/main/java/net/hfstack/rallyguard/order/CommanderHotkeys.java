@@ -78,7 +78,7 @@ public final class CommanderHotkeys {
     /** General-mode whitelist: shortcut -> an order already in {@link OrderRegistry} (FIRE = the H toggle). */
     private static final Map<String, String> MODE_ORDERS = Map.of(
             "HOLD", "HOLD", "REFORM", "REFORM", "RECALL", "RECALL",
-            "RETIRARSE", "INSTR_RETIRARSE", "HUIR", "INSTR_HUIR");
+            "RETIRARSE", "INSTR_RETIRARSE", "HUIR", "INSTR_RETIRARSE"); // F651: HUIR = alias
 
     public static final double REACH = 64.0D;
     public static final double FOLLOWER_RADIUS = 64.0D;

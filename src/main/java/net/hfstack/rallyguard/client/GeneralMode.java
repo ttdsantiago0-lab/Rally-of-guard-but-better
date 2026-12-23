@@ -47,10 +47,9 @@ public final class GeneralMode {
             key("reform", GLFW.GLFW_KEY_KP_2),
             key("recall", GLFW.GLFW_KEY_KP_3),
             key("retreat", GLFW.GLFW_KEY_KP_4),
-            key("flee", GLFW.GLFW_KEY_KP_5),
             key("fire", GLFW.GLFW_KEY_KP_0),
     };
-    private static final String[] ORDERS = {"HOLD", "REFORM", "RECALL", "RETIRARSE", "HUIR", "FIRE"};
+    private static final String[] ORDERS = {"HOLD", "REFORM", "RECALL", "RETIRARSE", "FIRE"}; // F651: HUIR = RETIRARSE, no key of its own
 
     private static boolean active;
 

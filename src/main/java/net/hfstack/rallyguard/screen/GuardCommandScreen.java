@@ -1106,9 +1106,9 @@ public class GuardCommandScreen extends Screen {
             }
             return;
         }
-        // F566: FLEE (HUIR) - straight to the refuge without fighting; no button with [orders] fleeOrder off
-        boolean flee = net.hfstack.rallyguard.command.InstructionInterpreter.fleeOn();
-        int slots = orderIds.length + (flee ? 2 : 1);
+        // F651 (David #8): one WITHDRAW button (RETIRARSE = flee straight to the refuge; HUIR is now its alias, no
+        // button of its own). "Retreat" before it is the older formation retreat (RetreatOrder / RetreatPlanner).
+        int slots = orderIds.length + 2;
         int[] xs = barSlots(x, slots);
         int w = barSlotWidth(slots);
         for (int i = 0; i < orderIds.length; i++) {
@@ -1125,11 +1125,9 @@ public class GuardCommandScreen extends Screen {
                 sendRetreatOrder();
             }
         }, xs[orderIds.length], barY, w);
-        if (flee) {
-            addButton(Component.translatable("gui.rallyguard.order.flee"), "order_flee", true, b -> {
-                if (!selected.isEmpty()) sendIssueOrder("INSTR_HUIR");
-            }, xs[orderIds.length + 1], barY, w);
-        }
+        addButton(Component.translatable("gui.rallyguard.instr.retirarse"), "order_withdraw", true, b -> {
+            if (!selected.isEmpty()) sendIssueOrder("INSTR_RETIRARSE");
+        }, xs[orderIds.length + 1], barY, w);
     }
 
     private void sendIssueOrder(String orderId) {
@@ -1332,7 +1330,7 @@ public class GuardCommandScreen extends Screen {
                 b -> sendIssueOrder("LAYOUT_LOAD_" + cycle(LOADS, load)), left + 2 * (w + BTN_GAP), barY, w);
     }
 
-    private static final String[] INSTRUCTIONS = {"HOSTIGAR", "MANTENER_LINEA", "AVANZAR", "RETIRARSE", "HUIR", "FLANQUEAR", "NONE"};
+    private static final String[] INSTRUCTIONS = {"HOSTIGAR", "MANTENER_LINEA", "AVANZAR", "RETIRARSE", "FLANQUEAR", "NONE"}; // F651: no HUIR (alias)
     private static final String[] DENSITIES = {"CERRADA", "NORMAL", "ABIERTA"};
     private static final String[] LOADS = {"EQUILIBRADA", "CENTRO", "ALA_IZQUIERDA", "ALA_DERECHA", "AMBAS_ALAS"};
 

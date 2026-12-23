@@ -2289,6 +2289,7 @@ public final class SimRunner {
         net.hfstack.rallyguard.command.InstructionRunner.retreatPoint = null;
         net.hfstack.rallyguard.command.InstructionRunner.SIM_REAL_BOUNDS.clear(); // F16c
         net.hfstack.rallyguard.command.InstructionInterpreter.simFlee = false;
+        net.hfstack.rallyguard.command.InstructionInterpreter.simFightRetreat = false; // F651
         net.hfstack.rallyguard.command.InstructionInterpreter.simFleeCompact = false; // F54
         net.hfstack.rallyguard.command.InstructionInterpreter.simArriveHold = false; // F436
         net.hfstack.rallyguard.command.InstructionInterpreter.simArriveHoldLos = false; // F449

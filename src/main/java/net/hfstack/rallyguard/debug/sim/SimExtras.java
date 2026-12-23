@@ -214,6 +214,7 @@ public final class SimExtras {
                 : s.tags().contains("standoff:fixed") ? Boolean.FALSE : null;
         net.hfstack.rallyguard.command.InstructionInterpreter.simOldRetreat = s.tags().contains("retreat:old");
         net.hfstack.rallyguard.command.InstructionInterpreter.simFlee = s.tags().contains("retreat:flee");
+        net.hfstack.rallyguard.command.InstructionInterpreter.simFightRetreat = s.tags().contains("retreat:fight"); // F651
         net.hfstack.rallyguard.command.InstructionRunner.retreatPoint = null;
         pendingInstruction = null;
         earlyK = 0; // F69
