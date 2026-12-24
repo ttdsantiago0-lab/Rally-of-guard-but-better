@@ -25,6 +25,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-11-27]] (`docs/equipo/indicaciones/Indicaciones 2026-11-27.md`)
 - [[Indicaciones 2026-12-18]] (`docs/equipo/indicaciones/Indicaciones 2026-12-18.md`)
 - [[Indicaciones 2026-12-21]] (`docs/equipo/indicaciones/Indicaciones 2026-12-21.md`)
+- [[Indicaciones 2026-12-23]] (`docs/equipo/indicaciones/Indicaciones 2026-12-23.md`)
 
 ## Vivas (43)
 
