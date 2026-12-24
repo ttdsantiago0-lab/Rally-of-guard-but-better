@@ -3,7 +3,7 @@
   "ultimo_turno": "2026-12-24T18:10:00Z",
   "dia": "2026-12-24",
   "turnos_hoy": {
-    "orquestador": 2,
+    "orquestador": 3,
     "ejecutor": 1,
     "analista": 1
   },
@@ -113,7 +113,7 @@
     "8. O11: war:foreign medido en el cebo y la regresion en F656 (David #8 opcion b); no va al juego sin reportarlo a David."
   ],
   "ultimo_por_rol": {
-    "orquestador": "2026-12-24T17:50:14Z",
+    "orquestador": "2026-12-24T18:05:25Z",
     "ejecutor": "2026-12-24T17:53:43Z",
     "analista": "2026-12-24T18:04:21Z"
   },
