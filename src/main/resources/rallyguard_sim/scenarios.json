@@ -11446,6 +11446,27 @@
    ],
    "seeds": 8,
    "minutes": 3
+  },
+  "t657-calma": {
+   "scenarios": [
+    "t657-mor-v2",
+    "t657-mor-c12",
+    "t657-mor-v2-4m",
+    "t657-mor-c12-4m"
+   ],
+   "seeds": 30,
+   "minutes": 4
+  },
+  "t656-guerra": {
+   "scenarios": [
+    "t656-avz-sc-enf",
+    "t656-avz-sc-w",
+    "t656-avz-sc-enf-w",
+    "t656-m80",
+    "t656-m80-w"
+   ],
+   "seeds": 30,
+   "minutes": 3
   }
  },
  "checks": [
@@ -182340,6 +182361,376 @@
    },
    "minutes": 3,
    "note": "F652: copia de t613-game, dropTags = ['rout:game'], tags = ['off:routTarget']"
+  },
+  {
+   "id": "t657-mor-v2",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:40",
+    "nostuck",
+    "refuge:house",
+    "instruction:RETIRARSE",
+    "instructionAt:0",
+    "retreat:flee",
+    "retreat:repath",
+    "wound:1:25",
+    "downed",
+    "carry",
+    "downed:ignored",
+    "carry:v2"
+   ],
+   "note": "F657: copia de t625-mor-v2 (control)",
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "mix:shield=2,archer=2",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:vindicator",
+    "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t657-mor-c12",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:40",
+    "nostuck",
+    "refuge:house",
+    "instruction:RETIRARSE",
+    "instructionAt:0",
+    "retreat:flee",
+    "retreat:repath",
+    "wound:1:25",
+    "downed",
+    "carry",
+    "downed:ignored",
+    "carry:v2",
+    "carry:calm:12"
+   ],
+   "note": "F657: copia de t625-mor-v2, tags = ['carry:calm:12']",
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "mix:shield=2,archer=2",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:vindicator",
+    "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t657-mor-v2-4m",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 4,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:40",
+    "nostuck",
+    "refuge:house",
+    "instruction:RETIRARSE",
+    "instructionAt:0",
+    "retreat:flee",
+    "retreat:repath",
+    "wound:1:25",
+    "downed",
+    "carry",
+    "downed:ignored",
+    "carry:v2"
+   ],
+   "note": "F657: copia de t625-mor-v2, minutes = 4",
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "mix:shield=2,archer=2",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:vindicator",
+    "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t657-mor-c12-4m",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 4,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:40",
+    "nostuck",
+    "refuge:house",
+    "instruction:RETIRARSE",
+    "instructionAt:0",
+    "retreat:flee",
+    "retreat:repath",
+    "wound:1:25",
+    "downed",
+    "carry",
+    "downed:ignored",
+    "carry:v2",
+    "carry:calm:12"
+   ],
+   "note": "F657: copia de t625-mor-v2, tags = ['carry:calm:12'], minutes = 4",
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "mix:shield=2,archer=2",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:vindicator",
+    "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t656-avz-sc-enf",
+   "terrain": "flat",
+   "distance": 80,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red",
+    "tier:diamond",
+    "redTier:netherite",
+    "conf:probe",
+    "instruction:MANTENER_LINEA",
+    "hold:firm",
+    "ordResp",
+    "unit:1",
+    "lure:4",
+    "redInstruction:AVANZAR",
+    "nostuck",
+    "adv:stallCharge",
+    "hold:engageNear:foot"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 15,
+    "role": "mix:melee=8,archer=3,archer@m=4",
+    "rank": 5
+   },
+   "red": {
+    "count": 20,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1",
+    "rank": 0
+   },
+   "minutes": 3,
+   "note": "F656: copia de t636-avz-sc-enf (control)"
+  },
+  {
+   "id": "t656-avz-sc-w",
+   "terrain": "flat",
+   "distance": 80,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red",
+    "tier:diamond",
+    "redTier:netherite",
+    "conf:probe",
+    "instruction:MANTENER_LINEA",
+    "hold:firm",
+    "ordResp",
+    "unit:1",
+    "lure:4",
+    "redInstruction:AVANZAR",
+    "nostuck",
+    "adv:stallCharge",
+    "war:foreign"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 15,
+    "role": "mix:melee=8,archer=3,archer@m=4",
+    "rank": 5
+   },
+   "red": {
+    "count": 20,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1",
+    "rank": 0
+   },
+   "minutes": 3,
+   "note": "F656: copia de t636-avz-sc, tags = ['war:foreign']"
+  },
+  {
+   "id": "t656-avz-sc-enf-w",
+   "terrain": "flat",
+   "distance": 80,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red",
+    "tier:diamond",
+    "redTier:netherite",
+    "conf:probe",
+    "instruction:MANTENER_LINEA",
+    "hold:firm",
+    "ordResp",
+    "unit:1",
+    "lure:4",
+    "redInstruction:AVANZAR",
+    "nostuck",
+    "adv:stallCharge",
+    "hold:engageNear:foot",
+    "war:foreign"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 15,
+    "role": "mix:melee=8,archer=3,archer@m=4",
+    "rank": 5
+   },
+   "red": {
+    "count": 20,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1",
+    "rank": 0
+   },
+   "minutes": 3,
+   "note": "F656: copia de t636-avz-sc-enf, tags = ['war:foreign']"
+  },
+  {
+   "id": "t656-m80",
+   "terrain": "flat",
+   "distance": 80,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red",
+    "tier:diamond",
+    "redTier:netherite",
+    "conf:probe",
+    "instruction:MANTENER_LINEA",
+    "hold:firm",
+    "ordResp",
+    "unit:1",
+    "lure:4"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 15,
+    "role": "mix:melee=8,archer=3,archer@m=4",
+    "rank": 5
+   },
+   "red": {
+    "count": 20,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1",
+    "rank": 0
+   },
+   "minutes": 3,
+   "note": "F656: copia de t623-m80 (control)"
+  },
+  {
+   "id": "t656-m80-w",
+   "terrain": "flat",
+   "distance": 80,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red",
+    "tier:diamond",
+    "redTier:netherite",
+    "conf:probe",
+    "instruction:MANTENER_LINEA",
+    "hold:firm",
+    "ordResp",
+    "unit:1",
+    "lure:4",
+    "war:foreign"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 15,
+    "role": "mix:melee=8,archer=3,archer@m=4",
+    "rank": 5
+   },
+   "red": {
+    "count": 20,
+    "role": "mix:melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,melee=1,archer=1,archer=1,melee=1,archer=1,melee=1",
+    "rank": 0
+   },
+   "minutes": 3,
+   "note": "F656: copia de t623-m80, tags = ['war:foreign']"
   }
  ]
 }

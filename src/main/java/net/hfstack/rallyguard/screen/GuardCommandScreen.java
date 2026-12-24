@@ -14,7 +14,6 @@ import net.hfstack.rallyguard.network.payload.IssueAttackOrderC2SPayload;
 import net.hfstack.rallyguard.network.payload.IssueKamikazeOrderC2SPayload;
 import net.hfstack.rallyguard.network.payload.IssueMusterOrderC2SPayload;
 import net.hfstack.rallyguard.network.payload.IssueOrderC2SPayload;
-import net.hfstack.rallyguard.network.payload.IssueRetreatOrderC2SPayload;
 import net.hfstack.rallyguard.network.payload.SquadActionC2SPayload;
 import net.hfstack.rallyguard.util.SquadColors;
 import net.minecraft.ChatFormatting;
@@ -1107,8 +1106,9 @@ public class GuardCommandScreen extends Screen {
             return;
         }
         // F651 (David #8): one WITHDRAW button (RETIRARSE = flee straight to the refuge; HUIR is now its alias, no
-        // button of its own). "Retreat" before it is the older formation retreat (RetreatOrder / RetreatPlanner).
-        int slots = orderIds.length + 2;
+        // button of its own). F654 (David #8, B -> c): the older formation "Retreat" button left the bar; that retreat
+        // (RetreatOrder / RetreatPlanner) stays on Sneak+H (CommanderHotkeys, server-side, never went through here).
+        int slots = orderIds.length + 1;
         int[] xs = barSlots(x, slots);
         int w = barSlotWidth(slots);
         for (int i = 0; i < orderIds.length; i++) {
@@ -1120,14 +1120,9 @@ public class GuardCommandScreen extends Screen {
                 }
             }, xs[i], barY, w);
         }
-        addButton(Component.translatable("gui.rallyguard.order.retreat"), "order_retreat", true, b -> {
-            if (!selected.isEmpty()) {
-                sendRetreatOrder();
-            }
-        }, xs[orderIds.length], barY, w);
         addButton(Component.translatable("gui.rallyguard.instr.retirarse"), "order_withdraw", true, b -> {
             if (!selected.isEmpty()) sendIssueOrder("INSTR_RETIRARSE");
-        }, xs[orderIds.length + 1], barY, w);
+        }, xs[orderIds.length], barY, w);
     }
 
     private void sendIssueOrder(String orderId) {
@@ -1454,11 +1449,6 @@ public class GuardCommandScreen extends Screen {
     private void sendMusterOrder(String shapeName) {
         PacketDistributor.sendToServer(new IssueMusterOrderC2SPayload(
                 selectionIds(), currentPlayerDestination(), shapeName));
-    }
-
-    private void sendRetreatOrder() {
-        PacketDistributor.sendToServer(new IssueRetreatOrderC2SPayload(
-                selectionIds(), currentPlayerDestination()));
     }
 
     /**

@@ -29,6 +29,9 @@ escuadras te siguen. Un huevo de zombi a mano y `/time set night` listo. Para el
 | 14 | Saqueadores entre B (a ~300) y tú, que B los haya visto; abre la mesa | "hace N s · parte perdido"; al quitarlos, el siguiente parte llega | F650 | |
 | **Moral** | | | | |
 | 15 | Guardias de otro dueño (amigo o `/rally sim`) atacan a los tuyos y uno huye roto | Tus arqueros lo siguen tirando sin salir de la línea; un guardia ajeno que nunca te atacó no recibe flechas | F652 | |
+| **Barra y capitán** | | | | |
+| 16 | Abre el Ledger con una escuadra seleccionada; luego Mayús+H | La barra ya no tiene "Retirada" (queda "Retirarse"); Mayús+H sigue retirando en formación | F654 | |
+| 17 | A una escuadra de 4: LINE, Mantener línea, Retirarse; luego repite LINE rápido dos veces | Tres frases en la barra de acción (`«capitán»: ¡En formación!` / `¡Aguantad!` / `¡Atrás, al refugio!`); la repetición dentro de 3 s no habla | F655 | |
 
 Notas: F607 (HUIR en la tarjeta y en la mesa) quedó sustituida por F651: su prueba es ahora el punto 10. Los
 apagados (`retreatHorn`, `chatLine`, `battleReport` = false en `config/rallyguard-common.toml`) no entran en los 10

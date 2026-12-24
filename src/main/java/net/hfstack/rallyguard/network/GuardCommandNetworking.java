@@ -696,6 +696,9 @@ public final class GuardCommandNetworking {
                     guards.size(), Component.translatable(orderKey).getString()));
         }
         for (Component line : degraded) feedback(player, line);
+        // F655: the captain says it (one line per squad, after the order's own feedback; the action bar shows the last).
+        net.hfstack.rallyguard.command.CaptainCallout.say(player, guards,
+                net.hfstack.rallyguard.command.CaptainCallout.kindOfOrder(orderId));
 
         if (refreshList) sendGuardList(player);
     }
@@ -724,6 +727,8 @@ public final class GuardCommandNetworking {
         feedback(player, Component.translatable("gui.rallyguard.command.muster_issued",
                 guards.size(), Component.translatable("gui.rallyguard.formation."
                         + shape.name().toLowerCase(Locale.ROOT)).getString()));
+        net.hfstack.rallyguard.command.CaptainCallout.say(player, guards,
+                net.hfstack.rallyguard.command.CaptainCallout.Kind.FORMATION); // F655
 
         sendGuardList(player);
     }

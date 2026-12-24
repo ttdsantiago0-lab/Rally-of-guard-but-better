@@ -148,6 +148,9 @@ public final class RallyConfig {
     /** F649 (D-0034): a delayed chat alarm when a far squad makes contact (veterancy/ContactAlarm). */
     public static final ModConfigSpec.BooleanValue CONTACT_ALARM;
     public static final ModConfigSpec.IntValue CONTACT_ALARM_DELAY, CONTACT_ALARM_RADIUS, CONTACT_ALARM_COOLDOWN;
+    /** F655: the captain says the order on the owner's action bar (command/CaptainCallout). */
+    public static final ModConfigSpec.BooleanValue CAPTAIN_CALLOUTS;
+    public static final ModConfigSpec.IntValue CAPTAIN_CALLOUT_RADIUS, CAPTAIN_CALLOUT_COOLDOWN;
 
     // Field manual (torneo de doctrinas, docs/MANUAL_DE_CAMPO.md; David 2026-11-04)
     public static final ModConfigSpec.DoubleValue FRIEND_CLEARANCE, EAT_BELOW, EAT_CALM_BELOW;
@@ -643,6 +646,17 @@ public final class RallyConfig {
                 .defineInRange("contactAlarmRadius", 48, 0, 1024);
         CONTACT_ALARM_COOLDOWN = b.comment("F649: seconds between two alarms of the same squad (captain)")
                 .defineInRange("contactAlarmCooldown", 60, 0, 3600);
+        b.pop();
+
+        b.comment("Interface (F655, 2026-12-24)").push("ui");
+        CAPTAIN_CALLOUTS = b.comment("F655: when you give a squad of 2+ guards a formation (Muster / Reform), Hold the line, Advance,",
+                        "Withdraw or Flank, its captain says it on your action bar (one line per squad, not per guard). Not sent",
+                        "from farther than captainCalloutRadius blocks or another dimension. Never in the simulation. Off = no line")
+                .define("captainCallouts", true);
+        CAPTAIN_CALLOUT_RADIUS = b.comment("F655: no callout if you are farther than this (blocks) from the squad's captain")
+                .defineInRange("captainCalloutRadius", 64, 0, 1024);
+        CAPTAIN_CALLOUT_COOLDOWN = b.comment("F655: seconds between two callouts of the same squad (and one per player per second)")
+                .defineInRange("captainCalloutCooldown", 3, 0, 600);
         b.pop();
 
         b.comment("Optional systems (turn off to isolate a problem)").push("systems");

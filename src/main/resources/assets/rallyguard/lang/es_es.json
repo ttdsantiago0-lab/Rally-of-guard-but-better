@@ -112,7 +112,7 @@
   "gui.rallyguard.tip.muster": "Se forman con esta figura en el punto marcado (o sobre ti) y la mantienen.",
   "gui.rallyguard.tip.order_retreat": "Rompen el combate y se repliegan: al punto marcado si hay uno; si no, al cuartel de su escuadra (estandarte); si no, te siguen.",
   "gui.rallyguard.tip.order_flee": "Directo al refugio sin pelear. Para salvar a la gente ya.",
-  "gui.rallyguard.tip.order_withdraw": "Huir al refugio de la escuadra sin pelear; solo responden a quien los golpea. Suena el cuerno.",
+  "gui.rallyguard.tip.order_withdraw": "Huir al refugio de la escuadra sin pelear; solo responden a quien los golpea. Suena el cuerno. (La retirada en formación vieja: Mayús+H.)",
   "gui.rallyguard.command.kamikaze_waiting": "%s retiene su carga: hay aliados demasiado cerca del objetivo.",
   "gui.rallyguard.order.follow": "Seguir",
   "gui.rallyguard.order.advance": "Avanzar",
@@ -612,5 +612,11 @@
   "rallyguard.alarm.point.s": "sur",
   "rallyguard.alarm.point.sw": "suroeste",
   "rallyguard.alarm.point.w": "oeste",
-  "rallyguard.alarm.point.nw": "noroeste"
+  "rallyguard.alarm.point.nw": "noroeste",
+  "rallyguard.callout.line": "«%s»: %s",
+  "rallyguard.callout.formation": "¡En formación!",
+  "rallyguard.callout.hold": "¡Aguantad!",
+  "rallyguard.callout.charge": "¡A la carga!",
+  "rallyguard.callout.withdraw": "¡Atrás, al refugio!",
+  "rallyguard.callout.flank": "¡Por el flanco!"
 }

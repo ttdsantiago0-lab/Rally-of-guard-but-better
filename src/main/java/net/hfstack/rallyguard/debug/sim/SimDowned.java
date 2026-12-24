@@ -89,6 +89,10 @@ public final class SimDowned {
     public static boolean carryV2 = false; // F622: carry:v2
     public static boolean carryV3 = false; // F625: carry:v3 (implies carry:v2)
     public static boolean carryV4 = false; // F626: carry:v4 (implies carry:v2, not carry:v3)
+    /** F657: carry:calm:N (implies carry:v2) - a carrier is picked, and walks to the downed guard, only while no live
+     *  red unit is within N blocks of the downed guard or of the carrier; -1 = off. A carrier already carrying goes on. */
+    public static int carryCalm = -1;
+    private static boolean calmPicked; // F657: calmFirstPickS already written this run
 
     private static final double SPEED = 1.25D;
     private static final double CARRY_SPEED = SPEED * 0.6D;
@@ -145,7 +149,19 @@ public final class SimDowned {
         ignored = downed && s.tags().contains("downed:ignored");
         carryV3 = carry && s.tags().contains("carry:v3");
         carryV4 = carry && s.tags().contains("carry:v4");
-        carryV2 = carry && (carryV3 || carryV4 || s.tags().contains("carry:v2"));
+        carryCalm = -1;
+        calmPicked = false;
+        if (carry) {
+            for (String t : s.tags()) { // F657: exact prefix carry:calm:, integer N
+                if (!t.startsWith("carry:calm:")) continue;
+                try {
+                    carryCalm = Math.max(0, Integer.parseInt(t.substring("carry:calm:".length())));
+                } catch (NumberFormatException ignoredN) {
+                    carryCalm = -1;
+                }
+            }
+        }
+        carryV2 = carry && (carryV3 || carryV4 || carryCalm >= 0 || s.tags().contains("carry:v2"));
         if (downed) {
             SimExtras.put("downedAt", -1);
             SimExtras.put("carryStart", -1);
@@ -179,6 +195,11 @@ public final class SimDowned {
             if (carryV4) {
                 SimExtras.put("carryV4", 1);
                 SimExtras.put("carrierTargetRefused", 0);
+            }
+            if (carryCalm >= 0) { // F657 (calmFirstPickS is written only at the first pick)
+                SimExtras.put("carryCalm", carryCalm);
+                SimExtras.put("calmWaitTicks", 0);
+                SimExtras.put("calmAborts", 0);
             }
         }
     }
@@ -320,16 +341,26 @@ public final class SimDowned {
                 UUID was = CARRIER_OF.remove(d);
                 if (was != null) release(was, byId); // F288: a replaced carrier goes back to its post
                 c = null;
+                boolean calmDowned = carryCalm < 0 || !redNear(dg, red); // F657: red near the downed guard -> it waits
                 double best = Double.MAX_VALUE;
                 for (Guard g : blue) {
+                    if (!calmDowned) break;
                     if (!healthy(g) || !shield(g) || CARRIER_OF.containsValue(g.getUUID())) continue;
+                    if (carryCalm >= 0 && redNear(g, red)) continue; // F657: never a candidate with red within N
                     double ds = g.distanceToSqr(dg);
                     if (ds < best) {
                         best = ds;
                         c = g;
                     }
                 }
-                if (c == null) continue;
+                if (c == null) {
+                    if (carryCalm >= 0) SimExtras.count("calmWaitTicks"); // F657: one per waiting downed guard per tick
+                    continue;
+                }
+                if (carryCalm >= 0 && !calmPicked) { // F657
+                    calmPicked = true;
+                    SimExtras.put("calmFirstPickS", tick / 20.0D);
+                }
                 CARRIER_OF.put(d, c.getUUID());
                 SCREEN_OF.values().remove(c.getUUID()); // F288: a screen promoted to carrier keeps its HOME, not its spot
                 SCREEN_SPOT.remove(c.getUUID());
@@ -341,6 +372,14 @@ public final class SimDowned {
                 pathCheck(c, dg); // F622
                 PICK_TICK.put(d, tick);
                 SimExtras.put("carrierPicked", 1);
+            }
+            if (carryCalm >= 0 && !CARRYING.contains(d) && (redNear(dg, red) || redNear(c, red))) {
+                // F657: a carrier not yet carrying that sees red within N goes back to its post; picked again in calm
+                CARRIER_OF.remove(d);
+                PICK_TICK.remove(d);
+                release(c.getUUID(), byId);
+                SimExtras.count("calmAborts");
+                continue;
             }
             BUSY.add(c.getUUID());
             if (c.getTarget() != null) c.setTarget(null); // the carrier does not fight (null always passes the gate)
@@ -462,6 +501,15 @@ public final class SimDowned {
     }
 
     /** F288: a carrier leaves its task - back to its post, and its screen too. */
+    /** F657: a live red unit within {@code carryCalm} blocks of {@code e}. */
+    private static boolean redNear(LivingEntity e, List<LivingEntity> red) {
+        double r2 = (double) carryCalm * carryCalm;
+        for (LivingEntity r : red) {
+            if (r != null && r.isAlive() && r.distanceToSqr(e) <= r2) return true;
+        }
+        return false;
+    }
+
     private static void release(UUID carrier, Map<UUID, Guard> byId) {
         GIVEN.remove(carrier); // F622
         releaseScreen(carrier, byId);
