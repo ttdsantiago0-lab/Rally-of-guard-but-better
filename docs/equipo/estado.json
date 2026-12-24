@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-23T18:00:00Z",
+  "ultimo_turno": "2026-12-24T18:10:00Z",
   "dia": "2026-12-24",
   "turnos_hoy": {
     "orquestador": 2,
@@ -68,15 +68,12 @@
     }
   },
   "decisiones_pendientes": [
-    "Lo anterior al 2026-12-20: estado_archivo_2026-12-20.json. Abiertas hoy: O10 tabla de aldea (a/b/c) en #5; issue #6 respondido 23-dic (Fable fuera, concurrencia arreglada, lista a mano = F653); #7 CERRADO 23-dic t4 (F652 regresion verde, routTarget por defecto); #8 RETIRARSE = HUIR (F651), siguen abiertos en #8 portador, escena 1 y O7.",
-    "Portador del caido: F622/F625/F626 = 3 fallos sin causa probada -> issue #8 (comentario 22-dic t4, opciones a-d). Sin mas fichas del portador hasta su respuesta.",
-    "Escena 1: F627 EMPATE; F628 HAY ESCENA solo en v8; F629 NO CONFIRMA por poco (union n=60 +0,37 ~4 EE, huir no gana) -> comentario en #8 (22-dic t7). Sin mas fichas de la escena 1 hasta su respuesta.",
-    "O11 ESTANCADO (22-dic t13): reserva drive() sin avance en F634/F635/F636; cifra del juego (56/60, F623) cumplida. Causa leida 23-dic t3: isHostileGuard solo ve al guardia ajeno mientras apunta a nuestro bando. En #8 (23-dic t3): (a) aceptar la reserva, (b) guerra declarada = war:foreign al juego tras medir, (c) cuerpo a cuerpo de hold:firm.",
-    "O7 ESTANCADO (22-dic t25): pinza (F643-F646) y plan 2 (F647/F648) llegan y se ejecutan pero cuestan frente al asalto concentrado. En #8: (a) aceptar 'concentrar gana' como veredicto del catalogo, (b) alas montadas (indicacion 21), (c) otro escenario donde el rojo empuje al centro.",
-    "RetreatOrder vieja (Mayus+H) sigue en la barra junto a RETIRARSE tras F651: en #8 (23-dic t3) dejar / fundir / quitar de la barra."
+    "Lo anterior al 2026-12-20: estado_archivo_2026-12-20.json. Abiertas: O10 tabla de aldea (a/b/c) en #5.",
+    "#8 respondido 24-dic 01:23Z (Indicaciones 2026-12-23): A guerra declarada -> (b) medir war:foreign = F656, se reporta a David antes del juego; B Retirada vieja -> (c) fuera de la barra = F654; rescate -> (a) solo sin rojo cerca = F657; O7 -> linea que se dobla (ficha pendiente, siguiente turno); producto 3-4/dia.",
+    "Escena 1: F629 NO CONFIRMA por poco (union n=60) -> sin respuesta de David en #8.",
+    "Civitas (Indicaciones 2026-12-23 punto 2): 1 capitan = F655; pendientes 2 fantasma de la orden (reusar puntos de F614), 3 linea que se dobla (O7), 4 vista del aguila, 5 rendicion del rodeado (clave apagada)."
   ],
   "despachadas": [
-    "F620 (21-dic t5, Opus): stand:gap en O3, seed 73300; decide RETIRARSE sin Fable",
     "F621,F622 (21-dic t7, Fable; un solo ejecutor): cebo montado adelantado en D-0036 (seed 85100) y el caido con la puerta abierta carry:v2 (seed 31300)",
     "F623 (21-dic t9, Opus): 2.a semilla del control m0 de F621 + distancia 40/80 x caballo si/no, seed 85900, sin Java",
     "F624 (21-dic t10, Opus): regresion tras 18 commits de Java, cierra la meta de O11, seed 86100",
@@ -105,14 +102,15 @@
     "F648 (22-dic t24, Opus): plan 2 contra rojo superior (32/40 guardias rango 5), solo generador, seed 90200",
     "F649 (22-dic t25, Opus): producto, alarma de contacto en el chat con atraso (D-0034), sin lote",
     "F650 (22-dic t26, Opus): producto, niebla paso 2, parte interceptado (D-0034), sin lote",
-    "F651,F652,F653 (23-dic t2, Opus; un solo ejecutor): decisiones de David del 23-dic: RETIRARSE = HUIR (#8), routTarget por defecto + regresion seed 90700 (#7), lista de prueba a mano (#6)"
+    "F651,F652,F653 (23-dic t2, Opus; un solo ejecutor): decisiones de David del 23-dic: RETIRARSE = HUIR (#8), routTarget por defecto + regresion seed 90700 (#7), lista de prueba a mano (#6)",
+    "F654,F655,F656,F657 (24-dic t3, Opus; un solo ejecutor): Retirada vieja fuera de la barra, el capitan dice la orden (producto); war:foreign en el cebo de O11 + regresion (seed 87300/90700); rescate en calma carry:calm:12 (seed 31300)"
   ],
   "lotes_en_curso": {},
   "pendiente_fable": [
     "ORDEN DE LA REVISION 2026-12-20 (cada turno de Fable toma los 2 primeros sin resolver, con sub-agentes para leer codigo en paralelo; al resolver uno, se borra de aqui). Lo anterior: estado_archivo_2026-12-20.json",
     "3. Moral desde el motor (F565 + F582, 2.o fallo; F601 salva con precio pax48 -17 pp): falta el termino de bajas de D-0031 y el estimador es ciego a refuerzos. Por defecto = David.",
     "7. Baja prioridad (no gastar turno de Fable salvo que lo de arriba este en vuelo): Remnant b8 atascado (F348 + F599 + F605, O5 cerrado); Termopilas (F462 + F517); r5h ~ r5o en AdvancedCore; v16 de mazmorra en techo; O9 por encima de 475; arquero de s4a4 (F596); HUIR frente a flee (F568); cola p90 de RETIRARSE 3,61 s; umbral riding10; tope de voleas F484; renombrar pursuitMeters; refugeLeaveCause y holdDrift miden desde el centro / la orden, no desde el puesto; pinza con retencion por distancia (F646, opcional).",
-    "8. O11: isHostileGuard LEIDO (23-dic t3): el guardia ajeno es hostil solo mientras apunta a nuestro bando (tambien en el juego); war:foreign (F641) lo arregla en sim. Espera #8 (opcion b). AVANZAR que se planta: al juego en F639."
+    "8. O11: war:foreign medido en el cebo y la regresion en F656 (David #8 opcion b); no va al juego sin reportarlo a David."
   ],
   "ultimo_por_rol": {
     "orquestador": "2026-12-24T17:50:14Z",

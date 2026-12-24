@@ -27,7 +27,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-12-21]] (`docs/equipo/indicaciones/Indicaciones 2026-12-21.md`)
 - [[Indicaciones 2026-12-23]] (`docs/equipo/indicaciones/Indicaciones 2026-12-23.md`)
 
-## Vivas (43)
+## Vivas (47)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -74,6 +74,10 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F576]] | O3 | hecha | 2026-12-18 | Línea de crónica en el chat al cerrar la pelea de una escuadra |
 | [[F584]] | O3 | hecha | 2026-12-19 | La crónica en el libro: las últimas peleas de la escuadra en el Ledger |
 | [[F614]] | O7 | hecha | 2026-12-20 | Battle Planner v2, paso 2: pintar dónde forma cada escuadrón |
+| [[F654]] | O3 | pendiente | 2026-12-24 | La "Retirada" vieja sale de la barra; queda en Mayús+H |
+| [[F655]] | O7 | pendiente | 2026-12-24 | El capitán dice la orden (idea 1 de Civitas) |
+| [[F656]] | O11 | pendiente | 2026-12-24 | Guerra declarada en el cebo de O11: `war:foreign` con el rojo movido por órdenes del juego |
+| [[F657]] | O3 | pendiente | 2026-12-24 | El caído se recoge solo sin rojo cerca (`carry:calm:N`) |
 
 ## Cerradas recientes (20 de 621; todas en las notas de objetivo)
 
@@ -116,6 +120,6 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 
 ## Bitácora
 
-[[Turnos 2026-12-17]] · [[Turnos 2026-12-18]] · [[Turnos 2026-12-19]] · [[Turnos 2026-12-20]] · [[Turnos 2026-12-21]] · [[Turnos 2026-12-22]] · [[Turnos 2026-12-23]] (las anteriores en `docs/equipo/turnos/`)
+[[Turnos 2026-12-18]] · [[Turnos 2026-12-19]] · [[Turnos 2026-12-20]] · [[Turnos 2026-12-21]] · [[Turnos 2026-12-22]] · [[Turnos 2026-12-23]] · [[Turnos 2026-12-24]] (las anteriores en `docs/equipo/turnos/`)
 
 <!-- fin del índice: lo que se escriba debajo de esta línea se migra a notas con tools/cola_grafo.py -->
