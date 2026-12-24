@@ -27,7 +27,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-12-21]] (`docs/equipo/indicaciones/Indicaciones 2026-12-21.md`)
 - [[Indicaciones 2026-12-23]] (`docs/equipo/indicaciones/Indicaciones 2026-12-23.md`)
 
-## Vivas (45)
+## Vivas (44)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -74,14 +74,12 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F576]] | O3 | hecha | 2026-12-18 | Línea de crónica en el chat al cerrar la pelea de una escuadra |
 | [[F584]] | O3 | hecha | 2026-12-19 | La crónica en el libro: las últimas peleas de la escuadra en el Ledger |
 | [[F614]] | O7 | hecha | 2026-12-20 | Battle Planner v2, paso 2: pintar dónde forma cada escuadrón |
-| [[F656]] | O11 | lanzada | 2026-12-24 | Guerra declarada en el cebo de O11: `war:foreign` con el rojo movido por órdenes del juego |
 | [[F657]] | O3 | lanzada | 2026-12-24 | El caído se recoge solo sin rojo cerca (`carry:calm:N`) |
 
-## Cerradas recientes (20 de 623; todas en las notas de objetivo)
+## Cerradas recientes (20 de 624; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F636]] | O11 | NO PAGA |
 | [[F637]] | O7 | AVANZAR SE PLANTA — confirmado |
 | [[F638]] | O7 | (en [[Turnos 2026-12-22]]) CONFIRMA |
 | [[F639]] | O7 | Veredicto (analista, 2026-12-22): prueba de vida completa; regresión VERDE pero NO PISA → `advanceCharge = true` se queda por defecto, sin cerrar la d… |
@@ -101,6 +99,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F653]] | O3 | HECHA |
 | [[F654]] | O3 | HECHA |
 | [[F655]] | O7 | HECHA |
+| [[F656]] | O11 | NO |
 
 ## Objetivos
 
