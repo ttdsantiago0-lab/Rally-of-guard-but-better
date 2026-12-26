@@ -11538,6 +11538,16 @@
    ],
    "seeds": 30,
    "minutes": 4
+  },
+  "t668-rendicion": {
+   "scenarios": [
+    "t668-off-b24",
+    "t668-on-b24",
+    "t668-off-b16",
+    "t668-on-b16"
+   ],
+   "seeds": 30,
+   "minutes": 3
   }
  },
  "checks": [
@@ -183871,6 +183881,108 @@
     "formation": "LINE",
     "fireMode": "NORMAL",
     "mounted": false
+   }
+  },
+  {
+   "id": "t668-off-b24",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "ring",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "morale:conf:0.75"
+   ],
+   "note": "F668: t663-off + morale:conf:0.75, azul 24",
+   "blue": {
+    "kind": "guard",
+    "count": 24,
+    "role": "melee",
+    "rank": 0
+   },
+   "red": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 0,
+    "formation": "CIRCLE"
+   }
+  },
+  {
+   "id": "t668-on-b24",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "ring",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "surrender:on",
+    "morale:conf:0.75"
+   ],
+   "note": "F668: t663-on + morale:conf:0.75, azul 24",
+   "blue": {
+    "kind": "guard",
+    "count": 24,
+    "role": "melee",
+    "rank": 0
+   },
+   "red": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 0,
+    "formation": "CIRCLE"
+   }
+  },
+  {
+   "id": "t668-off-b16",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "ring",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "morale:conf:0.75"
+   ],
+   "note": "F668: t663-off + morale:conf:0.75, azul 16",
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "melee",
+    "rank": 0
+   },
+   "red": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 0,
+    "formation": "CIRCLE"
+   }
+  },
+  {
+   "id": "t668-on-b16",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "ring",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "surrender:on",
+    "morale:conf:0.75"
+   ],
+   "note": "F668: t663-on + morale:conf:0.75, azul 16",
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "melee",
+    "rank": 0
+   },
+   "red": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 0,
+    "formation": "CIRCLE"
    }
   }
  ]
