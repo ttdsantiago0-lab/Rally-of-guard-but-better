@@ -28,7 +28,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-12-23]] (`docs/equipo/indicaciones/Indicaciones 2026-12-23.md`)
 - [[Indicaciones 2026-12-26]] (`docs/equipo/indicaciones/Indicaciones 2026-12-26.md`)
 
-## Vivas (53)
+## Vivas (50)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -81,18 +81,12 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F673]] |  | no | 2026-12-26 | `/rally demo` paso 5: que la escuadra entre al refugio con el cuerno |
 | [[F674]] |  | hecha | 2026-12-26 | `/rally demo` paso 4: que la incursión termine y el plan se cumpla |
 | [[F676]] |  | hecha | 2026-12-26 | Tributo mínimo: altar que consagra el arma de un guardia |
-| [[F677]] |  | lanzada | 2026-12-26 | Retirada ordenada sin escudo de doctrina |
-| [[F679]] |  | lanzada | 2026-12-26 | La lanza da alcance a los guardias (ítem 3 de la demo) |
-| [[F680]] |  | lanzada | 2026-12-26 | Los guardias ponen minas en su puesto (ítem 1 de la demo) |
 | [[F681]] |  | pendiente | 2026-12-26 | `/rally demo`: el altar y el Tributo entran en la demo (sesión 4) |
 
-## Cerradas recientes (20 de 639; todas en las notas de objetivo)
+## Cerradas recientes (20 de 642; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F652]] | O11 | Veredicto (analista, 2026-12-23, lote `20261223-033557-t652-vida`, commit eea43a25, seed 90750, n = 8 por fila; solo la prueba de vida, la `regresion`… |
-| [[F653]] | O3 | HECHA |
-| [[F654]] | O3 | HECHA |
 | [[F655]] | O7 | HECHA |
 | [[F656]] | O11 | NO |
 | [[F657]] | O3 | NUNCA HAY CALMA |
@@ -109,7 +103,10 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F668]] | O3 | ROMPE Y NO SE RINDE |
 | [[F669]] |  | HECHA |
 | [[F675]] |  | NO |
+| [[F677]] |  | (en [[Turnos 2026-12-26]]) [[F677]] (paso 5), [[F679]] y [[F680]] siguen sin veredicto; si F677 sale NO, el paso 5 se quita y se le dice a David. |
 | [[F678]] |  | HECHA |
+| [[F679]] |  | (en [[Turnos 2026-12-26]]) [[F677]] (paso 5), [[F679]] y [[F680]] siguen sin veredicto; si F677 sale NO, el paso 5 se quita y se le dice a David. |
+| [[F680]] |  | (en [[Turnos 2026-12-26]]) [[F677]] (paso 5), [[F679]] y [[F680]] siguen sin veredicto; si F677 sale NO, el paso 5 se quita y se le dice a David. |
 
 ## Objetivos
 

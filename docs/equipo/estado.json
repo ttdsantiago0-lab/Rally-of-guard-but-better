@@ -76,7 +76,6 @@
     "Indicaciones 2026-12-26: demo /rally demo prioridad uno, entrega 3-ene; laboratorios solo si la desbloquean. Paso A = F669+F670; siguen pasos 1/4/6, elfos + paso 7, tributo; issue 'Demo lista' al final."
   ],
   "despachadas": [
-    "F636 (22-dic t12, Opus): hold:engageNear:foot:R (R 16/24), la linea abre fuego solo de cerca, seed 87300",
     "F637 (22-dic t13, Opus): plan 1 sostener y luego avanzar contra guardias 16/64 + horda, con/sin adv:stallCharge, seed 89300",
     "F638 (22-dic t14, Opus): 2.o lote de F637 (t637-plan1, seed 89500)",
     "F639 (22-dic t15, Opus): [instructions] advanceCharge a valor por defecto + regresion seed 89700 + t639-vida seed 89750",
@@ -105,7 +104,8 @@
     "F674 (26-dic t13, Opus): demo paso 4, la incursion termina y el plan se cumple, seeds 1 y 2, run 51900937400",
     "F675+F676 (26-dic t14, Opus): demo paso 5 2.o intento (fuerzas del paso 4 / rojo en la puerta) + tributo minimo (altar que consagra el arma, fuera de demo/), run 51902911986",
     "F677+F678 (26-dic t15, Opus): retirada ordenada sin escudo de doctrina (retreat:noShield, n=30, seed 93100 + regresion) + demo paso 6 diferencia visible del elite",
-    "F679+F680 (26-dic t16, Opus; un solo ejecutor, en cola tras F677/F678): lanza con alcance para guardias (seed 94100) + guardias ponen minas en HOLD (seed 94300), run 51907173736"
+    "F679+F680 (26-dic t16, Opus; un solo ejecutor, en cola tras F677/F678): lanza con alcance para guardias (seed 94100) + guardias ponen minas en HOLD (seed 94300), run 51907173736",
+    "F681 (26-dic t18, Opus): demo paso 6b, altar + Tributo en la escena y el cofre, seeds 1 y 2, run 51909801601"
   ],
   "lotes_en_curso": {},
   "pendiente_fable": [
@@ -122,7 +122,5 @@
   "fable_hoy": 2,
   "ultimo_fable": "2026-12-21T20:20:29Z",
   "regla_escolta": "LEVANTADA por David (#5, 18-dic 16:15Z); aplicada en F564. Historia: estado_archivo_2026-12-20.json",
-  "por_despachar": [
-    "F681 (demo: altar + Tributo en el paso 6) cuando termine F678 (las dos tocan demo/)"
-  ]
+  "por_despachar": []
 }
