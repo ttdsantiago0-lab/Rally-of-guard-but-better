@@ -80,7 +80,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F672]] |  | hecha | 2026-12-26 | `/rally demo`, paso C: paso 7 (banda de elfos de la linde) con crónica e informe |
 | [[F673]] |  | no | 2026-12-26 | `/rally demo` paso 5: que la escuadra entre al refugio con el cuerno |
 | [[F674]] |  | hecha | 2026-12-26 | `/rally demo` paso 4: que la incursión termine y el plan se cumpla |
-| [[F676]] |  | lanzada | 2026-12-26 | Tributo mínimo: altar que consagra el arma de un guardia |
+| [[F676]] |  | hecha | 2026-12-26 | Tributo mínimo: altar que consagra el arma de un guardia |
 | [[F677]] |  | pendiente | 2026-12-26 | Retirada ordenada sin escudo de doctrina |
 | [[F678]] |  | pendiente | 2026-12-26 | `/rally demo` paso 6: que la diferencia del Tirador de élite se vea |
 
