@@ -28,7 +28,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-12-23]] (`docs/equipo/indicaciones/Indicaciones 2026-12-23.md`)
 - [[Indicaciones 2026-12-26]] (`docs/equipo/indicaciones/Indicaciones 2026-12-26.md`)
 
-## Vivas (46)
+## Vivas (45)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -75,15 +75,13 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F576]] | O3 | hecha | 2026-12-18 | Línea de crónica en el chat al cerrar la pelea de una escuadra |
 | [[F584]] | O3 | hecha | 2026-12-19 | La crónica en el libro: las últimas peleas de la escuadra en el Ledger |
 | [[F614]] | O7 | hecha | 2026-12-20 | Battle Planner v2, paso 2: pintar dónde forma cada escuadrón |
-| [[F669]] |  | lanzada | 2026-12-26 | `/rally demo`, paso A: escena, guía de 7 pasos, pasos 2, 3 y 5, limpieza y archivo de opiniones |
 | [[F670]] |  | implementada | 2026-12-26 | Cuatro ítems mínimos: mina, saco de arena, lanza, cuerno de retirada |
 | [[F671]] |  | pendiente | 2026-12-26 | `/rally demo`, paso B: pasos 1 (cofre), 4 (mesa) y 6 (rasgo raro) |
 
-## Cerradas recientes (20 de 636; todas en las notas de objetivo)
+## Cerradas recientes (20 de 637; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F649]] | O7 | HECHA |
 | [[F650]] | O7 | confirmado: el lote corre, NO PISA la niebla |
 | [[F651]] | O3 | HECHA |
 | [[F652]] | O11 | Veredicto (analista, 2026-12-23, lote `20261223-033557-t652-vida`, commit eea43a25, seed 90750, n = 8 por fila; solo la prueba de vida, la `regresion`… |
@@ -103,6 +101,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F666]] | O7 | NO MIDE |
 | [[F667]] | O3 | NO MIDE |
 | [[F668]] | O3 | ROMPE Y NO SE RINDE |
+| [[F669]] |  | HECHA |
 
 ## Objetivos
 
