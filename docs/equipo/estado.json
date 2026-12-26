@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-26T05:28:00Z",
+  "ultimo_turno": "2026-12-26T06:05:00Z",
   "dia": "2026-12-26",
   "turnos_hoy": {
     "orquestador": 15,
@@ -76,7 +76,6 @@
     "Indicaciones 2026-12-26: demo /rally demo prioridad uno, entrega 3-ene; laboratorios solo si la desbloquean. Paso A = F669+F670; siguen pasos 1/4/6, elfos + paso 7, tributo; issue 'Demo lista' al final."
   ],
   "despachadas": [
-    "F634 (22-dic t10, Opus): hold:engageNear, linea que no dispara al rojo que avanza, seed 87300",
     "F635 (22-dic t11, Opus): hold:engageNear:foot, los montados del cebo no toman blanco, seed 87300",
     "F636 (22-dic t12, Opus): hold:engageNear:foot:R (R 16/24), la linea abre fuego solo de cerca, seed 87300",
     "F637 (22-dic t13, Opus): plan 1 sostener y luego avanzar contra guardias 16/64 + horda, con/sin adv:stallCharge, seed 89300",
@@ -105,7 +104,8 @@
     "F672 (26-dic t11, Opus): demo paso C, paso 7 (elfos de la linde + informe y cronica)",
     "F673 (26-dic t12, Opus): demo paso 5, solo 1/7 entra al refugio con el cuerno",
     "F674 (26-dic t13, Opus): demo paso 4, la incursion termina y el plan se cumple, seeds 1 y 2, run 51900937400",
-    "F675+F676 (26-dic t14, Opus): demo paso 5 2.o intento (fuerzas del paso 4 / rojo en la puerta) + tributo minimo (altar que consagra el arma, fuera de demo/), run 51902911986"
+    "F675+F676 (26-dic t14, Opus): demo paso 5 2.o intento (fuerzas del paso 4 / rojo en la puerta) + tributo minimo (altar que consagra el arma, fuera de demo/), run 51902911986",
+    "F677+F678 (26-dic t15, Opus): retirada ordenada sin escudo de doctrina (retreat:noShield, n=30, seed 93100 + regresion) + demo paso 6 diferencia visible del elite"
   ],
   "lotes_en_curso": {},
   "pendiente_fable": [
