@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-26T02:10:00Z",
+  "ultimo_turno": "2026-12-26T02:30:00Z",
   "dia": "2026-12-26",
   "turnos_hoy": {
     "orquestador": 2,
@@ -21,7 +21,7 @@
       "estancado": false
     },
     "O3": {
-      "cifra": "...NO ERA EL DESTINO (22-dic, seed 31300): mor-v3 carga 53 %, downedBack 42 %, carryTargetLifted/downedInDoor 0; 2.o fallo de la capacidad; sin intento | 22-dic t3 (Opus, lectura): congelado = rojo cerca (minEnemyDist 4,31 vs 5,98); GuardMeleeGoal pisa y para la navegacion del portador; F626 despachada (carry:v4, portador sin objetivo), seed 31300; sin intento | F626 NO ERA EL OBJETIVO (22-dic, seed 31300): carga v4 40 %, PathStolen sube; 3.er fallo -> issue #8 (opciones a-d); sin intento | F627 despachada (22-dic t4): ensayo escena 1 con herido wound:1:30 y HUIR, p24/v8/p48, seed 87100 | F627 EMPATE (22-dic, seed 87100): herido arquero vive 90/90 en pelear (techo); v8 huir +1,03 companeros sin ganar; a David en #8; sin intento | F628 despachada (22-dic t5): herido escudo wound:1:30:melee, seed 87100; sin intento | F628 HAY ESCENA solo en v8 (22-dic, seed 87100): escudo herido pelear 0,17 / huir 0,60 vivo (+3,5 EE), companeros +0,57 (+5,5 EE); huir no gana (0/30); p24 empate, p48 pelear gana; sin intento | F629 despachada (22-dic t6): 2.o lote v8 seed 88100; sin intento | F629 NO CONFIRMA por poco (22-dic, seed 88100): woundAlive +0,30 (+2,34 EE); union n=60 +0,37 (~4 EE), huir 0/60 gana; a David en #8 (t7); sin intento | 23-dic t2: David #8 funde RETIRARSE con HUIR (F651); se deja el refugio con hueco | F657 NUNCA HAY CALMA (24-dic): escenario sin final, no mide; sin intento | F660 despachada (26-dic t1): carry:calm:12 en pelea que termina (rojo 3/5), seed 31300; sin intento",
+      "cifra": "...ra): congelado = rojo cerca (minEnemyDist 4,31 vs 5,98); GuardMeleeGoal pisa y para la navegacion del portador; F626 despachada (carry:v4, portador sin objetivo), seed 31300; sin intento | F626 NO ERA EL OBJETIVO (22-dic, seed 31300): carga v4 40 %, PathStolen sube; 3.er fallo -> issue #8 (opciones a-d); sin intento | F627 despachada (22-dic t4): ensayo escena 1 con herido wound:1:30 y HUIR, p24/v8/p48, seed 87100 | F627 EMPATE (22-dic, seed 87100): herido arquero vive 90/90 en pelear (techo); v8 huir +1,03 companeros sin ganar; a David en #8; sin intento | F628 despachada (22-dic t5): herido escudo wound:1:30:melee, seed 87100; sin intento | F628 HAY ESCENA solo en v8 (22-dic, seed 87100): escudo herido pelear 0,17 / huir 0,60 vivo (+3,5 EE), companeros +0,57 (+5,5 EE); huir no gana (0/30); p24 empate, p48 pelear gana; sin intento | F629 despachada (22-dic t6): 2.o lote v8 seed 88100; sin intento | F629 NO CONFIRMA por poco (22-dic, seed 88100): woundAlive +0,30 (+2,34 EE); union n=60 +0,37 (~4 EE), huir 0/60 gana; a David en #8 (t7); sin intento | 23-dic t2: David #8 funde RETIRARSE con HUIR (F651); se deja el refugio con hueco | F657 NUNCA HAY CALMA (24-dic): escenario sin final, no mide; sin intento | F660 despachada (26-dic t1): carry:calm:12 en pelea que termina (rojo 3/5), seed 31300; sin intento | F660 CALMA NO CUESTA (26-dic, seed 31300): r5 downedSaved -0,10 (-0,7 EE), techo de victoria; sin intento | F662 despachada (26-dic t2): rojo 6/8, seed 31300; sin intento",
       "intentos": 0,
       "estancado": false
     },
@@ -75,7 +75,6 @@
     "F656 NO reportado a David en #8 (26-dic): war:foreign no va al juego salvo que David lo pida."
   ],
   "despachadas": [
-    "F623 (21-dic t9, Opus): 2.a semilla del control m0 de F621 + distancia 40/80 x caballo si/no, seed 85900, sin Java",
     "F624 (21-dic t10, Opus): regresion tras 18 commits de Java, cierra la meta de O11, seed 86100",
     "F625 (22-dic t2, Opus): el caido, destino caminable del portador (carry:v3) + nulo vs parcial, seed 31300",
     "F626 (22-dic t3, Opus): el portador no acepta objetivo (carry:v4) + carrierTargetSet/PathStolen, seed 31300",
@@ -104,7 +103,8 @@
     "F650 (22-dic t26, Opus): producto, niebla paso 2, parte interceptado (D-0034), sin lote",
     "F651,F652,F653 (23-dic t2, Opus; un solo ejecutor): decisiones de David del 23-dic: RETIRARSE = HUIR (#8), routTarget por defecto + regresion seed 90700 (#7), lista de prueba a mano (#6)",
     "F654,F655,F656,F657 (24-dic t3, Opus; un solo ejecutor): Retirada vieja fuera de la barra, el capitan dice la orden (producto); war:foreign en el cebo de O11 + regresion (seed 87300/90700); rescate en calma carry:calm:12 (seed 31300)",
-    "F658,F659,F660 (26-dic t1, Opus; un solo ejecutor): la linea que se dobla vs r40 (seed 90200), fantasma de la orden (producto), rescate en calma con pelea que termina (seed 31300)"
+    "F658,F659,F660 (26-dic t1, Opus; un solo ejecutor): la linea que se dobla vs r40 (seed 90200), fantasma de la orden (producto), rescate en calma con pelea que termina (seed 31300)",
+    "F661,F662,F663 (26-dic t2, Opus; un solo ejecutor): vista del aguila (producto), rescate en calma con rojo 6/8 (seed 31300), rendicion del rodeado con clave apagada (seed 91300)"
   ],
   "lotes_en_curso": {},
   "pendiente_fable": [
