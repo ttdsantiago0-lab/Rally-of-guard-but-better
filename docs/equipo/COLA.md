@@ -75,8 +75,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F584]] | O3 | hecha | 2026-12-19 | La crónica en el libro: las últimas peleas de la escuadra en el Ledger |
 | [[F614]] | O7 | hecha | 2026-12-20 | Battle Planner v2, paso 2: pintar dónde forma cada escuadrón |
 | [[F661]] | O7 | pendiente | 2026-12-26 | Vista del águila: cámara cenital al mandar en modo general |
-| [[F662]] | O3 | pendiente | 2026-12-26 | Rescate en calma con una pelea dura (r6/r8) |
-| [[F663]] | O3 | pendiente | 2026-12-26 | Rendición del rodeado |
+| [[F662]] | O3 | lanzada | 2026-12-26 | Rescate en calma con una pelea dura (r6/r8) |
+| [[F663]] | O3 | lanzada | 2026-12-26 | Rendición del rodeado |
 
 ## Cerradas recientes (20 de 628; todas en las notas de objetivo)
 
