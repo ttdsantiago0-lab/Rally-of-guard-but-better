@@ -82,6 +82,8 @@ public final class DemoGuide {
     private static final Set<UUID> SHOOTERS = ConcurrentHashMap.newKeySet();
     /** F672 step 7: how long the fight lasts at most, in ticks; owners whose scene is in step 7 (a cheap event filter). */
     public static final int ELVES_TICKS = 120 * 20;
+    /** F673: step 5 counts who is inside the refuge this long after the horn. */
+    public static final int REFUGE_TICKS = 20 * 20;
     private static final Set<UUID> ELVES_ON = ConcurrentHashMap.newKeySet();
     private static final int CHECK_EVERY = 10, BAR_EVERY = 40;
     /** Fake players of the CI rehearsal (not in the player list), by id. */
@@ -526,7 +528,9 @@ public final class DemoGuide {
             case 7 -> now - s.stepStart >= ELVES_TICKS || DemoScene.livingCount(level, s.enemies) == 0;
             case 2 -> s.lineAt >= s.stepStart && arrived(alive, s.lineAt, null) >= 4;
             case 3 -> squadMoved(level, s, s.lancers) && squadMoved(level, s, s.archers);
-            case 5 -> s.retreatAt >= s.stepStart && inRefuge(alive, s) >= 1;
+            // F673: measured 20 s after the horn (or when every guard is in), not the moment the first one enters.
+            case 5 -> s.retreatAt >= s.stepStart && inRefuge(alive, s) >= 1
+                    && (inRefuge(alive, s) + insideAlready(alive, s) >= alive.size() || now - s.retreatAt >= REFUGE_TICKS);
             default -> false;
         };
         if (done) {
@@ -560,7 +564,8 @@ public final class DemoGuide {
                         + DemoScene.alive(level, s.lancers).size() + ", arqueros "
                         + arrived(DemoScene.alive(level, s.archers), s.stepStart, s.startPos) + "/"
                         + DemoScene.alive(level, s.archers).size() + " llegaron a un puesto nuevo a 4+ bloques";
-                case 5 -> inRefuge(alive, s) + "/" + alive.size() + " entraron al refugio (" + s.insideAtRetreat.size()
+                case 5 -> "dentro " + (inRefuge(alive, s) + insideAlready(alive, s)) + "/" + alive.size() + "; "
+                        + inRefuge(alive, s) + "/" + alive.size() + " entraron al refugio (" + s.insideAtRetreat.size()
                         + " ya estaban dentro), "
                         + (now - s.retreatAt) / 20 + " s después de la retirada; enemigos vivos "
                         + DemoScene.livingCount(level, s.enemies);
@@ -665,6 +670,12 @@ public final class DemoGuide {
         List<Guard> members = DemoScene.alive(level, squad);
         if (members.isEmpty()) return false;
         return arrived(members, s.stepStart, s.startPos) >= Math.min(3, members.size());
+    }
+
+    private static int insideAlready(List<Guard> guards, DemoState.Scene s) {
+        int n = 0;
+        for (Guard g : guards) if (s.insideAtRetreat.contains(g.getUUID())) n++;
+        return n;
     }
 
     private static int inRefuge(List<Guard> guards, DemoState.Scene s) {

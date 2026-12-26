@@ -97,7 +97,9 @@ public final class DemoScene {
         place(level, s, door.above(2), wall); // the lintel
         s.refugeMin = new BlockPos(cx - 2, y0, hz - 2);
         s.refugeMax = new BlockPos(cx + 2, y0 + 2, hz + 2);
-        BlockPos banner = new BlockPos(cx, surface(level, cx, hz - 1), hz - 1);
+        // F673: on the refuge's floor. surface() here (after the roof) put the banner ON the roof, so the retreat's
+        // flood fill (GuardPosts.reachableSpots from the HQ block) handed out roof spots and almost nobody got in.
+        BlockPos banner = new BlockPos(cx, y0, hz - 1);
         place(level, s, banner, Blocks.WHITE_BANNER.defaultBlockState());
 
         // The table with the scroll, and the (still empty) chest of step 1.
