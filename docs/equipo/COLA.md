@@ -28,7 +28,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-12-23]] (`docs/equipo/indicaciones/Indicaciones 2026-12-23.md`)
 - [[Indicaciones 2026-12-26]] (`docs/equipo/indicaciones/Indicaciones 2026-12-26.md`)
 
-## Vivas (52)
+## Vivas (51)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -81,15 +81,13 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F673]] |  | no | 2026-12-26 | `/rally demo` paso 5: que la escuadra entre al refugio con el cuerno |
 | [[F674]] |  | hecha | 2026-12-26 | `/rally demo` paso 4: que la incursión termine y el plan se cumpla |
 | [[F676]] |  | hecha | 2026-12-26 | Tributo mínimo: altar que consagra el arma de un guardia |
-| [[F684]] | O3 | lanzada | 2026-12-26 | Rendición: la condición de cerco que de verdad se cumple |
 | [[F685]] | O2 | lanzada | 2026-12-26 | El saco de arena: ¿para algo una ballesta? |
 | [[F686]] | O11 | lanzada | 2026-12-26 | Minas de los guardias contra una carga: ¿pagan? |
 
-## Cerradas recientes (20 de 645; todas en las notas de objetivo)
+## Cerradas recientes (20 de 646; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F658]] | O7 | IGUAL |
 | [[F659]] | O7 | HECHA |
 | [[F660]] | O3 | CALMA NO CUESTA |
 | [[F661]] | O7 | (en [[Turnos 2026-12-26]]) Ejecutor de [[F661]]–[[F663]] terminado (build verde 5bcf7c0c): sale [[F664]] de `por_despachar`. [[F662]] NO MIDE: O3 sin intento; |
@@ -109,6 +107,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F681]] |  | HECHA |
 | [[F682]] |  | NO |
 | [[F683]] |  | HECHA |
+| [[F684]] | O3 | SE RINDEN, solo en un brazo |
 
 ## Objetivos
 
