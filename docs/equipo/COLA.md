@@ -106,7 +106,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F687]] | O7 | CUESTA |
 | [[F688]] | O11 | NO MIDE |
 | [[F689]] | O3 | NO |
-| [[F690]] | O11 | (en [[Turnos 2026-12-26]]) [[F688]] NO MIDE (no lanzada): 8 arqueros matan una carga de ≤ 14 antes de la franja de minas. [[F690]] la rehace con |
+| [[F690]] | O11 | (en [[Turnos 2026-12-26]]) Ejecutor F690 (modelo Opus 5.5) — NO LANZADO |
 
 ## Objetivos
 
