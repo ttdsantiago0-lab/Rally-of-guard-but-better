@@ -27,7 +27,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-12-21]] (`docs/equipo/indicaciones/Indicaciones 2026-12-21.md`)
 - [[Indicaciones 2026-12-23]] (`docs/equipo/indicaciones/Indicaciones 2026-12-23.md`)
 
-## Vivas (46)
+## Vivas (45)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -74,15 +74,13 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F576]] | O3 | hecha | 2026-12-18 | Línea de crónica en el chat al cerrar la pelea de una escuadra |
 | [[F584]] | O3 | hecha | 2026-12-19 | La crónica en el libro: las últimas peleas de la escuadra en el Ledger |
 | [[F614]] | O7 | hecha | 2026-12-20 | Battle Planner v2, paso 2: pintar dónde forma cada escuadrón |
-| [[F665]] | O3 | pendiente | 2026-12-26 | Rasgos raros, paso 1: se ganan por uso, se ven en el Ledger (Tirador de élite y Superviviente) |
 | [[F666]] | O7 | lanzada | 2026-12-26 | La línea que se dobla contra un rojo que rompe al asalto (52 / 64 rango 5) |
 | [[F667]] | O3 | lanzada | 2026-12-26 | Rescate en calma con tiempo para recoger y un rojo que remata |
 
-## Cerradas recientes (20 de 632; todas en las notas de objetivo)
+## Cerradas recientes (20 de 633; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F645]] | O7 | CUESTA |
 | [[F646]] | O7 | INTERMEDIO (ni PAGA ni IGUAL; el catálogo de la pinza no se cierra) |
 | [[F647]] | O7 | ESCENARIO SIN DISCRIMINACIÓN |
 | [[F648]] | O7 | CUESTA |
@@ -102,6 +100,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F662]] | O3 | NO MIDE |
 | [[F663]] | O3 | (en [[Turnos 2026-12-26]]) Ejecutor de [[F661]]–[[F663]] terminado (build verde 5bcf7c0c): sale [[F664]] de `por_despachar`. [[F662]] NO MIDE: O3 sin intento; |
 | [[F664]] | O11 | NO |
+| [[F665]] | O3 | HECHA |
 
 ## Objetivos
 
