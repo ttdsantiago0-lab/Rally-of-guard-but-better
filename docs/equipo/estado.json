@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-26T07:35:00Z",
+  "ultimo_turno": "2026-12-26T08:05:00Z",
   "dia": "2026-12-26",
   "turnos_hoy": {
     "orquestador": 24,
@@ -73,7 +73,7 @@
     "Escena 1: F629 NO CONFIRMA por poco (union n=60) -> sin respuesta de David en #8.",
     "Civitas (Indicaciones 2026-12-23 punto 2): 1 capitan = F655; pendientes 2 fantasma de la orden (reusar puntos de F614), 3 linea que se dobla (O7), 4 vista del aguila, 5 rendicion del rodeado (clave apagada).",
     "F656 NO reportado a David en #8 (26-dic): war:foreign no va al juego salvo que David lo pida.",
-    "Indicaciones 2026-12-26: demo /rally demo prioridad uno, entrega 3-ene; laboratorios solo si la desbloquean. Paso A = F669+F670; siguen pasos 1/4/6, elfos + paso 7, tributo; issue 'Demo lista' al final."
+    "Indicaciones 2026-12-26: demo /rally demo ENTREGADA en issue #9 (26-dic t25, commit 8d4714a8, 6 pasos; paso del cuerno quitado). Falta: permiso de David para instalar y sus notas bien/mal. Laboratorios se reabren."
   ],
   "despachadas": [
     "F639 (22-dic t15, Opus): [instructions] advanceCharge a valor por defecto + regresion seed 89700 + t639-vida seed 89750",
