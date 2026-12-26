@@ -81,7 +81,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F673]] |  | no | 2026-12-26 | `/rally demo` paso 5: que la escuadra entre al refugio con el cuerno |
 | [[F674]] |  | hecha | 2026-12-26 | `/rally demo` paso 4: que la incursión termine y el plan se cumpla |
 | [[F676]] |  | hecha | 2026-12-26 | Tributo mínimo: altar que consagra el arma de un guardia |
-| [[F682]] |  | pendiente | 2026-12-26 | La mina propia no daña a los nuestros |
+| [[F682]] |  | lanzada | 2026-12-26 | La mina propia no daña a los nuestros |
 
 ## Cerradas recientes (20 de 644; todas en las notas de objetivo)
 
