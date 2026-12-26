@@ -28,7 +28,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-12-23]] (`docs/equipo/indicaciones/Indicaciones 2026-12-23.md`)
 - [[Indicaciones 2026-12-26]] (`docs/equipo/indicaciones/Indicaciones 2026-12-26.md`)
 
-## Vivas (50)
+## Vivas (49)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -81,13 +81,11 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F673]] |  | no | 2026-12-26 | `/rally demo` paso 5: que la escuadra entre al refugio con el cuerno |
 | [[F674]] |  | hecha | 2026-12-26 | `/rally demo` paso 4: que la incursión termine y el plan se cumpla |
 | [[F676]] |  | hecha | 2026-12-26 | Tributo mínimo: altar que consagra el arma de un guardia |
-| [[F689]] | O3 | lanzada | 2026-12-26 | Retirada ordenada: que el lancero no siga al escudo ajeno |
 
-## Cerradas recientes (20 de 651; todas en las notas de objetivo)
+## Cerradas recientes (20 de 652; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F664]] | O11 | NO |
 | [[F665]] | O3 | HECHA |
 | [[F666]] | O7 | NO MIDE |
 | [[F667]] | O3 | NO MIDE |
@@ -106,6 +104,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F686]] | O11 | NO MIDE |
 | [[F687]] | O7 | CUESTA |
 | [[F688]] | O11 | NO MIDE |
+| [[F689]] | O3 | NO |
 | [[F690]] | O11 | (en [[Turnos 2026-12-26]]) [[F688]] NO MIDE (no lanzada): 8 arqueros matan una carga de ≤ 14 antes de la franja de minas. [[F690]] la rehace con |
 
 ## Objetivos
