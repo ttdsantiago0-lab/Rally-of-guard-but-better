@@ -311,6 +311,12 @@ public final class DemoScene {
             ForceRegistry.Force f = forces.find(s.owner, name);
             if (f != null && Plans.active(f) != null) Plans.cancel(f);
         }
+        // F674: the raid's AGGRESSIVE stance goes back to what each guard had before it.
+        if (!s.stanceBefore.isEmpty()) {
+            net.hfstack.rallyguard.contract.StanceRegistry stances = net.hfstack.rallyguard.contract.StanceRegistry.get(level);
+            s.stanceBefore.forEach(stances::setStance);
+            s.stanceBefore.clear();
+        }
     }
 
     /** Step 4's raid: four pillagers and three vindicators from the south (the side away from the refuge). */
@@ -332,6 +338,15 @@ public final class DemoScene {
             Guard nearest = null;
             for (Guard g : ours) if (nearest == null || g.distanceToSqr(m) < nearest.distanceToSqr(m)) nearest = g;
             if (nearest != null) m.setTarget(nearest);
+        }
+        // F674: with the default DEFENSIVE stance a guard only answers whoever hits it, so the last raider - shooting at
+        // a guard whose morale broke (PASSIVE, falling back) - was never taken by the guards beside it (ensayo seed 3:
+        // a pillager 5 b from a posted lancer for 80 s, every guard "sin blanco"). The raid is the line's fight: while it
+        // lasts the demo squads stand AGGRESSIVE (they take any monster within their post leash); endPlans puts it back.
+        net.hfstack.rallyguard.contract.StanceRegistry stances = net.hfstack.rallyguard.contract.StanceRegistry.get(level);
+        for (Guard g : ours) {
+            s.stanceBefore.putIfAbsent(g.getUUID(), stances.stanceOf(g.getUUID()));
+            stances.setStance(g.getUUID(), net.hfstack.rallyguard.contract.Stance.AGGRESSIVE);
         }
         s.raidIn = true;
         s.raidSize = s.enemies.size();
@@ -359,6 +374,50 @@ public final class DemoScene {
                     .append(String.format(java.util.Locale.ROOT, " (%.0f, %.0f, y%+.0f)", m.getX() - s.centre.getX() - 0.5D,
                             m.getZ() - s.centre.getZ() - 0.5D, m.getY() - s.centre.getY()))
                     .append(m.getTarget() == null ? " sin blanco" : " con blanco");
+        }
+        return b.toString();
+    }
+
+    /**
+     * F674: step 4's trace for the rehearsal's notes - each living raider (type, place, health), its target (what, how
+     * far), and the nearest demo guard (how far, its own target, how far it stands from its post).
+     */
+    public static String raidTrace(ServerLevel level, DemoState.Scene s) {
+        StringBuilder b = new StringBuilder();
+        List<Guard> ours = aliveGuards(level, s);
+        double ox = s.centre.getX() + 0.5D, oz = s.centre.getZ() + 0.5D;
+        for (UUID id : s.enemies) {
+            if (!(level.getEntity(id) instanceof net.minecraft.world.entity.Mob m) || !m.isAlive()) continue;
+            net.minecraft.world.entity.LivingEntity t = m.getTarget();
+            Guard near = null;
+            for (Guard g : ours) if (near == null || g.distanceToSqr(m) < near.distanceToSqr(m)) near = g;
+            b.append(b.length() == 0 ? "" : " | ").append(m.getType().toShortString())
+                    .append(String.format(java.util.Locale.ROOT, " (%.0f, %.0f, y%+.0f) %.0f hp", m.getX() - ox, m.getZ() - oz,
+                            m.getY() - s.centre.getY(), m.getHealth()))
+                    .append(t == null ? " sin blanco" : String.format(java.util.Locale.ROOT, " -> %s%s a %.0f b",
+                            t.getType().toShortString(), t.isAlive() ? "" : " muerto", Math.sqrt(t.distanceToSqr(m))));
+            if (near != null) {
+                BlockPos post = near.getPatrolPos();
+                net.minecraft.world.entity.LivingEntity nt = near.getTarget();
+                b.append(String.format(java.util.Locale.ROOT, "; guardia más cerca a %.0f b", Math.sqrt(near.distanceToSqr(m))))
+                        .append(nt == null ? " sin blanco" : nt == m ? " con este blanco" : " con otro blanco")
+                        .append(post == null || !near.isPatrolling() ? " sin puesto"
+                                : String.format(java.util.Locale.ROOT, ", puesto a %.0f b de él y a %.0f b del asaltante",
+                                Math.sqrt(near.distanceToSqr(Vec3.atBottomCenterOf(post))),
+                                Math.sqrt(m.distanceToSqr(Vec3.atBottomCenterOf(post)))));
+                b.append("; ").append(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(near.getMainHandItem().getItem()).getPath())
+                        .append(net.hfstack.rallyguard.combat.GuardPack.isOutOfAmmo(near) ? " sin munición" : "")
+                        .append(net.hfstack.rallyguard.order.CommandTargeting.wouldAccept(near, m) ? "" : " no lo acepta")
+                        .append(near.getSensing().hasLineOfSight(m) ? "" : " sin línea de vista")
+                        .append(net.hfstack.rallyguard.tactics.Tactics.isRetreating(near) ? " replegándose" : "")
+                        .append(net.hfstack.rallyguard.contract.DirectiveRegistry.get(level).directiveOf(near.getUUID()).holdFire() ? " alto el fuego" : "")
+                        .append(" postura ").append(net.hfstack.rallyguard.morale.Morale.limitStance(near.getUUID(),
+                                net.hfstack.rallyguard.command.InstructionRunner.effectiveStance(near.getUUID(),
+                                        net.hfstack.rallyguard.contract.StanceRegistry.get(level).stanceOf(near.getUUID()))))
+                        .append(m.getTarget() == near ? " (es su blanco)" : "")
+                        .append(m instanceof Pillager pl && pl.isChargingCrossbow() ? "; ballesta cargando" : "")
+                        .append(t != null && m.getSensing().hasLineOfSight(t) ? "" : "; el asaltante no ve su blanco");
+            }
         }
         return b.toString();
     }

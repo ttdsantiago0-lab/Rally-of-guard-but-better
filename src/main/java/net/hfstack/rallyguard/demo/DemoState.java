@@ -76,6 +76,9 @@ public final class DemoState extends SavedData {
         public long lancersPlanAt = Long.MIN_VALUE, archersPlanAt = Long.MIN_VALUE;
         public boolean raidIn;
         public int raidSize;
+        /** F674 step 4: each demo guard's stance before the raid made it AGGRESSIVE (put back when the step ends; not
+         *  saved - after a restart the step starts over and the raid is armed again). */
+        public final Map<UUID, net.hfstack.rallyguard.contract.Stance> stanceBefore = new HashMap<>();
         /** F671: demo mines / sandbags the owner placed in the scene (recorded in {@link #blocks} too), any step. */
         public int minesPlaced, sandbagsPlaced;
         public final List<BlockPos> mines = new ArrayList<>();

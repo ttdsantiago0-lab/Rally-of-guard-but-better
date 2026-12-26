@@ -180,6 +180,12 @@ public final class DemoRehearsal {
             }
             case 4 -> {
                 if (stepTicks == ACT_AT) table(level, s, cx, cz);
+                // F674: every 20 s after the raid came in, where each raider is and who is on it (the notes keep it).
+                if (s.raidIn && stepTicks % 400 == 0 && DemoScene.livingCount(level, s.enemies) > 0) {
+                    String trace = "Paso 4, " + stepTicks / 20 + " s: " + DemoScene.raidTrace(level, s);
+                    LOG.info("[rallyguard] demo {}", trace);
+                    NOTES.add(trace);
+                }
             }
             case 2 -> {
                 if (stepTicks == ACT_AT) {
