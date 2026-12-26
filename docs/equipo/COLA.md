@@ -98,7 +98,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F661]] | O7 | (en [[Turnos 2026-12-26]]) Ejecutor de [[F661]]–[[F663]] terminado (build verde 5bcf7c0c): sale [[F664]] de `por_despachar`. [[F662]] NO MIDE: O3 sin intento; |
 | [[F662]] | O3 | NO MIDE |
 | [[F663]] | O3 | (en [[Turnos 2026-12-26]]) Ejecutor de [[F661]]–[[F663]] terminado (build verde 5bcf7c0c): sale [[F664]] de `por_despachar`. [[F662]] NO MIDE: O3 sin intento; |
-| [[F664]] | O11 | (en [[Turnos 2026-12-26]]) Ejecutor de [[F661]]–[[F663]] terminado (build verde 5bcf7c0c): sale [[F664]] de `por_despachar`. [[F662]] NO MIDE: O3 sin intento; |
+| [[F664]] | O11 | NO |
 
 ## Objetivos
 
