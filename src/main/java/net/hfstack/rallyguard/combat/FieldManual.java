@@ -47,6 +47,9 @@ public final class FieldManual {
     /** F677 (sim only, tag retreat:noShield): no doctrine shield while an ordered retreat is under way (as the key
      *  shieldDuringRetreat = false). False outside the simulation. */
     public static boolean simRetreatNoShield;
+    /** F689 (sim only, tag retreat:noFollow): an owned guard with an ordered retreat under way does not start Guard
+     *  Villagers' FollowShieldGuards (as the key followShieldDuringRetreat = false). False outside the simulation. */
+    public static boolean simRetreatNoFollow;
     /** F94 (sim only): off:rankBand drops the rank distance band (want * 1.6 / 1.4; maxRange stays), off:outnumbered
      *  drops AdvancedCore step 4 (threatsNear >= 3 * alliesNear -> RETREAT). False outside the simulation. */
     public static boolean simNoRankBand, simNoOutnumbered;
@@ -321,6 +324,19 @@ public final class FieldManual {
     private static boolean retreatHoldsShield(Guard g) {
         if (!simRetreatNoShield && RallyConfig.on(RallyConfig.SHIELD_DURING_RETREAT)) return false;
         return net.hfstack.rallyguard.order.RetreatPlanner.retreating(g);
+    }
+
+    /**
+     * F689: true = {@code mixin/GuardFollowShieldMixin} answers "no" to Guard Villagers' FollowShieldGuards#canUse for
+     * this guard: owned, with an ordered retreat under way ({@link net.hfstack.rallyguard.order.RetreatPlanner#retreating}).
+     * Only with tag retreat:noFollow or the key followShieldDuringRetreat = false. Counts {@code act:followShieldBlocked}.
+     */
+    public static boolean blocksFollowShield(Guard g) {
+        if (g == null || g.getOwnerId() == null) return false;
+        if (!simRetreatNoFollow && RallyConfig.on(RallyConfig.FOLLOW_SHIELD_DURING_RETREAT)) return false;
+        if (!net.hfstack.rallyguard.order.RetreatPlanner.retreating(g)) return false;
+        net.hfstack.rallyguard.debug.SimProbe.count(g, "act:followShieldBlocked");
+        return true;
     }
 
     public static void forget(UUID id) {

@@ -11678,6 +11678,15 @@
    ],
    "seeds": 3,
    "minutes": 2
+  },
+  "t689-seguir-retirada": {
+   "scenarios": [
+    "t689-con",
+    "t689-nofollow",
+    "t689-nofollow-noshield"
+   ],
+   "seeds": 30,
+   "minutes": 2
   }
  },
  "checks": [
@@ -185573,6 +185582,114 @@
     "fireMode": "NORMAL",
     "mounted": false
    }
+  },
+  {
+   "terrain": "flat",
+   "distance": 17,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:pillager",
+    "food:pack",
+    "arena:160",
+    "refuge:30",
+    "refuge:house",
+    "nostuck",
+    "fullTime",
+    "hornAt:10",
+    "redNbt:{attributes:[{id:\"minecraft:generic.max_health\",base:120.0d}]}"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 12,
+    "role": "mix:shield=6,archer=6",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 6,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "id": "t689-con",
+   "note": "F689: retirada ordenada bajo ballestas, FollowShieldGuards, brazo con"
+  },
+  {
+   "terrain": "flat",
+   "distance": 17,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:pillager",
+    "food:pack",
+    "arena:160",
+    "refuge:30",
+    "refuge:house",
+    "nostuck",
+    "fullTime",
+    "hornAt:10",
+    "redNbt:{attributes:[{id:\"minecraft:generic.max_health\",base:120.0d}]}",
+    "retreat:noFollow"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 12,
+    "role": "mix:shield=6,archer=6",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 6,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "id": "t689-nofollow",
+   "note": "F689: retirada ordenada bajo ballestas, FollowShieldGuards, brazo nofollow"
+  },
+  {
+   "terrain": "flat",
+   "distance": 17,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:pillager",
+    "food:pack",
+    "arena:160",
+    "refuge:30",
+    "refuge:house",
+    "nostuck",
+    "fullTime",
+    "hornAt:10",
+    "redNbt:{attributes:[{id:\"minecraft:generic.max_health\",base:120.0d}]}",
+    "retreat:noFollow",
+    "retreat:noShield"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 12,
+    "role": "mix:shield=6,archer=6",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 6,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "id": "t689-nofollow-noshield",
+   "note": "F689: retirada ordenada bajo ballestas, FollowShieldGuards, brazo nofollow-noshield"
   }
  ]
 }

@@ -42,7 +42,7 @@ the "don't break these things" summary.
   `mixin/GuardHeroOfTheVillageMixin` (Hero of the Village no longer shields anyone
   from owned guards); `mixin/sim/MobAiLodMixin` (F127, SIMULATION ONLY: skips
   `Mob#serverAiStep` for sim mobs under tag `lod:ai:N:D`; off everywhere else);
-  `mixin/sim/GuardMeleeSyncMixin` (F193/F232, IN PLAY by default since F232, key `[combat] meleeSync`: owned guard holds a melee blow while the target is in i-frames; `require = 0`; sim tags `melee:sync` / `off:meleeSync` force it; F679 adds a RETURN inject there: an owned guard with a spear strikes from +1 block, key `[items] spearReach`).
+  `mixin/sim/GuardMeleeSyncMixin` (F193/F232, IN PLAY by default since F232, key `[combat] meleeSync`: owned guard holds a melee blow while the target is in i-frames; `require = 0`; sim tags `melee:sync` / `off:meleeSync` force it; F679 adds a RETURN inject there: an owned guard with a spear strikes from +1 block, key `[items] spearReach`); `mixin/GuardFollowShieldMixin` (F689: an owned guard in an ordered retreat does not start GV's `FollowShieldGuards`; key `[fieldManual] followShieldDuringRetreat`, default true = off; sim tag `retreat:noFollow`; `require = 0`).
 - Only delete files after explicit permission in-session; this repo has no
   standing blanket delete permission.
 
@@ -108,6 +108,8 @@ Key packages under `src/main/java/net/hfstack/rallyguard/`:
   `FormationRegistry`/roster state when a guard entity is removed.
 
 ## Current status (as of 2026-11-08)
+
+- 2026-12-26 (PORTING_PLAN.md §54): F689 mixin `GuardFollowShieldMixin` behind `retreat:noFollow` (lancers vs GV's phalanx goal in a retreat).
 
 - 2026-12-26 (PORTING_PLAN.md §53): F682 a mine never hurts its owner's side (`[items] mineSparesOwner`); F683 the demo
   has 6 steps (the horn/refuge step is gone; rare trait = 5 + 5b, elves = 6).

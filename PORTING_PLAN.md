@@ -2785,3 +2785,12 @@ captures and exhaustive switches still checked). Every new system has a `RallyCo
   pillagers (`DemoScene.armEnemy`), the refuge trace, `DemoGuide.onRetreat` and its call in `RetreatHorn.blow`. Lang
   keys renumbered (`step.6/7` -> `step.5/6`, `sub6b` -> `sub5b`) in the four languages. The rehearsal's `repetir` moved
   to step 2 (at 1 s, before its LINE muster at 2 s).
+
+## 54. F689 retreat without following someone else's shield (2026-12-26)
+- Guard Villagers' `Guard$FollowShieldGuards` (priority 6, no flags) starts whenever a guard within 8 blocks blocks and
+  the follower has no `ProjectileWeaponItem`, and `moveTo`s toward it: it took the lancers off the retreat path (F671-
+  F677), not the archers. New narrow mixin `mixin/GuardFollowShieldMixin` (HEAD of `canUse`, `remap = false`,
+  `require = 0`, field `taskOwner` verified in GV 1.21.1 source) answers "no" through `FieldManual.blocksFollowShield`:
+  owned guard + `RetreatPlanner.retreating`. Key `[fieldManual] followShieldDuringRetreat` (true = as before), sim tag
+  `retreat:noFollow`, counter `act:followShieldBlocked`. Generator `gen-seguir689` (t689-seguir-retirada: con,
+  nofollow, nofollow-noshield; copies t677-con, n = 30, seed 93100 paired with F677). Compiled and probed locally.

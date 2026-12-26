@@ -5,6 +5,7 @@
   "mixins": [
     "GuardHeroOfTheVillageMixin",
     "GuardRaiseShieldMixin",
+    "GuardFollowShieldMixin",
     "sim.MobAiLodMixin",
     "sim.GuardMeleeSyncMixin"
   ],
