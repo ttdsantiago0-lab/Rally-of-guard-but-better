@@ -3,7 +3,7 @@
   "ultimo_turno": "2026-12-26T02:30:00Z",
   "dia": "2026-12-26",
   "turnos_hoy": {
-    "orquestador": 2,
+    "orquestador": 3,
     "ejecutor": 2,
     "analista": 2
   },
@@ -114,7 +114,7 @@
     "8. O11: F656 NO (war:foreign empeora el cebo con ordenes del juego; reportado a David en #8 el 26-dic). 4 fallos del cebo con el rojo movido por orden del juego: leer el codigo de ADVANCE/MANTENER_LINEA (por que la linea no alcanza: noneInReach 16, leash 6)."
   ],
   "ultimo_por_rol": {
-    "orquestador": "2026-12-26T02:14:12Z",
+    "orquestador": "2026-12-26T02:25:03Z",
     "ejecutor": "2026-12-26T02:16:52Z",
     "analista": "2026-12-26T02:24:01Z"
   },
