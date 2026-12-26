@@ -135,6 +135,8 @@ public final class SimExtras {
         net.hfstack.rallyguard.combat.FieldManual.simNoClearance = s.tags().contains("off:clearance");
         net.hfstack.rallyguard.combat.FieldManual.simNoCreepers = s.tags().contains("off:creepers");
         net.hfstack.rallyguard.combat.FieldManual.simNoShieldUp = s.tags().contains("off:shieldUp");
+        net.hfstack.rallyguard.combat.FieldManual.simRetreatNoShield = s.tags().contains("retreat:noShield"); // F677
+        hornReset(s); // F677
         net.hfstack.rallyguard.combat.FieldManual.simNoLeftHand = s.tags().contains("off:leftHand");
         net.hfstack.rallyguard.combat.FieldManual.simNoHold = s.tags().contains("off:hold");
         net.hfstack.rallyguard.combat.FieldManual.simNoDodge = s.tags().contains("off:dodge");
@@ -905,6 +907,7 @@ public final class SimExtras {
         moraleTick(level, tick, formTicks, blue);
         spreadTick(tick, formTicks, blue); // F132
         planTick(level, tick, formTicks, blue);
+        if (hornTick(level, player, tick, formTicks, blue)) return true; // F677
         if (scenario.tags().contains("hqremount") || scenario.tags().contains("relaxfollow")) {
             return hqTest(level, player, tick, formTicks, blue);
         }
@@ -995,6 +998,141 @@ public final class SimExtras {
      * 30 blocks away and must ride again. {@code relaxfollow}: relaxed guards told to Follow must not
      * walk back to the HQ (checked after 70 s, past the 30-60 s stroll timer).
      */
+    // ==== F677: the commander's real retreat order (RetreatPlanner) under fire ====
+    private static int hornAtTicks = -1;
+    private static boolean hornGiven;
+    private static final Map<UUID, Boolean> HORN_LANCER = new LinkedHashMap<>();
+    private static final Map<UUID, Float> HORN_HP = new LinkedHashMap<>();
+    private static final Map<UUID, Integer> HORN_ARRIVED = new LinkedHashMap<>();
+
+    private static void hornReset(SimScenario s) {
+        hornAtTicks = -1;
+        hornGiven = false;
+        HORN_LANCER.clear();
+        HORN_HP.clear();
+        HORN_ARRIVED.clear();
+        String v = s.tag("hornAt");
+        if (!v.isEmpty()) {
+            try {
+                hornAtTicks = (int) Math.round(Double.parseDouble(v) * 20.0D);
+            } catch (NumberFormatException ignored) {
+                hornAtTicks = -1;
+            }
+        }
+    }
+
+    /** F677: blue got the retreat order of tag hornAt (the sim driver no longer re-aims it). */
+    public static boolean blueHornRetreated() {
+        return hornGiven;
+    }
+
+    /** F677: within 3 blocks of its post (Guard Villagers' patrol position) and alive. */
+    private static boolean atPost(Guard g) {
+        return g != null && g.isAlive() && g.isPatrolling() && g.getPatrolPos() != null
+                && g.position().distanceToSqr(Vec3.atBottomCenterOf(g.getPatrolPos())) <= 9.0D;
+    }
+
+    /**
+     * F677 (sim only, tag hornAt:S with refuge:D): at S seconds of the fight every blue guard joins the sim squad, the
+     * squad gets an HQ on the refuge point and the sim commander gives the real retreat order
+     * ({@link net.hfstack.rallyguard.order.RetreatPlanner#retreat} - the horn, R key and Retreat button path). Measures
+     * {@code hornIn20} (share of the guards at the order within 3 blocks of their post 20 s later; dead = out),
+     * {@code hornLancersIn20} / {@code hornArchersIn20}, {@code hornDead20}, {@code hornDmg20} (health lost by them in
+     * those 20 s, a dead one loses all it had), {@code hornSecs} (mean seconds to the post, 40 if never) and
+     * {@code hornDead40}; the run ends 40 s after the order.
+     */
+    private static boolean hornTick(ServerLevel level, net.minecraft.server.level.ServerPlayer player, int tick, int formTicks,
+                                    List<Guard> blue) {
+        if (hornAtTicks < 0) return false;
+        int t = tick - formTicks - hornAtTicks;
+        if (t < 0) return false;
+        if (t == 0 && !hornGiven) {
+            Vec3 rp = InstructionRunner.retreatPoint;
+            if (rp == null || player == null || blue.isEmpty()) {
+                net.hfstack.rallyguard.debug.SimRunner.note(scenario.id() + ": hornAt sin refugio, comandante o azules");
+                hornAtTicks = -1;
+                return false;
+            }
+            UUID owner = net.hfstack.rallyguard.debug.SimRunner.SIM_OWNER;
+            String squad = net.hfstack.rallyguard.debug.SimRunner.SIM_SQUAD;
+            net.hfstack.rallyguard.contract.SquadRegistry squads = net.hfstack.rallyguard.contract.SquadRegistry.get(level);
+            for (Guard g : blue) squads.assign(g.getUUID(), owner, squad);
+            unitSquads = true; // the squad goes with the run (cleanup disbands it)
+            if (hq == null) {
+                hq = net.hfstack.rallyguard.contract.HqRegistry.get(level).create(owner, "SimHQ", level.dimension().location().toString(),
+                        net.minecraft.core.BlockPos.containing(rp));
+                hqLevel = level;
+            }
+            squads.setHqId(owner, squad, hq.id);
+            for (Guard g : blue) {
+                HORN_LANCER.put(g.getUUID(), net.hfstack.rallyguard.combat.FieldManual.shieldBearer(g));
+                HORN_HP.put(g.getUUID(), g.getHealth());
+            }
+            // the Ledger's Retreat button path (GuardCommandNetworking.retreatOrder): RetreatPlanner, then the RETREAT
+            // directive - it also replaces the ATTACK engage() gave the side at the start (1st rehearsal: that ATTACK
+            // kept the lancers 30-50 b out in both arms)
+            List<Guard> retreating = new java.util.ArrayList<>(blue);
+            net.hfstack.rallyguard.order.RetreatPlanner.retreat(player, retreating);
+            net.hfstack.rallyguard.command.SquadDirectives.pushOrder(net.hfstack.rallyguard.command.SquadDirectives.Kind.RETREAT,
+                    retreating, level.getGameTime());
+            hornGiven = true;
+            EXTRA.put("hornGiven", 1.0D);
+            EXTRA.put("hornN", (double) HORN_LANCER.size());
+            return false;
+        }
+        if (!hornGiven || t % 20 != 0) return false;
+        int sec = t / 20;
+        int shields = 0;
+        for (UUID id : HORN_LANCER.keySet()) {
+            Guard g = level.getEntity(id) instanceof Guard gg ? gg : null;
+            if (!HORN_ARRIVED.containsKey(id) && atPost(g)) HORN_ARRIVED.put(id, sec);
+            if (g != null && g.isAlive() && g.isBlocking()) shields++;
+        }
+        EXTRA.merge("hornShieldSecs", (double) shields, Double::sum);
+        if (sec == 20) {
+            int in = 0, lIn = 0, aIn = 0, dead = 0, lN = 0;
+            double dmg = 0;
+            StringBuilder out = new StringBuilder();
+            for (Map.Entry<UUID, Boolean> e : HORN_LANCER.entrySet()) {
+                Guard g = level.getEntity(e.getKey()) instanceof Guard gg ? gg : null;
+                boolean alive = g != null && g.isAlive();
+                if (e.getValue()) lN++;
+                if (!alive) dead++;
+                dmg += Math.max(0.0D, HORN_HP.get(e.getKey()) - (alive ? g.getHealth() : 0.0F));
+                if (atPost(g)) {
+                    in++;
+                    if (e.getValue()) lIn++;
+                    else aIn++;
+                } else if (alive) {
+                    out.append(String.format(Locale.ROOT, " %s(%.0f b%s%s)", e.getValue() ? "L" : "A",
+                            g.getPatrolPos() == null ? -1.0D : Math.sqrt(g.position().distanceToSqr(Vec3.atBottomCenterOf(g.getPatrolPos()))),
+                            g.isBlocking() ? ",escudo" : "", g.getTarget() == null ? "" : ",blanco " + g.getTarget().getType().toShortString()));
+                }
+            }
+            int n = HORN_LANCER.size();
+            EXTRA.put("hornIn20", (double) in / n);
+            EXTRA.put("hornLancersIn20", (double) lIn);
+            EXTRA.put("hornArchersIn20", (double) aIn);
+            EXTRA.put("hornDead20", (double) dead);
+            EXTRA.put("hornDmg20", dmg);
+            net.hfstack.rallyguard.debug.SimRunner.note(String.format(Locale.ROOT, "%s +20 s: dentro %d/%d (lanceros %d/%d, arqueros %d/%d), muertos %d; fuera:%s",
+                    scenario.id(), in, n, lIn, lN, aIn, n - lN, dead, out.length() == 0 ? " -" : out.toString()));
+        }
+        if (sec >= 40) {
+            int dead = 0;
+            double secs = 0;
+            for (UUID id : HORN_LANCER.keySet()) {
+                Guard g = level.getEntity(id) instanceof Guard gg ? gg : null;
+                if (g == null || !g.isAlive()) dead++;
+                secs += HORN_ARRIVED.getOrDefault(id, 40);
+            }
+            EXTRA.put("hornSecs", secs / HORN_LANCER.size());
+            EXTRA.put("hornDead40", (double) dead);
+            return true;
+        }
+        return false;
+    }
+
     private static boolean hqTest(ServerLevel level, net.minecraft.server.level.ServerPlayer player, int tick, int formTicks,
                                   List<Guard> blue) {
         if (blue.isEmpty()) return false;

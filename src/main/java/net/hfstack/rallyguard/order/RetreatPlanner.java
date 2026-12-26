@@ -37,8 +37,42 @@ public final class RetreatPlanner {
     private RetreatPlanner() {
     }
 
+    /** F677: game time each guard's ordered retreat stops counting as "under way" (see {@link #retreating}). */
+    private static final Map<UUID, Long> RETREAT_UNTIL = new java.util.HashMap<>();
+    /** F677: an ordered retreat counts as under way for at most 30 s. */
+    public static final long RETREAT_TICKS = 600L;
+    /** F677: ... or until the guard stands this close (blocks) to its post. */
+    private static final double ARRIVED = 2.0D;
+
+    /**
+     * F677: true while {@code g} has an ordered retreat under way - given by {@link #retreat} less than 30 s ago and
+     * not yet within 2 blocks of its post (Guard Villagers' patrol position). A guard not (yet) posted - a queued
+     * formation slot, or one sent to follow - stays "under way" until the 30 s are up. Read by the shield doctrine.
+     */
+    public static boolean retreating(Guard g) {
+        Long until = RETREAT_UNTIL.get(g.getUUID());
+        if (until == null) return false;
+        boolean arrived = g.isPatrolling() && g.getPatrolPos() != null
+                && g.position().distanceToSqr(Vec3.atBottomCenterOf(g.getPatrolPos())) <= ARRIVED * ARRIVED;
+        if (arrived || g.level().getGameTime() >= until) {
+            RETREAT_UNTIL.remove(g.getUUID());
+            return false;
+        }
+        return true;
+    }
+
+    public static void forget(UUID id) {
+        RETREAT_UNTIL.remove(id);
+    }
+
     /** Retreats {@code guards}; returns a one-line summary for the commander. */
     public static Component retreat(ServerPlayer player, List<Guard> guards) {
+        Component said = retreatTo(player, guards);
+        for (Guard g : guards) RETREAT_UNTIL.put(g.getUUID(), g.level().getGameTime() + RETREAT_TICKS); // F677: after the posts are set
+        return said;
+    }
+
+    private static Component retreatTo(ServerPlayer player, List<Guard> guards) {
         for (Guard g : guards) net.hfstack.rallyguard.debug.SimProbe.retreat(g); // E2A sim metric
         ServerLevel level = player.serverLevel();
         CommanderMarks.MarkedPosition mark = CommanderMarks.markedPosition(player.getUUID(), level);

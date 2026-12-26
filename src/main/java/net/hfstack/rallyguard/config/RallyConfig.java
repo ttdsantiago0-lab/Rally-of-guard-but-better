@@ -168,7 +168,7 @@ public final class RallyConfig {
 
     // Field manual (torneo de doctrinas, docs/MANUAL_DE_CAMPO.md; David 2026-11-04)
     public static final ModConfigSpec.DoubleValue FRIEND_CLEARANCE, EAT_BELOW, EAT_CALM_BELOW;
-    public static final ModConfigSpec.BooleanValue CREEPER_TARGETING, SHIELD_DOCTRINE, LEFT_HAND_POLICY, HOLD_AGAINST_SHOOTERS,
+    public static final ModConfigSpec.BooleanValue CREEPER_TARGETING, SHIELD_DOCTRINE, SHIELD_DURING_RETREAT, LEFT_HAND_POLICY, HOLD_AGAINST_SHOOTERS,
             CREEPER_DODGE, ESCORT_V1, ESCORT_SCREEN, TESTUDO_ALL_SHIELDS, KITE_FROM_MELEE, ENDERMAN_FIGHT_BACK, STAND_OFF_VS_GUNS,
             STAND_OFF_ADAPTIVE, PROTECT_GUARD_KITS, SYNC_FIRE, SPREAD_FIRE, KITE_BIG, RIDER_KITE, BREACH_DOORS,
             STAND_OFF_COVER;
@@ -275,6 +275,10 @@ public final class RallyConfig {
                         "last 5 s, or an enemy shooter that sees it is within 24 blocks) and not surrounded keeps the shield raised",
                         "(manual, ronda 5: shields vs skeletons 65-73 % survivors instead of 10-14 %; no change vs zombies)")
                 .define("shieldUpAgainstShooters", true);
+        SHIELD_DURING_RETREAT = b.comment("F677: the shield doctrine above also applies during an ordered retreat (Retreat order, R key, horn).",
+                        "false = no doctrine shield until the guard reaches its post (<= 2 blocks) or 30 s pass; Guard Villagers' own",
+                        "shield behaviour is unchanged. Under measurement: true = as before")
+                .define("shieldDuringRetreat", true);
         HOLD_AGAINST_SHOOTERS = b.comment("Shoot from where they stand against shooters: an archer whose target shoots, is in sight and",
                         "within the archer's own reach does not walk in to its 'optimal range' (15 blocks, inside a skeleton's reach) but fires",
                         "from where it is (manual: archers vs skeletons 100 % instead of 63-77 %). Farther or hidden, it closes in",

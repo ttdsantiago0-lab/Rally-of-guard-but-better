@@ -11557,6 +11557,14 @@
    ],
    "seeds": 8,
    "minutes": 2
+  },
+  "t677-escudo-retirada": {
+   "scenarios": [
+    "t677-con",
+    "t677-sin"
+   ],
+   "seeds": 30,
+   "minutes": 2
   }
  },
  "checks": [
@@ -184094,6 +184102,77 @@
     "fireMode": "NORMAL",
     "mounted": false
    }
+  },
+  {
+   "terrain": "flat",
+   "distance": 17,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:pillager",
+    "food:pack",
+    "arena:160",
+    "refuge:30",
+    "refuge:house",
+    "nostuck",
+    "fullTime",
+    "hornAt:10",
+    "redNbt:{attributes:[{id:\"minecraft:generic.max_health\",base:120.0d}]}"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 12,
+    "role": "mix:shield=6,archer=6",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 6,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "id": "t677-con",
+   "note": "F677: retirada ordenada bajo ballestas, brazo con"
+  },
+  {
+   "terrain": "flat",
+   "distance": 17,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:pillager",
+    "food:pack",
+    "arena:160",
+    "refuge:30",
+    "refuge:house",
+    "nostuck",
+    "fullTime",
+    "hornAt:10",
+    "redNbt:{attributes:[{id:\"minecraft:generic.max_health\",base:120.0d}]}",
+    "retreat:noShield"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 12,
+    "role": "mix:shield=6,archer=6",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 6,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "id": "t677-sin",
+   "note": "F677: retirada ordenada bajo ballestas, brazo sin"
   }
  ]
 }

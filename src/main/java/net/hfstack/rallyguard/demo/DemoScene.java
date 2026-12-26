@@ -483,19 +483,26 @@ public final class DemoScene {
         return b.toString();
     }
 
-    /** Blocks between each step-6 archer and its targets. */
-    public static final int[] RANGE = {35, 40, 45};
+    /** F678: blocks between each step-6 archer and its three targets (all at the same distance, side by side). */
+    public static final int rangeDistance = 55; // F678: local sweep 45/55/65 b x 3 seeds - 55 gave the most separation
+    /** F678: arrows each step-6 archer looses before it stops; hits are counted only for these. */
+    public static final int RANGE_SHOTS = 12;
+    /** F678: blocks east/west of the field's middle for each step-6 archer; its targets stand 2 b apart in its column. */
+    public static final int RANGE_COLUMN = 6;
+    /** F678: the targets' health - enough that twelve hits never fell one, so both archers shoot the same 12 arrows. */
+    private static final double RANGE_TARGET_HEALTH = 200.0D;
 
     /**
      * Step 6: an Elite Marksman (the rare trait granted as {@code /rally debug raretrait} does) and a plain archer, same
-     * bow and arrows, 8 blocks apart at the field's south edge facing south; three husks (zombies that don't burn in the
-     * sun) slowed to a stand in front of each, at {@link #RANGE} blocks.
+     * bow and arrows, 12 blocks apart at the field's south edge facing south; three husks (zombies that don't burn in the
+     * sun) slowed to a stand in front of each, side by side at {@link #rangeDistance} blocks. F678: the trait is aim at
+     * range, so the targets stand far and take 200 health (none falls: both loose the same {@link #RANGE_SHOTS}).
      */
     public static void armRange(ServerLevel level, DemoState.Scene s) {
         disarmRange(level, s);
         int cx = s.centre.getX(), y0 = s.centre.getY(), cz = s.centre.getZ() + 9;
         for (int k = 0; k < 2; k++) {
-            int x = cx + (k == 0 ? -4 : 4);
+            int x = cx + (k == 0 ? -RANGE_COLUMN : RANGE_COLUMN);
             Guard g = spawnGuard(level, s.owner, new Vec3(x + 0.5D, y0, cz + 0.5D), true, null);
             if (g == null) continue;
             g.setYRot(0.0F);
@@ -509,14 +516,17 @@ public final class DemoScene {
             } else {
                 s.plain = g.getUUID();
             }
-            for (int d : RANGE) {
-                BlockPos pos = GuardPosts.standableNear(level, new Vec3(x + 0.5D, y0, cz + d + 0.5D));
+            for (int dx = -2; dx <= 2; dx += 2) {
+                BlockPos pos = GuardPosts.standableNear(level, new Vec3(x + dx + 0.5D, y0, cz + rangeDistance + 0.5D));
                 if (GuardPosts.isWet(level, pos)) continue;
                 net.minecraft.world.entity.monster.Husk h = EntityType.HUSK.create(level);
                 if (h == null) continue;
                 h.moveTo(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D, 180.0F, 0.0F);
                 for (EquipmentSlot slot : EquipmentSlot.values()) h.setDropChance(slot, 0.0F);
                 h.setPersistenceRequired();
+                net.minecraft.world.entity.ai.attributes.AttributeInstance hp = h.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
+                if (hp != null) hp.setBaseValue(RANGE_TARGET_HEALTH);
+                h.setHealth(h.getMaxHealth());
                 h.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN,
                         net.minecraft.world.effect.MobEffectInstance.INFINITE_DURATION, 9, false, false));
                 if (level.addFreshEntity(h)) s.enemies.add(h.getUUID());
@@ -524,6 +534,8 @@ public final class DemoScene {
         }
         java.util.Arrays.fill(s.hits, 0);
         java.util.Arrays.fill(s.hitDistance, 0.0D);
+        java.util.Arrays.fill(s.shots, 0);
+        java.util.Arrays.fill(s.lastShotAt, Long.MIN_VALUE);
         DemoState.get(level).setDirty();
     }
 

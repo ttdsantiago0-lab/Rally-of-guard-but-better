@@ -119,6 +119,11 @@ public final class SimRunner {
     private static final Deque<Job> QUEUE = new ArrayDeque<>();
     private static final List<SimRun> RUNS = new ArrayList<>();
     private static final List<String> NOTES = new ArrayList<>();
+
+    /** F677: a line for the batch notes from the sim helpers. */
+    public static void note(String line) {
+        NOTES.add(line);
+    }
     private static String batchId, presetName, tickrate;
     private static int presetMinutes, minutesOverride;
     private static Path dir;
@@ -1959,6 +1964,7 @@ public final class SimRunner {
     private static void drive() {
         for (int side = 0; side < 2; side++) {
             if (side == 0 && net.hfstack.rallyguard.debug.sim.SimExtras.blueInstructed()) continue; // E3B G3
+            if (side == 0 && net.hfstack.rallyguard.debug.sim.SimExtras.blueHornRetreated()) continue; // F677: the retreat stands
             if (side == 0 && "defend".equals(escortMode)) continue; // escort: DEFEND decides
             if (side == 0 && marchShape != null) continue; // march: posted in the formation, they fight from it
             if (side == 0 && noRally(side) && !noRallyFight()) continue; // F75: native AI alone (F139: native red still gets a target below; F205: norally:fight, native blue too)
@@ -2380,6 +2386,7 @@ public final class SimRunner {
         net.hfstack.rallyguard.event.GuardStanceHandler.simRoutOff = false; // F652
         net.hfstack.rallyguard.combat.FieldManual.simNoCreepers = false;
         net.hfstack.rallyguard.combat.FieldManual.simNoShieldUp = false;
+        net.hfstack.rallyguard.combat.FieldManual.simRetreatNoShield = false; // F677: never leaks into play
         net.hfstack.rallyguard.combat.FieldManual.simNoLeftHand = false;
         net.hfstack.rallyguard.combat.FieldManual.simNoHold = false;
         net.hfstack.rallyguard.combat.FieldManual.simNoDodge = false;

@@ -44,6 +44,9 @@ public final class FieldManual {
 
     /** Simulation switches (set per run by SimExtras; false = the field manual rule is on). */
     public static boolean simNoClearance, simNoCreepers, simNoShieldUp, simNoLeftHand, simNoHold, simNoDodge;
+    /** F677 (sim only, tag retreat:noShield): no doctrine shield while an ordered retreat is under way (as the key
+     *  shieldDuringRetreat = false). False outside the simulation. */
+    public static boolean simRetreatNoShield;
     /** F94 (sim only): off:rankBand drops the rank distance band (want * 1.6 / 1.4; maxRange stays), off:outnumbered
      *  drops AdvancedCore step 4 (threatsNear >= 3 * alliesNear -> RETREAT). False outside the simulation. */
     public static boolean simNoRankBand, simNoOutnumbered;
@@ -260,6 +263,10 @@ public final class FieldManual {
         if (up && firing != null && firing != g.getTarget()) { // face what fires at it (a shield guards its front only)
             net.hfstack.rallyguard.order.Escort.face(g, firing.getId(), level.getGameTime() + 30L);
         }
+        if (up && retreatHoldsShield(g)) { // F677: an ordered retreat walks to its post first (GV's own raiseShield untouched)
+            up = false;
+            net.hfstack.rallyguard.debug.SimProbe.count(g, "act:shieldRetreatHeld");
+        }
         if (up) {
             if (SHIELD_UP.add(g.getUUID())) net.hfstack.rallyguard.debug.SimProbe.count(g, "act:shieldUpDoctrine");
         } else {
@@ -305,7 +312,19 @@ public final class FieldManual {
         g.setItemSlot(EquipmentSlot.OFFHAND, fromPack);
     }
 
+    /**
+     * F677: a guard with an ordered retreat under way ({@link net.hfstack.rallyguard.order.RetreatPlanner#retreating})
+     * gets no doctrine "shield up" until it reaches its post or the retreat times out - under crossbow fire the raised
+     * shield plus Guard Villagers' FollowShieldGuards took the lancers off the retreat path (F675: 6/12 vs 11/12 inside
+     * with the doctrine off). Only with tag retreat:noShield or the key shieldDuringRetreat = false.
+     */
+    private static boolean retreatHoldsShield(Guard g) {
+        if (!simRetreatNoShield && RallyConfig.on(RallyConfig.SHIELD_DURING_RETREAT)) return false;
+        return net.hfstack.rallyguard.order.RetreatPlanner.retreating(g);
+    }
+
     public static void forget(UUID id) {
+        net.hfstack.rallyguard.order.RetreatPlanner.forget(id);
         SHIELD_UP.remove(id);
         DODGE_UNTIL.remove(id);
         DODGE_FROM.remove(id);

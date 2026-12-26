@@ -111,8 +111,8 @@ public final class DemoRehearsal {
         startedAt = level.getGameTime();
         // A fake player loads no chunks: keep the scene's (and the enemy's) chunks ticking while the rehearsal runs.
         int pcx = p.blockPosition().getX() >> 4, pcz = p.blockPosition().getZ() >> 4;
-        for (int dx = -4; dx <= 4; dx++) {
-            for (int dz = -4; dz <= 4; dz++) {
+        for (int dx = -7; dx <= 7; dx++) { // F678: step 6's targets stand up to ~75 b south of the field's middle
+            for (int dz = -7; dz <= 7; dz++) {
                 if (level.setChunkForced(pcx + dx, pcz + dz, true)) FORCED.add(net.minecraft.world.level.ChunkPos.asLong(pcx + dx, pcz + dz));
             }
         }
@@ -416,7 +416,8 @@ public final class DemoRehearsal {
                     .append(" | ").append(scene == null || scene.detail[n] == null ? "-" : scene.detail[n]).append(" |\n");
         }
         md.append("\n");
-        md.append("Paso 6 (rasgo raro, Tirador de élite frente a arquero normal, mismo arco, blancos a 35/40/45 b): ")
+        md.append("Paso 6 (rasgo raro, Tirador de élite frente a arquero normal, mismo arco, ").append(DemoScene.RANGE_SHOTS)
+                .append(" flechas cada uno, aciertos sobre flechas): ")
                 .append(scene == null || scene.detail[6] == null ? "sin dato" : scene.detail[6]).append("\n\n");
         md.append("Paso 7 (banda de elfos de la linde, esqueletos con arco y cuero verde): ")
                 .append(scene == null || scene.detail[7] == null ? "sin dato" : scene.detail[7]).append(" · informe ")

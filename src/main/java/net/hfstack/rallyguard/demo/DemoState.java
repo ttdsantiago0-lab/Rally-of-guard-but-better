@@ -87,6 +87,10 @@ public final class DemoState extends SavedData {
         public UUID elite, plain;
         public final int[] hits = new int[2];
         public final double[] hitDistance = new double[2];
+        /** F678 step 6: arrows each archer loosed in the step (counted up to DemoScene.RANGE_SHOTS) and when the last one
+         *  counted left the bow (not saved: after a restart the step starts over). */
+        public final int[] shots = new int[2];
+        public final long[] lastShotAt = {Long.MIN_VALUE, Long.MIN_VALUE};
         /** F672 step 7: the band's size, each squad's living members when it began, trees planted (any time). */
         public int elfBand, lancersAtStart, archersAtStart, treesPlanted;
         /** F672 step 7: elves killed per demo guard (and its name), demo guards fallen in the fight (id -> name). */

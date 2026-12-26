@@ -62,9 +62,10 @@ import java.util.concurrent.ConcurrentHashMap;
  *     squads have a painted post in a plan the table started, (b) 80 % of each (rounded up) reached a post given after
  *     its plan, then (c) the raid (four pillagers, three vindicators from the south) came in and (d) none of it is left.
  *     Mines placed, mines gone off and sandbags placed are counted and said, never required;</li>
- *     <li><b>6</b> - an Elite Marksman and a plain archer, same bow, against three still husks each at 35, 40 and 45
- *     blocks; at 60 s (or when every target is down) one chat line gives each one's hits and mean hit distance, as it
- *     is (no edge = it says so).</li>
+ *     <li><b>6</b> - an Elite Marksman and a plain archer, same bow, against three still husks each side by side at
+ *     {@code DemoScene.rangeDistance} blocks (F678); each looses {@code DemoScene.RANGE_SHOTS} arrows and stands down;
+ *     one chat line gives each one's hits over arrows (and mean hit distance), as it is (an edge under 1.5 times = it
+ *     says so).</li>
  * </ul>
  * F672 adds <b>7</b> - a band of seven "elves of the treeline" (skeletons with bows in green leather) in front of a strip
  * of oaks 31-33 blocks south; it completes when none is left or at 120 s (then it says how many are left). At its end
@@ -231,9 +232,9 @@ public final class DemoGuide {
                     DemoScene.minesGone(p.serverLevel(), s), s.sandbagsPlaced).withStyle(ChatFormatting.GRAY));
         }
         if (s.step == 6) {
-            p.sendSystemMessage(Component.translatable("gui.rallyguard.demo.marksman_line", s.hits[0], mean(s, 0), s.hits[1], mean(s, 1))
-                    .withStyle(ChatFormatting.AQUA));
-            if (s.hits[0] <= s.hits[1]) {
+            p.sendSystemMessage(Component.translatable("gui.rallyguard.demo.marksman_line", s.hits[0], s.shots[0], rate(s, 0),
+                    s.hits[1], s.shots[1], rate(s, 1), DemoScene.rangeDistance).withStyle(ChatFormatting.AQUA));
+            if (!visibleEdge(s)) {
                 p.sendSystemMessage(Component.translatable("gui.rallyguard.demo.marksman_no_edge").withStyle(ChatFormatting.GRAY));
             }
         }
@@ -324,18 +325,55 @@ public final class DemoGuide {
         if (s != null) DemoScene.recordPlaced(level, s, event.getPos(), event.getBlockSnapshot().getState(), placed);
     }
 
-    /** F671 step 6: a hit by one of the two archers on one of the step's targets. */
+    /** F678: persistent-data mark on the arrows a step-6 archer looses within its count. */
+    private static final String COUNTED_ARROW = "rallyguard:demo6";
+
+    /** F678 step 6: an arrow loosed by one of the two archers - counted (and marked) up to DemoScene.RANGE_SHOTS. */
+    @SubscribeEvent
+    public void onArrow(net.neoforged.neoforge.event.entity.EntityJoinLevelEvent event) {
+        if (SHOOTERS.isEmpty() || event.loadedFromDisk() || !(event.getLevel() instanceof ServerLevel level)) return;
+        if (!(event.getEntity() instanceof net.minecraft.world.entity.projectile.AbstractArrow arrow)) return;
+        if (!(arrow.getOwner() instanceof Guard g) || !SHOOTERS.contains(g.getUUID())) return;
+        for (DemoState.Scene s : DemoState.get(level).scenes()) {
+            if (s.step != 6) continue;
+            int k = g.getUUID().equals(s.elite) ? 0 : g.getUUID().equals(s.plain) ? 1 : -1;
+            if (k < 0 || s.shots[k] >= DemoScene.RANGE_SHOTS) continue;
+            s.shots[k]++;
+            s.lastShotAt[k] = level.getGameTime();
+            arrow.getPersistentData().putBoolean(COUNTED_ARROW, true);
+        }
+    }
+
+    /** F671 step 6: a hit by one of the two archers on one of its own targets (F678: only with a counted arrow). */
     @SubscribeEvent
     public void onDamage(LivingDamageEvent.Post event) {
         if (SHOOTERS.isEmpty() || !(event.getEntity().level() instanceof ServerLevel level)) return;
         if (!(event.getSource().getEntity() instanceof Guard g) || !SHOOTERS.contains(g.getUUID())) return;
+        if (event.getSource().getDirectEntity() == null
+                || !event.getSource().getDirectEntity().getPersistentData().getBoolean(COUNTED_ARROW)) return;
         for (DemoState.Scene s : DemoState.get(level).scenes()) {
             if (s.step != 6 || !s.enemies.contains(event.getEntity().getUUID())) continue;
             int k = g.getUUID().equals(s.elite) ? 0 : g.getUUID().equals(s.plain) ? 1 : -1;
-            if (k < 0) continue;
+            if (k < 0 || ownColumn(s, event.getEntity()) != k) continue; // a stray on the other's targets is not a hit
             s.hits[k]++;
             s.hitDistance[k] += g.distanceTo(event.getEntity());
         }
+    }
+
+    /** F678: whose targets {@code e} stands among - 0 the elite's (west of the middle), 1 the plain archer's. */
+    private static int ownColumn(DemoState.Scene s, net.minecraft.world.entity.Entity e) {
+        return e.getX() < s.centre.getX() + 0.5D ? 0 : 1;
+    }
+
+    /** F678: archer {@code k}'s hit rate in percent, no decimals ("-" before it shot). */
+    public static String rate(DemoState.Scene s, int k) {
+        return s.shots[k] == 0 ? "-" : String.format(java.util.Locale.ROOT, "%.0f", 100.0D * s.hits[k] / s.shots[k]);
+    }
+
+    /** F678: the elite's edge is visible when its hit rate is at least 1.5 times the plain archer's. */
+    public static boolean visibleEdge(DemoState.Scene s) {
+        if (s.shots[0] == 0 || s.shots[1] == 0 || s.hits[0] == 0) return false;
+        return (double) s.hits[0] / s.shots[0] >= 1.5D * s.hits[1] / s.shots[1];
     }
 
     /** F672 step 7: an elf killed by a demo guard (counted for it), or a demo guard fallen in the fight. */
@@ -524,7 +562,10 @@ public final class DemoGuide {
         boolean done = switch (s.step) {
             case 1 -> chestTaken(level, s);
             case 4 -> table(p, level, s, now);
-            case 6 -> now - s.stepStart >= RANGE_TICKS || (!s.enemies.isEmpty() && DemoScene.livingCount(level, s.enemies) == 0);
+            // F678: both loosed their arrows and the last ones had 3 s to land (or the 60 s cap)
+            case 6 -> now - s.stepStart >= RANGE_TICKS || (!s.enemies.isEmpty() && DemoScene.livingCount(level, s.enemies) == 0)
+                    || (s.shots[0] >= DemoScene.RANGE_SHOTS && s.shots[1] >= DemoScene.RANGE_SHOTS
+                    && now - Math.max(s.lastShotAt[0], s.lastShotAt[1]) >= 60);
             case 7 -> now - s.stepStart >= ELVES_TICKS || DemoScene.livingCount(level, s.enemies) == 0;
             case 2 -> s.lineAt >= s.stepStart && arrived(alive, s.lineAt, null) >= 4;
             case 3 -> squadMoved(level, s, s.lancers) && squadMoved(level, s, s.archers);
@@ -548,10 +589,10 @@ public final class DemoGuide {
                         + " (saqueadores y vindicadores), quedan " + DemoScene.livingCount(level, s.enemies)
                         + "; minas puestas " + s.minesPlaced + ", ya no están " + DemoScene.minesGone(level, s)
                         + "; sacos puestos " + s.sandbagsPlaced;
-                case 6 -> "élite " + s.hits[0] + " impactos, distancia media " + mean(s, 0) + " b; normal " + s.hits[1]
-                        + " impactos, " + mean(s, 1) + " b; blancos caídos " + (s.enemies.size() - DemoScene.livingCount(level, s.enemies))
-                        + "/" + s.enemies.size() + " en " + (now - s.stepStart) / 20 + " s"
-                        + (s.hits[0] <= s.hits[1] ? " (el de élite no sacó ventaja visible)" : "");
+                case 6 -> "blancos a " + DemoScene.rangeDistance + " b; élite " + s.hits[0] + "/" + s.shots[0] + " aciertos ("
+                        + rate(s, 0) + " %, distancia media " + mean(s, 0) + " b); normal " + s.hits[1] + "/" + s.shots[1]
+                        + " (" + rate(s, 1) + " %, " + mean(s, 1) + " b); en " + (now - s.stepStart) / 20 + " s"
+                        + (visibleEdge(s) ? " (ventaja visible: 1,5 veces o más)" : " (el de élite no sacó ventaja visible: menos de 1,5 veces)");
                 case 7 -> {
                     int left = DemoScene.livingCount(level, s.enemies);
                     yield "elfos " + s.elfBand + ", muertos " + (s.elfBand - left) + ", quedan " + left + "; azules vivos: lanceros "
@@ -641,10 +682,16 @@ public final class DemoGuide {
         for (UUID id : new UUID[] {s.elite, s.plain}) {
             if (id == null || !(level.getEntity(id) instanceof Guard g) || !g.isAlive()) continue;
             net.minecraft.world.entity.LivingEntity t = g.getTarget();
+            int k = id.equals(s.elite) ? 0 : 1;
+            if (s.shots[k] >= DemoScene.RANGE_SHOTS) { // F678: its arrows are loosed - it stands down
+                if (t != null && s.enemies.contains(t.getUUID())) net.hfstack.rallyguard.order.CommandTargeting.disengage(g);
+                continue;
+            }
             if (t != null && t.isAlive() && s.enemies.contains(t.getUUID())) continue;
             net.minecraft.world.entity.LivingEntity best = null;
             for (UUID e : s.enemies) {
                 if (level.getEntity(e) instanceof net.minecraft.world.entity.LivingEntity le && le.isAlive()
+                        && ownColumn(s, le) == k // F678: each shoots its own three
                         && net.hfstack.rallyguard.order.CommandTargeting.wouldAccept(g, le)
                         && (best == null || g.distanceToSqr(le) < g.distanceToSqr(best))) best = le;
             }
