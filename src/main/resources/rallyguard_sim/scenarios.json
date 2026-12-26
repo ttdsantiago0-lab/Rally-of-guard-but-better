@@ -11636,6 +11636,21 @@
    ],
    "seeds": 1,
    "minutes": 3
+  },
+  "t687-doblez-media": {
+   "scenarios": [
+    "t687-r44-asalto",
+    "t687-r44-linea",
+    "t687-r44-doblez",
+    "t687-r46-asalto",
+    "t687-r46-linea",
+    "t687-r46-doblez",
+    "t687-r48-asalto",
+    "t687-r48-linea",
+    "t687-r48-doblez"
+   ],
+   "seeds": 30,
+   "minutes": 5
   }
  },
  "checks": [
@@ -184987,6 +185002,297 @@
     "formation": "LINE",
     "fireMode": "NORMAL",
     "mounted": false
+   }
+  },
+  {
+   "id": "t687-r44-asalto",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 5,
+   "tags": [
+    "blueforce",
+    "unit:8",
+    "noscn",
+    "tier:diamond",
+    "mirror",
+    "nostuck",
+    "nodrive",
+    "off:group:red",
+    "war:foreign",
+    "redTier:diamond",
+    "plan:assault"
+   ],
+   "note": "F687: copia de t658-r40-asalto con rojo 44 guardias rango 5",
+   "blue": {
+    "kind": "guard",
+    "count": 24,
+    "role": "mix:melee=1,archer=1",
+    "rank": 5
+   },
+   "red": {
+    "count": 44,
+    "role": "melee",
+    "rank": 5
+   }
+  },
+  {
+   "id": "t687-r44-linea",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 5,
+   "tags": [
+    "blueforce",
+    "unit:8",
+    "noscn",
+    "tier:diamond",
+    "mirror",
+    "nostuck",
+    "nodrive",
+    "off:group:red",
+    "war:foreign",
+    "redTier:diamond",
+    "plan:hold"
+   ],
+   "note": "F687: copia de t658-r40-linea con rojo 44 guardias rango 5",
+   "blue": {
+    "kind": "guard",
+    "count": 24,
+    "role": "mix:melee=1,archer=1",
+    "rank": 5
+   },
+   "red": {
+    "count": 44,
+    "role": "melee",
+    "rank": 5
+   }
+  },
+  {
+   "id": "t687-r44-doblez",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 5,
+   "tags": [
+    "blueforce",
+    "unit:8",
+    "noscn",
+    "tier:diamond",
+    "mirror",
+    "nostuck",
+    "nodrive",
+    "off:group:red",
+    "war:foreign",
+    "redTier:diamond",
+    "plan:anvil2",
+    "ambushwait:11.25:0"
+   ],
+   "note": "F687: copia de t658-r40-doblez con rojo 44 guardias rango 5",
+   "blue": {
+    "kind": "guard",
+    "count": 24,
+    "role": "mix:melee=1,archer=1",
+    "rank": 5
+   },
+   "red": {
+    "count": 44,
+    "role": "melee",
+    "rank": 5
+   }
+  },
+  {
+   "id": "t687-r46-asalto",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 5,
+   "tags": [
+    "blueforce",
+    "unit:8",
+    "noscn",
+    "tier:diamond",
+    "mirror",
+    "nostuck",
+    "nodrive",
+    "off:group:red",
+    "war:foreign",
+    "redTier:diamond",
+    "plan:assault"
+   ],
+   "note": "F687: copia de t658-r40-asalto con rojo 46 guardias rango 5",
+   "blue": {
+    "kind": "guard",
+    "count": 24,
+    "role": "mix:melee=1,archer=1",
+    "rank": 5
+   },
+   "red": {
+    "count": 46,
+    "role": "melee",
+    "rank": 5
+   }
+  },
+  {
+   "id": "t687-r46-linea",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 5,
+   "tags": [
+    "blueforce",
+    "unit:8",
+    "noscn",
+    "tier:diamond",
+    "mirror",
+    "nostuck",
+    "nodrive",
+    "off:group:red",
+    "war:foreign",
+    "redTier:diamond",
+    "plan:hold"
+   ],
+   "note": "F687: copia de t658-r40-linea con rojo 46 guardias rango 5",
+   "blue": {
+    "kind": "guard",
+    "count": 24,
+    "role": "mix:melee=1,archer=1",
+    "rank": 5
+   },
+   "red": {
+    "count": 46,
+    "role": "melee",
+    "rank": 5
+   }
+  },
+  {
+   "id": "t687-r46-doblez",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 5,
+   "tags": [
+    "blueforce",
+    "unit:8",
+    "noscn",
+    "tier:diamond",
+    "mirror",
+    "nostuck",
+    "nodrive",
+    "off:group:red",
+    "war:foreign",
+    "redTier:diamond",
+    "plan:anvil2",
+    "ambushwait:11.25:0"
+   ],
+   "note": "F687: copia de t658-r40-doblez con rojo 46 guardias rango 5",
+   "blue": {
+    "kind": "guard",
+    "count": 24,
+    "role": "mix:melee=1,archer=1",
+    "rank": 5
+   },
+   "red": {
+    "count": 46,
+    "role": "melee",
+    "rank": 5
+   }
+  },
+  {
+   "id": "t687-r48-asalto",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 5,
+   "tags": [
+    "blueforce",
+    "unit:8",
+    "noscn",
+    "tier:diamond",
+    "mirror",
+    "nostuck",
+    "nodrive",
+    "off:group:red",
+    "war:foreign",
+    "redTier:diamond",
+    "plan:assault"
+   ],
+   "note": "F687: copia de t658-r40-asalto con rojo 48 guardias rango 5",
+   "blue": {
+    "kind": "guard",
+    "count": 24,
+    "role": "mix:melee=1,archer=1",
+    "rank": 5
+   },
+   "red": {
+    "count": 48,
+    "role": "melee",
+    "rank": 5
+   }
+  },
+  {
+   "id": "t687-r48-linea",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 5,
+   "tags": [
+    "blueforce",
+    "unit:8",
+    "noscn",
+    "tier:diamond",
+    "mirror",
+    "nostuck",
+    "nodrive",
+    "off:group:red",
+    "war:foreign",
+    "redTier:diamond",
+    "plan:hold"
+   ],
+   "note": "F687: copia de t658-r40-linea con rojo 48 guardias rango 5",
+   "blue": {
+    "kind": "guard",
+    "count": 24,
+    "role": "mix:melee=1,archer=1",
+    "rank": 5
+   },
+   "red": {
+    "count": 48,
+    "role": "melee",
+    "rank": 5
+   }
+  },
+  {
+   "id": "t687-r48-doblez",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 5,
+   "tags": [
+    "blueforce",
+    "unit:8",
+    "noscn",
+    "tier:diamond",
+    "mirror",
+    "nostuck",
+    "nodrive",
+    "off:group:red",
+    "war:foreign",
+    "redTier:diamond",
+    "plan:anvil2",
+    "ambushwait:11.25:0"
+   ],
+   "note": "F687: copia de t658-r40-doblez con rojo 48 guardias rango 5",
+   "blue": {
+    "kind": "guard",
+    "count": 24,
+    "role": "mix:melee=1,archer=1",
+    "rank": 5
+   },
+   "red": {
+    "count": 48,
+    "role": "melee",
+    "rank": 5
    }
   }
  ]
