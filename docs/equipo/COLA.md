@@ -28,7 +28,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-12-23]] (`docs/equipo/indicaciones/Indicaciones 2026-12-23.md`)
 - [[Indicaciones 2026-12-26]] (`docs/equipo/indicaciones/Indicaciones 2026-12-26.md`)
 
-## Vivas (51)
+## Vivas (50)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -81,14 +81,12 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F673]] |  | no | 2026-12-26 | `/rally demo` paso 5: que la escuadra entre al refugio con el cuerno |
 | [[F674]] |  | hecha | 2026-12-26 | `/rally demo` paso 4: que la incursión termine y el plan se cumpla |
 | [[F676]] |  | hecha | 2026-12-26 | Tributo mínimo: altar que consagra el arma de un guardia |
-| [[F681]] |  | lanzada | 2026-12-26 | `/rally demo`: el altar y el Tributo entran en la demo (sesión 4) |
 | [[F682]] |  | pendiente | 2026-12-26 | La mina propia no daña a los nuestros |
 
-## Cerradas recientes (20 de 643; todas en las notas de objetivo)
+## Cerradas recientes (20 de 644; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F656]] | O11 | NO |
 | [[F657]] | O3 | NUNCA HAY CALMA |
 | [[F658]] | O7 | IGUAL |
 | [[F659]] | O7 | HECHA |
@@ -107,6 +105,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F678]] |  | HECHA |
 | [[F679]] |  | NO |
 | [[F680]] |  | NO |
+| [[F681]] |  | HECHA |
 | [[F683]] |  | (en [[Turnos 2026-12-26]]) dirá a David en "Demo lista". [[F677]] NO (llegó en este turno): según su criterio el paso 5 sale de la demo -> [[F683]], mismo ejecutor |
 
 ## Objetivos
