@@ -76,7 +76,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F584]] | O3 | hecha | 2026-12-19 | La crónica en el libro: las últimas peleas de la escuadra en el Ledger |
 | [[F614]] | O7 | hecha | 2026-12-20 | Battle Planner v2, paso 2: pintar dónde forma cada escuadrón |
 | [[F670]] |  | implementada | 2026-12-26 | Cuatro ítems mínimos: mina, saco de arena, lanza, cuerno de retirada |
-| [[F671]] |  | pendiente | 2026-12-26 | `/rally demo`, paso B: pasos 1 (cofre), 4 (mesa) y 6 (rasgo raro) |
+| [[F671]] |  | lanzada | 2026-12-26 | `/rally demo`, paso B: pasos 1 (cofre), 4 (mesa) y 6 (rasgo raro) |
 | [[F672]] |  | pendiente | 2026-12-26 | `/rally demo`, paso C: paso 7 (banda de elfos de la linde) con crónica e informe |
 
 ## Cerradas recientes (20 de 637; todas en las notas de objetivo)
