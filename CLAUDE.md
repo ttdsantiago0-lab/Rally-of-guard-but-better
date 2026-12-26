@@ -109,6 +109,8 @@ Key packages under `src/main/java/net/hfstack/rallyguard/`:
 
 ## Current status (as of 2026-11-08)
 
+- 2026-12-26 (PORTING_PLAN.md §52): F681 demo sub-step 6b (Tribute on the altar beside the plain archer; `demo/` only).
+
 - 2026-12-26 (PORTING_PLAN.md §51): F679 spear reach for owned guards (mixin), F680 guards lay mines on HOLD
   (`combat/GuardMines`); keys `[items] spearReach` / `guardsPlaceMines`.
 

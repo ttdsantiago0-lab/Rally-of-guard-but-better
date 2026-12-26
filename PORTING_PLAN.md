@@ -2757,3 +2757,16 @@ captures and exhaustive switches still checked). Every new system has a `RallyCo
   air over ground the mine survives on, owner = the guard's owner; not again within 4 b of the last mined post.
   Key `[items] guardsPlaceMines` (true), sim `guard:mines` / `off:guardMines`, `blueMines:N` (pack slot 4). Extras
   `minesPlaced`, `minesTriggered` (MineBlock). Generators `gen-lanza679` (t679-lanza), `gen-minas680` (t680-minas).
+
+## 52. F681 demo step 6b: the Tribute on the altar (2026-12-26) — compiled AND rehearsed locally
+- `demo/` + lang only. Step 1's chest also holds 1 Tribute and 1 consecration altar (each behind its own `[items]` key;
+  a chat line says they are for step 6). Step 6's `armRange` places an altar (recorded like every demo block, once per
+  scene, saved as `Altar`) 2 b east / 1 b north of the plain archer's spot - the elite is 12 b away, out of the altar's
+  4 b. When step 6 completes (still DONE), optional sub-step 6b begins if `[items] consecrationAltar` and `tribute` are
+  on and the altar stands by a living plain archer: the plain archer is re-posted beside the altar (while shooting it
+  walks ~6 b towards its targets - first rehearsal: the altar found no guard), the guide asks for the Tribute on the
+  altar, and 6b completes when the plain archer's weapon carries `rallyguard:consecrated` (says: shoots faster for
+  `consecrationDays`). `siguiente` during 6b skips only 6b (step 6 stays done); the end summary adds a 6b line.
+- Rehearsal: once the plain archer is within 3.5 b of the altar, the fake player right-clicks it with the Tribute via
+  `ServerPlayerGameMode#useItemOn` (interact event + the block's `useItemOn`); summary row `6b`. Local seeds 1 and 2:
+  6b armed / done in 2 s / clean (591 blocks restored, 0 demo entities left); other rows unchanged in kind.

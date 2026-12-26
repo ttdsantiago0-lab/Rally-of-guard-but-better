@@ -76,6 +76,10 @@ public final class DemoRehearsal {
     private static final boolean[] TIMED_OUT = new boolean[DemoState.STEPS + 1];
     private static final double[] SECONDS = new double[DemoState.STEPS + 1];
     private static int repeats;
+    /** F681 step 6b: ticks since it began (0 = not running), set up, cap hit, seconds it took. */
+    private static int sub6bTicks;
+    private static boolean armed6b, timedOut6b, offered6b;
+    private static double seconds6b;
     @Nullable
     private static DemoState.Scene scene;
     @Nullable
@@ -100,6 +104,11 @@ public final class DemoRehearsal {
         stepTicks = 0;
         endTicks = 0;
         repeats = 0;
+        sub6bTicks = 0;
+        armed6b = false;
+        timedOut6b = false;
+        offered6b = false;
+        seconds6b = 0.0D;
         cleaned = false;
         cleanup = null;
         buildError = null;
@@ -230,6 +239,25 @@ public final class DemoRehearsal {
                     NOTES.add(trace);
                 }
             }
+            case 6 -> { // F681: after the shooting, the Tribute on the altar beside the plain archer
+                if (s.sub6b) {
+                    if (++sub6bTicks == 1) armed6b = DemoGuide.armed6b(level, s, player);
+                    seconds6b = sub6bTicks / 20.0D;
+                    // once the plain archer is back beside the altar (within its reach), every 2 s until it takes
+                    if (sub6bTicks >= ACT_AT && sub6bTicks % 40 == 0 && !offered6b
+                            && DemoScene.plainToAltarDistance(level, s) >= 0.0D
+                            && DemoScene.plainToAltarDistance(level, s) <= net.hfstack.rallyguard.block.ConsecrationAltarBlock.REACH - 0.5D) {
+                        offerTribute(level, s);
+                    }
+                    if (sub6bTicks >= STEP_CAP) {
+                        timedOut6b = true;
+                        NOTES.add("Paso 6b: no se completó en " + STEP_CAP / 20 + " s (arquero normal a "
+                                + String.format(Locale.ROOT, "%.1f", DemoScene.plainToAltarDistance(level, s)) + " b del altar)");
+                        DemoGuide.skip(player, s);
+                    }
+                    return; // step 6's own cap does not run during 6b
+                }
+            }
             case 7 -> {
                 if (stepTicks == ACT_AT) {
                     // "Manda tus escuadras": lancers to (-5, +18), archers to (+5, +12), facing the treeline (yaw 0).
@@ -247,6 +275,42 @@ public final class DemoRehearsal {
             NOTES.add("Paso " + s.step + ": no se completó en " + cap / 20 + " s" + (s.step == 4 ? " (" + tableState(level, s) + ")" : ""));
             DemoGuide.skip(player, s);
         }
+    }
+
+    /**
+     * F681 step 6b: what a player does - Tribute in the main hand, right-click on the altar's top, through the server's
+     * own block-use path ({@code ServerPlayerGameMode#useItemOn}: the interact event, then the block's useItemOn).
+     */
+    private static void offerTribute(ServerLevel level, DemoState.Scene s) {
+        if (player == null || s.altar == null) {
+            NOTES.add("Paso 6b: no hay altar");
+            return;
+        }
+        net.minecraft.world.entity.player.Inventory inv = player.getInventory();
+        int slot = -1;
+        for (int k = 0; k < inv.getContainerSize(); k++) {
+            if (k != inv.selected && inv.getItem(k).is(net.hfstack.rallyguard.item.ModItems.TRIBUTE.get())) slot = k;
+        }
+        if (slot < 0) {
+            NOTES.add("Paso 6b: el jugador falso no tiene Tributo");
+            return;
+        }
+        net.minecraft.world.item.ItemStack held = inv.getItem(inv.selected).copy();
+        net.minecraft.world.item.ItemStack tribute = inv.removeItem(slot, 1);
+        player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, tribute);
+        net.minecraft.world.phys.BlockHitResult hit = new net.minecraft.world.phys.BlockHitResult(
+                net.minecraft.world.phys.Vec3.atCenterOf(s.altar).add(0, 0.5D, 0), net.minecraft.core.Direction.UP, s.altar, false);
+        net.minecraft.world.InteractionResult r = player.gameMode.useItemOn(player, level, tribute,
+                net.minecraft.world.InteractionHand.MAIN_HAND, hit);
+        net.minecraft.world.item.ItemStack left = player.getMainHandItem();
+        player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, held);
+        if (!left.isEmpty()) inv.add(left);
+        offered6b = DemoScene.plainConsecrated(level, s);
+        NOTES.add("Paso 6b: a los " + sub6bTicks / 20 + " s, con el arquero normal a "
+                + String.format(Locale.ROOT, "%.1f", DemoScene.plainToAltarDistance(level, s))
+                + " b del altar, el jugador falso usó el Tributo (" + r + "), le queda "
+                + inv.countItem(net.hfstack.rallyguard.item.ModItems.TRIBUTE.get()) + "; arma del normal consagrada: "
+                + yes(DemoScene.plainConsecrated(level, s)));
     }
 
     /** Step 1: what a player does with the chest's screen - every demo item out of the chest, into the inventory. */
@@ -384,7 +448,7 @@ public final class DemoRehearsal {
         Path dir = Paths.get("rally-sim", batch);
         Files.createDirectories(dir);
         StringBuilder md = new StringBuilder();
-        md.append("# Ensayo de `/rally demo` (F669 + F671 + F672)\n\n");
+        md.append("# Ensayo de `/rally demo` (F669 + F671 + F672 + F681)\n\n");
         md.append("Lote ").append(batch).append(" · jugador falso del CI · tope ").append(STEP_CAP / 20).append(" s por paso\n\n");
         if (buildError != null) {
             md.append("**Escena no armada:** ").append(buildError).append("\n\n");
@@ -414,6 +478,17 @@ public final class DemoRehearsal {
                     })
                     .append(" | ").append(String.format(Locale.ROOT, "%.1f", SECONDS[n]))
                     .append(" | ").append(scene == null || scene.detail[n] == null ? "-" : scene.detail[n]).append(" |\n");
+            if (n == 6) { // F681: the optional sub-step
+                if (scene == null || scene.result6b == DemoState.Result.NONE) {
+                    md.append("| 6b | El Tributo en el altar | ").append(DemoScene.altarOn() ? "no" : "no aparece (clave apagada)")
+                            .append(" | - | ").append(yes(clean)).append(" | no | - | - |\n");
+                } else {
+                    md.append("| 6b | El Tributo en el altar | ").append(yes(armed6b)).append(" | ")
+                            .append(scene.result6b == DemoState.Result.DONE ? "sí" : timedOut6b ? "no (tope)" : "no")
+                            .append(" | ").append(yes(clean)).append(" | no | ").append(String.format(Locale.ROOT, "%.1f", seconds6b))
+                            .append(" | ").append(scene.detail6b == null ? "-" : scene.detail6b).append(" |\n");
+                }
+            }
         }
         md.append("\n");
         md.append("Paso 6 (rasgo raro, Tirador de élite frente a arquero normal, mismo arco, ").append(DemoScene.RANGE_SHOTS)

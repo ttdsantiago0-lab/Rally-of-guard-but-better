@@ -58,6 +58,9 @@ public final class DemoState extends SavedData {
         public BlockPos refugeMin = BlockPos.ZERO, refugeMax = BlockPos.ZERO;
         @Nullable
         public BlockPos chest;
+        /** F681: step 6's consecration altar (its block is in {@link #blocks} too). */
+        @Nullable
+        public BlockPos altar;
         public final Result[] result = new Result[STEPS + 1];
 
         // ==== In memory only (a restart starts the current step over) ====
@@ -69,7 +72,7 @@ public final class DemoState extends SavedData {
         /** What the guide saw when each step completed (e.g. "4 guards at their post"), for the CI summary. */
         public final String[] detail = new String[STEPS + 1];
         /** F671 step 1: how many of each demo item ({@link DemoScene#chestItem}) the chest held when the step began (-1 = off). */
-        public final int[] chestStart = new int[4];
+        public final int[] chestStart = new int[6];
         /** F671 step 4: the plan object last seen on each squad's force, and when it was first seen (MIN = none). */
         @Nullable
         public Object lancersPlan, archersPlan;
@@ -101,6 +104,12 @@ public final class DemoState extends SavedData {
         public int reportLines, chronicleLines;
         /** F672 step 7: how each elf died (damage type / killer type), for the CI summary. */
         public final Map<String, Integer> elfDeaths = new java.util.TreeMap<>();
+        /** F681 step 6b: the Tribute-on-the-altar sub-step is running (after the shooting), when it began, its result. */
+        public boolean sub6b;
+        public long sub6bAt = Long.MIN_VALUE;
+        public Result result6b = Result.NONE;
+        @Nullable
+        public String detail6b;
 
         public Scene(UUID owner, BlockPos centre) {
             this.owner = owner;
@@ -176,6 +185,7 @@ public final class DemoState extends SavedData {
             s.refugeMin = BlockPos.of(t.getLong("RefugeMin"));
             s.refugeMax = BlockPos.of(t.getLong("RefugeMax"));
             if (t.contains("Chest")) s.chest = BlockPos.of(t.getLong("Chest"));
+            if (t.contains("Altar")) s.altar = BlockPos.of(t.getLong("Altar"));
             int[] res = t.getIntArray("Results");
             for (int j = 0; j < res.length && j <= STEPS; j++) {
                 s.result[j] = Result.values()[Math.max(0, Math.min(Result.values().length - 1, res[j]))];
@@ -216,6 +226,7 @@ public final class DemoState extends SavedData {
             t.putLong("RefugeMin", s.refugeMin.asLong());
             t.putLong("RefugeMax", s.refugeMax.asLong());
             if (s.chest != null) t.putLong("Chest", s.chest.asLong());
+            if (s.altar != null) t.putLong("Altar", s.altar.asLong());
             int[] res = new int[STEPS + 1];
             for (int j = 0; j <= STEPS; j++) res[j] = s.result[j].ordinal();
             t.putIntArray("Results", res);

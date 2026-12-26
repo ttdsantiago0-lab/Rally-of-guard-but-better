@@ -232,15 +232,18 @@ public final class DemoScene {
 
     // ==== F671: step 1 (the chest), step 4 (the table and its raid), step 6 (the shooting range) ====
 
-    /** Step 1's chest: mine x8, sandbag x16, spear x2, retreat horn x1 (in this order). */
-    public static final int[] CHEST_COUNTS = {8, 16, 2, 1};
+    /** Step 1's chest: mine x8, sandbag x16, spear x2, retreat horn x1, tribute x1, consecration altar x1 (F681), in
+     *  this order. */
+    public static final int[] CHEST_COUNTS = {8, 16, 2, 1, 1, 1};
 
     public static Item chestItem(int i) {
         return switch (i) {
             case 0 -> ModItems.MINE.get();
             case 1 -> ModItems.SANDBAG.get();
             case 2 -> ModItems.SPEAR.get();
-            default -> ModItems.RETREAT_HORN.get();
+            case 3 -> ModItems.RETREAT_HORN.get();
+            case 4 -> ModItems.TRIBUTE.get(); // F681
+            default -> ModItems.CONSECRATION_ALTAR.get();
         };
     }
 
@@ -250,8 +253,56 @@ public final class DemoScene {
             case 0 -> RallyConfig.ITEM_MINE;
             case 1 -> RallyConfig.ITEM_SANDBAG;
             case 2 -> RallyConfig.ITEM_SPEAR;
-            default -> RallyConfig.ITEM_RETREAT_HORN;
+            case 3 -> RallyConfig.ITEM_RETREAT_HORN;
+            case 4 -> RallyConfig.ITEM_TRIBUTE;
+            default -> RallyConfig.ITEM_CONSECRATION_ALTAR;
         });
+    }
+
+    /** F681: step 6b (the Tribute on the altar) exists only with both keys on - the altar refuses otherwise. */
+    public static boolean altarOn() {
+        return RallyConfig.on(RallyConfig.ITEM_CONSECRATION_ALTAR) && RallyConfig.on(RallyConfig.ITEM_TRIBUTE);
+    }
+
+    /**
+     * F681: step 6's altar, 2 blocks east and 1 north of the plain archer (nearer to it than to anyone: the elite stands
+     * 12 blocks west). Placed once per scene and recorded like every demo block, so limpiar takes it away.
+     */
+    public static void placeAltar(ServerLevel level, DemoState.Scene s) {
+        if (!altarOn() || (s.altar != null && level.getBlockState(s.altar).is(ModBlocks.CONSECRATION_ALTAR.get()))) return;
+        int x = s.centre.getX() + RANGE_COLUMN + 2, z = s.centre.getZ() + 8;
+        BlockPos at = new BlockPos(x, surface(level, x, z), z);
+        if (place(level, s, at, ModBlocks.CONSECRATION_ALTAR.get().defaultBlockState())) s.altar = at;
+        DemoState.get(level).setDirty();
+    }
+
+    /** F681: the altar stands and the plain archer is alive with a weapon in hand (step 6b can be done). */
+    public static boolean altarReady(ServerLevel level, DemoState.Scene s) {
+        return s.altar != null && level.getBlockState(s.altar).is(ModBlocks.CONSECRATION_ALTAR.get())
+                && s.plain != null && level.getEntity(s.plain) instanceof Guard g && g.isAlive() && !g.getMainHandItem().isEmpty();
+    }
+
+    /**
+     * F681: at 6b's start the plain archer goes back to its spot beside the altar - while shooting it walks some blocks
+     * towards its targets (first rehearsal: ~6 b), out of the altar's reach. Same POST the Ledger's orders give.
+     */
+    public static void plainToAltar(ServerLevel level, DemoState.Scene s) {
+        if (s.altar == null || s.plain == null || !(level.getEntity(s.plain) instanceof Guard g) || !g.isAlive()) return;
+        if (g.distanceToSqr(Vec3.atCenterOf(s.altar)) <= 2.5D * 2.5D) return;
+        net.hfstack.rallyguard.order.CommandTargeting.disengage(g);
+        GuardModes.postAndMove(g, new Vec3(s.altar.getX() - 2 + 0.5D, s.altar.getY(), s.altar.getZ() + 1 + 0.5D), 0.8D);
+    }
+
+    /** F681: blocks between the plain archer and the altar's centre (-1 without either). */
+    public static double plainToAltarDistance(ServerLevel level, DemoState.Scene s) {
+        if (s.altar == null || s.plain == null || !(level.getEntity(s.plain) instanceof Guard g)) return -1.0D;
+        return Math.sqrt(g.distanceToSqr(Vec3.atCenterOf(s.altar)));
+    }
+
+    /** F681: the plain archer's weapon carries {@code rallyguard:consecrated}. */
+    public static boolean plainConsecrated(ServerLevel level, DemoState.Scene s) {
+        return s.plain != null && level.getEntity(s.plain) instanceof Guard g
+                && net.hfstack.rallyguard.item.Consecration.marked(g.getMainHandItem());
     }
 
     /** Empties the chest and puts in it the demo items that are on; records how many of each in {@code chestStart}. */
@@ -536,6 +587,7 @@ public final class DemoScene {
         java.util.Arrays.fill(s.hitDistance, 0.0D);
         java.util.Arrays.fill(s.shots, 0);
         java.util.Arrays.fill(s.lastShotAt, Long.MIN_VALUE);
+        placeAltar(level, s); // F681
         DemoState.get(level).setDirty();
     }
 

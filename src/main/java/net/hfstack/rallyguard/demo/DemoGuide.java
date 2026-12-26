@@ -139,6 +139,7 @@ public final class DemoGuide {
         if (s.step == 6) {
             SHOOTERS.clear();
             DemoScene.disarmRange(level, s);
+            s.sub6b = false;
         }
         if (s.step == 7) ELVES_ON.remove(s.owner);
     }
@@ -151,6 +152,8 @@ public final class DemoGuide {
         s.retreatAt = Long.MIN_VALUE;
         s.insideAtRetreat.clear();
         s.startPos.clear();
+        s.sub6b = false;
+        s.sub6bAt = Long.MIN_VALUE;
         for (Guard g : DemoScene.aliveGuards(level, s)) s.startPos.put(g.getUUID(), g.position());
         if (!s.enemies.isEmpty()) DemoScene.disarmEnemy(level, s);
         int n = s.step;
@@ -169,6 +172,9 @@ public final class DemoGuide {
                             DemoScene.chestItem(i).getDescription()).withStyle(ChatFormatting.GRAY));
                 }
                 if (!any) p.sendSystemMessage(Component.translatable("gui.rallyguard.demo.chest_none").withStyle(ChatFormatting.GRAY));
+                if (s.chestStart[4] >= 0 && s.chestStart[5] >= 0) { // F681: what the Tribute and the altar are for
+                    p.sendSystemMessage(Component.translatable("gui.rallyguard.demo.altar_hint").withStyle(ChatFormatting.GRAY));
+                }
             }
             case 4 -> { // F671: the table
                 DemoScene.endPlans(level, s);
@@ -183,6 +189,8 @@ public final class DemoGuide {
             case 5 -> DemoScene.armEnemy(level, s);
             case 6 -> { // F671: the rare trait
                 SHOOTERS.clear();
+                s.result6b = DemoState.Result.NONE;
+                s.detail6b = null;
                 DemoScene.armRange(level, s);
                 if (s.elite != null) SHOOTERS.add(s.elite);
                 if (s.plain != null) SHOOTERS.add(s.plain);
@@ -211,6 +219,13 @@ public final class DemoGuide {
     /** {@code /rally demo siguiente}. */
     public static void skip(ServerPlayer p, DemoState.Scene s) {
         if (s.step < 1 || s.step > DemoState.STEPS) return;
+        if (s.step == 6 && s.sub6b) { // F681: 6b is optional - skipping it leaves step 6 done
+            s.result6b = DemoState.Result.SKIPPED;
+            s.detail6b = "saltado con siguiente";
+            p.sendSystemMessage(Component.translatable("gui.rallyguard.demo.sub6b.skipped").withStyle(ChatFormatting.GRAY));
+            advance(p, s);
+            return;
+        }
         s.result[s.step] = DemoState.Result.SKIPPED;
         p.sendSystemMessage(Component.translatable("gui.rallyguard.demo.skipped", s.step).withStyle(ChatFormatting.GRAY));
         advance(p, s);
@@ -237,9 +252,28 @@ public final class DemoGuide {
             if (!visibleEdge(s)) {
                 p.sendSystemMessage(Component.translatable("gui.rallyguard.demo.marksman_no_edge").withStyle(ChatFormatting.GRAY));
             }
+            if (DemoScene.altarOn() && DemoScene.altarReady(p.serverLevel(), s)) { // F681: the optional sub-step 6b
+                begin6b(p, s);
+                return;
+            }
         }
         if (s.step == 7) battleEnd(p, p.serverLevel(), s);
         advance(p, s);
+    }
+
+    /** F681: step 6b - the Tribute on the altar beside the plain archer; completes on its weapon's consecration. */
+    private static void begin6b(ServerPlayer p, DemoState.Scene s) {
+        s.sub6b = true;
+        s.sub6bAt = p.serverLevel().getGameTime();
+        DemoScene.plainToAltar(p.serverLevel(), s);
+        int days = net.hfstack.rallyguard.config.RallyConfig.i(net.hfstack.rallyguard.config.RallyConfig.CONSECRATION_DAYS, 3);
+        p.sendSystemMessage(Component.translatable("gui.rallyguard.demo.sub6b.header", DemoState.STEPS)
+                .withStyle(ChatFormatting.YELLOW, ChatFormatting.BOLD));
+        p.sendSystemMessage(Component.translatable("gui.rallyguard.demo.do", Component.translatable("gui.rallyguard.demo.sub6b.todo",
+                Component.literal("/rally demo siguiente").withStyle(ChatFormatting.AQUA))));
+        p.sendSystemMessage(Component.translatable("gui.rallyguard.demo.expect",
+                Component.translatable("gui.rallyguard.demo.sub6b.expect", days)).withStyle(ChatFormatting.GRAY));
+        DemoState.get(p.serverLevel()).setDirty();
     }
 
     private static void finish(ServerPlayer p, DemoState.Scene s) {
@@ -250,6 +284,11 @@ public final class DemoGuide {
                     Component.translatable("gui.rallyguard.demo.result." + s.result[n].name().toLowerCase(java.util.Locale.ROOT)));
             line.append(" ").append(vote(n, "bien", ChatFormatting.GREEN)).append(" ").append(vote(n, "mal", ChatFormatting.RED));
             p.sendSystemMessage(line);
+            if (n == 6 && s.result6b != DemoState.Result.NONE) { // F681: the optional sub-step, no vote of its own
+                p.sendSystemMessage(Component.translatable("gui.rallyguard.demo.summary_line", "6b",
+                        Component.translatable("gui.rallyguard.demo.sub6b.title"),
+                        Component.translatable("gui.rallyguard.demo.result." + s.result6b.name().toLowerCase(java.util.Locale.ROOT))));
+            }
         }
         p.sendSystemMessage(Component.translatable("gui.rallyguard.demo.clean_hint").withStyle(ChatFormatting.GRAY));
         DemoState.get(p.serverLevel()).setDirty();
@@ -474,6 +513,11 @@ public final class DemoGuide {
         return best == null || bestKills < 1 ? Component.empty() : Component.translatable(key, s.elfNames.getOrDefault(best, "?"), bestKills);
     }
 
+    /** F681: step 6b is set up - the altar stands by a living plain archer with a weapon, and {@code p} holds a Tribute. */
+    public static boolean armed6b(ServerLevel level, DemoState.Scene s, ServerPlayer p) {
+        return s.sub6b && DemoScene.altarReady(level, s) && p.getInventory().countItem(net.hfstack.rallyguard.item.ModItems.TRIBUTE.get()) > 0;
+    }
+
     /** Whether the current step is set up (the CI rehearsal's "armado" column). */
     public static boolean armed(ServerLevel level, DemoState.Scene s) {
         int alive = DemoScene.aliveGuards(level, s).size();
@@ -558,6 +602,18 @@ public final class DemoGuide {
         if (now - s.lastBar >= BAR_EVERY) bar(p, s);
         if (s.step == 4 && s.raidIn) DemoScene.keepRaidOn(level, s, alive);
         if (s.step == 6) aimRange(level, s);
+        if (s.step == 6 && s.sub6b) { // F681: waiting for the Tribute on the altar (the shooting is done)
+            if (DemoScene.plainConsecrated(level, s)) {
+                s.result6b = DemoState.Result.DONE;
+                s.detail6b = "arma del arquero normal consagrada (" + net.minecraft.core.registries.BuiltInRegistries.ITEM
+                        .getKey(((Guard) level.getEntity(s.plain)).getMainHandItem().getItem()).getPath() + ") "
+                        + (now - s.sub6bAt) / 20 + " s después de empezar 6b";
+                int days = net.hfstack.rallyguard.config.RallyConfig.i(net.hfstack.rallyguard.config.RallyConfig.CONSECRATION_DAYS, 3);
+                p.sendSystemMessage(Component.translatable("gui.rallyguard.demo.sub6b.done", days).withStyle(ChatFormatting.GOLD));
+                advance(p, s);
+            }
+            return;
+        }
         if (s.step == 7) DemoScene.keepRaidOn(level, s, alive); // an elf without a target turns to the nearest guard
         boolean done = switch (s.step) {
             case 1 -> chestTaken(level, s);
