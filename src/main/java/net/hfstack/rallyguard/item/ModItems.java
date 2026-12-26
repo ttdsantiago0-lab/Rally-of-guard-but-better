@@ -53,6 +53,16 @@ public final class ModItems {
                 return "iceandfire".equals(id.getNamespace()) && id.getPath().startsWith("dragonsteel_") && id.getPath().endsWith("_ingot");
             }));
 
+    // F670 (D-0027): the four items of the 3-Jan demo; each has an [items] switch (recipe + effect), never the registry.
+    public static final DeferredHolder<Item, net.minecraft.world.item.BlockItem> MINE = REGISTER.register("mine",
+            () -> new net.minecraft.world.item.BlockItem(net.hfstack.rallyguard.block.ModBlocks.MINE.get(), new Item.Properties()));
+    public static final DeferredHolder<Item, net.minecraft.world.item.BlockItem> SANDBAG = REGISTER.register("sandbag",
+            () -> new net.minecraft.world.item.BlockItem(net.hfstack.rallyguard.block.ModBlocks.SANDBAG.get(), new Item.Properties()));
+    public static final DeferredHolder<Item, SpearItem> SPEAR = REGISTER.register("spear",
+            () -> new SpearItem(new Item.Properties()));
+    public static final DeferredHolder<Item, RetreatHornItem> RETREAT_HORN = REGISTER.register("retreat_horn",
+            () -> new RetreatHornItem(new Item.Properties().stacksTo(1)));
+
     private ModItems() {
     }
 
@@ -65,12 +75,17 @@ public final class ModItems {
             event.accept(SCROLL_OF_RALLYING.get());
             event.accept(COMMANDERS_LEDGER.get());
         }
+        if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) event.accept(SANDBAG.get()); // F670
         if (event.getTabKey() == CreativeModeTabs.COMBAT) {
             event.accept(SCUTUM_WOOD.get());
             event.accept(SCUTUM.get());
             event.accept(SCUTUM_DIAMOND.get());
             event.accept(SCUTUM_NETHERITE.get());
             event.accept(SCUTUM_DRAGONSTEEL.get());
+            event.accept(SPEAR.get()); // F670
+            event.accept(MINE.get());
+            event.accept(RETREAT_HORN.get());
+            event.accept(SANDBAG.get());
         }
     }
 }

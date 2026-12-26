@@ -1,0 +1,10 @@
+{
+  "neoforge:conditions": [ { "type": "rallyguard:item_enabled", "item": "retreat_horn" } ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "item": "minecraft:goat_horn" },
+    { "item": "minecraft:iron_ingot" }
+  ],
+  "result": { "id": "rallyguard:retreat_horn", "count": 1 }
+}

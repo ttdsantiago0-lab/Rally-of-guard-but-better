@@ -109,6 +109,8 @@ Key packages under `src/main/java/net/hfstack/rallyguard/`:
 
 ## Current status (as of 2026-11-08)
 
+- 2026-12-26 (PORTING_PLAN.md §49): `/rally demo` step A (`demo/`, CI preset `demo`) and four items (mine, sandbag,
+  spear, retreat horn; `block/`, `[items]` keys). First session that compiled and ran the server locally (JDK 21 here).
 - 2026-11-08 (PORTING_PLAN.md §45): rules `kiteFromMelee` and `endermanFightBack` kept (round 27), bestiary map,
   regression suite (`tools/regresion.py`, CI preset `regresion`; run `python3 tools/regresion.py check` after it),
   arena structures (`village`, `corridors`, `fort`, `hall`; round 29).

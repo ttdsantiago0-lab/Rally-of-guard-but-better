@@ -69,7 +69,7 @@ public final class SimAutorun {
     }
 
     /** Called by {@link SimRunner} once a batch has written its summary. */
-    static void batchFinished(MinecraftServer server) {
+    public static void batchFinished(MinecraftServer server) {
         if (!active) return;
         active = false;
         LOG.info("[rallyguard] sim autorun finished - stopping the server");

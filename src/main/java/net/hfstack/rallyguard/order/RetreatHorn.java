@@ -31,7 +31,9 @@ public final class RetreatHorn {
     }
 
     public static void blow(ServerPlayer player) {
-        if (player == null || !RallyConfig.on(RallyConfig.RETREAT_HORN)) return;
+        if (player == null) return;
+        net.hfstack.rallyguard.demo.DemoGuide.onRetreat(player); // F669: the demo's step 5 sees the retreat order
+        if (!RallyConfig.on(RallyConfig.RETREAT_HORN)) return;
         long now = player.serverLevel().getGameTime();
         Long last = LAST.get(player.getUUID());
         if (last != null && now >= last && now - last < COOLDOWN_TICKS) return;

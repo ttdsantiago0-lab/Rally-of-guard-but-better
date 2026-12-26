@@ -1,0 +1,331 @@
+package net.hfstack.rallyguard.demo;
+
+import net.hfstack.rallyguard.combat.GuardPack;
+import net.hfstack.rallyguard.contract.GuardRoster;
+import net.hfstack.rallyguard.contract.HqRegistry;
+import net.hfstack.rallyguard.contract.SquadRegistry;
+import net.hfstack.rallyguard.item.ModItems;
+import net.hfstack.rallyguard.order.GuardModes;
+import net.hfstack.rallyguard.order.GuardPosts;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.Container;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.decoration.ItemFrame;
+import net.minecraft.world.entity.monster.Pillager;
+import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.ChestBlock;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.DoublePlantBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import tallestegg.guardvillagers.GuardEntityType;
+import tallestegg.guardvillagers.common.entities.Guard;
+
+import javax.annotation.Nullable;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+
+/**
+ * F669: the demo's scene. Finds clear ground near the player (within {@link #SEARCH} blocks, every column of the
+ * {@link #HALF}-block footprint within 1 block of the centre's height, no water or lava) and puts there: two named
+ * squads of 6 ("Lanceros": iron sword + shield; "Arqueros": bow + 64 arrows in the pack), created like the simulation's
+ * guards (no {@code finalizeSpawn}, so Guard Villagers never re-rolls their kit) and owned by the player; a refuge
+ * house with an open door and the squads' HQ banner inside; a crafting table with the Scroll of Rallying in an item
+ * frame; and an empty chest (step 1's slot, filled by a later ficha). Blocks go only into air or replaceable
+ * plants; each one is recorded with the block it replaced, each entity by id, in {@link DemoState}. {@link #cleanup}
+ * restores exactly those and removes exactly those - never anything else.
+ */
+public final class DemoScene {
+    public static final int SEARCH = 32;
+    public static final int HALF = 10;
+    /** Restoring: tell clients, but no neighbour shape updates (a door's other half must not drop as an item). */
+    private static final int RESTORE_FLAGS = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
+
+    private DemoScene() {
+    }
+
+    /** Builds the scene for {@code player}; returns an error to show, or null when built. */
+    @Nullable
+    public static Component build(ServerPlayer player) {
+        ServerLevel level = player.serverLevel();
+        DemoState state = DemoState.get(level);
+        if (state.scene(player.getUUID()) != null) return Component.translatable("gui.rallyguard.demo.already");
+        BlockPos centre = findSite(level, player.blockPosition());
+        if (centre == null) return Component.translatable("gui.rallyguard.demo.no_site", SEARCH);
+        DemoState.Scene s = new DemoState.Scene(player.getUUID(), centre);
+        int cx = centre.getX(), y0 = centre.getY(), cz = centre.getZ();
+
+        // The refuge: 7x7 outside, 5x5 inside, 3 high, roofed; an open door in the south wall (towards the field).
+        BlockState wall = Blocks.OAK_PLANKS.defaultBlockState(), roof = Blocks.SPRUCE_PLANKS.defaultBlockState();
+        int hz = cz - 6;
+        for (int dx = -3; dx <= 3; dx++) {
+            for (int dz = -3; dz <= 3; dz++) {
+                boolean edge = Math.abs(dx) == 3 || Math.abs(dz) == 3;
+                boolean doorway = dx == 0 && dz == 3;
+                if (edge && !doorway) {
+                    for (int k = 0; k < 3; k++) place(level, s, new BlockPos(cx + dx, y0 + k, hz + dz), wall);
+                }
+                place(level, s, new BlockPos(cx + dx, y0 + 3, hz + dz), roof);
+            }
+        }
+        BlockPos door = new BlockPos(cx, y0, hz + 3);
+        BlockState d = Blocks.OAK_DOOR.defaultBlockState().setValue(DoorBlock.FACING, Direction.SOUTH).setValue(DoorBlock.OPEN, true);
+        place(level, s, door, d.setValue(DoorBlock.HALF, DoubleBlockHalf.LOWER));
+        place(level, s, door.above(), d.setValue(DoorBlock.HALF, DoubleBlockHalf.UPPER));
+        place(level, s, door.above(2), wall); // the lintel
+        s.refugeMin = new BlockPos(cx - 2, y0, hz - 2);
+        s.refugeMax = new BlockPos(cx + 2, y0 + 2, hz + 2);
+        BlockPos banner = new BlockPos(cx, surface(level, cx, hz - 1), hz - 1);
+        place(level, s, banner, Blocks.WHITE_BANNER.defaultBlockState());
+
+        // The table with the scroll, and the (still empty) chest of step 1.
+        BlockPos table = new BlockPos(cx - 3, surface(level, cx - 3, cz + 6), cz + 6);
+        if (place(level, s, table, Blocks.CRAFTING_TABLE.defaultBlockState())) {
+            ItemFrame frame = new ItemFrame(level, table.above(), Direction.UP);
+            frame.setItem(new ItemStack(ModItems.SCROLL_OF_RALLYING.get()), false);
+            if (level.addFreshEntity(frame)) s.others.add(frame.getUUID());
+        }
+        BlockPos chest = new BlockPos(cx + 3, surface(level, cx + 3, cz + 6), cz + 6);
+        if (place(level, s, chest, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, Direction.NORTH))) s.chest = chest;
+
+        // The HQ and the two squads.
+        HqRegistry.Hq hq = HqRegistry.get(level).create(player.getUUID(), "Refugio (demo)",
+                level.dimension().location().toString(), banner);
+        s.hqId = hq.id;
+        SquadRegistry squads = SquadRegistry.get(level);
+        s.lancersName = freeName(squads, player.getUUID(), "Lanceros");
+        s.archersName = freeName(squads, player.getUUID(), "Arqueros");
+        s.lancersNew = true;
+        s.archersNew = true;
+        state.put(s);
+        spawnSquads(level, s);
+        squads.setHqId(player.getUUID(), s.lancersName, hq.id);
+        squads.setHqId(player.getUUID(), s.archersName, hq.id);
+        state.setDirty();
+        return null;
+    }
+
+    /** Six lancers and six archers in two blocks of 2 x 3 in the middle of the field, facing north (the refuge). */
+    public static void spawnSquads(ServerLevel level, DemoState.Scene s) {
+        int cx = s.centre.getX(), y0 = s.centre.getY(), cz = s.centre.getZ();
+        for (int i = 0; i < 6; i++) {
+            int x = cx - 6 + (i % 3) * 2, z = cz + 1 + (i / 3) * 2;
+            Guard g = spawnGuard(level, s.owner, new Vec3(x + 0.5D, y0, z + 0.5D), false, s.lancersName);
+            if (g != null) {
+                s.guards.add(g.getUUID());
+                s.lancers.add(g.getUUID());
+            }
+            x = cx + 2 + (i % 3) * 2;
+            g = spawnGuard(level, s.owner, new Vec3(x + 0.5D, y0, z + 0.5D), true, s.archersName);
+            if (g != null) {
+                s.guards.add(g.getUUID());
+                s.archers.add(g.getUUID());
+            }
+        }
+        DemoState.get(level).setDirty();
+    }
+
+    @Nullable
+    private static Guard spawnGuard(ServerLevel level, UUID owner, Vec3 at, boolean archer, String squad) {
+        BlockPos pos = GuardPosts.standableNear(level, at);
+        if (GuardPosts.isWet(level, pos)) return null;
+        Guard g = GuardEntityType.GUARD.get().create(level);
+        if (g == null) return null;
+        g.moveTo(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D, 180.0F, 0.0F);
+        g.setYHeadRot(180.0F);
+        g.getPersistentData().putBoolean("scguns:GunnerChecked", true); // Scorched Guns keeps its hands off the kit
+        if (!level.addFreshEntity(g)) return null;
+        for (EquipmentSlot slot : EquipmentSlot.values()) {
+            g.setItemSlot(slot, ItemStack.EMPTY);
+            g.setDropChance(slot, 0.0F);
+        }
+        g.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(archer ? Items.BOW : Items.IRON_SWORD));
+        if (!archer) g.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(Items.SHIELD));
+        g.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.IRON_HELMET));
+        g.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.IRON_CHESTPLATE));
+        g.setOwnerId(owner);
+        g.setPersistenceRequired();
+        GuardModes.postHere(g);
+        SquadRegistry.get(level).assign(g.getUUID(), owner, squad);
+        if (archer) GuardPack.of(level, g.getUUID()).setItem(0, new ItemStack(Items.ARROW, 64));
+        return g;
+    }
+
+    /** Step 5's enemy: three pillagers with crossbows 14 blocks south of the field, set on the nearest demo guard. */
+    public static void armEnemy(ServerLevel level, DemoState.Scene s) {
+        int cx = s.centre.getX(), cz = s.centre.getZ();
+        List<Guard> ours = aliveGuards(level, s);
+        for (int i = -1; i <= 1; i++) {
+            BlockPos pos = GuardPosts.standableNear(level, new Vec3(cx + i * 2 + 0.5D, s.centre.getY(), cz + 14 + 0.5D));
+            if (GuardPosts.isWet(level, pos)) continue;
+            Pillager p = EntityType.PILLAGER.create(level);
+            if (p == null) continue;
+            p.moveTo(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D, 180.0F, 0.0F);
+            p.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.CROSSBOW));
+            for (EquipmentSlot slot : EquipmentSlot.values()) p.setDropChance(slot, 0.0F);
+            p.setPersistenceRequired();
+            if (!level.addFreshEntity(p)) continue;
+            s.enemies.add(p.getUUID());
+            Guard nearest = null;
+            for (Guard g : ours) if (nearest == null || g.distanceToSqr(p) < nearest.distanceToSqr(p)) nearest = g;
+            if (nearest != null) p.setTarget(nearest);
+        }
+        DemoState.get(level).setDirty();
+    }
+
+    /** Removes step 5's enemy (whatever of it is still alive). */
+    public static void disarmEnemy(ServerLevel level, DemoState.Scene s) {
+        for (UUID id : s.enemies) {
+            Entity e = level.getEntity(id);
+            if (e != null) e.discard();
+        }
+        s.enemies.clear();
+        DemoState.get(level).setDirty();
+    }
+
+    public static List<Guard> aliveGuards(ServerLevel level, DemoState.Scene s) {
+        List<Guard> out = new ArrayList<>();
+        for (UUID id : s.guards) if (level.getEntity(id) instanceof Guard g && g.isAlive()) out.add(g);
+        return out;
+    }
+
+    public static int livingCount(ServerLevel level, Iterable<UUID> ids) {
+        int n = 0;
+        for (UUID id : ids) if (level.getEntity(id) instanceof net.minecraft.world.entity.LivingEntity e && e.isAlive()) n++;
+        return n;
+    }
+
+    public static List<Guard> alive(ServerLevel level, Iterable<UUID> ids) {
+        List<Guard> out = new ArrayList<>();
+        for (UUID id : ids) if (level.getEntity(id) instanceof Guard g && g.isAlive()) out.add(g);
+        return out;
+    }
+
+    // ==== Cleanup ====
+
+    /** What {@link #cleanup} left behind: blocks not back to what they were, demo entities still in the level. */
+    public record Cleanup(int blocks, List<String> wrongBlocks, List<String> leftEntities) {
+        public boolean clean() {
+            return wrongBlocks.isEmpty() && leftEntities.isEmpty();
+        }
+    }
+
+    /** Removes the scene's entities, restores its blocks (newest first), deletes its HQ and squads. */
+    public static void cleanup(ServerLevel level, DemoState.Scene s) {
+        for (UUID id : s.allEntities()) {
+            Entity e = level.getEntity(id);
+            if (e == null) continue;
+            if (e instanceof Guard g) {
+                // Empty its pack and drop its records first, so the roster handler neither drops arrows on the ground
+                // nor reports a "lost guard" for every demo guard put away.
+                GuardPack.of(level, g.getUUID()).clearContent();
+                SquadRegistry.get(level).unassign(g.getUUID());
+                GuardRoster.get(level).remove(g.getUUID());
+            }
+            e.discard();
+        }
+        // Arrows and bolts the demo's own guards and pillagers shot.
+        AABB box = new AABB(s.centre).inflate(HALF + 24, 16, HALF + 24);
+        for (Projectile p : level.getEntitiesOfClass(Projectile.class, box)) {
+            Entity owner = p.getOwner();
+            if (owner != null && s.allEntities().contains(owner.getUUID())) p.discard();
+        }
+        if (s.chest != null && level.getBlockEntity(s.chest) instanceof Container c) c.clearContent(); // nothing spills
+        for (int i = s.blocks.size() - 1; i >= 0; i--) {
+            level.setBlock(s.blocks.get(i), s.previous.get(i), RESTORE_FLAGS);
+        }
+        SquadRegistry squads = SquadRegistry.get(level);
+        if (s.lancersNew) squads.disband(s.owner, s.lancersName);
+        if (s.archersNew) squads.disband(s.owner, s.archersName);
+        HqRegistry hqs = HqRegistry.get(level);
+        HqRegistry.Hq hq = hqs.byId(s.hqId);
+        if (hq != null) hqs.delete(hq);
+    }
+
+    /** Checks, after {@link #cleanup}, that every recorded block is back and no demo entity is left. */
+    public static Cleanup verify(ServerLevel level, DemoState.Scene s) {
+        List<String> wrong = new ArrayList<>();
+        for (int i = 0; i < s.blocks.size(); i++) {
+            BlockPos pos = s.blocks.get(i);
+            BlockState now = level.getBlockState(pos), was = s.previous.get(i);
+            if (now != was) wrong.add(pos.toShortString() + " " + now.getBlock() + " (was " + was.getBlock() + ")");
+        }
+        List<String> left = new ArrayList<>();
+        for (UUID id : s.allEntities()) {
+            Entity e = level.getEntity(id);
+            if (e != null && !e.isRemoved()) left.add(e.getType().toShortString() + " " + id);
+        }
+        return new Cleanup(s.blocks.size(), wrong, left);
+    }
+
+    // ==== Helpers ====
+
+    /** Places {@code state} at {@code pos} if it holds air or a replaceable plant (no fluid, no block entity). */
+    private static boolean place(ServerLevel level, DemoState.Scene s, BlockPos pos, BlockState state) {
+        BlockState was = level.getBlockState(pos);
+        boolean free = was.isAir() || (was.canBeReplaced() && !(was.getBlock() instanceof DoublePlantBlock));
+        if (!free || !was.getFluidState().isEmpty() || level.getBlockEntity(pos) != null) return false;
+        s.blocks.add(pos.immutable());
+        s.previous.add(was);
+        level.setBlock(pos, state, Block.UPDATE_ALL);
+        return true;
+    }
+
+    /** The first free block above the ground (leaves don't count as ground). */
+    private static int surface(ServerLevel level, int x, int z) {
+        return level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+    }
+
+    @Nullable
+    private static BlockPos findSite(ServerLevel level, BlockPos around) {
+        List<int[]> offsets = new ArrayList<>();
+        for (int dx = -SEARCH; dx <= SEARCH; dx += 2) {
+            for (int dz = -SEARCH; dz <= SEARCH; dz += 2) {
+                if (dx * dx + dz * dz <= SEARCH * SEARCH) offsets.add(new int[] {dx, dz});
+            }
+        }
+        offsets.sort(java.util.Comparator.comparingInt(o -> o[0] * o[0] + o[1] * o[1]));
+        for (int[] o : offsets) {
+            int cx = around.getX() + o[0], cz = around.getZ() + o[1];
+            if (clear(level, cx, cz)) return new BlockPos(cx, surface(level, cx, cz), cz);
+        }
+        return null;
+    }
+
+    private static boolean clear(ServerLevel level, int cx, int cz) {
+        if (!level.hasChunkAt(new BlockPos(cx, 0, cz))) return false;
+        int h0 = surface(level, cx, cz);
+        for (int x = cx - HALF; x <= cx + HALF; x++) {
+            for (int z = cz - HALF; z <= cz + HALF; z++) {
+                if (!level.hasChunkAt(new BlockPos(x, 0, z))) return false;
+                int h = surface(level, x, z);
+                if (Math.abs(h - h0) > 1) return false;
+                BlockPos at = new BlockPos(x, h, z);
+                if (!level.getFluidState(at).isEmpty() || !level.getFluidState(at.below()).isEmpty()) return false;
+            }
+        }
+        return true;
+    }
+
+    private static String freeName(SquadRegistry squads, UUID owner, String base) {
+        List<String> taken = new ArrayList<>();
+        for (SquadRegistry.Squad sq : squads.squadsOwnedBy(owner)) taken.add(sq.name.toLowerCase(java.util.Locale.ROOT));
+        String name = base;
+        for (int n = 2; taken.contains(name.toLowerCase(java.util.Locale.ROOT)); n++) name = base + " " + n;
+        return name;
+    }
+}

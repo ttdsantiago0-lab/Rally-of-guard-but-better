@@ -1,0 +1,13 @@
+{
+  "neoforge:conditions": [ { "type": "rallyguard:item_enabled", "item": "sandbag" } ],
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "WSW"
+  ],
+  "key": {
+    "W": { "tag": "minecraft:wool" },
+    "S": { "tag": "minecraft:sand" }
+  },
+  "result": { "id": "rallyguard:sandbag", "count": 3 }
+}

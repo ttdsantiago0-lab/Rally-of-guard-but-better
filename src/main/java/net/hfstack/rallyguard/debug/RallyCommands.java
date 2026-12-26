@@ -70,6 +70,7 @@ public final class RallyCommands {
                                                 .executes(RallyCommands::rareTrait))))
                         .then(Commands.literal("rank")
                                 .then(Commands.argument("n", IntegerArgumentType.integer(0, 10)).executes(RallyCommands::rank))))
+                .then(net.hfstack.rallyguard.demo.DemoCommands.node()) // F669: /rally demo [siguiente|repetir|limpiar|nota]
                 .then(Commands.literal("sim")
                         .then(Commands.literal("batch")
                                 .then(Commands.argument("preset", StringArgumentType.word())

@@ -143,6 +143,11 @@ public final class RallyConfig {
     public static final ModConfigSpec.IntValue LEADER_WAIT_STAGGER_TICKS;
     /** F575 (D-0030): a goat horn sounds when the player orders a retreat (order/RetreatHorn). */
     public static final ModConfigSpec.BooleanValue RETREAT_HORN;
+    /** F670 (D-0027): the four items of the 3-Jan demo. Off = no recipe and no effect; the item stays registered. */
+    public static final ModConfigSpec.BooleanValue ITEM_MINE;
+    public static final ModConfigSpec.BooleanValue ITEM_SANDBAG;
+    public static final ModConfigSpec.BooleanValue ITEM_SPEAR;
+    public static final ModConfigSpec.BooleanValue ITEM_RETREAT_HORN;
     /** F576 (D-0030, D-0034): one chronicle line in the owner's chat when a squad's fight closes. */
     public static final ModConfigSpec.BooleanValue CHRONICLE_CHAT_LINE;
     public static final ModConfigSpec.BooleanValue CHRONICLE_LEDGER_LINES;
@@ -676,6 +681,19 @@ public final class RallyConfig {
                 .defineInRange("captainCalloutRadius", 64, 0, 1024);
         CAPTAIN_CALLOUT_COOLDOWN = b.comment("F655: seconds between two callouts of the same squad (and one per player per second)")
                 .defineInRange("captainCalloutCooldown", 3, 0, 600);
+        b.pop();
+
+        b.comment("Items (F670, 2026-12-26): off = the item's recipe is not loaded and it does nothing; it stays registered",
+                "so worlds that hold it keep loading. Recipes are read when the world loads").push("items");
+        ITEM_MINE = b.comment("The mine: explodes (no block damage) when a hostile mob or an enemy guard steps on it; never its owner,",
+                        "the owner's guards or pets").define("mine", true);
+        ITEM_SANDBAG = b.comment("The sandbag: a half-height block that stops arrows and bullets below its top; guards shoot over it")
+                .define("sandbag", true);
+        ITEM_SPEAR = b.comment("The spear: an iron melee weapon, a little less damage than the iron sword and +1 block of reach for",
+                        "players (Guard Villagers' melee goal uses a fixed reach, so guards get the damage, not the reach)")
+                .define("spear", true);
+        ITEM_RETREAT_HORN = b.comment("The retreat horn: using it gives the same order as Shift+H (retreat of the selection, horn sound);",
+                        "3 s cooldown").define("retreatHorn", true);
         b.pop();
 
         b.comment("Optional systems (turn off to isolate a problem)").push("systems");

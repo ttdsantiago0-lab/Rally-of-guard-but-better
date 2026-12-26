@@ -2698,3 +2698,26 @@ captures and exhaustive switches still checked). Every new system has a `RallyCo
   guards are out of the fight for the end and the winner (survivors still count them); position `ring` (red centre,
   blue on a circle of radius `distance`). Extra `surrendered`, `surrenderAtS`, `postSurrenderHits`, `surrenderBroken`,
   `surrenderedEndRed/Blue`.
+
+## 49. F669 `/rally demo` (step A), F670 four items (2026-12-26) — compiled AND rehearsed locally
+- This session's machine had JDK 21 + network: `./gradlew build` green, and `runServer -PsimAutorun=demo` (same as CI)
+  rehearsed the demo: steps 2, 3, 5 armed / completed / clean, 124 blocks restored, 0 demo entities left.
+- F669 (`demo/`): `/rally demo [siguiente|repetir|limpiar|nota <n> bien|mal]` under `/rally` (permission 2).
+  `DemoScene` finds ground within 32 blocks (21x21, flat to 1, no fluid), places only into air / replaceable plants
+  (no double plants, no block entities) and records each block with its previous state + each entity id in its own
+  per-level `SavedData` (`DemoState`); cleanup restores newest-first with UPDATE_CLIENTS|UPDATE_KNOWN_SHAPE (a door's
+  other half never drops), empties the guards' packs and drops their roster/squad records before `discard` (else the
+  loss handler drops arrows and reports losses), removes the demo's own projectiles, deletes its HQ and squads.
+  Squads: 6 lancers + 6 archers, created like sim guards (no finalizeSpawn), HQ banner inside the refuge (so the
+  retreat goes there). `DemoGuide`: action bar + chat lines with `Component.keybind`; step 2 = LINE muster seen in
+  `GuardCommandNetworking.musterOrder` + 4 guards at posts given after it; step 3 = 3 guards per squad (or all) at a
+  post 4+ blocks away given after the step began (eagle view is client-only: "not tested in view"); step 5 = 3
+  pillagers, hook in `RetreatHorn.blow` (every player retreat path), 1+ guard entering the refuge after the order.
+  All guards dead = squads respawn, step restarts. Notes file `<game dir>/rallyguard-demo-notas.txt`.
+- CI: preset `demo` short-circuits `SimRunner.startBatch` to `DemoRehearsal`, which drives the real payload handlers
+  (`handleSetSelection`, `handleIssueMusterOrder`, `handleCommandKey`) with a fake-player `IPayloadContext`, forces
+  the scene's chunks, runs `repetir` once in step 5, cleans, verifies and writes `rally-sim/<batch>-demo/summary.md`.
+- F670: `block/ModBlocks` (mine + BE with owner, sandbag = bottom-slab shape), `item/SpearItem` (iron SwordItem, 5 dmg,
+  +1 ENTITY_INTERACTION_RANGE; GV's melee goal uses a fixed reach, so guards don't get it), `item/RetreatHornItem`
+  (= `CommanderHotkeys.handle(FIRE, sneaking)`, 3 s cooldown). `[items] mine/sandbag/spear/retreatHorn` (true): recipe
+  condition `rallyguard:item_enabled` + effect. Guards don't lay mines yet. Textures: `tools/texturas_items.py`.

@@ -1,0 +1,15 @@
+{
+  "neoforge:conditions": [ { "type": "rallyguard:item_enabled", "item": "spear" } ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "  I",
+    " S ",
+    "S  "
+  ],
+  "key": {
+    "I": { "item": "minecraft:iron_ingot" },
+    "S": { "item": "minecraft:stick" }
+  },
+  "result": { "id": "rallyguard:spear", "count": 1 }
+}

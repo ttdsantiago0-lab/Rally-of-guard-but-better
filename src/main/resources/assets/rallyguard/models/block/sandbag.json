@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "rallyguard:block/sandbag_top",
+    "top": "rallyguard:block/sandbag_top",
+    "side": "rallyguard:block/sandbag_side"
+  }
+}

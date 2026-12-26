@@ -731,6 +731,7 @@ public final class GuardCommandNetworking {
                 : mark != null ? Vec3.atBottomCenterOf(mark.pos()) : Vec3.atBottomCenterOf(player.blockPosition());
         float facing = ghostAt != null ? destination.facingYawDegrees() : mark != null ? mark.facingYaw() : player.getYRot();
         new MusterOrder(anchor, facing, shape).execute(player, guards);
+        net.hfstack.rallyguard.demo.DemoGuide.onMuster(player, shape); // F669: the demo's step 2 sees the LINE
 
         feedback(player, Component.translatable("gui.rallyguard.command.muster_issued",
                 guards.size(), Component.translatable("gui.rallyguard.formation."

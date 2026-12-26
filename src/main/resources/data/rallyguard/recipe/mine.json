@@ -1,0 +1,15 @@
+{
+  "neoforge:conditions": [ { "type": "rallyguard:item_enabled", "item": "mine" } ],
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " P ",
+    "IGI"
+  ],
+  "key": {
+    "P": { "item": "minecraft:stone_pressure_plate" },
+    "I": { "item": "minecraft:iron_ingot" },
+    "G": { "item": "minecraft:gunpowder" }
+  },
+  "result": { "id": "rallyguard:mine", "count": 2 }
+}

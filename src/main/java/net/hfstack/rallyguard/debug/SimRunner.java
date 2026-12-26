@@ -155,6 +155,8 @@ public final class SimRunner {
     public static Component startBatch(ServerPlayer p, String preset, List<String> scenarioIds, long seedBase,
                                        int seeds, int minutes, String speed) {
         if (running()) return Component.translatable("gui.rallyguard.sim.busy");
+        // F669: preset "demo" = the rehearsal of /rally demo (its own loop and summary, no scenario matrix)
+        if (scenarioIds == null && "demo".equalsIgnoreCase(preset)) return net.hfstack.rallyguard.demo.DemoRehearsal.start(p, speed);
         try {
             matrix = SimScenario.load(FMLPaths.CONFIGDIR.get().resolve("rallyguard-sim-scenarios.json"));
         } catch (IOException | RuntimeException e) {

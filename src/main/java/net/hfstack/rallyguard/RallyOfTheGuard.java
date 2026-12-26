@@ -65,6 +65,7 @@ public final class RallyOfTheGuard {
     private static final Logger LOGGER = LogUtils.getLogger();
 
     public RallyOfTheGuard(ModContainer container, IEventBus modEventBus) {
+        net.hfstack.rallyguard.block.ModBlocks.register(modEventBus); // F670: mine, sandbag, recipe condition
         ModItems.REGISTER.register(modEventBus);
         ModEffects.REGISTER.register(modEventBus);
         ModMenus.register(modEventBus);
@@ -99,6 +100,8 @@ public final class RallyOfTheGuard {
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.debug.Perf());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.debug.SimRunner());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.debug.SimAutorun()); // CI headless sim
+        NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.demo.DemoGuide()); // F669: /rally demo's guide
+        NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.demo.DemoRehearsal()); // F669: its CI rehearsal (preset demo)
 
         // E1: Rally's own settings (config/rallyguard-common.toml).
         container.registerConfig(ModConfig.Type.COMMON, RallyConfig.SPEC);
