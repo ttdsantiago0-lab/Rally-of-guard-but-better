@@ -105,7 +105,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F689]] | O3 | NO |
 | [[F690]] | O11 | (en [[Turnos 2026-12-26]]) [[F690]] NO LANZADO: según su ficha la mina espera a que David juegue la demo; no despacho otra. David no comentó en #8 ni #9. |
 | [[F691]] | O3 | APRUEBA |
-| [[F692]] | O3 | (en [[Turnos 2026-12-26]]) [[F691]] APRUEBA (+0,139 en `hornIn20`, ≈ +3,5 EE, muertos 0, regresión en verde): [[F692]] es el 2.º lote que pide la |
+| [[F692]] | O3 | NO CONFIRMA |
 
 ## Objetivos
 
