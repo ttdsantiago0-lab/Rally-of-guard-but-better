@@ -28,7 +28,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-12-23]] (`docs/equipo/indicaciones/Indicaciones 2026-12-23.md`)
 - [[Indicaciones 2026-12-26]] (`docs/equipo/indicaciones/Indicaciones 2026-12-26.md`)
 
-## Vivas (51)
+## Vivas (50)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -81,14 +81,12 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F673]] |  | no | 2026-12-26 | `/rally demo` paso 5: que la escuadra entre al refugio con el cuerno |
 | [[F674]] |  | hecha | 2026-12-26 | `/rally demo` paso 4: que la incursión termine y el plan se cumpla |
 | [[F676]] |  | hecha | 2026-12-26 | Tributo mínimo: altar que consagra el arma de un guardia |
-| [[F687]] | O7 | lanzada | 2026-12-26 | La línea que se dobla en el tamaño que discrimina (rojo 44 / 46 / 48 rango 5) |
 | [[F689]] | O3 | pendiente | 2026-12-26 | Retirada ordenada: que el lancero no siga al escudo ajeno |
 
-## Cerradas recientes (20 de 649; todas en las notas de objetivo)
+## Cerradas recientes (20 de 650; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F662]] | O3 | NO MIDE |
 | [[F663]] | O3 | NO SE RINDEN |
 | [[F664]] | O11 | NO |
 | [[F665]] | O3 | HECHA |
@@ -107,6 +105,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F684]] | O3 | SE RINDEN, solo en un brazo |
 | [[F685]] | O2 | (en [[Turnos 2026-12-26]]) [[F685]] NO CUBRE (saco de medio bloque para ~5 % de los tiros; vida azul igual): O2 sin intento; la forma del ítem es de |
 | [[F686]] | O11 | NO MIDE |
+| [[F687]] | O7 | CUESTA |
 | [[F688]] | O11 | (en [[Turnos 2026-12-26]]) Ejecutor F688 (modelo Opus 5.5) — NO LANZADO |
 
 ## Objetivos
