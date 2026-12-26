@@ -150,6 +150,7 @@ public final class SimExtras {
         net.hfstack.rallyguard.combat.FieldManual.simNoShieldUp = s.tags().contains("off:shieldUp");
         net.hfstack.rallyguard.combat.FieldManual.simRetreatNoShield = s.tags().contains("retreat:noShield"); // F677
         net.hfstack.rallyguard.combat.FieldManual.simRetreatNoFollow = s.tags().contains("retreat:noFollow"); // F689
+        net.hfstack.rallyguard.combat.FieldManual.simRetreatGate = s.tags().contains("retreat:gate"); // F691
         hornReset(s); // F677
         net.hfstack.rallyguard.combat.FieldManual.simNoLeftHand = s.tags().contains("off:leftHand");
         net.hfstack.rallyguard.combat.FieldManual.simNoHold = s.tags().contains("off:hold");

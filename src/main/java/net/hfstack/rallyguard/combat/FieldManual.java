@@ -50,6 +50,9 @@ public final class FieldManual {
     /** F689 (sim only, tag retreat:noFollow): an owned guard with an ordered retreat under way does not start Guard
      *  Villagers' FollowShieldGuards (as the key followShieldDuringRetreat = false). False outside the simulation. */
     public static boolean simRetreatNoFollow;
+    /** F691 (sim only, tag retreat:gate): an owned guard with an ordered retreat under way takes no target farther than
+     *  3 blocks (as the key retreatTargetGate = true). False outside the simulation. */
+    public static boolean simRetreatGate;
     /** F94 (sim only): off:rankBand drops the rank distance band (want * 1.6 / 1.4; maxRange stays), off:outnumbered
      *  drops AdvancedCore step 4 (threatsNear >= 3 * alliesNear -> RETREAT). False outside the simulation. */
     public static boolean simNoRankBand, simNoOutnumbered;
@@ -336,6 +339,21 @@ public final class FieldManual {
         if (!simRetreatNoFollow && RallyConfig.on(RallyConfig.FOLLOW_SHIELD_DURING_RETREAT)) return false;
         if (!net.hfstack.rallyguard.order.RetreatPlanner.retreating(g)) return false;
         net.hfstack.rallyguard.debug.SimProbe.count(g, "act:followShieldBlocked");
+        return true;
+    }
+
+    /**
+     * F691: true = the combat gate refuses {@code newTarget} for this guard: owned, an ordered retreat under way
+     * ({@link net.hfstack.rallyguard.order.RetreatPlanner#retreating}) and the target farther than 3 blocks (melee
+     * self-defence still passes). Null targets never reach here. Only with tag retreat:gate or the key
+     * retreatTargetGate = true. Counts {@code act:retreatGateRefused}.
+     */
+    public static boolean refusesRetreatTarget(Guard g, net.minecraft.world.entity.LivingEntity newTarget) {
+        if (g == null || newTarget == null || g.getOwnerId() == null) return false;
+        if (!simRetreatGate && !RallyConfig.get(RallyConfig.RETREAT_TARGET_GATE::get, Boolean.FALSE)) return false;
+        if (!net.hfstack.rallyguard.order.RetreatPlanner.retreating(g)) return false;
+        if (g.distanceToSqr(newTarget) <= 3.0D * 3.0D) return false;
+        net.hfstack.rallyguard.debug.SimProbe.count(g, "act:retreatGateRefused");
         return true;
     }
 

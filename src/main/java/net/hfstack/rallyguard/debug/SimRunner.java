@@ -2421,6 +2421,7 @@ public final class SimRunner {
         net.hfstack.rallyguard.combat.FieldManual.simNoCreepers = false;
         net.hfstack.rallyguard.combat.FieldManual.simNoShieldUp = false;
         net.hfstack.rallyguard.combat.FieldManual.simRetreatNoShield = false; // F677: never leaks into play
+        net.hfstack.rallyguard.combat.FieldManual.simRetreatGate = false; // F691: never leaks into play
         net.hfstack.rallyguard.combat.FieldManual.simNoLeftHand = false;
         net.hfstack.rallyguard.combat.FieldManual.simNoHold = false;
         net.hfstack.rallyguard.combat.FieldManual.simNoDodge = false;

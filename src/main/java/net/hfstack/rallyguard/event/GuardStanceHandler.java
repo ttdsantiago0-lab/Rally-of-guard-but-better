@@ -204,6 +204,10 @@ public final class GuardStanceHandler {
             event.setCanceled(true);                      // E2A: falling back (self-defence still allowed)
             return;
         }
+        if (net.hfstack.rallyguard.combat.FieldManual.refusesRetreatTarget(guard, newTarget)) {
+            event.setCanceled(true);                      // F691 (retreat:gate / retreatTargetGate): ordered retreat, far target
+            return;
+        }
         if (KamikazeOrder.isRunning(guard)) {             // a kamikaze on its run never fights
             event.setCanceled(true);
             return;
