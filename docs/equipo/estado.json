@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-26T03:40:00Z",
+  "ultimo_turno": "2026-12-26T04:00:00Z",
   "dia": "2026-12-26",
   "turnos_hoy": {
     "orquestador": 10,
@@ -76,7 +76,6 @@
     "Indicaciones 2026-12-26: demo /rally demo prioridad uno, entrega 3-ene; laboratorios solo si la desbloquean. Paso A = F669+F670; siguen pasos 1/4/6, elfos + paso 7, tributo; issue 'Demo lista' al final."
   ],
   "despachadas": [
-    "F628 (22-dic t5, Opus): escena 1 con el herido en primera linea (wound:1:30:melee), seed 87100 pareada con F627",
     "F629 (22-dic t6, Opus): 2.o lote de F628 v8 (escudo herido, pelear/HUIR), seed 88100, sin Java",
     "F630,F631 (22-dic t7, Opus; un solo ejecutor): informe de batalla (producto) + rojo con orden del juego en O11, seed 86900",
     "F632 (22-dic t8, Opus): reintento de F631 con la unidad roja viva y nostuck, seed 87300",
@@ -105,7 +104,8 @@
     "F664 (26-dic t4, Opus): hold:firmMelee:R (8/10) en el cebo de O11 + guarda m80, seed 87300",
     "F665,F666,F667 (26-dic t5, Opus; un solo ejecutor): rasgos raros paso 1 (producto, D-0037), doblez vs rojo 52/64 (seed 90200), rescate en calma con fullTime y rojo que remata (seed 31300)",
     "F668 (26-dic t6, Opus): rendicion con morale:conf:0.75, azul 24/16, seed 91300, solo generador",
-    "F669,F670 (26-dic t7, Opus; un solo ejecutor): demo /rally demo paso A (escena, guia, pasos 2/3/5, limpieza, notas, ensayo preset demo) + cuatro items (mina, saco, lanza, cuerno)"
+    "F669,F670 (26-dic t7, Opus; un solo ejecutor): demo /rally demo paso A (escena, guia, pasos 2/3/5, limpieza, notas, ensayo preset demo) + cuatro items (mina, saco, lanza, cuerno)",
+    "F671 (26-dic t10, Opus): demo paso B (pasos 1 cofre, 4 mesa, 6 rasgo raro) tras F669/F670 HECHAS"
   ],
   "lotes_en_curso": {},
   "pendiente_fable": [
@@ -123,6 +123,6 @@
   "ultimo_fable": "2026-12-21T20:20:29Z",
   "regla_escolta": "LEVANTADA por David (#5, 18-dic 16:15Z); aplicada en F564. Historia: estado_archivo_2026-12-20.json",
   "por_despachar": [
-    "F671 (26-dic t8, Opus): demo paso B (pasos 1, 4, 6); despachar cuando F669 y F670 tengan build verde y el ejecutor haya terminado"
+    "F672 (26-dic t10, Opus): demo paso C (paso 7, banda de elfos de la linde + informe y cronica); despachar cuando F671 tenga build verde y el ejecutor haya terminado"
   ]
 }
