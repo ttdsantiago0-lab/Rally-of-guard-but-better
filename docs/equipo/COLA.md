@@ -104,7 +104,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F679]] |  | NO |
 | [[F680]] |  | NO |
 | [[F681]] |  | HECHA |
-| [[F682]] |  | (en [[Turnos 2026-12-26]]) HECHA |
+| [[F682]] |  | (en [[Turnos 2026-12-26]]) Tras el veredicto de F682 (HECHA, o NO = `guardsPlaceMines` apagada en la demo): issue "Demo lista". |
 | [[F683]] |  | HECHA |
 
 ## Objetivos
