@@ -81,15 +81,14 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F673]] |  | no | 2026-12-26 | `/rally demo` paso 5: que la escuadra entre al refugio con el cuerno |
 | [[F674]] |  | hecha | 2026-12-26 | `/rally demo` paso 4: que la incursión termine y el plan se cumpla |
 | [[F676]] |  | hecha | 2026-12-26 | Tributo mínimo: altar que consagra el arma de un guardia |
-| [[F685]] | O2 | lanzada | 2026-12-26 | El saco de arena: ¿para algo una ballesta? |
 | [[F687]] | O7 | lanzada | 2026-12-26 | La línea que se dobla en el tamaño que discrimina (rojo 44 / 46 / 48 rango 5) |
 | [[F688]] | O11 | pendiente | 2026-12-26 | Minas delante de arqueros que no se mueven: ¿la carga las pisa y pagan? |
+| [[F689]] | O3 | pendiente | 2026-12-26 | Retirada ordenada: que el lancero no siga al escudo ajeno |
 
-## Cerradas recientes (20 de 647; todas en las notas de objetivo)
+## Cerradas recientes (20 de 648; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F660]] | O3 | CALMA NO CUESTA |
 | [[F661]] | O7 | (en [[Turnos 2026-12-26]]) Ejecutor de [[F661]]–[[F663]] terminado (build verde 5bcf7c0c): sale [[F664]] de `por_despachar`. [[F662]] NO MIDE: O3 sin intento; |
 | [[F662]] | O3 | NO MIDE |
 | [[F663]] | O3 | NO SE RINDEN |
@@ -108,6 +107,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F682]] |  | NO |
 | [[F683]] |  | HECHA |
 | [[F684]] | O3 | SE RINDEN, solo en un brazo |
+| [[F685]] | O2 | (en [[Turnos 2026-12-26]]) [[F685]] NO CUBRE (saco de medio bloque para ~5 % de los tiros; vida azul igual): O2 sin intento; la forma del ítem es de |
 | [[F686]] | O11 | NO MIDE |
 
 ## Objetivos
