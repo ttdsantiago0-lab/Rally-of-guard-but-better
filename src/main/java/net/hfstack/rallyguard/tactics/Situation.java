@@ -54,4 +54,9 @@ public record Situation(int rank, int traits, boolean timid, boolean reckless, b
     public boolean has(net.hfstack.rallyguard.veterancy.Trait trait) {
         return (traits & (1 << trait.ordinal())) != 0;
     }
+
+    /** F665: a rare trait (Veterancy#traitBits puts them at RareTrait.BIT_OFFSET; only set when the switch is on). */
+    public boolean hasRare(net.hfstack.rallyguard.veterancy.RareTrait trait) {
+        return (traits & (1 << (net.hfstack.rallyguard.veterancy.RareTrait.BIT_OFFSET + trait.ordinal()))) != 0;
+    }
 }

@@ -11516,6 +11516,28 @@
    ],
    "seeds": 30,
    "minutes": 3
+  },
+  "t666-doblez-dura": {
+   "scenarios": [
+    "t666-r52-asalto",
+    "t666-r52-linea",
+    "t666-r52-doblez",
+    "t666-r64-asalto",
+    "t666-r64-linea",
+    "t666-r64-doblez"
+   ],
+   "seeds": 30,
+   "minutes": 5
+  },
+  "t667-calma-remata": {
+   "scenarios": [
+    "t667-ign-v2",
+    "t667-ign-c12",
+    "t667-rem-v2",
+    "t667-rem-c12"
+   ],
+   "seeds": 30,
+   "minutes": 4
   }
  },
  "checks": [
@@ -183484,6 +183506,372 @@
    },
    "minutes": 3,
    "note": "F664: copia de t623-m80, tags = ['hold:firmMelee:8']"
+  },
+  {
+   "id": "t666-r52-asalto",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 5,
+   "tags": [
+    "blueforce",
+    "unit:8",
+    "noscn",
+    "tier:diamond",
+    "mirror",
+    "nostuck",
+    "nodrive",
+    "off:group:red",
+    "war:foreign",
+    "redTier:diamond",
+    "plan:assault"
+   ],
+   "note": "F666: copia de t658-r40-asalto con rojo 52 guardias rango 5",
+   "blue": {
+    "kind": "guard",
+    "count": 24,
+    "role": "mix:melee=1,archer=1",
+    "rank": 5
+   },
+   "red": {
+    "count": 52,
+    "role": "melee",
+    "rank": 5
+   }
+  },
+  {
+   "id": "t666-r52-linea",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 5,
+   "tags": [
+    "blueforce",
+    "unit:8",
+    "noscn",
+    "tier:diamond",
+    "mirror",
+    "nostuck",
+    "nodrive",
+    "off:group:red",
+    "war:foreign",
+    "redTier:diamond",
+    "plan:hold"
+   ],
+   "note": "F666: copia de t658-r40-linea con rojo 52 guardias rango 5",
+   "blue": {
+    "kind": "guard",
+    "count": 24,
+    "role": "mix:melee=1,archer=1",
+    "rank": 5
+   },
+   "red": {
+    "count": 52,
+    "role": "melee",
+    "rank": 5
+   }
+  },
+  {
+   "id": "t666-r52-doblez",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 5,
+   "tags": [
+    "blueforce",
+    "unit:8",
+    "noscn",
+    "tier:diamond",
+    "mirror",
+    "nostuck",
+    "nodrive",
+    "off:group:red",
+    "war:foreign",
+    "redTier:diamond",
+    "plan:anvil2",
+    "ambushwait:11.25:0"
+   ],
+   "note": "F666: copia de t658-r40-doblez con rojo 52 guardias rango 5",
+   "blue": {
+    "kind": "guard",
+    "count": 24,
+    "role": "mix:melee=1,archer=1",
+    "rank": 5
+   },
+   "red": {
+    "count": 52,
+    "role": "melee",
+    "rank": 5
+   }
+  },
+  {
+   "id": "t666-r64-asalto",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 5,
+   "tags": [
+    "blueforce",
+    "unit:8",
+    "noscn",
+    "tier:diamond",
+    "mirror",
+    "nostuck",
+    "nodrive",
+    "off:group:red",
+    "war:foreign",
+    "redTier:diamond",
+    "plan:assault"
+   ],
+   "note": "F666: copia de t658-r40-asalto con rojo 64 guardias rango 5",
+   "blue": {
+    "kind": "guard",
+    "count": 24,
+    "role": "mix:melee=1,archer=1",
+    "rank": 5
+   },
+   "red": {
+    "count": 64,
+    "role": "melee",
+    "rank": 5
+   }
+  },
+  {
+   "id": "t666-r64-linea",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 5,
+   "tags": [
+    "blueforce",
+    "unit:8",
+    "noscn",
+    "tier:diamond",
+    "mirror",
+    "nostuck",
+    "nodrive",
+    "off:group:red",
+    "war:foreign",
+    "redTier:diamond",
+    "plan:hold"
+   ],
+   "note": "F666: copia de t658-r40-linea con rojo 64 guardias rango 5",
+   "blue": {
+    "kind": "guard",
+    "count": 24,
+    "role": "mix:melee=1,archer=1",
+    "rank": 5
+   },
+   "red": {
+    "count": 64,
+    "role": "melee",
+    "rank": 5
+   }
+  },
+  {
+   "id": "t666-r64-doblez",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 5,
+   "tags": [
+    "blueforce",
+    "unit:8",
+    "noscn",
+    "tier:diamond",
+    "mirror",
+    "nostuck",
+    "nodrive",
+    "off:group:red",
+    "war:foreign",
+    "redTier:diamond",
+    "plan:anvil2",
+    "ambushwait:11.25:0"
+   ],
+   "note": "F666: copia de t658-r40-doblez con rojo 64 guardias rango 5",
+   "blue": {
+    "kind": "guard",
+    "count": 24,
+    "role": "mix:melee=1,archer=1",
+    "rank": 5
+   },
+   "red": {
+    "count": 64,
+    "role": "melee",
+    "rank": 5
+   }
+  },
+  {
+   "id": "t667-ign-v2",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 4,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:40",
+    "nostuck",
+    "refuge:house",
+    "wound:1:25",
+    "downed",
+    "carry",
+    "downed:ignored",
+    "carry:v2",
+    "fullTime"
+   ],
+   "note": "F667: copia de t662-r8-v2 + fullTime",
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "mix:shield=2,archer=2",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:vindicator",
+    "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t667-ign-c12",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 4,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:40",
+    "nostuck",
+    "refuge:house",
+    "wound:1:25",
+    "downed",
+    "carry",
+    "downed:ignored",
+    "carry:v2",
+    "carry:calm:12",
+    "fullTime"
+   ],
+   "note": "F667: copia de t662-r8-c12 + fullTime",
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "mix:shield=2,archer=2",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:vindicator",
+    "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t667-rem-v2",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 4,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:40",
+    "nostuck",
+    "refuge:house",
+    "wound:1:25",
+    "downed",
+    "carry",
+    "carry:v2",
+    "fullTime"
+   ],
+   "note": "F667: copia de t662-r8-v2 + fullTime, sin downed:ignored",
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "mix:shield=2,archer=2",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:vindicator",
+    "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t667-rem-c12",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 4,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:40",
+    "nostuck",
+    "refuge:house",
+    "wound:1:25",
+    "downed",
+    "carry",
+    "carry:v2",
+    "carry:calm:12",
+    "fullTime"
+   ],
+   "note": "F667: copia de t662-r8-c12 + fullTime, sin downed:ignored",
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "mix:shield=2,archer=2",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:vindicator",
+    "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
   }
  ]
 }

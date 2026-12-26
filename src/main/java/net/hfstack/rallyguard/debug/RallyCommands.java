@@ -61,6 +61,13 @@ public final class RallyCommands {
                         .then(Commands.literal("why")
                                 .then(Commands.argument("guard", net.minecraft.commands.arguments.EntityArgument.entity())
                                         .executes(RallyCommands::why)))
+                        .then(Commands.literal("raretrait") // F665: test a rare trait by hand (op only, like all /rally)
+                                .then(Commands.argument("guard", net.minecraft.commands.arguments.EntityArgument.entity())
+                                        .then(Commands.argument("trait", StringArgumentType.word())
+                                                .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(
+                                                        java.util.Arrays.stream(net.hfstack.rallyguard.veterancy.RareTrait.values())
+                                                                .map(net.hfstack.rallyguard.veterancy.RareTrait::id), b))
+                                                .executes(RallyCommands::rareTrait))))
                         .then(Commands.literal("rank")
                                 .then(Commands.argument("n", IntegerArgumentType.integer(0, 10)).executes(RallyCommands::rank))))
                 .then(Commands.literal("sim")
@@ -119,6 +126,26 @@ public final class RallyCommands {
         for (Guard g : guards) DebugRanks.set(g.getUUID(), n);
         c.getSource().sendSuccess(() -> Component.translatable("gui.rallyguard.debug.ranked", guards.size(), n), false);
         return guards.size();
+    }
+
+    /** F665: grants a rare trait to one guard (bypasses the counters, not the per-guard cap). */
+    private static int rareTrait(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        net.minecraft.world.entity.Entity e = net.minecraft.commands.arguments.EntityArgument.getEntity(c, "guard");
+        if (!(e instanceof Guard g) || !(g.level() instanceof ServerLevel level)) {
+            c.getSource().sendFailure(Component.translatable("gui.rallyguard.debug.not_guard"));
+            return 0;
+        }
+        String id = StringArgumentType.getString(c, "trait");
+        net.hfstack.rallyguard.veterancy.RareTrait trait = net.hfstack.rallyguard.veterancy.RareTrait.byId(id);
+        if (trait == null) {
+            c.getSource().sendFailure(Component.literal("Unknown rare trait: " + id));
+            return 0;
+        }
+        boolean ok = net.hfstack.rallyguard.veterancy.Veterancy.grantRare(level, g, trait);
+        c.getSource().sendSuccess(() -> Component.literal(g.getName().getString() + ": " + trait.id()
+                + (ok ? " granted" : " not granted (already had it or at the cap of "
+                + net.hfstack.rallyguard.veterancy.RareTrait.MAX_PER_GUARD + ")")), false);
+        return ok ? 1 : 0;
     }
 
     /** E2A: rank, XP, traits and history of the guards in command (selection, else followers). */

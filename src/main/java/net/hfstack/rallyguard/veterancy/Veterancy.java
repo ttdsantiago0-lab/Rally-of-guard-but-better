@@ -88,7 +88,65 @@ public final class Veterancy {
                 // a trait name from a newer/older version
             }
         }
+        if (RallyConfig.on(RallyConfig.RARE_TRAITS)) { // F665: rare traits ride in the high bits
+            for (String t : r.rareTraits) {
+                RareTrait rt = RareTrait.byId(t);
+                if (rt != null) bits |= 1 << (RareTrait.BIT_OFFSET + rt.ordinal());
+            }
+        }
         return bits;
+    }
+
+    /** F665: the guard has earned this rare trait (and rare traits are switched on). */
+    public static boolean hasRare(Guard guard, RareTrait trait) {
+        if (!RallyConfig.on(RallyConfig.RARE_TRAITS)) return false;
+        VeterancyRegistry.Record r = record(guard);
+        return r != null && r.rareTraits.contains(trait.name());
+    }
+
+    /**
+     * F665: adds one to a rare-trait counter and grants {@code trait} when it reaches {@code needed}. Nothing while
+     * the switch is off or a simulation runs (sim guards never earn rare traits: the regression can't change).
+     */
+    public static void countRare(ServerLevel level, Guard guard, String counter, int needed, RareTrait trait) {
+        if (!RallyConfig.on(RallyConfig.RARE_TRAITS) || net.hfstack.rallyguard.debug.sim.SimExtras.running()) return;
+        VeterancyRegistry.Record r = edit(level, guard.getUUID());
+        if (r.rareTraits.contains(trait.name())) return;
+        int n = r.rareCounts.merge(counter, 1, Integer::sum);
+        if (n >= needed) grantRare(level, guard, trait);
+    }
+
+    /**
+     * F665: gives the guard a rare trait (never removed), up to {@link RareTrait#MAX_PER_GUARD}: one line in the
+     * story (the Ledger card) and one in the owner's chat if online. Returns false if it had it or is at the cap.
+     */
+    public static boolean grantRare(ServerLevel level, Guard guard, RareTrait trait) {
+        VeterancyRegistry.Record r = edit(level, guard.getUUID());
+        if (r.rareTraits.contains(trait.name()) || r.rareTraits.size() >= RareTrait.MAX_PER_GUARD) return false;
+        r.rareTraits.add(trait.name());
+        r.addStory(level.getDayTime() / 24000L, "rare", trait.id());
+        UUID owner = GuardOwnership.getOwner(guard);
+        ServerPlayer player = owner == null ? null : level.getServer().getPlayerList().getPlayer(owner);
+        if (player != null) {
+            player.sendSystemMessage(Component.translatable("rallyguard.rare.earned", guard.getName(),
+                    Component.translatable("gui.rallyguard.rare." + trait.id())).withStyle(ChatFormatting.LIGHT_PURPLE));
+        }
+        return true;
+    }
+
+    /** F665 Ledger field 13: the guard's rare traits as comma-separated ids ("" none or switched off). */
+    public static String rareTag(Guard guard) {
+        if (!RallyConfig.on(RallyConfig.RARE_TRAITS)) return "";
+        VeterancyRegistry.Record r = record(guard);
+        if (r == null || r.rareTraits.isEmpty()) return "";
+        StringBuilder sb = new StringBuilder();
+        for (String t : r.rareTraits) {
+            RareTrait rt = RareTrait.byId(t);
+            if (rt == null) continue;
+            if (sb.length() > 0) sb.append(',');
+            sb.append(rt.id());
+        }
+        return sb.toString();
     }
 
     public static boolean has(Guard guard, Trait trait) {

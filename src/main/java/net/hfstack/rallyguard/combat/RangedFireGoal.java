@@ -338,6 +338,8 @@ public final class RangedFireGoal extends Goal {
 
         // E2A B5: spread grows with distance and shrinks with the archer's rank.
         int rank = net.hfstack.rallyguard.veterancy.Veterancy.rank(guard);
+        // F665 (D-0037): the rare Elite Marksman aims one rank step tighter (same floor)
+        if (net.hfstack.rallyguard.veterancy.Veterancy.hasRare(guard, net.hfstack.rallyguard.veterancy.RareTrait.ELITE_MARKSMAN)) rank++;
         double tighter = Math.max(RallyConfig.d(RallyConfig.SPREAD_RANK_FLOOR, 0.3D), // E3B R7 (C1): floor configurable
                 1.0D - rank * RallyConfig.d(RallyConfig.VOLLEY_SPREAD_PER_RANK, 0.12D));
         if (oracleAim) tighter = RallyConfig.d(RallyConfig.SPREAD_RANK_FLOOR, 0.3D);

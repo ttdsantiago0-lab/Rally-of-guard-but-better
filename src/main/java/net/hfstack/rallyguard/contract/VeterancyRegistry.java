@@ -51,6 +51,10 @@ public final class VeterancyRegistry extends SavedData {
         /** E3B V2: threat memory - enemy type -> {dread 0..1, game tick of the last hit} (≤ 16 types, fades). */
         public final Map<String, double[]> dread = new HashMap<>();
         public final List<String> traits = new ArrayList<>();
+        /** F665 (D-0037): rare traits earned by use (RareTrait names), never lost. */
+        public final List<String> rareTraits = new ArrayList<>();
+        /** F665: rare-trait progress counters (counter name -> count), e.g. "longHits", "lowSurvived". */
+        public final Map<String, Integer> rareCounts = new HashMap<>();
         /** "gameDay|kind|arg" lines, newest last. */
         public final List<String> story = new ArrayList<>();
 
@@ -85,6 +89,10 @@ public final class VeterancyRegistry extends SavedData {
             t.put("Dread", dr);
             t.put("Traits", strings(traits));
             t.put("Story", strings(story));
+            t.put("Rare", strings(rareTraits));
+            CompoundTag rc = new CompoundTag();
+            for (Map.Entry<String, Integer> e : rareCounts.entrySet()) rc.putInt(e.getKey(), e.getValue());
+            t.put("RareCounts", rc);
             return t;
         }
 
@@ -118,6 +126,9 @@ public final class VeterancyRegistry extends SavedData {
             }
             readStrings(t.getList("Traits", Tag.TAG_STRING), r.traits);
             readStrings(t.getList("Story", Tag.TAG_STRING), r.story);
+            readStrings(t.getList("Rare", Tag.TAG_STRING), r.rareTraits); // F665 (absent in older saves: empty)
+            CompoundTag rc = t.getCompound("RareCounts");
+            for (String k : rc.getAllKeys()) r.rareCounts.put(k, rc.getInt(k));
             return r;
         }
 

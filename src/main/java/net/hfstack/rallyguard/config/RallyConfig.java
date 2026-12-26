@@ -78,6 +78,8 @@ public final class RallyConfig {
     public static final ModConfigSpec.IntValue COMBAT_MINUTES_PER_DAY;
     // E3B V: path effects (mount bond, survival threat memory, unit bond) - preferences only
     public static final ModConfigSpec.BooleanValue PATH_EFFECTS, THREAT_MEMORY;
+    // F665 (D-0037): rare traits earned by use (veterancy/RareTrait); off = nothing counted or applied
+    public static final ModConfigSpec.BooleanValue RARE_TRAITS;
     // F531: rank-5 OUTNUMBERED retreat also requires being hurt (off = today's rule)
     public static final ModConfigSpec.BooleanValue OUTNUMBERED_NEEDS_HURT;
     public static final ModConfigSpec.IntValue MOUNT_BOND_SECONDS, THREAT_MEMORY_HALF_LIFE_DAYS;
@@ -438,6 +440,9 @@ public final class RallyConfig {
                 .define("pathEffects", true);
         THREAT_MEMORY = b.comment("E3B V2: guards remember what nearly killed them (by enemy type) and keep their distance from it")
                 .define("threatMemory", true);
+        RARE_TRAITS = b.comment("F665 (D-0037): rare traits earned by use and never lost (Elite Marksman: 40 arrow hits from > 30 blocks;",
+                        "Survivor: 3 fights ended alive at <= 20 % health; numbers provisional). Decisions only. false = nothing counted or applied")
+                .define("rareTraits", true);
         OUTNUMBERED_NEEDS_HURT = b.comment("Rank-5 OUTNUMBERED retreat also requires health < 50 % (F525/F526: +2 to +6 survivors of 8 in melee, no row worse)",
                         "On by default since F564 (2026-12-18) as a measured tactical rule (n >= 30, two seeds, regression green, F535);",
                         "no literal yes from David - he is told in issue #5. false = today's rule")

@@ -332,7 +332,8 @@ public final class GuardCommandNetworking {
                                     + "|" + moraleTag(guard)
                                     + "|" + net.hfstack.rallyguard.veterancy.Veterancy.pathTag(guard) // E3B V: field 10
                                     + "|" + net.hfstack.rallyguard.veterancy.Veterancy.masteryTag(guard) // E3B V6: field 11
-                                    + "|" + net.hfstack.rallyguard.veterancy.Veterancy.chronicleTag(guard)), // F584: field 12
+                                    + "|" + net.hfstack.rallyguard.veterancy.Veterancy.chronicleTag(guard) // F584: field 12
+                                    + "|" + net.hfstack.rallyguard.veterancy.Veterancy.rareTag(guard)), // F665: field 13
                     status));
         }
 

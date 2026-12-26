@@ -74,7 +74,8 @@ public final class VeterancyEvents {
     private static final float NEAR_DEATH_HEALTH = 6.0F;
     private static final long ASSIST_WINDOW_TICKS = 300L;
 
-    /** guard -> {fight start, last combat tick, near death in this fight (0/1), kills in this fight (F576)} */
+    /** guard -> {fight start, last combat tick, near death in this fight (0/1), kills in this fight (F576),
+     *  lowest health share in this fight per mille (F665)} */
     private static final Map<UUID, long[]> FIGHT = new HashMap<>();
     /** guard -> tick it was last counted near death (one count per fight). */
     private static final Map<UUID, Long> NEAR_DEATH = new HashMap<>();
@@ -123,6 +124,11 @@ public final class VeterancyEvents {
                         .computeIfAbsent(attacker.getUUID(), k -> new double[]{0, now, now, 0});
                 c[0] += effective;
                 c[2] = now;
+                // F665 (D-0037): Elite Marksman counts arrow hits on a moving real enemy from beyond 30 blocks
+                if (source.getDirectEntity() instanceof net.minecraft.world.entity.projectile.AbstractArrow
+                        && attacker.distanceToSqr(victim) > RareTrait.MARKSMAN_DISTANCE * RareTrait.MARKSMAN_DISTANCE) {
+                    Veterancy.countRare(level, attacker, "longHits", RareTrait.MARKSMAN_HITS, RareTrait.ELITE_MARKSMAN);
+                }
                 if (now - (long) c[1] <= 20L * RallyConfig.i(RallyConfig.XP_REPEAT_VICTIM_SECONDS, 45)) {
                     // E3B R7 (B10): only a VALID hit (moving enemy, inside the repeat window) opens or extends a
                     // fight - a farm or a trapped mob no longer makes a "long battle" or command XP.
@@ -153,6 +159,10 @@ public final class VeterancyEvents {
                         * effective / Math.max(1.0F, guard.getMaxHealth()) * decay(r, typeOf(enemy));
                 net.hfstack.rallyguard.debug.SimProbe.xpSource(guard, "hit",
                         capAndAdd(level, guard, xp, VeterancyRegistry.Path.SURVIVAL)); // E3B V9
+            }
+            long[] lowFight = FIGHT.get(guard.getUUID()); // F665: lowest health share in this fight, per mille
+            if (lowFight != null && guard.isAlive()) {
+                lowFight[4] = Math.min(lowFight[4], (long) (1000.0F * guard.getHealth() / Math.max(1.0F, guard.getMaxHealth())));
             }
             if (guard.isAlive() && guard.getHealth() < NEAR_DEATH_HEALTH) {
                 Long last = NEAR_DEATH.get(guard.getUUID());
@@ -348,7 +358,7 @@ public final class VeterancyEvents {
             fight = null;
         }
         if (fight == null) {
-            FIGHT.put(guard.getUUID(), new long[]{now, now, 0, 0});
+            FIGHT.put(guard.getUUID(), new long[]{now, now, 0, 0, 1000});
             UnitFights.opened(level, guard);
         } else {
             fight[1] = now;
@@ -370,6 +380,10 @@ public final class VeterancyEvents {
         if (fight[2] == 1) {
             Veterancy.edit(level, guard.getUUID()).addStory(day, "near_death", "");
             capped(level, guard, RallyConfig.i(RallyConfig.XP_NEAR_DEATH_SURVIVED, 15), VeterancyRegistry.Path.SURVIVAL, false);
+        }
+        // F665 (D-0037): Survivor - a real fight (as long as one that counts as a battle) ended alive after <= 20 % health
+        if (seconds >= RallyConfig.i(RallyConfig.XP_LONG_FIGHT_SECONDS, 12) && fight[4] <= (long) (1000 * RareTrait.SURVIVOR_HEALTH)) {
+            Veterancy.countRare(level, guard, "lowSurvived", RareTrait.SURVIVOR_FIGHTS, RareTrait.SURVIVOR);
         }
         UnitFights.closed(level, guard, fight[1]);
     }

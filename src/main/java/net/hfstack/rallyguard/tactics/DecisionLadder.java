@@ -227,7 +227,10 @@ public final class DecisionLadder {
                 : s.optimalRange();
         if (s.morale() == 1) want *= 1.0D + 0.15D * s.moraleStrength(); // E3B M: shaken shooters keep more distance
         if (s.rank() >= 3 && s.dread() > 0) want = Math.min(s.maxRange(), want * (1.0D + 0.3D * s.dread())); // E3B V2
-        return s.has(Trait.MARKSMAN) ? Math.min(s.maxRange(), want * 1.2D) : want;
+        if (s.has(Trait.MARKSMAN)) want = Math.min(s.maxRange(), want * 1.2D);
+        // F665 (D-0037): the rare Elite Marksman keeps the same longer range (stacks with the rank trait, capped at max)
+        if (s.hasRare(net.hfstack.rallyguard.veterancy.RareTrait.ELITE_MARKSMAN)) want = Math.min(s.maxRange(), want * 1.2D);
+        return want;
     }
 
     static double danger(Situation s) {
@@ -239,6 +242,8 @@ public final class DecisionLadder {
         double h = s.doctrine().retreatHealth;
         if (s.has(Trait.TANK)) h *= 0.6D;
         if (s.has(Trait.ASSAULT)) h *= 0.8D;
+        // F665 (D-0037): the rare Survivor retreats in time (x 1.2, the reverse of Tank); every rank, the advanced core too
+        if (s.hasRare(net.hfstack.rallyguard.veterancy.RareTrait.SURVIVOR)) h = Math.min(0.9D, h * 1.2D);
         if (s.timid()) h = Math.min(0.9D, h * 1.3D);
         // E3B M: shaken retreats a little sooner, wavering sooner still (× strength).
         if (s.morale() == 1) h = Math.min(0.9D, h + 0.10D * s.moraleStrength());

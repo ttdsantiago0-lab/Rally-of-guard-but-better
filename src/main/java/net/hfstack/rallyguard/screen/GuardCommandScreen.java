@@ -1632,6 +1632,13 @@ public class GuardCommandScreen extends Screen {
                 }
                 lines.add(Component.translatable("gui.rallyguard.detail.traits", traits).withStyle(ChatFormatting.AQUA));
             }
+            if (!e.field(13).isEmpty()) { // F665 (D-0037): rare traits, earned by use and never lost
+                for (String rt : e.field(13).split(",")) {
+                    lines.add(Component.translatable("gui.rallyguard.detail.rare",
+                            Component.translatable("gui.rallyguard.rare." + rt),
+                            Component.translatable("gui.rallyguard.rare." + rt + ".desc")).withStyle(ChatFormatting.LIGHT_PURPLE));
+                }
+            }
             if (!e.field(8).isEmpty() && !"-".equals(e.field(8))) {
                 lines.add(Component.translatable("gui.rallyguard.detail.leadership", e.field(8)).withStyle(ChatFormatting.GRAY));
             }
@@ -1639,7 +1646,8 @@ public class GuardCommandScreen extends Screen {
                 for (String entry : e.field(6).split("~")) {
                     String[] st = entry.split("\\^", 3);
                     if (st.length < 3) continue;
-                    lines.add(Component.translatable("gui.rallyguard.story." + st[1], st[0], st[2]).withStyle(ChatFormatting.DARK_AQUA));
+                    Object storyArg = "rare".equals(st[1]) ? Component.translatable("gui.rallyguard.rare." + st[2]) : st[2]; // F665
+                    lines.add(Component.translatable("gui.rallyguard.story." + st[1], st[0], storyArg).withStyle(ChatFormatting.DARK_AQUA));
                 }
             }
             if (!e.field(9).isEmpty()) { // E3B M: morale value, state (colour) and its main cause
@@ -1849,6 +1857,9 @@ public class GuardCommandScreen extends Screen {
             if (e.captain()) sb.append(ChatFormatting.GOLD).append("★ ").append(reset);
             sb.append(e.name());
             if (e.rank() > 0) sb.append(ChatFormatting.DARK_AQUA).append(" ").append(ROMAN[Math.min(e.rank(), 5)]).append(reset);
+            if (!e.field(13).isEmpty()) { // F665: one purple star per rare trait (names in the hover card)
+                sb.append(ChatFormatting.LIGHT_PURPLE).append(" ").append("✦".repeat(e.field(13).split(",").length)).append(reset);
+            }
             if (!e.squadName().isEmpty()) {
                 sb.append(" ").append(SquadColors.colorFor(topSquad(e.squadName()))).append("■ ")
                         .append(prettyPath(e.squadName())).append(reset);

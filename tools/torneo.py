@@ -11597,6 +11597,76 @@ def gen_firme664(seeds=30):
     assert len(presets['t664-firme']['scenarios']) == 5
     save(d); print(','.join(presets))
 
+def gen_doblez666(seeds=30):
+    """F666 (O7, la linea que se dobla contra un rojo que rompe al asalto): copias con assert de t658-r40-asalto /
+    -linea / -doblez cambiando solo red.count a 52 o 64 (rango 5, mismo kit, 5 min). Ids t666-r<52|64>-<brazo>, preset
+    t666-doblez-dura (6 filas), n = 30, sin mods, seed 90200 pareada con F648/F658."""
+    d = load()
+    by = {x['id']: x for x in d['scenarios']}
+    arms = ('asalto', 'linea', 'doblez')
+    strip = lambda sc: {k: v for k, v in sc.items() if k not in ('id', 'note')}
+    for a in arms:
+        b = by['t658-r40-' + a]
+        assert b['blue']['count'] == 24 and b['red'] == {'count': 40, 'role': 'melee', 'rank': 5} and b['minutes'] == 5, a
+    new = []
+    for size in (52, 64):
+        for a in arms:
+            x = json.loads(json.dumps(by['t658-r40-' + a]))
+            x['red']['count'] = size
+            x['id'] = 't666-r%d-%s' % (size, a)
+            x['note'] = 'F666: copia de t658-r40-%s con rojo %d guardias rango 5' % (a, size)
+            new.append(x)
+    ids = ['t666-r%d-%s' % (s, a) for s in (52, 64) for a in arms]
+    assert [x['id'] for x in new] == ids
+    for x in new:
+        base = json.loads(json.dumps(strip(by['t658-r40-' + x['id'].split('-')[-1]])))
+        base['red']['count'] = x['red']['count']
+        assert strip(x) == base, x['id']
+        assert x['blue']['count'] == 24 and x['red']['count'] in (52, 64) and x['red']['rank'] == 5
+        dob = x['id'].endswith('-doblez')
+        assert ('plan:anvil2' in x['tags']) == dob and ('ambushwait:11.25:0' in x['tags']) == dob, x['id']
+    presets = {'t666-doblez-dura': {'scenarios': ids, 'seeds': seeds, 'minutes': 5}}
+    replace_round(d, 't666-', new, presets)
+    save(d); print(','.join(presets))
+
+def gen_calma667(seeds=30):
+    """F667 (O3, rescate en calma con tiempo para recoger y un rojo que remata): copias con assert de t662-r8-v2 y
+    t662-r8-c12 con fullTime anadido (SimRunner F237: rojo a 0 no termina la corrida), en dos bloques: ign (con
+    downed:ignored) y rem (sin downed:ignored: el rojo puede rematar). Ids t667-<ign|rem>-<v2|c12>, preset
+    t667-calma-remata, n = 30, sin mods, seed 31300 pareada con F660/F662."""
+    d = load()
+    by = {x['id']: x for x in d['scenarios']}
+    strip = lambda sc: {k: v for k, v in sc.items() if k not in ('id', 'note')}
+    for a in ('v2', 'c12'):
+        b = by['t662-r8-' + a]
+        assert b['minutes'] == 4 and b['blue']['count'] == 4 and b['red']['count'] == 8, a
+        assert b['red']['kind'] == 'minecraft:vindicator' and 'downed:ignored' in b['tags'] and 'fullTime' not in b['tags']
+    new = []
+    for blk in ('ign', 'rem'):
+        for a in ('v2', 'c12'):
+            x = json.loads(json.dumps(by['t662-r8-' + a]))
+            x['tags'].append('fullTime')
+            if blk == 'rem':
+                x['tags'].remove('downed:ignored')
+            x['id'] = 't667-%s-%s' % (blk, a)
+            x['note'] = 'F667: copia de t662-r8-%s + fullTime%s' % (a, '' if blk == 'ign' else ', sin downed:ignored')
+            new.append(x)
+    ids = ['t667-%s-%s' % (b, a) for b in ('ign', 'rem') for a in ('v2', 'c12')]
+    assert [x['id'] for x in new] == ids
+    for x in new:
+        blk, a = x['id'].split('-')[1:]
+        base = json.loads(json.dumps(strip(by['t662-r8-' + a])))
+        base['tags'].append('fullTime')
+        if blk == 'rem':
+            base['tags'].remove('downed:ignored')
+        assert strip(x) == base, x['id']
+        assert 'fullTime' in x['tags'] and ('downed:ignored' in x['tags']) == (blk == 'ign')
+        assert ('carry:calm:12' in x['tags']) == (a == 'c12')
+        assert x['blue']['count'] == 4 and x['red']['count'] == 8 and x['minutes'] == 4
+    presets = {'t667-calma-remata': {'scenarios': ids, 'seeds': seeds, 'minutes': 4}}
+    replace_round(d, 't667-', new, presets)
+    save(d); print(','.join(presets))
+
 def gen_escena627(seeds=30):
     """F627 (O3): ensayo de la escena 1 (sales con 4, uno herido, ordenas retirada). Copias exactas (assert) de
     t260-p24-pelear, t260-v8-pelear y t262-p48-pelear + wound:1:30 (el primer arquero al 30 %); el brazo huir añade
@@ -11808,7 +11878,7 @@ if __name__ == '__main__':
                    ('gen-espejo507', gen_espejo507), ('gen-espejo508', gen_espejo508),
                    ('gen-aldea509', gen_aldea509), ('gen-fresh510', gen_fresh510),
                    ('gen-prio511', gen_prio511), ('gen-prio512', gen_prio512),
-                   ('gen-mobprio513', gen_mobprio513), ('gen-squad515', gen_squad515), ('gen-cadena521', gen_cadena521), ('gen-huecos546', gen_huecos546), ('gen-huecos548', gen_huecos548), ('gen-regplan549', gen_regplan549), ('gen-cabtecho550', gen_cabtecho550), ('gen-pared551', gen_pared551), ('gen-aldea553', gen_aldea553), ('gen-blazeprio554', gen_blazeprio554), ('gen-fitcalm556', gen_fitcalm556), ('gen-noadv558', gen_noadv558), ('gen-tope559', gen_tope559), ('gen-tope561', gen_tope561), ('gen-huida562', gen_huida562), ('gen-vida564', gen_vida564), ('gen-confianza565', gen_confianza565), ('gen-confianza582', gen_confianza582), ('gen-plan583', gen_plan583), ('gen-moral601', gen_moral601), ('gen-moral604', gen_moral604), ('gen-fuga609', gen_fuga609), ('gen-rem605', gen_rem605), ('gen-cebo602', gen_cebo602), ('gen-plan587', gen_plan587), ('gen-causa597', gen_causa597), ('gen-o3juego606', gen_o3juego606), ('gen-donde610', gen_donde610), ('gen-stand611', gen_stand611), ('gen-rout612', gen_rout612), ('gen-rout613', gen_rout613), ('gen-vida652', gen_vida652), ('gen-guerra656', gen_guerra656), ('gen-puerta616', gen_puerta616), ('gen-hueco620', gen_hueco620), ('gen-cebo621', gen_cebo621), ('gen-dist623', gen_dist623), ('gen-rojo631', gen_rojo631), ('gen-rojo632', gen_rojo632), ('gen-avanza633', gen_avanza633), ('gen-linea634', gen_linea634), ('gen-pie635', gen_pie635), ('gen-cerca636', gen_cerca636), ('gen-plan637', gen_plan637), ('gen-vida639', gen_vida639), ('gen-pinza640', gen_pinza640), ('gen-guerra641', gen_guerra641), ('gen-pinza642', gen_pinza642), ('gen-pinza643', gen_pinza643), ('gen-pinza644', gen_pinza644), ('gen-pinza645', gen_pinza645), ('gen-pinza646', gen_pinza646), ('gen-yunque647', gen_yunque647), ('gen-yunque648', gen_yunque648), ('gen-caido622', gen_caido622), ('gen-caido625', gen_caido625), ('gen-caido626', gen_caido626), ('gen-calma657', gen_calma657), ('gen-calma660', gen_calma660), ('gen-calma662', gen_calma662), ('gen-rendicion663', gen_rendicion663), ('gen-firme664', gen_firme664), ('gen-doblez658', gen_doblez658), ('gen-escena627', gen_escena627), ('gen-escena628', gen_escena628), ('gen-escena629', gen_escena629), ('gen-limpia617', gen_limpia617), ('gen-gap589', gen_gap589), ('gen-gap591', gen_gap591), ('gen-huir566', gen_huir566), ('gen-arma567', gen_arma567), ('gen-culata569', gen_culata569), ('gen-aa573', gen_aa573), ('gen-culata574', gen_culata574), ('gen-espera571', gen_espera571), ('gen-orden580', gen_orden580), ('gen-camello581', gen_camello581), ('gen-o2juego572', gen_o2juego572),
+                   ('gen-mobprio513', gen_mobprio513), ('gen-squad515', gen_squad515), ('gen-cadena521', gen_cadena521), ('gen-huecos546', gen_huecos546), ('gen-huecos548', gen_huecos548), ('gen-regplan549', gen_regplan549), ('gen-cabtecho550', gen_cabtecho550), ('gen-pared551', gen_pared551), ('gen-aldea553', gen_aldea553), ('gen-blazeprio554', gen_blazeprio554), ('gen-fitcalm556', gen_fitcalm556), ('gen-noadv558', gen_noadv558), ('gen-tope559', gen_tope559), ('gen-tope561', gen_tope561), ('gen-huida562', gen_huida562), ('gen-vida564', gen_vida564), ('gen-confianza565', gen_confianza565), ('gen-confianza582', gen_confianza582), ('gen-plan583', gen_plan583), ('gen-moral601', gen_moral601), ('gen-moral604', gen_moral604), ('gen-fuga609', gen_fuga609), ('gen-rem605', gen_rem605), ('gen-cebo602', gen_cebo602), ('gen-plan587', gen_plan587), ('gen-causa597', gen_causa597), ('gen-o3juego606', gen_o3juego606), ('gen-donde610', gen_donde610), ('gen-stand611', gen_stand611), ('gen-rout612', gen_rout612), ('gen-rout613', gen_rout613), ('gen-vida652', gen_vida652), ('gen-guerra656', gen_guerra656), ('gen-puerta616', gen_puerta616), ('gen-hueco620', gen_hueco620), ('gen-cebo621', gen_cebo621), ('gen-dist623', gen_dist623), ('gen-rojo631', gen_rojo631), ('gen-rojo632', gen_rojo632), ('gen-avanza633', gen_avanza633), ('gen-linea634', gen_linea634), ('gen-pie635', gen_pie635), ('gen-cerca636', gen_cerca636), ('gen-plan637', gen_plan637), ('gen-vida639', gen_vida639), ('gen-pinza640', gen_pinza640), ('gen-guerra641', gen_guerra641), ('gen-pinza642', gen_pinza642), ('gen-pinza643', gen_pinza643), ('gen-pinza644', gen_pinza644), ('gen-pinza645', gen_pinza645), ('gen-pinza646', gen_pinza646), ('gen-yunque647', gen_yunque647), ('gen-yunque648', gen_yunque648), ('gen-caido622', gen_caido622), ('gen-caido625', gen_caido625), ('gen-caido626', gen_caido626), ('gen-calma657', gen_calma657), ('gen-calma660', gen_calma660), ('gen-calma662', gen_calma662), ('gen-rendicion663', gen_rendicion663), ('gen-firme664', gen_firme664), ('gen-doblez658', gen_doblez658), ('gen-doblez666', gen_doblez666), ('gen-calma667', gen_calma667), ('gen-escena627', gen_escena627), ('gen-escena628', gen_escena628), ('gen-escena629', gen_escena629), ('gen-limpia617', gen_limpia617), ('gen-gap589', gen_gap589), ('gen-gap591', gen_gap591), ('gen-huir566', gen_huir566), ('gen-arma567', gen_arma567), ('gen-culata569', gen_culata569), ('gen-aa573', gen_aa573), ('gen-culata574', gen_culata574), ('gen-espera571', gen_espera571), ('gen-orden580', gen_orden580), ('gen-camello581', gen_camello581), ('gen-o2juego572', gen_o2juego572),
                    ('gen-mobprio516', gen_mobprio516), ('gen-puente517', gen_puente517),
                    ('gen-mobprio519', gen_mobprio519), ('gen-vetprio522', gen_vetprio522),
                    ('gen-rankmele523', gen_rankmele523), ('gen-outnum524', gen_outnum524),
