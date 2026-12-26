@@ -82,11 +82,10 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F674]] |  | hecha | 2026-12-26 | `/rally demo` paso 4: que la incursión termine y el plan se cumpla |
 | [[F676]] |  | hecha | 2026-12-26 | Tributo mínimo: altar que consagra el arma de un guardia |
 
-## Cerradas recientes (20 de 653; todas en las notas de objetivo)
+## Cerradas recientes (20 de 654; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F666]] | O7 | NO MIDE |
 | [[F667]] | O3 | NO MIDE |
 | [[F668]] | O3 | ROMPE Y NO SE RINDE |
 | [[F669]] |  | HECHA |
@@ -104,8 +103,9 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F687]] | O7 | CUESTA |
 | [[F688]] | O11 | NO MIDE |
 | [[F689]] | O3 | NO |
-| [[F690]] | O11 | (en [[Turnos 2026-12-26]]) Ejecutor F690 (modelo Opus 5.5) — NO LANZADO |
+| [[F690]] | O11 | (en [[Turnos 2026-12-26]]) [[F690]] NO LANZADO: según su ficha la mina espera a que David juegue la demo; no despacho otra. David no comentó en #8 ni #9. |
 | [[F691]] | O3 | APRUEBA |
+| [[F692]] | O3 | (en [[Turnos 2026-12-26]]) [[F691]] APRUEBA (+0,139 en `hornIn20`, ≈ +3,5 EE, muertos 0, regresión en verde): [[F692]] es el 2.º lote que pide la |
 
 ## Objetivos
 
