@@ -561,6 +561,10 @@ public final class Tactics {
      * target is within 4 blocks of the post, else it disengages and walks back. True = this guard's step ends here
      * this turn, so the ladder's rung cannot overwrite the path to the post.
      */
+    /** F664, simulation only (tag {@code hold:firmMelee:R}, R integer > 0): in {@link #holdFirm} a melee guard keeps a
+     *  live target within R blocks of its post instead of 4. 0 = the game's 4 blocks (reset by SimRunner every run). */
+    public static double simFirmMeleeR;
+
     private static boolean holdFirm(Guard guard, long now) {
         if (!net.hfstack.rallyguard.command.InstructionRunner.holdFirm(guard.getUUID())) return false;
         BlockPos post = CommandTargeting.postOf(guard);
@@ -571,7 +575,12 @@ public final class Tactics {
         boolean live = target != null && target.isAlive();
         if (!Engagement.isRanged(guard) && live) {
             double tx = target.getX() - (post.getX() + 0.5D), tz = target.getZ() - (post.getZ() + 0.5D);
-            if (tx * tx + tz * tz <= 16.0D) return false; // fights at its post: the ladder runs as usual
+            double t2 = tx * tx + tz * tz;
+            if (t2 <= 16.0D) return false; // fights at its post: the ladder runs as usual
+            if (simFirmMeleeR > 0.0D && t2 <= simFirmMeleeR * simFirmMeleeR) { // F664 (sim tag hold:firmMelee:R)
+                SimProbe.count(guard, "act:firmMeleeKeep");
+                return false;
+            }
             CommandTargeting.disengage(guard);
         }
         if (moveDue(guard, DecisionLadder.Rung.RETURN_TO_SLOT, now)) {

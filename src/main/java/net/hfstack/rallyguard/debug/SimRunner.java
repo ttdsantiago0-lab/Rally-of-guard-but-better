@@ -713,6 +713,15 @@ public final class SimRunner {
         net.hfstack.rallyguard.order.CommandTargeting.simWarForeign = scenario.tags().contains("war:foreign"); // F641
         net.hfstack.rallyguard.order.CommandTargeting.WAR_FOREIGN_SEEN.clear(); // F641
         if (net.hfstack.rallyguard.command.InstructionInterpreter.stallChargeOn()) net.hfstack.rallyguard.debug.sim.SimExtras.put("act:stallCharge", 0); // F639: also untagged
+        net.hfstack.rallyguard.tactics.Tactics.simFirmMeleeR = 0.0D; // F664: tag hold:firmMelee:R
+        try {
+            String r = scenario.tag("hold:firmMelee");
+            if (!r.isEmpty()) net.hfstack.rallyguard.tactics.Tactics.simFirmMeleeR = Math.max(0, Integer.parseInt(r.trim()));
+        } catch (NumberFormatException e) {
+            net.hfstack.rallyguard.debug.sim.SimExtras.put("firmMeleeR:bad", 1.0D);
+        }
+        if (net.hfstack.rallyguard.tactics.Tactics.simFirmMeleeR > 0.0D)
+            net.hfstack.rallyguard.debug.sim.SimExtras.put("firmMeleeR", net.hfstack.rallyguard.tactics.Tactics.simFirmMeleeR);
         net.hfstack.rallyguard.command.InstructionInterpreter.simEngageNearReach = 0.0D; // F636: tag hold:engageNear:foot:R
         try {
             String r = scenario.tag("hold:engageNear:foot");
