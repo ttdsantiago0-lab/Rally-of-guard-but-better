@@ -81,8 +81,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F673]] |  | no | 2026-12-26 | `/rally demo` paso 5: que la escuadra entre al refugio con el cuerno |
 | [[F674]] |  | hecha | 2026-12-26 | `/rally demo` paso 4: que la incursión termine y el plan se cumpla |
 | [[F676]] |  | hecha | 2026-12-26 | Tributo mínimo: altar que consagra el arma de un guardia |
-| [[F677]] |  | pendiente | 2026-12-26 | Retirada ordenada sin escudo de doctrina |
-| [[F678]] |  | pendiente | 2026-12-26 | `/rally demo` paso 6: que la diferencia del Tirador de élite se vea |
+| [[F677]] |  | lanzada | 2026-12-26 | Retirada ordenada sin escudo de doctrina |
+| [[F678]] |  | lanzada | 2026-12-26 | `/rally demo` paso 6: que la diferencia del Tirador de élite se vea |
 | [[F679]] |  | pendiente | 2026-12-26 | La lanza da alcance a los guardias (ítem 3 de la demo) |
 | [[F680]] |  | pendiente | 2026-12-26 | Los guardias ponen minas en su puesto (ítem 1 de la demo) |
 | [[F681]] |  | pendiente | 2026-12-26 | `/rally demo`: el altar y el Tributo entran en la demo (sesión 4) |

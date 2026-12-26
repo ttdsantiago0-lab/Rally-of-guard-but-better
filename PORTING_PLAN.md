@@ -2731,3 +2731,15 @@ captures and exhaustive switches still checked). Every new system has a `RallyCo
   each at 35/40/45 b; they don't pick targets that far by themselves, so each gets one through `CommandTargeting.issue`
   (the Attack path); hits and mean hit distance from `LivingDamageEvent.Post`. Local rehearsal: rows 1-6 done and
   clean (131 blocks, 0 entities); step 6 elite 10 hits / 38.3 b, plain 9 / 36.5 b.
+
+## 50. F677 retreat without doctrine shield (measured), F678 demo step 6 hit rate (2026-12-26) — compiled AND rehearsed locally
+- F677: `RetreatPlanner.retreating(g)` = an ordered retreat given < 30 s ago and the guard not yet <= 2 b from its GV
+  patrol post (set after `retreat` posts everyone; cleared by `FieldManual.forget`). `FieldManual.second` drops the
+  doctrine "shield up" (incl. testudo) while it holds, only with sim tag `retreat:noShield` or key
+  `[fieldManual] shieldDuringRetreat = false` (default true = unchanged). GV's own `raiseShield` is untouched.
+  Why: F675 - lancers' doctrine shield + GV `FollowShieldGuards` stole the retreat path (6/12 vs 11/12 with it off).
+- Sim tag `hornAt:S` (with `refuge:D`): at S s all blue join the sim squad, its HQ goes on the refuge point, and the
+  sim commander runs the Ledger Retreat button path (`RetreatPlanner.retreat` + `SquadDirectives` RETREAT, which also
+  replaces engage()'s ATTACK); drive() leaves blue alone after it. Extras `horn*`; run ends at +40 s.
+- F678 (`demo/` + lang only): step 6 targets side by side at 55 b (sweep 45/55/65), 200 health, 12 counted arrows per
+  archer (`EntityJoinLevelEvent`, persistent-data mark), hits over arrows on its own column; rehearsal forces ±7 chunks.
