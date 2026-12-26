@@ -28,7 +28,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-12-23]] (`docs/equipo/indicaciones/Indicaciones 2026-12-23.md`)
 - [[Indicaciones 2026-12-26]] (`docs/equipo/indicaciones/Indicaciones 2026-12-26.md`)
 
-## Vivas (45)
+## Vivas (44)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -76,13 +76,11 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F584]] | O3 | hecha | 2026-12-19 | La crónica en el libro: las últimas peleas de la escuadra en el Ledger |
 | [[F614]] | O7 | hecha | 2026-12-20 | Battle Planner v2, paso 2: pintar dónde forma cada escuadrón |
 | [[F666]] | O7 | lanzada | 2026-12-26 | La línea que se dobla contra un rojo que rompe al asalto (52 / 64 rango 5) |
-| [[F668]] | O3 | lanzada | 2026-12-26 | Rendición del rodeado con un rojo que sí se rompe |
 
-## Cerradas recientes (20 de 634; todas en las notas de objetivo)
+## Cerradas recientes (20 de 635; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F647]] | O7 | ESCENARIO SIN DISCRIMINACIÓN |
 | [[F648]] | O7 | CUESTA |
 | [[F649]] | O7 | HECHA |
 | [[F650]] | O7 | confirmado: el lote corre, NO PISA la niebla |
@@ -102,6 +100,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F664]] | O11 | NO |
 | [[F665]] | O3 | HECHA |
 | [[F667]] | O3 | NO MIDE |
+| [[F668]] | O3 | ROMPE Y NO SE RINDE |
 
 ## Objetivos
 
