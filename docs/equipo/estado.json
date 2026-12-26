@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-26T02:30:00Z",
+  "ultimo_turno": "2026-12-26T02:45:00Z",
   "dia": "2026-12-26",
   "turnos_hoy": {
     "orquestador": 3,
@@ -41,7 +41,7 @@
       "estancado": false
     },
     "O7": {
-      "cifra": "...seed 89900): causa hold_line cierta (20/30), alas a ~17 b (antes ~35), pincerBoth 3/30; NO medido con causa = avance (regla de O7, 21-nov), intentos 0 | F644 despachada (t20): pincer:march, ala sin blanco en marcha, seed 89900 | F644 LLEGA Y CUESTA (22-dic, seed 89900): pincerBoth 7->90 %, pero vivos 13,9 (asalto) -> 10,1, 66 s; cifra de fidelidad del plan 3 = 90 %; avance, intentos 0 | F645 despachada (t21): misma pinza contra rojo solo melee 14/20, seed 89900; sin intento | F645 CUESTA (22-dic, seed 89900): pinza que llega contra rojo melee m14/m20 Ē 0,946/0,844 vs asalto 1,000 (-5,4/-15,6 EE); el precio no son los arqueros rojos sino el ala retenida que no se defiende (codigo pincerMarch); intentos 1 | F646 despachada (t22): pincer:march:guard, seed 89900 | F646 INTERMEDIO (22-dic, seed 89900): march:guard - march +1,4/+1,8 EE (m20/r14), aun -1,6/-2,4 EE frente al asalto; intentos 2; CATALOGO DE LA PINZA CERRADO (llega 83-93 %, cuesta sin yunque) | F647 despachada (t23): plan 2, linea + dos alas AMBUSH (anvil2) v24/g20, seed 90100 | F647 SIN DISCRIMINACION (rango 5 vs 0: 100 %, sin bajas; plan 2 ejecuta 30/30, sin intento) | F648 despachada (t24): rojo 32/40 rango 5, seed 90200 | F648 CUESTA (22-dic, seed 90200): plan 2 contra rojo r40 yunque-asalto E -6,1 (z -2,1), victorias 83 vs 97 %, la linea no cae antes del salto; intentos 3 -> ESTANCADO, a #8 (t25) | F658 despachada (26-dic t1): la linea que se dobla (alas pegadas, anvil2) vs r40, seed 90200; pedido de David (#8)",
+      "cifra": "...9900 | F644 LLEGA Y CUESTA (22-dic, seed 89900): pincerBoth 7->90 %, pero vivos 13,9 (asalto) -> 10,1, 66 s; cifra de fidelidad del plan 3 = 90 %; avance, intentos 0 | F645 despachada (t21): misma pinza contra rojo solo melee 14/20, seed 89900; sin intento | F645 CUESTA (22-dic, seed 89900): pinza que llega contra rojo melee m14/m20 Ē 0,946/0,844 vs asalto 1,000 (-5,4/-15,6 EE); el precio no son los arqueros rojos sino el ala retenida que no se defiende (codigo pincerMarch); intentos 1 | F646 despachada (t22): pincer:march:guard, seed 89900 | F646 INTERMEDIO (22-dic, seed 89900): march:guard - march +1,4/+1,8 EE (m20/r14), aun -1,6/-2,4 EE frente al asalto; intentos 2; CATALOGO DE LA PINZA CERRADO (llega 83-93 %, cuesta sin yunque) | F647 despachada (t23): plan 2, linea + dos alas AMBUSH (anvil2) v24/g20, seed 90100 | F647 SIN DISCRIMINACION (rango 5 vs 0: 100 %, sin bajas; plan 2 ejecuta 30/30, sin intento) | F648 despachada (t24): rojo 32/40 rango 5, seed 90200 | F648 CUESTA (22-dic, seed 90200): plan 2 contra rojo r40 yunque-asalto E -6,1 (z -2,1), victorias 83 vs 97 %, la linea no cae antes del salto; intentos 3 -> ESTANCADO, a #8 (t25) | F658 despachada (26-dic t1): la linea que se dobla (alas pegadas, anvil2) vs r40, seed 90200; pedido de David (#8) | F658 IGUAL (26-dic, seed 90200): doblez - asalto -1,9 (EE 2,2), alas pegadas recuperan +5,5 sobre yunque; prueba de vida 30/30; sin intento (sigue estancado); el flanqueo habria que buscarlo donde el asalto baje a ~50 %",
       "intentos": 3,
       "estancado": true
     },
@@ -62,7 +62,7 @@
       "estancado": true
     },
     "O11": {
-      "cifra": "... ATTACK_AREA, INFANTRY ancla 10 vs carga 6; F633 despachada (adv:stallCharge), seed 87300; sin intento | F633 NO SE SOSTIENE (22-dic, seed 87300): rojo con AVANZAR + adv:stallCharge gana 97 % (E -0,51); sin carga ni rojo ni azul disparan (0 flechas en 180 s, redFamily INFANTRY/ADVANCE). La reserva es real: m80 solo gana si el rojo no carga. F634 despachada (t10): arqueros de MANTENER_LINEA abren fuego en alcance (hold:engageNear), seed 87300; intentos 1 | F634 ABRE FUEGO (22-dic, seed 87300): engageNear +0,296 Ē (5,3 EE) pero 1/30; quema el cebo (baitDeadAt 43 vs 107, gapS 0 vs 10); sin intento | F635 despachada (t11): hold:engageNear:foot, seed 87300; intentos 1 | F635 NO PAGA (22-dic, seed 87300): engageNear:foot +0,079 Ē (1,1 EE) frente a engageNear, gapS 0, cebo muere a 55 s; intentos 2 | F636 despachada (t12): fuego solo de cerca hold:engageNear:foot:16/24, seed 87300; si TANDA SI VICTORIA NO -> intentos 3 | F636 NO PAGA (22-dic, seed 87300): fuego a <=16/24 -0,44 E (7 EE) frente a engageNear, primer tiro a 76-85 s; 3.er fallo de 'la linea frena la carga roja' -> ESTANCADO (la cifra del juego 56/60 sigue cumplida; estancada la reserva drive()) | F652 despachada (23-dic t2): routTarget por defecto (David #7) + regresion seed 90700; sin intento | F652 VERDE (23-dic, seed 90700, 0 rojas): routTarget por defecto, #7 cerrado; sin intento | F656 NO (24-dic, seed 87300): war:foreign empeora el cebo (E -0,21, ~3,7 sigma), neutra en m80; reportado a David en #8; no va al juego",
+      "cifra": "...s en 180 s, redFamily INFANTRY/ADVANCE). La reserva es real: m80 solo gana si el rojo no carga. F634 despachada (t10): arqueros de MANTENER_LINEA abren fuego en alcance (hold:engageNear), seed 87300; intentos 1 | F634 ABRE FUEGO (22-dic, seed 87300): engageNear +0,296 Ē (5,3 EE) pero 1/30; quema el cebo (baitDeadAt 43 vs 107, gapS 0 vs 10); sin intento | F635 despachada (t11): hold:engageNear:foot, seed 87300; intentos 1 | F635 NO PAGA (22-dic, seed 87300): engageNear:foot +0,079 Ē (1,1 EE) frente a engageNear, gapS 0, cebo muere a 55 s; intentos 2 | F636 despachada (t12): fuego solo de cerca hold:engageNear:foot:16/24, seed 87300; si TANDA SI VICTORIA NO -> intentos 3 | F636 NO PAGA (22-dic, seed 87300): fuego a <=16/24 -0,44 E (7 EE) frente a engageNear, primer tiro a 76-85 s; 3.er fallo de 'la linea frena la carga roja' -> ESTANCADO (la cifra del juego 56/60 sigue cumplida; estancada la reserva drive()) | F652 despachada (23-dic t2): routTarget por defecto (David #7) + regresion seed 90700; sin intento | F652 VERDE (23-dic, seed 90700, 0 rojas): routTarget por defecto, #7 cerrado; sin intento | F656 NO (24-dic, seed 87300): war:foreign empeora el cebo (E -0,21, ~3,7 sigma), neutra en m80; reportado a David en #8; no va al juego | Lectura de codigo 26-dic t3 (punto 8): noneInReach/leash son geometria (rojo a 62/39 b en los muestreos), no fallo; la palanca sin medir es el radio de 4 b de holdFirm (Tactics.java:574) -> F664 hold:firmMelee:8/10, seed 87300, en por_despachar",
       "intentos": 3,
       "estancado": true
     }
@@ -110,8 +110,7 @@
   "pendiente_fable": [
     "ORDEN DE LA REVISION 2026-12-20 (cada turno de Fable toma los 2 primeros sin resolver, con sub-agentes para leer codigo en paralelo; al resolver uno, se borra de aqui). Lo anterior: estado_archivo_2026-12-20.json",
     "3. Moral desde el motor (F565 + F582, 2.o fallo; F601 salva con precio pax48 -17 pp): falta el termino de bajas de D-0031 y el estimador es ciego a refuerzos. Por defecto = David.",
-    "7. Baja prioridad (no gastar turno de Fable salvo que lo de arriba este en vuelo): Remnant b8 atascado (F348 + F599 + F605, O5 cerrado); Termopilas (F462 + F517); r5h ~ r5o en AdvancedCore; v16 de mazmorra en techo; O9 por encima de 475; arquero de s4a4 (F596); HUIR frente a flee (F568); cola p90 de RETIRARSE 3,61 s; umbral riding10; tope de voleas F484; renombrar pursuitMeters; refugeLeaveCause y holdDrift miden desde el centro / la orden, no desde el puesto; pinza con retencion por distancia (F646, opcional).",
-    "8. O11: F656 NO (war:foreign empeora el cebo con ordenes del juego; reportado a David en #8 el 26-dic). 4 fallos del cebo con el rojo movido por orden del juego: leer el codigo de ADVANCE/MANTENER_LINEA (por que la linea no alcanza: noneInReach 16, leash 6)."
+    "7. Baja prioridad (no gastar turno de Fable salvo que lo de arriba este en vuelo): Remnant b8 atascado (F348 + F599 + F605, O5 cerrado); Termopilas (F462 + F517); r5h ~ r5o en AdvancedCore; v16 de mazmorra en techo; O9 por encima de 475; arquero de s4a4 (F596); HUIR frente a flee (F568); cola p90 de RETIRARSE 3,61 s; umbral riding10; tope de voleas F484; renombrar pursuitMeters; refugeLeaveCause y holdDrift miden desde el centro / la orden, no desde el puesto; pinza con retencion por distancia (F646, opcional)."
   ],
   "ultimo_por_rol": {
     "orquestador": "2026-12-26T02:25:03Z",
@@ -122,5 +121,7 @@
   "fable_hoy": 2,
   "ultimo_fable": "2026-12-21T20:20:29Z",
   "regla_escolta": "LEVANTADA por David (#5, 18-dic 16:15Z); aplicada en F564. Historia: estado_archivo_2026-12-20.json",
-  "por_despachar": []
+  "por_despachar": [
+    "F664 (26-dic t3, Opus): hold:firmMelee:R en el cebo de O11, seed 87300; despachar cuando termine el ejecutor de F661-F663 (toca SimRunner/Tactics)"
+  ]
 }

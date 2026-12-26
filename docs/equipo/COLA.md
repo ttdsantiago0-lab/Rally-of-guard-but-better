@@ -27,7 +27,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-12-21]] (`docs/equipo/indicaciones/Indicaciones 2026-12-21.md`)
 - [[Indicaciones 2026-12-23]] (`docs/equipo/indicaciones/Indicaciones 2026-12-23.md`)
 
-## Vivas (46)
+## Vivas (47)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -77,6 +77,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F661]] | O7 | pendiente | 2026-12-26 | Vista del águila: cámara cenital al mandar en modo general |
 | [[F662]] | O3 | lanzada | 2026-12-26 | Rescate en calma con una pelea dura (r6/r8) |
 | [[F663]] | O3 | lanzada | 2026-12-26 | Rendición del rodeado |
+| [[F664]] | O11 | pendiente | 2026-12-26 | La línea que aguanta pelea más lejos de su puesto: `hold:firmMelee:R` |
 
 ## Cerradas recientes (20 de 628; todas en las notas de objetivo)
 
