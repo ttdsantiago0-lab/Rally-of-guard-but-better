@@ -28,7 +28,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-12-23]] (`docs/equipo/indicaciones/Indicaciones 2026-12-23.md`)
 - [[Indicaciones 2026-12-26]] (`docs/equipo/indicaciones/Indicaciones 2026-12-26.md`)
 
-## Vivas (50)
+## Vivas (49)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -81,13 +81,11 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F673]] |  | no | 2026-12-26 | `/rally demo` paso 5: que la escuadra entre al refugio con el cuerno |
 | [[F674]] |  | hecha | 2026-12-26 | `/rally demo` paso 4: que la incursión termine y el plan se cumpla |
 | [[F676]] |  | hecha | 2026-12-26 | Tributo mínimo: altar que consagra el arma de un guardia |
-| [[F691]] | O3 | lanzada | 2026-12-26 | Retirada ordenada: la puerta del blanco no deja volver al tirador lejano |
 
-## Cerradas recientes (20 de 652; todas en las notas de objetivo)
+## Cerradas recientes (20 de 653; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F665]] | O3 | HECHA |
 | [[F666]] | O7 | NO MIDE |
 | [[F667]] | O3 | NO MIDE |
 | [[F668]] | O3 | ROMPE Y NO SE RINDE |
@@ -107,6 +105,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F688]] | O11 | NO MIDE |
 | [[F689]] | O3 | NO |
 | [[F690]] | O11 | (en [[Turnos 2026-12-26]]) Ejecutor F690 (modelo Opus 5.5) — NO LANZADO |
+| [[F691]] | O3 | APRUEBA |
 
 ## Objetivos
 
