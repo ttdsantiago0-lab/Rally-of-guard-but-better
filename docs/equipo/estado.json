@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-26T02:45:00Z",
+  "ultimo_turno": "2026-12-26T02:40:00Z",
   "dia": "2026-12-26",
   "turnos_hoy": {
     "orquestador": 4,
@@ -75,7 +75,6 @@
     "F656 NO reportado a David en #8 (26-dic): war:foreign no va al juego salvo que David lo pida."
   ],
   "despachadas": [
-    "F624 (21-dic t10, Opus): regresion tras 18 commits de Java, cierra la meta de O11, seed 86100",
     "F625 (22-dic t2, Opus): el caido, destino caminable del portador (carry:v3) + nulo vs parcial, seed 31300",
     "F626 (22-dic t3, Opus): el portador no acepta objetivo (carry:v4) + carrierTargetSet/PathStolen, seed 31300",
     "F627 (22-dic t4, Opus): ensayo escena 1, salida de cuatro con herido wound:1:30 x {pelear, HUIR}, p24/v8/p48, seed 87100, sin Java",
@@ -104,13 +103,15 @@
     "F651,F652,F653 (23-dic t2, Opus; un solo ejecutor): decisiones de David del 23-dic: RETIRARSE = HUIR (#8), routTarget por defecto + regresion seed 90700 (#7), lista de prueba a mano (#6)",
     "F654,F655,F656,F657 (24-dic t3, Opus; un solo ejecutor): Retirada vieja fuera de la barra, el capitan dice la orden (producto); war:foreign en el cebo de O11 + regresion (seed 87300/90700); rescate en calma carry:calm:12 (seed 31300)",
     "F658,F659,F660 (26-dic t1, Opus; un solo ejecutor): la linea que se dobla vs r40 (seed 90200), fantasma de la orden (producto), rescate en calma con pelea que termina (seed 31300)",
-    "F661,F662,F663 (26-dic t2, Opus; un solo ejecutor): vista del aguila (producto), rescate en calma con rojo 6/8 (seed 31300), rendicion del rodeado con clave apagada (seed 91300)"
+    "F661,F662,F663 (26-dic t2, Opus; un solo ejecutor): vista del aguila (producto), rescate en calma con rojo 6/8 (seed 31300), rendicion del rodeado con clave apagada (seed 91300)",
+    "F664 (26-dic t4, Opus): hold:firmMelee:R (8/10) en el cebo de O11 + guarda m80, seed 87300"
   ],
   "lotes_en_curso": {},
   "pendiente_fable": [
     "ORDEN DE LA REVISION 2026-12-20 (cada turno de Fable toma los 2 primeros sin resolver, con sub-agentes para leer codigo en paralelo; al resolver uno, se borra de aqui). Lo anterior: estado_archivo_2026-12-20.json",
     "3. Moral desde el motor (F565 + F582, 2.o fallo; F601 salva con precio pax48 -17 pp): falta el termino de bajas de D-0031 y el estimador es ciego a refuerzos. Por defecto = David.",
-    "7. Baja prioridad (no gastar turno de Fable salvo que lo de arriba este en vuelo): Remnant b8 atascado (F348 + F599 + F605, O5 cerrado); Termopilas (F462 + F517); r5h ~ r5o en AdvancedCore; v16 de mazmorra en techo; O9 por encima de 475; arquero de s4a4 (F596); HUIR frente a flee (F568); cola p90 de RETIRARSE 3,61 s; umbral riding10; tope de voleas F484; renombrar pursuitMeters; refugeLeaveCause y holdDrift miden desde el centro / la orden, no desde el puesto; pinza con retencion por distancia (F646, opcional)."
+    "7. Baja prioridad (no gastar turno de Fable salvo que lo de arriba este en vuelo): Remnant b8 atascado (F348 + F599 + F605, O5 cerrado); Termopilas (F462 + F517); r5h ~ r5o en AdvancedCore; v16 de mazmorra en techo; O9 por encima de 475; arquero de s4a4 (F596); HUIR frente a flee (F568); cola p90 de RETIRARSE 3,61 s; umbral riding10; tope de voleas F484; renombrar pursuitMeters; refugeLeaveCause y holdDrift miden desde el centro / la orden, no desde el puesto; pinza con retencion por distancia (F646, opcional).",
+    "9. Rescate en calma (carry:calm, O3): F657 + F662 no midieron (sin calma / sin caidos perdidos; base 100 % con rojo 8); antes de otra ficha, leer por que c12 casi no recoge en r8 (SimDowned) y buscar un rojo donde v2 pierda caidos."
   ],
   "ultimo_por_rol": {
     "orquestador": "2026-12-26T02:35:10Z",
@@ -121,7 +122,5 @@
   "fable_hoy": 2,
   "ultimo_fable": "2026-12-21T20:20:29Z",
   "regla_escolta": "LEVANTADA por David (#5, 18-dic 16:15Z); aplicada en F564. Historia: estado_archivo_2026-12-20.json",
-  "por_despachar": [
-    "F664 (26-dic t3, Opus): hold:firmMelee:R en el cebo de O11, seed 87300; despachar cuando termine el ejecutor de F661-F663 (toca SimRunner/Tactics)"
-  ]
+  "por_despachar": []
 }
