@@ -41,6 +41,10 @@ public final class Surrender {
 
     /** Simulation override (tag {@code surrender:on}); reset by the sim runner every run. */
     public static boolean simOn;
+    /** F684 (sim only): allies * simRatio < enemies (tag {@code surrender:ratio:<k>}, 3 = the rule as written). */
+    public static int simRatio = 3;
+    /** F684 (sim only): broken-and-surrounded streak needed, in ticks (tag {@code surrender:hold:<ticks>}, 60 = 3 s). */
+    public static long simHold = HOLD_TICKS;
     /** guard -> game tick it was first seen surrounded and broken (this streak). */
     private static final Map<UUID, Long> SINCE = new HashMap<>();
 
@@ -65,13 +69,20 @@ public final class Surrender {
             if (g.getTarget() != null) g.setTarget(null);
             return;
         }
-        if (Morale.fearless(g) || !Morale.state(g).broken() || !surrounded(level, g)) {
+        if (Morale.fearless(g) || !Morale.state(g).broken()) {
             SINCE.remove(g.getUUID());
+            return;
+        }
+        int why = surroundedWhy(level, g); // F684: which condition fails, once per broken guard-second
+        if (net.hfstack.rallyguard.debug.sim.SimExtras.running()) net.hfstack.rallyguard.debug.sim.SimExtras.count(WHY[why]);
+        if (why != OK) {
+            if (SINCE.remove(g.getUUID()) != null && net.hfstack.rallyguard.debug.sim.SimExtras.running())
+                net.hfstack.rallyguard.debug.sim.SimExtras.count("surr:streakReset");
             return;
         }
         long now = level.getGameTime();
         long since = SINCE.computeIfAbsent(g.getUUID(), k -> now);
-        if (now - since < HOLD_TICKS) return;
+        if (now - since < hold()) return;
         SINCE.remove(g.getUUID());
         surrender(level, g);
     }
@@ -93,9 +104,26 @@ public final class Surrender {
         }
     }
 
+    private static final int OK = 0, NO_OWNER = 1, QUADS = 2, RATIO = 3;
+    /** F684 sim counters, indexed by {@link #surroundedWhy}'s result (quadrants are checked before the ratio). */
+    public static final String[] WHY = {"surr:ok", "surr:failNoOwner", "surr:failQuads", "surr:failRatio"};
+
+    /** Sim tuning applies only while a simulation runs; the game always uses the rule as written. */
+    private static long hold() {
+        return net.hfstack.rallyguard.debug.sim.SimExtras.running() ? Math.max(1L, simHold) : HOLD_TICKS;
+    }
+
+    private static int ratio() {
+        return net.hfstack.rallyguard.debug.sim.SimExtras.running() ? Math.max(1, simRatio) : 3;
+    }
+
     static boolean surrounded(ServerLevel level, Guard g) {
+        return surroundedWhy(level, g) == OK;
+    }
+
+    static int surroundedWhy(ServerLevel level, Guard g) {
         UUID owner = GuardOwnership.getOwner(g);
-        if (owner == null) return false;
+        if (owner == null) return NO_OWNER;
         double gx = g.getX(), gz = g.getZ();
         AABB box = g.getBoundingBox().inflate(R, 4.0D, R);
         int enemies = 0, allies = 0, quads = 0;
@@ -109,7 +137,8 @@ public final class Surrender {
                 quads |= 1 << ((dx >= 0 ? 1 : 0) + (dz >= 0 ? 2 : 0));
             }
         }
-        return Integer.bitCount(quads) >= 3 && allies * 3 < enemies;
+        if (Integer.bitCount(quads) < 3) return QUADS;
+        return allies * ratio() < enemies ? OK : RATIO;
     }
 
     private static boolean enemy(Guard g, LivingEntity e) {

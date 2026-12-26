@@ -66,6 +66,8 @@ public final class SimArena {
     @Nullable
     public BlockPos refugeDoor;
     public int refugeX0, refugeX1, refugeZ0, refugeZ1;
+    /** F685: x span (inclusive) of the {@code sandbags} row, set by the runner from blue's slots before {@link #terrain}. */
+    public int sandbagX0, sandbagX1;
     /** F50: refuge interior half-sizes. RETREAT_TO_POINT musters 8 guards in a COLUMN of one file, 2.5 apart, centred
      *  on the point along the facing (+-8.75 blocks): 5 wide x 21 long leaves at least 1 block of margin. */
     public static final int REFUGE_HALF_X = 2, REFUGE_HALF_Z = 10;
@@ -354,6 +356,14 @@ public final class SimArena {
                         place(new BlockPos(x, y + 5, z), floor);
                     }
                 }
+            }
+            case "sandbags" -> {
+                // F685: one continuous row of sandbags (half-height) 2 blocks in front of blue's line, from the
+                // formation's edge to edge + 4 each side (sandbagX0..X1), clipped to the arena.
+                int z = blueZ + 2 * (redZ < blueZ ? -1 : 1);
+                BlockState bag = net.hfstack.rallyguard.block.ModBlocks.SANDBAG.get().defaultBlockState();
+                for (int x = Math.max(cx - half() + 1, sandbagX0); x <= Math.min(cx + half() - 1, sandbagX1); x++)
+                    place(new BlockPos(x, y, z), bag);
             }
             default -> { // "flat" / "plain": the bare floor
             }

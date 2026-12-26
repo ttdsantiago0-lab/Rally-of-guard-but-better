@@ -11592,6 +11592,50 @@
    ],
    "seeds": 16,
    "minutes": 2
+  },
+  "t684-rendicion": {
+   "scenarios": [
+    "t684-on-b24",
+    "t684-on-r2-b24",
+    "t684-on-r2h20-b24",
+    "t684-on-b16",
+    "t684-on-r2-b16",
+    "t684-on-r2h20-b16"
+   ],
+   "seeds": 30,
+   "minutes": 3
+  },
+  "t686-minas": {
+   "scenarios": [
+    "t686-minas-r12",
+    "t686-off-r12",
+    "t686-sin-r12",
+    "t686-minas-r20",
+    "t686-off-r20",
+    "t686-sin-r20"
+   ],
+   "seeds": 30,
+   "minutes": 2
+  },
+  "t685-saco": {
+   "scenarios": [
+    "t685-flat-r12",
+    "t685-sandbags-r12",
+    "t685-flat-r16",
+    "t685-sandbags-r16",
+    "t685-flat-r24",
+    "t685-sandbags-r24"
+   ],
+   "seeds": 30,
+   "minutes": 3
+  },
+  "t685-control": {
+   "scenarios": [
+    "t685-flat-r12",
+    "t685-sandbags-r12"
+   ],
+   "seeds": 1,
+   "minutes": 3
   }
  },
  "checks": [
@@ -184452,6 +184496,498 @@
    },
    "id": "t682-sin",
    "note": "F682: la mina propia no daña a los nuestros, brazo sin"
+  },
+  {
+   "id": "t684-on-b24",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "ring",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "surrender:on",
+    "morale:conf:0.75"
+   ],
+   "note": "F684: t668-on-b24 + nada (hoy)",
+   "blue": {
+    "kind": "guard",
+    "count": 24,
+    "role": "melee",
+    "rank": 0
+   },
+   "red": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 0,
+    "formation": "CIRCLE"
+   }
+  },
+  {
+   "id": "t684-on-r2-b24",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "ring",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "surrender:on",
+    "morale:conf:0.75",
+    "surrender:ratio:2"
+   ],
+   "note": "F684: t668-on-b24 + surrender:ratio:2",
+   "blue": {
+    "kind": "guard",
+    "count": 24,
+    "role": "melee",
+    "rank": 0
+   },
+   "red": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 0,
+    "formation": "CIRCLE"
+   }
+  },
+  {
+   "id": "t684-on-r2h20-b24",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "ring",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "surrender:on",
+    "morale:conf:0.75",
+    "surrender:ratio:2",
+    "surrender:hold:20"
+   ],
+   "note": "F684: t668-on-b24 + surrender:ratio:2 surrender:hold:20",
+   "blue": {
+    "kind": "guard",
+    "count": 24,
+    "role": "melee",
+    "rank": 0
+   },
+   "red": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 0,
+    "formation": "CIRCLE"
+   }
+  },
+  {
+   "id": "t684-on-b16",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "ring",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "surrender:on",
+    "morale:conf:0.75"
+   ],
+   "note": "F684: t668-on-b16 + nada (hoy)",
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "melee",
+    "rank": 0
+   },
+   "red": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 0,
+    "formation": "CIRCLE"
+   }
+  },
+  {
+   "id": "t684-on-r2-b16",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "ring",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "surrender:on",
+    "morale:conf:0.75",
+    "surrender:ratio:2"
+   ],
+   "note": "F684: t668-on-b16 + surrender:ratio:2",
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "melee",
+    "rank": 0
+   },
+   "red": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 0,
+    "formation": "CIRCLE"
+   }
+  },
+  {
+   "id": "t684-on-r2h20-b16",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "ring",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "surrender:on",
+    "morale:conf:0.75",
+    "surrender:ratio:2",
+    "surrender:hold:20"
+   ],
+   "note": "F684: t668-on-b16 + surrender:ratio:2 surrender:hold:20",
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "melee",
+    "rank": 0
+   },
+   "red": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 0,
+    "formation": "CIRCLE"
+   }
+  },
+  {
+   "id": "t686-minas-r12",
+   "terrain": "flat",
+   "distance": 32,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "arena:96",
+    "blueMines:2"
+   ],
+   "note": "F686: 8 guardias en HOLD contra carga de 12 vindicadores, brazo minas",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 0
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 12,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t686-off-r12",
+   "terrain": "flat",
+   "distance": 32,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "arena:96",
+    "blueMines:2",
+    "off:guardMines"
+   ],
+   "note": "F686: 8 guardias en HOLD contra carga de 12 vindicadores, brazo off",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 0
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 12,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t686-sin-r12",
+   "terrain": "flat",
+   "distance": 32,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "arena:96"
+   ],
+   "note": "F686: 8 guardias en HOLD contra carga de 12 vindicadores, brazo sin",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 0
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 12,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t686-minas-r20",
+   "terrain": "flat",
+   "distance": 32,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "arena:96",
+    "blueMines:2"
+   ],
+   "note": "F686: 8 guardias en HOLD contra carga de 20 vindicadores, brazo minas",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 0
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 20,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t686-off-r20",
+   "terrain": "flat",
+   "distance": 32,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "arena:96",
+    "blueMines:2",
+    "off:guardMines"
+   ],
+   "note": "F686: 8 guardias en HOLD contra carga de 20 vindicadores, brazo off",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 0
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 20,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t686-sin-r20",
+   "terrain": "flat",
+   "distance": 32,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "arena:96"
+   ],
+   "note": "F686: 8 guardias en HOLD contra carga de 20 vindicadores, brazo sin",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 0
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 20,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t685-flat-r12",
+   "terrain": "flat",
+   "distance": 24,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "arena:96"
+   ],
+   "note": "F685: 8 arqueros rango 1 contra 12 saqueadores, terreno flat",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 12,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t685-sandbags-r12",
+   "terrain": "sandbags",
+   "distance": 24,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "arena:96"
+   ],
+   "note": "F685: 8 arqueros rango 1 contra 12 saqueadores, terreno sandbags",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 12,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t685-flat-r16",
+   "terrain": "flat",
+   "distance": 24,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "arena:96"
+   ],
+   "note": "F685: 8 arqueros rango 1 contra 16 saqueadores, terreno flat",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 16,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t685-sandbags-r16",
+   "terrain": "sandbags",
+   "distance": 24,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "arena:96"
+   ],
+   "note": "F685: 8 arqueros rango 1 contra 16 saqueadores, terreno sandbags",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 16,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t685-flat-r24",
+   "terrain": "flat",
+   "distance": 24,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "arena:96"
+   ],
+   "note": "F685: 8 arqueros rango 1 contra 24 saqueadores, terreno flat",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 24,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t685-sandbags-r24",
+   "terrain": "sandbags",
+   "distance": 24,
+   "position": "front",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "arena:96"
+   ],
+   "note": "F685: 8 arqueros rango 1 contra 24 saqueadores, terreno sandbags",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "archer",
+    "rank": 1
+   },
+   "red": {
+    "kind": "pillager",
+    "count": 24,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
   }
  ]
 }

@@ -706,6 +706,20 @@ public final class SimRunner {
         arena.refugeOpenDoor = scenario.tags().contains("stand:leash"); // F616: the refuge door placed open
         arena.refugeGap = scenario.tags().contains("stand:gap"); // F620: the refuge doorway left open (no door)
         net.hfstack.rallyguard.combat.Breach.reset(scenario.tags().contains("door:breach")); // F46: open the door in the way
+        { // F685: the sandbag row spans blue's slots + 4 each side; its measures exist only on that terrain
+            boolean bags = "sandbags".equals(terrain);
+            int toRed = rz < bz ? -1 : 1;
+            if (bags) {
+                double x0 = bx, x1 = bx;
+                for (Vec3 p : slots(scenario.blue(), new Vec3(bx + 0.5, arena.y, bz + 0.5), blueYaw)) {
+                    x0 = Math.min(x0, p.x);
+                    x1 = Math.max(x1, p.x);
+                }
+                arena.sandbagX0 = (int) Math.floor(x0) - 4;
+                arena.sandbagX1 = (int) Math.floor(x1) + 4;
+            }
+            net.hfstack.rallyguard.debug.sim.SimSandbags.begin(bags, bz + 2 * toRed, toRed);
+        }
         arena.terrain(terrain, bx, bz, rx, rz, job.seed());
         if (scenario.tags().contains("refuge:house")) refugeHouse(bx, bz, blueYaw); // F50: the refuge is a house with a door
         placeStructure(bx, bz); // F237/F242: tags place: / placeTpl: / guardians: (a mod's structure, its guards); off without them
@@ -2105,6 +2119,7 @@ public final class SimRunner {
         cohesionSum += spread / blue.size();
         cohesionN++;
         net.hfstack.rallyguard.debug.sim.SimExtras.sample(UNITS.get(0), UNITS.get(1)); // E3B block S
+        net.hfstack.rallyguard.debug.sim.SimSandbags.sample(UNITS.get(0)); // F685
     }
 
     /** F92 (O7): seconds since the fight began at which {@code probe:hp} records each side's health and living units. */
@@ -2585,6 +2600,13 @@ public final class SimRunner {
         net.hfstack.rallyguard.debug.sim.SimCombatStats.bossProjectile(event.getProjectile(), victim, owner);
     }
 
+    /** F685: a projectile that hit a sandbag block (terrain sandbags only). */
+    @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOWEST)
+    public void onSandbagImpact(net.neoforged.neoforge.event.entity.ProjectileImpactEvent event) {
+        if (!SimProbe.active) return;
+        net.hfstack.rallyguard.debug.sim.SimSandbags.impact(event.getProjectile(), event.getRayTraceResult());
+    }
+
     /** Torneo 2026-11-04: every hit a simulation unit's shield stopped, and how much damage it stopped. */
     @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOWEST)
     public void onShieldBlock(net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent event) {
@@ -2661,6 +2683,7 @@ public final class SimRunner {
         }
         if (owner == null || owner instanceof Guard || SimProbe.sideOf(owner) != 1) return;
         SimProbe.shots[1]++;
+        net.hfstack.rallyguard.debug.sim.SimSandbags.redShot(); // F685
     }
 
     private static java.lang.reflect.Method sgShooter;

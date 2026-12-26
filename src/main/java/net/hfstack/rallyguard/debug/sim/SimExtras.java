@@ -180,6 +180,8 @@ public final class SimExtras {
         net.hfstack.rallyguard.morale.Morale.simOff = s.tags().contains("off:morale");
         net.hfstack.rallyguard.morale.Morale.simOldOdds = s.tags().contains("off:moraleExchange");
         net.hfstack.rallyguard.morale.Surrender.simOn = s.tags().contains("surrender:on"); // F663
+        net.hfstack.rallyguard.morale.Surrender.simRatio = intTag(s, "surrender:ratio", 3); // F684
+        net.hfstack.rallyguard.morale.Surrender.simHold = intTag(s, "surrender:hold", 60); // F684
         net.hfstack.rallyguard.morale.Surrender.clearAll();
         net.hfstack.rallyguard.combat.GuardPack.simNoCalmEat = s.tags().contains("off:calmEat");
         net.hfstack.rallyguard.order.Escort.simOld = s.tags().contains("off:escort");
@@ -374,6 +376,8 @@ public final class SimExtras {
             EXTRA.put("surrendered", 0.0D);
             EXTRA.put("postSurrenderHits", 0.0D);
             EXTRA.put("surrenderBroken", 0.0D);
+            for (String k : net.hfstack.rallyguard.morale.Surrender.WHY) EXTRA.put(k, 0.0D); // F684
+            EXTRA.put("surr:streakReset", 0.0D);
         }
         highGroundY = Integer.MIN_VALUE; // F115
         highAlive = 0;
