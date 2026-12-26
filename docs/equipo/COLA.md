@@ -28,7 +28,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-12-23]] (`docs/equipo/indicaciones/Indicaciones 2026-12-23.md`)
 - [[Indicaciones 2026-12-26]] (`docs/equipo/indicaciones/Indicaciones 2026-12-26.md`)
 
-## Vivas (46)
+## Vivas (47)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -77,7 +77,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F614]] | O7 | hecha | 2026-12-20 | Battle Planner v2, paso 2: pintar dónde forma cada escuadrón |
 | [[F670]] |  | implementada | 2026-12-26 | Cuatro ítems mínimos: mina, saco de arena, lanza, cuerno de retirada |
 | [[F671]] |  | hecha | 2026-12-26 | `/rally demo`, paso B: pasos 1 (cofre), 4 (mesa) y 6 (rasgo raro) |
-| [[F672]] |  | pendiente | 2026-12-26 | `/rally demo`, paso C: paso 7 (banda de elfos de la linde) con crónica e informe |
+| [[F672]] |  | lanzada | 2026-12-26 | `/rally demo`, paso C: paso 7 (banda de elfos de la linde) con crónica e informe |
+| [[F673]] |  | pendiente | 2026-12-26 | `/rally demo` paso 5: que la escuadra entre al refugio con el cuerno |
 
 ## Cerradas recientes (20 de 637; todas en las notas de objetivo)
 
