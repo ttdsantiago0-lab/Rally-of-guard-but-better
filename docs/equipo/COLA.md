@@ -83,7 +83,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F676]] |  | hecha | 2026-12-26 | Tributo mínimo: altar que consagra el arma de un guardia |
 | [[F685]] | O2 | lanzada | 2026-12-26 | El saco de arena: ¿para algo una ballesta? |
 | [[F686]] | O11 | lanzada | 2026-12-26 | Minas de los guardias contra una carga: ¿pagan? |
-| [[F687]] | O7 | pendiente | 2026-12-26 | La línea que se dobla en el tamaño que discrimina (rojo 44 / 46 / 48 rango 5) |
+| [[F687]] | O7 | lanzada | 2026-12-26 | La línea que se dobla en el tamaño que discrimina (rojo 44 / 46 / 48 rango 5) |
 
 ## Cerradas recientes (20 de 646; todas en las notas de objetivo)
 
