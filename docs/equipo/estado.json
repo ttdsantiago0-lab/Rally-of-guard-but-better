@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-26T03:15:00Z",
+  "ultimo_turno": "2026-12-26T03:15:22Z",
   "dia": "2026-12-26",
   "turnos_hoy": {
     "orquestador": 7,
@@ -21,7 +21,7 @@
       "estancado": false
     },
     "O3": {
-      "cifra": "... F627 despachada (22-dic t4): ensayo escena 1 con herido wound:1:30 y HUIR, p24/v8/p48, seed 87100 | F627 EMPATE (22-dic, seed 87100): herido arquero vive 90/90 en pelear (techo); v8 huir +1,03 companeros sin ganar; a David en #8; sin intento | F628 despachada (22-dic t5): herido escudo wound:1:30:melee, seed 87100; sin intento | F628 HAY ESCENA solo en v8 (22-dic, seed 87100): escudo herido pelear 0,17 / huir 0,60 vivo (+3,5 EE), companeros +0,57 (+5,5 EE); huir no gana (0/30); p24 empate, p48 pelear gana; sin intento | F629 despachada (22-dic t6): 2.o lote v8 seed 88100; sin intento | F629 NO CONFIRMA por poco (22-dic, seed 88100): woundAlive +0,30 (+2,34 EE); union n=60 +0,37 (~4 EE), huir 0/60 gana; a David en #8 (t7); sin intento | 23-dic t2: David #8 funde RETIRARSE con HUIR (F651); se deja el refugio con hueco | F657 NUNCA HAY CALMA (24-dic): escenario sin final, no mide; sin intento | F660 despachada (26-dic t1): carry:calm:12 en pelea que termina (rojo 3/5), seed 31300; sin intento | F660 CALMA NO CUESTA (26-dic, seed 31300): r5 downedSaved -0,10 (-0,7 EE), techo de victoria; sin intento | F662 despachada (26-dic t2): rojo 6/8, seed 31300; sin intento | F662 NO MIDE (26-dic): la corrida termina al quedar 0 rojos (sin calma) y downed:ignored impide perder caidos; lectura de codigo 26-dic t5 -> F667 fullTime + rojo que remata, seed 31300; sin intento",
+      "cifra": "... F628 despachada (22-dic t5): herido escudo wound:1:30:melee, seed 87100; sin intento | F628 HAY ESCENA solo en v8 (22-dic, seed 87100): escudo herido pelear 0,17 / huir 0,60 vivo (+3,5 EE), companeros +0,57 (+5,5 EE); huir no gana (0/30); p24 empate, p48 pelear gana; sin intento | F629 despachada (22-dic t6): 2.o lote v8 seed 88100; sin intento | F629 NO CONFIRMA por poco (22-dic, seed 88100): woundAlive +0,30 (+2,34 EE); union n=60 +0,37 (~4 EE), huir 0/60 gana; a David en #8 (t7); sin intento | 23-dic t2: David #8 funde RETIRARSE con HUIR (F651); se deja el refugio con hueco | F657 NUNCA HAY CALMA (24-dic): escenario sin final, no mide; sin intento | F660 despachada (26-dic t1): carry:calm:12 en pelea que termina (rojo 3/5), seed 31300; sin intento | F660 CALMA NO CUESTA (26-dic, seed 31300): r5 downedSaved -0,10 (-0,7 EE), techo de victoria; sin intento | F662 despachada (26-dic t2): rojo 6/8, seed 31300; sin intento | F662 NO MIDE (26-dic): la corrida termina al quedar 0 rojos (sin calma) y downed:ignored impide perder caidos; lectura de codigo 26-dic t5 -> F667 fullTime + rojo que remata, seed 31300; sin intento | F667 NO MIDE (26-dic): el caido muere en ~1,3 s, rem-c12 nunca recoge; sin intento | F668 ROMPE Y NO SE RINDE (26-dic, seed 91300): rojo quiebra 8/8, surrendered 0; clave surrender sigue apagada; sin intento | 26-dic t7: laboratorios de O3 en pausa por la demo",
       "intentos": 0,
       "estancado": false
     },
@@ -72,10 +72,10 @@
     "#8 respondido 24-dic 01:23Z (Indicaciones 2026-12-23): A guerra declarada -> (b) medir war:foreign = F656, se reporta a David antes del juego; B Retirada vieja -> (c) fuera de la barra = F654; rescate -> (a) solo sin rojo cerca = F657; O7 -> linea que se dobla (ficha pendiente, siguiente turno); producto 3-4/dia.",
     "Escena 1: F629 NO CONFIRMA por poco (union n=60) -> sin respuesta de David en #8.",
     "Civitas (Indicaciones 2026-12-23 punto 2): 1 capitan = F655; pendientes 2 fantasma de la orden (reusar puntos de F614), 3 linea que se dobla (O7), 4 vista del aguila, 5 rendicion del rodeado (clave apagada).",
-    "F656 NO reportado a David en #8 (26-dic): war:foreign no va al juego salvo que David lo pida."
+    "F656 NO reportado a David en #8 (26-dic): war:foreign no va al juego salvo que David lo pida.",
+    "Indicaciones 2026-12-26: demo /rally demo prioridad uno, entrega 3-ene; laboratorios solo si la desbloquean. Paso A = F669+F670; siguen pasos 1/4/6, elfos + paso 7, tributo; issue 'Demo lista' al final."
   ],
   "despachadas": [
-    "F627 (22-dic t4, Opus): ensayo escena 1, salida de cuatro con herido wound:1:30 x {pelear, HUIR}, p24/v8/p48, seed 87100, sin Java",
     "F628 (22-dic t5, Opus): escena 1 con el herido en primera linea (wound:1:30:melee), seed 87100 pareada con F627",
     "F629 (22-dic t6, Opus): 2.o lote de F628 v8 (escudo herido, pelear/HUIR), seed 88100, sin Java",
     "F630,F631 (22-dic t7, Opus; un solo ejecutor): informe de batalla (producto) + rojo con orden del juego en O11, seed 86900",
@@ -104,7 +104,8 @@
     "F661,F662,F663 (26-dic t2, Opus; un solo ejecutor): vista del aguila (producto), rescate en calma con rojo 6/8 (seed 31300), rendicion del rodeado con clave apagada (seed 91300)",
     "F664 (26-dic t4, Opus): hold:firmMelee:R (8/10) en el cebo de O11 + guarda m80, seed 87300",
     "F665,F666,F667 (26-dic t5, Opus; un solo ejecutor): rasgos raros paso 1 (producto, D-0037), doblez vs rojo 52/64 (seed 90200), rescate en calma con fullTime y rojo que remata (seed 31300)",
-    "F668 (26-dic t6, Opus): rendicion con morale:conf:0.75, azul 24/16, seed 91300, solo generador"
+    "F668 (26-dic t6, Opus): rendicion con morale:conf:0.75, azul 24/16, seed 91300, solo generador",
+    "F669,F670 (26-dic t7, Opus; un solo ejecutor): demo /rally demo paso A (escena, guia, pasos 2/3/5, limpieza, notas, ensayo preset demo) + cuatro items (mina, saco, lanza, cuerno)"
   ],
   "lotes_en_curso": {},
   "pendiente_fable": [
