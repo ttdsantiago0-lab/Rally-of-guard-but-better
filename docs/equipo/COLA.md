@@ -83,11 +83,10 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F676]] |  | hecha | 2026-12-26 | Tributo mínimo: altar que consagra el arma de un guardia |
 | [[F689]] | O3 | pendiente | 2026-12-26 | Retirada ordenada: que el lancero no siga al escudo ajeno |
 
-## Cerradas recientes (20 de 650; todas en las notas de objetivo)
+## Cerradas recientes (20 de 651; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F663]] | O3 | NO SE RINDEN |
 | [[F664]] | O11 | NO |
 | [[F665]] | O3 | HECHA |
 | [[F666]] | O7 | NO MIDE |
@@ -106,7 +105,8 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F685]] | O2 | (en [[Turnos 2026-12-26]]) [[F685]] NO CUBRE (saco de medio bloque para ~5 % de los tiros; vida azul igual): O2 sin intento; la forma del ítem es de |
 | [[F686]] | O11 | NO MIDE |
 | [[F687]] | O7 | CUESTA |
-| [[F688]] | O11 | (en [[Turnos 2026-12-26]]) Ejecutor F688 (modelo Opus 5.5) — NO LANZADO |
+| [[F688]] | O11 | NO MIDE |
+| [[F690]] | O11 | (en [[Turnos 2026-12-26]]) [[F688]] NO MIDE (no lanzada): 8 arqueros matan una carga de ≤ 14 antes de la franja de minas. [[F690]] la rehace con |
 
 ## Objetivos
 

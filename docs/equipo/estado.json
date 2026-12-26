@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-26T17:55:00Z",
+  "ultimo_turno": "2026-12-26T17:58:00Z",
   "dia": "2026-12-26",
   "turnos_hoy": {
     "orquestador": 29,
@@ -41,7 +41,7 @@
       "estancado": false
     },
     "O7": {
-      "cifra": "... F645 despachada (t21): misma pinza contra rojo solo melee 14/20, seed 89900; sin intento | F645 CUESTA (22-dic, seed 89900): pinza que llega contra rojo melee m14/m20 Ē 0,946/0,844 vs asalto 1,000 (-5,4/-15,6 EE); el precio no son los arqueros rojos sino el ala retenida que no se defiende (codig [...] dic, seed 89900): march:guard - march +1,4/+1,8 EE (m20/r14), aun -1,6/-2,4 EE frente al asalto; intentos 2; CATALOGO DE LA PINZA CERRADO (llega 83-93 %, cuesta sin yunque) | F647 despachada (t23): plan 2, linea + dos alas AMBUSH (anvil2) v24/g20, seed 90100 | F647 SIN DISCRIMINACION (rango 5 vs 0: 100 %, sin bajas; plan 2 ejecuta 30/30, sin intento) | F648 despachada (t24): rojo 32/40 rango 5, seed 90200 | F648 CUESTA (22-dic, seed 90200): plan 2 contra rojo r40 yunque-asalto E -6,1 (z -2,1), victorias 83 vs 97 %, la linea no cae antes del salto; intentos 3 -> ESTANCADO, a #8 (t25) | F658 despachada (26-dic t1): la linea que se dobla (alas pegadas, anvil2) vs r40, seed 90200; pedido de David (#8) | F658 IGUAL (26-dic, seed 90200): doblez - asalto -1,9 (EE 2,2), alas pegadas recuperan +5,5 sobre yunque; prueba de vida 30/30; sin intento (sigue estancado); el flanqueo habria que buscarlo donde el asalto baje a ~50 % | F666 despachada (26-dic t5): doblez vs rojo 52/64 rango 5 (donde el asalto rompe), seed 90200; sigue estancado hasta el veredicto | F666 NO MIDE (52/64 suelo) | F687 despachada (26-dic t27): doblez vs rojo 44/46/48, seed 90200; sigue estancado hasta el veredicto",
+      "cifra": "jo melee m14/m20 Ē 0,946/0,844 vs asalto 1,000 (-5,4/-15,6 EE); el precio no son los arqueros rojos sino el ala retenida que no se defiende (codig [...] dic, seed 89900): march:guard - march +1,4/+1,8 EE (m20/r14), aun -1,6/-2,4 EE frente al asalto; intentos 2; CATALOGO DE LA PINZA CERRADO (llega 83-93 %, cuesta sin yunque) | F647 despachada (t23): plan 2, linea + dos alas AMBUSH (anvil2) v24/g20, seed 90100 | F647 SIN DISCRIMINACION (rango 5 vs 0: 100 %, sin bajas; plan 2 ejecuta 30/30, sin intento) | F648 despachada (t24): rojo 32/40 rango 5, seed 90200 | F648 CUESTA (22-dic, seed 90200): plan 2 contra rojo r40 yunque-asalto E -6,1 (z -2,1), victorias 83 vs 97 %, la linea no cae antes del salto; intentos 3 -> ESTANCADO, a #8 (t25) | F658 despachada (26-dic t1): la linea que se dobla (alas pegadas, anvil2) vs r40, seed 90200; pedido de David (#8) | F658 IGUAL (26-dic, seed 90200): doblez - asalto -1,9 (EE 2,2), alas pegadas recuperan +5,5 sobre yunque; prueba de vida 30/30; sin intento (sigue estancado); el flanqueo habria que buscarlo donde el asalto baje a ~50 % | F666 despachada (26-dic t5): doblez vs rojo 52/64 rango 5 (donde el asalto rompe), seed 90200; sigue estancado hasta el veredicto | F666 NO MIDE (52/64 suelo) | F687 despachada (26-dic t27): doblez vs rojo 44/46/48, seed 90200; sigue estancado hasta el veredicto | F687 CUESTA (26-dic, seed 90200): asalto > linea > doblez en r44/46/48 (-1,5/-2,3/-2,6 EE); doblez cerrada en 3 tamanos, a David en #8; sigue estancado",
       "intentos": 3,
       "estancado": true
     },
@@ -62,7 +62,7 @@
       "estancado": true
     },
     "O11": {
-      "cifra": "... ema el cebo (baitDeadAt 43 vs 107, gapS 0 vs 10); sin intento | F635 despachada (t11): hold:engageNear:foot, seed 87300; intentos 1 | F635 NO PAGA (22-dic, seed 87300): engageNear:foot +0,079 Ē (1,1 EE) frente a engageNear, gapS 0, cebo muere a 55 s; intentos 2 | F636 despachada (t12): fuego solo de cerca hold:engageNear:foot:16/24, seed 87300; si TANDA SI VICTORIA NO -> intentos 3 | F636 NO PAGA (22-dic, seed 87300): fuego a <=16/24 -0,44 E (7 EE) frente a engageNear, primer tiro a 76-85 s; 3.er fallo de 'la linea frena la carga roja' -> ESTANCADO (la cifra del juego 56/60 sigue cumplida; estancada la reserva drive()) | F652 despachada (23-dic t2): routTarget por defecto (David #7) + regresion seed 90700; sin intento | F652 VERDE (23-dic, seed 90700, 0 rojas): routTarget por defecto, #7 cerrado; sin intento | F656 NO (24-dic, seed 87300): war:foreign empeora el cebo (E -0,21, ~3,7 sigma), neutra en m80; reportado a David en #8; no va al juego | Lectura de codigo 26-dic t3 (punto 8): noneInReach/leash son geometria (rojo a 62/39 b en los muestreos), no fallo; la palanca sin medir es el radio de 4 b de holdFirm (Tactics.java:574) -> F664 hold:firmMelee:8/10, seed 87300, en por_despachar | F664 NO (26-dic, seed 87300): hold:firmMelee:8/10 actua (23-29/30) pero E no se mueve (+0,3 EE max); muertes por flecha deciden; punto 8 cerrado; sin intento (sigue estancado) | F686 despachada (26-dic t26): minas contra carga 12/20 vindicadores, seed 95500; laboratorio, sin intento",
+      "cifra": "AGA (22-dic, seed 87300): engageNear:foot +0,079 Ē (1,1 EE) frente a engageNear, gapS 0, cebo muere a 55 s; intentos 2 | F636 despachada (t12): fuego solo de cerca hold:engageNear:foot:16/24, seed 87300; si TANDA SI VICTORIA NO -> intentos 3 | F636 NO PAGA (22-dic, seed 87300): fuego a <=16/24 -0,44 E (7 EE) frente a engageNear, primer tiro a 76-85 s; 3.er fallo de 'la linea frena la carga roja' -> ESTANCADO (la cifra del juego 56/60 sigue cumplida; estancada la reserva drive()) | F652 despachada (23-dic t2): routTarget por defecto (David #7) + regresion seed 90700; sin intento | F652 VERDE (23-dic, seed 90700, 0 rojas): routTarget por defecto, #7 cerrado; sin intento | F656 NO (24-dic, seed 87300): war:foreign empeora el cebo (E -0,21, ~3,7 sigma), neutra en m80; reportado a David en #8; no va al juego | Lectura de codigo 26-dic t3 (punto 8): noneInReach/leash son geometria (rojo a 62/39 b en los muestreos), no fallo; la palanca sin medir es el radio de 4 b de holdFirm (Tactics.java:574) -> F664 hold:firmMelee:8/10, seed 87300, en por_despachar | F664 NO (26-dic, seed 87300): hold:firmMelee:8/10 actua (23-29/30) pero E no se mueve (+0,3 EE max); muertes por flecha deciden; punto 8 cerrado; sin intento (sigue estancado) | F686 despachada (26-dic t26): minas contra carga 12/20 vindicadores, seed 95500; laboratorio, sin intento | F688 NO MIDE (no lanzada: la carga <=14 muere antes de las minas) | F690 despachada (26-dic t30): carga 24/32/40, seed 95900, sonda antes; sin intento",
       "intentos": 3,
       "estancado": true
     }
@@ -77,7 +77,6 @@
     "F684 (26-dic): rendicion existe con surrender:ratio:2 + hold:20 solo con azul 16 (53 %), no con 24 (7 %); comentado en #8; clave apagada hasta que David decida."
   ],
   "despachadas": [
-    "F643 (22-dic t19, Opus, lectura de codigo regla 8): pinza que sostiene su MOVE (pincer:hold), seed 89900",
     "F644 (22-dic t20, Opus): pinza con ala que no se para a pelear (pincer:march + pincer:hold), seed 89900",
     "F645 (22-dic t21, Opus): pinza que llega contra rojo solo melee (m14/m20) x asalto/hold/march, seed 89900, sin Java",
     "F646 (22-dic t22, Opus): pinza con marcha que se defiende si la golpean (pincer:march:guard), m20 y r14, seed 89900",
@@ -106,7 +105,8 @@
     "F684,F685,F686 (26-dic t26, Opus; un solo ejecutor): rendicion con condicion de cerco medida (seed 95100), saco de arena contra ballestas (seed 95300), minas contra carga de vindicadores (seed 95500)",
     "F687 (26-dic t27, Opus): doblez vs rojo 44/46/48 rango 5 (entre techo 40 y suelo 52), seed 90200",
     "F688 (26-dic t28, Opus): minas delante de 8 arqueros en HOLD contra carga de 4/6/9 vindicadores (rehace F686 NO MIDE), seed 95700, sonda local antes",
-    "F689 (26-dic t29, Opus): retirada ordenada sin FollowShieldGuards de GV (retreat:noFollow, mixin estrecho, clave por defecto true), seed 93100 pareada con F677 + regresion"
+    "F689 (26-dic t29, Opus): retirada ordenada sin FollowShieldGuards de GV (retreat:noFollow, mixin estrecho, clave por defecto true), seed 93100 pareada con F677 + regresion",
+    "F690 (26-dic t30, Opus): minas delante de 8 arqueros en HOLD contra carga de 24/32/40 vindicadores (rehace F688), seed 95900, sonda local antes"
   ],
   "lotes_en_curso": {},
   "pendiente_fable": [
