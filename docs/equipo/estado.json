@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-26T06:50:00Z",
+  "ultimo_turno": "2026-12-26T07:05:00Z",
   "dia": "2026-12-26",
   "turnos_hoy": {
     "orquestador": 20,
@@ -76,8 +76,6 @@
     "Indicaciones 2026-12-26: demo /rally demo prioridad uno, entrega 3-ene; laboratorios solo si la desbloquean. Paso A = F669+F670; siguen pasos 1/4/6, elfos + paso 7, tributo; issue 'Demo lista' al final."
   ],
   "despachadas": [
-    "F637 (22-dic t13, Opus): plan 1 sostener y luego avanzar contra guardias 16/64 + horda, con/sin adv:stallCharge, seed 89300",
-    "F638 (22-dic t14, Opus): 2.o lote de F637 (t637-plan1, seed 89500)",
     "F639 (22-dic t15, Opus): [instructions] advanceCharge a valor por defecto + regresion seed 89700 + t639-vida seed 89750",
     "F640 (22-dic t16, Opus): plan 3 de fidelidad, enlace PINCER (plan:pincer + u1ContactS + pincerBoth), 16 azules en 2 alas vs 10 guardias / 12 vindicadores, seed 89900",
     "F641 (22-dic t17, Opus): war:foreign solo sim (guardia ajeno hostil desde el principio), pinza/asalto contra 10 guardias en linea, seed 89900 pareada con F640",
@@ -105,7 +103,9 @@
     "F675+F676 (26-dic t14, Opus): demo paso 5 2.o intento (fuerzas del paso 4 / rojo en la puerta) + tributo minimo (altar que consagra el arma, fuera de demo/), run 51902911986",
     "F677+F678 (26-dic t15, Opus): retirada ordenada sin escudo de doctrina (retreat:noShield, n=30, seed 93100 + regresion) + demo paso 6 diferencia visible del elite",
     "F679+F680 (26-dic t16, Opus; un solo ejecutor, en cola tras F677/F678): lanza con alcance para guardias (seed 94100) + guardias ponen minas en HOLD (seed 94300), run 51907173736",
-    "F681 (26-dic t18, Opus): demo paso 6b, altar + Tributo en la escena y el cofre, seeds 1 y 2, run 51909801601"
+    "F681 (26-dic t18, Opus): demo paso 6b, altar + Tributo en la escena y el cofre, seeds 1 y 2, run 51909801601",
+    "F682 (26-dic t21, Opus): mina con dueno no dana a sus amigos, t680-* seed 94300 n=16 + regresion",
+    "F683 (26-dic t21, Opus): paso 5 (cuerno/refugio) sale de la demo tras F677 NO; preset demo seeds 1 y 2"
   ],
   "lotes_en_curso": {},
   "pendiente_fable": [
