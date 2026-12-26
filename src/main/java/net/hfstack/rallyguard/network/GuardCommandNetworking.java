@@ -717,11 +717,18 @@ public final class GuardCommandNetworking {
             return;
         }
 
+        // F659: "SHAPE:AT" = the order's ghost (client/OrderGhost) chose this anchor and yaw on the ground; honoured only
+        // within 72 blocks of the commander (the ghost reaches 64), else today's anchor. Same payload, same codec.
+        boolean ghost = shapeName != null && shapeName.endsWith(IssueMusterOrderC2SPayload.AT_SUFFIX);
+        if (ghost) shapeName = shapeName.substring(0, shapeName.length() - IssueMusterOrderC2SPayload.AT_SUFFIX.length());
         FormationShape shape = parseShapeOrDefault(shapeName);
+        Vec3 ghostAt = ghost ? Vec3.atBottomCenterOf(new net.minecraft.core.BlockPos(destination.x(), destination.y(), destination.z())) : null;
+        if (ghostAt != null && ghostAt.distanceToSqr(player.position()) > 72.0D * 72.0D) ghostAt = null;
         CommanderMarks.MarkedPosition mark = CommanderMarks.markedPosition(player.getUUID(), player.serverLevel());
         // E3B R6 (B8): the Ledger always sends the commander's own position - use the server's copy of it.
-        Vec3 anchor = mark != null ? Vec3.atBottomCenterOf(mark.pos()) : Vec3.atBottomCenterOf(player.blockPosition());
-        float facing = mark != null ? mark.facingYaw() : player.getYRot();
+        Vec3 anchor = ghostAt != null ? ghostAt
+                : mark != null ? Vec3.atBottomCenterOf(mark.pos()) : Vec3.atBottomCenterOf(player.blockPosition());
+        float facing = ghostAt != null ? destination.facingYawDegrees() : mark != null ? mark.facingYaw() : player.getYRot();
         new MusterOrder(anchor, facing, shape).execute(player, guards);
 
         feedback(player, Component.translatable("gui.rallyguard.command.muster_issued",

@@ -618,5 +618,7 @@
   "rallyguard.callout.hold": "Segurem a linha!",
   "rallyguard.callout.charge": "Avançar!",
   "rallyguard.callout.withdraw": "Recuar, ao refúgio!",
-  "rallyguard.callout.flank": "Pelo flanco!"
+  "rallyguard.callout.flank": "Pelo flanco!",
+  "gui.rallyguard.ghost.hint": "Posicionando %s (%s guardas): roda = girar 15°, clique esquerdo = ordenar, clique direito / Esc = cancelar",
+  "gui.rallyguard.ghost.cancelled": "Formação cancelada: nenhuma ordem dada"
 }

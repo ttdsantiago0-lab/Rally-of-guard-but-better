@@ -11467,6 +11467,26 @@
    ],
    "seeds": 30,
    "minutes": 3
+  },
+  "t658-doblez": {
+   "scenarios": [
+    "t658-r40-asalto",
+    "t658-r40-linea",
+    "t658-r40-yunque",
+    "t658-r40-doblez"
+   ],
+   "seeds": 30,
+   "minutes": 5
+  },
+  "t660-calma-fin": {
+   "scenarios": [
+    "t660-r3-v2",
+    "t660-r3-c12",
+    "t660-r5-v2",
+    "t660-r5-c12"
+   ],
+   "seeds": 30,
+   "minutes": 4
   }
  },
  "checks": [
@@ -182731,6 +182751,306 @@
    },
    "minutes": 3,
    "note": "F656: copia de t623-m80, tags = ['war:foreign']"
+  },
+  {
+   "id": "t658-r40-asalto",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 5,
+   "tags": [
+    "blueforce",
+    "unit:8",
+    "noscn",
+    "tier:diamond",
+    "mirror",
+    "nostuck",
+    "nodrive",
+    "off:group:red",
+    "war:foreign",
+    "redTier:diamond",
+    "plan:assault"
+   ],
+   "note": "F658: copia de t648-r40-asalto",
+   "blue": {
+    "kind": "guard",
+    "count": 24,
+    "role": "mix:melee=1,archer=1",
+    "rank": 5
+   },
+   "red": {
+    "count": 40,
+    "role": "melee",
+    "rank": 5
+   }
+  },
+  {
+   "id": "t658-r40-linea",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 5,
+   "tags": [
+    "blueforce",
+    "unit:8",
+    "noscn",
+    "tier:diamond",
+    "mirror",
+    "nostuck",
+    "nodrive",
+    "off:group:red",
+    "war:foreign",
+    "redTier:diamond",
+    "plan:hold"
+   ],
+   "note": "F658: copia de t648-r40-linea",
+   "blue": {
+    "kind": "guard",
+    "count": 24,
+    "role": "mix:melee=1,archer=1",
+    "rank": 5
+   },
+   "red": {
+    "count": 40,
+    "role": "melee",
+    "rank": 5
+   }
+  },
+  {
+   "id": "t658-r40-yunque",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 5,
+   "tags": [
+    "blueforce",
+    "unit:8",
+    "noscn",
+    "tier:diamond",
+    "mirror",
+    "nostuck",
+    "nodrive",
+    "off:group:red",
+    "war:foreign",
+    "redTier:diamond",
+    "plan:anvil2",
+    "ambushwait:20:0"
+   ],
+   "note": "F658: copia de t648-r40-yunque",
+   "blue": {
+    "kind": "guard",
+    "count": 24,
+    "role": "mix:melee=1,archer=1",
+    "rank": 5
+   },
+   "red": {
+    "count": 40,
+    "role": "melee",
+    "rank": 5
+   }
+  },
+  {
+   "id": "t658-r40-doblez",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 5,
+   "tags": [
+    "blueforce",
+    "unit:8",
+    "noscn",
+    "tier:diamond",
+    "mirror",
+    "nostuck",
+    "nodrive",
+    "off:group:red",
+    "war:foreign",
+    "redTier:diamond",
+    "plan:anvil2",
+    "ambushwait:11.25:0"
+   ],
+   "note": "F658: copia de t648-r40-yunque con las alas pegadas a la linea (ambushwait:11.25:0)",
+   "blue": {
+    "kind": "guard",
+    "count": 24,
+    "role": "mix:melee=1,archer=1",
+    "rank": 5
+   },
+   "red": {
+    "count": 40,
+    "role": "melee",
+    "rank": 5
+   }
+  },
+  {
+   "id": "t660-r3-v2",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 4,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:40",
+    "nostuck",
+    "refuge:house",
+    "wound:1:25",
+    "downed",
+    "carry",
+    "downed:ignored",
+    "carry:v2"
+   ],
+   "note": "F660: copia de t657-mor-v2-4m sin retirada (el azul pelea), rojo 3 vindicadores",
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "mix:shield=2,archer=2",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:vindicator",
+    "count": 3,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t660-r3-c12",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 4,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:40",
+    "nostuck",
+    "refuge:house",
+    "wound:1:25",
+    "downed",
+    "carry",
+    "downed:ignored",
+    "carry:v2",
+    "carry:calm:12"
+   ],
+   "note": "F660: copia de t657-mor-c12-4m sin retirada (el azul pelea), rojo 3 vindicadores",
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "mix:shield=2,archer=2",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:vindicator",
+    "count": 3,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t660-r5-v2",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 4,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:40",
+    "nostuck",
+    "refuge:house",
+    "wound:1:25",
+    "downed",
+    "carry",
+    "downed:ignored",
+    "carry:v2"
+   ],
+   "note": "F660: copia de t657-mor-v2-4m sin retirada (el azul pelea), rojo 5 vindicadores",
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "mix:shield=2,archer=2",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:vindicator",
+    "count": 5,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t660-r5-c12",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 4,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:40",
+    "nostuck",
+    "refuge:house",
+    "wound:1:25",
+    "downed",
+    "carry",
+    "downed:ignored",
+    "carry:v2",
+    "carry:calm:12"
+   ],
+   "note": "F660: copia de t657-mor-c12-4m sin retirada (el azul pelea), rojo 5 vindicadores",
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "mix:shield=2,archer=2",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:vindicator",
+    "count": 5,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
   }
  ]
 }

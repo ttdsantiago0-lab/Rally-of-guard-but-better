@@ -1252,7 +1252,11 @@ public class GuardCommandScreen extends Screen {
             // Leading spaces leave room for the shape icon drawn at the button's left edge.
             addButton(Component.literal("    ").append(Component.translatable("gui.rallyguard.formation." + key)), "muster", true, b -> {
                 if (!selected.isEmpty()) {
-                    sendMusterOrder(shapeName);
+                    if (net.hfstack.rallyguard.config.RallyConfig.on(net.hfstack.rallyguard.config.RallyConfig.ORDER_GHOST)) {
+                        net.hfstack.rallyguard.client.OrderGhost.start(shapeName, selectionIds()); // F659
+                    } else {
+                        sendMusterOrder(shapeName);
+                    }
                 }
             }, xs[i], barY, w);
         }

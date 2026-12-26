@@ -150,6 +150,8 @@ public final class RallyConfig {
     public static final ModConfigSpec.IntValue CONTACT_ALARM_DELAY, CONTACT_ALARM_RADIUS, CONTACT_ALARM_COOLDOWN;
     /** F655: the captain says the order on the owner's action bar (command/CaptainCallout). */
     public static final ModConfigSpec.BooleanValue CAPTAIN_CALLOUTS;
+    /** F659: the Ledger's Muster buttons place a ghost of the formation on the ground before the order goes. */
+    public static final ModConfigSpec.BooleanValue ORDER_GHOST;
     public static final ModConfigSpec.IntValue CAPTAIN_CALLOUT_RADIUS, CAPTAIN_CALLOUT_COOLDOWN;
 
     // Field manual (torneo de doctrinas, docs/MANUAL_DE_CAMPO.md; David 2026-11-04)
@@ -653,6 +655,10 @@ public final class RallyConfig {
                         "Withdraw or Flank, its captain says it on your action bar (one line per squad, not per guard). Not sent",
                         "from farther than captainCalloutRadius blocks or another dimension. Never in the simulation. Off = no line")
                 .define("captainCallouts", true);
+        ORDER_GHOST = b.comment("F659: a Muster button (LINE / COLUMN / V / CIRCLE / TESTUDO) of the Ledger closes it and shows one point",
+                        "per selected guard on the ground where you look (<= 64 blocks). Mouse wheel = turn 15 degrees, left click",
+                        "= give the order there, right click or Esc = cancel. Off = the order goes at once, as before")
+                .define("orderGhost", true);
         CAPTAIN_CALLOUT_RADIUS = b.comment("F655: no callout if you are farther than this (blocks) from the squad's captain")
                 .defineInRange("captainCalloutRadius", 64, 0, 1024);
         CAPTAIN_CALLOUT_COOLDOWN = b.comment("F655: seconds between two callouts of the same squad (and one per player per second)")

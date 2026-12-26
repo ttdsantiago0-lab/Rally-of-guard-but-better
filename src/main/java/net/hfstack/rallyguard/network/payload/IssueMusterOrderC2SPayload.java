@@ -28,6 +28,11 @@ public record IssueMusterOrderC2SPayload(List<Integer> entityIds, Destination de
     public static final Type<IssueMusterOrderC2SPayload> TYPE =
             new Type<>(ResourceLocation.fromNamespaceAndPath(RallyOfTheGuard.MOD_ID, "issue_muster_order"));
 
+    /** F659: {@code shape} ending in this = the order's ghost chose {@code destination} (anchor and yaw); the server
+     *  strips it and honours that destination near the commander. Without it, today's anchor (mark, else the
+     *  commander's own block). No new field: the codec is unchanged. */
+    public static final String AT_SUFFIX = ":AT";
+
     public static final StreamCodec<FriendlyByteBuf, IssueMusterOrderC2SPayload> STREAM_CODEC = StreamCodec.composite(
             ByteBufCodecs.INT.apply(ByteBufCodecs.list(4096)), IssueMusterOrderC2SPayload::entityIds,
             Destination.STREAM_CODEC, IssueMusterOrderC2SPayload::destination,

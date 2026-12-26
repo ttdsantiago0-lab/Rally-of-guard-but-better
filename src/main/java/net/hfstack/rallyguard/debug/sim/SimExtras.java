@@ -1379,6 +1379,21 @@ public final class SimExtras {
             else if (path.equalsIgnoreCase(u2)) PLAN_U2.add(g);
             else if (path.equalsIgnoreCase(u3)) PLAN_U3.add(g); // F647
         }
+        // F658 (telemetry only): least horizontal distance between a live U1 guard and a live U2 / U3 guard on the
+        // plan's first tick (after the wings' teleport); -1 without wings
+        double gap = -1.0D;
+        for (Guard a : PLAN_U1) {
+            if (!a.isAlive()) continue;
+            for (List<Guard> wing : List.of(PLAN_U2, PLAN_U3)) {
+                for (Guard b : wing) {
+                    if (!b.isAlive()) continue;
+                    double dx = a.getX() - b.getX(), dz = a.getZ() - b.getZ();
+                    double dist = Math.sqrt(dx * dx + dz * dz);
+                    if (gap < 0 || dist < gap) gap = dist;
+                }
+            }
+        }
+        EXTRA.put("wingGap0", gap);
     }
 
     private static int deadOf(List<Guard> gs) {

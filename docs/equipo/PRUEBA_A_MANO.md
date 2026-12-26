@@ -32,6 +32,7 @@ escuadras te siguen. Un huevo de zombi a mano y `/time set night` listo. Para el
 | **Barra y capitán** | | | | |
 | 16 | Abre el Ledger con una escuadra seleccionada; luego Mayús+H | La barra ya no tiene "Retirada" (queda "Retirarse"); Mayús+H sigue retirando en formación | F654 | |
 | 17 | A una escuadra de 4: LINE, Mantener línea, Retirarse; luego repite LINE rápido dos veces | Tres frases en la barra de acción (`«capitán»: ¡En formación!` / `¡Aguantad!` / `¡Atrás, al refugio!`); la repetición dentro de 3 s no habla | F655 | |
+| 18 | Selecciona 8 guardias, pulsa LINE, gira dos pasos con la rueda, clic izquierdo; repite con clic derecho | Puntos verdes en el suelo donde miras (llamas = el frente); forman en esos puntos mirando hacia donde giraste; con clic derecho no se mueven. Con `[ui] orderGhost = false` la orden sale enseguida, como antes | F659 | |
 
 Notas: F607 (HUIR en la tarjeta y en la mesa) quedó sustituida por F651: su prueba es ahora el punto 10. Los
 apagados (`retreatHorn`, `chatLine`, `battleReport` = false en `config/rallyguard-common.toml`) no entran en los 10

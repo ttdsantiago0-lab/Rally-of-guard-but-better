@@ -618,5 +618,7 @@
   "rallyguard.callout.hold": "Hold the line!",
   "rallyguard.callout.charge": "Charge!",
   "rallyguard.callout.withdraw": "Back, to the refuge!",
-  "rallyguard.callout.flank": "Round the flank!"
+  "rallyguard.callout.flank": "Round the flank!",
+  "gui.rallyguard.ghost.hint": "Placing %s (%s guards): wheel = turn 15°, left click = order, right click / Esc = cancel",
+  "gui.rallyguard.ghost.cancelled": "Formation cancelled: no order given"
 }
