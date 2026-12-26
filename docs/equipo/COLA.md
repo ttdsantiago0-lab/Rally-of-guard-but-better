@@ -103,7 +103,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F668]] | O3 | ROMPE Y NO SE RINDE |
 | [[F669]] |  | HECHA |
 | [[F675]] |  | NO |
-| [[F677]] |  | (en [[Turnos 2026-12-26]]) [[F677]] (paso 5), [[F679]] y [[F680]] siguen sin veredicto; si F677 sale NO, el paso 5 se quita y se le dice a David. |
+| [[F677]] |  | NO |
 | [[F678]] |  | HECHA |
 | [[F679]] |  | NO |
 | [[F680]] |  | NO |
