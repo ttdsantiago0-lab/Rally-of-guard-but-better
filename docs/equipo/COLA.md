@@ -81,9 +81,9 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F673]] |  | no | 2026-12-26 | `/rally demo` paso 5: que la escuadra entre al refugio con el cuerno |
 | [[F674]] |  | hecha | 2026-12-26 | `/rally demo` paso 4: que la incursión termine y el plan se cumpla |
 | [[F676]] |  | hecha | 2026-12-26 | Tributo mínimo: altar que consagra el arma de un guardia |
-| [[F684]] | O3 | pendiente | 2026-12-26 | Rendición: la condición de cerco que de verdad se cumple |
-| [[F685]] | O2 | pendiente | 2026-12-26 | El saco de arena: ¿para algo una ballesta? |
-| [[F686]] | O11 | pendiente | 2026-12-26 | Minas de los guardias contra una carga: ¿pagan? |
+| [[F684]] | O3 | lanzada | 2026-12-26 | Rendición: la condición de cerco que de verdad se cumple |
+| [[F685]] | O2 | lanzada | 2026-12-26 | El saco de arena: ¿para algo una ballesta? |
+| [[F686]] | O11 | lanzada | 2026-12-26 | Minas de los guardias contra una carga: ¿pagan? |
 
 ## Cerradas recientes (20 de 645; todas en las notas de objetivo)
 
