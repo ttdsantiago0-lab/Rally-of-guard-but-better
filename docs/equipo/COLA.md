@@ -28,7 +28,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-12-23]] (`docs/equipo/indicaciones/Indicaciones 2026-12-23.md`)
 - [[Indicaciones 2026-12-26]] (`docs/equipo/indicaciones/Indicaciones 2026-12-26.md`)
 
-## Vivas (51)
+## Vivas (52)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -83,6 +83,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F676]] |  | hecha | 2026-12-26 | Tributo mínimo: altar que consagra el arma de un guardia |
 | [[F685]] | O2 | lanzada | 2026-12-26 | El saco de arena: ¿para algo una ballesta? |
 | [[F687]] | O7 | lanzada | 2026-12-26 | La línea que se dobla en el tamaño que discrimina (rojo 44 / 46 / 48 rango 5) |
+| [[F688]] | O11 | pendiente | 2026-12-26 | Minas delante de arqueros que no se mueven: ¿la carga las pisa y pagan? |
 
 ## Cerradas recientes (20 de 647; todas en las notas de objetivo)
 

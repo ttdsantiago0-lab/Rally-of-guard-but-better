@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-26T17:25:00Z",
+  "ultimo_turno": "2026-12-26T17:40:00Z",
   "dia": "2026-12-26",
   "turnos_hoy": {
     "orquestador": 27,
@@ -77,7 +77,6 @@
     "F684 (26-dic): rendicion existe con surrender:ratio:2 + hold:20 solo con azul 16 (53 %), no con 24 (7 %); comentado en #8; clave apagada hasta que David decida."
   ],
   "despachadas": [
-    "F641 (22-dic t17, Opus): war:foreign solo sim (guardia ajeno hostil desde el principio), pinza/asalto contra 10 guardias en linea, seed 89900 pareada con F640",
     "F642 (22-dic t18, Opus): pinza con war:foreign a distancia 60 (rojo 10/14), arreglo de u1ContactS/u2ContactS, seed 89900",
     "F643 (22-dic t19, Opus, lectura de codigo regla 8): pinza que sostiene su MOVE (pincer:hold), seed 89900",
     "F644 (22-dic t20, Opus): pinza con ala que no se para a pelear (pincer:march + pincer:hold), seed 89900",
@@ -106,7 +105,8 @@
     "F682 (26-dic t21, Opus): mina con dueno no dana a sus amigos, t680-* seed 94300 n=16 + regresion",
     "F683 (26-dic t21, Opus): paso 5 (cuerno/refugio) sale de la demo tras F677 NO; preset demo seeds 1 y 2",
     "F684,F685,F686 (26-dic t26, Opus; un solo ejecutor): rendicion con condicion de cerco medida (seed 95100), saco de arena contra ballestas (seed 95300), minas contra carga de vindicadores (seed 95500)",
-    "F687 (26-dic t27, Opus): doblez vs rojo 44/46/48 rango 5 (entre techo 40 y suelo 52), seed 90200"
+    "F687 (26-dic t27, Opus): doblez vs rojo 44/46/48 rango 5 (entre techo 40 y suelo 52), seed 90200",
+    "F688 (26-dic t28, Opus): minas delante de 8 arqueros en HOLD contra carga de 4/6/9 vindicadores (rehace F686 NO MIDE), seed 95700, sonda local antes"
   ],
   "lotes_en_curso": {},
   "pendiente_fable": [
