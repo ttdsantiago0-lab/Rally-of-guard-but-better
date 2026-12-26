@@ -3,7 +3,7 @@
   "ultimo_turno": "2026-12-26T02:40:00Z",
   "dia": "2026-12-26",
   "turnos_hoy": {
-    "orquestador": 4,
+    "orquestador": 5,
     "ejecutor": 3,
     "analista": 4
   },
@@ -114,7 +114,7 @@
     "9. Rescate en calma (carry:calm, O3): F657 + F662 no midieron (sin calma / sin caidos perdidos; base 100 % con rojo 8); antes de otra ficha, leer por que c12 casi no recoge en r8 (SimDowned) y buscar un rojo donde v2 pierda caidos."
   ],
   "ultimo_por_rol": {
-    "orquestador": "2026-12-26T02:35:10Z",
+    "orquestador": "2026-12-26T02:49:32Z",
     "ejecutor": "2026-12-26T02:36:53Z",
     "analista": "2026-12-26T02:48:36Z"
   },
