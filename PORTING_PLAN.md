@@ -2721,3 +2721,13 @@ captures and exhaustive switches still checked). Every new system has a `RallyCo
   +1 ENTITY_INTERACTION_RANGE; GV's melee goal uses a fixed reach, so guards don't get it), `item/RetreatHornItem`
   (= `CommanderHotkeys.handle(FIRE, sneaking)`, 3 s cooldown). `[items] mine/sandbag/spear/retreatHorn` (true): recipe
   condition `rallyguard:item_enabled` + effect. Guards don't lay mines yet. Textures: `tools/texturas_items.py`.
+- F671 (step B, same day): steps 1, 4, 6, still only `demo/` + lang. Step 1 fills the chest (mine 8, sandbag 16, spear 2,
+  horn 1; an `[items]` key off = left out and said), done when fewer of each are left. Step 4 makes both squads forces
+  (dissolved by limpiar only if the demo made them) and the table's scroll a planner sheet; it polls `Plans.active`
+  (no hook) for a plan painting a post for each squad, waits for 80 % of each at a post given after it, sends 7 raiders
+  from the south (re-set on the nearest guard if they lose their target), done when none is left. Mines/sandbags the
+  owner places in the scene are recorded from `BlockEvent.EntityPlaceEvent` (snapshot state = what was replaced), so
+  limpiar restores them. Step 6: an Elite Marksman (`Veterancy.grantRare`) and a plain archer vs three slowed husks
+  each at 35/40/45 b; they don't pick targets that far by themselves, so each gets one through `CommandTargeting.issue`
+  (the Attack path); hits and mean hit distance from `LivingDamageEvent.Post`. Local rehearsal: rows 1-6 done and
+  clean (131 blocks, 0 entities); step 6 elite 10 hits / 38.3 b, plain 9 / 36.5 b.

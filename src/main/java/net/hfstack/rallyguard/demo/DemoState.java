@@ -53,6 +53,8 @@ public final class DemoState extends SavedData {
         public UUID hqId;
         public String lancersName = "", archersName = "";
         public boolean lancersNew, archersNew;
+        /** F671: step 4 made the two squads forces (the Battle Planner plans forces); limpiar dissolves those. */
+        public boolean lancersForceNew, archersForceNew;
         public BlockPos refugeMin = BlockPos.ZERO, refugeMax = BlockPos.ZERO;
         @Nullable
         public BlockPos chest;
@@ -66,6 +68,22 @@ public final class DemoState extends SavedData {
         public long lastBar;
         /** What the guide saw when each step completed (e.g. "4 guards at their post"), for the CI summary. */
         public final String[] detail = new String[STEPS + 1];
+        /** F671 step 1: how many of each demo item ({@link DemoScene#chestItem}) the chest held when the step began (-1 = off). */
+        public final int[] chestStart = new int[4];
+        /** F671 step 4: the plan object last seen on each squad's force, and when it was first seen (MIN = none). */
+        @Nullable
+        public Object lancersPlan, archersPlan;
+        public long lancersPlanAt = Long.MIN_VALUE, archersPlanAt = Long.MIN_VALUE;
+        public boolean raidIn;
+        public int raidSize;
+        /** F671: demo mines / sandbags the owner placed in the scene (recorded in {@link #blocks} too), any step. */
+        public int minesPlaced, sandbagsPlaced;
+        public final List<BlockPos> mines = new ArrayList<>();
+        /** F671 step 6: the Elite Marksman and the plain archer, their hits on the step's targets and summed distance. */
+        @Nullable
+        public UUID elite, plain;
+        public final int[] hits = new int[2];
+        public final double[] hitDistance = new double[2];
 
         public Scene(UUID owner, BlockPos centre) {
             this.owner = owner;
@@ -136,6 +154,8 @@ public final class DemoState extends SavedData {
             s.archersName = t.getString("ArchersName");
             s.lancersNew = t.getBoolean("LancersNew");
             s.archersNew = t.getBoolean("ArchersNew");
+            s.lancersForceNew = t.getBoolean("LancersForceNew");
+            s.archersForceNew = t.getBoolean("ArchersForceNew");
             s.refugeMin = BlockPos.of(t.getLong("RefugeMin"));
             s.refugeMax = BlockPos.of(t.getLong("RefugeMax"));
             if (t.contains("Chest")) s.chest = BlockPos.of(t.getLong("Chest"));
@@ -174,6 +194,8 @@ public final class DemoState extends SavedData {
             t.putString("ArchersName", s.archersName);
             t.putBoolean("LancersNew", s.lancersNew);
             t.putBoolean("ArchersNew", s.archersNew);
+            t.putBoolean("LancersForceNew", s.lancersForceNew);
+            t.putBoolean("ArchersForceNew", s.archersForceNew);
             t.putLong("RefugeMin", s.refugeMin.asLong());
             t.putLong("RefugeMax", s.refugeMax.asLong());
             if (s.chest != null) t.putLong("Chest", s.chest.asLong());

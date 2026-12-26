@@ -48,10 +48,15 @@ import java.util.function.Supplier;
  * see the step done, runs {@code repetir} once in step 5, then {@code limpiar}, checks that every recorded block is
  * back and no demo entity is left, and writes {@code rally-sim/<batch>-demo/summary.md}: one row per step,
  * {@code armado / completado / limpio / sin probar a la vista}.
+ * <p>
+ * F671: step 1 takes every demo item out of the chest into the fake player's inventory; step 4 places mines and
+ * sandbags from that inventory with the item's own use (so the placement event records them) and sends, per squad,
+ * the same {@code planner_action} "execute" payload the Battle Planner screen sends after painting (the painting itself
+ * is client-only: "sin probar a la vista"); step 6 only watches. The summary adds step 6's line.
  */
 public final class DemoRehearsal {
     private static final Logger LOG = LogUtils.getLogger();
-    private static final int STEP_CAP = 120 * 20, ACT_AT = 40, REPEAT_AT = 60, RETREAT_AT = 120;
+    private static final int STEP_CAP = 120 * 20, TABLE_CAP = 180 * 20, ACT_AT = 40, REPEAT_AT = 60, RETREAT_AT = 120;
 
     /** Step titles for the summary (a dedicated server may not resolve the mod's lang files). */
     private static final String[] TITLES = {"", "Los ítems nuevos", "Formar una línea", "Mover las dos escuadras desde arriba",
@@ -160,11 +165,17 @@ public final class DemoRehearsal {
             if (lastStep >= 1 && lastStep <= DemoState.STEPS) SECONDS[lastStep] = stepTicks / 20.0D;
             lastStep = s.step;
             stepTicks = 0;
-            ARMED[s.step] = DemoScene.aliveGuards(level, s).size() >= 4 && (s.step != 5 || !s.enemies.isEmpty());
+            ARMED[s.step] = DemoGuide.armed(level, s);
         }
         stepTicks++;
         int cx = s.centre.getX(), cz = s.centre.getZ();
         switch (s.step) {
+            case 1 -> {
+                if (stepTicks == ACT_AT) takeFromChest(level, s);
+            }
+            case 4 -> {
+                if (stepTicks == ACT_AT) table(level, s, cx, cz);
+            }
             case 2 -> {
                 if (stepTicks == ACT_AT) {
                     // The commander stands south of the field facing north (yaw 180) and musters a LINE where it stands,
@@ -205,11 +216,97 @@ public final class DemoRehearsal {
             default -> {
             }
         }
-        if (stepTicks >= STEP_CAP && s.step >= 1 && s.step <= DemoState.STEPS) {
+        int cap = s.step == 4 ? TABLE_CAP : STEP_CAP;
+        if (stepTicks >= cap && s.step >= 1 && s.step <= DemoState.STEPS) {
             TIMED_OUT[s.step] = true;
-            NOTES.add("Paso " + s.step + ": no se completó en " + STEP_CAP / 20 + " s");
+            NOTES.add("Paso " + s.step + ": no se completó en " + cap / 20 + " s" + (s.step == 4 ? " (" + tableState(level, s) + ")" : ""));
             DemoGuide.skip(player, s);
         }
+    }
+
+    /** Step 1: what a player does with the chest's screen - every demo item out of the chest, into the inventory. */
+    private static void takeFromChest(ServerLevel level, DemoState.Scene s) {
+        if (s.chest == null || !(level.getBlockEntity(s.chest) instanceof net.minecraft.world.Container c) || player == null) {
+            NOTES.add("Paso 1: no hay cofre");
+            return;
+        }
+        int taken = 0;
+        for (int k = 0; k < c.getContainerSize(); k++) {
+            net.minecraft.world.item.ItemStack st = c.getItem(k);
+            if (st.isEmpty()) continue;
+            c.setItem(k, net.minecraft.world.item.ItemStack.EMPTY);
+            taken += st.getCount();
+            if (!player.getInventory().add(st)) NOTES.add("Paso 1: no cupo en el inventario " + st);
+        }
+        c.setChanged();
+        NOTES.add("Paso 1: el jugador falso sacó " + taken + " ítems del cofre");
+    }
+
+    /**
+     * Step 4: the commander stands inside the HQ zone (the table must be), lays four mines and four sandbags in front of
+     * the lines it is about to paint, and executes one plan per squad with a painted post for the squad: lancers in a
+     * line at (-5, +5), archers at (+5, +2), both facing south (yaw 0), the raid's side.
+     */
+    private static void table(ServerLevel level, DemoState.Scene s, int cx, int cz) {
+        placeCommander(level, cx, cz, 0.0F);
+        player.getInventory().selected = 8;
+        int mines = 0, bags = 0;
+        for (int dx : new int[] {-6, -3, 3, 6}) {
+            if (use(level, net.hfstack.rallyguard.item.ModItems.MINE.get(), cx + dx, cz + 9)) mines++;
+        }
+        for (int dx = 3; dx <= 6; dx++) {
+            if (use(level, net.hfstack.rallyguard.item.ModItems.SANDBAG.get(), cx + dx, cz + 5)) bags++;
+        }
+        NOTES.add("Paso 4: el jugador falso usó " + mines + " minas y " + bags + " sacos desde su inventario");
+        execute(s.lancersName, cx - 5, cz + 5);
+        execute(s.archersName, cx + 5, cz + 2);
+    }
+
+    /** One item from the inventory, used on the ground at (x, z) the way a click does (ItemStack#useOn). */
+    private static boolean use(ServerLevel level, net.minecraft.world.item.Item item, int x, int z) {
+        net.minecraft.world.entity.player.Inventory inv = player.getInventory();
+        int slot = -1;
+        for (int k = 0; k < inv.getContainerSize(); k++) if (k != inv.selected && inv.getItem(k).is(item)) slot = k;
+        if (slot < 0) return false;
+        net.minecraft.world.item.ItemStack one = inv.removeItem(slot, 1);
+        player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, one);
+        int y = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+        BlockPos ground = new BlockPos(x, y - 1, z);
+        net.minecraft.world.phys.BlockHitResult hit = new net.minecraft.world.phys.BlockHitResult(
+                net.minecraft.world.phys.Vec3.atCenterOf(ground).add(0, 0.5D, 0), net.minecraft.core.Direction.UP, ground, false);
+        net.minecraft.world.InteractionResult r = one.useOn(new net.minecraft.world.item.context.UseOnContext(player,
+                net.minecraft.world.InteractionHand.MAIN_HAND, hit));
+        net.minecraft.world.item.ItemStack left = player.getMainHandItem();
+        player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, net.minecraft.world.item.ItemStack.EMPTY);
+        if (!left.isEmpty()) inv.add(left);
+        return r.consumesAction();
+    }
+
+    /** The Battle Planner screen's "execute" for a plan without phases that paints one post: the squad itself. */
+    private static void execute(String squad, int x, int z) {
+        com.google.gson.JsonObject post = new com.google.gson.JsonObject();
+        post.addProperty("path", squad);
+        post.addProperty("x", x + 0.5D);
+        post.addProperty("z", z + 0.5D);
+        post.addProperty("yaw", 0.0D);
+        com.google.gson.JsonArray posts = new com.google.gson.JsonArray();
+        posts.add(post);
+        com.google.gson.JsonObject plan = new com.google.gson.JsonObject();
+        plan.addProperty("name", "Demo");
+        plan.addProperty("force", squad);
+        plan.add("posts", posts);
+        com.google.gson.JsonObject args = new com.google.gson.JsonObject();
+        args.add("plan", plan);
+        net.hfstack.rallyguard.force.PlannerService.handle(
+                new net.hfstack.rallyguard.network.payload.PlannerActionC2SPayload("execute", args.toString()), ctx());
+    }
+
+    /** Step 4 at its cap: what the guide was still waiting for. */
+    private static String tableState(ServerLevel level, DemoState.Scene s) {
+        return "plan lanceros " + yes(s.lancersPlanAt != Long.MIN_VALUE) + ", arqueros " + yes(s.archersPlanAt != Long.MIN_VALUE)
+                + ", incursión " + (s.raidIn ? s.raidSize + " (quedan " + DemoScene.livingCount(level, s.enemies) + ": "
+                + DemoScene.enemiesLeft(level, s) + ")" : "no entró") + ", minas puestas " + s.minesPlaced + ", ya no están "
+                + DemoScene.minesGone(level, s) + ", sacos " + s.sandbagsPlaced;
     }
 
     private static void musterAt(ServerLevel level, List<Guard> squad, int x, int z) {
@@ -262,7 +359,7 @@ public final class DemoRehearsal {
         Path dir = Paths.get("rally-sim", batch);
         Files.createDirectories(dir);
         StringBuilder md = new StringBuilder();
-        md.append("# Ensayo de `/rally demo` (F669)\n\n");
+        md.append("# Ensayo de `/rally demo` (F669 + F671)\n\n");
         md.append("Lote ").append(batch).append(" · jugador falso del CI · tope ").append(STEP_CAP / 20).append(" s por paso\n\n");
         if (buildError != null) {
             md.append("**Escena no armada:** ").append(buildError).append("\n\n");
@@ -284,11 +381,18 @@ public final class DemoRehearsal {
             md.append("| ").append(n).append(" | ").append(title).append(" | ").append(yes(ARMED[n]))
                     .append(" | ").append(done ? "sí" : TIMED_OUT[n] ? "no (tope)" : "no")
                     .append(" | ").append(yes(clean))
-                    .append(" | ").append(n == 3 ? "sí (vista del águila: solo cliente)" : "no")
+                    .append(" | ").append(switch (n) {
+                        case 1 -> "sí (pantalla del cofre y tooltips: solo cliente)";
+                        case 3 -> "sí (vista del águila: solo cliente)";
+                        case 4 -> "sí (pintar en la pantalla: solo cliente; mismo payload `planner_action` execute)";
+                        default -> "no";
+                    })
                     .append(" | ").append(String.format(Locale.ROOT, "%.1f", SECONDS[n]))
                     .append(" | ").append(scene == null || scene.detail[n] == null ? "-" : scene.detail[n]).append(" |\n");
         }
         md.append("\n");
+        md.append("Paso 6 (rasgo raro, Tirador de élite frente a arquero normal, mismo arco, blancos a 35/40/45 b): ")
+                .append(scene == null || scene.detail[6] == null ? "sin dato" : scene.detail[6]).append("\n\n");
         if (cleanup != null) {
             md.append("Limpieza: ").append(cleanup.blocks()).append(" bloques registrados, ")
                     .append(cleanup.wrongBlocks().size()).append(" distintos de su estado previo, ")

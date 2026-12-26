@@ -1,5 +1,8 @@
 package net.hfstack.rallyguard.demo;
 
+import net.hfstack.rallyguard.block.ModBlocks;
+import net.hfstack.rallyguard.contract.ForceRegistry;
+import net.hfstack.rallyguard.force.Plans;
 import net.hfstack.rallyguard.formation.FormationShape;
 import net.hfstack.rallyguard.order.GuardPosts;
 import net.minecraft.ChatFormatting;
@@ -11,10 +14,14 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.loading.FMLPaths;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import tallestegg.guardvillagers.common.entities.Guard;
 
@@ -46,12 +53,29 @@ import java.util.concurrent.ConcurrentHashMap;
  *     the horn: Shift+H, the Ledger, general mode, the retreat horn item - {@link #onRetreat}, called from
  *     {@code RetreatHorn.blow}) and at least one demo guard is inside the refuge.</li>
  * </ul>
- * Steps 1, 4, 6 and 7 are pending (later fichas) and are skipped with a line. If every demo guard is dead, the squads
+ * F671 adds:
+ * <ul>
+ *     <li><b>1</b> - the chest holds mine x8, sandbag x16, spear x2, retreat horn x1 (those whose {@code [items]} key is
+ *     on; the guide names the ones that are off); it completes when fewer of each are left in the chest than were put
+ *     in (the player took at least one of each);</li>
+ *     <li><b>4</b> - the squads become forces and the table's scroll a laid planner sheet; it completes when (a) both
+ *     squads have a painted post in a plan the table started, (b) 80 % of each (rounded up) reached a post given after
+ *     its plan, then (c) the raid (four pillagers, three vindicators from the south) came in and (d) none of it is left.
+ *     Mines placed, mines gone off and sandbags placed are counted and said, never required;</li>
+ *     <li><b>6</b> - an Elite Marksman and a plain archer, same bow, against three still husks each at 35, 40 and 45
+ *     blocks; at 60 s (or when every target is down) one chat line gives each one's hits and mean hit distance, as it
+ *     is (no edge = it says so).</li>
+ * </ul>
+ * Step 7 is pending (a later ficha) and is skipped with a line. If every demo guard is dead, the squads
  * come back and the step starts over. At the end: a summary and two chat buttons per step that write
  * {@code rallyguard-demo-notas.txt} in the game folder.
  */
 public final class DemoGuide {
-    public static final int[] BUILT = {2, 3, 5};
+    public static final int[] BUILT = {1, 2, 3, 4, 5, 6};
+    /** F671 step 6: how long the shooting lasts at most, in ticks. */
+    public static final int RANGE_TICKS = 60 * 20;
+    /** F671 step 6: the two archers being measured (a cheap first filter for every damage event). */
+    private static final Set<UUID> SHOOTERS = ConcurrentHashMap.newKeySet();
     private static final int CHECK_EVERY = 10, BAR_EVERY = 40;
     /** Fake players of the CI rehearsal (not in the player list), by id. */
     private static final Map<UUID, ServerPlayer> FAKE = new ConcurrentHashMap<>();
@@ -82,7 +106,7 @@ public final class DemoGuide {
     /** Moves to the next built step (pending ones are listed and skipped); past step 7 the demo ends. */
     public static void advance(ServerPlayer p, DemoState.Scene s) {
         ServerLevel level = p.serverLevel();
-        if (s.step == 5) DemoScene.disarmEnemy(level, s);
+        leave(level, s);
         s.step++;
         while (s.step <= DemoState.STEPS && !built(s.step)) {
             s.result[s.step] = DemoState.Result.PENDING;
@@ -98,6 +122,16 @@ public final class DemoGuide {
         begin(p, s);
     }
 
+    /** What a step leaves behind when the demo moves on: its enemies, step 4's plans, step 6's archers. */
+    private static void leave(ServerLevel level, DemoState.Scene s) {
+        if (!s.enemies.isEmpty()) DemoScene.disarmEnemy(level, s);
+        if (s.step == 4) DemoScene.endPlans(level, s);
+        if (s.step == 6) {
+            SHOOTERS.clear();
+            DemoScene.disarmRange(level, s);
+        }
+    }
+
     /** Starts (or starts over) the current step: its enemy, its clock, its chat line. */
     public static void begin(ServerPlayer p, DemoState.Scene s) {
         ServerLevel level = p.serverLevel();
@@ -107,16 +141,47 @@ public final class DemoGuide {
         s.insideAtRetreat.clear();
         s.startPos.clear();
         for (Guard g : DemoScene.aliveGuards(level, s)) s.startPos.put(g.getUUID(), g.position());
-        if (s.step == 5) {
-            DemoScene.disarmEnemy(level, s);
-            DemoScene.armEnemy(level, s);
-        }
+        if (!s.enemies.isEmpty()) DemoScene.disarmEnemy(level, s);
         int n = s.step;
         p.sendSystemMessage(Component.translatable("gui.rallyguard.demo.header", n, DemoState.STEPS, title(n))
                 .withStyle(ChatFormatting.YELLOW, ChatFormatting.BOLD));
-        p.sendSystemMessage(Component.translatable("gui.rallyguard.demo.do", todo(n)));
+        p.sendSystemMessage(Component.translatable("gui.rallyguard.demo.do", todo(n, s)));
         p.sendSystemMessage(Component.translatable("gui.rallyguard.demo.expect",
                 Component.translatable("gui.rallyguard.demo.step." + n + ".expect")).withStyle(ChatFormatting.GRAY));
+        switch (n) {
+            case 1 -> { // F671: the chest
+                DemoScene.fillChest(level, s);
+                boolean any = false;
+                for (int i = 0; i < s.chestStart.length; i++) {
+                    if (s.chestStart[i] >= 0) any = true;
+                    else p.sendSystemMessage(Component.translatable("gui.rallyguard.demo.item_off",
+                            DemoScene.chestItem(i).getDescription()).withStyle(ChatFormatting.GRAY));
+                }
+                if (!any) p.sendSystemMessage(Component.translatable("gui.rallyguard.demo.chest_none").withStyle(ChatFormatting.GRAY));
+            }
+            case 4 -> { // F671: the table
+                DemoScene.endPlans(level, s);
+                DemoScene.armTable(level, s);
+                s.lancersPlan = null;
+                s.archersPlan = null;
+                s.lancersPlanAt = Long.MIN_VALUE;
+                s.archersPlanAt = Long.MIN_VALUE;
+                s.raidIn = false;
+                s.raidSize = 0;
+            }
+            case 5 -> DemoScene.armEnemy(level, s);
+            case 6 -> { // F671: the rare trait
+                SHOOTERS.clear();
+                DemoScene.armRange(level, s);
+                if (s.elite != null) SHOOTERS.add(s.elite);
+                if (s.plain != null) SHOOTERS.add(s.plain);
+                if (!net.hfstack.rallyguard.config.RallyConfig.on(net.hfstack.rallyguard.config.RallyConfig.RARE_TRAITS)) {
+                    p.sendSystemMessage(Component.translatable("gui.rallyguard.demo.marksman_off").withStyle(ChatFormatting.GRAY));
+                }
+            }
+            default -> {
+            }
+        }
         bar(p, s);
     }
 
@@ -139,6 +204,17 @@ public final class DemoGuide {
         s.result[s.step] = DemoState.Result.DONE;
         p.sendSystemMessage(Component.translatable("gui.rallyguard.demo.done", s.step).withStyle(ChatFormatting.GREEN));
         if (s.step == 3) p.sendSystemMessage(Component.translatable("gui.rallyguard.demo.untested_view").withStyle(ChatFormatting.DARK_GRAY));
+        if (s.step == 4) {
+            p.sendSystemMessage(Component.translatable("gui.rallyguard.demo.table_count", s.minesPlaced,
+                    DemoScene.minesGone(p.serverLevel(), s), s.sandbagsPlaced).withStyle(ChatFormatting.GRAY));
+        }
+        if (s.step == 6) {
+            p.sendSystemMessage(Component.translatable("gui.rallyguard.demo.marksman_line", s.hits[0], mean(s, 0), s.hits[1], mean(s, 1))
+                    .withStyle(ChatFormatting.AQUA));
+            if (s.hits[0] <= s.hits[1]) {
+                p.sendSystemMessage(Component.translatable("gui.rallyguard.demo.marksman_no_edge").withStyle(ChatFormatting.GRAY));
+            }
+        }
         advance(p, s);
     }
 
@@ -179,10 +255,16 @@ public final class DemoGuide {
         return Component.translatable("gui.rallyguard.demo.step." + step + ".title");
     }
 
+    /** Step 6: mean hit distance of archer {@code k} (0 = elite), one decimal, "-" without hits. */
+    public static String mean(DemoState.Scene s, int k) {
+        return s.hits[k] == 0 ? "-" : String.format(java.util.Locale.ROOT, "%.1f", s.hitDistance[k] / s.hits[k]);
+    }
+
     /** What to do, with the player's real key bindings (resolved on the client by {@code Component.keybind}). */
-    private static Component todo(int step) {
+    private static Component todo(int step, DemoState.Scene s) {
         String key = "gui.rallyguard.demo.step." + step + ".todo";
         return switch (step) {
+            case 4 -> Component.translatable(key, s.lancersName, s.archersName);
             case 2 -> Component.translatable(key, keyOf("key.rallyguard.ledger"));
             case 3 -> Component.translatable(key, keyOf("key.rallyguard.general_mode"), keyOf("key.rallyguard.general.eagle"),
                     keyOf("key.rallyguard.command"));
@@ -206,6 +288,58 @@ public final class DemoGuide {
     public static void onMuster(ServerPlayer player, FormationShape shape) {
         DemoState.Scene s = DemoState.get(player.serverLevel()).scene(player.getUUID());
         if (s != null && s.step == 2 && shape == FormationShape.LINE) s.lineAt = player.serverLevel().getGameTime();
+    }
+
+    /** F671: a mine or sandbag the scene's owner placed in it is recorded (limpiar puts back what was there). */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public void onPlace(BlockEvent.EntityPlaceEvent event) {
+        if (!(event.getLevel() instanceof ServerLevel level) || !(event.getEntity() instanceof ServerPlayer p)) return;
+        BlockState placed = event.getPlacedBlock();
+        if (!placed.is(ModBlocks.MINE.get()) && !placed.is(ModBlocks.SANDBAG.get())) return;
+        DemoState.Scene s = DemoState.get(level).scene(p.getUUID());
+        if (s != null) DemoScene.recordPlaced(level, s, event.getPos(), event.getBlockSnapshot().getState(), placed);
+    }
+
+    /** F671 step 6: a hit by one of the two archers on one of the step's targets. */
+    @SubscribeEvent
+    public void onDamage(LivingDamageEvent.Post event) {
+        if (SHOOTERS.isEmpty() || !(event.getEntity().level() instanceof ServerLevel level)) return;
+        if (!(event.getSource().getEntity() instanceof Guard g) || !SHOOTERS.contains(g.getUUID())) return;
+        for (DemoState.Scene s : DemoState.get(level).scenes()) {
+            if (s.step != 6 || !s.enemies.contains(event.getEntity().getUUID())) continue;
+            int k = g.getUUID().equals(s.elite) ? 0 : g.getUUID().equals(s.plain) ? 1 : -1;
+            if (k < 0) continue;
+            s.hits[k]++;
+            s.hitDistance[k] += g.distanceTo(event.getEntity());
+        }
+    }
+
+    /** Whether the current step is set up (the CI rehearsal's "armado" column). */
+    public static boolean armed(ServerLevel level, DemoState.Scene s) {
+        int alive = DemoScene.aliveGuards(level, s).size();
+        return switch (s.step) {
+            case 1 -> {
+                boolean any = false, off = true;
+                for (int i = 0; i < s.chestStart.length; i++) {
+                    if (s.chestStart[i] >= 0) any = true;
+                    if (DemoScene.chestOn(i)) off = false;
+                }
+                yield s.chest != null && (any || off);
+            }
+            case 4 -> {
+                ForceRegistry forces = ForceRegistry.get(level);
+                boolean sheet = false;
+                for (UUID id : s.others) {
+                    if (level.getEntity(id) instanceof net.minecraft.world.entity.decoration.ItemFrame f
+                            && net.hfstack.rallyguard.item.ScrollOfRallyingItem.isPlannerFrame(f)) sheet = true;
+                }
+                yield alive >= 4 && sheet && forces.find(s.owner, s.lancersName) != null && forces.find(s.owner, s.archersName) != null;
+            }
+            case 5 -> alive >= 4 && !s.enemies.isEmpty();
+            case 6 -> s.elite != null && s.plain != null && level.getEntity(s.elite) instanceof Guard
+                    && level.getEntity(s.plain) instanceof Guard && !s.enemies.isEmpty();
+            default -> alive >= 4;
+        };
     }
 
     /** {@code player} ordered a retreat that sounds the horn. */
@@ -248,6 +382,10 @@ public final class DemoGuide {
 
     private static void tick(ServerPlayer p, ServerLevel level, DemoState.Scene s) {
         long now = level.getGameTime();
+        if (s.stepStart == 0L) { // F671: the step's clock is not saved - after a restart the step starts over
+            begin(p, s);
+            return;
+        }
         List<Guard> alive = DemoScene.aliveGuards(level, s);
         if (alive.isEmpty() && level.isLoaded(s.centre) && p.distanceToSqr(Vec3.atCenterOf(s.centre)) < 96.0D * 96.0D) {
             // Every demo guard fell: the squads come back and the step starts over.
@@ -257,7 +395,12 @@ public final class DemoGuide {
             return;
         }
         if (now - s.lastBar >= BAR_EVERY) bar(p, s);
+        if (s.step == 4 && s.raidIn) DemoScene.keepRaidOn(level, s, alive);
+        if (s.step == 6) aimRange(level, s);
         boolean done = switch (s.step) {
+            case 1 -> chestTaken(level, s);
+            case 4 -> table(p, level, s, now);
+            case 6 -> now - s.stepStart >= RANGE_TICKS || (!s.enemies.isEmpty() && DemoScene.livingCount(level, s.enemies) == 0);
             case 2 -> s.lineAt >= s.stepStart && arrived(alive, s.lineAt, null) >= 4;
             case 3 -> squadMoved(level, s, s.lancers) && squadMoved(level, s, s.archers);
             case 5 -> s.retreatAt >= s.stepStart && inRefuge(alive, s) >= 1;
@@ -265,6 +408,23 @@ public final class DemoGuide {
         };
         if (done) {
             s.detail[s.step] = switch (s.step) {
+                case 1 -> {
+                    StringBuilder b = new StringBuilder("sacados del cofre:");
+                    for (int i = 0; i < s.chestStart.length; i++) {
+                        String id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(DemoScene.chestItem(i)).getPath();
+                        b.append(' ').append(id).append(' ').append(s.chestStart[i] < 0 ? "apagado"
+                                : (s.chestStart[i] - DemoScene.inChest(level, s, i)) + "/" + s.chestStart[i]);
+                    }
+                    yield b.toString();
+                }
+                case 4 -> (s.detail[4] == null ? "" : s.detail[4] + "; ") + "incursión " + s.raidSize
+                        + " (saqueadores y vindicadores), quedan " + DemoScene.livingCount(level, s.enemies)
+                        + "; minas puestas " + s.minesPlaced + ", ya no están " + DemoScene.minesGone(level, s)
+                        + "; sacos puestos " + s.sandbagsPlaced;
+                case 6 -> "élite " + s.hits[0] + " impactos, distancia media " + mean(s, 0) + " b; normal " + s.hits[1]
+                        + " impactos, " + mean(s, 1) + " b; blancos caídos " + (s.enemies.size() - DemoScene.livingCount(level, s.enemies))
+                        + "/" + s.enemies.size() + " en " + (now - s.stepStart) / 20 + " s"
+                        + (s.hits[0] <= s.hits[1] ? " (el de élite no sacó ventaja visible)" : "");
                 case 2 -> arrived(alive, s.lineAt, null) + "/" + alive.size() + " en su hueco de la LÍNEA";
                 case 3 -> "lanceros " + arrived(DemoScene.alive(level, s.lancers), s.stepStart, s.startPos) + "/"
                         + DemoScene.alive(level, s.lancers).size() + ", arqueros "
@@ -296,6 +456,79 @@ public final class DemoGuide {
             n++;
         }
         return n;
+    }
+
+    /** Step 1: fewer of each demo item that is on are left in the chest than were put in. */
+    private static boolean chestTaken(ServerLevel level, DemoState.Scene s) {
+        for (int i = 0; i < s.chestStart.length; i++) {
+            if (s.chestStart[i] >= 0 && DemoScene.inChest(level, s, i) >= s.chestStart[i]) return false;
+        }
+        return true;
+    }
+
+    /** Step 4: plans seen, squads at their painted posts, then the raid in, then none of it left. */
+    private static boolean table(ServerPlayer p, ServerLevel level, DemoState.Scene s, long now) {
+        ForceRegistry forces = ForceRegistry.get(level);
+        Plans.Plan lp = plan(forces.find(s.owner, s.lancersName), s.lancersName);
+        if (lp != null && lp != s.lancersPlan) {
+            s.lancersPlan = lp;
+            s.lancersPlanAt = now;
+            p.sendSystemMessage(Component.translatable("gui.rallyguard.demo.painted", s.lancersName).withStyle(ChatFormatting.GREEN));
+        }
+        Plans.Plan ap = plan(forces.find(s.owner, s.archersName), s.archersName);
+        if (ap != null && ap != s.archersPlan) {
+            s.archersPlan = ap;
+            s.archersPlanAt = now;
+            p.sendSystemMessage(Component.translatable("gui.rallyguard.demo.painted", s.archersName).withStyle(ChatFormatting.GREEN));
+        }
+        if (!s.raidIn) {
+            if (s.lancersPlanAt == Long.MIN_VALUE || s.archersPlanAt == Long.MIN_VALUE) return false;
+            List<Guard> lancers = DemoScene.alive(level, s.lancers), archers = DemoScene.alive(level, s.archers);
+            // A post may be given up to one check before the plan was seen (the force steps once a second).
+            int l = arrived(lancers, Math.max(s.stepStart, s.lancersPlanAt - CHECK_EVERY), null);
+            int a = arrived(archers, Math.max(s.stepStart, s.archersPlanAt - CHECK_EVERY), null);
+            if (lancers.isEmpty() || archers.isEmpty() || l < need(lancers.size()) || a < need(archers.size())) return false;
+            s.detail[4] = "planes de las dos escuadras recibidos; en su hueco al entrar la incursión: lanceros " + l + "/"
+                    + lancers.size() + ", arqueros " + a + "/" + archers.size() + " (" + (now - Math.max(s.lancersPlanAt, s.archersPlanAt)) / 20
+                    + " s después del último plan)";
+            DemoScene.armRaid(level, s);
+            p.sendSystemMessage(Component.translatable("gui.rallyguard.demo.raid", s.raidSize).withStyle(ChatFormatting.RED));
+            return false;
+        }
+        return DemoScene.livingCount(level, s.enemies) == 0;
+    }
+
+    /**
+     * Step 6: the targets stand beyond the distance a guard picks a target by itself, so each archer gets the nearest
+     * standing one as an explicit commander order (the Ledger's Attack path), again whenever its target falls.
+     */
+    private static void aimRange(ServerLevel level, DemoState.Scene s) {
+        for (UUID id : new UUID[] {s.elite, s.plain}) {
+            if (id == null || !(level.getEntity(id) instanceof Guard g) || !g.isAlive()) continue;
+            net.minecraft.world.entity.LivingEntity t = g.getTarget();
+            if (t != null && t.isAlive() && s.enemies.contains(t.getUUID())) continue;
+            net.minecraft.world.entity.LivingEntity best = null;
+            for (UUID e : s.enemies) {
+                if (level.getEntity(e) instanceof net.minecraft.world.entity.LivingEntity le && le.isAlive()
+                        && net.hfstack.rallyguard.order.CommandTargeting.wouldAccept(g, le)
+                        && (best == null || g.distanceToSqr(le) < g.distanceToSqr(best))) best = le;
+            }
+            if (best != null) net.hfstack.rallyguard.order.CommandTargeting.issue(g, best);
+        }
+    }
+
+    /** 80 % of {@code n}, rounded up. */
+    private static int need(int n) {
+        return (int) Math.ceil(n * 0.8D - 1e-9);
+    }
+
+    /** The force's running plan, if it paints a post for the squad itself ({@code path} = the squad's name). */
+    @Nullable
+    private static Plans.Plan plan(@Nullable ForceRegistry.Force f, String squad) {
+        Plans.Plan plan = f == null ? null : Plans.active(f);
+        if (plan == null) return null;
+        for (Plans.Post q : plan.posts()) if (q.path().equalsIgnoreCase(squad)) return plan;
+        return null;
     }
 
     private static boolean squadMoved(ServerLevel level, DemoState.Scene s, Set<UUID> squad) {

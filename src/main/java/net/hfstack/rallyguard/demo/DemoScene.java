@@ -1,14 +1,20 @@
 package net.hfstack.rallyguard.demo;
 
+import net.hfstack.rallyguard.block.ModBlocks;
 import net.hfstack.rallyguard.combat.GuardPack;
+import net.hfstack.rallyguard.config.RallyConfig;
+import net.hfstack.rallyguard.contract.ForceRegistry;
 import net.hfstack.rallyguard.contract.GuardRoster;
 import net.hfstack.rallyguard.contract.HqRegistry;
 import net.hfstack.rallyguard.contract.SquadRegistry;
+import net.hfstack.rallyguard.force.Plans;
 import net.hfstack.rallyguard.item.ModItems;
+import net.hfstack.rallyguard.item.ScrollOfRallyingItem;
 import net.hfstack.rallyguard.order.GuardModes;
 import net.hfstack.rallyguard.order.GuardPosts;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -19,7 +25,9 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.decoration.ItemFrame;
 import net.minecraft.world.entity.monster.Pillager;
 import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -140,7 +148,7 @@ public final class DemoScene {
     }
 
     @Nullable
-    private static Guard spawnGuard(ServerLevel level, UUID owner, Vec3 at, boolean archer, String squad) {
+    static Guard spawnGuard(ServerLevel level, UUID owner, Vec3 at, boolean archer, @Nullable String squad) {
         BlockPos pos = GuardPosts.standableNear(level, at);
         if (GuardPosts.isWet(level, pos)) return null;
         Guard g = GuardEntityType.GUARD.get().create(level);
@@ -160,7 +168,7 @@ public final class DemoScene {
         g.setOwnerId(owner);
         g.setPersistenceRequired();
         GuardModes.postHere(g);
-        SquadRegistry.get(level).assign(g.getUUID(), owner, squad);
+        if (squad != null) SquadRegistry.get(level).assign(g.getUUID(), owner, squad);
         if (archer) GuardPack.of(level, g.getUUID()).setItem(0, new ItemStack(Items.ARROW, 64));
         return g;
     }
@@ -215,6 +223,222 @@ public final class DemoScene {
         return out;
     }
 
+    // ==== F671: step 1 (the chest), step 4 (the table and its raid), step 6 (the shooting range) ====
+
+    /** Step 1's chest: mine x8, sandbag x16, spear x2, retreat horn x1 (in this order). */
+    public static final int[] CHEST_COUNTS = {8, 16, 2, 1};
+
+    public static Item chestItem(int i) {
+        return switch (i) {
+            case 0 -> ModItems.MINE.get();
+            case 1 -> ModItems.SANDBAG.get();
+            case 2 -> ModItems.SPEAR.get();
+            default -> ModItems.RETREAT_HORN.get();
+        };
+    }
+
+    /** Its {@code [items]} switch: an item that is off stays out of the chest (and the guide says so). */
+    public static boolean chestOn(int i) {
+        return RallyConfig.on(switch (i) {
+            case 0 -> RallyConfig.ITEM_MINE;
+            case 1 -> RallyConfig.ITEM_SANDBAG;
+            case 2 -> RallyConfig.ITEM_SPEAR;
+            default -> RallyConfig.ITEM_RETREAT_HORN;
+        });
+    }
+
+    /** Empties the chest and puts in it the demo items that are on; records how many of each in {@code chestStart}. */
+    public static void fillChest(ServerLevel level, DemoState.Scene s) {
+        java.util.Arrays.fill(s.chestStart, -1);
+        if (s.chest == null || !(level.getBlockEntity(s.chest) instanceof Container c)) return;
+        c.clearContent();
+        int slot = 0;
+        for (int i = 0; i < CHEST_COUNTS.length; i++) {
+            if (!chestOn(i)) continue;
+            c.setItem(slot++, new ItemStack(chestItem(i), CHEST_COUNTS[i]));
+            s.chestStart[i] = CHEST_COUNTS[i];
+        }
+        c.setChanged();
+    }
+
+    /** How many of demo item {@code i} the chest holds now (0 if the chest is gone). */
+    public static int inChest(ServerLevel level, DemoState.Scene s, int i) {
+        if (s.chest == null || !(level.getBlockEntity(s.chest) instanceof Container c)) return 0;
+        Item item = chestItem(i);
+        int n = 0;
+        for (int k = 0; k < c.getContainerSize(); k++) if (c.getItem(k).is(item)) n += c.getItem(k).getCount();
+        return n;
+    }
+
+    /**
+     * Step 4: the two squads become forces (the Battle Planner plans a force; a squad that already was one is left as
+     * it is), and the scroll in the table's frame becomes a laid planner sheet, so clicking it opens the table.
+     */
+    public static void armTable(ServerLevel level, DemoState.Scene s) {
+        ForceRegistry forces = ForceRegistry.get(level);
+        if (forces.find(s.owner, s.lancersName) == null) {
+            forces.create(s.owner, s.lancersName);
+            s.lancersForceNew = true;
+        }
+        if (forces.find(s.owner, s.archersName) == null) {
+            forces.create(s.owner, s.archersName);
+            s.archersForceNew = true;
+        }
+        forces.changed();
+        net.hfstack.rallyguard.force.Leadership.invalidate();
+        for (UUID id : s.others) {
+            if (level.getEntity(id) instanceof ItemFrame frame && frame.getItem().getItem() instanceof ScrollOfRallyingItem
+                    && !ScrollOfRallyingItem.isPlannerFrame(frame)) {
+                ItemStack sheet = frame.getItem().copyWithCount(1);
+                CustomData.update(DataComponents.CUSTOM_DATA, sheet, tag -> tag.putBoolean(ScrollOfRallyingItem.NBT_PLANNER, true));
+                frame.setItem(sheet, false);
+            }
+        }
+        DemoState.get(level).setDirty();
+    }
+
+    /** Ends the plans the table started on the demo's forces (the next steps give their own orders). */
+    public static void endPlans(ServerLevel level, DemoState.Scene s) {
+        ForceRegistry forces = ForceRegistry.get(level);
+        for (String name : new String[] {s.lancersName, s.archersName}) {
+            ForceRegistry.Force f = forces.find(s.owner, name);
+            if (f != null && Plans.active(f) != null) Plans.cancel(f);
+        }
+    }
+
+    /** Step 4's raid: four pillagers and three vindicators from the south (the side away from the refuge). */
+    public static void armRaid(ServerLevel level, DemoState.Scene s) {
+        int cx = s.centre.getX(), cz = s.centre.getZ();
+        List<Guard> ours = aliveGuards(level, s);
+        for (int i = 0; i < 7; i++) {
+            boolean vindicator = i % 2 == 1;
+            BlockPos pos = GuardPosts.standableNear(level, new Vec3(cx - 6 + i * 2 + 0.5D, s.centre.getY(), cz + 18 + 0.5D));
+            if (GuardPosts.isWet(level, pos)) continue;
+            net.minecraft.world.entity.monster.Monster m = vindicator ? EntityType.VINDICATOR.create(level) : EntityType.PILLAGER.create(level);
+            if (m == null) continue;
+            m.moveTo(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D, 180.0F, 0.0F);
+            m.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(vindicator ? Items.IRON_AXE : Items.CROSSBOW));
+            for (EquipmentSlot slot : EquipmentSlot.values()) m.setDropChance(slot, 0.0F);
+            m.setPersistenceRequired();
+            if (!level.addFreshEntity(m)) continue;
+            s.enemies.add(m.getUUID());
+            Guard nearest = null;
+            for (Guard g : ours) if (nearest == null || g.distanceToSqr(m) < nearest.distanceToSqr(m)) nearest = g;
+            if (nearest != null) m.setTarget(nearest);
+        }
+        s.raidIn = true;
+        s.raidSize = s.enemies.size();
+        DemoState.get(level).setDirty();
+    }
+
+    /** Step 4: a raider that lost its target (it died, or got out of reach) is set on the nearest demo guard again. */
+    public static void keepRaidOn(ServerLevel level, DemoState.Scene s, List<Guard> ours) {
+        if (ours.isEmpty()) return;
+        for (UUID id : s.enemies) {
+            if (!(level.getEntity(id) instanceof net.minecraft.world.entity.Mob m) || !m.isAlive()) continue;
+            if (m.getTarget() != null && m.getTarget().isAlive()) continue;
+            Guard nearest = null;
+            for (Guard g : ours) if (nearest == null || g.distanceToSqr(m) < nearest.distanceToSqr(m)) nearest = g;
+            m.setTarget(nearest);
+        }
+    }
+
+    /** Living enemies of the step: type, place (x, z from the centre) and whether they have a target - for the notes. */
+    public static String enemiesLeft(ServerLevel level, DemoState.Scene s) {
+        StringBuilder b = new StringBuilder();
+        for (UUID id : s.enemies) {
+            if (!(level.getEntity(id) instanceof net.minecraft.world.entity.Mob m) || !m.isAlive()) continue;
+            b.append(b.length() == 0 ? "" : ", ").append(m.getType().toShortString())
+                    .append(String.format(java.util.Locale.ROOT, " (%.0f, %.0f, y%+.0f)", m.getX() - s.centre.getX() - 0.5D,
+                            m.getZ() - s.centre.getZ() - 0.5D, m.getY() - s.centre.getY()))
+                    .append(m.getTarget() == null ? " sin blanco" : " con blanco");
+        }
+        return b.toString();
+    }
+
+    /** Blocks between each step-6 archer and its targets. */
+    public static final int[] RANGE = {35, 40, 45};
+
+    /**
+     * Step 6: an Elite Marksman (the rare trait granted as {@code /rally debug raretrait} does) and a plain archer, same
+     * bow and arrows, 8 blocks apart at the field's south edge facing south; three husks (zombies that don't burn in the
+     * sun) slowed to a stand in front of each, at {@link #RANGE} blocks.
+     */
+    public static void armRange(ServerLevel level, DemoState.Scene s) {
+        disarmRange(level, s);
+        int cx = s.centre.getX(), y0 = s.centre.getY(), cz = s.centre.getZ() + 9;
+        for (int k = 0; k < 2; k++) {
+            int x = cx + (k == 0 ? -4 : 4);
+            Guard g = spawnGuard(level, s.owner, new Vec3(x + 0.5D, y0, cz + 0.5D), true, null);
+            if (g == null) continue;
+            g.setYRot(0.0F);
+            g.setYHeadRot(0.0F);
+            g.setCustomName(Component.translatable(k == 0 ? "gui.rallyguard.demo.elite_name" : "gui.rallyguard.demo.plain_name"));
+            g.setCustomNameVisible(true);
+            s.guards.add(g.getUUID());
+            if (k == 0) {
+                s.elite = g.getUUID();
+                net.hfstack.rallyguard.veterancy.Veterancy.grantRare(level, g, net.hfstack.rallyguard.veterancy.RareTrait.ELITE_MARKSMAN);
+            } else {
+                s.plain = g.getUUID();
+            }
+            for (int d : RANGE) {
+                BlockPos pos = GuardPosts.standableNear(level, new Vec3(x + 0.5D, y0, cz + d + 0.5D));
+                if (GuardPosts.isWet(level, pos)) continue;
+                net.minecraft.world.entity.monster.Husk h = EntityType.HUSK.create(level);
+                if (h == null) continue;
+                h.moveTo(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D, 180.0F, 0.0F);
+                for (EquipmentSlot slot : EquipmentSlot.values()) h.setDropChance(slot, 0.0F);
+                h.setPersistenceRequired();
+                h.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN,
+                        net.minecraft.world.effect.MobEffectInstance.INFINITE_DURATION, 9, false, false));
+                if (level.addFreshEntity(h)) s.enemies.add(h.getUUID());
+            }
+        }
+        java.util.Arrays.fill(s.hits, 0);
+        java.util.Arrays.fill(s.hitDistance, 0.0D);
+        DemoState.get(level).setDirty();
+    }
+
+    /** Takes step 6's two archers away (their ids stay in {@code guards}, so limpiar checks them too). */
+    public static void disarmRange(ServerLevel level, DemoState.Scene s) {
+        for (UUID id : new UUID[] {s.elite, s.plain}) {
+            if (id != null && level.getEntity(id) instanceof Guard g) {
+                GuardPack.of(level, g.getUUID()).clearContent();
+                GuardRoster.get(level).remove(g.getUUID());
+                g.discard();
+            }
+        }
+        s.elite = null;
+        s.plain = null;
+    }
+
+    /** A demo block (mine or sandbag) the owner placed inside the scene: recorded so limpiar puts back what was there. */
+    public static void recordPlaced(ServerLevel level, DemoState.Scene s, BlockPos pos, BlockState was, BlockState placed) {
+        boolean mine = placed.is(ModBlocks.MINE.get()), sandbag = placed.is(ModBlocks.SANDBAG.get());
+        if (!mine && !sandbag) return;
+        int dx = pos.getX() - s.centre.getX(), dz = pos.getZ() - s.centre.getZ();
+        if (Math.abs(dx) > HALF + 16 || Math.abs(dz) > HALF + 16 || Math.abs(pos.getY() - s.centre.getY()) > 16) return;
+        if (!s.blocks.contains(pos)) {
+            s.blocks.add(pos.immutable());
+            s.previous.add(was);
+        }
+        if (mine) {
+            s.minesPlaced++;
+            s.mines.add(pos.immutable());
+        } else {
+            s.sandbagsPlaced++;
+        }
+        DemoState.get(level).setDirty();
+    }
+
+    /** Mines the owner placed that are no longer there (set off - or broken). */
+    public static int minesGone(ServerLevel level, DemoState.Scene s) {
+        int n = 0;
+        for (BlockPos p : s.mines) if (!level.getBlockState(p).is(ModBlocks.MINE.get())) n++;
+        return n;
+    }
+
     // ==== Cleanup ====
 
     /** What {@link #cleanup} left behind: blocks not back to what they were, demo entities still in the level. */
@@ -248,6 +472,10 @@ public final class DemoScene {
         for (int i = s.blocks.size() - 1; i >= 0; i--) {
             level.setBlock(s.blocks.get(i), s.previous.get(i), RESTORE_FLAGS);
         }
+        endPlans(level, s); // F671: the table's plans, and the forces step 4 made
+        ForceRegistry forces = ForceRegistry.get(level);
+        if (s.lancersForceNew && forces.dissolve(s.owner, s.lancersName)) net.hfstack.rallyguard.force.ForceBrain.forget(s.owner, s.lancersName);
+        if (s.archersForceNew && forces.dissolve(s.owner, s.archersName)) net.hfstack.rallyguard.force.ForceBrain.forget(s.owner, s.archersName);
         SquadRegistry squads = SquadRegistry.get(level);
         if (s.lancersNew) squads.disband(s.owner, s.lancersName);
         if (s.archersNew) squads.disband(s.owner, s.archersName);
