@@ -28,7 +28,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-12-23]] (`docs/equipo/indicaciones/Indicaciones 2026-12-23.md`)
 - [[Indicaciones 2026-12-26]] (`docs/equipo/indicaciones/Indicaciones 2026-12-26.md`)
 
-## Vivas (50)
+## Vivas (49)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -80,14 +80,12 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F672]] |  | hecha | 2026-12-26 | `/rally demo`, paso C: paso 7 (banda de elfos de la linde) con crónica e informe |
 | [[F673]] |  | no | 2026-12-26 | `/rally demo` paso 5: que la escuadra entre al refugio con el cuerno |
 | [[F674]] |  | hecha | 2026-12-26 | `/rally demo` paso 4: que la incursión termine y el plan se cumpla |
-| [[F675]] |  | lanzada | 2026-12-26 | `/rally demo` paso 5, 2.º intento: qué saca a los guardias del refugio |
 | [[F676]] |  | lanzada | 2026-12-26 | Tributo mínimo: altar que consagra el arma de un guardia |
 
-## Cerradas recientes (20 de 637; todas en las notas de objetivo)
+## Cerradas recientes (20 de 638; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F650]] | O7 | confirmado: el lote corre, NO PISA la niebla |
 | [[F651]] | O3 | HECHA |
 | [[F652]] | O11 | Veredicto (analista, 2026-12-23, lote `20261223-033557-t652-vida`, commit eea43a25, seed 90750, n = 8 por fila; solo la prueba de vida, la `regresion`… |
 | [[F653]] | O3 | HECHA |
@@ -107,6 +105,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F667]] | O3 | NO MIDE |
 | [[F668]] | O3 | ROMPE Y NO SE RINDE |
 | [[F669]] |  | HECHA |
+| [[F675]] |  | NO |
 
 ## Objetivos
 
