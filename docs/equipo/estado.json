@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-26T03:05:00Z",
+  "ultimo_turno": "2026-12-26T03:15:00Z",
   "dia": "2026-12-26",
   "turnos_hoy": {
     "orquestador": 6,
@@ -75,7 +75,6 @@
     "F656 NO reportado a David en #8 (26-dic): war:foreign no va al juego salvo que David lo pida."
   ],
   "despachadas": [
-    "F626 (22-dic t3, Opus): el portador no acepta objetivo (carry:v4) + carrierTargetSet/PathStolen, seed 31300",
     "F627 (22-dic t4, Opus): ensayo escena 1, salida de cuatro con herido wound:1:30 x {pelear, HUIR}, p24/v8/p48, seed 87100, sin Java",
     "F628 (22-dic t5, Opus): escena 1 con el herido en primera linea (wound:1:30:melee), seed 87100 pareada con F627",
     "F629 (22-dic t6, Opus): 2.o lote de F628 v8 (escudo herido, pelear/HUIR), seed 88100, sin Java",
@@ -104,7 +103,8 @@
     "F658,F659,F660 (26-dic t1, Opus; un solo ejecutor): la linea que se dobla vs r40 (seed 90200), fantasma de la orden (producto), rescate en calma con pelea que termina (seed 31300)",
     "F661,F662,F663 (26-dic t2, Opus; un solo ejecutor): vista del aguila (producto), rescate en calma con rojo 6/8 (seed 31300), rendicion del rodeado con clave apagada (seed 91300)",
     "F664 (26-dic t4, Opus): hold:firmMelee:R (8/10) en el cebo de O11 + guarda m80, seed 87300",
-    "F665,F666,F667 (26-dic t5, Opus; un solo ejecutor): rasgos raros paso 1 (producto, D-0037), doblez vs rojo 52/64 (seed 90200), rescate en calma con fullTime y rojo que remata (seed 31300)"
+    "F665,F666,F667 (26-dic t5, Opus; un solo ejecutor): rasgos raros paso 1 (producto, D-0037), doblez vs rojo 52/64 (seed 90200), rescate en calma con fullTime y rojo que remata (seed 31300)",
+    "F668 (26-dic t6, Opus): rendicion con morale:conf:0.75, azul 24/16, seed 91300, solo generador"
   ],
   "lotes_en_curso": {},
   "pendiente_fable": [

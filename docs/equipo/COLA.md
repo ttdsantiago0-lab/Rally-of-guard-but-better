@@ -27,7 +27,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-12-21]] (`docs/equipo/indicaciones/Indicaciones 2026-12-21.md`)
 - [[Indicaciones 2026-12-23]] (`docs/equipo/indicaciones/Indicaciones 2026-12-23.md`)
 
-## Vivas (45)
+## Vivas (46)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -76,6 +76,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F614]] | O7 | hecha | 2026-12-20 | Battle Planner v2, paso 2: pintar dónde forma cada escuadrón |
 | [[F666]] | O7 | lanzada | 2026-12-26 | La línea que se dobla contra un rojo que rompe al asalto (52 / 64 rango 5) |
 | [[F667]] | O3 | lanzada | 2026-12-26 | Rescate en calma con tiempo para recoger y un rojo que remata |
+| [[F668]] | O3 | pendiente | 2026-12-26 | Rendición del rodeado con un rojo que sí se rompe |
 
 ## Cerradas recientes (20 de 633; todas en las notas de objetivo)
 
