@@ -99,6 +99,21 @@ jobs:
             --max-turns ${{ steps.m.outputs.turnos }}
             --allowedTools "Bash,Read,Edit,Write,Glob,Grep"
 
+      # 2026-12-25: cinco turnos cayeron al instante y el registro no decía por qué. Muestra solo la frase del error.
+      - name: Motivo del fallo
+        if: failure() && steps.freno.outputs.sigue == 'true'
+        run: |
+          python3 - <<'PY'
+          import json, os
+          p = os.path.join(os.environ['RUNNER_TEMP'], 'claude-execution-output.json')
+          try:
+              d = json.load(open(p, encoding='utf-8'))
+              r = [x for x in (d if isinstance(d, list) else [d]) if x.get('type') == 'result'][-1]
+              print('::error::Motivo del fallo del turno: ' + ' '.join(str(r.get('result', '')).split())[:200])
+          except Exception as e:
+              print('sin motivo legible:', type(e).__name__)
+          PY
+
       # 2026-11-20 (David): la cola es un grafo de notas. Si el turno escribió en el formato viejo o no regeneró el
       # índice, esto lo arregla después del turno.
       - name: Índice de la cola
