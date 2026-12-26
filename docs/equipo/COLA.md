@@ -27,7 +27,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-12-21]] (`docs/equipo/indicaciones/Indicaciones 2026-12-21.md`)
 - [[Indicaciones 2026-12-23]] (`docs/equipo/indicaciones/Indicaciones 2026-12-23.md`)
 
-## Vivas (47)
+## Vivas (46)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -74,16 +74,14 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F576]] | O3 | hecha | 2026-12-18 | Línea de crónica en el chat al cerrar la pelea de una escuadra |
 | [[F584]] | O3 | hecha | 2026-12-19 | La crónica en el libro: las últimas peleas de la escuadra en el Ledger |
 | [[F614]] | O7 | hecha | 2026-12-20 | Battle Planner v2, paso 2: pintar dónde forma cada escuadrón |
-| [[F658]] | O7 | lanzada | 2026-12-26 | La línea que se dobla: las puntas pegadas a la línea avanzan al choque |
 | [[F661]] | O7 | pendiente | 2026-12-26 | Vista del águila: cámara cenital al mandar en modo general |
 | [[F662]] | O3 | pendiente | 2026-12-26 | Rescate en calma con una pelea dura (r6/r8) |
 | [[F663]] | O3 | pendiente | 2026-12-26 | Rendición del rodeado |
 
-## Cerradas recientes (20 de 627; todas en las notas de objetivo)
+## Cerradas recientes (20 de 628; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F640]] | O7 | NO MIDE |
 | [[F641]] | O7 | GUERRA DESBLOQUEA + DESCOMPASADA |
 | [[F642]] | O7 | DESCOMPASADA (no fiel; el enlace no resuelve) |
 | [[F643]] | O7 | SE SOSTIENE PERO NO LLEGA |
@@ -101,6 +99,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F655]] | O7 | HECHA |
 | [[F656]] | O11 | NO |
 | [[F657]] | O3 | NUNCA HAY CALMA |
+| [[F658]] | O7 | IGUAL |
 | [[F659]] | O7 | HECHA |
 | [[F660]] | O3 | CALMA NO CUESTA |
 
