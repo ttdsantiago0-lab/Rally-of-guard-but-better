@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-26T03:15:22Z",
+  "ultimo_turno": "2026-12-26T03:30:00Z",
   "dia": "2026-12-26",
   "turnos_hoy": {
     "orquestador": 8,
@@ -122,5 +122,7 @@
   "fable_hoy": 2,
   "ultimo_fable": "2026-12-21T20:20:29Z",
   "regla_escolta": "LEVANTADA por David (#5, 18-dic 16:15Z); aplicada en F564. Historia: estado_archivo_2026-12-20.json",
-  "por_despachar": []
+  "por_despachar": [
+    "F671 (26-dic t8, Opus): demo paso B (pasos 1, 4, 6); despachar cuando F669 y F670 tengan build verde y el ejecutor haya terminado"
+  ]
 }
