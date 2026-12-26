@@ -221,6 +221,7 @@ public final class SimExtras {
         net.hfstack.rallyguard.combat.MeleeWindows.simSync = s.tags().contains("melee:sync") ? Boolean.TRUE : s.tags().contains("off:meleeSync") ? Boolean.FALSE : null; // F193/F232: null = config key
         net.hfstack.rallyguard.combat.SpearReach.simForce = s.tags().contains("spear:reach") ? Boolean.TRUE : s.tags().contains("off:spearReach") ? Boolean.FALSE : null; // F679: null = config key
         net.hfstack.rallyguard.combat.GuardMines.simForce = s.tags().contains("guard:mines") ? Boolean.TRUE : s.tags().contains("off:guardMines") ? Boolean.FALSE : null; // F680: null = config key
+        net.hfstack.rallyguard.block.MineBlock.simSparesOwner = s.tags().contains("mine:spares") ? Boolean.TRUE : s.tags().contains("off:mineSpares") ? Boolean.FALSE : null; // F682: null = config key
         net.hfstack.rallyguard.combat.MeleeWindows.simSpread = s.tags().contains("melee:spread"); // F206 (acts only with melee:sync)
         net.hfstack.rallyguard.combat.FireWindows.simStagger = s.tags().contains("fire:stagger"); // F199
         net.hfstack.rallyguard.combat.RangedFire.setSimVolleyGameTime(s.tags().contains("volley:gameTime")); // F480

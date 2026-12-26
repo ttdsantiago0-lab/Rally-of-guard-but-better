@@ -2770,3 +2770,18 @@ captures and exhaustive switches still checked). Every new system has a `RallyCo
 - Rehearsal: once the plain archer is within 3.5 b of the altar, the fake player right-clicks it with the Tribute via
   `ServerPlayerGameMode#useItemOn` (interact event + the block's `useItemOn`); summary row `6b`. Local seeds 1 and 2:
   6b armed / done in 2 s / clean (591 blocks restored, 0 demo entities left); other rows unchanged in kind.
+
+## 53. F682 mine spares its owner's side; F683 demo step 5 (horn and refuge) removed (2026-12-26)
+- F682: `MineBlock` sets a scoped `detonating` owner around its own `level.explode` call (try/finally; the explosion
+  runs synchronously, and NeoForge 1.21.1 posts `ExplosionEvent.Detonate` from inside `Explosion#explode` with the very
+  entity list it then hurts and pushes - checked in NeoForge's `Explosion.java.patch` and `ExplosionEvent.java`).
+  `MineBlock.onDetonate` (registered with `addListener` in `RallyOfTheGuard`) removes the owner, the owner's guards and
+  pets (`friendOf`, the trigger rule) from that list. A mine nobody owns is unchanged. Key `[items] mineSparesOwner`
+  (true), sim `mine:spares` / `off:mineSpares`, extra `mineFriendSpared`. Generator `gen-minas682` (t682-minas: minas,
+  minas-off, sin; n = 16, seed 94300).
+- F683: F673/F675/F677 never got enough of the squad into the refuge, so the step goes (rule: don't ship it broken).
+  The demo has 6 steps: 1 items, 2 line, 3 eagle's view, 4 table, 5 rare trait (+ optional 5b, the Tribute), 6 elves.
+  The refuge stays (it is the squads' HQ and step 4's HQ zone); the horn stays in step 1's chest. Removed: the
+  pillagers (`DemoScene.armEnemy`), the refuge trace, `DemoGuide.onRetreat` and its call in `RetreatHorn.blow`. Lang
+  keys renumbered (`step.6/7` -> `step.5/6`, `sub6b` -> `sub5b`) in the four languages. The rehearsal's `repetir` moved
+  to step 2 (at 1 s, before its LINE muster at 2 s).

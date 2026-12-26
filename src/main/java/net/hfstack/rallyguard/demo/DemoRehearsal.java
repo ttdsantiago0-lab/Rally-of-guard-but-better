@@ -2,11 +2,9 @@ package net.hfstack.rallyguard.demo;
 
 import com.mojang.logging.LogUtils;
 import net.hfstack.rallyguard.network.GuardCommandNetworking;
-import net.hfstack.rallyguard.network.payload.CommandKeyC2SPayload;
 import net.hfstack.rallyguard.network.payload.Destination;
 import net.hfstack.rallyguard.network.payload.IssueMusterOrderC2SPayload;
 import net.hfstack.rallyguard.network.payload.SetSelectionC2SPayload;
-import net.hfstack.rallyguard.order.CommanderHotkeys;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -45,27 +43,27 @@ import java.util.function.Supplier;
  * {@code SimAutorun}) builds the scene and plays each built step through the same server path as the client: it calls
  * the payload handlers of {@link GuardCommandNetworking} with a context whose player is the fake one (selection, LINE
  * muster, muster with the ghost's anchor, Shift+H). It waits up to {@link #STEP_CAP} ticks per step for the guide to
- * see the step done, runs {@code repetir} once in step 5, then {@code limpiar}, checks that every recorded block is
+ * see the step done, runs {@code repetir} once in step 2 (F683: was step 5, now gone), then {@code limpiar}, checks that every recorded block is
  * back and no demo entity is left, and writes {@code rally-sim/<batch>-demo/summary.md}: one row per step,
  * {@code armado / completado / limpio / sin probar a la vista}.
  * <p>
  * F671: step 1 takes every demo item out of the chest into the fake player's inventory; step 4 places mines and
  * sandbags from that inventory with the item's own use (so the placement event records them) and sends, per squad,
  * the same {@code planner_action} "execute" payload the Battle Planner screen sends after painting (the painting itself
- * is client-only: "sin probar a la vista"); step 6 only watches. The summary adds step 6's line.
+ * is client-only: "sin probar a la vista"); step 5 (the rare trait) only watches. The summary adds step 5's line.
  * <p>
- * F672: step 7 sends each squad towards the treeline with the ghost's muster (lancers forward, archers behind them,
+ * F672: step 6 (the elves; F683, was 7) sends each squad towards the treeline with the ghost's muster (lancers forward, archers behind them,
  * both facing south) and lets the fight run; its cap is past the guide's 120 s, so the guide itself ends the step and
  * the summary says whether the chronicle and the report came out.
  */
 public final class DemoRehearsal {
     private static final Logger LOG = LogUtils.getLogger();
-    private static final int STEP_CAP = 120 * 20, TABLE_CAP = 180 * 20, ACT_AT = 40, REPEAT_AT = 60, RETREAT_AT = 120,
-            ELVES_CAP = 150 * 20;
+    /** F683: repetir runs in step 2 at REPEAT_AT, before its LINE muster at ACT_AT (so the step still completes). */
+    private static final int STEP_CAP = 120 * 20, TABLE_CAP = 180 * 20, ACT_AT = 40, REPEAT_AT = 20, ELVES_CAP = 150 * 20;
 
     /** Step titles for the summary (a dedicated server may not resolve the mod's lang files). */
     private static final String[] TITLES = {"", "Los ítems nuevos", "Formar una línea", "Mover las dos escuadras desde arriba",
-            "La mesa de batalla", "Herido y en apuros: el cuerno", "Un veterano con rasgo raro", "Los elfos del bosque"};
+            "La mesa de batalla", "Un veterano con rasgo raro", "Los elfos del bosque"};
     private static boolean active;
     @Nullable
     private static ServerPlayer player;
@@ -76,10 +74,10 @@ public final class DemoRehearsal {
     private static final boolean[] TIMED_OUT = new boolean[DemoState.STEPS + 1];
     private static final double[] SECONDS = new double[DemoState.STEPS + 1];
     private static int repeats;
-    /** F681 step 6b: ticks since it began (0 = not running), set up, cap hit, seconds it took. */
-    private static int sub6bTicks;
-    private static boolean armed6b, timedOut6b, offered6b;
-    private static double seconds6b;
+    /** F681 step 5b: ticks since it began (0 = not running), set up, cap hit, seconds it took. */
+    private static int sub5bTicks;
+    private static boolean armed5b, timedOut5b, offered5b;
+    private static double seconds5b;
     @Nullable
     private static DemoState.Scene scene;
     @Nullable
@@ -104,11 +102,11 @@ public final class DemoRehearsal {
         stepTicks = 0;
         endTicks = 0;
         repeats = 0;
-        sub6bTicks = 0;
-        armed6b = false;
-        timedOut6b = false;
-        offered6b = false;
-        seconds6b = 0.0D;
+        sub5bTicks = 0;
+        armed5b = false;
+        timedOut5b = false;
+        offered5b = false;
+        seconds5b = 0.0D;
         cleaned = false;
         cleanup = null;
         buildError = null;
@@ -120,7 +118,7 @@ public final class DemoRehearsal {
         startedAt = level.getGameTime();
         // A fake player loads no chunks: keep the scene's (and the enemy's) chunks ticking while the rehearsal runs.
         int pcx = p.blockPosition().getX() >> 4, pcz = p.blockPosition().getZ() >> 4;
-        for (int dx = -7; dx <= 7; dx++) { // F678: step 6's targets stand up to ~75 b south of the field's middle
+        for (int dx = -7; dx <= 7; dx++) { // F678: step 5's targets stand up to ~75 b south of the field's middle
             for (int dz = -7; dz <= 7; dz++) {
                 if (level.setChunkForced(pcx + dx, pcz + dz, true)) FORCED.add(net.minecraft.world.level.ChunkPos.asLong(pcx + dx, pcz + dz));
             }
@@ -197,6 +195,11 @@ public final class DemoRehearsal {
                 }
             }
             case 2 -> {
+                if (stepTicks == REPEAT_AT && repeats == 0) {
+                    repeats++;
+                    DemoGuide.repeat(player, s); // /rally demo repetir: the step set up again, its clock starts over
+                    ARMED[2] = ARMED[2] && DemoGuide.armed(level, s);
+                }
                 if (stepTicks == ACT_AT) {
                     // The commander stands south of the field facing north (yaw 180) and musters a LINE where it stands,
                     // as the Ledger's LINE button does without the ghost.
@@ -211,65 +214,42 @@ public final class DemoRehearsal {
             case 3 -> {
                 if (stepTicks == ACT_AT) {
                     // Each squad to its own spot with the ghost's anchor (what the eagle's view + ghost send).
-                    // 7 blocks from step 2's line (z + 9), 6+ from the refuge's door (z - 3): step 5 is a real walk.
+                    // 7 blocks from step 2's line (z + 9).
                     musterAt(level, DemoScene.alive(level, s.lancers), cx - 6, cz + 2, 180);
                     musterAt(level, DemoScene.alive(level, s.archers), cx + 6, cz + 2, 180);
                 }
             }
-            case 5 -> {
-                if (stepTicks == REPEAT_AT && repeats == 0) {
-                    repeats++;
-                    DemoGuide.repeat(player, s); // /rally demo repetir: the enemy taken away and set up again
-                    ARMED[5] = ARMED[5] && !s.enemies.isEmpty();
-                }
-                if (stepTicks == RETREAT_AT) {
-                    StringBuilder where = new StringBuilder("Paso 5, guardias al ordenar la retirada (x, z respecto al centro; refugio x -2..2, z -8..-4):");
-                    for (Guard g : DemoScene.aliveGuards(level, s)) {
-                        where.append(String.format(Locale.ROOT, " (%.0f, %.0f)", g.getX() - cx - 0.5D, g.getZ() - cz - 0.5D));
-                    }
-                    NOTES.add(where.toString());
-                    List<Integer> all = ids(DemoScene.aliveGuards(level, s));
-                    GuardCommandNetworking.handleSetSelection(new SetSelectionC2SPayload(all), ctx());
-                    GuardCommandNetworking.handleCommandKey(new CommandKeyC2SPayload(CommanderHotkeys.KEY_FIRE, true), ctx()); // Shift+H
-                }
-                // F675: 10 s and 19 s after the horn (step 5 is measured at 20 s), one entry per guard in the notes.
-                if (stepTicks == RETREAT_AT + 200 || stepTicks == RETREAT_AT + DemoGuide.REFUGE_TICKS - 20) {
-                    String trace = "Paso 5, " + (stepTicks - RETREAT_AT) / 20 + " s tras el cuerno: " + DemoScene.refugeTrace(level, s);
-                    LOG.info("[rallyguard] demo {}", trace);
-                    NOTES.add(trace);
-                }
-            }
-            case 6 -> { // F681: after the shooting, the Tribute on the altar beside the plain archer
-                if (s.sub6b) {
-                    if (++sub6bTicks == 1) armed6b = DemoGuide.armed6b(level, s, player);
-                    seconds6b = sub6bTicks / 20.0D;
+            case 5 -> { // F681: after the shooting, the Tribute on the altar beside the plain archer
+                if (s.sub5b) {
+                    if (++sub5bTicks == 1) armed5b = DemoGuide.armed5b(level, s, player);
+                    seconds5b = sub5bTicks / 20.0D;
                     // once the plain archer is back beside the altar (within its reach), every 2 s until it takes
-                    if (sub6bTicks >= ACT_AT && sub6bTicks % 40 == 0 && !offered6b
+                    if (sub5bTicks >= ACT_AT && sub5bTicks % 40 == 0 && !offered5b
                             && DemoScene.plainToAltarDistance(level, s) >= 0.0D
                             && DemoScene.plainToAltarDistance(level, s) <= net.hfstack.rallyguard.block.ConsecrationAltarBlock.REACH - 0.5D) {
                         offerTribute(level, s);
                     }
-                    if (sub6bTicks >= STEP_CAP) {
-                        timedOut6b = true;
-                        NOTES.add("Paso 6b: no se completó en " + STEP_CAP / 20 + " s (arquero normal a "
+                    if (sub5bTicks >= STEP_CAP) {
+                        timedOut5b = true;
+                        NOTES.add("Paso 5b: no se completó en " + STEP_CAP / 20 + " s (arquero normal a "
                                 + String.format(Locale.ROOT, "%.1f", DemoScene.plainToAltarDistance(level, s)) + " b del altar)");
                         DemoGuide.skip(player, s);
                     }
-                    return; // step 6's own cap does not run during 6b
+                    return; // step 5's own cap does not run during 5b
                 }
             }
-            case 7 -> {
+            case 6 -> {
                 if (stepTicks == ACT_AT) {
                     // "Manda tus escuadras": lancers to (-5, +18), archers to (+5, +12), facing the treeline (yaw 0).
                     musterAt(level, DemoScene.alive(level, s.lancers), cx - 5, cz + 18, 0);
                     musterAt(level, DemoScene.alive(level, s.archers), cx + 5, cz + 12, 0);
-                    NOTES.add("Paso 7: " + s.elfBand + " elfos en la linde, " + s.treesPlanted + " árboles plantados; escuadras mandadas");
+                    NOTES.add("Paso 6: " + s.elfBand + " elfos en la linde, " + s.treesPlanted + " árboles plantados; escuadras mandadas");
                 }
             }
             default -> {
             }
         }
-        int cap = s.step == 4 ? TABLE_CAP : s.step == 7 ? ELVES_CAP : STEP_CAP;
+        int cap = s.step == 4 ? TABLE_CAP : s.step == 6 ? ELVES_CAP : STEP_CAP;
         if (stepTicks >= cap && s.step >= 1 && s.step <= DemoState.STEPS) {
             TIMED_OUT[s.step] = true;
             NOTES.add("Paso " + s.step + ": no se completó en " + cap / 20 + " s" + (s.step == 4 ? " (" + tableState(level, s) + ")" : ""));
@@ -278,12 +258,12 @@ public final class DemoRehearsal {
     }
 
     /**
-     * F681 step 6b: what a player does - Tribute in the main hand, right-click on the altar's top, through the server's
+     * F681 step 5b: what a player does - Tribute in the main hand, right-click on the altar's top, through the server's
      * own block-use path ({@code ServerPlayerGameMode#useItemOn}: the interact event, then the block's useItemOn).
      */
     private static void offerTribute(ServerLevel level, DemoState.Scene s) {
         if (player == null || s.altar == null) {
-            NOTES.add("Paso 6b: no hay altar");
+            NOTES.add("Paso 5b: no hay altar");
             return;
         }
         net.minecraft.world.entity.player.Inventory inv = player.getInventory();
@@ -292,7 +272,7 @@ public final class DemoRehearsal {
             if (k != inv.selected && inv.getItem(k).is(net.hfstack.rallyguard.item.ModItems.TRIBUTE.get())) slot = k;
         }
         if (slot < 0) {
-            NOTES.add("Paso 6b: el jugador falso no tiene Tributo");
+            NOTES.add("Paso 5b: el jugador falso no tiene Tributo");
             return;
         }
         net.minecraft.world.item.ItemStack held = inv.getItem(inv.selected).copy();
@@ -305,8 +285,8 @@ public final class DemoRehearsal {
         net.minecraft.world.item.ItemStack left = player.getMainHandItem();
         player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, held);
         if (!left.isEmpty()) inv.add(left);
-        offered6b = DemoScene.plainConsecrated(level, s);
-        NOTES.add("Paso 6b: a los " + sub6bTicks / 20 + " s, con el arquero normal a "
+        offered5b = DemoScene.plainConsecrated(level, s);
+        NOTES.add("Paso 5b: a los " + sub5bTicks / 20 + " s, con el arquero normal a "
                 + String.format(Locale.ROOT, "%.1f", DemoScene.plainToAltarDistance(level, s))
                 + " b del altar, el jugador falso usó el Tributo (" + r + "), le queda "
                 + inv.countItem(net.hfstack.rallyguard.item.ModItems.TRIBUTE.get()) + "; arma del normal consagrada: "
@@ -448,14 +428,14 @@ public final class DemoRehearsal {
         Path dir = Paths.get("rally-sim", batch);
         Files.createDirectories(dir);
         StringBuilder md = new StringBuilder();
-        md.append("# Ensayo de `/rally demo` (F669 + F671 + F672 + F681)\n\n");
+        md.append("# Ensayo de `/rally demo` (F669 + F671 + F672 + F681 + F683: 6 pasos)\n\n");
         md.append("Lote ").append(batch).append(" · jugador falso del CI · tope ").append(STEP_CAP / 20).append(" s por paso\n\n");
         if (buildError != null) {
             md.append("**Escena no armada:** ").append(buildError).append("\n\n");
         } else if (scene != null) {
             md.append("Escena en ").append(scene.centre.toShortString()).append(" · ").append(scene.blocks.size())
                     .append(" bloques registrados · ").append(scene.guards.size()).append(" guardias creados · ")
-                    .append(repeats).append(" `repetir` en el paso 5\n\n");
+                    .append(repeats).append(" `repetir` en el paso 2\n\n");
         }
         boolean clean = cleanup != null && cleanup.clean();
         md.append("| Paso | Título | armado | completado | limpio | sin probar a la vista | segundos | qué vio el servidor |\n");
@@ -478,24 +458,24 @@ public final class DemoRehearsal {
                     })
                     .append(" | ").append(String.format(Locale.ROOT, "%.1f", SECONDS[n]))
                     .append(" | ").append(scene == null || scene.detail[n] == null ? "-" : scene.detail[n]).append(" |\n");
-            if (n == 6) { // F681: the optional sub-step
-                if (scene == null || scene.result6b == DemoState.Result.NONE) {
-                    md.append("| 6b | El Tributo en el altar | ").append(DemoScene.altarOn() ? "no" : "no aparece (clave apagada)")
+            if (n == 5) { // F681: the optional sub-step
+                if (scene == null || scene.result5b == DemoState.Result.NONE) {
+                    md.append("| 5b | El Tributo en el altar | ").append(DemoScene.altarOn() ? "no" : "no aparece (clave apagada)")
                             .append(" | - | ").append(yes(clean)).append(" | no | - | - |\n");
                 } else {
-                    md.append("| 6b | El Tributo en el altar | ").append(yes(armed6b)).append(" | ")
-                            .append(scene.result6b == DemoState.Result.DONE ? "sí" : timedOut6b ? "no (tope)" : "no")
-                            .append(" | ").append(yes(clean)).append(" | no | ").append(String.format(Locale.ROOT, "%.1f", seconds6b))
-                            .append(" | ").append(scene.detail6b == null ? "-" : scene.detail6b).append(" |\n");
+                    md.append("| 5b | El Tributo en el altar | ").append(yes(armed5b)).append(" | ")
+                            .append(scene.result5b == DemoState.Result.DONE ? "sí" : timedOut5b ? "no (tope)" : "no")
+                            .append(" | ").append(yes(clean)).append(" | no | ").append(String.format(Locale.ROOT, "%.1f", seconds5b))
+                            .append(" | ").append(scene.detail5b == null ? "-" : scene.detail5b).append(" |\n");
                 }
             }
         }
         md.append("\n");
-        md.append("Paso 6 (rasgo raro, Tirador de élite frente a arquero normal, mismo arco, ").append(DemoScene.RANGE_SHOTS)
+        md.append("Paso 5 (rasgo raro, Tirador de élite frente a arquero normal, mismo arco, ").append(DemoScene.RANGE_SHOTS)
                 .append(" flechas cada uno, aciertos sobre flechas): ")
-                .append(scene == null || scene.detail[6] == null ? "sin dato" : scene.detail[6]).append("\n\n");
-        md.append("Paso 7 (banda de elfos de la linde, esqueletos con arco y cuero verde): ")
-                .append(scene == null || scene.detail[7] == null ? "sin dato" : scene.detail[7]).append(" · informe ")
+                .append(scene == null || scene.detail[5] == null ? "sin dato" : scene.detail[5]).append("\n\n");
+        md.append("Paso 6 (banda de elfos de la linde, esqueletos con arco y cuero verde): ")
+                .append(scene == null || scene.detail[6] == null ? "sin dato" : scene.detail[6]).append(" · informe ")
                 .append(scene != null && scene.reportLines > 0 ? "sí" : "no").append(" · crónica ")
                 .append(scene != null && scene.chronicleLines > 0 ? "sí" : "no").append("\n\n");
         if (cleanup != null) {

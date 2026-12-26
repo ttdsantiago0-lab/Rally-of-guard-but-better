@@ -30,7 +30,7 @@ import java.util.UUID;
  */
 public final class DemoState extends SavedData {
     private static final String DATA_ID = "rallyguard_demo";
-    public static final int STEPS = 7;
+    public static final int STEPS = 6;
 
     /** Result of a step: not reached yet, completed, skipped with {@code siguiente}, or not built yet ("pending"). */
     public enum Result { NONE, DONE, SKIPPED, PENDING }
@@ -58,16 +58,14 @@ public final class DemoState extends SavedData {
         public BlockPos refugeMin = BlockPos.ZERO, refugeMax = BlockPos.ZERO;
         @Nullable
         public BlockPos chest;
-        /** F681: step 6's consecration altar (its block is in {@link #blocks} too). */
+        /** F681: step 5's consecration altar (its block is in {@link #blocks} too). */
         @Nullable
         public BlockPos altar;
         public final Result[] result = new Result[STEPS + 1];
 
         // ==== In memory only (a restart starts the current step over) ====
-        public long lineAt = Long.MIN_VALUE, retreatAt = Long.MIN_VALUE;
+        public long lineAt = Long.MIN_VALUE;
         public final Map<UUID, Vec3> startPos = new HashMap<>();
-        /** Step 5: guards already inside the refuge when the retreat was ordered (they don't count as arriving). */
-        public final Set<UUID> insideAtRetreat = new LinkedHashSet<>();
         public long lastBar;
         /** What the guide saw when each step completed (e.g. "4 guards at their post"), for the CI summary. */
         public final String[] detail = new String[STEPS + 1];
@@ -85,31 +83,31 @@ public final class DemoState extends SavedData {
         /** F671: demo mines / sandbags the owner placed in the scene (recorded in {@link #blocks} too), any step. */
         public int minesPlaced, sandbagsPlaced;
         public final List<BlockPos> mines = new ArrayList<>();
-        /** F671 step 6: the Elite Marksman and the plain archer, their hits on the step's targets and summed distance. */
+        /** F671 step 5: the Elite Marksman and the plain archer, their hits on the step's targets and summed distance. */
         @Nullable
         public UUID elite, plain;
         public final int[] hits = new int[2];
         public final double[] hitDistance = new double[2];
-        /** F678 step 6: arrows each archer loosed in the step (counted up to DemoScene.RANGE_SHOTS) and when the last one
+        /** F678 step 5: arrows each archer loosed in the step (counted up to DemoScene.RANGE_SHOTS) and when the last one
          *  counted left the bow (not saved: after a restart the step starts over). */
         public final int[] shots = new int[2];
         public final long[] lastShotAt = {Long.MIN_VALUE, Long.MIN_VALUE};
-        /** F672 step 7: the band's size, each squad's living members when it began, trees planted (any time). */
+        /** F672 step 6: the band's size, each squad's living members when it began, trees planted (any time). */
         public int elfBand, lancersAtStart, archersAtStart, treesPlanted;
-        /** F672 step 7: elves killed per demo guard (and its name), demo guards fallen in the fight (id -> name). */
+        /** F672 step 6: elves killed per demo guard (and its name), demo guards fallen in the fight (id -> name). */
         public final Map<UUID, Integer> elfKills = new HashMap<>();
         public final Map<UUID, String> elfNames = new HashMap<>();
         public final Map<UUID, String> elfFallen = new LinkedHashMap<>();
-        /** F672 step 7: what the end of the fight showed - report lines sent, chronicle lines sent. */
+        /** F672 step 6: what the end of the fight showed - report lines sent, chronicle lines sent. */
         public int reportLines, chronicleLines;
-        /** F672 step 7: how each elf died (damage type / killer type), for the CI summary. */
+        /** F672 step 6: how each elf died (damage type / killer type), for the CI summary. */
         public final Map<String, Integer> elfDeaths = new java.util.TreeMap<>();
-        /** F681 step 6b: the Tribute-on-the-altar sub-step is running (after the shooting), when it began, its result. */
-        public boolean sub6b;
-        public long sub6bAt = Long.MIN_VALUE;
-        public Result result6b = Result.NONE;
+        /** F681 step 5b: the Tribute-on-the-altar sub-step is running (after the shooting), when it began, its result. */
+        public boolean sub5b;
+        public long sub5bAt = Long.MIN_VALUE;
+        public Result result5b = Result.NONE;
         @Nullable
-        public String detail6b;
+        public String detail5b;
 
         public Scene(UUID owner, BlockPos centre) {
             this.owner = owner;

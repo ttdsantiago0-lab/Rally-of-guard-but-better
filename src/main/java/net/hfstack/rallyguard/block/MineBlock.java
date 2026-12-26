@@ -86,7 +86,15 @@ public class MineBlock extends Block implements EntityBlock {
         if (!triggers(owner, entity)) return;
         level.removeBlock(pos, false);
         if (net.hfstack.rallyguard.debug.sim.SimExtras.running()) net.hfstack.rallyguard.debug.sim.SimExtras.count("minesTriggered"); // F680
-        level.explode(null, pos.getX() + 0.5D, pos.getY() + 0.1D, pos.getZ() + 0.5D, POWER, Level.ExplosionInteraction.NONE);
+        // F682: Level#explode runs the explosion synchronously on this thread (ExplosionEvent.Detonate is posted inside
+        // Explosion#explode), so the owner is set only for the length of this call and the handler knows the blast is ours.
+        UUID before = detonating;
+        detonating = owner;
+        try {
+            level.explode(null, pos.getX() + 0.5D, pos.getY() + 0.1D, pos.getZ() + 0.5D, POWER, Level.ExplosionInteraction.NONE);
+        } finally {
+            detonating = before;
+        }
     }
 
     /** Whether {@code e} sets off a mine laid by {@code owner} (null = nobody's: only hostile mobs). */
@@ -103,6 +111,39 @@ public class MineBlock extends Block implements EntityBlock {
             }
         }
         return e instanceof Enemy && !(e instanceof Guard);
+    }
+
+    /** F682: the owner of the mine whose explosion is running right now (null = none, or a mine nobody owns). */
+    @Nullable
+    private static UUID detonating = null;
+
+    /** Set by SimExtras.begin: TRUE = tag {@code mine:spares}, FALSE = tag {@code off:mineSpares}, null = config key. */
+    public static Boolean simSparesOwner = null;
+
+    private static boolean sparesOwner() {
+        Boolean forced = net.hfstack.rallyguard.debug.sim.SimExtras.running() ? simSparesOwner : null;
+        return forced != null ? forced : RallyConfig.on(RallyConfig.ITEM_MINE_SPARES_OWNER);
+    }
+
+    /**
+     * F682 ({@code [items] mineSparesOwner}): the blast of an owned mine leaves out the owner, the owner's guards and pets
+     * (the same {@link #friendOf} rule that keeps them from setting it off). NeoForge 1.21.1 posts Detonate with the very
+     * list {@code Explosion#explode} then hurts and pushes, so taking an entity out of it spares it. Sim telemetry
+     * {@code mineFriendSpared}.
+     */
+    public static void onDetonate(net.neoforged.neoforge.event.level.ExplosionEvent.Detonate event) {
+        UUID owner = detonating;
+        if (owner == null || event.getLevel().isClientSide() || !sparesOwner()) return;
+        int spared = 0;
+        java.util.Iterator<Entity> it = event.getAffectedEntities().iterator();
+        while (it.hasNext()) {
+            if (friendOf(owner, it.next())) {
+                it.remove();
+                spared++;
+            }
+        }
+        if (spared > 0 && net.hfstack.rallyguard.debug.sim.SimExtras.running())
+            for (int i = 0; i < spared; i++) net.hfstack.rallyguard.debug.sim.SimExtras.count("mineFriendSpared");
     }
 
     private static boolean friendOf(UUID owner, Entity e) {

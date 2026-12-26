@@ -40,7 +40,7 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * F669: the demo's guide - step N of 7 on the action bar and one chat line when each step starts (what to do, with
+ * F669: the demo's guide - step N of 6 on the action bar and one chat line when each step starts (what to do, with
  * the player's real keys through {@code Component.keybind}, and what should happen). A step completes only when the
  * server sees it happen:
  * <ul>
@@ -49,9 +49,6 @@ import java.util.concurrent.ConcurrentHashMap;
  *     <li><b>3</b> - both squads have at least 3 guards (or all left) that reached a post given after the step
  *     started, 4+ blocks from where they stood. The eagle's view is client-only, so the server cannot see it: the
  *     step completes on the movement and says "not tested in view";</li>
- *     <li><b>5</b> - three pillagers come; it completes when this player orders the retreat (any path that sounds
- *     the horn: Shift+H, the Ledger, general mode, the retreat horn item - {@link #onRetreat}, called from
- *     {@code RetreatHorn.blow}) and at least one demo guard is inside the refuge.</li>
  * </ul>
  * F671 adds:
  * <ul>
@@ -62,29 +59,29 @@ import java.util.concurrent.ConcurrentHashMap;
  *     squads have a painted post in a plan the table started, (b) 80 % of each (rounded up) reached a post given after
  *     its plan, then (c) the raid (four pillagers, three vindicators from the south) came in and (d) none of it is left.
  *     Mines placed, mines gone off and sandbags placed are counted and said, never required;</li>
- *     <li><b>6</b> - an Elite Marksman and a plain archer, same bow, against three still husks each side by side at
+ *     <li><b>5</b> - an Elite Marksman and a plain archer, same bow, against three still husks each side by side at
  *     {@code DemoScene.rangeDistance} blocks (F678); each looses {@code DemoScene.RANGE_SHOTS} arrows and stands down;
  *     one chat line gives each one's hits over arrows (and mean hit distance), as it is (an edge under 1.5 times = it
  *     says so).</li>
  * </ul>
- * F672 adds <b>7</b> - a band of seven "elves of the treeline" (skeletons with bows in green leather) in front of a strip
+ * F672 adds <b>6</b> - a band of seven "elves of the treeline" (skeletons with bows in green leather) in front of a strip
  * of oaks 31-33 blocks south; it completes when none is left or at 120 s (then it says how many are left). At its end
  * the chat shows one chronicle line per squad and the battle report, in the F576 / F630 format and keys, from the
  * guide's own count of this fight (kills per guard, fallen, who is back) - so it also shows in the rehearsal, where
  * the real chronicle never runs. If every demo guard is dead, the squads
- * come back and the step starts over. At the end: a summary and two chat buttons per step that write
+ * come back and the step starts over. F683: the old step 5 (pillagers, the horn and the refuge) is gone - the refuge
+ * stays as the squads' HQ, the horn stays in step 1's chest; the rare trait is now step 5 (sub-step 5b) and the elves
+ * step 6. At the end: a summary and two chat buttons per step that write
  * {@code rallyguard-demo-notas.txt} in the game folder.
  */
 public final class DemoGuide {
-    public static final int[] BUILT = {1, 2, 3, 4, 5, 6, 7};
-    /** F671 step 6: how long the shooting lasts at most, in ticks. */
+    public static final int[] BUILT = {1, 2, 3, 4, 5, 6};
+    /** F671 step 5 (F683; was 6): how long the shooting lasts at most, in ticks. */
     public static final int RANGE_TICKS = 60 * 20;
-    /** F671 step 6: the two archers being measured (a cheap first filter for every damage event). */
+    /** F671 step 5: the two archers being measured (a cheap first filter for every damage event). */
     private static final Set<UUID> SHOOTERS = ConcurrentHashMap.newKeySet();
-    /** F672 step 7: how long the fight lasts at most, in ticks; owners whose scene is in step 7 (a cheap event filter). */
+    /** F672 step 6 (F683; was 7): how long the fight lasts at most, in ticks; owners whose scene is in step 6 (a cheap event filter). */
     public static final int ELVES_TICKS = 120 * 20;
-    /** F673: step 5 counts who is inside the refuge this long after the horn. */
-    public static final int REFUGE_TICKS = 20 * 20;
     private static final Set<UUID> ELVES_ON = ConcurrentHashMap.newKeySet();
     private static final int CHECK_EVERY = 10, BAR_EVERY = 40;
     /** Fake players of the CI rehearsal (not in the player list), by id. */
@@ -113,7 +110,7 @@ public final class DemoGuide {
         advance(p, s);
     }
 
-    /** Moves to the next built step (pending ones are listed and skipped); past step 7 the demo ends. */
+    /** Moves to the next built step (pending ones are listed and skipped); past the last step the demo ends. */
     public static void advance(ServerPlayer p, DemoState.Scene s) {
         ServerLevel level = p.serverLevel();
         leave(level, s);
@@ -132,16 +129,16 @@ public final class DemoGuide {
         begin(p, s);
     }
 
-    /** What a step leaves behind when the demo moves on: its enemies, step 4's plans, step 6's archers. */
+    /** What a step leaves behind when the demo moves on: its enemies, step 4's plans, step 5's archers. */
     private static void leave(ServerLevel level, DemoState.Scene s) {
         if (!s.enemies.isEmpty()) DemoScene.disarmEnemy(level, s);
         if (s.step == 4) DemoScene.endPlans(level, s);
-        if (s.step == 6) {
+        if (s.step == 5) {
             SHOOTERS.clear();
             DemoScene.disarmRange(level, s);
-            s.sub6b = false;
+            s.sub5b = false;
         }
-        if (s.step == 7) ELVES_ON.remove(s.owner);
+        if (s.step == 6) ELVES_ON.remove(s.owner);
     }
 
     /** Starts (or starts over) the current step: its enemy, its clock, its chat line. */
@@ -149,11 +146,9 @@ public final class DemoGuide {
         ServerLevel level = p.serverLevel();
         s.stepStart = level.getGameTime();
         s.lineAt = Long.MIN_VALUE;
-        s.retreatAt = Long.MIN_VALUE;
-        s.insideAtRetreat.clear();
         s.startPos.clear();
-        s.sub6b = false;
-        s.sub6bAt = Long.MIN_VALUE;
+        s.sub5b = false;
+        s.sub5bAt = Long.MIN_VALUE;
         for (Guard g : DemoScene.aliveGuards(level, s)) s.startPos.put(g.getUUID(), g.position());
         if (!s.enemies.isEmpty()) DemoScene.disarmEnemy(level, s);
         int n = s.step;
@@ -186,11 +181,10 @@ public final class DemoGuide {
                 s.raidIn = false;
                 s.raidSize = 0;
             }
-            case 5 -> DemoScene.armEnemy(level, s);
-            case 6 -> { // F671: the rare trait
+            case 5 -> { // F671: the rare trait
                 SHOOTERS.clear();
-                s.result6b = DemoState.Result.NONE;
-                s.detail6b = null;
+                s.result5b = DemoState.Result.NONE;
+                s.detail5b = null;
                 DemoScene.armRange(level, s);
                 if (s.elite != null) SHOOTERS.add(s.elite);
                 if (s.plain != null) SHOOTERS.add(s.plain);
@@ -198,7 +192,7 @@ public final class DemoGuide {
                     p.sendSystemMessage(Component.translatable("gui.rallyguard.demo.marksman_off").withStyle(ChatFormatting.GRAY));
                 }
             }
-            case 7 -> { // F672: the band of the treeline
+            case 6 -> { // F672: the band of the treeline
                 s.elfKills.clear();
                 s.elfNames.clear();
                 s.elfFallen.clear();
@@ -219,10 +213,10 @@ public final class DemoGuide {
     /** {@code /rally demo siguiente}. */
     public static void skip(ServerPlayer p, DemoState.Scene s) {
         if (s.step < 1 || s.step > DemoState.STEPS) return;
-        if (s.step == 6 && s.sub6b) { // F681: 6b is optional - skipping it leaves step 6 done
-            s.result6b = DemoState.Result.SKIPPED;
-            s.detail6b = "saltado con siguiente";
-            p.sendSystemMessage(Component.translatable("gui.rallyguard.demo.sub6b.skipped").withStyle(ChatFormatting.GRAY));
+        if (s.step == 5 && s.sub5b) { // F681: 5b is optional - skipping it leaves step 5 done
+            s.result5b = DemoState.Result.SKIPPED;
+            s.detail5b = "saltado con siguiente";
+            p.sendSystemMessage(Component.translatable("gui.rallyguard.demo.sub5b.skipped").withStyle(ChatFormatting.GRAY));
             advance(p, s);
             return;
         }
@@ -246,33 +240,33 @@ public final class DemoGuide {
             p.sendSystemMessage(Component.translatable("gui.rallyguard.demo.table_count", s.minesPlaced,
                     DemoScene.minesGone(p.serverLevel(), s), s.sandbagsPlaced).withStyle(ChatFormatting.GRAY));
         }
-        if (s.step == 6) {
+        if (s.step == 5) {
             p.sendSystemMessage(Component.translatable("gui.rallyguard.demo.marksman_line", s.hits[0], s.shots[0], rate(s, 0),
                     s.hits[1], s.shots[1], rate(s, 1), DemoScene.rangeDistance).withStyle(ChatFormatting.AQUA));
             if (!visibleEdge(s)) {
                 p.sendSystemMessage(Component.translatable("gui.rallyguard.demo.marksman_no_edge").withStyle(ChatFormatting.GRAY));
             }
-            if (DemoScene.altarOn() && DemoScene.altarReady(p.serverLevel(), s)) { // F681: the optional sub-step 6b
-                begin6b(p, s);
+            if (DemoScene.altarOn() && DemoScene.altarReady(p.serverLevel(), s)) { // F681: the optional sub-step 5b
+                begin5b(p, s);
                 return;
             }
         }
-        if (s.step == 7) battleEnd(p, p.serverLevel(), s);
+        if (s.step == 6) battleEnd(p, p.serverLevel(), s);
         advance(p, s);
     }
 
-    /** F681: step 6b - the Tribute on the altar beside the plain archer; completes on its weapon's consecration. */
-    private static void begin6b(ServerPlayer p, DemoState.Scene s) {
-        s.sub6b = true;
-        s.sub6bAt = p.serverLevel().getGameTime();
+    /** F681: step 5b - the Tribute on the altar beside the plain archer; completes on its weapon's consecration. */
+    private static void begin5b(ServerPlayer p, DemoState.Scene s) {
+        s.sub5b = true;
+        s.sub5bAt = p.serverLevel().getGameTime();
         DemoScene.plainToAltar(p.serverLevel(), s);
         int days = net.hfstack.rallyguard.config.RallyConfig.i(net.hfstack.rallyguard.config.RallyConfig.CONSECRATION_DAYS, 3);
-        p.sendSystemMessage(Component.translatable("gui.rallyguard.demo.sub6b.header", DemoState.STEPS)
+        p.sendSystemMessage(Component.translatable("gui.rallyguard.demo.sub5b.header", DemoState.STEPS)
                 .withStyle(ChatFormatting.YELLOW, ChatFormatting.BOLD));
-        p.sendSystemMessage(Component.translatable("gui.rallyguard.demo.do", Component.translatable("gui.rallyguard.demo.sub6b.todo",
+        p.sendSystemMessage(Component.translatable("gui.rallyguard.demo.do", Component.translatable("gui.rallyguard.demo.sub5b.todo",
                 Component.literal("/rally demo siguiente").withStyle(ChatFormatting.AQUA))));
         p.sendSystemMessage(Component.translatable("gui.rallyguard.demo.expect",
-                Component.translatable("gui.rallyguard.demo.sub6b.expect", days)).withStyle(ChatFormatting.GRAY));
+                Component.translatable("gui.rallyguard.demo.sub5b.expect", days)).withStyle(ChatFormatting.GRAY));
         DemoState.get(p.serverLevel()).setDirty();
     }
 
@@ -284,10 +278,10 @@ public final class DemoGuide {
                     Component.translatable("gui.rallyguard.demo.result." + s.result[n].name().toLowerCase(java.util.Locale.ROOT)));
             line.append(" ").append(vote(n, "bien", ChatFormatting.GREEN)).append(" ").append(vote(n, "mal", ChatFormatting.RED));
             p.sendSystemMessage(line);
-            if (n == 6 && s.result6b != DemoState.Result.NONE) { // F681: the optional sub-step, no vote of its own
-                p.sendSystemMessage(Component.translatable("gui.rallyguard.demo.summary_line", "6b",
-                        Component.translatable("gui.rallyguard.demo.sub6b.title"),
-                        Component.translatable("gui.rallyguard.demo.result." + s.result6b.name().toLowerCase(java.util.Locale.ROOT))));
+            if (n == 5 && s.result5b != DemoState.Result.NONE) { // F681: the optional sub-step, no vote of its own
+                p.sendSystemMessage(Component.translatable("gui.rallyguard.demo.summary_line", "5b",
+                        Component.translatable("gui.rallyguard.demo.sub5b.title"),
+                        Component.translatable("gui.rallyguard.demo.result." + s.result5b.name().toLowerCase(java.util.Locale.ROOT))));
             }
         }
         p.sendSystemMessage(Component.translatable("gui.rallyguard.demo.clean_hint").withStyle(ChatFormatting.GRAY));
@@ -318,7 +312,7 @@ public final class DemoGuide {
         return Component.translatable("gui.rallyguard.demo.step." + step + ".title");
     }
 
-    /** Step 6: mean hit distance of archer {@code k} (0 = elite), one decimal, "-" without hits. */
+    /** Step 5: mean hit distance of archer {@code k} (0 = elite), one decimal, "-" without hits. */
     public static String mean(DemoState.Scene s, int k) {
         return s.hits[k] == 0 ? "-" : String.format(java.util.Locale.ROOT, "%.1f", s.hitDistance[k] / s.hits[k]);
     }
@@ -331,8 +325,7 @@ public final class DemoGuide {
             case 2 -> Component.translatable(key, keyOf("key.rallyguard.ledger"));
             case 3 -> Component.translatable(key, keyOf("key.rallyguard.general_mode"), keyOf("key.rallyguard.general.eagle"),
                     keyOf("key.rallyguard.command"));
-            case 5 -> Component.translatable(key, keyOf("key.sneak"), keyOf("key.rallyguard.fire"));
-            case 7 -> Component.translatable(key, keyOf("key.rallyguard.command"), keyOf("key.rallyguard.ledger"));
+            case 6 -> Component.translatable(key, keyOf("key.rallyguard.command"), keyOf("key.rallyguard.ledger"));
             default -> Component.translatable(key);
         };
     }
@@ -364,17 +357,17 @@ public final class DemoGuide {
         if (s != null) DemoScene.recordPlaced(level, s, event.getPos(), event.getBlockSnapshot().getState(), placed);
     }
 
-    /** F678: persistent-data mark on the arrows a step-6 archer looses within its count. */
+    /** F678: persistent-data mark on the arrows a step-5 archer looses within its count. */
     private static final String COUNTED_ARROW = "rallyguard:demo6";
 
-    /** F678 step 6: an arrow loosed by one of the two archers - counted (and marked) up to DemoScene.RANGE_SHOTS. */
+    /** F678 step 5: an arrow loosed by one of the two archers - counted (and marked) up to DemoScene.RANGE_SHOTS. */
     @SubscribeEvent
     public void onArrow(net.neoforged.neoforge.event.entity.EntityJoinLevelEvent event) {
         if (SHOOTERS.isEmpty() || event.loadedFromDisk() || !(event.getLevel() instanceof ServerLevel level)) return;
         if (!(event.getEntity() instanceof net.minecraft.world.entity.projectile.AbstractArrow arrow)) return;
         if (!(arrow.getOwner() instanceof Guard g) || !SHOOTERS.contains(g.getUUID())) return;
         for (DemoState.Scene s : DemoState.get(level).scenes()) {
-            if (s.step != 6) continue;
+            if (s.step != 5) continue;
             int k = g.getUUID().equals(s.elite) ? 0 : g.getUUID().equals(s.plain) ? 1 : -1;
             if (k < 0 || s.shots[k] >= DemoScene.RANGE_SHOTS) continue;
             s.shots[k]++;
@@ -383,7 +376,7 @@ public final class DemoGuide {
         }
     }
 
-    /** F671 step 6: a hit by one of the two archers on one of its own targets (F678: only with a counted arrow). */
+    /** F671 step 5: a hit by one of the two archers on one of its own targets (F678: only with a counted arrow). */
     @SubscribeEvent
     public void onDamage(LivingDamageEvent.Post event) {
         if (SHOOTERS.isEmpty() || !(event.getEntity().level() instanceof ServerLevel level)) return;
@@ -391,7 +384,7 @@ public final class DemoGuide {
         if (event.getSource().getDirectEntity() == null
                 || !event.getSource().getDirectEntity().getPersistentData().getBoolean(COUNTED_ARROW)) return;
         for (DemoState.Scene s : DemoState.get(level).scenes()) {
-            if (s.step != 6 || !s.enemies.contains(event.getEntity().getUUID())) continue;
+            if (s.step != 5 || !s.enemies.contains(event.getEntity().getUUID())) continue;
             int k = g.getUUID().equals(s.elite) ? 0 : g.getUUID().equals(s.plain) ? 1 : -1;
             if (k < 0 || ownColumn(s, event.getEntity()) != k) continue; // a stray on the other's targets is not a hit
             s.hits[k]++;
@@ -415,13 +408,13 @@ public final class DemoGuide {
         return (double) s.hits[0] / s.shots[0] >= 1.5D * s.hits[1] / s.shots[1];
     }
 
-    /** F672 step 7: an elf killed by a demo guard (counted for it), or a demo guard fallen in the fight. */
+    /** F672 step 6: an elf killed by a demo guard (counted for it), or a demo guard fallen in the fight. */
     @SubscribeEvent
     public void onDeath(net.neoforged.neoforge.event.entity.living.LivingDeathEvent event) {
         if (ELVES_ON.isEmpty() || !(event.getEntity().level() instanceof ServerLevel level)) return;
         UUID dead = event.getEntity().getUUID();
         for (DemoState.Scene s : DemoState.get(level).scenes()) {
-            if (s.step != 7) continue;
+            if (s.step != 6) continue;
             if (s.enemies.contains(dead)) {
                 net.minecraft.world.entity.Entity by = event.getSource().getEntity();
                 s.elfDeaths.merge(event.getSource().getMsgId() + "/" + (by == null ? "-" : by.getType().toShortString()), 1, Integer::sum);
@@ -435,17 +428,17 @@ public final class DemoGuide {
         }
     }
 
-    /** F672 step 7: the elves drop nothing (no bones or arrows left in the scene after limpiar). */
+    /** F672 step 6: the elves drop nothing (no bones or arrows left in the scene after limpiar). */
     @SubscribeEvent
     public void onDrops(net.neoforged.neoforge.event.entity.living.LivingDropsEvent event) {
         if (ELVES_ON.isEmpty() || !(event.getEntity().level() instanceof ServerLevel level)) return;
         for (DemoState.Scene s : DemoState.get(level).scenes()) {
-            if (s.step == 7 && s.enemies.contains(event.getEntity().getUUID())) event.setCanceled(true);
+            if (s.step == 6 && s.enemies.contains(event.getEntity().getUUID())) event.setCanceled(true);
         }
     }
 
     /**
-     * F672, end of step 7: what is left of the band (as it is), one F576 chronicle line per squad, then the F630
+     * F672, end of step 6: what is left of the band (as it is), one F576 chronicle line per squad, then the F630
      * battle report - same translation keys and layout, filled from this fight's own count.
      */
     private static void battleEnd(ServerPlayer p, ServerLevel level, DemoState.Scene s) {
@@ -489,8 +482,8 @@ public final class DemoGuide {
         }
         p.sendSystemMessage(last.copy().withStyle(ChatFormatting.GRAY));
         s.reportLines++;
-        if (s.detail[7] != null) {
-            s.detail[7] += "; crónica " + s.chronicleLines + " líneas, informe " + s.reportLines + " líneas, "
+        if (s.detail[6] != null) {
+            s.detail[6] += "; crónica " + s.chronicleLines + " líneas, informe " + s.reportLines + " líneas, "
                     + kills + " elfos caídos a manos de los azules; muertes de elfos (tipo/autor) " + s.elfDeaths;
         }
     }
@@ -513,9 +506,9 @@ public final class DemoGuide {
         return best == null || bestKills < 1 ? Component.empty() : Component.translatable(key, s.elfNames.getOrDefault(best, "?"), bestKills);
     }
 
-    /** F681: step 6b is set up - the altar stands by a living plain archer with a weapon, and {@code p} holds a Tribute. */
-    public static boolean armed6b(ServerLevel level, DemoState.Scene s, ServerPlayer p) {
-        return s.sub6b && DemoScene.altarReady(level, s) && p.getInventory().countItem(net.hfstack.rallyguard.item.ModItems.TRIBUTE.get()) > 0;
+    /** F681: step 5b is set up - the altar stands by a living plain archer with a weapon, and {@code p} holds a Tribute. */
+    public static boolean armed5b(ServerLevel level, DemoState.Scene s, ServerPlayer p) {
+        return s.sub5b && DemoScene.altarReady(level, s) && p.getInventory().countItem(net.hfstack.rallyguard.item.ModItems.TRIBUTE.get()) > 0;
     }
 
     /** Whether the current step is set up (the CI rehearsal's "armado" column). */
@@ -539,23 +532,11 @@ public final class DemoGuide {
                 }
                 yield alive >= 4 && sheet && forces.find(s.owner, s.lancersName) != null && forces.find(s.owner, s.archersName) != null;
             }
-            case 5 -> alive >= 4 && !s.enemies.isEmpty();
-            case 7 -> alive >= 4 && s.elfBand >= 6 && DemoScene.livingCount(level, s.enemies) >= 6;
-            case 6 -> s.elite != null && s.plain != null && level.getEntity(s.elite) instanceof Guard
+            case 6 -> alive >= 4 && s.elfBand >= 6 && DemoScene.livingCount(level, s.enemies) >= 6;
+            case 5 -> s.elite != null && s.plain != null && level.getEntity(s.elite) instanceof Guard
                     && level.getEntity(s.plain) instanceof Guard && !s.enemies.isEmpty();
             default -> alive >= 4;
         };
-    }
-
-    /** {@code player} ordered a retreat that sounds the horn. */
-    public static void onRetreat(ServerPlayer player) {
-        DemoState.Scene s = DemoState.get(player.serverLevel()).scene(player.getUUID());
-        if (s == null || s.step != 5) return;
-        s.retreatAt = player.serverLevel().getGameTime();
-        s.insideAtRetreat.clear();
-        for (Guard g : DemoScene.aliveGuards(player.serverLevel(), s)) {
-            if (s.inRefuge(g.getX(), g.getY(), g.getZ())) s.insideAtRetreat.add(g.getUUID());
-        }
     }
 
     // ==== The loop ====
@@ -601,33 +582,30 @@ public final class DemoGuide {
         }
         if (now - s.lastBar >= BAR_EVERY) bar(p, s);
         if (s.step == 4 && s.raidIn) DemoScene.keepRaidOn(level, s, alive);
-        if (s.step == 6) aimRange(level, s);
-        if (s.step == 6 && s.sub6b) { // F681: waiting for the Tribute on the altar (the shooting is done)
+        if (s.step == 5) aimRange(level, s);
+        if (s.step == 5 && s.sub5b) { // F681: waiting for the Tribute on the altar (the shooting is done)
             if (DemoScene.plainConsecrated(level, s)) {
-                s.result6b = DemoState.Result.DONE;
-                s.detail6b = "arma del arquero normal consagrada (" + net.minecraft.core.registries.BuiltInRegistries.ITEM
+                s.result5b = DemoState.Result.DONE;
+                s.detail5b = "arma del arquero normal consagrada (" + net.minecraft.core.registries.BuiltInRegistries.ITEM
                         .getKey(((Guard) level.getEntity(s.plain)).getMainHandItem().getItem()).getPath() + ") "
-                        + (now - s.sub6bAt) / 20 + " s después de empezar 6b";
+                        + (now - s.sub5bAt) / 20 + " s después de empezar 5b";
                 int days = net.hfstack.rallyguard.config.RallyConfig.i(net.hfstack.rallyguard.config.RallyConfig.CONSECRATION_DAYS, 3);
-                p.sendSystemMessage(Component.translatable("gui.rallyguard.demo.sub6b.done", days).withStyle(ChatFormatting.GOLD));
+                p.sendSystemMessage(Component.translatable("gui.rallyguard.demo.sub5b.done", days).withStyle(ChatFormatting.GOLD));
                 advance(p, s);
             }
             return;
         }
-        if (s.step == 7) DemoScene.keepRaidOn(level, s, alive); // an elf without a target turns to the nearest guard
+        if (s.step == 6) DemoScene.keepRaidOn(level, s, alive); // an elf without a target turns to the nearest guard
         boolean done = switch (s.step) {
             case 1 -> chestTaken(level, s);
             case 4 -> table(p, level, s, now);
             // F678: both loosed their arrows and the last ones had 3 s to land (or the 60 s cap)
-            case 6 -> now - s.stepStart >= RANGE_TICKS || (!s.enemies.isEmpty() && DemoScene.livingCount(level, s.enemies) == 0)
+            case 5 -> now - s.stepStart >= RANGE_TICKS || (!s.enemies.isEmpty() && DemoScene.livingCount(level, s.enemies) == 0)
                     || (s.shots[0] >= DemoScene.RANGE_SHOTS && s.shots[1] >= DemoScene.RANGE_SHOTS
                     && now - Math.max(s.lastShotAt[0], s.lastShotAt[1]) >= 60);
-            case 7 -> now - s.stepStart >= ELVES_TICKS || DemoScene.livingCount(level, s.enemies) == 0;
+            case 6 -> now - s.stepStart >= ELVES_TICKS || DemoScene.livingCount(level, s.enemies) == 0;
             case 2 -> s.lineAt >= s.stepStart && arrived(alive, s.lineAt, null) >= 4;
             case 3 -> squadMoved(level, s, s.lancers) && squadMoved(level, s, s.archers);
-            // F673: measured 20 s after the horn (or when every guard is in), not the moment the first one enters.
-            case 5 -> s.retreatAt >= s.stepStart && inRefuge(alive, s) >= 1
-                    && (inRefuge(alive, s) + insideAlready(alive, s) >= alive.size() || now - s.retreatAt >= REFUGE_TICKS);
             default -> false;
         };
         if (done) {
@@ -645,11 +623,11 @@ public final class DemoGuide {
                         + " (saqueadores y vindicadores), quedan " + DemoScene.livingCount(level, s.enemies)
                         + "; minas puestas " + s.minesPlaced + ", ya no están " + DemoScene.minesGone(level, s)
                         + "; sacos puestos " + s.sandbagsPlaced;
-                case 6 -> "blancos a " + DemoScene.rangeDistance + " b; élite " + s.hits[0] + "/" + s.shots[0] + " aciertos ("
+                case 5 -> "blancos a " + DemoScene.rangeDistance + " b; élite " + s.hits[0] + "/" + s.shots[0] + " aciertos ("
                         + rate(s, 0) + " %, distancia media " + mean(s, 0) + " b); normal " + s.hits[1] + "/" + s.shots[1]
                         + " (" + rate(s, 1) + " %, " + mean(s, 1) + " b); en " + (now - s.stepStart) / 20 + " s"
                         + (visibleEdge(s) ? " (ventaja visible: 1,5 veces o más)" : " (el de élite no sacó ventaja visible: menos de 1,5 veces)");
-                case 7 -> {
+                case 6 -> {
                     int left = DemoScene.livingCount(level, s.enemies);
                     yield "elfos " + s.elfBand + ", muertos " + (s.elfBand - left) + ", quedan " + left + "; azules vivos: lanceros "
                             + DemoScene.alive(level, s.lancers).size() + "/" + s.lancersAtStart + ", arqueros "
@@ -661,11 +639,6 @@ public final class DemoGuide {
                         + DemoScene.alive(level, s.lancers).size() + ", arqueros "
                         + arrived(DemoScene.alive(level, s.archers), s.stepStart, s.startPos) + "/"
                         + DemoScene.alive(level, s.archers).size() + " llegaron a un puesto nuevo a 4+ bloques";
-                case 5 -> "dentro " + (inRefuge(alive, s) + insideAlready(alive, s)) + "/" + alive.size() + "; "
-                        + inRefuge(alive, s) + "/" + alive.size() + " entraron al refugio (" + s.insideAtRetreat.size()
-                        + " ya estaban dentro), "
-                        + (now - s.retreatAt) / 20 + " s después de la retirada; enemigos vivos "
-                        + DemoScene.livingCount(level, s.enemies);
                 default -> "";
             };
             complete(p, s);
@@ -731,7 +704,7 @@ public final class DemoGuide {
     }
 
     /**
-     * Step 6: the targets stand beyond the distance a guard picks a target by itself, so each archer gets the nearest
+     * Step 5: the targets stand beyond the distance a guard picks a target by itself, so each archer gets the nearest
      * standing one as an explicit commander order (the Ledger's Attack path), again whenever its target falls.
      */
     private static void aimRange(ServerLevel level, DemoState.Scene s) {
@@ -773,19 +746,5 @@ public final class DemoGuide {
         List<Guard> members = DemoScene.alive(level, squad);
         if (members.isEmpty()) return false;
         return arrived(members, s.stepStart, s.startPos) >= Math.min(3, members.size());
-    }
-
-    private static int insideAlready(List<Guard> guards, DemoState.Scene s) {
-        int n = 0;
-        for (Guard g : guards) if (s.insideAtRetreat.contains(g.getUUID())) n++;
-        return n;
-    }
-
-    private static int inRefuge(List<Guard> guards, DemoState.Scene s) {
-        int n = 0;
-        for (Guard g : guards) {
-            if (!s.insideAtRetreat.contains(g.getUUID()) && s.inRefuge(g.getX(), g.getY(), g.getZ())) n++;
-        }
-        return n;
     }
 }

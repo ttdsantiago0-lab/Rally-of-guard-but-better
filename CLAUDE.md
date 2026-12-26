@@ -109,6 +109,9 @@ Key packages under `src/main/java/net/hfstack/rallyguard/`:
 
 ## Current status (as of 2026-11-08)
 
+- 2026-12-26 (PORTING_PLAN.md §53): F682 a mine never hurts its owner's side (`[items] mineSparesOwner`); F683 the demo
+  has 6 steps (the horn/refuge step is gone; rare trait = 5 + 5b, elves = 6).
+
 - 2026-12-26 (PORTING_PLAN.md §52): F681 demo sub-step 6b (Tribute on the altar beside the plain archer; `demo/` only).
 
 - 2026-12-26 (PORTING_PLAN.md §51): F679 spear reach for owned guards (mixin), F680 guards lay mines on HOLD

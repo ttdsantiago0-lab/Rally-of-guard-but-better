@@ -90,6 +90,7 @@ public final class RallyOfTheGuard {
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.command.CaptainSuccession());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.veterancy.VeterancyEvents());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.tactics.Tactics());
+        NeoForge.EVENT_BUS.addListener(net.hfstack.rallyguard.block.MineBlock::onDetonate); // F682: [items] mineSparesOwner
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.force.ForceCommands());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.event.PlannerTableHandler());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.force.PlannerFog.Events()); // F618: fog memory per player, off on logout

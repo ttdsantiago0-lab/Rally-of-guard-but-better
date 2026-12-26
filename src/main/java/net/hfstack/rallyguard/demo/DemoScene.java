@@ -175,28 +175,6 @@ public final class DemoScene {
         return g;
     }
 
-    /** Step 5's enemy: three pillagers with crossbows 14 blocks south of the field, set on the nearest demo guard. */
-    public static void armEnemy(ServerLevel level, DemoState.Scene s) {
-        int cx = s.centre.getX(), cz = s.centre.getZ();
-        List<Guard> ours = aliveGuards(level, s);
-        for (int i = -1; i <= 1; i++) {
-            BlockPos pos = GuardPosts.standableNear(level, new Vec3(cx + i * 2 + 0.5D, s.centre.getY(), cz + 14 + 0.5D));
-            if (GuardPosts.isWet(level, pos)) continue;
-            Pillager p = EntityType.PILLAGER.create(level);
-            if (p == null) continue;
-            p.moveTo(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D, 180.0F, 0.0F);
-            p.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.CROSSBOW));
-            for (EquipmentSlot slot : EquipmentSlot.values()) p.setDropChance(slot, 0.0F);
-            p.setPersistenceRequired();
-            if (!level.addFreshEntity(p)) continue;
-            s.enemies.add(p.getUUID());
-            Guard nearest = null;
-            for (Guard g : ours) if (nearest == null || g.distanceToSqr(p) < nearest.distanceToSqr(p)) nearest = g;
-            if (nearest != null) p.setTarget(nearest);
-        }
-        DemoState.get(level).setDirty();
-    }
-
     /** Removes the step's enemy (whatever of it is still alive), and first the arrows and bolts it shot (F672). */
     public static void disarmEnemy(ServerLevel level, DemoState.Scene s) {
         AABB box = new AABB(s.centre).inflate(HALF + 40, 24, HALF + 40);
@@ -230,7 +208,7 @@ public final class DemoScene {
         return out;
     }
 
-    // ==== F671: step 1 (the chest), step 4 (the table and its raid), step 6 (the shooting range) ====
+    // ==== F671: step 1 (the chest), step 4 (the table and its raid), step 5 (the shooting range) ====
 
     /** Step 1's chest: mine x8, sandbag x16, spear x2, retreat horn x1, tribute x1, consecration altar x1 (F681), in
      *  this order. */
@@ -259,13 +237,13 @@ public final class DemoScene {
         });
     }
 
-    /** F681: step 6b (the Tribute on the altar) exists only with both keys on - the altar refuses otherwise. */
+    /** F681: step 5b (the Tribute on the altar) exists only with both keys on - the altar refuses otherwise. */
     public static boolean altarOn() {
         return RallyConfig.on(RallyConfig.ITEM_CONSECRATION_ALTAR) && RallyConfig.on(RallyConfig.ITEM_TRIBUTE);
     }
 
     /**
-     * F681: step 6's altar, 2 blocks east and 1 north of the plain archer (nearer to it than to anyone: the elite stands
+     * F681: step 5's altar, 2 blocks east and 1 north of the plain archer (nearer to it than to anyone: the elite stands
      * 12 blocks west). Placed once per scene and recorded like every demo block, so limpiar takes it away.
      */
     public static void placeAltar(ServerLevel level, DemoState.Scene s) {
@@ -276,14 +254,14 @@ public final class DemoScene {
         DemoState.get(level).setDirty();
     }
 
-    /** F681: the altar stands and the plain archer is alive with a weapon in hand (step 6b can be done). */
+    /** F681: the altar stands and the plain archer is alive with a weapon in hand (step 5b can be done). */
     public static boolean altarReady(ServerLevel level, DemoState.Scene s) {
         return s.altar != null && level.getBlockState(s.altar).is(ModBlocks.CONSECRATION_ALTAR.get())
                 && s.plain != null && level.getEntity(s.plain) instanceof Guard g && g.isAlive() && !g.getMainHandItem().isEmpty();
     }
 
     /**
-     * F681: at 6b's start the plain archer goes back to its spot beside the altar - while shooting it walks some blocks
+     * F681: at 5b's start the plain archer goes back to its spot beside the altar - while shooting it walks some blocks
      * towards its targets (first rehearsal: ~6 b), out of the altar's reach. Same POST the Ledger's orders give.
      */
     public static void plainToAltar(ServerLevel level, DemoState.Scene s) {
@@ -473,78 +451,17 @@ public final class DemoScene {
         return b.toString();
     }
 
-    /**
-     * F675: step 5's trace for the rehearsal's notes, one entry per living demo guard after the horn - where it stands
-     * (inside the refuge or not), its Guard Villagers mode and post, its target, its squad and the squad's HQ, the
-     * force of that squad (and whether its brain still runs an operation or a plan), the unit's newest directive, and
-     * whether the player's order still shields it from automatic ones.
-     */
-    public static String refugeTrace(ServerLevel level, DemoState.Scene s) {
-        StringBuilder b = new StringBuilder();
-        double ox = s.centre.getX() + 0.5D, oz = s.centre.getZ() + 0.5D;
-        SquadRegistry squads = SquadRegistry.get(level);
-        ForceRegistry forces = ForceRegistry.get(level);
-        for (Guard g : aliveGuards(level, s)) {
-            b.append(b.length() == 0 ? "" : " | ")
-                    .append(String.format(java.util.Locale.ROOT, "(%.0f, %.0f)", g.getX() - ox, g.getZ() - oz))
-                    .append(s.inRefuge(g.getX(), g.getY(), g.getZ()) ? " dentro" : " fuera")
-                    .append(g.isFollowing() ? " SIGUE" : g.isPatrolling() ? " PUESTO" : " LIBRE");
-            BlockPos post = g.getPatrolPos();
-            if (post != null && g.isPatrolling()) {
-                b.append(String.format(java.util.Locale.ROOT, " en (%d, %d)%s a %.0f b", post.getX() - s.centre.getX(),
-                        post.getZ() - s.centre.getZ(), s.inRefuge(post.getX() + 0.5D, post.getY(), post.getZ() + 0.5D) ? " dentro" : " fuera",
-                        Math.sqrt(g.distanceToSqr(Vec3.atBottomCenterOf(post)))));
-            }
-            net.minecraft.world.level.pathfinder.Path path = g.getNavigation().getPath();
-            if (g.getNavigation().isDone() || path == null) b.append("; quieto");
-            else b.append(String.format(java.util.Locale.ROOT, "; camino a (%d, %d)%s", path.getTarget().getX() - s.centre.getX(),
-                    path.getTarget().getZ() - s.centre.getZ(), path.canReach() ? "" : " sin llegar"));
-            StringBuilder goals = new StringBuilder();
-            g.goalSelector.getAvailableGoals().forEach(w -> {
-                if (w.isRunning()) goals.append(goals.length() == 0 ? "" : ",").append(w.getGoal().getClass().getSimpleName());
-            });
-            if (goals.length() > 0) b.append(" [").append(goals).append(']');
-            net.minecraft.world.entity.LivingEntity t = g.getTarget();
-            b.append(t == null ? "; sin blanco" : String.format(java.util.Locale.ROOT, "; blanco %s a %.0f b",
-                    t.getType().toShortString(), Math.sqrt(g.distanceToSqr(t))));
-            net.minecraft.world.entity.LivingEntity hurt = g.getLastHurtByMob();
-            if (hurt != null && hurt.isAlive()) b.append(" (le pegó ").append(hurt.getType().toShortString()).append(')');
-            SquadRegistry.Squad sq = squads.squadOf(g.getUUID()).orElse(null);
-            if (sq == null) {
-                b.append("; sin escuadra");
-            } else {
-                b.append("; ").append(sq.name).append(sq.hqId == null ? " sin cuartel" : sq.hqId.equals(s.hqId) ? "" : " otro cuartel");
-                ForceRegistry.Force f = forces.find(s.owner, sq.name);
-                if (f != null) {
-                    net.hfstack.rallyguard.force.Operations.Type op = net.hfstack.rallyguard.force.Operations.current(f);
-                    b.append(", fuerza").append(op == null ? "" : " op " + op).append(Plans.active(f) != null ? " con plan" : "");
-                }
-            }
-            String key = net.hfstack.rallyguard.force.UnitOrders.unitKeyOf(level, g);
-            net.hfstack.rallyguard.force.UnitOrders.UnitOrder o = key == null ? null : net.hfstack.rallyguard.force.UnitOrders.current(key);
-            if (o != null) b.append("; directiva ").append(o.kind()).append(' ').append(o.source()).append(" '").append(o.why()).append("' hace ")
-                    .append((level.getGameTime() - o.issuedTick()) / 20).append(" s");
-            b.append(net.hfstack.rallyguard.force.UnitOrders.underPlayerOrder(g) ? "; orden del jugador" : "; sin orden del jugador")
-                    .append(net.hfstack.rallyguard.tactics.Tactics.isRetreating(g) ? "; replegándose" : "")
-                    .append(" postura ").append(net.hfstack.rallyguard.morale.Morale.limitStance(g.getUUID(),
-                            net.hfstack.rallyguard.command.InstructionRunner.effectiveStance(g.getUUID(),
-                                    net.hfstack.rallyguard.contract.StanceRegistry.get(level).stanceOf(g.getUUID()))));
-        }
-        b.append(" || enemigos: ").append(enemiesLeft(level, s));
-        return b.toString();
-    }
-
-    /** F678: blocks between each step-6 archer and its three targets (all at the same distance, side by side). */
+    /** F678: blocks between each step-5 archer and its three targets (all at the same distance, side by side). */
     public static final int rangeDistance = 55; // F678: local sweep 45/55/65 b x 3 seeds - 55 gave the most separation
-    /** F678: arrows each step-6 archer looses before it stops; hits are counted only for these. */
+    /** F678: arrows each step-5 archer looses before it stops; hits are counted only for these. */
     public static final int RANGE_SHOTS = 12;
-    /** F678: blocks east/west of the field's middle for each step-6 archer; its targets stand 2 b apart in its column. */
+    /** F678: blocks east/west of the field's middle for each step-5 archer; its targets stand 2 b apart in its column. */
     public static final int RANGE_COLUMN = 6;
     /** F678: the targets' health - enough that twelve hits never fell one, so both archers shoot the same 12 arrows. */
     private static final double RANGE_TARGET_HEALTH = 200.0D;
 
     /**
-     * Step 6: an Elite Marksman (the rare trait granted as {@code /rally debug raretrait} does) and a plain archer, same
+     * Step 5: an Elite Marksman (the rare trait granted as {@code /rally debug raretrait} does) and a plain archer, same
      * bow and arrows, 12 blocks apart at the field's south edge facing south; three husks (zombies that don't burn in the
      * sun) slowed to a stand in front of each, side by side at {@link #rangeDistance} blocks. F678: the trait is aim at
      * range, so the targets stand far and take 200 health (none falls: both loose the same {@link #RANGE_SHOTS}).
@@ -591,7 +508,7 @@ public final class DemoScene {
         DemoState.get(level).setDirty();
     }
 
-    /** Takes step 6's two archers away (their ids stay in {@code guards}, so limpiar checks them too). */
+    /** Takes step 5's two archers away (their ids stay in {@code guards}, so limpiar checks them too). */
     public static void disarmRange(ServerLevel level, DemoState.Scene s) {
         for (UUID id : new UUID[] {s.elite, s.plain}) {
             if (id != null && level.getEntity(id) instanceof Guard g) {
@@ -604,13 +521,13 @@ public final class DemoScene {
         s.plain = null;
     }
 
-    // ==== F672: step 7 (the band of the treeline) ====
+    // ==== F672: step 6 (the band of the treeline) ====
 
     /** Blocks south of the centre: the treeline, and the elves just in front of it (34 b from the refuge's middle). */
     public static final int TREELINE_DZ = 31, ELF_DZ = 28, ELF_COUNT = 7;
 
     /**
-     * Step 7: a strip of nine oaks along the south treeline (recorded like every demo block, so limpiar takes them
+     * Step 6: a strip of nine oaks along the south treeline (recorded like every demo block, so limpiar takes them
      * away; planted once per scene - a tree stops where something is already there), then seven skeletons with bows
      * in front of it: "Elf of the treeline", green leather (the helmet unbreakable, so the sun never burns them),
      * set on the nearest demo guard. Vanilla AI: they shoot, and walk in to about 15 blocks when out of reach.

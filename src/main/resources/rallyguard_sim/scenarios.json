@@ -11583,6 +11583,15 @@
    ],
    "seeds": 8,
    "minutes": 2
+  },
+  "t682-minas": {
+   "scenarios": [
+    "t682-minas",
+    "t682-minas-off",
+    "t682-sin"
+   ],
+   "seeds": 16,
+   "minutes": 2
   }
  },
  "checks": [
@@ -184359,6 +184368,90 @@
    },
    "id": "t680-off",
    "note": "F680: minas de los guardias, brazo off"
+  },
+  {
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "arena:96",
+    "blueMines:2"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "melee",
+    "rank": 0
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "id": "t682-minas",
+   "note": "F682: la mina propia no daña a los nuestros, brazo minas"
+  },
+  {
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "arena:96",
+    "blueMines:2",
+    "off:mineSpares"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "melee",
+    "rank": 0
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "id": "t682-minas-off",
+   "note": "F682: la mina propia no daña a los nuestros, brazo minas-off"
+  },
+  {
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "arena:96"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "melee",
+    "rank": 0
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "id": "t682-sin",
+   "note": "F682: la mina propia no daña a los nuestros, brazo sin"
   }
  ]
 }

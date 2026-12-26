@@ -2357,6 +2357,7 @@ public final class SimRunner {
         net.hfstack.rallyguard.combat.MeleeWindows.simSync = null; // F193/F232: never leaks into play (null = config key)
         net.hfstack.rallyguard.combat.SpearReach.simForce = null; // F679: never leaks into play
         net.hfstack.rallyguard.combat.GuardMines.simForce = null; // F680: never leaks into play
+        net.hfstack.rallyguard.block.MineBlock.simSparesOwner = null; // F682: never leaks into play
         net.hfstack.rallyguard.command.SlotQueue.simKeep = null; // F268
         net.hfstack.rallyguard.command.SlotQueue.simNoDelay = false; // F469: the instruction delay tags never leak into play
         net.hfstack.rallyguard.command.SlotQueue.simDelayCap = -1;
