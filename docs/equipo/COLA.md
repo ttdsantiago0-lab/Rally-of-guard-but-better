@@ -28,7 +28,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-12-23]] (`docs/equipo/indicaciones/Indicaciones 2026-12-23.md`)
 - [[Indicaciones 2026-12-26]] (`docs/equipo/indicaciones/Indicaciones 2026-12-26.md`)
 
-## Vivas (49)
+## Vivas (50)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -81,6 +81,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F673]] |  | no | 2026-12-26 | `/rally demo` paso 5: que la escuadra entre al refugio con el cuerno |
 | [[F674]] |  | hecha | 2026-12-26 | `/rally demo` paso 4: que la incursión termine y el plan se cumpla |
 | [[F675]] |  | pendiente | 2026-12-26 | `/rally demo` paso 5, 2.º intento: qué saca a los guardias del refugio |
+| [[F676]] |  | pendiente | 2026-12-26 | Tributo mínimo: altar que consagra el arma de un guardia |
 
 ## Cerradas recientes (20 de 637; todas en las notas de objetivo)
 
