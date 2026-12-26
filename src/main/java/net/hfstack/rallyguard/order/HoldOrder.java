@@ -13,7 +13,8 @@ import java.util.List;
  * takes a post exactly where it stands (see {@link GuardPosts}) - so a squad caught in
  * the open plants itself, keeps its current shape, only engages what comes within its
  * post leash, and walks back after each fight. Fire permission and designated target are
- * separate primitives and are left as they were.
+ * separate primitives and are left as they were. F680: a guard carrying mines lays up to 2 ahead of
+ * its post, towards the commander's facing ({@code combat/GuardMines}).
  */
 public final class HoldOrder implements OrderExecutor {
     @Override
@@ -21,6 +22,7 @@ public final class HoldOrder implements OrderExecutor {
         for (Guard guard : guards) {
             CommandTargeting.disengage(guard);
             GuardModes.postHere(guard);
+            net.hfstack.rallyguard.combat.GuardMines.onHold(guard, player.getYRot()); // F680: [items] guardsPlaceMines
         }
     }
 }

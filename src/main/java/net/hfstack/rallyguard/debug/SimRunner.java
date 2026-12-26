@@ -1255,6 +1255,16 @@ public final class SimRunner {
             if (side == 1) applyTier(g, 1); // F491 (simulation only): redTier:<mat>, same place as blue's tier
             if (side == 0) applyBlueHand(g); // F244: arsenal lab (after the tier, so the tier never replaces it)
             if (side == 0) applyConsecrated(g); // F676 (simulation only): tag consecrated[:ticks]
+            // F680: "blueMines:N" = N mines in pack slot 4 (laid by GuardMines when the guard is posted where it stands)
+            if (side == 0 && !scenario.tag("blueMines").isEmpty()) {
+                try {
+                    int n = Math.max(0, Math.min(64, Integer.parseInt(scenario.tag("blueMines").trim())));
+                    if (n > 0) GuardPack.of(level, g.getUUID()).setItem(4, new ItemStack(net.hfstack.rallyguard.item.ModItems.MINE.get(), n));
+                } catch (NumberFormatException ex) {
+                    String note = scenario.id() + ": blueMines no es un numero";
+                    if (!NOTES.contains(note)) NOTES.add(note);
+                }
+            }
             if (side == 0 && scenario.tags().contains("food:pack")) {
                 GuardPack.of(level, g.getUUID()).setItem(2, new ItemStack(Items.BREAD, 16));
             }
@@ -1677,7 +1687,10 @@ public final class SimRunner {
         List<Guard> guards = guardsOf(side);
         if (guards.isEmpty()) return;
         if (noGroup(side)) { // F79: each guard alone - no captain, no subunits, no MUSTER (so no formation slot)
-            for (Guard g : guards) GuardModes.postHere(g);
+            for (Guard g : guards) {
+                GuardModes.postHere(g);
+                net.hfstack.rallyguard.combat.GuardMines.onHold(g, g.getYRot()); // F680: the opening posting is a HOLD
+            }
             return;
         }
         long now = level.getGameTime();
@@ -1688,7 +1701,10 @@ public final class SimRunner {
             SquadDirectives.push(u.members(), new SquadDirectives.Directive(SquadDirectives.Kind.MUSTER,
                     u.captain().position(), u.captain().getYRot(), u.captain().getUUID(), now, k, units.size()));
         }
-        for (Guard g : guards) GuardModes.postHere(g);
+        for (Guard g : guards) {
+            GuardModes.postHere(g);
+            net.hfstack.rallyguard.combat.GuardMines.onHold(g, g.getYRot()); // F680: the opening posting is a HOLD
+        }
     }
 
     /** F75 (sim only, tag {@code norally}): blue is plain Guard Villagers - Rally's rules, orders and drive never touch it.
@@ -2339,6 +2355,8 @@ public final class SimRunner {
         net.hfstack.rallyguard.combat.WeaponProfile.simGvBow = false; // F371: never leaks into play
         net.hfstack.rallyguard.combat.FireWindows.reset(null);
         net.hfstack.rallyguard.combat.MeleeWindows.simSync = null; // F193/F232: never leaks into play (null = config key)
+        net.hfstack.rallyguard.combat.SpearReach.simForce = null; // F679: never leaks into play
+        net.hfstack.rallyguard.combat.GuardMines.simForce = null; // F680: never leaks into play
         net.hfstack.rallyguard.command.SlotQueue.simKeep = null; // F268
         net.hfstack.rallyguard.command.SlotQueue.simNoDelay = false; // F469: the instruction delay tags never leak into play
         net.hfstack.rallyguard.command.SlotQueue.simDelayCap = -1;

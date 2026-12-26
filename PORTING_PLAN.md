@@ -2743,3 +2743,17 @@ captures and exhaustive switches still checked). Every new system has a `RallyCo
   replaces engage()'s ATTACK); drive() leaves blue alone after it. Extras `horn*`; run ends at +40 s.
 - F678 (`demo/` + lang only): step 6 targets side by side at 55 b (sweep 45/55/65), 200 health, 12 counted arrows per
   archer (`EntityJoinLevelEvent`, persistent-data mark), hits over arrows on its own column; rehearsal forces ±7 chunks.
+
+## 51. F679 spear reach for guards, F680 guards lay mines on HOLD (2026-12-26) — compiled locally
+- F679: second `@Inject` (RETURN, `require = 0`) in `mixin/sim/GuardMeleeSyncMixin`, which now extends
+  `MeleeAttackGoal` (GV's goal's superclass) only to reach the protected `isTimeToAttack`/`mob`; `mobHitBox` shadowed.
+  An owned guard with a `SpearItem` in the main hand answers "yes" when GV's own test (`mobHitBox(guard).inflate(0.65)`
+  vs the target's box, checked in GV 1.21.1 source) passes with +1 block, cooldown ready and line of sight. Never turns
+  the window's "no" (HEAD cancels first). `combat/SpearReach`, key `[items] spearReach` (true), sim `spear:reach` /
+  `off:spearReach`. Telemetry `meleeHitDist`/`meleeHitN` (blue blows, centre distance). Why a mixin: GV's reach box is
+  a constant; `ENTITY_INTERACTION_RANGE` is never read by it.
+- F680: `combat/GuardMines.onHold(guard, yaw)` from `HoldOrder` (commander's yaw) and the sim's opening posting
+  (`SimRunner#organize`, guard's yaw): up to 2 mines from off hand / pack / backpacks, 3-2-4 blocks ahead x 0/±1 aside,
+  air over ground the mine survives on, owner = the guard's owner; not again within 4 b of the last mined post.
+  Key `[items] guardsPlaceMines` (true), sim `guard:mines` / `off:guardMines`, `blueMines:N` (pack slot 4). Extras
+  `minesPlaced`, `minesTriggered` (MineBlock). Generators `gen-lanza679` (t679-lanza), `gen-minas680` (t680-minas).

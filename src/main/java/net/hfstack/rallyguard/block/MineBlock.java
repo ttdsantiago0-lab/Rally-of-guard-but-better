@@ -85,6 +85,7 @@ public class MineBlock extends Block implements EntityBlock {
         UUID owner = level.getBlockEntity(pos) instanceof MineBlockEntity be ? be.owner() : null;
         if (!triggers(owner, entity)) return;
         level.removeBlock(pos, false);
+        if (net.hfstack.rallyguard.debug.sim.SimExtras.running()) net.hfstack.rallyguard.debug.sim.SimExtras.count("minesTriggered"); // F680
         level.explode(null, pos.getX() + 0.5D, pos.getY() + 0.1D, pos.getZ() + 0.5D, POWER, Level.ExplosionInteraction.NONE);
     }
 

@@ -263,12 +263,14 @@ public final class GuardModes {
         OWNER_TOUCH.remove(guardId);
         REVERTS.remove(guardId);
         LAST_SEEN.remove(guardId);
+        net.hfstack.rallyguard.combat.GuardMines.forget(guardId); // F680
     }
 
     public static void clearAll() {
         LAST_SEEN.clear();
         OWNER_TOUCH.clear();
         REVERTS.clear();
+        net.hfstack.rallyguard.combat.GuardMines.clearAll(); // F680
     }
 
     private static void remember(Guard guard) {

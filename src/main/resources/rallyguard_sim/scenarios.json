@@ -11565,6 +11565,24 @@
    ],
    "seeds": 30,
    "minutes": 2
+  },
+  "t679-lanza": {
+   "scenarios": [
+    "t679-lanza",
+    "t679-espada",
+    "t679-lanza-off"
+   ],
+   "seeds": 8,
+   "minutes": 2
+  },
+  "t680-minas": {
+   "scenarios": [
+    "t680-minas",
+    "t680-sin",
+    "t680-off"
+   ],
+   "seeds": 8,
+   "minutes": 2
   }
  },
  "checks": [
@@ -184173,6 +184191,174 @@
    },
    "id": "t677-sin",
    "note": "F677: retirada ordenada bajo ballestas, brazo sin"
+  },
+  {
+   "terrain": "flat",
+   "distance": 16,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "arena:96",
+    "blueHand:rallyguard:spear"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "melee",
+    "rank": 0
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 6,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "id": "t679-lanza",
+   "note": "F679: alcance de la lanza, brazo lanza"
+  },
+  {
+   "terrain": "flat",
+   "distance": 16,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "arena:96"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "melee",
+    "rank": 0
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 6,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "id": "t679-espada",
+   "note": "F679: alcance de la lanza, brazo espada"
+  },
+  {
+   "terrain": "flat",
+   "distance": 16,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "arena:96",
+    "blueHand:rallyguard:spear",
+    "off:spearReach"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "melee",
+    "rank": 0
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 6,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "id": "t679-lanza-off",
+   "note": "F679: alcance de la lanza, brazo lanza-off"
+  },
+  {
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "arena:96",
+    "blueMines:2"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "melee",
+    "rank": 0
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "id": "t680-minas",
+   "note": "F680: minas de los guardias, brazo minas"
+  },
+  {
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "arena:96"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "melee",
+    "rank": 0
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "id": "t680-sin",
+   "note": "F680: minas de los guardias, brazo sin"
+  },
+  {
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "arena:96",
+    "blueMines:2",
+    "off:guardMines"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "melee",
+    "rank": 0
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "id": "t680-off",
+   "note": "F680: minas de los guardias, brazo off"
   }
  ]
 }

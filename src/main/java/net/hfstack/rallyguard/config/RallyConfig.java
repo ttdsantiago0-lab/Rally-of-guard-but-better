@@ -147,6 +147,8 @@ public final class RallyConfig {
     public static final ModConfigSpec.BooleanValue ITEM_MINE;
     public static final ModConfigSpec.BooleanValue ITEM_SANDBAG;
     public static final ModConfigSpec.BooleanValue ITEM_SPEAR;
+    public static final ModConfigSpec.BooleanValue ITEM_SPEAR_REACH;
+    public static final ModConfigSpec.BooleanValue ITEM_GUARDS_PLACE_MINES;
     public static final ModConfigSpec.BooleanValue ITEM_RETREAT_HORN;
     public static final ModConfigSpec.BooleanValue ITEM_TRIBUTE;
     public static final ModConfigSpec.BooleanValue ITEM_CONSECRATION_ALTAR;
@@ -699,6 +701,12 @@ public final class RallyConfig {
         ITEM_SPEAR = b.comment("The spear: an iron melee weapon, a little less damage than the iron sword and +1 block of reach for",
                         "players (Guard Villagers' melee goal uses a fixed reach, so guards get the damage, not the reach)")
                 .define("spear", true);
+        ITEM_SPEAR_REACH = b.comment("F679: owned guards with a spear in the main hand strike from 1 block further (Guard Villagers' own",
+                        "melee test grown by 1 block; cooldown and line of sight unchanged). Off = guards get the damage, not the reach")
+                .define("spearReach", true);
+        ITEM_GUARDS_PLACE_MINES = b.comment("F680: an owned guard told to HOLD (posted where it stands) lays up to 2 mines from its off hand or",
+                        "pack, 2-4 blocks ahead of its post (once per post; not again within 4 blocks). Off = only players lay mines")
+                .define("guardsPlaceMines", true);
         ITEM_RETREAT_HORN = b.comment("The retreat horn: using it gives the same order as Shift+H (retreat of the selection, horn sound);",
                         "3 s cooldown").define("retreatHorn", true);
         ITEM_TRIBUTE = b.comment("F676: Tribute (stack 7, can't go in bundles or packs). No recipe yet (how it is made is David's open",

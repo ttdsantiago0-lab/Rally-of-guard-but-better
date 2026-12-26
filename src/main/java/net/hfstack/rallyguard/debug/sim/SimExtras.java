@@ -102,6 +102,19 @@ public final class SimExtras {
         EXTRA.put("pincerWingTgtN", (double) wingTgtN);
     }
 
+    private static int meleeHitN; // F679
+    private static double meleeHitSum; // F679
+
+    /** F679 (telemetry only): a blue melee blow GV is about to strike, at center distance {@code d} -
+     *  {@code meleeHitDist} = the mean, {@code meleeHitN} = blows counted. */
+    public static void meleeHit(double d) {
+        if (!running()) return;
+        meleeHitSum += d;
+        meleeHitN++;
+        EXTRA.put("meleeHitDist", Math.round(meleeHitSum / meleeHitN * 1000.0D) / 1000.0D);
+        EXTRA.put("meleeHitN", (double) meleeHitN);
+    }
+
     /** A value already put this run, or -1. */
     public static double get(String key) {
         Double v = EXTRA.get(key);
@@ -206,6 +219,8 @@ public final class SimExtras {
         net.hfstack.rallyguard.combat.FireWindows.simOffBlue = noGroup || s.tags().contains("off:group:fire");
         net.hfstack.rallyguard.combat.FireWindows.simOffRed = noGroupRed || s.tags().contains("off:group:red:fire");
         net.hfstack.rallyguard.combat.MeleeWindows.simSync = s.tags().contains("melee:sync") ? Boolean.TRUE : s.tags().contains("off:meleeSync") ? Boolean.FALSE : null; // F193/F232: null = config key
+        net.hfstack.rallyguard.combat.SpearReach.simForce = s.tags().contains("spear:reach") ? Boolean.TRUE : s.tags().contains("off:spearReach") ? Boolean.FALSE : null; // F679: null = config key
+        net.hfstack.rallyguard.combat.GuardMines.simForce = s.tags().contains("guard:mines") ? Boolean.TRUE : s.tags().contains("off:guardMines") ? Boolean.FALSE : null; // F680: null = config key
         net.hfstack.rallyguard.combat.MeleeWindows.simSpread = s.tags().contains("melee:spread"); // F206 (acts only with melee:sync)
         net.hfstack.rallyguard.combat.FireWindows.simStagger = s.tags().contains("fire:stagger"); // F199
         net.hfstack.rallyguard.combat.RangedFire.setSimVolleyGameTime(s.tags().contains("volley:gameTime")); // F480
@@ -350,6 +365,8 @@ public final class SimExtras {
         resetPlanUnits(); // F164
         EXTRA.clear();
         wingTgtN = 0; // F644
+        meleeHitN = 0; // F679
+        meleeHitSum = 0.0D;
         wingTgtSum = 0.0D;
         if (net.hfstack.rallyguard.order.CommandTargeting.simStandLeash) EXTRA.put("act:gateLeash", 0.0D); // F616: 0 is measured
         if (net.hfstack.rallyguard.morale.Surrender.enabled()) { // F663: present (0) in every run with the rule on
