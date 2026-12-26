@@ -144,6 +144,7 @@
   "key.rallyguard.general.retreat": "Recuar (corneta)",
   "key.rallyguard.general.flee": "Fugir",
   "key.rallyguard.general.fire": "Cessar fogo / Fogo à vontade",
+  "key.rallyguard.general.eagle": "Visão da águia",
   "gui.rallyguard.general.title": "MODO GENERAL",
   "gui.rallyguard.general.exit": "sair do modo general",
   "gui.rallyguard.general.forces": "escolher a força N",
@@ -620,5 +621,7 @@
   "rallyguard.callout.withdraw": "Recuar, ao refúgio!",
   "rallyguard.callout.flank": "Pelo flanco!",
   "gui.rallyguard.ghost.hint": "Posicionando %s (%s guardas): roda = girar 15°, clique esquerdo = ordenar, clique direito / Esc = cancelar",
-  "gui.rallyguard.ghost.cancelled": "Formação cancelada: nenhuma ordem dada"
+  "gui.rallyguard.ghost.cancelled": "Formação cancelada: nenhuma ordem dada",
+  "gui.rallyguard.eagle.title": "VISÃO DA ÁGUIA · altura %s · roda = altura · WASD = mover a vista",
+  "gui.rallyguard.eagle.attacked": "Estão te atacando!"
 }

@@ -110,6 +110,7 @@ public final class RallyConfig {
     public static final ModConfigSpec.ConfigValue<List<? extends Double>> MORALE_WEIGHTS, MORALE_SENSITIVITY, MORALE_THRESHOLDS;
     public static final ModConfigSpec.IntValue MORALE_RALLY_RADIUS, MORALE_SHATTERED_REST, MORALE_MIN_STATE_SECONDS;
     public static final ModConfigSpec.IntValue MORALE_FEARLESS_RANK;
+    public static final ModConfigSpec.BooleanValue MORALE_SURRENDER;
 
     // E3B C - classes (sacrificable, behind a switch)
     public static final ModConfigSpec.BooleanValue CLASSES_ENABLED;
@@ -152,6 +153,7 @@ public final class RallyConfig {
     public static final ModConfigSpec.BooleanValue CAPTAIN_CALLOUTS;
     /** F659: the Ledger's Muster buttons place a ghost of the formation on the ground before the order goes. */
     public static final ModConfigSpec.BooleanValue ORDER_GHOST;
+    public static final ModConfigSpec.BooleanValue EAGLE_VIEW;
     public static final ModConfigSpec.IntValue CAPTAIN_CALLOUT_RADIUS, CAPTAIN_CALLOUT_COOLDOWN;
 
     // Field manual (torneo de doctrinas, docs/MANUAL_DE_CAMPO.md; David 2026-11-04)
@@ -535,6 +537,9 @@ public final class RallyConfig {
                 .defineInRange("shatteredRestSeconds", 120, 10, 3600);
         MORALE_MIN_STATE_SECONDS = b.comment("Minimum seconds in a state before the next change (anti-flicker)")
                 .defineInRange("minStateSeconds", 5, 0, 60);
+        MORALE_SURRENDER = b.comment("F663: a broken guard surrounded (enemies within 12 blocks on 3 of 4 sides, under a third as many",
+                        "allies) for 3 s surrenders: stands still, takes no target, and owned guards stop attacking it. Off = as before")
+                .define("surrender", false);
         b.pop();
 
         b.comment("E3B C: classes - scouts (RECON) and engineers (ENGINEER); off = no class capability").push("classes");
@@ -659,6 +664,9 @@ public final class RallyConfig {
                         "per selected guard on the ground where you look (<= 64 blocks). Mouse wheel = turn 15 degrees, left click",
                         "= give the order there, right click or Esc = cancel. Off = the order goes at once, as before")
                 .define("orderGhost", true);
+        EAGLE_VIEW = b.comment("F661: in general mode (Y), numpad 5 puts the camera 32 blocks above you looking down (wheel = height 12-64,",
+                        "WASD = move the view up to 48 blocks; your body stays put and can be hurt). Off = the key does nothing")
+                .define("eagleView", true);
         CAPTAIN_CALLOUT_RADIUS = b.comment("F655: no callout if you are farther than this (blocks) from the squad's captain")
                 .defineInRange("captainCalloutRadius", 64, 0, 1024);
         CAPTAIN_CALLOUT_COOLDOWN = b.comment("F655: seconds between two callouts of the same squad (and one per player per second)")

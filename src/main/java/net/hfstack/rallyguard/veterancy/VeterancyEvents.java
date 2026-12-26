@@ -111,6 +111,11 @@ public final class VeterancyEvents {
         DamageSource source = event.getSource();
         Guard attacker = guardOf(source);
         long now = level.getGameTime();
+        {
+            Entity sBy = source.getEntity();
+            if (sBy == null && source.getDirectEntity() instanceof Projectile sp) sBy = sp.getOwner();
+            net.hfstack.rallyguard.morale.Surrender.damaged(victim, sBy); // F663 (no-op unless someone surrendered)
+        }
 
         if (attacker != null && realEnemy(attacker, victim)) {
             if (!immobile(victim, now)) {

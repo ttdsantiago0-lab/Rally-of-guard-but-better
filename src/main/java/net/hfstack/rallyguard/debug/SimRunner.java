@@ -358,7 +358,7 @@ public final class SimRunner {
         }
         if (!improv.isEmpty() && tick > FORM_TICKS && tick % 100 == 0) improvise();
         if (redWaveK > 0 && redWaveStart < 0 && tick >= FORM_TICKS + redWaveTicks) spawnRedWave();
-        int blue = alive(0), red = alive(1);
+        int blue = fighting(0), red = fighting(1); // F663: a surrendered guard is out of the fight
         if (red == 0 && blue > 0 && redWaveK > 0 && redWaveStart < 0 && tick < capTicks) { // F99: the 2nd half is still to come
             lastDamageTick = tick;
             return;
@@ -678,6 +678,10 @@ public final class SimRunner {
             rx = arena.cx + Math.min(d / 2 + 8, half - 4);
             rz = bz;
             redYaw = 90.0F;
+        } else if ("ring".equals(scenario.position())) { // F663: red in the centre, blue in a ring of radius distance
+            rx = arena.cx;
+            rz = arena.cz;
+            redYaw = 0.0F;
         } else if ("rear".equals(scenario.position())) { // E3B M: red behind blue (blue faces away from it)
             rx = arena.cx;
             rz = Math.min(bz + 12, arena.cz + half - 4);
@@ -736,6 +740,15 @@ public final class SimRunner {
         Vec3 lodBack = Vec3.directionFromRotation(0, blueYaw + 180.0F).multiply(1, 0, 1).normalize(); // F127: observer
         net.hfstack.rallyguard.debug.sim.SimAiLod.begin(scenario, bx + 0.5 + lodBack.x * 16, bz + 0.5 + lodBack.z * 16);
         List<Vec3> bluePos = new java.util.ArrayList<>(slots(scenario.blue(), new Vec3(bx + 0.5, arena.y, bz + 0.5), blueYaw));
+        if ("ring".equals(scenario.position())) { // F663: same count, spread evenly on a circle around red
+            int nb = bluePos.size();
+            double ringR = Math.min(d, half - 4);
+            bluePos.clear();
+            for (int i = 0; i < nb; i++) {
+                double ang = 2.0D * Math.PI * i / Math.max(1, nb);
+                bluePos.add(new Vec3(arena.clampX(rx + Math.cos(ang) * ringR) + 0.5, arena.y, arena.clampZ(rz + Math.sin(ang) * ringR) + 0.5));
+            }
+        }
         int lureFwd = net.hfstack.rallyguard.debug.sim.SimCombatStats.lureFwd(scenario); // F621: bait starts D ahead
         if (lureFwd > 0) {
             int lureN = 0;
@@ -2066,6 +2079,19 @@ public final class SimRunner {
         return n;
     }
 
+    /** F663: alive and not surrendered (equal to alive() unless the surrender rule is on). */
+    private static int fighting(int side) {
+        if (!net.hfstack.rallyguard.morale.Surrender.enabled()) return alive(side);
+        int n = 0;
+        for (LivingEntity e : UNITS.get(side)) if (e.isAlive() && !e.isRemoved() && !net.hfstack.rallyguard.morale.Surrender.is(e)) n++;
+        return n;
+    }
+
+    /** F663: seconds of fight in the current run (after the forming-up ticks). */
+    public static double fightSeconds() {
+        return Math.max(0, tick - FORM_TICKS) / 20.0D;
+    }
+
     // ==== Ending a run ====
 
     private static void endRun(boolean stuck, String reason) {
@@ -2103,8 +2129,13 @@ public final class SimRunner {
         }
         r.leaderDeathsBlue = LEADER_DEATHS[0];
         r.leaderDeathsRed = LEADER_DEATHS[1];
-        r.winner = r.survivors[0] > 0 && r.survivors[1] == 0 ? "blue"
-                : r.survivors[1] > 0 && r.survivors[0] == 0 ? "red" : "draw";
+        int f0 = fighting(0), f1 = fighting(1); // F663: surrendered guards are survivors, not fighters
+        if (net.hfstack.rallyguard.morale.Surrender.enabled()) {
+            net.hfstack.rallyguard.debug.sim.SimExtras.put("surrenderedEndRed", r.survivors[1] - f1);
+            net.hfstack.rallyguard.debug.sim.SimExtras.put("surrenderedEndBlue", r.survivors[0] - f0);
+        }
+        r.winner = f0 > 0 && f1 == 0 ? "blue"
+                : f1 > 0 && f0 == 0 ? "red" : "draw";
         r.ladder = SimProbe.ladder.clone();
         r.cohesionBlue = cohesionN == 0 ? 0 : cohesionSum / cohesionN;
         r.meanEnemyDist = distN == 0 ? 0 : distSum / distN;
@@ -2335,6 +2366,7 @@ public final class SimRunner {
         net.hfstack.rallyguard.combat.FieldManual.simNoLowRetreat = false; // F159
         net.hfstack.rallyguard.morale.Morale.simOff = false;
         net.hfstack.rallyguard.morale.Morale.simOldOdds = false;
+        net.hfstack.rallyguard.morale.Surrender.simOn = false; // F663: never leaks into play
         net.hfstack.rallyguard.combat.GuardPack.simNoCalmEat = false;
         net.hfstack.rallyguard.order.Escort.simOld = false;
         net.hfstack.rallyguard.order.Escort.simNoScreen = false;

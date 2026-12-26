@@ -11487,6 +11487,24 @@
    ],
    "seeds": 30,
    "minutes": 4
+  },
+  "t662-calma-dura": {
+   "scenarios": [
+    "t662-r6-v2",
+    "t662-r6-c12",
+    "t662-r8-v2",
+    "t662-r8-c12"
+   ],
+   "seeds": 30,
+   "minutes": 4
+  },
+  "t663-rendicion": {
+   "scenarios": [
+    "t663-off",
+    "t663-on"
+   ],
+   "seeds": 30,
+   "minutes": 3
   }
  },
  "checks": [
@@ -183050,6 +183068,225 @@
     "formation": "LINE",
     "fireMode": "NORMAL",
     "mounted": false
+   }
+  },
+  {
+   "id": "t662-r6-v2",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 4,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:40",
+    "nostuck",
+    "refuge:house",
+    "wound:1:25",
+    "downed",
+    "carry",
+    "downed:ignored",
+    "carry:v2"
+   ],
+   "note": "F662: copia de t660-r5-v2 con rojo 6 vindicadores",
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "mix:shield=2,archer=2",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:vindicator",
+    "count": 6,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t662-r6-c12",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 4,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:40",
+    "nostuck",
+    "refuge:house",
+    "wound:1:25",
+    "downed",
+    "carry",
+    "downed:ignored",
+    "carry:v2",
+    "carry:calm:12"
+   ],
+   "note": "F662: copia de t660-r5-c12 con rojo 6 vindicadores",
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "mix:shield=2,archer=2",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:vindicator",
+    "count": 6,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t662-r8-v2",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 4,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:40",
+    "nostuck",
+    "refuge:house",
+    "wound:1:25",
+    "downed",
+    "carry",
+    "downed:ignored",
+    "carry:v2"
+   ],
+   "note": "F662: copia de t660-r5-v2 con rojo 8 vindicadores",
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "mix:shield=2,archer=2",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:vindicator",
+    "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t662-r8-c12",
+   "terrain": "flat",
+   "distance": 30,
+   "position": "front",
+   "minutes": 4,
+   "tags": [
+    "torneo",
+    "threat:vindicator",
+    "comp:linea",
+    "resp:base",
+    "food:pack",
+    "off:morale",
+    "lab:D",
+    "measuredist",
+    "arena:160",
+    "refuge:40",
+    "nostuck",
+    "refuge:house",
+    "wound:1:25",
+    "downed",
+    "carry",
+    "downed:ignored",
+    "carry:v2",
+    "carry:calm:12"
+   ],
+   "note": "F662: copia de t660-r5-c12 con rojo 8 vindicadores",
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "mix:shield=2,archer=2",
+    "rank": 1
+   },
+   "red": {
+    "kind": "minecraft:vindicator",
+    "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t663-off",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "ring",
+   "minutes": 3,
+   "tags": [
+    "torneo"
+   ],
+   "note": "F663: rojo de mirror-melee-20 (8 Rally melee rango 0, centro) contra 24 en anillo a 20 b, moral on",
+   "blue": {
+    "kind": "guard",
+    "count": 24,
+    "role": "melee",
+    "rank": 0
+   },
+   "red": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 0,
+    "formation": "CIRCLE"
+   }
+  },
+  {
+   "id": "t663-on",
+   "terrain": "flat",
+   "distance": 20,
+   "position": "ring",
+   "minutes": 3,
+   "tags": [
+    "torneo",
+    "surrender:on"
+   ],
+   "note": "F663: rojo de mirror-melee-20 (8 Rally melee rango 0, centro) contra 24 en anillo a 20 b, moral on",
+   "blue": {
+    "kind": "guard",
+    "count": 24,
+    "role": "melee",
+    "rank": 0
+   },
+   "red": {
+    "kind": "guard",
+    "count": 8,
+    "role": "melee",
+    "rank": 0,
+    "formation": "CIRCLE"
    }
   }
  ]

@@ -82,7 +82,9 @@ public final class OrderGhost {
 
     /** The ground anchor: the face of the block the crosshair points at (<= REACH), else the player's own block. */
     private static Vec3 anchor(Minecraft mc) {
-        HitResult hit = mc.player.pick(REACH, 1.0F, false);
+        // F661: from the eagle's view the ground is aimed from the sky camera (straight down, under the crosshair)
+        net.minecraft.world.entity.Entity eye = EagleView.active() ? EagleView.camera() : mc.player;
+        HitResult hit = eye.pick(EagleView.active() ? REACH + EagleView.MAX : REACH, 1.0F, false);
         if (hit instanceof BlockHitResult bh && hit.getType() == HitResult.Type.BLOCK) {
             BlockPos p = bh.getBlockPos().relative(bh.getDirection());
             return Vec3.atBottomCenterOf(p);

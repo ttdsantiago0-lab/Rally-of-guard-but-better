@@ -2683,3 +2683,18 @@ captures and exhaustive switches still checked). Every new system has a `RallyCo
   leaves alone a running path that already ends within 3 blocks of the target. Sim tag `off:closerYield` switches it
   off; `perf:closerYield` is now a no-op. `SimExtras.begin/finish` set/restore the default. `simCloserReuse` stays off.
   Verdict = regression (`regresion`, seed 17600) with 0 red rows and `act:closerYield` > 0; if red, revert the flag.
+
+## 48. F661 eagle's view, F663 surrender of the surrounded (2026-12-26) — NOT compiled locally (CI build is the proof)
+- F661 (client only, `client/EagleView`): in general mode, numpad 5 (`GeneralMode.EAGLE`) opens a top-down view.
+  API: `Minecraft#setCameraEntity` with a client-only `Marker` never added to the level (Camera#setup lerps the entity's
+  xo/getX and view rotation; Neo's LevelRenderer patch draws the local player when it isn't the camera; vanilla
+  `LocalPlayer#isControlledCamera` keeps the body still). `ViewportEvent.ComputeCameraAngles` sets angles only, so not
+  used. Known cost: vanilla's hotbar/health HUD hides (it draws only for a player camera). `OrderGhost` aims from the
+  sky camera while the view is open. Key `[ui] eagleView` (true). No mixin.
+- F663 (`morale/Surrender`, key `[morale] surrender` = false, sim tag `surrender:on`): broken + surrounded (enemies in
+  3 of 4 quadrants within 12, allies < 1/3 of them) for 3 s -> target null, `GuardModes.postHere`, persistent tag
+  `rallyguard:surrendered`; the stance gate refuses targets for and at a surrendered guard (null still passes),
+  `wouldAccept` rejects it, the stance loop skips it; hurt by an enemy-side guard = surrender ends. Sim: surrendered
+  guards are out of the fight for the end and the winner (survivors still count them); position `ring` (red centre,
+  blue on a circle of radius `distance`). Extra `surrendered`, `surrenderAtS`, `postSurrenderHits`, `surrenderBroken`,
+  `surrenderedEndRed/Blue`.

@@ -49,6 +49,8 @@ public final class GeneralMode {
             key("retreat", GLFW.GLFW_KEY_KP_4),
             key("fire", GLFW.GLFW_KEY_KP_0),
     };
+    /** F661: the eagle's view on / off ({@link EagleView}; acts only in general mode and with {@code [ui] eagleView}). */
+    public static final KeyMapping EAGLE = key("eagle", GLFW.GLFW_KEY_KP_5);
     private static final String[] ORDERS = {"HOLD", "REFORM", "RECALL", "RETIRARSE", "FIRE"}; // F651: HUIR = RETIRARSE, no key of its own
 
     private static boolean active;
@@ -66,6 +68,7 @@ public final class GeneralMode {
     public static void registerKeys(RegisterKeyMappingsEvent event) {
         event.register(TOGGLE);
         for (KeyMapping k : KEYS) event.register(k);
+        event.register(EAGLE); // F661
     }
 
     @SubscribeEvent
@@ -116,6 +119,10 @@ public final class GeneralMode {
         for (KeyMapping k : KEYS) {
             y += 10;
             g.drawString(mc.font, line(k.getTranslatedKeyMessage(), Component.translatable(k.getName())), x, y, 0xFFE0E0E0);
+        }
+        if (net.hfstack.rallyguard.config.RallyConfig.on(net.hfstack.rallyguard.config.RallyConfig.EAGLE_VIEW)) { // F661
+            y += 10;
+            g.drawString(mc.font, line(EAGLE.getTranslatedKeyMessage(), Component.translatable(EAGLE.getName())), x, y, 0xFFE0E0E0);
         }
         y += 10;
         g.drawString(mc.font, line(Component.literal("1-9"), Component.translatable("gui.rallyguard.general.forces")),

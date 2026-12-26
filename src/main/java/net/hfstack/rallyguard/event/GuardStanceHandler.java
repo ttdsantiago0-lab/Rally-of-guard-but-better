@@ -186,6 +186,11 @@ public final class GuardStanceHandler {
 
         LivingEntity newTarget = event.getNewAboutToBeSetTarget();
         if (newTarget == null) return;                    // 1. disengaging is always allowed
+        if (net.hfstack.rallyguard.morale.Surrender.is(guard) // F663: a surrendered guard takes no target,
+                || net.hfstack.rallyguard.morale.Surrender.is(newTarget)) { // and no owned guard takes one as its target
+            event.setCanceled(true);
+            return;
+        }
         if (GuardPack.isOutOfAmmo(guard)) {               // E2A B2: an empty ranged weapon doesn't fight
             event.setCanceled(true);
             return;
@@ -414,6 +419,10 @@ public final class GuardStanceHandler {
             if (guard.isRemoved() || !guard.isAlive()) continue;
             budget--;
             SafeTick.run(guard, () -> {
+                if (net.hfstack.rallyguard.morale.Surrender.is(guard)) { // F663: a surrendered guard takes no order or state
+                    if (guard.getTarget() != null) guard.setTarget(null);
+                    return;
+                }
                 long tu = Perf.t0(); // F188: ST_UPKEEP = normalize + UnitOrders + WaterSafety (two spans, same order)
                 GuardModes.normalize(guard);
                 net.hfstack.rallyguard.force.UnitOrders.applyIfNewer(level, guard); // E3A A2: versioned unit directive
@@ -439,6 +448,7 @@ public final class GuardStanceHandler {
                 long tmo = Perf.t0();
                 net.hfstack.rallyguard.morale.Morale.second(level, guard); // E3B M: morale, ≤ 1/s per guard
                 Perf.add(Perf.Sys.MORALE, tmo);
+                if (net.hfstack.rallyguard.morale.Surrender.is(guard)) return; // F663: a surrendered guard only stands
                 if (net.hfstack.rallyguard.force.SituationReports.simSliceReports) { // F60: report facts, sliced (sim only)
                     net.hfstack.rallyguard.force.SituationReports.sample(guard, level.getGameTime());
                 }

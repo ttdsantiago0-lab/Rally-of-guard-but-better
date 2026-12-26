@@ -85,6 +85,7 @@ public final class CommandTargeting {
     public static boolean wouldAccept(Guard guard, LivingEntity target) {
         if (target == null || !target.isAlive() || target == guard) return false;
         if (guard.isAlliedTo(target)) return false;
+        if (GuardOwnership.hasOwner(guard) && net.hfstack.rallyguard.morale.Surrender.is(target)) return false; // F663
         if (GuardConfig.COMMON.MobBlackList.get().contains(EntityType.getKey(target.getType()).toString())
                 && !net.hfstack.rallyguard.contract.Factions.enemies(guard, target)) return false; // E3A F1
         if (target == guard.getVehicle()) return false; // never its own mount

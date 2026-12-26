@@ -338,6 +338,7 @@ public final class Morale {
             m.value = Math.min(100.0D, m.value + 2.0D + 4.0D * (captain == null || captain == guard ? 0.5D : Leadership.score(captain) / 100.0D));
         }
         transition(level, guard, m, now, captain, casualties, rallyPoint, resting);
+        Surrender.second(level, guard); // F663: surrounded + broken 3 s -> surrenders (off by default)
     }
 
     private static double neg(Mo m, double amount, String cause) {
@@ -508,6 +509,7 @@ public final class Morale {
 
     public static void forget(UUID guardId) {
         MORALE.remove(guardId);
+        Surrender.forget(guardId);
     }
 
     public static void clearAll() {
@@ -515,5 +517,6 @@ public final class Morale {
         BROKEN.clear();
         EXAMPLES.clear();
         Cohesion.clearAll();
+        Surrender.clearAll();
     }
 }

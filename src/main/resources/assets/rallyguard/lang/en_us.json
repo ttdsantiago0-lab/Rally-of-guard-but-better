@@ -144,6 +144,7 @@
   "key.rallyguard.general.retreat": "Withdraw (horn)",
   "key.rallyguard.general.flee": "Flee",
   "key.rallyguard.general.fire": "Hold fire / Fire at will",
+  "key.rallyguard.general.eagle": "Eagle's view",
   "gui.rallyguard.general.title": "GENERAL MODE",
   "gui.rallyguard.general.exit": "leave general mode",
   "gui.rallyguard.general.forces": "choose force N",
@@ -620,5 +621,7 @@
   "rallyguard.callout.withdraw": "Back, to the refuge!",
   "rallyguard.callout.flank": "Round the flank!",
   "gui.rallyguard.ghost.hint": "Placing %s (%s guards): wheel = turn 15°, left click = order, right click / Esc = cancel",
-  "gui.rallyguard.ghost.cancelled": "Formation cancelled: no order given"
+  "gui.rallyguard.ghost.cancelled": "Formation cancelled: no order given",
+  "gui.rallyguard.eagle.title": "EAGLE'S VIEW · height %s · wheel = height · WASD = move the view",
+  "gui.rallyguard.eagle.attacked": "Under attack!"
 }
