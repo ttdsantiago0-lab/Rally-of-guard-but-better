@@ -105,7 +105,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F675]] |  | NO |
 | [[F677]] |  | (en [[Turnos 2026-12-26]]) [[F677]] (paso 5), [[F679]] y [[F680]] siguen sin veredicto; si F677 sale NO, el paso 5 se quita y se le dice a David. |
 | [[F678]] |  | HECHA |
-| [[F679]] |  | (en [[Turnos 2026-12-26]]) [[F677]] (paso 5), [[F679]] y [[F680]] siguen sin veredicto; si F677 sale NO, el paso 5 se quita y se le dice a David. |
+| [[F679]] |  | NO |
 | [[F680]] |  | (en [[Turnos 2026-12-26]]) [[F677]] (paso 5), [[F679]] y [[F680]] siguen sin veredicto; si F677 sale NO, el paso 5 se quita y se le dice a David. |
 
 ## Objetivos
