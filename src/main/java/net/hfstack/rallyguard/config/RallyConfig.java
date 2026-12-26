@@ -148,6 +148,9 @@ public final class RallyConfig {
     public static final ModConfigSpec.BooleanValue ITEM_SANDBAG;
     public static final ModConfigSpec.BooleanValue ITEM_SPEAR;
     public static final ModConfigSpec.BooleanValue ITEM_RETREAT_HORN;
+    public static final ModConfigSpec.BooleanValue ITEM_TRIBUTE;
+    public static final ModConfigSpec.BooleanValue ITEM_CONSECRATION_ALTAR;
+    public static final ModConfigSpec.IntValue CONSECRATION_DAYS;
     /** F576 (D-0030, D-0034): one chronicle line in the owner's chat when a squad's fight closes. */
     public static final ModConfigSpec.BooleanValue CHRONICLE_CHAT_LINE;
     public static final ModConfigSpec.BooleanValue CHRONICLE_LEDGER_LINES;
@@ -694,6 +697,14 @@ public final class RallyConfig {
                 .define("spear", true);
         ITEM_RETREAT_HORN = b.comment("The retreat horn: using it gives the same order as Shift+H (retreat of the selection, horn sound);",
                         "3 s cooldown").define("retreatHorn", true);
+        ITEM_TRIBUTE = b.comment("F676: Tribute (stack 7, can't go in bundles or packs). No recipe yet (how it is made is David's open",
+                        "decision): creative only. Off = the altar refuses it").define("tribute", true);
+        ITEM_CONSECRATION_ALTAR = b.comment("F676: the consecration altar - right-click it with Tribute and your nearest guard within 4 blocks of it",
+                        "gets its main-hand weapon consecrated (full weapon mastery: cadence, aim, reach..., never damage) for",
+                        "consecrationDays; it decays on its own. Off = no recipe, the altar does nothing and consecrated weapons give nothing")
+                .define("consecrationAltar", true);
+        CONSECRATION_DAYS = b.comment("F676: how long a consecration lasts, in Minecraft days (24000 ticks)")
+                .defineInRange("consecrationDays", 3, 1, 365);
         b.pop();
 
         b.comment("Optional systems (turn off to isolate a problem)").push("systems");

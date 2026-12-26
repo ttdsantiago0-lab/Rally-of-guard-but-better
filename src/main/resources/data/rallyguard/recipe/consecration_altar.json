@@ -1,0 +1,14 @@
+{
+  "neoforge:conditions": [ { "type": "rallyguard:item_enabled", "item": "consecration_altar" } ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "SSS"
+  ],
+  "key": {
+    "G": { "item": "minecraft:gold_ingot" },
+    "S": { "item": "minecraft:stone" }
+  },
+  "result": { "id": "rallyguard:consecration_altar", "count": 1 }
+}

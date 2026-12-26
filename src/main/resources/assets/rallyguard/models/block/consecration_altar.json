@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "rallyguard:block/consecration_altar_top",
+    "bottom": "rallyguard:block/consecration_altar_bottom",
+    "side": "rallyguard:block/consecration_altar_side"
+  }
+}

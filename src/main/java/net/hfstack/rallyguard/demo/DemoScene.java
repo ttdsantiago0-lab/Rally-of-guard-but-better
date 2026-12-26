@@ -422,6 +422,67 @@ public final class DemoScene {
         return b.toString();
     }
 
+    /**
+     * F675: step 5's trace for the rehearsal's notes, one entry per living demo guard after the horn - where it stands
+     * (inside the refuge or not), its Guard Villagers mode and post, its target, its squad and the squad's HQ, the
+     * force of that squad (and whether its brain still runs an operation or a plan), the unit's newest directive, and
+     * whether the player's order still shields it from automatic ones.
+     */
+    public static String refugeTrace(ServerLevel level, DemoState.Scene s) {
+        StringBuilder b = new StringBuilder();
+        double ox = s.centre.getX() + 0.5D, oz = s.centre.getZ() + 0.5D;
+        SquadRegistry squads = SquadRegistry.get(level);
+        ForceRegistry forces = ForceRegistry.get(level);
+        for (Guard g : aliveGuards(level, s)) {
+            b.append(b.length() == 0 ? "" : " | ")
+                    .append(String.format(java.util.Locale.ROOT, "(%.0f, %.0f)", g.getX() - ox, g.getZ() - oz))
+                    .append(s.inRefuge(g.getX(), g.getY(), g.getZ()) ? " dentro" : " fuera")
+                    .append(g.isFollowing() ? " SIGUE" : g.isPatrolling() ? " PUESTO" : " LIBRE");
+            BlockPos post = g.getPatrolPos();
+            if (post != null && g.isPatrolling()) {
+                b.append(String.format(java.util.Locale.ROOT, " en (%d, %d)%s a %.0f b", post.getX() - s.centre.getX(),
+                        post.getZ() - s.centre.getZ(), s.inRefuge(post.getX() + 0.5D, post.getY(), post.getZ() + 0.5D) ? " dentro" : " fuera",
+                        Math.sqrt(g.distanceToSqr(Vec3.atBottomCenterOf(post)))));
+            }
+            net.minecraft.world.level.pathfinder.Path path = g.getNavigation().getPath();
+            if (g.getNavigation().isDone() || path == null) b.append("; quieto");
+            else b.append(String.format(java.util.Locale.ROOT, "; camino a (%d, %d)%s", path.getTarget().getX() - s.centre.getX(),
+                    path.getTarget().getZ() - s.centre.getZ(), path.canReach() ? "" : " sin llegar"));
+            StringBuilder goals = new StringBuilder();
+            g.goalSelector.getAvailableGoals().forEach(w -> {
+                if (w.isRunning()) goals.append(goals.length() == 0 ? "" : ",").append(w.getGoal().getClass().getSimpleName());
+            });
+            if (goals.length() > 0) b.append(" [").append(goals).append(']');
+            net.minecraft.world.entity.LivingEntity t = g.getTarget();
+            b.append(t == null ? "; sin blanco" : String.format(java.util.Locale.ROOT, "; blanco %s a %.0f b",
+                    t.getType().toShortString(), Math.sqrt(g.distanceToSqr(t))));
+            net.minecraft.world.entity.LivingEntity hurt = g.getLastHurtByMob();
+            if (hurt != null && hurt.isAlive()) b.append(" (le pegó ").append(hurt.getType().toShortString()).append(')');
+            SquadRegistry.Squad sq = squads.squadOf(g.getUUID()).orElse(null);
+            if (sq == null) {
+                b.append("; sin escuadra");
+            } else {
+                b.append("; ").append(sq.name).append(sq.hqId == null ? " sin cuartel" : sq.hqId.equals(s.hqId) ? "" : " otro cuartel");
+                ForceRegistry.Force f = forces.find(s.owner, sq.name);
+                if (f != null) {
+                    net.hfstack.rallyguard.force.Operations.Type op = net.hfstack.rallyguard.force.Operations.current(f);
+                    b.append(", fuerza").append(op == null ? "" : " op " + op).append(Plans.active(f) != null ? " con plan" : "");
+                }
+            }
+            String key = net.hfstack.rallyguard.force.UnitOrders.unitKeyOf(level, g);
+            net.hfstack.rallyguard.force.UnitOrders.UnitOrder o = key == null ? null : net.hfstack.rallyguard.force.UnitOrders.current(key);
+            if (o != null) b.append("; directiva ").append(o.kind()).append(' ').append(o.source()).append(" '").append(o.why()).append("' hace ")
+                    .append((level.getGameTime() - o.issuedTick()) / 20).append(" s");
+            b.append(net.hfstack.rallyguard.force.UnitOrders.underPlayerOrder(g) ? "; orden del jugador" : "; sin orden del jugador")
+                    .append(net.hfstack.rallyguard.tactics.Tactics.isRetreating(g) ? "; replegándose" : "")
+                    .append(" postura ").append(net.hfstack.rallyguard.morale.Morale.limitStance(g.getUUID(),
+                            net.hfstack.rallyguard.command.InstructionRunner.effectiveStance(g.getUUID(),
+                                    net.hfstack.rallyguard.contract.StanceRegistry.get(level).stanceOf(g.getUUID()))));
+        }
+        b.append(" || enemigos: ").append(enemiesLeft(level, s));
+        return b.toString();
+    }
+
     /** Blocks between each step-6 archer and its targets. */
     public static final int[] RANGE = {35, 40, 45};
 

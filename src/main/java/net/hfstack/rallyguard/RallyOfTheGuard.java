@@ -67,6 +67,7 @@ public final class RallyOfTheGuard {
     public RallyOfTheGuard(ModContainer container, IEventBus modEventBus) {
         net.hfstack.rallyguard.block.ModBlocks.register(modEventBus); // F670: mine, sandbag, recipe condition
         ModItems.REGISTER.register(modEventBus);
+        net.hfstack.rallyguard.item.Consecration.COMPONENTS.register(modEventBus); // F676: rallyguard:consecrated
         ModEffects.REGISTER.register(modEventBus);
         ModMenus.register(modEventBus);
         modEventBus.addListener(ModItems::registerCreativeTabContents);
@@ -74,6 +75,7 @@ public final class RallyOfTheGuard {
         modEventBus.addListener(GuardVillagersConfigPatcher::onCommonSetup);
 
         NeoForge.EVENT_BUS.register(new InteractGuardHandler());
+        NeoForge.EVENT_BUS.register(net.hfstack.rallyguard.item.Consecration.class); // F676: tooltip + player-side decay
         NeoForge.EVENT_BUS.register(new RallyFriendlyFireHandler());
         NeoForge.EVENT_BUS.register(net.hfstack.rallyguard.order.Escort.class); // 2026-11-06: screening shields face the shooter
         NeoForge.EVENT_BUS.register(net.hfstack.rallyguard.combat.Testudo.class); // 2026-11-06: the testudo's roof and flanks

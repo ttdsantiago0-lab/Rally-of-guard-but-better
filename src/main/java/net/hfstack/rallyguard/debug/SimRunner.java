@@ -1249,6 +1249,7 @@ public final class SimRunner {
             if (side == 0) applyTier(g, 0); // 2026-11-08 (David): gigantes - calidad del equipo, no solo número
             if (side == 1) applyTier(g, 1); // F491 (simulation only): redTier:<mat>, same place as blue's tier
             if (side == 0) applyBlueHand(g); // F244: arsenal lab (after the tier, so the tier never replaces it)
+            if (side == 0) applyConsecrated(g); // F676 (simulation only): tag consecrated[:ticks]
             if (side == 0 && scenario.tags().contains("food:pack")) {
                 GuardPack.of(level, g.getUUID()).setItem(2, new ItemStack(Items.BREAD, 16));
             }
@@ -2007,6 +2008,28 @@ public final class SimRunner {
     private static double pursuitSum;
     private static int pursuitN;
 
+    /**
+     * F676 (simulation only): tag {@code consecrated} consecrates each blue guard's main-hand weapon at creation for
+     * {@code [items] consecrationDays}; {@code consecrated:<ticks>} for that many ticks (the decay proof). Without the tag
+     * nothing changes.
+     */
+    private static void applyConsecrated(Guard g) {
+        String v = null;
+        for (String t : scenario.tags()) {
+            if (t.equals("consecrated")) v = "";
+            else if (t.startsWith("consecrated:")) v = t.substring("consecrated:".length());
+        }
+        if (v == null) return;
+        long ticks = net.hfstack.rallyguard.item.Consecration.duration();
+        if (!v.isEmpty()) {
+            try {
+                ticks = Long.parseLong(v);
+            } catch (NumberFormatException ignored) {
+            }
+        }
+        net.hfstack.rallyguard.item.Consecration.consecrate(g.getMainHandItem(), level.getGameTime(), ticks);
+    }
+
     /** 2026-11-04: what each blue guard really carries once the fight starts ("kit:" counters in every run), so a
      *  kit silently replaced by another mod can never again pass for the composition the scenario asked for. */
     private static void kitCheck() {
@@ -2015,6 +2038,7 @@ public final class SimRunner {
             if (g.getOffhandItem().is(Items.SHIELD)) SimProbe.count(g, "kit:shield");
             if (net.hfstack.rallyguard.combat.Scutum.is(g.getOffhandItem())) SimProbe.count(g, "kit:scutum");
             if (g.getOffhandItem().is(Items.BREAD)) SimProbe.count(g, "kit:foodOffhand");
+            if (net.hfstack.rallyguard.item.Consecration.marked(g.getMainHandItem())) SimProbe.count(g, "kit:consecrated"); // F676
             if (g.getItemBySlot(EquipmentSlot.LEGS).is(Items.IRON_LEGGINGS)) SimProbe.count(g, "kit:ironLegs");
             String bt = scenario.tag("tier"); // F491: guards really wearing the scenario's tier
             if (!bt.isEmpty() && wearsTier(g, bt)) SimProbe.count(g, "kit:tier:" + bt);
@@ -2177,6 +2201,11 @@ public final class SimRunner {
         if (!reason.isEmpty()) r.notes = reason;
         if (scenario != null && scenario.tags().contains("probe:hp")) hpProbe(true); // F92: unreached T = final value
         net.hfstack.rallyguard.debug.sim.SimExtras.attributesCheck(guardsOf(0)); // E3B S: no stat ever changes
+        if (scenario != null && scenario.tags().stream().anyMatch(t -> t.equals("consecrated") || t.startsWith("consecrated:"))) {
+            int marked = 0; // F676: blue weapons still carrying the component at the end (raw, no time check: the decay proof)
+            for (Guard g : guardsOf(0)) if (net.hfstack.rallyguard.item.Consecration.marked(g.getMainHandItem())) marked++;
+            net.hfstack.rallyguard.debug.sim.SimExtras.put("consecratedLeft", marked);
+        }
         if (vip != null) escortReport();
         if (arena != null && arena.refugeDoor != null) refugeHouseEnd(); // F50
         if (arena != null && scenario != null && (scenario.tags().contains("struct") || !scenario.tag("place").isEmpty()

@@ -223,6 +223,12 @@ public final class DemoRehearsal {
                     GuardCommandNetworking.handleSetSelection(new SetSelectionC2SPayload(all), ctx());
                     GuardCommandNetworking.handleCommandKey(new CommandKeyC2SPayload(CommanderHotkeys.KEY_FIRE, true), ctx()); // Shift+H
                 }
+                // F675: 10 s and 19 s after the horn (step 5 is measured at 20 s), one entry per guard in the notes.
+                if (stepTicks == RETREAT_AT + 200 || stepTicks == RETREAT_AT + DemoGuide.REFUGE_TICKS - 20) {
+                    String trace = "Paso 5, " + (stepTicks - RETREAT_AT) / 20 + " s tras el cuerno: " + DemoScene.refugeTrace(level, s);
+                    LOG.info("[rallyguard] demo {}", trace);
+                    NOTES.add(trace);
+                }
             }
             case 7 -> {
                 if (stepTicks == ACT_AT) {

@@ -20,13 +20,15 @@ public record ItemEnabledCondition(String item) implements ICondition {
         return enabled(item);
     }
 
-    /** The {@code [items]} switch for {@code item} (mine, sandbag, spear, retreat_horn). */
+    /** The {@code [items]} switch for {@code item} (mine, sandbag, spear, retreat_horn, tribute, consecration_altar). */
     public static boolean enabled(String item) {
         return switch (item) {
             case "mine" -> RallyConfig.on(RallyConfig.ITEM_MINE);
             case "sandbag" -> RallyConfig.on(RallyConfig.ITEM_SANDBAG);
             case "spear" -> RallyConfig.on(RallyConfig.ITEM_SPEAR);
             case "retreat_horn" -> RallyConfig.on(RallyConfig.ITEM_RETREAT_HORN);
+            case "tribute" -> RallyConfig.on(RallyConfig.ITEM_TRIBUTE); // F676
+            case "consecration_altar" -> RallyConfig.on(RallyConfig.ITEM_CONSECRATION_ALTAR);
             default -> true;
         };
     }

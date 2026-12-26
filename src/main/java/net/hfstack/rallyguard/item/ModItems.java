@@ -62,6 +62,12 @@ public final class ModItems {
             () -> new SpearItem(new Item.Properties()));
     public static final DeferredHolder<Item, RetreatHornItem> RETREAT_HORN = REGISTER.register("retreat_horn",
             () -> new RetreatHornItem(new Item.Properties().stacksTo(1)));
+    // F676 (TRIBUTO.md §1): Tribute (no recipe: creative only for now) and the consecration altar; [items] tribute /
+    // consecrationAltar switch their use, never the registry.
+    public static final DeferredHolder<Item, TributeItem> TRIBUTE = REGISTER.register("tribute",
+            () -> new TributeItem(new Item.Properties().stacksTo(7)));
+    public static final DeferredHolder<Item, net.minecraft.world.item.BlockItem> CONSECRATION_ALTAR = REGISTER.register("consecration_altar",
+            () -> new net.minecraft.world.item.BlockItem(net.hfstack.rallyguard.block.ModBlocks.CONSECRATION_ALTAR.get(), new Item.Properties()));
 
     private ModItems() {
     }
@@ -76,6 +82,8 @@ public final class ModItems {
             event.accept(COMMANDERS_LEDGER.get());
         }
         if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) event.accept(SANDBAG.get()); // F670
+        if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) event.accept(TRIBUTE.get()); // F676
+        if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) event.accept(CONSECRATION_ALTAR.get());
         if (event.getTabKey() == CreativeModeTabs.COMBAT) {
             event.accept(SCUTUM_WOOD.get());
             event.accept(SCUTUM.get());
@@ -86,6 +94,8 @@ public final class ModItems {
             event.accept(MINE.get());
             event.accept(RETREAT_HORN.get());
             event.accept(SANDBAG.get());
+            event.accept(TRIBUTE.get()); // F676
+            event.accept(CONSECRATION_ALTAR.get());
         }
     }
 }

@@ -11548,6 +11548,15 @@
    ],
    "seeds": 30,
    "minutes": 3
+  },
+  "t676-tributo": {
+   "scenarios": [
+    "t676-sin",
+    "t676-con",
+    "t676-decae"
+   ],
+   "seeds": 8,
+   "minutes": 2
   }
  },
  "checks": [
@@ -183983,6 +183992,107 @@
     "role": "melee",
     "rank": 0,
     "formation": "CIRCLE"
+   }
+  },
+  {
+   "id": "t676-sin",
+   "terrain": "flat",
+   "distance": 12,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:zombie",
+    "comp:arco",
+    "resp:base",
+    "lab:A",
+    "dummy",
+    "redNbt:{NoAI:1b,Silent:1b,PersistenceRequired:1b,Health:1024.0f,attributes:[{id:\"minecraft:generic.max_health\",base:1024.0d},{id:\"minecraft:generic.armor\",base:0.0d},{id:\"minecraft:generic.knockback_resistance\",base:1.0d}]}",
+    "off:morale"
+   ],
+   "note": "F676: copia de t33-muneco-arco-hierro-g1, blue = 4, blueSpec = {'rank': 0}, tags = ['off:morale']",
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "archer",
+    "rank": 0
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 1,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t676-con",
+   "terrain": "flat",
+   "distance": 12,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:zombie",
+    "comp:arco",
+    "resp:base",
+    "lab:A",
+    "dummy",
+    "redNbt:{NoAI:1b,Silent:1b,PersistenceRequired:1b,Health:1024.0f,attributes:[{id:\"minecraft:generic.max_health\",base:1024.0d},{id:\"minecraft:generic.armor\",base:0.0d},{id:\"minecraft:generic.knockback_resistance\",base:1.0d}]}",
+    "off:morale",
+    "consecrated"
+   ],
+   "note": "F676: copia de t33-muneco-arco-hierro-g1, blue = 4, blueSpec = {'rank': 0}, tags = ['off:morale', 'consecrated']",
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "archer",
+    "rank": 0
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 1,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t676-decae",
+   "terrain": "flat",
+   "distance": 12,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "threat:zombie",
+    "comp:arco",
+    "resp:base",
+    "lab:A",
+    "dummy",
+    "redNbt:{NoAI:1b,Silent:1b,PersistenceRequired:1b,Health:1024.0f,attributes:[{id:\"minecraft:generic.max_health\",base:1024.0d},{id:\"minecraft:generic.armor\",base:0.0d},{id:\"minecraft:generic.knockback_resistance\",base:1.0d}]}",
+    "off:morale",
+    "consecrated:400"
+   ],
+   "note": "F676: copia de t33-muneco-arco-hierro-g1, blue = 4, blueSpec = {'rank': 0}, tags = ['off:morale', 'consecrated:400']",
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "archer",
+    "rank": 0
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 1,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
    }
   }
  ]

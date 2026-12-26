@@ -45,8 +45,10 @@ public final class WeaponMastery {
         Veterancy.edit(level, guard.getUUID()).weaponXp.merge(type, xp, Double::sum);
     }
 
-    /** 0..1 mastery of the weapon the guard holds now. */
+    /** 0..1 mastery of the weapon the guard holds now (1 while it is consecrated, F676). */
     public static double level(Guard guard) {
+        // F676: a consecrated weapon (altar + Tribute) is full mastery while the consecration lasts; it decays on its own
+        if (net.hfstack.rallyguard.item.Consecration.active(guard.getMainHandItem(), guard.level())) return 1.0D;
         VeterancyRegistry.Record r = Veterancy.record(guard);
         if (r == null) return 0.0D;
         Double xp = r.weaponXp.get(archetype(guard.getMainHandItem()));

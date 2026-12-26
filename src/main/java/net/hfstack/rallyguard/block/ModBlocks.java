@@ -34,6 +34,10 @@ public final class ModBlocks {
                     .sound(SoundType.METAL).pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<SandbagBlock> SANDBAG = BLOCKS.register("sandbag", () -> new SandbagBlock(
             BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(1.0F, 6.0F).sound(SoundType.WOOL)));
+    /** F676: the consecration altar (TRIBUTO.md §1). */
+    public static final DeferredBlock<ConsecrationAltarBlock> CONSECRATION_ALTAR = BLOCKS.register("consecration_altar",
+            () -> new ConsecrationAltarBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(2.0F, 6.0F)
+                    .sound(SoundType.STONE).lightLevel(st -> 7)));
 
     @SuppressWarnings("DataFlowIssue") // the vanilla idiom: no datafixer type for a mod block entity
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MineBlockEntity>> MINE_ENTITY =

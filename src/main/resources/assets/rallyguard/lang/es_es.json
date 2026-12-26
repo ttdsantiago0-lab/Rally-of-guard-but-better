@@ -724,5 +724,15 @@
   "gui.rallyguard.demo.marksman_no_edge": "Esta vez el de élite no sacó ventaja visible.",
   "gui.rallyguard.demo.marksman_off": "Ojo: los rasgos raros están apagados ([veterancy] rareTraits = false); el de élite dispara como uno normal.",
   "gui.rallyguard.demo.elf_name": "Elfo de la linde",
-  "gui.rallyguard.demo.elves_left": "Quedan %s de %s elfos en la linde: el paso termina a los 120 s, tal cual."
+  "gui.rallyguard.demo.elves_left": "Quedan %s de %s elfos en la linde: el paso termina a los 120 s, tal cual.",
+  "item.rallyguard.tribute": "Tributo",
+  "block.rallyguard.consecration_altar": "Altar de consagración",
+  "tooltip.rallyguard.tribute": "Ofrenda para el altar de consagración (se apila de 7 en 7; no cabe en bolsas ni cajas de shulker)",
+  "tooltip.rallyguard.tribute.creative": "Por ahora, solo en creativo",
+  "tooltip.rallyguard.consecration_altar": "Clic derecho con Tributo: tu guardia más cercano (a 4 bloques o menos) consagra su arma",
+  "tooltip.rallyguard.consecrated": "Consagrada · quedan %s días (maestría completa, nunca más daño)",
+  "gui.rallyguard.altar.off": "El altar está apagado ([items] consecrationAltar / tribute).",
+  "gui.rallyguard.altar.no_guard": "Ningún guardia tuyo está a %s bloques o menos del altar. No se gasta nada.",
+  "gui.rallyguard.altar.no_weapon": "%s no lleva arma. No se gasta nada.",
+  "gui.rallyguard.altar.consecrated": "%s: su %s queda consagrada durante %s días."
 }

@@ -724,5 +724,15 @@
   "gui.rallyguard.demo.marksman_no_edge": "This time the elite showed no visible edge.",
   "gui.rallyguard.demo.marksman_off": "Note: rare traits are off ([veterancy] rareTraits = false); the elite shoots like an ordinary archer.",
   "gui.rallyguard.demo.elf_name": "Elf of the treeline",
-  "gui.rallyguard.demo.elves_left": "%s of %s elves are still at the treeline: the step ends at 120 s, as it is."
+  "gui.rallyguard.demo.elves_left": "%s of %s elves are still at the treeline: the step ends at 120 s, as it is.",
+  "item.rallyguard.tribute": "Tribute",
+  "block.rallyguard.consecration_altar": "Consecration Altar",
+  "tooltip.rallyguard.tribute": "An offering for the Consecration Altar (stacks to 7; does not fit in bundles or shulker boxes)",
+  "tooltip.rallyguard.tribute.creative": "For now, creative only",
+  "tooltip.rallyguard.consecration_altar": "Right-click with Tribute: your nearest guard (within 4 blocks) gets its weapon consecrated",
+  "tooltip.rallyguard.consecrated": "Consecrated · %s days left (full weapon mastery, never more damage)",
+  "gui.rallyguard.altar.off": "The altar is switched off ([items] consecrationAltar / tribute).",
+  "gui.rallyguard.altar.no_guard": "None of your guards stands within %s blocks of the altar. Nothing spent.",
+  "gui.rallyguard.altar.no_weapon": "%s holds no weapon. Nothing spent.",
+  "gui.rallyguard.altar.consecrated": "%s's %s is consecrated for %s days."
 }
