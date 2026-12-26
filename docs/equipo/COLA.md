@@ -27,7 +27,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-12-21]] (`docs/equipo/indicaciones/Indicaciones 2026-12-21.md`)
 - [[Indicaciones 2026-12-23]] (`docs/equipo/indicaciones/Indicaciones 2026-12-23.md`)
 
-## Vivas (46)
+## Vivas (45)
 
 | Ficha | Objetivo | Estado | Fecha | Qué |
 |---|---|---|---|---|
@@ -76,13 +76,11 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F614]] | O7 | hecha | 2026-12-20 | Battle Planner v2, paso 2: pintar dónde forma cada escuadrón |
 | [[F658]] | O7 | lanzada | 2026-12-26 | La línea que se dobla: las puntas pegadas a la línea avanzan al choque |
 | [[F659]] | O7 | pendiente | 2026-12-26 | Fantasma de la orden: los puntos de la formación en el suelo antes de confirmar |
-| [[F660]] | O3 | lanzada | 2026-12-26 | Rescate en calma con una pelea que termina |
 
-## Cerradas recientes (20 de 625; todas en las notas de objetivo)
+## Cerradas recientes (20 de 626; todas en las notas de objetivo)
 
 | Ficha | Objetivo | Veredicto |
 |---|---|---|
-| [[F638]] | O7 | (en [[Turnos 2026-12-22]]) CONFIRMA |
 | [[F639]] | O7 | Veredicto (analista, 2026-12-22): prueba de vida completa; regresión VERDE pero NO PISA → `advanceCharge = true` se queda por defecto, sin cerrar la d… |
 | [[F640]] | O7 | NO MIDE |
 | [[F641]] | O7 | GUERRA DESBLOQUEA + DESCOMPASADA |
@@ -102,6 +100,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 | [[F655]] | O7 | HECHA |
 | [[F656]] | O11 | NO |
 | [[F657]] | O3 | NUNCA HAY CALMA |
+| [[F660]] | O3 | CALMA NO CUESTA |
 
 ## Objetivos
 
