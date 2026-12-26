@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-26T17:10:00Z",
+  "ultimo_turno": "2026-12-26T17:25:00Z",
   "dia": "2026-12-26",
   "turnos_hoy": {
     "orquestador": 26,
@@ -21,7 +21,7 @@
       "estancado": false
     },
     "O3": {
-      "cifra": "... 0:melee, seed 87100; sin intento | F628 HAY ESCENA solo en v8 (22-dic, seed 87100): escudo herido pelear 0,17 / huir 0,60 vivo (+3,5 EE), companeros +0,57 (+5,5 EE); huir no gana (0/30); p24 empate, p48 pelear gana; sin intento | F629 despachada (22-dic t6): 2.o lote v8 seed 88100; sin intento | F629 NO CONFIRMA por poco (22-dic, seed 88100): woundAlive +0,30 (+2,34 EE); union n=60 +0,37 (~4 EE), huir 0/60 gana; a David en #8 (t7); sin intento | 23-dic t2: David #8 funde RETIRARSE con HUIR (F651); se deja el refugio con hueco | F657 NUNCA HAY CALMA (24-dic): escenario sin final, no mide; sin intento | F660 despachada (26-dic t1): carry:calm:12 en pelea que termina (rojo 3/5), seed 31300; sin intento | F660 CALMA NO CUESTA (26-dic, seed 31300): r5 downedSaved -0,10 (-0,7 EE), techo de victoria; sin intento | F662 despachada (26-dic t2): rojo 6/8, seed 31300; sin intento | F662 NO MIDE (26-dic): la corrida termina al quedar 0 rojos (sin calma) y downed:ignored impide perder caidos; lectura de codigo 26-dic t5 -> F667 fullTime + rojo que remata, seed 31300; sin intento | F667 NO MIDE (26-dic): el caido muere en ~1,3 s, rem-c12 nunca recoge; sin intento | F668 ROMPE Y NO SE RINDE (26-dic, seed 91300): rojo quiebra 8/8, surrendered 0; clave surrender sigue apagada; sin intento | 26-dic t7: laboratorios de O3 en pausa por la demo | 26-dic t26: lectura de codigo de Surrender (2.o fallo F663+F668): allies*3<enemies imposible con 8 rojos vivos -> F684 seed 95100; sin intento",
+      "cifra": "... 0:melee, seed 87100; sin intento | F628 HAY ESCENA solo en v8 (22-dic, seed 87100): escudo herido pelear 0,17 / huir 0,60 vivo (+3,5 EE), companeros +0,57 (+5,5 EE); huir no gana (0/30); p24 empate, p48 pelear gana; sin intento | F629 despachada (22-dic t6): 2.o lote v8 seed 88100; sin intento | [...] na; a David en #8 (t7); sin intento | 23-dic t2: David #8 funde RETIRARSE con HUIR (F651); se deja el refugio con hueco | F657 NUNCA HAY CALMA (24-dic): escenario sin final, no mide; sin intento | F660 despachada (26-dic t1): carry:calm:12 en pelea que termina (rojo 3/5), seed 31300; sin intento | F660 CALMA NO CUESTA (26-dic, seed 31300): r5 downedSaved -0,10 (-0,7 EE), techo de victoria; sin intento | F662 despachada (26-dic t2): rojo 6/8, seed 31300; sin intento | F662 NO MIDE (26-dic): la corrida termina al quedar 0 rojos (sin calma) y downed:ignored impide perder caidos; lectura de codigo 26-dic t5 -> F667 fullTime + rojo que remata, seed 31300; sin intento | F667 NO MIDE (26-dic): el caido muere en ~1,3 s, rem-c12 nunca recoge; sin intento | F668 ROMPE Y NO SE RINDE (26-dic, seed 91300): rojo quiebra 8/8, surrendered 0; clave surrender sigue apagada; sin intento | 26-dic t7: laboratorios de O3 en pausa por la demo | 26-dic t26: lectura de codigo de Surrender (2.o fallo F663+F668): allies*3<enemies imposible con 8 rojos vivos -> F684 seed 95100; sin intento | F684 SE RINDEN solo r2h20 b16 (53 %, 0 golpes tras rendirse); b24 7 %; clave apagada, a David en #8; sin intento",
       "intentos": 0,
       "estancado": false
     },
@@ -41,7 +41,7 @@
       "estancado": false
     },
     "O7": {
-      "cifra": "... F645 despachada (t21): misma pinza contra rojo solo melee 14/20, seed 89900; sin intento | F645 CUESTA (22-dic, seed 89900): pinza que llega contra rojo melee m14/m20 Ē 0,946/0,844 vs asalto 1,000 (-5,4/-15,6 EE); el precio no son los arqueros rojos sino el ala retenida que no se defiende (codigo pincerMarch); intentos 1 | F646 despachada (t22): pincer:march:guard, seed 89900 | F646 INTERMEDIO (22-dic, seed 89900): march:guard - march +1,4/+1,8 EE (m20/r14), aun -1,6/-2,4 EE frente al asalto; intentos 2; CATALOGO DE LA PINZA CERRADO (llega 83-93 %, cuesta sin yunque) | F647 despachada (t23): plan 2, linea + dos alas AMBUSH (anvil2) v24/g20, seed 90100 | F647 SIN DISCRIMINACION (rango 5 vs 0: 100 %, sin bajas; plan 2 ejecuta 30/30, sin intento) | F648 despachada (t24): rojo 32/40 rango 5, seed 90200 | F648 CUESTA (22-dic, seed 90200): plan 2 contra rojo r40 yunque-asalto E -6,1 (z -2,1), victorias 83 vs 97 %, la linea no cae antes del salto; intentos 3 -> ESTANCADO, a #8 (t25) | F658 despachada (26-dic t1): la linea que se dobla (alas pegadas, anvil2) vs r40, seed 90200; pedido de David (#8) | F658 IGUAL (26-dic, seed 90200): doblez - asalto -1,9 (EE 2,2), alas pegadas recuperan +5,5 sobre yunque; prueba de vida 30/30; sin intento (sigue estancado); el flanqueo habria que buscarlo donde el asalto baje a ~50 % | F666 despachada (26-dic t5): doblez vs rojo 52/64 rango 5 (donde el asalto rompe), seed 90200; sigue estancado hasta el veredicto",
+      "cifra": "... F645 despachada (t21): misma pinza contra rojo solo melee 14/20, seed 89900; sin intento | F645 CUESTA (22-dic, seed 89900): pinza que llega contra rojo melee m14/m20 Ē 0,946/0,844 vs asalto 1,000 (-5,4/-15,6 EE); el precio no son los arqueros rojos sino el ala retenida que no se defiende (codig [...] dic, seed 89900): march:guard - march +1,4/+1,8 EE (m20/r14), aun -1,6/-2,4 EE frente al asalto; intentos 2; CATALOGO DE LA PINZA CERRADO (llega 83-93 %, cuesta sin yunque) | F647 despachada (t23): plan 2, linea + dos alas AMBUSH (anvil2) v24/g20, seed 90100 | F647 SIN DISCRIMINACION (rango 5 vs 0: 100 %, sin bajas; plan 2 ejecuta 30/30, sin intento) | F648 despachada (t24): rojo 32/40 rango 5, seed 90200 | F648 CUESTA (22-dic, seed 90200): plan 2 contra rojo r40 yunque-asalto E -6,1 (z -2,1), victorias 83 vs 97 %, la linea no cae antes del salto; intentos 3 -> ESTANCADO, a #8 (t25) | F658 despachada (26-dic t1): la linea que se dobla (alas pegadas, anvil2) vs r40, seed 90200; pedido de David (#8) | F658 IGUAL (26-dic, seed 90200): doblez - asalto -1,9 (EE 2,2), alas pegadas recuperan +5,5 sobre yunque; prueba de vida 30/30; sin intento (sigue estancado); el flanqueo habria que buscarlo donde el asalto baje a ~50 % | F666 despachada (26-dic t5): doblez vs rojo 52/64 rango 5 (donde el asalto rompe), seed 90200; sigue estancado hasta el veredicto | F666 NO MIDE (52/64 suelo) | F687 despachada (26-dic t27): doblez vs rojo 44/46/48, seed 90200; sigue estancado hasta el veredicto",
       "intentos": 3,
       "estancado": true
     },
@@ -73,10 +73,10 @@
     "Escena 1: F629 NO CONFIRMA por poco (union n=60) -> sin respuesta de David en #8.",
     "Civitas (Indicaciones 2026-12-23 punto 2): 1 capitan = F655; pendientes 2 fantasma de la orden (reusar puntos de F614), 3 linea que se dobla (O7), 4 vista del aguila, 5 rendicion del rodeado (clave apagada).",
     "F656 NO reportado a David en #8 (26-dic): war:foreign no va al juego salvo que David lo pida.",
-    "Indicaciones 2026-12-26: demo ENTREGADA en #9 (commit 8d4714a8). Falta permiso de David para instalar y sus notas. Laboratorios reabiertos el 26-dic t26."
+    "Indicaciones 2026-12-26: demo ENTREGADA en #9 (commit 8d4714a8). Falta permiso de David para instalar y sus notas. Laboratorios reabiertos el 26-dic t26.",
+    "F684 (26-dic): rendicion existe con surrender:ratio:2 + hold:20 solo con azul 16 (53 %), no con 24 (7 %); comentado en #8; clave apagada hasta que David decida."
   ],
   "despachadas": [
-    "F640 (22-dic t16, Opus): plan 3 de fidelidad, enlace PINCER (plan:pincer + u1ContactS + pincerBoth), 16 azules en 2 alas vs 10 guardias / 12 vindicadores, seed 89900",
     "F641 (22-dic t17, Opus): war:foreign solo sim (guardia ajeno hostil desde el principio), pinza/asalto contra 10 guardias en linea, seed 89900 pareada con F640",
     "F642 (22-dic t18, Opus): pinza con war:foreign a distancia 60 (rojo 10/14), arreglo de u1ContactS/u2ContactS, seed 89900",
     "F643 (22-dic t19, Opus, lectura de codigo regla 8): pinza que sostiene su MOVE (pincer:hold), seed 89900",
@@ -105,7 +105,8 @@
     "F681 (26-dic t18, Opus): demo paso 6b, altar + Tributo en la escena y el cofre, seeds 1 y 2, run 51909801601",
     "F682 (26-dic t21, Opus): mina con dueno no dana a sus amigos, t680-* seed 94300 n=16 + regresion",
     "F683 (26-dic t21, Opus): paso 5 (cuerno/refugio) sale de la demo tras F677 NO; preset demo seeds 1 y 2",
-    "F684,F685,F686 (26-dic t26, Opus; un solo ejecutor): rendicion con condicion de cerco medida (seed 95100), saco de arena contra ballestas (seed 95300), minas contra carga de vindicadores (seed 95500)"
+    "F684,F685,F686 (26-dic t26, Opus; un solo ejecutor): rendicion con condicion de cerco medida (seed 95100), saco de arena contra ballestas (seed 95300), minas contra carga de vindicadores (seed 95500)",
+    "F687 (26-dic t27, Opus): doblez vs rojo 44/46/48 rango 5 (entre techo 40 y suelo 52), seed 90200"
   ],
   "lotes_en_curso": {},
   "pendiente_fable": [
