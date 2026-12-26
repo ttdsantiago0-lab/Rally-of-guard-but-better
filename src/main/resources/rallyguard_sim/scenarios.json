@@ -11651,6 +11651,33 @@
    ],
    "seeds": 30,
    "minutes": 5
+  },
+  "t688-minas": {
+   "scenarios": [
+    "t688-minas-r10",
+    "t688-off-r10",
+    "t688-sin-r10",
+    "t688-minas-r12",
+    "t688-off-r12",
+    "t688-sin-r12",
+    "t688-minas-r14",
+    "t688-off-r14",
+    "t688-sin-r14"
+   ],
+   "seeds": 30,
+   "minutes": 2
+  },
+  "t688-sonda": {
+   "scenarios": [
+    "t688-minas-r10",
+    "t688-off-r10",
+    "t688-minas-r12",
+    "t688-off-r12",
+    "t688-minas-r14",
+    "t688-off-r14"
+   ],
+   "seeds": 3,
+   "minutes": 2
   }
  },
  "checks": [
@@ -185293,6 +185320,258 @@
     "count": 48,
     "role": "melee",
     "rank": 5
+   }
+  },
+  {
+   "id": "t688-minas-r10",
+   "terrain": "flat",
+   "distance": 32,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "arena:96",
+    "blueMines:2"
+   ],
+   "note": "F688: 8 arqueros en HOLD contra carga de 10 vindicadores, brazo minas",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "archer",
+    "rank": 0
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 10,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t688-off-r10",
+   "terrain": "flat",
+   "distance": 32,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "arena:96",
+    "blueMines:2",
+    "off:guardMines"
+   ],
+   "note": "F688: 8 arqueros en HOLD contra carga de 10 vindicadores, brazo off",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "archer",
+    "rank": 0
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 10,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t688-sin-r10",
+   "terrain": "flat",
+   "distance": 32,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "arena:96"
+   ],
+   "note": "F688: 8 arqueros en HOLD contra carga de 10 vindicadores, brazo sin",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "archer",
+    "rank": 0
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 10,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t688-minas-r12",
+   "terrain": "flat",
+   "distance": 32,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "arena:96",
+    "blueMines:2"
+   ],
+   "note": "F688: 8 arqueros en HOLD contra carga de 12 vindicadores, brazo minas",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "archer",
+    "rank": 0
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 12,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t688-off-r12",
+   "terrain": "flat",
+   "distance": 32,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "arena:96",
+    "blueMines:2",
+    "off:guardMines"
+   ],
+   "note": "F688: 8 arqueros en HOLD contra carga de 12 vindicadores, brazo off",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "archer",
+    "rank": 0
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 12,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t688-sin-r12",
+   "terrain": "flat",
+   "distance": 32,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "arena:96"
+   ],
+   "note": "F688: 8 arqueros en HOLD contra carga de 12 vindicadores, brazo sin",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "archer",
+    "rank": 0
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 12,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t688-minas-r14",
+   "terrain": "flat",
+   "distance": 32,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "arena:96",
+    "blueMines:2"
+   ],
+   "note": "F688: 8 arqueros en HOLD contra carga de 14 vindicadores, brazo minas",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "archer",
+    "rank": 0
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 14,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t688-off-r14",
+   "terrain": "flat",
+   "distance": 32,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "arena:96",
+    "blueMines:2",
+    "off:guardMines"
+   ],
+   "note": "F688: 8 arqueros en HOLD contra carga de 14 vindicadores, brazo off",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "archer",
+    "rank": 0
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 14,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   }
+  },
+  {
+   "id": "t688-sin-r14",
+   "terrain": "flat",
+   "distance": 32,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "arena:96"
+   ],
+   "note": "F688: 8 arqueros en HOLD contra carga de 14 vindicadores, brazo sin",
+   "blue": {
+    "kind": "guard",
+    "count": 8,
+    "role": "archer",
+    "rank": 0
+   },
+   "red": {
+    "kind": "vindicator",
+    "count": 14,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
    }
   }
  ]
