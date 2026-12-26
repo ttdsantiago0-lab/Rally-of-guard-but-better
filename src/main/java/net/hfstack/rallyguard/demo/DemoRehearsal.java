@@ -53,10 +53,15 @@ import java.util.function.Supplier;
  * sandbags from that inventory with the item's own use (so the placement event records them) and sends, per squad,
  * the same {@code planner_action} "execute" payload the Battle Planner screen sends after painting (the painting itself
  * is client-only: "sin probar a la vista"); step 6 only watches. The summary adds step 6's line.
+ * <p>
+ * F672: step 7 sends each squad towards the treeline with the ghost's muster (lancers forward, archers behind them,
+ * both facing south) and lets the fight run; its cap is past the guide's 120 s, so the guide itself ends the step and
+ * the summary says whether the chronicle and the report came out.
  */
 public final class DemoRehearsal {
     private static final Logger LOG = LogUtils.getLogger();
-    private static final int STEP_CAP = 120 * 20, TABLE_CAP = 180 * 20, ACT_AT = 40, REPEAT_AT = 60, RETREAT_AT = 120;
+    private static final int STEP_CAP = 120 * 20, TABLE_CAP = 180 * 20, ACT_AT = 40, REPEAT_AT = 60, RETREAT_AT = 120,
+            ELVES_CAP = 150 * 20;
 
     /** Step titles for the summary (a dedicated server may not resolve the mod's lang files). */
     private static final String[] TITLES = {"", "Los ítems nuevos", "Formar una línea", "Mover las dos escuadras desde arriba",
@@ -192,8 +197,8 @@ public final class DemoRehearsal {
                 if (stepTicks == ACT_AT) {
                     // Each squad to its own spot with the ghost's anchor (what the eagle's view + ghost send).
                     // 7 blocks from step 2's line (z + 9), 6+ from the refuge's door (z - 3): step 5 is a real walk.
-                    musterAt(level, DemoScene.alive(level, s.lancers), cx - 6, cz + 2);
-                    musterAt(level, DemoScene.alive(level, s.archers), cx + 6, cz + 2);
+                    musterAt(level, DemoScene.alive(level, s.lancers), cx - 6, cz + 2, 180);
+                    musterAt(level, DemoScene.alive(level, s.archers), cx + 6, cz + 2, 180);
                 }
             }
             case 5 -> {
@@ -213,10 +218,18 @@ public final class DemoRehearsal {
                     GuardCommandNetworking.handleCommandKey(new CommandKeyC2SPayload(CommanderHotkeys.KEY_FIRE, true), ctx()); // Shift+H
                 }
             }
+            case 7 -> {
+                if (stepTicks == ACT_AT) {
+                    // "Manda tus escuadras": lancers to (-5, +18), archers to (+5, +12), facing the treeline (yaw 0).
+                    musterAt(level, DemoScene.alive(level, s.lancers), cx - 5, cz + 18, 0);
+                    musterAt(level, DemoScene.alive(level, s.archers), cx + 5, cz + 12, 0);
+                    NOTES.add("Paso 7: " + s.elfBand + " elfos en la linde, " + s.treesPlanted + " árboles plantados; escuadras mandadas");
+                }
+            }
             default -> {
             }
         }
-        int cap = s.step == 4 ? TABLE_CAP : STEP_CAP;
+        int cap = s.step == 4 ? TABLE_CAP : s.step == 7 ? ELVES_CAP : STEP_CAP;
         if (stepTicks >= cap && s.step >= 1 && s.step <= DemoState.STEPS) {
             TIMED_OUT[s.step] = true;
             NOTES.add("Paso " + s.step + ": no se completó en " + cap / 20 + " s" + (s.step == 4 ? " (" + tableState(level, s) + ")" : ""));
@@ -309,13 +322,13 @@ public final class DemoRehearsal {
                 + DemoScene.minesGone(level, s) + ", sacos " + s.sandbagsPlaced;
     }
 
-    private static void musterAt(ServerLevel level, List<Guard> squad, int x, int z) {
+    private static void musterAt(ServerLevel level, List<Guard> squad, int x, int z, int yaw) {
         if (squad.isEmpty() || player == null) return;
         int y = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
         List<Integer> ids = ids(squad);
         GuardCommandNetworking.handleSetSelection(new SetSelectionC2SPayload(ids), ctx());
         GuardCommandNetworking.handleIssueMusterOrder(new IssueMusterOrderC2SPayload(ids,
-                new Destination(x, y, z, 180), "LINE" + IssueMusterOrderC2SPayload.AT_SUFFIX), ctx());
+                new Destination(x, y, z, yaw), "LINE" + IssueMusterOrderC2SPayload.AT_SUFFIX), ctx());
     }
 
     private static void placeCommander(ServerLevel level, int x, int z, float yaw) {
@@ -359,7 +372,7 @@ public final class DemoRehearsal {
         Path dir = Paths.get("rally-sim", batch);
         Files.createDirectories(dir);
         StringBuilder md = new StringBuilder();
-        md.append("# Ensayo de `/rally demo` (F669 + F671)\n\n");
+        md.append("# Ensayo de `/rally demo` (F669 + F671 + F672)\n\n");
         md.append("Lote ").append(batch).append(" · jugador falso del CI · tope ").append(STEP_CAP / 20).append(" s por paso\n\n");
         if (buildError != null) {
             md.append("**Escena no armada:** ").append(buildError).append("\n\n");
@@ -393,6 +406,10 @@ public final class DemoRehearsal {
         md.append("\n");
         md.append("Paso 6 (rasgo raro, Tirador de élite frente a arquero normal, mismo arco, blancos a 35/40/45 b): ")
                 .append(scene == null || scene.detail[6] == null ? "sin dato" : scene.detail[6]).append("\n\n");
+        md.append("Paso 7 (banda de elfos de la linde, esqueletos con arco y cuero verde): ")
+                .append(scene == null || scene.detail[7] == null ? "sin dato" : scene.detail[7]).append(" · informe ")
+                .append(scene != null && scene.reportLines > 0 ? "sí" : "no").append(" · crónica ")
+                .append(scene != null && scene.chronicleLines > 0 ? "sí" : "no").append("\n\n");
         if (cleanup != null) {
             md.append("Limpieza: ").append(cleanup.blocks()).append(" bloques registrados, ")
                     .append(cleanup.wrongBlocks().size()).append(" distintos de su estado previo, ")

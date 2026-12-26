@@ -711,8 +711,8 @@
   "gui.rallyguard.demo.step.6.todo": "observe os dois arqueiros na borda sul do campo: o da esquerda é Atirador de elite (traço raro), o da direita um comum, com o mesmo arco, contra alvos a 35-45 blocos.",
   "gui.rallyguard.demo.step.6.expect": "aos 60 s (ou quando os alvos caírem) o chat diz quantos acertos cada um fez e a que distância média.",
   "gui.rallyguard.demo.step.7.title": "Os elfos da floresta",
-  "gui.rallyguard.demo.step.7.todo": "resista a um bando de arqueiros que ataca da orla da mata.",
-  "gui.rallyguard.demo.step.7.expect": "no fim, a crônica e o relatório.",
+  "gui.rallyguard.demo.step.7.todo": "os elfos atacam da floresta: mande seus esquadrões (olhe para um elfo e aperte %s para atacar, ou abra o Livro %s).",
+  "gui.rallyguard.demo.step.7.expect": "a luta termina quando não resta nenhum elfo, ou aos 120 s (então diz quantos restam); depois, uma linha de crônica por esquadrão e o relatório de batalha.",
   "gui.rallyguard.demo.item_off": "%s está desligado na configuração ([items]): não está no baú.",
   "gui.rallyguard.demo.chest_none": "Todos os itens da demo estão desligados ([items]): o baú fica vazio e o passo conta como feito.",
   "gui.rallyguard.demo.painted": "Plano de \"%s\" recebido: forma onde você pintou.",
@@ -722,5 +722,7 @@
   "gui.rallyguard.demo.plain_name": "Arqueiro comum",
   "gui.rallyguard.demo.marksman_line": "Atirador de elite: %s acertos, distância média %s b · Arqueiro comum: %s acertos, distância média %s b.",
   "gui.rallyguard.demo.marksman_no_edge": "Desta vez o de elite não mostrou vantagem visível.",
-  "gui.rallyguard.demo.marksman_off": "Atenção: os traços raros estão desligados ([veterancy] rareTraits = false); o de elite atira como um comum."
+  "gui.rallyguard.demo.marksman_off": "Atenção: os traços raros estão desligados ([veterancy] rareTraits = false); o de elite atira como um comum.",
+  "gui.rallyguard.demo.elf_name": "Elfo da orla",
+  "gui.rallyguard.demo.elves_left": "Restam %s de %s elfos na orla: o passo termina aos 120 s, tal como está."
 }

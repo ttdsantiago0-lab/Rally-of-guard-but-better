@@ -195,8 +195,13 @@ public final class DemoScene {
         DemoState.get(level).setDirty();
     }
 
-    /** Removes step 5's enemy (whatever of it is still alive). */
+    /** Removes the step's enemy (whatever of it is still alive), and first the arrows and bolts it shot (F672). */
     public static void disarmEnemy(ServerLevel level, DemoState.Scene s) {
+        AABB box = new AABB(s.centre).inflate(HALF + 40, 24, HALF + 40);
+        for (Projectile p : level.getEntitiesOfClass(Projectile.class, box)) {
+            Entity owner = p.getOwner();
+            if (owner != null && s.enemies.contains(owner.getUUID())) p.discard();
+        }
         for (UUID id : s.enemies) {
             Entity e = level.getEntity(id);
             if (e != null) e.discard();
@@ -413,6 +418,83 @@ public final class DemoScene {
         s.plain = null;
     }
 
+    // ==== F672: step 7 (the band of the treeline) ====
+
+    /** Blocks south of the centre: the treeline, and the elves just in front of it (34 b from the refuge's middle). */
+    public static final int TREELINE_DZ = 31, ELF_DZ = 28, ELF_COUNT = 7;
+
+    /**
+     * Step 7: a strip of nine oaks along the south treeline (recorded like every demo block, so limpiar takes them
+     * away; planted once per scene - a tree stops where something is already there), then seven skeletons with bows
+     * in front of it: "Elf of the treeline", green leather (the helmet unbreakable, so the sun never burns them),
+     * set on the nearest demo guard. Vanilla AI: they shoot, and walk in to about 15 blocks when out of reach.
+     */
+    public static void armElves(ServerLevel level, DemoState.Scene s) {
+        int cx = s.centre.getX(), cz = s.centre.getZ();
+        if (s.treesPlanted == 0) {
+            for (int i = 0; i < 9; i++) {
+                int x = cx - 12 + i * 3, z = cz + TREELINE_DZ + (i % 2) * 2;
+                if (plantTree(level, s, x, z)) s.treesPlanted++;
+            }
+        }
+        List<Guard> ours = aliveGuards(level, s);
+        for (int i = 0; i < ELF_COUNT; i++) {
+            BlockPos pos = GuardPosts.standableNear(level, new Vec3(cx - 6 + i * 2 + 0.5D, s.centre.getY(), cz + ELF_DZ + 0.5D));
+            if (GuardPosts.isWet(level, pos)) continue;
+            net.minecraft.world.entity.monster.Skeleton e = EntityType.SKELETON.create(level);
+            if (e == null) continue;
+            e.moveTo(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D, 180.0F, 0.0F);
+            e.setYHeadRot(180.0F);
+            e.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.BOW));
+            ItemStack helmet = green(Items.LEATHER_HELMET);
+            helmet.set(DataComponents.UNBREAKABLE, new net.minecraft.world.item.component.Unbreakable(false));
+            e.setItemSlot(EquipmentSlot.HEAD, helmet);
+            e.setItemSlot(EquipmentSlot.CHEST, green(Items.LEATHER_CHESTPLATE));
+            e.setItemSlot(EquipmentSlot.LEGS, green(Items.LEATHER_LEGGINGS));
+            e.setItemSlot(EquipmentSlot.FEET, green(Items.LEATHER_BOOTS));
+            for (EquipmentSlot slot : EquipmentSlot.values()) e.setDropChance(slot, 0.0F);
+            e.setCustomName(Component.translatable("gui.rallyguard.demo.elf_name"));
+            e.setPersistenceRequired();
+            if (!level.addFreshEntity(e)) continue;
+            s.enemies.add(e.getUUID());
+            Guard nearest = null;
+            for (Guard g : ours) if (nearest == null || g.distanceToSqr(e) < nearest.distanceToSqr(e)) nearest = g;
+            if (nearest != null) e.setTarget(nearest);
+        }
+        s.elfBand = s.enemies.size();
+        DemoState.get(level).setDirty();
+    }
+
+    private static ItemStack green(Item item) {
+        ItemStack st = new ItemStack(item);
+        st.set(DataComponents.DYED_COLOR, new net.minecraft.world.item.component.DyedItemColor(0x3B6E2A, false));
+        return st;
+    }
+
+    /** One small oak: four logs and a crown of persistent leaves (they never decay); false if the trunk can't stand. */
+    private static boolean plantTree(ServerLevel level, DemoState.Scene s, int x, int z) {
+        int y = surface(level, x, z);
+        BlockPos base = new BlockPos(x, y, z);
+        if (!level.getFluidState(base.below()).isEmpty() || !level.getBlockState(base.below()).isFaceSturdy(level, base.below(), Direction.UP)) {
+            return false;
+        }
+        if (!place(level, s, base, Blocks.OAK_LOG.defaultBlockState())) return false;
+        for (int k = 1; k < 4; k++) place(level, s, base.above(k), Blocks.OAK_LOG.defaultBlockState());
+        BlockState leaves = Blocks.OAK_LEAVES.defaultBlockState().setValue(net.minecraft.world.level.block.LeavesBlock.PERSISTENT, true);
+        for (int dy = 2; dy <= 5; dy++) {
+            int r = dy <= 3 ? 2 : 1;
+            for (int dx = -r; dx <= r; dx++) {
+                for (int dz = -r; dz <= r; dz++) {
+                    if (dx == 0 && dz == 0 && dy <= 3) continue; // the trunk
+                    if (r == 2 && Math.abs(dx) == 2 && Math.abs(dz) == 2) continue; // round the corners
+                    if (dy == 5 && dx != 0 && dz != 0) continue; // a plus on top
+                    place(level, s, new BlockPos(x + dx, y + dy, z + dz), leaves);
+                }
+            }
+        }
+        return true;
+    }
+
     /** A demo block (mine or sandbag) the owner placed inside the scene: recorded so limpiar puts back what was there. */
     public static void recordPlaced(ServerLevel level, DemoState.Scene s, BlockPos pos, BlockState was, BlockState placed) {
         boolean mine = placed.is(ModBlocks.MINE.get()), sandbag = placed.is(ModBlocks.SANDBAG.get());
@@ -463,7 +545,7 @@ public final class DemoScene {
             e.discard();
         }
         // Arrows and bolts the demo's own guards and pillagers shot.
-        AABB box = new AABB(s.centre).inflate(HALF + 24, 16, HALF + 24);
+        AABB box = new AABB(s.centre).inflate(HALF + 40, 24, HALF + 40); // F672: the treeline is 31-33 b south
         for (Projectile p : level.getEntitiesOfClass(Projectile.class, box)) {
             Entity owner = p.getOwner();
             if (owner != null && s.allEntities().contains(owner.getUUID())) p.discard();

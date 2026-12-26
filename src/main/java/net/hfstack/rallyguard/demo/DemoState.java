@@ -84,6 +84,16 @@ public final class DemoState extends SavedData {
         public UUID elite, plain;
         public final int[] hits = new int[2];
         public final double[] hitDistance = new double[2];
+        /** F672 step 7: the band's size, each squad's living members when it began, trees planted (any time). */
+        public int elfBand, lancersAtStart, archersAtStart, treesPlanted;
+        /** F672 step 7: elves killed per demo guard (and its name), demo guards fallen in the fight (id -> name). */
+        public final Map<UUID, Integer> elfKills = new HashMap<>();
+        public final Map<UUID, String> elfNames = new HashMap<>();
+        public final Map<UUID, String> elfFallen = new LinkedHashMap<>();
+        /** F672 step 7: what the end of the fight showed - report lines sent, chronicle lines sent. */
+        public int reportLines, chronicleLines;
+        /** F672 step 7: how each elf died (damage type / killer type), for the CI summary. */
+        public final Map<String, Integer> elfDeaths = new java.util.TreeMap<>();
 
         public Scene(UUID owner, BlockPos centre) {
             this.owner = owner;

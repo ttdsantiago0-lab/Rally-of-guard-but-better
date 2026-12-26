@@ -66,16 +66,23 @@ import java.util.concurrent.ConcurrentHashMap;
  *     blocks; at 60 s (or when every target is down) one chat line gives each one's hits and mean hit distance, as it
  *     is (no edge = it says so).</li>
  * </ul>
- * Step 7 is pending (a later ficha) and is skipped with a line. If every demo guard is dead, the squads
+ * F672 adds <b>7</b> - a band of seven "elves of the treeline" (skeletons with bows in green leather) in front of a strip
+ * of oaks 31-33 blocks south; it completes when none is left or at 120 s (then it says how many are left). At its end
+ * the chat shows one chronicle line per squad and the battle report, in the F576 / F630 format and keys, from the
+ * guide's own count of this fight (kills per guard, fallen, who is back) - so it also shows in the rehearsal, where
+ * the real chronicle never runs. If every demo guard is dead, the squads
  * come back and the step starts over. At the end: a summary and two chat buttons per step that write
  * {@code rallyguard-demo-notas.txt} in the game folder.
  */
 public final class DemoGuide {
-    public static final int[] BUILT = {1, 2, 3, 4, 5, 6};
+    public static final int[] BUILT = {1, 2, 3, 4, 5, 6, 7};
     /** F671 step 6: how long the shooting lasts at most, in ticks. */
     public static final int RANGE_TICKS = 60 * 20;
     /** F671 step 6: the two archers being measured (a cheap first filter for every damage event). */
     private static final Set<UUID> SHOOTERS = ConcurrentHashMap.newKeySet();
+    /** F672 step 7: how long the fight lasts at most, in ticks; owners whose scene is in step 7 (a cheap event filter). */
+    public static final int ELVES_TICKS = 120 * 20;
+    private static final Set<UUID> ELVES_ON = ConcurrentHashMap.newKeySet();
     private static final int CHECK_EVERY = 10, BAR_EVERY = 40;
     /** Fake players of the CI rehearsal (not in the player list), by id. */
     private static final Map<UUID, ServerPlayer> FAKE = new ConcurrentHashMap<>();
@@ -130,6 +137,7 @@ public final class DemoGuide {
             SHOOTERS.clear();
             DemoScene.disarmRange(level, s);
         }
+        if (s.step == 7) ELVES_ON.remove(s.owner);
     }
 
     /** Starts (or starts over) the current step: its enemy, its clock, its chat line. */
@@ -179,6 +187,18 @@ public final class DemoGuide {
                     p.sendSystemMessage(Component.translatable("gui.rallyguard.demo.marksman_off").withStyle(ChatFormatting.GRAY));
                 }
             }
+            case 7 -> { // F672: the band of the treeline
+                s.elfKills.clear();
+                s.elfNames.clear();
+                s.elfFallen.clear();
+                s.elfDeaths.clear();
+                s.reportLines = 0;
+                s.chronicleLines = 0;
+                s.lancersAtStart = DemoScene.alive(level, s.lancers).size();
+                s.archersAtStart = DemoScene.alive(level, s.archers).size();
+                DemoScene.armElves(level, s);
+                ELVES_ON.add(s.owner);
+            }
             default -> {
             }
         }
@@ -215,6 +235,7 @@ public final class DemoGuide {
                 p.sendSystemMessage(Component.translatable("gui.rallyguard.demo.marksman_no_edge").withStyle(ChatFormatting.GRAY));
             }
         }
+        if (s.step == 7) battleEnd(p, p.serverLevel(), s);
         advance(p, s);
     }
 
@@ -269,6 +290,7 @@ public final class DemoGuide {
             case 3 -> Component.translatable(key, keyOf("key.rallyguard.general_mode"), keyOf("key.rallyguard.general.eagle"),
                     keyOf("key.rallyguard.command"));
             case 5 -> Component.translatable(key, keyOf("key.sneak"), keyOf("key.rallyguard.fire"));
+            case 7 -> Component.translatable(key, keyOf("key.rallyguard.command"), keyOf("key.rallyguard.ledger"));
             default -> Component.translatable(key);
         };
     }
@@ -314,6 +336,104 @@ public final class DemoGuide {
         }
     }
 
+    /** F672 step 7: an elf killed by a demo guard (counted for it), or a demo guard fallen in the fight. */
+    @SubscribeEvent
+    public void onDeath(net.neoforged.neoforge.event.entity.living.LivingDeathEvent event) {
+        if (ELVES_ON.isEmpty() || !(event.getEntity().level() instanceof ServerLevel level)) return;
+        UUID dead = event.getEntity().getUUID();
+        for (DemoState.Scene s : DemoState.get(level).scenes()) {
+            if (s.step != 7) continue;
+            if (s.enemies.contains(dead)) {
+                net.minecraft.world.entity.Entity by = event.getSource().getEntity();
+                s.elfDeaths.merge(event.getSource().getMsgId() + "/" + (by == null ? "-" : by.getType().toShortString()), 1, Integer::sum);
+                if (event.getSource().getEntity() instanceof Guard g && s.guards.contains(g.getUUID())) {
+                    s.elfKills.merge(g.getUUID(), 1, Integer::sum);
+                    s.elfNames.put(g.getUUID(), g.getName().getString());
+                }
+            } else if (s.guards.contains(dead)) {
+                s.elfFallen.put(dead, event.getEntity().getName().getString());
+            }
+        }
+    }
+
+    /** F672 step 7: the elves drop nothing (no bones or arrows left in the scene after limpiar). */
+    @SubscribeEvent
+    public void onDrops(net.neoforged.neoforge.event.entity.living.LivingDropsEvent event) {
+        if (ELVES_ON.isEmpty() || !(event.getEntity().level() instanceof ServerLevel level)) return;
+        for (DemoState.Scene s : DemoState.get(level).scenes()) {
+            if (s.step == 7 && s.enemies.contains(event.getEntity().getUUID())) event.setCanceled(true);
+        }
+    }
+
+    /**
+     * F672, end of step 7: what is left of the band (as it is), one F576 chronicle line per squad, then the F630
+     * battle report - same translation keys and layout, filled from this fight's own count.
+     */
+    private static void battleEnd(ServerPlayer p, ServerLevel level, DemoState.Scene s) {
+        long seconds = Math.max(1L, (level.getGameTime() - s.stepStart) / 20L);
+        int left = DemoScene.livingCount(level, s.enemies);
+        if (left > 0) {
+            p.sendSystemMessage(Component.translatable("gui.rallyguard.demo.elves_left", left, s.elfBand).withStyle(ChatFormatting.RED));
+        }
+        String outcome = left == 0 ? "clear" : "contact";
+        String[] names = {s.lancersName, s.archersName};
+        List<Set<UUID>> squads = List.of(s.lancers, s.archers);
+        int[] size = {s.lancersAtStart, s.archersAtStart}, back = new int[2];
+        for (int k = 0; k < 2; k++) {
+            back[k] = DemoScene.alive(level, squads.get(k)).size();
+            if (size[k] < 1) continue;
+            p.sendSystemMessage(Component.translatable("rallyguard.chronicle.line", names[k], seconds, back[k], size[k],
+                    Component.translatable("rallyguard.chronicle." + outcome), standout(level, s, squads.get(k), "rallyguard.chronicle.standout"))
+                    .withStyle(ChatFormatting.GRAY));
+            s.chronicleLines++;
+        }
+        int kills = 0;
+        for (int k : s.elfKills.values()) kills += k;
+        p.sendSystemMessage(Component.translatable("rallyguard.report.title", seconds, 2, back[0] + back[1], size[0] + size[1], kills)
+                .withStyle(ChatFormatting.GOLD));
+        s.reportLines = 1;
+        // Hardest hit first (lowest share back), as F630 orders them.
+        int first = (double) back[0] / Math.max(1, size[0]) <= (double) back[1] / Math.max(1, size[1]) ? 0 : 1;
+        for (int k : new int[] {first, 1 - first}) {
+            p.sendSystemMessage(Component.translatable("rallyguard.report.squad", names[k], back[k], size[k],
+                    Component.translatable("rallyguard.chronicle." + outcome), Component.empty()).withStyle(ChatFormatting.GRAY));
+            s.reportLines++;
+        }
+        Component best = standout(level, s, null, "rallyguard.report.standout");
+        Component last;
+        if (s.elfFallen.isEmpty()) {
+            last = Component.translatable("rallyguard.report.no_fallen", best);
+        } else {
+            List<String> fallen = new java.util.ArrayList<>(s.elfFallen.values());
+            Component more = fallen.size() > 5 ? Component.translatable("rallyguard.report.more", fallen.size() - 5) : Component.empty();
+            last = Component.translatable("rallyguard.report.fallen", String.join(", ", fallen.subList(0, Math.min(5, fallen.size()))), more, best);
+        }
+        p.sendSystemMessage(last.copy().withStyle(ChatFormatting.GRAY));
+        s.reportLines++;
+        if (s.detail[7] != null) {
+            s.detail[7] += "; crónica " + s.chronicleLines + " líneas, informe " + s.reportLines + " líneas, "
+                    + kills + " elfos caídos a manos de los azules; muertes de elfos (tipo/autor) " + s.elfDeaths;
+        }
+    }
+
+    /** Most kills (>= 1) among {@code squad} (null = everyone); tie -> more health now - the F576 / F630 rule. */
+    private static Component standout(ServerLevel level, DemoState.Scene s, @Nullable Set<UUID> squad, String key) {
+        UUID best = null;
+        int bestKills = 0;
+        float bestHealth = -1.0F;
+        for (Map.Entry<UUID, Integer> e : s.elfKills.entrySet()) {
+            if (squad != null && !squad.contains(e.getKey())) continue;
+            int k = e.getValue();
+            float hp = level.getEntity(e.getKey()) instanceof net.minecraft.world.entity.LivingEntity le && le.isAlive() ? le.getHealth() : 0.0F;
+            if (k > bestKills || (k == bestKills && k > 0 && hp > bestHealth)) {
+                best = e.getKey();
+                bestKills = k;
+                bestHealth = hp;
+            }
+        }
+        return best == null || bestKills < 1 ? Component.empty() : Component.translatable(key, s.elfNames.getOrDefault(best, "?"), bestKills);
+    }
+
     /** Whether the current step is set up (the CI rehearsal's "armado" column). */
     public static boolean armed(ServerLevel level, DemoState.Scene s) {
         int alive = DemoScene.aliveGuards(level, s).size();
@@ -336,6 +456,7 @@ public final class DemoGuide {
                 yield alive >= 4 && sheet && forces.find(s.owner, s.lancersName) != null && forces.find(s.owner, s.archersName) != null;
             }
             case 5 -> alive >= 4 && !s.enemies.isEmpty();
+            case 7 -> alive >= 4 && s.elfBand >= 6 && DemoScene.livingCount(level, s.enemies) >= 6;
             case 6 -> s.elite != null && s.plain != null && level.getEntity(s.elite) instanceof Guard
                     && level.getEntity(s.plain) instanceof Guard && !s.enemies.isEmpty();
             default -> alive >= 4;
@@ -397,10 +518,12 @@ public final class DemoGuide {
         if (now - s.lastBar >= BAR_EVERY) bar(p, s);
         if (s.step == 4 && s.raidIn) DemoScene.keepRaidOn(level, s, alive);
         if (s.step == 6) aimRange(level, s);
+        if (s.step == 7) DemoScene.keepRaidOn(level, s, alive); // an elf without a target turns to the nearest guard
         boolean done = switch (s.step) {
             case 1 -> chestTaken(level, s);
             case 4 -> table(p, level, s, now);
             case 6 -> now - s.stepStart >= RANGE_TICKS || (!s.enemies.isEmpty() && DemoScene.livingCount(level, s.enemies) == 0);
+            case 7 -> now - s.stepStart >= ELVES_TICKS || DemoScene.livingCount(level, s.enemies) == 0;
             case 2 -> s.lineAt >= s.stepStart && arrived(alive, s.lineAt, null) >= 4;
             case 3 -> squadMoved(level, s, s.lancers) && squadMoved(level, s, s.archers);
             case 5 -> s.retreatAt >= s.stepStart && inRefuge(alive, s) >= 1;
@@ -425,6 +548,13 @@ public final class DemoGuide {
                         + " impactos, " + mean(s, 1) + " b; blancos caídos " + (s.enemies.size() - DemoScene.livingCount(level, s.enemies))
                         + "/" + s.enemies.size() + " en " + (now - s.stepStart) / 20 + " s"
                         + (s.hits[0] <= s.hits[1] ? " (el de élite no sacó ventaja visible)" : "");
+                case 7 -> {
+                    int left = DemoScene.livingCount(level, s.enemies);
+                    yield "elfos " + s.elfBand + ", muertos " + (s.elfBand - left) + ", quedan " + left + "; azules vivos: lanceros "
+                            + DemoScene.alive(level, s.lancers).size() + "/" + s.lancersAtStart + ", arqueros "
+                            + DemoScene.alive(level, s.archers).size() + "/" + s.archersAtStart + "; árboles plantados "
+                            + s.treesPlanted + "; en " + (now - s.stepStart) / 20 + " s" + (left > 0 ? " (tope de 120 s)" : "");
+                }
                 case 2 -> arrived(alive, s.lineAt, null) + "/" + alive.size() + " en su hueco de la LÍNEA";
                 case 3 -> "lanceros " + arrived(DemoScene.alive(level, s.lancers), s.stepStart, s.startPos) + "/"
                         + DemoScene.alive(level, s.lancers).size() + ", arqueros "

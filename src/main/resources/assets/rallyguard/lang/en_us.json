@@ -711,8 +711,8 @@
   "gui.rallyguard.demo.step.6.todo": "watch the two archers at the south edge of the field: the left one is an Elite Marksman (rare trait), the right one an ordinary archer, same bow, against targets 35-45 blocks away.",
   "gui.rallyguard.demo.step.6.expect": "after 60 s (or when the targets are down) the chat says how many hits each made and at what mean distance.",
   "gui.rallyguard.demo.step.7.title": "The forest elves",
-  "gui.rallyguard.demo.step.7.todo": "hold against a band of archers attacking from the treeline.",
-  "gui.rallyguard.demo.step.7.expect": "at the end, the chronicle and the report.",
+  "gui.rallyguard.demo.step.7.todo": "the elves attack from the forest: send your squads (look at an elf and press %s to attack, or open the Ledger %s).",
+  "gui.rallyguard.demo.step.7.expect": "the fight ends when no elf is left, or at 120 s (then it says how many are left); after it, a chronicle line per squad and the battle report.",
   "gui.rallyguard.demo.item_off": "%s is off in the config ([items]): it is not in the chest.",
   "gui.rallyguard.demo.chest_none": "Every demo item is off ([items]): the chest stays empty and the step counts as done.",
   "gui.rallyguard.demo.painted": "Plan for \"%s\" received: it forms where you painted it.",
@@ -722,5 +722,7 @@
   "gui.rallyguard.demo.plain_name": "Ordinary archer",
   "gui.rallyguard.demo.marksman_line": "Elite Marksman: %s hits, mean distance %s b · Ordinary archer: %s hits, mean distance %s b.",
   "gui.rallyguard.demo.marksman_no_edge": "This time the elite showed no visible edge.",
-  "gui.rallyguard.demo.marksman_off": "Note: rare traits are off ([veterancy] rareTraits = false); the elite shoots like an ordinary archer."
+  "gui.rallyguard.demo.marksman_off": "Note: rare traits are off ([veterancy] rareTraits = false); the elite shoots like an ordinary archer.",
+  "gui.rallyguard.demo.elf_name": "Elf of the treeline",
+  "gui.rallyguard.demo.elves_left": "%s of %s elves are still at the treeline: the step ends at 120 s, as it is."
 }

@@ -711,8 +711,8 @@
   "gui.rallyguard.demo.step.6.todo": "mira a los dos arqueros del borde sur del campo: el de la izquierda es Tirador de élite (rasgo raro), el de la derecha uno normal, con el mismo arco, contra blancos a 35-45 bloques.",
   "gui.rallyguard.demo.step.6.expect": "a los 60 s (o cuando caigan los blancos) sale en el chat cuántas veces acertó cada uno y a qué distancia media.",
   "gui.rallyguard.demo.step.7.title": "Los elfos del bosque",
-  "gui.rallyguard.demo.step.7.todo": "aguanta a una banda de arqueros que ataca desde la linde.",
-  "gui.rallyguard.demo.step.7.expect": "al final, la crónica y el informe.",
+  "gui.rallyguard.demo.step.7.todo": "los elfos atacan desde el bosque: manda tus escuadras (mira a un elfo y pulsa %s para atacar, o abre el Libro %s).",
+  "gui.rallyguard.demo.step.7.expect": "la pelea termina cuando no queda ningún elfo o a los 120 s (entonces dice cuántos quedan); después, una línea de crónica por escuadra y el informe de batalla.",
   "gui.rallyguard.demo.item_off": "%s está apagado en la configuración ([items]): no está en el cofre.",
   "gui.rallyguard.demo.chest_none": "Todos los ítems de la demo están apagados ([items]): el cofre queda vacío y el paso se da por hecho.",
   "gui.rallyguard.demo.painted": "Plan de \"%s\" recibido: forma donde lo pintaste.",
@@ -722,5 +722,7 @@
   "gui.rallyguard.demo.plain_name": "Arquero normal",
   "gui.rallyguard.demo.marksman_line": "Tirador de élite: %s impactos, distancia media %s b · Arquero normal: %s impactos, distancia media %s b.",
   "gui.rallyguard.demo.marksman_no_edge": "Esta vez el de élite no sacó ventaja visible.",
-  "gui.rallyguard.demo.marksman_off": "Ojo: los rasgos raros están apagados ([veterancy] rareTraits = false); el de élite dispara como uno normal."
+  "gui.rallyguard.demo.marksman_off": "Ojo: los rasgos raros están apagados ([veterancy] rareTraits = false); el de élite dispara como uno normal.",
+  "gui.rallyguard.demo.elf_name": "Elfo de la linde",
+  "gui.rallyguard.demo.elves_left": "Quedan %s de %s elfos en la linde: el paso termina a los 120 s, tal cual."
 }
