@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-27T17:50:00Z",
+  "ultimo_turno": "2026-12-27T18:10:00Z",
   "dia": "2026-12-27",
   "turnos_hoy": {
     "orquestador": 4,
@@ -110,9 +110,7 @@
     "F693 (27-dic t2, Opus): filas de regresion que pisan advanceCharge, routTarget, spearReach, guardsPlaceMines+mineSparesOwner; sonda local antes; seeds 96100/96600; run 52144992120",
     "F694 (27-dic t3, Opus): fila de regresion que pise routTarget (sonda de 3 candidatas, seed 97100)"
   ],
-  "lotes_en_curso": {
-    "F694": "ejecutor run 52146979834 (27-dic)"
-  },
+  "lotes_en_curso": {},
   "pendiente_fable": [
     "ORDEN DE LA REVISION 2026-12-20 (cada turno de Fable toma los 2 primeros sin resolver, con sub-agentes para leer codigo en paralelo; al resolver uno, se borra de aqui). Lo anterior: estado_archivo_2026-12-20.json",
     "3. Moral desde el motor (F565 + F582, 2.o fallo; F601 salva con precio pax48 -17 pp): falta el termino de bajas de D-0031 y el estimador es ciego a refuerzos. Por defecto = David.",
