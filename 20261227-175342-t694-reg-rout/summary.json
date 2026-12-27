@@ -1,0 +1,133 @@
+{
+  "batch": "20261227-175342-t694-reg-rout",
+  "preset": "t694-reg-rout",
+  "tickrate": "sprint",
+  "runs": 61,
+  "scenarios": {
+    "t694-rout": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.9,
+        "se": 0.04
+      },
+      "redWin": {
+        "mean": 0.1,
+        "se": 0.04
+      },
+      "blueSurvivors": {
+        "mean": 16.77,
+        "se": 0.36
+      },
+      "redSurvivors": {
+        "mean": 0.2,
+        "se": 0.07
+      },
+      "blueCasualties": {
+        "mean": 3.23,
+        "se": 0.36
+      },
+      "seconds": {
+        "mean": 68.48,
+        "se": 10.6
+      },
+      "blueDamage": {
+        "mean": 455.6,
+        "se": 1.4
+      },
+      "redDamage": {
+        "mean": 159.2,
+        "se": 8.47
+      },
+      "blueAccuracy": {
+        "mean": 0.69,
+        "se": 0.01
+      },
+      "meanEnemyDist": {
+        "mean": 39.78,
+        "se": 1.82
+      },
+      "cohesion": {
+        "mean": 5.08,
+        "se": 0.06
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.15,
+        "se": 0.02
+      },
+      "perfPeakMs": {
+        "mean": 2.82,
+        "se": 0.59
+      },
+      "stuck": 0,
+      "timeouts": 6
+    },
+    "t694-rout-off": {
+      "n": 30,
+      "blueWin": {
+        "mean": 0.5,
+        "se": 0.0
+      },
+      "redWin": {
+        "mean": 0.5,
+        "se": 0.0
+      },
+      "blueSurvivors": {
+        "mean": 17.0,
+        "se": 0.33
+      },
+      "redSurvivors": {
+        "mean": 10.43,
+        "se": 0.29
+      },
+      "blueCasualties": {
+        "mean": 3.0,
+        "se": 0.33
+      },
+      "seconds": {
+        "mean": 180.0,
+        "se": 0.0
+      },
+      "blueDamage": {
+        "mean": 239.03,
+        "se": 5.11
+      },
+      "redDamage": {
+        "mean": 158.14,
+        "se": 8.77
+      },
+      "blueAccuracy": {
+        "mean": 0.84,
+        "se": 0.01
+      },
+      "meanEnemyDist": {
+        "mean": 16.84,
+        "se": 0.86
+      },
+      "cohesion": {
+        "mean": 4.9,
+        "se": 0.07
+      },
+      "retreats": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "perfMs": {
+        "mean": 0.04,
+        "se": 0.0
+      },
+      "perfPeakMs": {
+        "mean": 2.02,
+        "se": 0.58
+      },
+      "stuck": 0,
+      "timeouts": 30
+    }
+  },
+  "findings": [
+    "t694-rout-off: 30/30 corridas llegaron al tope de tiempo"
+  ]
+}
