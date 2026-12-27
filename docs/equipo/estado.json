@@ -111,7 +111,7 @@
     "F694 (27-dic t3, Opus): fila de regresion que pise routTarget (sonda de 3 candidatas, seed 97100)"
   ],
   "lotes_en_curso": {
-    "F694": "ejecutor run 52146820865 (27-dic)"
+    "F694": "ejecutor run 52146979834 (27-dic)"
   },
   "pendiente_fable": [
     "ORDEN DE LA REVISION 2026-12-20 (cada turno de Fable toma los 2 primeros sin resolver, con sub-agentes para leer codigo en paralelo; al resolver uno, se borra de aqui). Lo anterior: estado_archivo_2026-12-20.json",
