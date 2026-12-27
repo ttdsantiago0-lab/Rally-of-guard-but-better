@@ -59,7 +59,8 @@ SUITE = {
         ('t693-avance', ('win', 'alive')),   # [groups] advanceCharge, act:stallCharge
         ('t693-lanza', ('win', 'alive')),    # [items] spearReach, act:spearReach
         ('t693-minas', ('win', 'alive')),    # [items] guardsPlaceMines + mineSparesOwner, minesPlaced / mineFriendSpared
-        # routTarget y mineSparesOwner (t652-def / t686-minas-r20) no pasaron la sonda de F693: sin fila propia
+        # F694: routTarget, t652-def con azul 20 (sonda 2/2; base: lote t694-reg-rout). mineSparesOwner sigue sin fila propia
+        ('t694-rout', ('win', 'alive')),     # [combat] routTarget, act:routTarget
     ],
 }
 def _vip(e):
