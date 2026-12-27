@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-27T03:00:00Z",
+  "ultimo_turno": "2026-12-27T17:30:00Z",
   "dia": "2026-12-27",
   "turnos_hoy": {
     "orquestador": 2,
@@ -79,7 +79,6 @@
     "Revision 27-dic: issue revision-semanal con presupuesto temporal que caduca el 31-dic, turnos fallidos en CI 24-25 dic y permiso de instalar la demo (#9)."
   ],
   "despachadas": [
-    "F646 (22-dic t22, Opus): pinza con marcha que se defiende si la golpean (pincer:march:guard), m20 y r14, seed 89900",
     "F647 (22-dic t23, Opus): plan 2 de fidelidad, linea U1 + dos alas AMBUSH U2/U3 (plan:anvil2) contra 24 vindicadores y 20 guardias, seed 90100",
     "F648 (22-dic t24, Opus): plan 2 contra rojo superior (32/40 guardias rango 5), solo generador, seed 90200",
     "F649 (22-dic t25, Opus): producto, alarma de contacto en el chat con atraso (D-0034), sin lote",
@@ -108,9 +107,12 @@
     "F689 (26-dic t29, Opus): retirada ordenada sin FollowShieldGuards de GV (retreat:noFollow, mixin estrecho, clave por defecto true), seed 93100 pareada con F677 + regresion",
     "F690 (26-dic t30, Opus): minas delante de 8 arqueros en HOLD contra carga de 24/32/40 vindicadores (rehace F688), seed 95900, sonda local antes",
     "F691 (26-dic t31, Opus): retirada ordenada con puerta del blanco (retreat:gate, rechaza blancos > 3 b), seed 93100 pareada con F677/F689 + regresion",
-    "F692 (26-dic t32, Opus): 2.o lote de F691 (retreat:gate), t691-puerta-retirada seed 93700, sin Java"
+    "F692 (26-dic t32, Opus): 2.o lote de F691 (retreat:gate), t691-puerta-retirada seed 93700, sin Java",
+    "F693 (27-dic t2, Opus): filas de regresion que pisan advanceCharge, routTarget, spearReach, guardsPlaceMines+mineSparesOwner; sonda local antes; seeds 96100/96600; run 52144992120"
   ],
-  "lotes_en_curso": {},
+  "lotes_en_curso": {
+    "F693": "ejecutor run 52144992120 (27-dic)"
+  },
   "pendiente_fable": [
     "ORDEN DE LA REVISION 2026-12-20 (cada turno de Fable toma los 2 primeros sin resolver, con sub-agentes para leer codigo en paralelo; al resolver uno, se borra de aqui). Lo anterior: estado_archivo_2026-12-20.json",
     "3. Moral desde el motor (F565 + F582, 2.o fallo; F601 salva con precio pax48 -17 pp): falta el termino de bajas de D-0031 y el estimador es ciego a refuerzos. Por defecto = David.",
@@ -126,7 +128,5 @@
   "fable_hoy": 2,
   "ultimo_fable": "2026-12-21T20:20:29Z",
   "regla_escolta": "LEVANTADA por David (#5, 18-dic 16:15Z); aplicada en F564. Historia: estado_archivo_2026-12-20.json",
-  "por_despachar": [
-    "F693 (revision 27-dic): filas de regresion que pisen advanceCharge, routTarget, spearReach, guardsPlaceMines+mineSparesOwner; sonda local antes; seeds 96100/96600. Primera ficha del proximo turno."
-  ]
+  "por_despachar": []
 }
