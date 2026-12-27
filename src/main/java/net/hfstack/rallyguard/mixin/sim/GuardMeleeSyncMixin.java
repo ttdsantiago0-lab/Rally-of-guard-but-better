@@ -64,6 +64,9 @@ public abstract class GuardMeleeSyncMixin extends MeleeAttackGoal {
                 && this.mob.getSensing().hasLineOfSight(enemy)) {
             yes = true;
             cir.setReturnValue(true);
+            // F693 (sim telemetry only): a blow that only the spear's extra block allowed.
+            if (net.hfstack.rallyguard.debug.sim.SimExtras.running())
+                net.hfstack.rallyguard.debug.sim.SimExtras.count("act:spearReach");
         }
         if (yes) net.hfstack.rallyguard.combat.SpearReach.hit(guard, enemy); // GV strikes right after a "yes"
     }

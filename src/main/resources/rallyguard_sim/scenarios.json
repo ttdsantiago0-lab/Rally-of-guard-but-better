@@ -2787,7 +2787,10 @@
     "t25-vanilla-tiradores-drowned-base-r24",
     "t25-vanilla-raros-vindicator-base-r6",
     "t25-vanilla-hordas-spider-base-r24",
-    "t25-vanilla-tiradores-stray-base-r32"
+    "t25-vanilla-tiradores-stray-base-r32",
+    "t693-avance",
+    "t693-lanza",
+    "t693-minas"
    ],
    "seeds": 8,
    "minutes": 12
@@ -11723,6 +11726,24 @@
    ],
    "seeds": 30,
    "minutes": 2
+  },
+  "t693-reg-claves": {
+   "scenarios": [
+    "t693-avance",
+    "t693-lanza",
+    "t693-minas"
+   ],
+   "seeds": 30,
+   "minutes": 3
+  },
+  "t693-sonda": {
+   "scenarios": [
+    "t693-avance",
+    "t693-lanza",
+    "t693-minas"
+   ],
+   "seeds": 2,
+   "minutes": 3
   }
  },
  "checks": [
@@ -186085,6 +186106,98 @@
    },
    "id": "t691-noshield",
    "note": "F691: retirada ordenada bajo ballestas, puerta del blanco, brazo noshield"
+  },
+  {
+   "id": "t693-avance",
+   "terrain": "flat",
+   "distance": 60,
+   "position": "front",
+   "tags": [
+    "mirror",
+    "probe:hp",
+    "off:lowRetreat",
+    "melee:sync",
+    "off:group:red",
+    "tier:diamond",
+    "conf:probe",
+    "hold:firm",
+    "ordResp",
+    "unit:1",
+    "lure:4",
+    "nostuck",
+    "ordChain:MANTENER_LINEA@0,AVANZAR@20",
+    "redInstruction:MANTENER_LINEA",
+    "redTier:diamond"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 16,
+    "role": "mix:melee=10,archer=6",
+    "rank": 5
+   },
+   "red": {
+    "count": 16,
+    "role": "mix:melee=10,archer=6",
+    "rank": 0
+   },
+   "minutes": 3,
+   "note": "F693: copia de t639-g16 (control)"
+  },
+  {
+   "terrain": "flat",
+   "distance": 16,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "arena:96",
+    "blueHand:rallyguard:spear"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "melee",
+    "rank": 0
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 6,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "id": "t693-lanza",
+   "note": "F693: copia de t679-lanza (control)"
+  },
+  {
+   "terrain": "flat",
+   "distance": 20,
+   "position": "front",
+   "minutes": 2,
+   "tags": [
+    "torneo",
+    "arena:96",
+    "blueMines:2"
+   ],
+   "blue": {
+    "kind": "guard",
+    "count": 4,
+    "role": "melee",
+    "rank": 0
+   },
+   "red": {
+    "kind": "zombie",
+    "count": 8,
+    "role": "native",
+    "rank": 0,
+    "formation": "LINE",
+    "fireMode": "NORMAL",
+    "mounted": false
+   },
+   "id": "t693-minas",
+   "note": "F693: copia de t682-minas (control)"
   }
  ]
 }

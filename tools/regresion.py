@@ -55,6 +55,11 @@ SUITE = {
         ('t25-vanilla-raros-vindicator-base-r6', ('win', 'alive')),
         ('t25-vanilla-hordas-spider-base-r24', ('win', 'alive')),
         ('t25-vanilla-tiradores-stray-base-r32', ('win', 'alive')),
+        # F693: una fila por clave nueva del juego, sin etiqueta que la fuerce (base: lote t693-reg-claves)
+        ('t693-avance', ('win', 'alive')),   # [groups] advanceCharge, act:stallCharge
+        ('t693-lanza', ('win', 'alive')),    # [items] spearReach, act:spearReach
+        ('t693-minas', ('win', 'alive')),    # [items] guardsPlaceMines + mineSparesOwner, minesPlaced / mineFriendSpared
+        # routTarget y mineSparesOwner (t652-def / t686-minas-r20) no pasaron la sonda de F693: sin fila propia
     ],
 }
 def _vip(e):
