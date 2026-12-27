@@ -1,6 +1,6 @@
 {
   "pausa": false,
-  "ultimo_turno": "2026-12-26T19:10:00Z",
+  "ultimo_turno": "2026-12-27T03:00:00Z",
   "dia": "2026-12-27",
   "turnos_hoy": {
     "orquestador": 1,
@@ -62,9 +62,9 @@
       "estancado": true
     },
     "O11": {
-      "cifra": "AGA (22-dic, seed 87300): engageNear:foot +0,079 Ē (1,1 EE) frente a engageNear, gapS 0, cebo muere a 55 s; intentos 2 | F636 despachada (t12): fuego solo de cerca hold:engageNear:foot:16/24, seed 87300; si TANDA SI VICTORIA NO -> intentos 3 | F636 NO PAGA (22-dic, seed 87300): fuego a <=16/24 -0,44 E (7 EE) frente a engageNear, primer tiro a 76-85 s; 3.er fallo de 'la linea frena la carga roja' -> ESTANCADO (la cifra del juego 56/60 sigue cumplida; estancada la reserva drive()) | F652 despachada (23-dic t2): routTarget por defecto (David #7) + regresion seed 90700; sin intento | F652 VERDE (23-dic, seed 90700, 0 rojas): routTarget por defecto, #7 cerrado; sin intento | F656 NO (24-dic, seed 87300): war:foreign empeora el cebo (E -0,21, ~3,7 sigma), neutra en m80; reportado a David en #8; no va al juego | Lectura de codigo 26-dic t3 (punto 8): noneInReach/leash son geometria (rojo a 62/39 b en los muestreos), no fallo; la palanca sin medir es el radio de 4 b de holdFirm (Tactics.java:574) -> F664 hold:firmMelee:8/10, seed 87300, en por_despachar | F664 NO (26-dic, seed 87300): hold:firmMelee:8/10 actua (23-29/30) pero E no se mueve (+0,3 EE max); muertes por flecha deciden; punto 8 cerrado; sin intento (sigue estancado) | F686 despachada (26-dic t26): minas contra carga 12/20 vindicadores, seed 95500; laboratorio, sin intento | F688 NO MIDE (no lanzada: la carga <=14 muere antes de las minas) | F690 despachada (26-dic t30): carga 24/32/40, seed 95900, sonda antes; sin intento",
-      "intentos": 3,
-      "estancado": true
+      "cifra": "ada (t12): fuego solo de cerca hold:engageNear:foot:16/24, seed 87300; si TANDA SI VICTORIA NO -> intentos 3 | F636 NO PAGA (22-dic, seed 87300): fuego a <=16/24 -0,44 E (7 EE) frente a engageNear, primer tiro a 76-85 s; 3.er fallo de 'la linea frena la carga roja' -> ESTANCADO (la cifra del juego 56/60 sigue cumplida; estancada la reserva drive()) | F652 despachada (23-dic t2): routTarget por defecto (David #7) + regresion seed 90700; sin intento | F652 VERDE (23-dic, seed 90700, 0 rojas): routTarget por defecto, #7 cerrado; sin intento | F656 NO (24-dic, seed 87300): war:foreign empeora el cebo (E -0,21, ~3,7 sigma), neutra en m80; reportado a David en #8; no va al juego | Lectura de codigo 26-dic t3 (punto 8): noneInReach/leash son geometria (rojo a 62/39 b en los muestreos), no fallo; la palanca sin medir es el radio de 4 b de holdFirm (Tactics.java:574) -> F664 hold:firmMelee:8/10, seed 87300, en por_despachar | F664 NO (26-dic, seed 87300): hold:firmMelee:8/10 actua (23-29/30) pero E no se mueve (+0,3 EE max); muertes por flecha deciden; punto 8 cerrado; sin intento (sigue estancado) | F686 despachada (26-dic t26): minas contra carga 12/20 vindicadores, seed 95500; laboratorio, sin intento | F688 NO MIDE (no lanzada: la carga <=14 muere antes de las minas) | F690 despachada (26-dic t30): carga 24/32/40, seed 95900, sonda antes; sin intento | 27-dic (revision semanal): CERRADO como cumplido (56/60, E +0,60, regresion verde F624); la reserva drive() pasa a pendiente_fable",
+      "intentos": 0,
+      "estancado": false
     }
   },
   "decisiones_pendientes": [
@@ -75,7 +75,8 @@
     "F656 NO reportado a David en #8 (26-dic): war:foreign no va al juego salvo que David lo pida.",
     "Indicaciones 2026-12-26: demo ENTREGADA en #9 (commit 8d4714a8). Falta permiso de David para instalar y sus notas. Laboratorios reabiertos el 26-dic t26.",
     "F684 (26-dic): rendicion existe con surrender:ratio:2 + hold:20 solo con azul 16 (53 %), no con 24 (7 %); comentado en #8; clave apagada hasta que David decida.",
-    "F691+F692 (26-dic t33): puerta del blanco en la retirada (retreatTargetGate) aprueba una semilla, no confirma la 2.a (+2,26 EE); a David en #9 (a encender / b esperar / c 3.er lote); sin respuesta = b."
+    "F691+F692 (26-dic t33): puerta del blanco en la retirada (retreatTargetGate) aprueba una semilla, no confirma la 2.a (+2,26 EE); a David en #9 (a encender / b esperar / c 3.er lote); sin respuesta = b.",
+    "Revision 27-dic: issue revision-semanal con presupuesto temporal que caduca el 31-dic, turnos fallidos en CI 24-25 dic y permiso de instalar la demo (#9)."
   ],
   "despachadas": [
     "F646 (22-dic t22, Opus): pinza con marcha que se defiende si la golpean (pincer:march:guard), m20 y r14, seed 89900",
@@ -113,7 +114,8 @@
   "pendiente_fable": [
     "ORDEN DE LA REVISION 2026-12-20 (cada turno de Fable toma los 2 primeros sin resolver, con sub-agentes para leer codigo en paralelo; al resolver uno, se borra de aqui). Lo anterior: estado_archivo_2026-12-20.json",
     "3. Moral desde el motor (F565 + F582, 2.o fallo; F601 salva con precio pax48 -17 pp): falta el termino de bajas de D-0031 y el estimador es ciego a refuerzos. Por defecto = David.",
-    "7. Baja prioridad (no gastar turno de Fable salvo que lo de arriba este en vuelo): Remnant b8 atascado (F348 + F599 + F605, O5 cerrado); Termopilas (F462 + F517); r5h ~ r5o en AdvancedCore; v16 de mazmorra en techo; O9 por encima de 475; arquero de s4a4 (F596); HUIR frente a flee (F568); cola p90 de RETIRARSE 3,61 s; umbral riding10; tope de voleas F484; renombrar pursuitMeters; refugeLeaveCause y holdDrift miden desde el centro / la orden, no desde el puesto; pinza con retencion por distancia (F646, opcional)."
+    "7. Baja prioridad (no gastar turno de Fable salvo que lo de arriba este en vuelo): Remnant b8 atascado (F348 + F599 + F605, O5 cerrado); Termopilas (F462 + F517); r5h ~ r5o en AdvancedCore; v16 de mazmorra en techo; O9 por encima de 475; arquero de s4a4 (F596); HUIR frente a flee (F568); cola p90 de RETIRARSE 3,61 s; umbral riding10; tope de voleas F484; renombrar pursuitMeters; refugeLeaveCause y holdDrift miden desde el centro / la orden, no desde el puesto; pinza con retencion por distancia (F646, opcional).",
+    "8. O11 reserva: el rojo lo mueve drive() de la sim, no ordenes del juego; medir el plan m80 contra un rojo con ordenes del juego (Rally individual) cuando haya hueco."
   ],
   "ultimo_por_rol": {
     "orquestador": "2026-12-27T02:40:49Z",
@@ -124,5 +126,7 @@
   "fable_hoy": 2,
   "ultimo_fable": "2026-12-21T20:20:29Z",
   "regla_escolta": "LEVANTADA por David (#5, 18-dic 16:15Z); aplicada en F564. Historia: estado_archivo_2026-12-20.json",
-  "por_despachar": []
+  "por_despachar": [
+    "F693 (revision 27-dic): filas de regresion que pisen advanceCharge, routTarget, spearReach, guardsPlaceMines+mineSparesOwner; sonda local antes; seeds 96100/96600. Primera ficha del proximo turno."
+  ]
 }

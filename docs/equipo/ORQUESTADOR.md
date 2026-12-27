@@ -86,3 +86,10 @@ El **primer turno del orquestador de cada domingo (UTC)** no despacha fichas: es
 5. **Antes de despachar, comprobar que el escenario puede responder** (tiene fuerza azul, la etiqueta actúa en la sim,
    la celda existe): [[F553]], [[F559]] y [[F608]] costaron un ciclo cada una por no mirarlo.
 
+## Reglas de la revisión del 2026-12-27 (orquestador; David puede revertirlas)
+
+6. **Tope por capacidad: 3 fichas por semana sin un APRUEBA.** A la 3.ª sin aprobar, la capacidad va a la lista de
+   David (issue abierto) y no recibe otra ficha esa semana (el cuerno gastó 9 en la semana del 20-dic).
+7. **Sonda obligatoria:** toda ficha con generador o escenario nuevo dice en su "Prueba de vida" la sonda local de
+   2 semillas que el ejecutor corre antes de lanzar; si no la pasa, queda NO LANZADO (como [[F690]]). Unos 13 de 82
+   escenarios de la semana no podían responder.
