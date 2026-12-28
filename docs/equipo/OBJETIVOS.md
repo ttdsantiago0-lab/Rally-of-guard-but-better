@@ -30,9 +30,9 @@ Cada objetivo se mide con n ≥ 30 por brazo, semillas pareadas, y su cifra es l
 
 | Rol | Turnos por día | Modelo |
 |---|---|---|
-| orquestador | 16 | Fable (variable `MODELO_ORQUESTADOR`) |
-| ejecutor | 20 | Sonnet u Opus (variable `MODELO_EJECUTOR`) |
-| analista | 60 | Sonnet (variable `MODELO_ANALISTA`) |
+| orquestador | 4 | Fable (variable `MODELO_ORQUESTADOR`) |
+| ejecutor | 4 | Sonnet u Opus (variable `MODELO_EJECUTOR`) |
+| analista | 5 | Sonnet (variable `MODELO_ANALISTA`) |
 | simulaciones | 3000 corridas | GitHub (gratis, repo público) |
 
 2026-12-10 (David, issue #4 punto 6: "aprobado, analista 60 turnos diarios"): analista 24 → 60.
@@ -52,7 +52,7 @@ presupuesto es mucho mayor, sin espera, y los tres roles corren con Fable (varia
 a lo de abajo.
 - Temporal hasta 2026-11-21T00:00Z: orquestador 32, ejecutor 40, analista 48, espera 15
 - Temporal hasta 2026-11-30T00:00Z: orquestador 32, ejecutor 48, analista 60, espera 10
-- Temporal hasta 2026-12-31T00:00Z: orquestador 32, ejecutor 48, analista 60, espera 10 (David, 2026-12-09: aprueba 60 turnos del analista)
+(2026-12-27, David: "sé un poco más medido con el uso". Se retira el presupuesto temporal que iba hasta el 31-dic; vale la tabla: 4 / 4 / 5.)
 (2026-11-17, David: "tenemos un montón de tokens hasta el viernes, dale todo lo que necesites". Caduca solo el viernes
 a medianoche UTC. Más turnos no es la meta: cada turno de Fable debe decidir algo que la cola no tenía.)
 
