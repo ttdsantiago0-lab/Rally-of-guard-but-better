@@ -124,6 +124,6 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 
 ## Bitácora
 
-[[Turnos 2026-12-21]] · [[Turnos 2026-12-22]] · [[Turnos 2026-12-23]] · [[Turnos 2026-12-24]] · [[Turnos 2026-12-26]] · [[Turnos 2026-12-27]] · [[Turnos 2026-12-28]] (las anteriores en `docs/equipo/turnos/`)
+[[Turnos 2026-12-22]] · [[Turnos 2026-12-23]] · [[Turnos 2026-12-24]] · [[Turnos 2026-12-26]] · [[Turnos 2026-12-27]] · [[Turnos 2026-12-28]] · [[Turnos 2026-12-29]] (las anteriores en `docs/equipo/turnos/`)
 
 <!-- fin del índice: lo que se escriba debajo de esta línea se migra a notas con tools/cola_grafo.py -->
