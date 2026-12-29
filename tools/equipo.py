@@ -32,6 +32,16 @@ def temporal():
     return None
 
 
+def parada():
+    """'- Parada hasta 2027-01-01T22:00Z: motivo' in OBJETIVOS.md stops every role until that time (David, 2026-12-29).
+    It expires by itself. Returns the end time while it applies, else None."""
+    for line in open(os.path.join(EQ, 'OBJETIVOS.md'), encoding='utf-8'):
+        m = re.match(r'-\s*Parada hasta (\d{4}-\d\d-\d\dT\d\d:\d\d)Z', line)
+        if m and datetime.datetime.utcnow() < datetime.datetime.strptime(m.group(1), '%Y-%m-%dT%H:%M'):
+            return m.group(1)
+    return None
+
+
 def cooldown():
     """Minutes each role must wait between two turns (OBJETIVOS.md: '| rol | turnos | ... |' plus 'Espera mínima')."""
     wait = {}
@@ -65,6 +75,9 @@ def main():
         print(__doc__)
         return 2
     rol = sys.argv[2]
+    if parada():
+        print(f'equipo parado por David hasta {parada()}Z')
+        return 1
     path = os.path.join(EQ, 'estado.json')
     st = json.load(open(path, encoding='utf-8'))
     hoy = datetime.datetime.utcnow().strftime('%Y-%m-%d')
