@@ -44,6 +44,8 @@ Versión pequeña de [[D-0029 Tributo físico, diario y local]]; sin lealtad, su
 ## 4. Listo para servidor
 - **Arranque con el modpack completo** en servidor dedicado, sin los mods que son solo de cliente: sin caídas, y con la
   lista exacta de mods para el servidor y para los jugadores en `docs/SERVIDOR.md`.
+- **Mods que David agrega al modpack:** Small Ships, Create: Infinite Railways y el que este exige, Railways Untold (distinto del
+  `railways` que ya está). Van en la prueba de arranque; genera vías en el mundo, así que se instala **antes de crear el mundo**.
 - **Dos dueños a la vez** en la regresión; guardar, apagar, encender, y que sigan guardias, escuadras, guerras y tributo.
 - **Tope de guardias por jugador** en la config; 20 por defecto en esta versión *(propuesta)*.
 - **Rendimiento** con el modpack y 4 dueños de 20 guardias. Ojo con Alex's Caves y los objetos en el suelo (F204, F210, F227).
@@ -103,6 +105,11 @@ puntos 1 a 6; los que no quepan pasan a la entrega 2.
 
 **No entran ahora, porque parecen fáciles y no lo son:** guerrillas y facciones, sueldos y lealtad, caravanas, bombardero con
 Lucky TNT, monturas voladoras, rendición, coliseo, ingenieros y artilleros.
+
+## Gasto (David, 30-dic, pidió una estimación)
+Medido el 26-dic (equivalente en precio de API): la demo costó ~52 USD; un turno de ejecutor ~3,8, de orquestador ~0,6, de
+analista ~0,2. **El ejecutor es casi todo el gasto**: fichas bien cerradas y agrupadas, y nada de reintentar lo mismo una tercera vez.
+Tope orientativo: entrega 1, 130 USD; entrega 2, 45. Si la entrega 1 va a pasarse, se recortan extras.
 
 ## Orden y cierre
 **Entrega 1 (puntos 1 a 6, más subir y disparar en barcos y los extras que quepan)** y luego **entrega 2 (mago, cañones de
