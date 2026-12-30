@@ -75,9 +75,38 @@ De [[D-0026 Roles por uso]]: mago primero, con soporte; magia rara y cara. Va **
 - Pausa entre hechizos según su costo; el rango de veteranía la acorta. Nunca un hechizo de área con aliados dentro.
 - Prueba: escuadra con mago de apoyo frente a la misma sin mago; que cure, que no dañe a los suyos.
 
+## 8. Barcos de Small Ships, versión simple
+David: "nada súper complejo; que se monten, que reconozcan que están ahí y disparen". Small Ships **no está en el modpack**:
+hay que agregarlo (NeoForge 1.21.1) en el servidor y en los cuatro clientes. Compatibilidad opcional, sin dependencia dura.
+- **Subir y bajar:** agachado + G sobre un barco llena los asientos libres con los guardias a tus órdenes; otra vez, bajan. Vale
+  también para el bote normal y, si sale gratis, los asientos de Create.
+- **Quedarse:** hoy varias órdenes los bajan (`MountDriver.dismountIfUndrivable`). Sentados, las órdenes de moverse no los
+  bajan; solo la de bajar, o si el barco se hunde. Nunca bajar al agua profunda por una orden de formación.
+- **Disparar sentados:** arcos, ballestas y pistolas contra lo que tengan a tiro, sin intentar caminar.
+- **El jugador conduce.** Los guardias no navegan en esta versión.
+- **Cañones del barco: solo en la entrega 2** y solo si el jar deja dispararlos desde el servidor sin trucos. Primero leerlo.
+
+## 9. Extras fáciles (David, 30-dic: "lo que sea fácil de resolver y no dé muchos problemas, podemos agregarlo")
+Uno por uno, cada uno con su clave de config. **Regla:** si uno falla dos veces, se quita y se sigue. Ninguno atrasa los
+puntos 1 a 6; los que no quepan pasan a la entrega 2.
+1. **Cuerno:** encender `retreatTargetGate` (F691, F692: de ~38 a ~50 % dentro a los 20 s, sin más muertos). Decisión del
+   issue #9, opción (a). No vuelve a la demo todavía.
+2. **Saco de arena de un bloque de alto,** para que cubra de verdad (F685: el de medio bloque para ~5 % de los tiros).
+3. **Alarma del cuartel:** cuando lo atacan, el estandarte emite redstone de 1 a 15 según la gravedad, además del aviso en
+   el chat. Con eso cada uno conecta campanas, puertas o trenes.
+4. **Pasar un guardia a otro jugador:** desde el Libro, con confirmación del que recibe. Conserva nombre, rango y rasgos.
+5. **Portaestandarte:** un guardia con estandarte en la mano lo conserva y lo muestra. Solo visual.
+6. **Paracaídas:** un ítem en la mochila que se abre al caer más de 6 bloques. Útil con las naves de Aeronautics.
+7. **Soporte con pociones:** un guardia con pociones arrojables de curación se las lanza a los heridos cercanos, como hace la
+   bruja con los saqueadores. Es el paso previo al mago de apoyo.
+8. **Tres rasgos más de [[D-0037 Rasgos raros]]:** Jinete nato, Cazapistoleros y Lobo de mar (no se ahoga). Son mejoras simples.
+
+**No entran ahora, porque parecen fáciles y no lo son:** guerrillas y facciones, sueldos y lealtad, caravanas, bombardero con
+Lucky TNT, monturas voladoras, rendición, coliseo, ingenieros y artilleros.
+
 ## Orden y cierre
-**Entrega 1 (puntos 1 a 6)** y luego **entrega 2 (punto 7)**. Son 4 jugadores; David confirma que la máquina de Azure aguanta el
-modpack. Dentro de la entrega 1, los uniformes van justo después de la guerra y las monturas después de las armas.
-Guerra → barrido de armas → tributo → servidor → habilidades del nivel B. Laboratorios de táctica en pausa. Si algo no llega,
+**Entrega 1 (puntos 1 a 6, más subir y disparar en barcos y los extras que quepan)** y luego **entrega 2 (mago, cañones de
+barco y lo que falte)**. Son 4 jugadores; David confirma que la máquina de Azure aguanta el
+modpack. Guerra → uniformes → armas → monturas y barcos → tributo → extras → servidor → habilidades del nivel B. Laboratorios de táctica en pausa. Si algo no llega,
 se quita y se dice. Al terminar, issue "Versión de amigos lista" con el commit, las corridas verdes y qué quedó sin probar a
 la vista. Claude lo instala con permiso de David.
