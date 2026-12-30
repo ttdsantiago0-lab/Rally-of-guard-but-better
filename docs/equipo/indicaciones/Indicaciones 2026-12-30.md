@@ -32,6 +32,12 @@ reales del paquete de David, **sin jugadores**: falta la prueba con dos clientes
   aparecer: cualquier prueba que le dé un arma antes la pierde.
 - **Fallos que solo salieron con los mods de verdad:** las monturas de Citadel e Ice and Fire rechazan velocidades de más de 2.0
   (Rally pedía 3.0: quietas y un error en el log por intento); Small Ships rechaza a quien ya va sentado (no subía nadie).
+- **Armas, tres corridas válidas:** la última, 210 de 244; 231 pegaron en al menos una. Nunca pegaron en las tres, todas de
+  Scorched Guns: blunderbuss, brawler, doublet, fencer_thumper, lone_wonder, rg_jigsaw, rusty_gnat, scrapper, thunderhead,
+  venturi, waltz_conversion, weevil, zilk_45. Tienen munición y ven el blanco. Algunos guardias mueren o se alejan en la prueba.
+- **Monturas, sin cerrar:** caballo, camello, tusklin y amphithere, siempre desde el arreglo. Oso grizzly, dragón de Komodo, canguro,
+  elefante, gorila, tremorsaurio, candicorn e hipogrifo caminan unas corridas y otras no: **primer trabajo del viernes**. Dar
+  flechas al guardia no lo cambió. Subterranodon (voladora): el guardia muere; no se usa.
 - **Infinite Railways 0.3.1 solo arranca con Railways Untold 1.2.2.** Con la 1.2.4.2 el juego se cae al cargar.
 
 ## 1. Guerra entre jugadores (primero)

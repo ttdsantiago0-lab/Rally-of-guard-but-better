@@ -125,7 +125,7 @@ public final class PackSelfTest {
             var path = p.guard.getNavigation().getPath();
             LOG.info("[PACK] arma {} {} dano={} dist={} blanco={} camino={} puesto={} usa={} vida={} mano={}", dealt > 0.0F ? "OK" : "NADA", p.id, Math.round(dealt),
                     Math.round(p.guard.distanceTo(p.dummy)), p.guard.getTarget() == p.dummy, path == null ? "null" : path.getNodeCount(), CommandTargeting.postOf(p.guard),
-                    p.guard.isUsingItem(), Math.round(p.guard.getHealth()), p.guard.getMainHandItem().getItem());
+                    p.guard.isUsingItem(), Math.round(p.guard.getHealth()), p.guard.getMainHandItem().getItem() + (net.hfstack.rallyguard.compat.ScorchedGunsCompat.isGun(p.arma) ? " municion=" + p.guard.getOffhandItem() + " cargador=" + net.hfstack.rallyguard.compat.GunAmmo.magazine(p.guard.getMainHandItem()) + " puede=" + net.hfstack.rallyguard.compat.GunAmmo.canFight(p.guard) + " mira=" + p.guard.hasLineOfSight(p.dummy) : ""));
             p.guard.discard();
             p.dummy.discard();
         }
@@ -148,13 +148,14 @@ public final class PackSelfTest {
         return "[nav=" + m.getNavigation().getClass().getSimpleName() + " path=" + (path == null ? "null" : path.getNextNodeIndex() + "/" + path.getNodeCount())
                 + " move=" + m.getMoveControl().getClass().getSimpleName() + "/" + m.getMoveControl().hasWanted() + " zza=" + m.zza + " speed=" + m.getSpeed()
                 + " suelo=" + m.onGround() + " y=" + Math.round(m.getY()) + " " + sit + " orden=" + (m instanceof TamableAnimal t && t.isOrderedToSit())
-                + " puesto=" + g.isPatrolling() + CommandTargeting.postOf(g) + " bebe=" + m.isBaby() + " objetivo=" + (g.getTarget() == null ? "-" : EntityType.getKey(g.getTarget().getType())) + "]";
+                + " puesto=" + g.isPatrolling() + CommandTargeting.postOf(g) + " bebe=" + m.isBaby() + " pose=" + (m instanceof TamableAnimal u && u.isInSittingPose()) + " vista=" + m.getAttributeValue(Attributes.FOLLOW_RANGE) + " sigue2=" + net.hfstack.rallyguard.order.MountDriver.mountOf(g) + " objetivo=" + (g.getTarget() == null ? "-" : EntityType.getKey(g.getTarget().getType())) + "]";
     }
 
     private static Guard guard(ServerLevel level, BlockPos at) {
         Guard g = GuardEntityType.GUARD.get().spawn(level, at, MobSpawnType.COMMAND);
         g.setOwnerId(ME);
         g.setPersistenceRequired();
+        g.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(Items.ARROW, 64)); // an empty crossbow would send it back to restock
         return g;
     }
 
@@ -224,7 +225,6 @@ public final class PackSelfTest {
                     t.setTame(true, true);
                     t.setOwnerUUID(ME);
                     t.setOrderedToSit(false);
-                    if (t.isInSittingPose()) t.setInSittingPose(false);
                 }
                 if (mob instanceof net.minecraft.world.entity.animal.horse.AbstractHorse h) h.setTamed(true);
                 Guard g = guard(level, at.offset(2, 0, 0));
