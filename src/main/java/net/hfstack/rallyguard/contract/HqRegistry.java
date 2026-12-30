@@ -108,6 +108,11 @@ public final class HqRegistry extends SavedData {
         return out;
     }
 
+    /** Every headquarters, oldest first (insertion order, kept by save/load). */
+    public List<Hq> all() {
+        return new ArrayList<>(hqs.values());
+    }
+
     public void move(Hq hq, String dimension, BlockPos pos) {
         hq.pos = pos.immutable();
         hq.dimension = dimension;

@@ -43,6 +43,11 @@ runs {
             systemProperty 'rallyguard.sim.seed', (project.findProperty('simSeed') ?: '1').toString()
             programArguments.add '--nogui'
         }
+        // 2026-12-30: ./gradlew runServer -PfriendsTest=true (friends/FriendsSelfTest)
+        if (project.hasProperty('friendsTest')) {
+            systemProperty 'rally.friendsTest', 'true'
+            programArguments.add '--nogui'
+        }
     }
 
     // This run config launches GameTestServer and runs all registered gametests, then exits.

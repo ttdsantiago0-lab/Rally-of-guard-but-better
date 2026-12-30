@@ -106,6 +106,8 @@ public class MineBlock extends Block implements EntityBlock {
             if (e instanceof Guard g) {
                 UUID theirs = GuardOwnership.getOwner(g);
                 LivingEntity target = g.getTarget();
+                if (net.hfstack.rallyguard.friends.WarRegistry.allied(e.level(), owner, theirs)) return false; // 2026-12-30
+                if (net.hfstack.rallyguard.friends.WarRegistry.atWar(e.level(), owner, theirs)) return true;
                 return theirs != null && target != null
                         && (target.getUUID().equals(owner) || GuardOwnership.isOwnedBy(target, owner));
             }

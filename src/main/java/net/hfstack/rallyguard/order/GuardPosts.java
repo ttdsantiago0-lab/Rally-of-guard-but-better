@@ -37,6 +37,11 @@ public final class GuardPosts {
      *  vehicle drives its passenger's position. */
     public static void post(Guard guard, BlockPos pos) {
         MountDriver.dismountIfUndrivable(guard);
+        if (net.hfstack.rallyguard.friends.Boarding.aboard(guard)) { // 2026-12-30: seated, it keeps its seat and no post
+            guard.setFollowing(false);
+            unpost(guard);
+            return;
+        }
         if (!guard.isPatrolling() || !pos.equals(guard.getPatrolPos())) POSTED_AT.put(guard, guard.level().getGameTime()); // F275
         guard.setFollowing(false);
         guard.setPatrolPos(pos);

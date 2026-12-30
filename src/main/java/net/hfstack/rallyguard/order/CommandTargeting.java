@@ -192,6 +192,11 @@ public final class CommandTargeting {
         UUID ours = GuardOwnership.getOwner(guard);
         UUID theirs = GuardOwnership.getOwner(enemy);
         if (ours == null || theirs == null || ours.equals(theirs)) return false;
+        if (net.hfstack.rallyguard.friends.Duels.inDuel(guard) || net.hfstack.rallyguard.friends.Duels.inDuel(enemy)) {
+            return net.hfstack.rallyguard.friends.Duels.opponents(guard, enemy); // 2026-12-30: nobody else joins a duel
+        }
+        if (net.hfstack.rallyguard.friends.WarRegistry.allied(guard.level(), ours, theirs)) return false; // 2026-12-30
+        if (net.hfstack.rallyguard.friends.WarRegistry.atWar(guard.level(), ours, theirs)) return true; // declared war beats teams
         if (guard.isAlliedTo(enemy)) return false;
         Player ourCommander = guard.level().getPlayerByUUID(ours);
         Player theirCommander = guard.level().getPlayerByUUID(theirs);

@@ -154,6 +154,23 @@ public final class RallyConfig {
     public static final ModConfigSpec.BooleanValue ITEM_TRIBUTE;
     public static final ModConfigSpec.BooleanValue ITEM_CONSECRATION_ALTAR;
     public static final ModConfigSpec.IntValue CONSECRATION_DAYS;
+    /** 2026-12-30 (David): the friends' server version - package {@code friends}. */
+    public static final ModConfigSpec.BooleanValue WAR;
+    public static final ModConfigSpec.BooleanValue WAR_ONLINE_ONLY;
+    public static final ModConfigSpec.IntValue MAX_GUARDS_PER_PLAYER;
+    public static final ModConfigSpec.BooleanValue VILLAGE_TRIBUTE;
+    public static final ModConfigSpec.IntValue VILLAGERS_PER_TRIBUTE;
+    public static final ModConfigSpec.BooleanValue WAGES;
+    public static final ModConfigSpec.IntValue WAGES_FREE_GUARDS;
+    public static final ModConfigSpec.IntValue GUARDS_PER_WAGE;
+    public static final ModConfigSpec.IntValue WAGES_GRACE_DAYS;
+    public static final ModConfigSpec.BooleanValue BOATS;
+    public static final ModConfigSpec.BooleanValue BOMBER;
+    public static final ModConfigSpec.BooleanValue BOMBER_BREAKS_BLOCKS;
+    public static final ModConfigSpec.BooleanValue DUELS;
+    public static final ModConfigSpec.BooleanValue UNIFORMS;
+    public static final ModConfigSpec.BooleanValue HQ_ALARM;
+    public static final ModConfigSpec.BooleanValue MEDIC;
     /** F576 (D-0030, D-0034): one chronicle line in the owner's chat when a squad's fight closes. */
     public static final ModConfigSpec.BooleanValue CHRONICLE_CHAT_LINE;
     public static final ModConfigSpec.BooleanValue CHRONICLE_LEDGER_LINES;
@@ -287,8 +304,8 @@ public final class RallyConfig {
                         "false = it keeps to the retreat path until it reaches its post or 30 s pass. Under measurement: true = as before")
                 .define("followShieldDuringRetreat", true);
         RETREAT_TARGET_GATE = b.comment("F691: during an ordered retreat (Retreat order, R key, horn) an owned guard takes no new target farther",
-                        "than 3 blocks (self-defence in melee only) until it reaches its post or 30 s pass. Under measurement: false = as before")
-                .define("retreatTargetGate", false);
+                        "than 3 blocks (self-defence in melee only) until it reaches its post or 30 s pass. false = as before")
+                .define("retreatTargetGate", true); // David 2026-12-30 (#9 a)
         HOLD_AGAINST_SHOOTERS = b.comment("Shoot from where they stand against shooters: an archer whose target shoots, is in sight and",
                         "within the archer's own reach does not walk in to its 'optimal range' (15 blocks, inside a skeleton's reach) but fires",
                         "from where it is (manual: archers vs skeletons 100 % instead of 63-77 %). Farther or hidden, it closes in",
@@ -704,7 +721,7 @@ public final class RallyConfig {
                 "so worlds that hold it keep loading. Recipes are read when the world loads").push("items");
         ITEM_MINE = b.comment("The mine: explodes (no block damage) when a hostile mob or an enemy guard steps on it; never its owner,",
                         "the owner's guards or pets").define("mine", true);
-        ITEM_SANDBAG = b.comment("The sandbag: a half-height block that stops arrows and bullets below its top; guards shoot over it")
+        ITEM_SANDBAG = b.comment("The sandbag: a one-block wall that stops arrows and bullets; guards behind it shoot over it")
                 .define("sandbag", true);
         ITEM_SPEAR = b.comment("The spear: an iron melee weapon, a little less damage than the iron sword and +1 block of reach for",
                         "players (Guard Villagers' melee goal uses a fixed reach, so guards get the damage, not the reach)")
@@ -728,6 +745,36 @@ public final class RallyConfig {
                 .define("consecrationAltar", true);
         CONSECRATION_DAYS = b.comment("F676: how long a consecration lasts, in Minecraft days (24000 ticks)")
                 .defineInRange("consecrationDays", 3, 1, 365);
+        b.pop();
+
+        b.comment("The friends' server version (David, 2026-12-30)").push("friends");
+        WAR = b.comment("Declared war, alliance and peace between players (/guerra). At war, both armies are enemies on sight")
+                .define("war", true);
+        WAR_ONLINE_ONLY = b.comment("A declared war only makes guards fight on sight while both owners are online")
+                .define("warOnlineOnly", true);
+        MAX_GUARDS_PER_PLAYER = b.comment("How many guards one player can hire (0 = no limit)")
+                .defineInRange("maxGuardsPerPlayer", 20, 0, 10000);
+        VILLAGE_TRIBUTE = b.comment("Every morning the village around your oldest headquarters leaves Tribute in a chest next to the banner")
+                .define("villageTribute", true);
+        VILLAGERS_PER_TRIBUTE = b.comment("Working villagers needed for each Tribute per day (at least 1 Tribute with one worker)")
+                .defineInRange("villagersPerTribute", 3, 1, 100);
+        WAGES = b.comment("Guards beyond wagesFreeGuards cost Tribute every morning, taken from the headquarters chest")
+                .define("wages", true);
+        WAGES_FREE_GUARDS = b.comment("Guards that never cost wages").defineInRange("wagesFreeGuards", 8, 0, 10000);
+        GUARDS_PER_WAGE = b.comment("Guards (beyond the free ones) paid by each Tribute").defineInRange("guardsPerWage", 4, 1, 1000);
+        WAGES_GRACE_DAYS = b.comment("Unpaid mornings in a row before unpaid guards get Weakness and Slowness for the day (they never leave)")
+                .defineInRange("wagesGraceDays", 3, 0, 365);
+        BOATS = b.comment("Guards board boats (vanilla, Small Ships, any seat a mob can take), stay seated and shoot from there")
+                .define("boats", true);
+        BOMBER = b.comment("A guard with TNT (vanilla or Lucky TNT) in the off hand throws it at enemies 7-18 blocks away, never near friends")
+                .define("bomber", true);
+        BOMBER_BREAKS_BLOCKS = b.comment("Whether the bomber's TNT breaks blocks").define("bomberBreaksBlocks", false);
+        DUELS = b.comment("/duelo: two players' guards fight until one is down; nobody dies").define("duels", true);
+        HQ_ALARM = b.comment("When someone attacks an owner's guards or villagers near a headquarters, bells near the banner ring and every",
+                        "lightning rod within 4 blocks of it gives redstone power").define("hqAlarm", true);
+        MEDIC = b.comment("A guard with splash potions of healing or regeneration in the off hand throws them at wounded friends")
+                .define("medic", true);
+        UNIFORMS = b.comment("Guards wear a tabard with the colour of their owner's banner").define("uniforms", true);
         b.pop();
 
         b.comment("Optional systems (turn off to isolate a problem)").push("systems");

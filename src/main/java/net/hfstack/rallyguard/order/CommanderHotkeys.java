@@ -246,6 +246,10 @@ public final class CommanderHotkeys {
                 mountOrDismount(player, mount);
                 return;
             }
+            if (net.hfstack.rallyguard.friends.Boarding.isVessel(entity)) { // 2026-12-30: boats and other seats
+                net.hfstack.rallyguard.friends.Boarding.toggle(player, entity);
+                return;
+            }
             say(player, Component.translatable("gui.rallyguard.key.nothing_to_manage"));
         } else if (hit instanceof BlockHitResult bh && hit.getType() == HitResult.Type.BLOCK) {
             if (player.level().getBlockState(bh.getBlockPos()).getBlock() instanceof AbstractBannerBlock) {

@@ -87,8 +87,10 @@ public final class MountDriver {
         return isDrivable(vehicle) ? (PathfinderMob) vehicle : null;
     }
 
-    /** Dismounts only from vehicles the driver can't steer (boat, minecart...). */
+    /** Dismounts only from vehicles the driver can't steer (boat, minecart...) - and not from one it was told to board
+     *  ({@code friends/Boarding}): that one it leaves only when told to get off. */
     public static void dismountIfUndrivable(Guard guard) {
+        if (net.hfstack.rallyguard.friends.Boarding.aboard(guard)) return;
         if (guard.isPassenger() && mountOf(guard) == null) {
             guard.stopRiding();
         }
@@ -117,7 +119,7 @@ public final class MountDriver {
             double dx = mount.getX() - (pos.getX() + 0.5D), dz = mount.getZ() - (pos.getZ() + 0.5D);
             boolean far = dx * dx + dz * dz > GALLOP_UNTIL * GALLOP_UNTIL;
             mount.getNavigation().moveTo(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D, far ? GALLOP_SPEED : MARCH_SPEED);
-        } else {
+        } else if (!net.hfstack.rallyguard.friends.Boarding.aboard(guard)) {
             guard.getNavigation().moveTo(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D, footSpeed);
         }
     }

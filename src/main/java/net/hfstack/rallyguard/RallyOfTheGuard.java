@@ -106,6 +106,19 @@ public final class RallyOfTheGuard {
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.demo.DemoGuide()); // F669: /rally demo's guide
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.demo.DemoRehearsal()); // F669: its CI rehearsal (preset demo)
 
+        // 2026-12-30: the friends' server version (package friends).
+        NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.friends.WarCommands());
+        NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.friends.VillageTribute());
+        NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.friends.Boarding());
+        NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.friends.Bomber());
+        NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.friends.Duels());
+        NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.friends.Uniforms());
+        NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.friends.HqAlarm());
+        NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.friends.GiftGuard());
+        NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.friends.Medic());
+        NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.friends.RareEffects());
+        NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.friends.FriendsSelfTest());
+
         // E1: Rally's own settings (config/rallyguard-common.toml).
         container.registerConfig(ModConfig.Type.COMMON, RallyConfig.SPEC);
 

@@ -75,6 +75,14 @@ public class HireGuardMenu extends AbstractContainerMenu {
             return true;
         }
 
+        // 2026-12-30: [friends] maxGuardsPerPlayer (the roster counts unloaded guards too).
+        int cap = net.hfstack.rallyguard.config.RallyConfig.i(net.hfstack.rallyguard.config.RallyConfig.MAX_GUARDS_PER_PLAYER, 20);
+        if (cap > 0 && GuardRoster.get(level).countOwnedBy(sp.getUUID()) >= cap) {
+            sp.closeContainer();
+            sp.displayClientMessage(Component.translatable("gui.rallyguard.hire.cap", cap), true);
+            return true;
+        }
+
         final int COST = 3;
         int emeralds = 0;
 

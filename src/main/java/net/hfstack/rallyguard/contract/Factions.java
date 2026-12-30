@@ -40,8 +40,10 @@ public final class Factions {
     /** True when {@code a} and {@code b} are guards of two different, non-allied factions. */
     public static boolean enemies(Guard a, Entity b) {
         if (!(b instanceof Guard other) || other == a) return false;
+        if (net.hfstack.rallyguard.friends.Duels.opponents(a, other)) return true; // 2026-12-30: a duel between consenting owners
         UUID fa = of(a), fb = of(other);
         if (fa == null || fb == null || fa.equals(fb)) return false;
+        if (net.hfstack.rallyguard.friends.WarRegistry.allied(a.level(), fa, fb)) return false; // 2026-12-30: /guerra alianza
         if (a.getTeam() != null && other.getTeam() != null && a.getTeam().isAlliedTo(other.getTeam())) return false;
         Player pa = a.level().getPlayerByUUID(fa), pb = a.level().getPlayerByUUID(fb);
         return pa == null || pb == null || !pa.isAlliedTo(pb);

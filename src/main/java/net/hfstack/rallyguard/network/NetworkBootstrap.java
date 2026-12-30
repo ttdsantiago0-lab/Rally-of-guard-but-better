@@ -46,7 +46,8 @@ public final class NetworkBootstrap {
     // "8" (E3A): Battle Planner payloads.
     // "9" (E3B): group card payload (G4); planner state carries profiles, scenarios and fill tables (P).
     // "10" (F584): guard list command tag gains field 12 (last chronicle lines).
-    private static final String PROTOCOL_VERSION = "10";
+    // "11" (2026-12-30): uniforms payload.
+    private static final String PROTOCOL_VERSION = "11";
 
     public static void register(RegisterPayloadHandlersEvent event) {
         PayloadRegistrar registrar = event.registrar(RallyOfTheGuard.MOD_ID).versioned(PROTOCOL_VERSION);
@@ -152,6 +153,12 @@ public final class NetworkBootstrap {
                 net.hfstack.rallyguard.network.payload.GroupCardS2CPayload.TYPE,
                 net.hfstack.rallyguard.network.payload.GroupCardS2CPayload.STREAM_CODEC,
                 (payload, context) -> context.enqueueWork(() -> net.hfstack.rallyguard.screen.GuardCommandScreen.onGroupCard(payload.card())));
+
+        // 2026-12-30: uniforms (owner -> banner) and captains.
+        registrar.playToClient(
+                net.hfstack.rallyguard.network.payload.UniformsS2CPayload.TYPE,
+                net.hfstack.rallyguard.network.payload.UniformsS2CPayload.STREAM_CODEC,
+                (payload, context) -> context.enqueueWork(() -> net.hfstack.rallyguard.friends.Uniforms.receive(payload)));
 
         registrar.playToClient(
                 GuardListS2CPayload.TYPE,

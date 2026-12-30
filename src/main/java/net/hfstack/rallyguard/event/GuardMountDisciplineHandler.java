@@ -86,6 +86,8 @@ public final class GuardMountDisciplineHandler {
                     }
                     MountDriver.applyBondHealth(guard, mount); // 2026-11-13: the bond keeps the horse alive
                     if (!KamikazeOrder.isRunning(guard)) MountDriver.drive(level, guard, mount);
+                } else if (net.hfstack.rallyguard.friends.Boarding.aboard(guard)) {
+                    guard.getNavigation().stop(); // 2026-12-30: seated aboard - it shoots from there, it never walks
                 } else if (guard.isFollowing() || guard.isPatrolling()) {
                     guard.stopRiding();
                 }

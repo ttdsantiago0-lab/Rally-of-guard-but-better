@@ -112,7 +112,7 @@ public final class FormationFollow {
             for (UUID id : g.members) {
                 Entity entity = level.getEntity(id);
                 if (entity instanceof Guard guard && guard.isAlive() && guard.distanceToSqr(player) > CATCH_UP * CATCH_UP
-                        && player.onGround()) {
+                        && player.onGround() && !net.hfstack.rallyguard.friends.Boarding.aboard(guard)) {
                     MountDriver.relocate(guard, player.getX(), player.getY(), player.getZ());
                 }
             }
