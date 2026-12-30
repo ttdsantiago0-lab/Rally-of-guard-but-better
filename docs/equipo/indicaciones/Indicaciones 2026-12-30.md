@@ -29,7 +29,7 @@ Regla: **si el arma es del modpack y un guardia la tiene en la mano, no puede qu
   no hace nada. Esa lista decide el trabajo; no se adivina arma por arma.
 - **Nivel B, habilidades propias:** elegir las 3–5 más vistosas de la lista (Cataclysm, Alex's Caves) y hacer que el guardia
   use su habilidad con pausa entre usos. Lo demás del nivel B pega como arma normal.
-- **Fuera de esta versión:** magos de Ars Nouveau y cañones de Create.
+- **Fuera de la entrega 1:** magos de Ars Nouveau (van en la entrega 2, punto 7) y cañones de Create.
 - Los guardias eligen la mejor arma de su mochila sin perder la de maestría.
 
 ## 3. Tributo mínimo
@@ -50,7 +50,34 @@ Versión pequeña de [[D-0029 Tributo físico, diario y local]]; sin lealtad, su
 - `/rally demo`, `/rally debug` y `/rally sim` siguen siendo solo de operador.
 - Guía de una página para los amigos, en español, sin tecnicismos: `docs/GUIA_AMIGOS.md`.
 
+## 5. Uniformes, versión mínima (David preguntó por ellos; nunca se construyeron)
+Con cuatro ejércitos hay que saber de quién es cada guardia. Primera parte de E3-B (`docs/PLAN_ENTREGAS.md`):
+- **Tabardo o capa con el color y el diseño del estandarte del jugador**, dibujado sobre la armadura del guardia. Se elige
+  una vez, usando un estandarte; se aplica solo a todos sus guardias y se guarda con el mundo.
+- El capitán lleva una variante que se note de lejos. Sin efectos en combate. Clave de config para apagarlo.
+- Sin ítems de uniforme, recetas ni cohesión por ahora. Lo visual se marca "sin probar a la vista".
+
+## 6. Monturas de Alex's Mobs y Alex's Caves
+`MountDriver` ya acepta en teoría cualquier animal terrestre que no sea enemigo; **solo están probados caballo y camello.**
+- **Medir primero, en una corrida:** subir un guardia a cada una y ver si monta, sigue, carga y pelea sin caerse ni atacar a
+  los suyos. Terrestres: oso grizzly, elefante, dragón de Komodo, tusklin (Alex's Mobs); tremorsaurio, candicornio y
+  atlatitán (Alex's Caves).
+- **Entran las que pasen**, a la etiqueta `guard_mounts`; las que no, quedan bloqueadas para que no fallen a medias.
+  Prioridad si hay que elegir: **grizzly, elefante y tremorsaurio.**
+- Tremorzilla y las voladoras (subterranodonte, cosmaw, hipogrifo) no entran: piden un conductor de vuelo propio.
+
+## 7. Entrega 2: el mago
+De [[D-0026 Roles por uso]]: mago primero, con soporte; magia rara y cara. Va **después** de que la entrega 1 esté lista.
+- **Rol por equipo:** un guardia con libro de hechizos o tomo de Ars Nouveau en la mano lanza el hechizo que tenga grabado.
+  El mod trae lanzadores para seres que no son jugadores (`LivingCaster`, `EntitySpellResolver`): usar esa vía, verificada
+  en el jar, solo si el mod está instalado.
+- **Dos conductas:** apoyo (cura o protege a los aliados heridos cercanos) y ataque (a distancia, detrás de la línea).
+- Pausa entre hechizos según su costo; el rango de veteranía la acorta. Nunca un hechizo de área con aliados dentro.
+- Prueba: escuadra con mago de apoyo frente a la misma sin mago; que cure, que no dañe a los suyos.
+
 ## Orden y cierre
+**Entrega 1 (puntos 1 a 6)** y luego **entrega 2 (punto 7)**. Son 4 jugadores; David confirma que la máquina de Azure aguanta el
+modpack. Dentro de la entrega 1, los uniformes van justo después de la guerra y las monturas después de las armas.
 Guerra → barrido de armas → tributo → servidor → habilidades del nivel B. Laboratorios de táctica en pausa. Si algo no llega,
 se quita y se dice. Al terminar, issue "Versión de amigos lista" con el commit, las corridas verdes y qué quedó sin probar a
 la vista. Claude lo instala con permiso de David.
