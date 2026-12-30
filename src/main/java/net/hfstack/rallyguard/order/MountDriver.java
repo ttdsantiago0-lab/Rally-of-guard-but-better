@@ -118,7 +118,7 @@ public final class MountDriver {
         if (mount != null) {
             double dx = mount.getX() - (pos.getX() + 0.5D), dz = mount.getZ() - (pos.getZ() + 0.5D);
             boolean far = dx * dx + dz * dz > GALLOP_UNTIL * GALLOP_UNTIL;
-            mount.getNavigation().moveTo(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D, far ? GALLOP_SPEED : MARCH_SPEED);
+            mount.getNavigation().moveTo(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D, cap(mount, far ? GALLOP_SPEED : MARCH_SPEED));
         } else if (!net.hfstack.rallyguard.friends.Boarding.aboard(guard)) {
             guard.getNavigation().moveTo(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D, footSpeed);
         }
@@ -325,7 +325,7 @@ public final class MountDriver {
             Vec3 away = mount.position().subtract(target.position()).multiply(1, 0, 1);
             away = away.lengthSqr() < 1.0E-4 ? new Vec3(1, 0, 0) : away.normalize();
             Vec3 spot = mount.position().add(away.scale(12.0D));
-            mount.getNavigation().moveTo(spot.x, spot.y, spot.z, GALLOP_SPEED);
+            mount.getNavigation().moveTo(spot.x, spot.y, spot.z, cap(mount, GALLOP_SPEED));
             if (RIDE_OUT.size() > 256) RIDE_OUT.values().removeIf(t -> t < now);
             RIDE_OUT.put(guard.getUUID(), now + 30L);
             net.hfstack.rallyguard.debug.SimProbe.count(guard, "act:rideOut");
@@ -368,6 +368,23 @@ public final class MountDriver {
     /** A running path whose end is this close to the wanted spot is kept as is. */
     private static final double KEEP_PATH_WITHIN = 2.5D;
 
+    private static final java.util.Map<PathfinderMob, Long> FOREIGN_SINCE = new java.util.WeakHashMap<>();
+    /** Citadel (Alex's Mobs, Alex's Caves) and Ice and Fire animals bring their own path finder, which refuses any speed over
+     *  2.0 with an error in the log and doesn't move: at Rally's gallop (3.0) the elephant, gorilla, tusklin, tremorsaurus,
+     *  atlatitan and hippogryph stood still (seen 2026-12-30 on a server with the real mods). */
+    private static final double FOREIGN_MAX_SPEED = 1.9D;
+
+    private static boolean foreign(PathfinderMob mount) {
+        for (Class<?> c = mount.getNavigation().getClass(); c != null; c = c.getSuperclass()) {
+            if (c.getSimpleName().startsWith("AdvancedPathNavigate")) return true;
+        }
+        return false;
+    }
+
+    private static double cap(PathfinderMob mount, double speed) {
+        return foreign(mount) ? Math.min(speed, FOREIGN_MAX_SPEED) : speed;
+    }
+
     private static long budgetTick = Long.MIN_VALUE;
     private static int budgetUsed;
 
@@ -382,7 +399,14 @@ public final class MountDriver {
      * re-pathing on the same tick can't stack up into one lag spike.
      */
     private static void repath(ServerLevel level, PathfinderMob mount, Entity target,
-                               double x, double y, double z, double speed) {
+                               double x, double y, double z, double wanted) {
+        double speed = cap(mount, wanted);
+        if (foreign(mount) && !mount.getNavigation().isDone()) {
+            // That navigation never tells where it is going (getTargetPos is null): keep a path that is running for 2 s.
+            Long since = FOREIGN_SINCE.get(mount);
+            if (since != null && level.getGameTime() - since < 40L) return;
+        }
+        if (foreign(mount)) FOREIGN_SINCE.put(mount, level.getGameTime());
         BlockPos end = mount.getNavigation().isDone() ? null : mount.getNavigation().getTargetPos();
         if (end != null && end.distToCenterSqr(x, y, z) < KEEP_PATH_WITHIN * KEEP_PATH_WITHIN) {
             mount.getNavigation().setSpeedModifier(speed);

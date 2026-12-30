@@ -366,7 +366,8 @@ public final class VillageTribute {
         try {
             int already = level.getEntitiesOfClass(Villager.class, new AABB(at).inflate(RADIUS), VillageTribute::works).size();
             for (int i = 0; i < 7; i++) {
-                Villager v = EntityType.VILLAGER.create(level);
+                Entity made0 = EntityType.byString("mca:male_villager").map(t -> (Entity) t.create(level)).orElseGet(() -> EntityType.VILLAGER.create(level)); // with MCA, its own people
+                Villager v = made0 instanceof Villager w ? w : null;
                 if (v == null) continue;
                 v.setNoAi(true);
                 v.setVillagerData(v.getVillagerData().setProfession(VillagerProfession.FARMER).setLevel(2));

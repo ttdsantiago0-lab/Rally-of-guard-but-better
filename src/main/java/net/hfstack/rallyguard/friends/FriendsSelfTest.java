@@ -31,6 +31,12 @@ public final class FriendsSelfTest {
     private final List<String> lines = new ArrayList<>();
     private final List<Guard> armies = new ArrayList<>();
     private int tick;
+    private static boolean done;
+
+    /** Whether this self-test still has to run or finish (the modpack sweep waits for it). */
+    static boolean running() {
+        return ON && !done;
+    }
     private int phase;
     private float before;
 
@@ -117,7 +123,8 @@ public final class FriendsSelfTest {
             LOG.info("[FRIENDS] END {} pass, {} fail", lines.stream().filter(s -> s.startsWith("PASS")).count(),
                     lines.stream().filter(s -> !s.startsWith("PASS")).count());
             phase = 4;
-            event.getServer().halt(false);
+            done = true;
+            if (!PackSelfTest.ON) event.getServer().halt(false);
         }
     }
 

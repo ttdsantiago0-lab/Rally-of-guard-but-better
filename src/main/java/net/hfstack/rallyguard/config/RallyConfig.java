@@ -171,6 +171,8 @@ public final class RallyConfig {
     public static final ModConfigSpec.BooleanValue UNIFORMS;
     public static final ModConfigSpec.BooleanValue HQ_ALARM;
     public static final ModConfigSpec.BooleanValue MEDIC;
+    public static final ModConfigSpec.BooleanValue MAGE;
+    public static final ModConfigSpec.BooleanValue GUARD_CRIMES;
     /** F576 (D-0030, D-0034): one chronicle line in the owner's chat when a squad's fight closes. */
     public static final ModConfigSpec.BooleanValue CHRONICLE_CHAT_LINE;
     public static final ModConfigSpec.BooleanValue CHRONICLE_LEDGER_LINES;
@@ -772,6 +774,10 @@ public final class RallyConfig {
         DUELS = b.comment("/duelo: two players' guards fight until one is down; nobody dies").define("duels", true);
         HQ_ALARM = b.comment("When someone attacks an owner's guards or villagers near a headquarters, bells near the banner ring and every",
                         "lightning rod within 4 blocks of it gives redstone power").define("hqAlarm", true);
+        GUARD_CRIMES = b.comment("With MCA Crime installed, a guard that hurts or kills a villager (or murders a player outside a war) counts",
+                        "as its owner's crime").define("guardCrimes", true);
+        MAGE = b.comment("With Ars Nouveau installed, a guard holding a spell book or caster tome casts the spell written in it")
+                .define("mage", true);
         MEDIC = b.comment("A guard with splash potions of healing or regeneration in the off hand throws them at wounded friends")
                 .define("medic", true);
         UNIFORMS = b.comment("Guards wear a tabard with the colour of their owner's banner").define("uniforms", true);

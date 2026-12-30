@@ -9,6 +9,31 @@ el presupuesto 4 / 4 / 5 siguen iguales; no se adelanta nada.
 Se jugará en un servidor dedicado (Azure) con el modpack "veamos" de David. Las tres piezas forman un ciclo: **las aldeas dan
 tributo, el tributo mejora al ejército y el tributo ajeno se roba.** Lo marcado *(propuesta)* lo puede cambiar David.
 
+## 0. YA CONSTRUIDO (30-dic, sesión de Claude con David). No rehacer: revisar, medir y pulir
+Todo vive en el paquete `friends/` y en la sección `[friends]` de la config. Está probado en un servidor dedicado con 54 mods
+reales del paquete de David, **sin jugadores**: falta la prueba con dos clientes y ver en pantalla lo que es visual.
+
+| Pieza | Dónde | Cómo se usa | Falta |
+|---|---|---|---|
+| Guerra, paz, alianza | `WarRegistry`, `WarCommands` | `/guerra declarar\|paz\|alianza\|estado` | botón en el Libro; prueba con 2 clientes |
+| Tributo y sueldos | `VillageTribute` | cofre junto al CG cada mañana | números, a los tres días de jugarlo |
+| Barcos (botes y Small Ships) | `Boarding` | agachado + G sobre el barco | cañones; asientos de Create |
+| Bombardero | `Bomber` | guardia con TNT en la mano | que Lucky TNT vuele con su propio efecto |
+| Mago | `Mage` | guardia con un libro de Ars Nouveau: lanza el hechizo escrito en él | equilibrio, animación, rol en el Libro |
+| Duelos | `Duels` | `/duelo` | |
+| Uniformes | `Uniforms`, `client/UniformLayer` | `/uniforme` con un estandarte en la mano | **nadie los ha visto en pantalla** |
+| Alarma, entregar, médico | `HqAlarm`, `GiftGuard`, `Medic` | `/entregar`, pociones arrojadizas | |
+| Rasgos raros (3) | `RareEffects` | | |
+| Crímenes de guardias | `GuardCrimes` | con MCA Crime cuentan para el dueño | el dueño debe estar conectado; secuestro por orden |
+
+- **Prueba en limpio:** `./gradlew runServer -PfriendsTest=true -Prally_mods_dir=` (43 comprobaciones).
+- **Prueba con el paquete:** `PackSelfTest`, un servidor con `-Drally.friendsTest=true -Drally.packTest=true`: pone cada arma del
+  paquete en un guardia, 14 monturas, los barcos y dos magos. El equipo de fábrica del guardia llega unos ticks después de
+  aparecer: cualquier prueba que le dé un arma antes la pierde.
+- **Fallos que solo salieron con los mods de verdad:** las monturas de Citadel e Ice and Fire rechazan velocidades de más de 2.0
+  (Rally pedía 3.0: quietas y un error en el log por intento); Small Ships rechaza a quien ya va sentado (no subía nadie).
+- **Infinite Railways 0.3.1 solo arranca con Railways Untold 1.2.2.** Con la 1.2.4.2 el juego se cae al cargar.
+
 ## 1. Guerra entre jugadores (primero)
 Sale de [[D-0023 Multijugador]]: declaración como forma limpia, y libertad de atacar por la espalda.
 - **Estado por pareja de jugadores:** neutral (como hoy), guerra o alianza. Se guarda con el mundo.

@@ -99,7 +99,9 @@ public final class Boarding {
                 if (!hasRoom(vessel, g)) break; // full
                 continue; // this one can't right now (it has just got off something)
             }
-            if (keepSeat && !hasRoom(vessel, g)) { // that was the commander's seat
+            // Asked about someone who isn't seated: Small Ships refuses any entity that already rides something, so asking about
+            // the guard that has just sat down always said "full" there and nobody boarded (seen on the real server).
+            if (keepSeat && !hasRoom(vessel, stranger(vessel))) { // that was the commander's seat
                 g.stopRiding();
                 break;
             }
@@ -122,6 +124,13 @@ public final class Boarding {
             n++;
         }
         return n;
+    }
+
+    /** Somebody who rides nothing, only to ask with; never added to the world. */
+    private static Entity stranger(Entity vessel) {
+        Guard g = GuardEntityType.GUARD.get().create(vessel.level());
+        if (g != null) g.setPos(vessel.position());
+        return g;
     }
 
     /** Asks the vehicle itself ({@code Entity#canAddPassenger} is protected; the name is Mojang's at run time too). */
