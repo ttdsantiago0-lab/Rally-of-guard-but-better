@@ -58,7 +58,7 @@ public final class Parachutes {
     }
 
     private static void open(ServerLevel level, LivingEntity e) {
-        Entity canopy = Relics.item(level, e.position(), new ItemStack(ModItems.CANOPY.get()), 3.4F, 3.6F);
+        Entity canopy = Relics.item(level, e.position(), new ItemStack(ModItems.CANOPY.get()), 3.4F, 2.75F);
         OPEN.put(e, canopy);
         e.setDeltaMovement(e.getDeltaMovement().multiply(1.0D, 0.25D, 1.0D));
         e.hurtMarked = true;
@@ -80,7 +80,8 @@ public final class Parachutes {
             });
             return;
         }
-        e.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 30, 0, false, false, false));
+        if (e.tickCount % 10 == 0 || !e.hasEffect(MobEffects.SLOW_FALLING)) e.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 30, 0, false, false, false));
+        if (e instanceof ServerPlayer p) ((net.hfstack.rallyguard.mixin.AirTimeAccessor) p.connection).rallyguard$setAirTime(0);
         e.fallDistance = 0.0F;
         if (canopy != null) {
             canopy.setPos(e.getX(), e.getY(), e.getZ());

@@ -112,7 +112,7 @@ public final class Guide {
     }
 
     private static final String[][] ALL = {{"war", "/guerra estado", "/guerra declarar "}, {"arena", "/arena estado", "/arena crear 12"}, {"duel", "/duelo "}, {"market", "/mercado"}, {"caravan", "/caravana lista"},
-            {"mission", "/mision explorar ", "/mision quemar", "/mision saquear", "/mision secuestrar", "/mision rescatar"}, {"engineer", "/ingeniero puente", "/ingeniero parapeto", "/ingeniero trinchera", "/ingeniero plano", "/ingeniero manivela", "/ingeniero canon"}, {"bands", "/faccion lista"},
+            {"mission", "/mision explorar ", "/mision quemar", "/mision saquear", "/mision secuestrar", "/mision rescatar"}, {"engineer", "/ingeniero puente", "/ingeniero parapeto", "/ingeniero trinchera", "/ingeniero plano", "/ingeniero manivela", "/ingeniero canon", "/ingeniero catapulta", "/ingeniero barco ", "/ingeniero muelle", "/ingeniero molino"}, {"powers", "/poder", "/emboscada", "/nigromante caidos"}, {"works", "/obra coliseo", "/obra mercado", "/arena desafio"}, {"bands", "/faccion lista"},
             {"uniform", "/uniforme"}, {"gift", "/entregar "}, {"chronicle", "/cronica"}};
 
     private static int all(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {

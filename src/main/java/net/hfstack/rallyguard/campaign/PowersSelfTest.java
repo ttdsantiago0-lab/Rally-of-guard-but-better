@@ -315,7 +315,45 @@ public final class PowersSelfTest {
                 if (level.getBlockEntity(mill.offset(1, 3, 0)) instanceof Container barrel) barrel.setItem(0, new ItemStack(Items.WHEAT, 6));
             }
         }
-        if (tick == (mill == null ? 1160 : 1800)) {
+        // underground
+        if (tick == 1160) {
+            siege.discard();
+            far.discard();
+            for (int i = 0; i < 3; i++) pit.add(guard(level, new BlockPos(150 + i * 3, Y, 20), Items.IRON_SWORD, ItemStack.EMPTY));
+            fort = Bands.create(level, new BlockPos(110, Y, -70), Bands.Kind.BANDITS, Bands.Culture.PLAINS);
+            fort.power = 14;
+            Bands.place(level, Bands.Book.get(level), fort);
+            for (int i = 0; i < 6; i++) {
+                Guard g = guard(level, new BlockPos(70 + i, Y, 40), Items.DIAMOND_SWORD, new ItemStack(Items.SHIELD));
+                Kit.later(level.getServer(), 15, () -> {
+                    g.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.DIAMOND_CHESTPLATE));
+                    g.setItemSlot(EquipmentSlot.LEGS, new ItemStack(Items.DIAMOND_LEGGINGS));
+                });
+                squad.add(g);
+            }
+        }
+        if (tick == 1190) {
+            check("emboscada: se entierran", pit.stream().allMatch(g -> net.hfstack.rallyguard.power.Ambush.hide(level, g)) && pit.stream().allMatch(g -> g.isInvisible() && g.getY() < Y - 1));
+            check("desafio: empieza", net.hfstack.rallyguard.friends.Arena.testGauntlet(level, A, squad.stream().map(Entity::getUUID).toList()));
+            BlockPos c = fort.pos;
+            Guard boss = level.getEntitiesOfClass(Guard.class, new AABB(c).inflate(30.0D), Chiefs::is).stream().findFirst().orElse(null);
+            List<Guard> men = level.getEntitiesOfClass(Guard.class, new AABB(c).inflate(30.0D), g -> fort.id.equals(g.getOwnerId()));
+            check("fortaleza: 14 dentro, varios sobre los muros y el jefe en su salon", men.size() == 14 && men.stream().filter(g -> g.getY() > Y + 4).count() >= 4 && boss != null && boss.getZ() < c.getZ() - 3, men.size(), men.stream().filter(g -> g.getY() > Y + 4).count(), boss);
+            BlockPos chest = c.offset(4, 0, -7);
+            check("fortaleza: se entra por la puerta hasta el cofre", level.getBlockState(chest).is(Blocks.CHEST) && reach(level, c.offset(0, 0, 20), chest, 60000), level.getBlockState(chest));
+            check("fortaleza: el muro es la unica entrada a ras de suelo", level.getBlockState(c.offset(-14, 1, 3)).isSolidRender(level, c.offset(-14, 1, 3)));
+        }
+        if (tick == 1230) {
+            check("emboscada: nadie sale sin enemigo", pit.stream().allMatch(net.hfstack.rallyguard.power.Ambush::hidden));
+            prey = husk(level, new BlockPos(153, Y, 23));
+        }
+        if (tick == 1250) {
+            check("emboscada: salen todos y con golpe", pit.stream().noneMatch(net.hfstack.rallyguard.power.Ambush::hidden) && pit.stream().allMatch(g -> g.getY() >= Y - 0.1D && !g.isInvisible() && g.hasEffect(MobEffects.DAMAGE_BOOST)), pit.stream().map(Guard::getY).toList());
+            check("emboscada: el enemigo queda aturdido", !prey.isAlive() || prey.hasEffect(MobEffects.BLINDNESS));
+        }
+        if (tick > 1190) best = Math.max(best, net.hfstack.rallyguard.friends.Arena.testWave(A));
+        if (tick == 1800) {
+            check("desafio: pasa de oleada", best >= 2, best);
             if (mill != null) {
                 int n = level.getBlockEntity(mill.offset(1, 0, 1)) instanceof Container c ? java.util.stream.IntStream.range(0, c.getContainerSize()).map(i -> c.getItem(i).getCount()).sum() : -1;
                 check("molino: del trigo sale harina al cofre", n > 0, n);
@@ -323,6 +361,10 @@ public final class PowersSelfTest {
             finish(level);
         }
     }
+
+    private final List<Guard> pit = new ArrayList<>(), squad = new ArrayList<>();
+    private Bands.Band fort;
+    private int best;
 
     private static boolean open(ServerLevel level, BlockPos q, boolean doors) {
         BlockState s = level.getBlockState(q);

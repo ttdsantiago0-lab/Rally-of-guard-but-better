@@ -114,6 +114,10 @@ public final class Arena {
         long bell = -1;
         @Nullable
         ServerBossEvent bar;
+        /** The gauntlet: which wave this is, and who pays and is paid; 0 in any other match. */
+        int wave;
+        @Nullable
+        UUID challenger;
 
         Match(Site site) {
             this.site = site;
@@ -175,6 +179,7 @@ public final class Arena {
                         .then(Commands.literal("rojo").then(Commands.argument("esmeraldas", IntegerArgumentType.integer(1, MAX_BET)).executes(c -> bet(c, RED))))
                         .then(Commands.literal("azul").then(Commands.argument("esmeraldas", IntegerArgumentType.integer(1, MAX_BET)).executes(c -> bet(c, BLUE)))))
                 .then(Commands.literal("empezar").executes(Arena::start))
+                .then(Commands.literal("desafio").executes(Arena::gauntlet))
                 .then(Commands.literal("cancelar").executes(Arena::cancel))
                 .then(Commands.literal("estado").executes(Arena::status)));
     }
@@ -205,6 +210,16 @@ public final class Arena {
         Match old = MATCHES.get(owner);
         if (old != null) close(level.getServer(), old, -1);
         Book.get(level).put(new Site(owner, level.dimension().location().toString(), center, radius));
+    }
+
+    /** Self-test: starts this owner's gauntlet, and which wave it is on (0: none). */
+    public static boolean testGauntlet(ServerLevel level, UUID owner, List<UUID> squad) {
+        return wave(level, Book.get(level).sites.get(owner), owner, 1, squad);
+    }
+
+    public static int testWave(UUID owner) {
+        Match m = MATCHES.get(owner);
+        return m == null ? 0 : m.wave;
     }
 
     public static boolean has(ServerLevel level, UUID owner) {
@@ -527,6 +542,72 @@ public final class Arena {
         }
     }
 
+    // ==== The gauntlet (2026-12-31): six waves, each worse than the last; whoever falls stays out ====
+
+    static final int WAVES = 6, FEE = 6;
+    private static final String[][] BEASTS = {{"minecraft:husk"}, {"minecraft:stray"}, {"minecraft:vindicator"}, {"alexsmobs:grizzly_bear", "minecraft:polar_bear"}, {"minecraft:wither_skeleton"}, {"minecraft:ravager"}};
+    private static final double[] PER_GUARD = {1.5D, 1.0D, 0.8D, 0.7D, 1.0D, 0.4D};
+    private static final int[] TRIBUTE = {0, 1, 2, 3, 5, 7}, EMERALDS = {3, 5, 8, 12, 18, 30};
+
+    private static int gauntlet(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        ServerPlayer me = c.getSource().getPlayerOrException();
+        Site site = here(me);
+        if (!RallyConfig.on(RallyConfig.ARENA)) return fail(me, "off");
+        if (site == null) return fail(me, "none");
+        if (MATCHES.containsKey(site.owner)) return fail(me, "busy");
+        List<UUID> squad = net.hfstack.rallyguard.campaign.Kit.chosen(me, 32.0D, MAX_TEAM).stream().filter(g -> !Surrender.is(g)).map(Entity::getUUID).toList();
+        if (squad.isEmpty()) return fail(me, "no_guards");
+        if (!me.hasInfiniteMaterials()) {
+            if (me.getInventory().countItem(Items.EMERALD) < FEE) return fail(me, "poor", FEE);
+            me.getInventory().clearOrCountMatchingItems(s -> s.is(Items.EMERALD), FEE, me.inventoryMenu.getCraftSlots());
+            me.containerMenu.broadcastChanges();
+        }
+        if (!wave(me.serverLevel(), site, me.getUUID(), 1, squad)) return fail(me, "no_match");
+        announce(me.serverLevel(), site, text("gauntlet", me.getDisplayName(), squad.size()));
+        return 1;
+    }
+
+    static boolean wave(ServerLevel level, Site site, UUID challenger, int n, List<UUID> squad) {
+        if (MATCHES.containsKey(site.owner)) return false;
+        Match m = new Match(site);
+        m.wave = n;
+        m.challenger = challenger;
+        for (UUID id : squad) m.fighters.add(new Fighter(id, RED, challenger));
+        for (String id : BEASTS[n - 1]) if (m.creature == null) m.creature = BuiltInRegistries.ENTITY_TYPE.getOptional(ResourceLocation.parse(id)).orElse(null);
+        m.creatures = Math.clamp((int) Math.ceil(squad.size() * PER_GUARD[n - 1]), 1, MAX_CREATURES);
+        MATCHES.put(site.owner, m);
+        if (begin(level, m)) return true;
+        MATCHES.remove(site.owner);
+        return false;
+    }
+
+    private static void next(ServerLevel level, Match m, boolean won) {
+        if (!won) {
+            announce(level, m.site, text("gauntlet_lost", m.wave));
+            return;
+        }
+        ServerPlayer p = level.getServer().getPlayerList().getPlayer(m.challenger);
+        int t = TRIBUTE[m.wave - 1], e = EMERALDS[m.wave - 1];
+        Book book = Book.get(level);
+        book.debts.merge(m.challenger, e, Integer::sum);
+        book.setDirty();
+        if (p != null) {
+            collect(p);
+            if (t > 0) net.hfstack.rallyguard.campaign.Kit.give(p, new ItemStack(net.hfstack.rallyguard.item.ModItems.TRIBUTE.get()), t);
+        }
+        announce(level, m.site, text("gauntlet_wave", m.wave, WAVES, e, t));
+        if (m.wave >= WAVES) {
+            title(level, m.site, text("champions"));
+            sound(level, m.site, SoundEvents.UI_TOAST_CHALLENGE_COMPLETE);
+            net.hfstack.rallyguard.campaign.Chronicle.add(level, "champions", net.hfstack.rallyguard.campaign.Chronicle.playerName(level.getServer(), m.challenger));
+            return;
+        }
+        List<UUID> left = m.fighters.stream().filter(f -> f.owner != null && !f.out).map(f -> f.id).toList();
+        net.hfstack.rallyguard.campaign.Kit.later(level.getServer(), 160, () -> {
+            if (!wave(level, m.site, m.challenger, m.wave + 1, left)) announce(level, m.site, text("gauntlet_lost", m.wave));
+        });
+    }
+
     private static void finish(ServerLevel level, Match m, int winner) {
         Component result = winner < 0 ? text("draw") : text("won", name(winner));
         announce(level, m.site, result);
@@ -534,6 +615,11 @@ public final class Arena {
         sound(level, m.site, winner < 0 ? SoundEvents.VILLAGER_NO : SoundEvents.PLAYER_LEVELUP);
         crowd(level, m.site, winner < 0 ? SoundEvents.VILLAGER_NO : SoundEvents.VILLAGER_CELEBRATE);
         if (winner >= 0) level.sendParticles(ParticleTypes.FIREWORK, m.site.center.getX() + 0.5D, m.site.center.getY() + 3.0D, m.site.center.getZ() + 0.5D, 120, 2.0D, 1.5D, 2.0D, 0.15D);
+        if (m.wave > 0) {
+            close(level.getServer(), m, winner);
+            next(level, m, winner == RED);
+            return;
+        }
         List<Fighter> winners = m.fighters.stream().filter(f -> f.team == winner && f.owner != null).toList();
         close(level.getServer(), m, winner);
         for (Fighter f : winners) if (level.getEntity(f.id) instanceof Guard g) net.hfstack.rallyguard.campaign.Chronicle.deed(level, g, "arena");

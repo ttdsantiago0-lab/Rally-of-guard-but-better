@@ -1241,5 +1241,18 @@
   "message.rallyguard.campaign.panel.b.fire": "Fogo",
   "message.rallyguard.campaign.panel.b.ship": "Barco",
   "message.rallyguard.campaign.panel.b.dock": "Píer",
-  "message.rallyguard.campaign.panel.b.revive": "Reviver"
+  "message.rallyguard.campaign.panel.b.revive": "Reviver",
+  "message.rallyguard.arena.gauntlet": "%s aceita o desafio com %s guardas: seis ondas, e quem cai não volta",
+  "message.rallyguard.arena.gauntlet_wave": "Onda %s de %s vencida: +%s esmeraldas, +%s de Tributo",
+  "message.rallyguard.arena.gauntlet_lost": "O desafio termina na onda %s",
+  "message.rallyguard.arena.champions": "CAMPEÕES!",
+  "message.rallyguard.campaign.chronicle.champions": "Os guardas de %s venceram as seis ondas do coliseu",
+  "message.rallyguard.campaign.ambush.in": "%s guardas debaixo da terra. Sairão juntos quando um inimigo passar",
+  "message.rallyguard.campaign.ambush.out": "%s guardas saem da terra",
+  "message.rallyguard.campaign.ambush.none": "Ninguém pode se enterrar aqui: é preciso terra, areia ou neve sob os pés",
+  "message.rallyguard.campaign.panel.ambush": "Emboscada: enterram-se e saem quando passa um inimigo",
+  "message.rallyguard.campaign.panel.b.hide": "Ocultar / sair",
+  "message.rallyguard.campaign.panel.gauntlet": "Desafio: seis ondas com prêmio (6 esmeraldas)",
+  "message.rallyguard.campaign.guide.all.powers": "Poderes, emboscada e caídos:",
+  "message.rallyguard.campaign.guide.all.works": "Grandes obras e desafio:"
 }

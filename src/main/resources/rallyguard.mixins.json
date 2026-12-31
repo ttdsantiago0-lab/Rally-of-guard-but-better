@@ -8,7 +8,9 @@
     "GuardFollowShieldMixin",
     "RecipeFloodMixin",
     "WideBiomeScanMixin",
+    "FarMobMixin",
     "CriterionInvoker",
+    "AirTimeAccessor",
     "sim.MobAiLodMixin",
     "sim.GuardMeleeSyncMixin"
   ],

@@ -1241,5 +1241,18 @@
   "message.rallyguard.campaign.panel.b.fire": "Fuego",
   "message.rallyguard.campaign.panel.b.ship": "Barco",
   "message.rallyguard.campaign.panel.b.dock": "Muelle",
-  "message.rallyguard.campaign.panel.b.revive": "Revivir"
+  "message.rallyguard.campaign.panel.b.revive": "Revivir",
+  "message.rallyguard.arena.gauntlet": "%s acepta el desafío con %s guardias: seis oleadas, y quien cae ya no vuelve",
+  "message.rallyguard.arena.gauntlet_wave": "Oleada %s de %s superada: +%s esmeraldas, +%s de Tributo",
+  "message.rallyguard.arena.gauntlet_lost": "El desafío termina en la oleada %s",
+  "message.rallyguard.arena.champions": "¡CAMPEONES!",
+  "message.rallyguard.campaign.chronicle.champions": "Los guardias de %s vencieron las seis oleadas del coliseo",
+  "message.rallyguard.campaign.ambush.in": "%s guardias bajo tierra. Saldrán juntos cuando pase un enemigo",
+  "message.rallyguard.campaign.ambush.out": "%s guardias salen de la tierra",
+  "message.rallyguard.campaign.ambush.none": "Nadie puede enterrarse aquí: hace falta tierra, arena o nieve bajo sus pies",
+  "message.rallyguard.campaign.panel.ambush": "Emboscada: se entierran y salen al pasar un enemigo",
+  "message.rallyguard.campaign.panel.b.hide": "Ocultar / salir",
+  "message.rallyguard.campaign.panel.gauntlet": "Desafío: seis oleadas con premio (6 esmeraldas)",
+  "message.rallyguard.campaign.guide.all.powers": "Poderes, emboscada y caídos:",
+  "message.rallyguard.campaign.guide.all.works": "Grandes obras y desafío:"
 }

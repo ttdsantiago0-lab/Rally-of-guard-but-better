@@ -29,6 +29,14 @@ Con motivo propio:
   trenes el servidor se congela (en la prueba, más de un minuto) y parece que los clics no funcionan.
 - **Rally ya compensa a Alex's Caves:** con 80 guardias de hierro ese mod solo se comía 20 de los 50 ms de cada tick; ahora casi nada.
 - Medido con los 130 mods en una máquina lenta de 2 núcleos: 80 guardias quietos, 10 ms por tick; cuatro ejércitos de 20 en guerra, 17 ms.
+- **`allow-flight=true` en `server.properties`.** Si no, Minecraft expulsa por "volar" a quien pase más de 4 s en el aire (naves, monturas).
+- **Distant Horizons fuera del servidor:** sus hilos gastaron un tercio de toda la CPU en la prueba. En los clientes sigue funcionando con lo que cada uno ve.
+- **Distancias:** `view-distance=8` y `simulation-distance=6`. Con cuatro jugadores separados, lo que más pesa son las criaturas (unas 1.000).
+- **Arreglado dentro de Rally (31-dic, medido con cuatro jugadores simulados en un mundo normal):**
+  - Alex's Caves tomaba un candado global en **cada** consulta de chunk: 13 % del tick, ahora menos del 2 %.
+  - Alex's Caves revisaba 68.921 puntos por cada portal en ruinas posible: 8,5 % de la generación de mundo, ahora nada.
+  - Quark desbloquea todas las recetas a quien entra por primera vez: congelaba el servidor unos 8 s por persona, ahora 0,5 s.
+  - Las criaturas a más de 48 bloques de todos, sin pelear, piensan una vez cada 3 ticks (`farMobThinkEvery`; 1 = apagado).
 - Memoria: la prueba corrió con 5,5 GB y sin jugadores. Con cuatro, calcular 8 GB o más.
 
 ## Guion de 20 minutos para la primera vez
@@ -40,5 +48,11 @@ Con motivo propio:
 6. **Guerra:** panel, Guerra. Vale solo con los dos conectados. Paz y alianza las tienen que aceptar los dos.
 7. **Ingeniero:** pala en la mano de un guardia; panel, Obras. Con Create: un plano ubicado en el mundo, materiales en un cofre al lado.
 8. **Cañón:** armar el soporte de Create Big Cannons con redstone, cofre con cargas de pólvora y proyectiles al lado, panel, Obras, cañón.
+
+9. **Obras** (panel, Obras): en un llano, coliseo o plaza de mercado. Cada una avisa al dueño de su secreto. En la arena del coliseo, `/arena desafio`.
+10. **Poderes:** elegir guardias y Alt + G. El panel, Roles, dice qué objeto hace cada rol. Báculo del Osario = nigromante.
+11. **Reliquias:** cada jefe de banda lleva la de su cultura y la suelta. Para verlas ya (operador): `/faccion aparecer fortaleza`.
+12. **Asedio:** ingeniero, `/ingeniero catapulta`, piedra en un cofre al lado. `/ingeniero catapulta fuego` apunta a lo que miras.
+13. **Emboscada:** guardias sobre tierra y `/emboscada`; salen juntos cuando pasa un enemigo.
 
 **Anotar** lo que se vea raro con la hora: el registro del servidor (`logs/latest.log`) lo explica casi siempre.

@@ -1241,5 +1241,18 @@
   "message.rallyguard.campaign.panel.b.fire": "Fire",
   "message.rallyguard.campaign.panel.b.ship": "Ship",
   "message.rallyguard.campaign.panel.b.dock": "Pier",
-  "message.rallyguard.campaign.panel.b.revive": "Revive"
+  "message.rallyguard.campaign.panel.b.revive": "Revive",
+  "message.rallyguard.arena.gauntlet": "%s takes on the gauntlet with %s guards: six waves, and whoever falls stays out",
+  "message.rallyguard.arena.gauntlet_wave": "Wave %s of %s beaten: +%s emeralds, +%s Tribute",
+  "message.rallyguard.arena.gauntlet_lost": "The gauntlet ends at wave %s",
+  "message.rallyguard.arena.champions": "CHAMPIONS!",
+  "message.rallyguard.campaign.chronicle.champions": "%s's guards beat all six waves of the arena",
+  "message.rallyguard.campaign.ambush.in": "%s guards underground. They'll come out together when an enemy passes",
+  "message.rallyguard.campaign.ambush.out": "%s guards come out of the ground",
+  "message.rallyguard.campaign.ambush.none": "Nobody can dig in here: they need earth, sand or snow under their feet",
+  "message.rallyguard.campaign.panel.ambush": "Ambush: they dig in and come out when an enemy passes",
+  "message.rallyguard.campaign.panel.b.hide": "Hide / rise",
+  "message.rallyguard.campaign.panel.gauntlet": "Gauntlet: six waves with prizes (6 emeralds)",
+  "message.rallyguard.campaign.guide.all.powers": "Powers, ambush and the fallen:",
+  "message.rallyguard.campaign.guide.all.works": "Great works and the gauntlet:"
 }

@@ -507,6 +507,7 @@ public final class CampaignSelfTest {
 
     private void finish(ServerLevel level) {
         for (String s : lines) LOG.info("[CAMPAIGN] {}", s);
+        LOG.info("[CAMPAIGN] blancos entre companeros corregidos: {}", net.hfstack.rallyguard.event.GuardStanceHandler.mates);
         LOG.info("[CAMPAIGN] END {} pass, {} fail", lines.stream().filter(s -> s.startsWith("PASS")).count(), lines.stream().filter(s -> !s.startsWith("PASS")).count());
         tick = 1_000_000;
         level.getServer().halt(false);

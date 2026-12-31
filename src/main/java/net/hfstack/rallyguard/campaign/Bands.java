@@ -230,7 +230,7 @@ public final class Bands {
         b.culture = culture;
         b.dimension = Kit.dimension(level);
         b.pos = p;
-        b.power = 4 + level.random.nextInt(4);
+        b.power = level.random.nextInt(6) == 0 ? Forts.FROM + level.random.nextInt(4) : 4 + level.random.nextInt(4); // one in six is already a power in the land
         b.treasury = 3 + level.random.nextInt(8);
         String[] names = NAMES.get(culture);
         String base = names[level.random.nextInt(names.length)];
@@ -442,7 +442,9 @@ public final class Bands {
         if (c == null) return false;
         b.pos = c;
         b.placed = true;
-        BlockPos watch = Camps.build(level, b.culture, c, b.power);
+        if (b.parent == null && b.power >= Chiefs.CELLAR) Chiefs.cellar(level, b, c);
+        List<BlockPos> walls = b.parent == null && b.power >= Forts.FROM ? Forts.build(level, b.culture, c) : null; // the strong live behind stone
+        BlockPos watch = Camps.build(level, b.culture, c, walls == null ? b.power : 7);
         BlockPos box = Kit.ground(level, c.getX() + 3, c.getZ() - 2);
         if (box != null && Camps.put(level, box, Blocks.BARREL.defaultBlockState()) && level.getBlockEntity(box) instanceof Container chest) {
             RandomSource r = level.random;
@@ -463,12 +465,14 @@ public final class Bands {
             double a = Math.PI * 2.0D * i / b.power;
             BlockPos q = Kit.ground(level, c.getX() + Math.cos(a) * 4.5D, c.getZ() + Math.sin(a) * 4.5D);
             if (i == b.power - 1 && watch != null) q = watch; // the lookout
+            if (walls != null && i > 0 && i <= walls.size() + 1) q = walls.get((i - 1) % walls.size());
+            if (walls != null && i == 0) q = c.offset(0, 0, -8); // the chief, by the high seat
             Guard g = soldier(level, b, q == null ? c.above() : q, i == 0 ? 3 : level.random.nextInt(2), i, false);
             if (g == null) continue;
             b.members.add(g.getUUID());
             if (i == 0 && b.parent == null) Chiefs.crown(level, b, g);
         }
-        if (b.parent == null && b.power >= Chiefs.CELLAR) Chiefs.cellar(level, b, c);
+
         book.setDirty();
         return true;
     }
@@ -748,7 +752,7 @@ public final class Bands {
         event.getDispatcher().register(Commands.literal("faccion")
                 // operators: a band 40 blocks ahead, or a raid now, to see them without waiting for days
                 .then(Commands.literal("aparecer").requires(s -> s.hasPermission(2)).then(Commands.argument("tipo", StringArgumentType.word())
-                        .suggests((c, b) -> SharedSuggestionProvider.suggest(List.of("bandidos", "guerrilla", "milicia"), b)).executes(Bands::appear)))
+                        .suggests((c, b) -> SharedSuggestionProvider.suggest(List.of("bandidos", "guerrilla", "milicia", "fortaleza"), b)).executes(Bands::appear)))
                 .then(Commands.literal("asalto").requires(s -> s.hasPermission(2)).executes(Bands::raidNow))
                 .then(Commands.literal("lista").executes(Bands::list))
                 .then(Commands.literal("tregua").then(Commands.argument("nombre", StringArgumentType.greedyString()).suggests((c, b) -> SharedSuggestionProvider.suggest(names(c), b))
@@ -769,6 +773,7 @@ public final class Bands {
         };
         BlockPos at = BlockPos.containing(p.position().add(p.getViewVector(1.0F).multiply(1, 0, 1).normalize().scale(40.0D)));
         Band b = create(p.serverLevel(), at, kind, culture(p.serverLevel(), at));
+        b.power = StringArgumentType.getString(c, "tipo").equals("fortaleza") ? Forts.FROM + 2 : Math.min(b.power, Forts.FROM - 1);
         learn(p.serverLevel(), b, p.getUUID());
         return Kit.ok(p, "bands.appears", b.name);
     }

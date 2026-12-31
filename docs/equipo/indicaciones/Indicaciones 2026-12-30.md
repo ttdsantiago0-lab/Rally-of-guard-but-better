@@ -56,6 +56,21 @@ reales del paquete de David, **sin jugadores**: falta la prueba con dos clientes
 | Carreta | `Carts` | sale con cada caravana (block displays) | |
 | Panel de campaña | `Panel` (servidor) + `CampaignScreen` | Shift + J, o el botón del Libro | |
 
+### Cuarta tanda (31-dic, tarde): roles, reliquias y obras
+| Qué | Dónde | Cómo se usa | Queda |
+|---|---|---|---|
+| Reliquia por cultura | `power/Relics`, `RelicItem` | clic derecho; un guardia que la lleva la usa solo | equilibrio |
+| Poder por rol | `power/Powers` | Alt + G, `/poder`, panel Roles | |
+| Nigromante y rito | `power/Necromancer` | Báculo del Osario; `/nigromante caidos` junto a una fogata de almas | la Parca de MCA |
+| Paracaídas | `power/Parachutes` | en el inventario, o en la mochila del guardia | |
+| Emboscada bajo tierra | `power/Ambush` | `/emboscada` | |
+| Jefes y sótanos de campamento | `campaign/Chiefs` | solos | |
+| Fortalezas | `campaign/Forts` | bandas con 12 o más; `/faccion aparecer fortaleza` (operador) | |
+| Coliseo y plaza de mercado | `campaign/Grand`, `Coliseum`, `Bazaar`, `Stone` | `/obra coliseo`, `/obra mercado` | más obras con el mismo motor |
+| Desafío por oleadas | `friends/Arena` (`wave`) | `/arena desafio` | jefes de otros mods |
+| Catapulta, barco, muelle, molino | `campaign/Catapults`, `Crafts` | `/ingeniero catapulta, barco, muelle, molino` | más máquinas de Create |
+- **Prueba:** `-Drally.powersTest=true`. **Rendimiento con jugadores simulados:** `-Drally.playersPerf=4` en un mundo normal; deja grabaciones JFR en `/tmp/players-*.jfr`.
+
 - **Moral en campo abierto (31-dic), fuera de simulación:** un guardia roto sin capitán ni cuartel huía a ninguna parte y no se recuperaba nunca; cuatro
   ejércitos quedaban parados a 5 bloques. Ahora huye hacia su jugador o lejos del enemigo (`Tactics.flight`) y se recompone junto a su jugador, tras 5 s sin
   peligro, o si el enemigo de alrededor también está roto (`Morale.openField`, config `openFieldRally`). Contra otros guardias el miedo pesa `warFear` = 0,4.

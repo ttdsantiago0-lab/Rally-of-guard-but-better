@@ -167,6 +167,8 @@ public final class GuardStanceHandler {
 
     /** Once a second (20 ticks), not every tick - see the class javadoc. */
     private static final int SCAN_INTERVAL_TICKS = 20;
+    /** Development: how often the once-a-second look found somebody after a mate all the same. */
+    public static int mates;
 
     @SubscribeEvent
     public void onChangeTarget(LivingChangeTargetEvent event) {
@@ -180,16 +182,26 @@ public final class GuardStanceHandler {
         }
     }
 
+    /** A mate's stray arrow makes nobody turn on them: two of ours can't hurt each other, so they would circle for ever. */
+    private static boolean mate(Guard guard, LivingEntity other) {
+        java.util.UUID owner = GuardOwnership.getOwner(guard);
+        return owner != null && (other.getUUID().equals(owner) || other instanceof Guard && GuardOwnership.isOwnedBy(other, owner))
+                && !net.hfstack.rallyguard.friends.Duels.opponents(guard, other) && !net.hfstack.rallyguard.friends.Arena.opponents(guard, other);
+    }
+
+    /** The last word: with the whole pack somebody swaps the target (or takes a cancel back) after the gate above. */
+    @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOWEST, receiveCanceled = true)
+    public void onChangeTargetLast(LivingChangeTargetEvent event) {
+        if (event.getEntity() instanceof Guard guard && !guard.level().isClientSide() && event.getNewAboutToBeSetTarget() != null && mate(guard, event.getNewAboutToBeSetTarget())) event.setCanceled(true);
+    }
+
     private void gate(LivingChangeTargetEvent event, Guard guard) {
         if (!GuardOwnership.hasOwner(guard)) return;
         if (!(guard.level() instanceof ServerLevel level)) return;
 
         LivingEntity newTarget = event.getNewAboutToBeSetTarget();
         if (newTarget == null) return;                    // 1. disengaging is always allowed
-        // A mate's stray arrow makes nobody turn on them: two of ours can't hurt each other, so they would circle for ever.
-        java.util.UUID owner = GuardOwnership.getOwner(guard);
-        if ((newTarget.getUUID().equals(owner) || newTarget instanceof Guard && GuardOwnership.isOwnedBy(newTarget, owner))
-                && !net.hfstack.rallyguard.friends.Duels.opponents(guard, newTarget) && !net.hfstack.rallyguard.friends.Arena.opponents(guard, newTarget)) {
+        if (mate(guard, newTarget)) {
             event.setCanceled(true);
             return;
         }
@@ -433,6 +445,11 @@ public final class GuardStanceHandler {
                 if (net.hfstack.rallyguard.morale.Surrender.is(guard)) { // F663: a surrendered guard takes no order or state
                     if (guard.getTarget() != null) guard.setTarget(null);
                     return;
+                }
+                if (guard.getTarget() != null && mate(guard, guard.getTarget())) { // however it got there
+                    CommandTargeting.disengage(guard);
+                    guard.setLastHurtByMob(null);
+                    mates++;
                 }
                 long tu = Perf.t0(); // F188: ST_UPKEEP = normalize + UnitOrders + WaterSafety (two spans, same order)
                 GuardModes.normalize(guard);

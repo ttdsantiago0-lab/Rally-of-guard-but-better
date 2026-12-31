@@ -112,6 +112,7 @@ public final class Panel {
         row(who == null ? dim(Kit.text("panel.kidnap_none")) : Kit.text("panel.kidnap", who.getEntity().getDisplayName()), who == null ? new String[0] : new String[]{"go", "/mision secuestrar"});
         LivingEntity captive = Captives.near(level, p.position(), 64.0D, p.getUUID());
         row(captive == null ? dim(Kit.text("panel.rescue_none")) : Kit.text("panel.rescue", captive.getDisplayName(), Math.round(captive.distanceTo(p))), captive == null ? new String[0] : new String[]{"go", "/mision rescatar"});
+        row(Kit.text("panel.ambush"), "hide", "/emboscada");
         row(Kit.text("panel.cancel"), "cancel", "/mision cancelar");
     }
 
@@ -209,6 +210,7 @@ public final class Panel {
         row(Kit.text("panel.uniform"), "wear", "/uniforme", "off", "/uniforme quitar");
         row(Kit.text("panel.arena"), "state", "/arena estado", "make", "/arena crear 12");
         row(Kit.text("panel.arena_play"), "red", "/arena equipo rojo", "blue", "/arena equipo azul");
+        row(Kit.text("panel.gauntlet"), "start", "/arena desafio");
         row(Kit.text("panel.arena_start"), "beast", "/arena criatura ", "start", "/arena empezar");
     }
 

@@ -181,6 +181,7 @@ public final class RallyConfig {
     public static final ModConfigSpec.BooleanValue MISSIONS;
     public static final ModConfigSpec.BooleanValue ENGINEERS;
     public static final ModConfigSpec.BooleanValue POWERS;
+    public static final ModConfigSpec.IntValue FAR_MOBS;
     public static final ModConfigSpec.BooleanValue WORKS;
     public static final ModConfigSpec.BooleanValue PARACHUTES;
     public static final ModConfigSpec.BooleanValue WORLD_CHRONICLE;
@@ -812,6 +813,7 @@ public final class RallyConfig {
         ENGINEERS = b.comment("Guards with a shovel: bridges, sandbag parapets and digging themselves out").define("engineers", true);
         POWERS = b.comment("Relics, necromancers and each role's power (/poder)").define("powers", true);
         WORKS = b.comment("/obra: a coliseum or a market hall, raised on natural ground").define("works", true);
+        FAR_MOBS = b.comment("Animals and monsters more than 48 blocks from every player think once every this many ticks; 1 = every tick, as without Rally").defineInRange("farMobThinkEvery", 3, 1, 10);
         PARACHUTES = b.comment("A parachute opens by itself in a fall of more than 6 blocks").define("parachutes", true);
         WORLD_CHRONICLE = b.comment("/cronica, villagers' rumours and guards' titles").define("chronicle", true);
         GUIDE = b.comment("/guia: the first ten minutes, step by step, for whoever joins for the first time").define("guide", true);
