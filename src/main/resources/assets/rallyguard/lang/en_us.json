@@ -1520,5 +1520,13 @@
   "gui.rallyguard.planner.unit.arqueros": "Archers",
   "gui.rallyguard.planner.unit.caballeria": "Cavalry",
   "gui.rallyguard.planner.unit.magos": "Mages",
-  "gui.rallyguard.planner.unit.apoyo": "Support"
+  "gui.rallyguard.planner.unit.apoyo": "Support",
+  "message.rallyguard.campaign.guide.all.battle": "Battle planner, with a Battle Map:",
+  "message.rallyguard.campaign.guide.all.sea": "Board the ship ahead:",
+  "message.rallyguard.campaign.guide.all.prisoners": "Prisoners, by their number in the panel (War):",
+  "message.rallyguard.campaign.panel.held": "Prisoner: %s, of %s (ransom at a market)",
+  "message.rallyguard.campaign.panel.lost": "%s is a prisoner of %s",
+  "message.rallyguard.campaign.panel.b.free": "Release",
+  "message.rallyguard.campaign.panel.b.enlist": "Enlist",
+  "message.rallyguard.campaign.panel.b.pay": "Pay"
 }

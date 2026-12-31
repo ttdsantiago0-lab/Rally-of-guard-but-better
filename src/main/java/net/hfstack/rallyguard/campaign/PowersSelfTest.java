@@ -835,13 +835,20 @@ public final class PowersSelfTest {
     }
 
     /** On foot: a flood that only climbs one block and falls three. */
-    private final BlockPos table = new BlockPos(-40, Y, 332);
+    private final BlockPos table = new BlockPos(0, Y, 1010);
     private final List<Mob> foes = new ArrayList<>();
     private int side;
     private final Set<UUID> fell = new HashSet<>();
 
     /** The six easy plans of the battle planner, each from the start with fourteen men and nobody giving another order. */
     private void plans(ServerLevel level, int t) {
+        if (t == 0) { // a field of its own: the others are built over by now
+            for (int x = -4; x <= 3; x++) for (int z = 60; z <= 67; z++) level.setChunkForced(x, z, true);
+            for (int x = -50; x <= 50; x++) for (int z = 975; z <= 1070; z++) for (int y = Y - 2; y < Y; y++) level.setBlock(new BlockPos(x, y, z), (y == Y - 1 ? Blocks.GRASS_BLOCK : Blocks.DIRT).defaultBlockState(), 2);
+            return;
+        }
+        t -= 40;
+        if (t < 0) return;
         var all = net.hfstack.rallyguard.force.EasyPlans.Easy.values();
         int n = t / 820, u = t % 820;
         if (n >= all.length) {

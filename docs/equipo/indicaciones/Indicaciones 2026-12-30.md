@@ -69,6 +69,27 @@ reales del paquete de David, **sin jugadores**: falta la prueba con dos clientes
 | Coliseo y plaza de mercado | `campaign/Grand`, `Coliseum`, `Bazaar`, `Stone` | `/obra coliseo`, `/obra mercado` | más obras con el mismo motor |
 | Desafío por oleadas | `friends/Arena` (`wave`) | `/arena desafio` | jefes de otros mods |
 | Catapulta, barco, muelle, molino | `campaign/Catapults`, `Crafts` | `/ingeniero catapulta, barco, muelle, molino` | más máquinas de Create |
+
+### Quinta tanda (31-dic, tarde y noche): pedidos de David
+| Qué | Dónde | Cómo se usa | Queda |
+|---|---|---|---|
+| Escuelas de magia (6) | `power/Schools`, `CasterGoal` | `/mago escuela`, panel Roles; área a rango 2, maestra a rango 3 | equilibrio |
+| Nigromante con veteranía | `power/Necromancer` | gana experiencia; levanta 2, 3, 4, 6, 8 o 10 según rango | equilibrio |
+| Entrenar | `power/Training` | `/entrenar` con muñecos o soportes de armadura | |
+| Lucky TNT | `friends/Bomber`, `LuckyBlastMixin` | el bombardero lanza la dinamita del mod | |
+| Culturas (bosque, desierto, nieve, llanura, salvaje, mar) | `faction/Culture`, `Look`, `OutfitItem`, `campaign/Kin` | bandas con ropa, armas, monturas, estandarte y jefe | |
+| Bestias de guerra | `faction/WarBeasts` | sellos, y los jefes al bajar del 60 % de vida; de Cataclysm, Ice and Fire o Minecraft | |
+| Coliseo grande | `campaign/Amphitheatre`, `friends/Public` | `/obra coliseo`; público, apuestas, entradas | |
+| Armas de arena y bardas | `friends/Gladiators`, `BardingLayer` | red, tridente; barda de hierro, oro o diamante en lobo, oso, caballo... | |
+| Aldea, casas, murallas | `campaign/Hamlet`, `Walls`, `WorkPlanItem` | `/obra aldea, casa, muralla`; los planos se venden y bajan el costo a la mitad | |
+| Torreta, radar, artillero | `campaign/Catapults`, `Gunner` | `/ingeniero torreta, radar` | |
+| Piratas y abordaje | `campaign/Pirates`, `friends/Boarders` | `/abordar` | verlo con dos jugadores |
+| Mercado con pantalla y rarezas | `campaign/Stall`, `MarketScreen` | clic derecho en la mesa | precios |
+| Prisioneros | `campaign/Prisoners` | mercado o panel | |
+| Asesinos | `campaign/Missions` | `/mision asesinar` | |
+| Silla de dos plazas | `friends/TandemSaddle` | clic derecho en el dragón | verlo con dos jugadores |
+| Planificador fácil | `force/EasyPlans`, Mapa de Batalla | seis planes a un clic | |
+- **Partes de la suite por separado:** `-Drally.from=magic|kin|oval|town|sea|trade|plan`. La suite entera tarda unos 12 minutos.
 - **Prueba:** `-Drally.powersTest=true`. **Rendimiento con jugadores simulados:** `-Drally.playersPerf=4` en un mundo normal; deja grabaciones JFR en `/tmp/players-*.jfr`.
 
 - **Moral en campo abierto (31-dic), fuera de simulación:** un guardia roto sin capitán ni cuartel huía a ninguna parte y no se recuperaba nunca; cuatro

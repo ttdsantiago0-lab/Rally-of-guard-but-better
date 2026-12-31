@@ -1520,5 +1520,13 @@
   "gui.rallyguard.planner.unit.arqueros": "Arqueiros",
   "gui.rallyguard.planner.unit.caballeria": "Cavalaria",
   "gui.rallyguard.planner.unit.magos": "Magos",
-  "gui.rallyguard.planner.unit.apoyo": "Apoio"
+  "gui.rallyguard.planner.unit.apoyo": "Apoio",
+  "message.rallyguard.campaign.guide.all.battle": "Planejador de batalha, com um Mapa de Batalha:",
+  "message.rallyguard.campaign.guide.all.sea": "Abordar o navio à frente:",
+  "message.rallyguard.campaign.guide.all.prisoners": "Prisioneiros, pelo número no painel (Guerra):",
+  "message.rallyguard.campaign.panel.held": "Prisioneiro: %s, de %s (resgate num mercado)",
+  "message.rallyguard.campaign.panel.lost": "%s está preso com %s",
+  "message.rallyguard.campaign.panel.b.free": "Soltar",
+  "message.rallyguard.campaign.panel.b.enlist": "Alistar",
+  "message.rallyguard.campaign.panel.b.pay": "Pagar"
 }

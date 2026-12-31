@@ -20,6 +20,10 @@ Con motivo propio:
 - **e4mc:** abre partidas de un jugador a internet; en un servidor dedicado solo da un error.
 - **geckolib 4.8.4:** está repetido; se queda la 4.9.2.
 
+## Mod nuevo: muñeco de práctica
+- **`dummmmmmy-1.21-2.0.12-neoforge.jar`** (MmmMmmMmmMmm, Modrinth), en el servidor y en los cuatro clientes. **No la 2.1.2:** pide un
+  Moonlight más nuevo que el del paquete (2.29.33). Sirve para `/entrenar`; sin él, los guardias entrenan con soportes de armadura.
+
 ## Reglas
 - **Railways Untold se queda en 1.2.2.** Con la 1.2.4.2, Infinite Railways 0.3.1 no carga.
 - **Mundo nuevo**, y de prueba hasta que Rally cambie de nombre interno.
@@ -54,5 +58,19 @@ Con motivo propio:
 11. **Reliquias:** cada jefe de banda lleva la de su cultura y la suelta. Para verlas ya (operador): `/faccion aparecer fortaleza`.
 12. **Asedio:** ingeniero, `/ingeniero catapulta`, piedra en un cofre al lado. `/ingeniero catapulta fuego` apunta a lo que miras.
 13. **Emboscada:** guardias sobre tierra y `/emboscada`; salen juntos cuando pasa un enemigo.
+
+### Lo nuevo del 31-dic por la tarde (30 minutos más)
+14. **Planificador fácil:** fabricar el Mapa de Batalla (mapa, 4 papeles y 4 palos), clic derecho. "Formar mi ejército", elegir uno de los seis
+    planes, clic en el mapa y "¡Adelante!". "Avanzado" abre el planificador de siempre.
+15. **Magos:** un guardia con libro de Ars Nouveau; al subir a rango 1 elige escuela (panel, Roles). A rango 2 y 3 gana hechizos de área.
+16. **Entrenar:** muñecos o soportes de armadura cerca y `/entrenar`. Lleva hasta rango 1, no más.
+17. **Coliseo grande:** `/obra coliseo` (113 x 97; hace falta un llano), o `/obra coliseo chico`. Los aldeanos cercanos van a la grada y apuestan.
+18. **Aldea y muralla:** `/obra aldea`, `/obra casa <tipo>` y `/obra muralla` (se pide dos veces). Una de cada tres aldeas que nadie ha visto ya trae muralla.
+19. **Torreta, radar y artillero:** ingeniero, `/ingeniero torreta` y `/ingeniero radar`. Un guardia con el atacador sirve la pieza.
+20. **Piratas y abordaje** (operador): `/faccion aparecer piratas` en el mar; con guardias en el barco propio, `/abordar` al de ellos.
+21. **Facciones vestidas** (operador): `/faccion aparecer fortaleza`. El jefe con menos del 60 % de vida llama a su bestia.
+22. **Prisioneros:** 3 de cada 10 enemigos vencidos en guerra quedan presos. Mercado, pestaña Prisioneros, o panel, Guerra.
+23. **Asesinar** (los dos conectados y en guerra): `/mision asesinar <jugador>`, 5 de Tributo.
+24. **Silla de dos plazas** para dragones de Ice and Fire: clic derecho en el dragón propio; el segundo jugador sube igual.
 
 **Anotar** lo que se vea raro con la hora: el registro del servidor (`logs/latest.log`) lo explica casi siempre.
