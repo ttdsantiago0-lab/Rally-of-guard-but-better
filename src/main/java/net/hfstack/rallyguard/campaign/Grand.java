@@ -3,6 +3,7 @@ package net.hfstack.rallyguard.campaign;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.hfstack.rallyguard.config.RallyConfig;
+import net.hfstack.rallyguard.faction.Culture;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
@@ -87,50 +88,70 @@ public final class Grand {
 
     @SubscribeEvent
     public void onRegister(RegisterCommandsEvent event) {
-        event.getDispatcher().register(Commands.literal("obra").then(Commands.literal("coliseo").executes(c -> order(c, true))).then(Commands.literal("mercado").executes(c -> order(c, false))));
+        event.getDispatcher().register(Commands.literal("obra").then(Commands.literal("coliseo").executes(c -> order(c, Work.AMPHITHEATRE)).then(Commands.literal("chico").executes(c -> order(c, Work.COLISEUM))))
+                .then(Commands.literal("mercado").executes(c -> order(c, Work.BAZAAR))));
     }
 
-    private static int order(CommandContext<CommandSourceStack> c, boolean coliseum) throws CommandSyntaxException {
+    enum Work {
+        AMPHITHEATRE(Amphitheatre.REACH_X, Amphitheatre.REACH_Z, 128, 28), COLISEUM(Coliseum.REACH, Coliseum.REACH, 64, 14), BAZAAR(Bazaar.REACH, Bazaar.REACH, 24, 7);
+
+        final int rx, rz, emeralds, tribute;
+
+        Work(int rx, int rz, int emeralds, int tribute) {
+            this.rx = rx;
+            this.rz = rz;
+            this.emeralds = emeralds;
+            this.tribute = tribute;
+        }
+    }
+
+    private static int order(CommandContext<CommandSourceStack> c, Work w) throws CommandSyntaxException {
         ServerPlayer p = c.getSource().getPlayerOrException();
         if (!RallyConfig.on(RallyConfig.WORKS)) return Kit.fail(p, "off");
         ServerLevel level = p.serverLevel();
-        int reach = coliseum ? Coliseum.REACH : Bazaar.REACH;
         var ahead = p.getDirection();
-        BlockPos mid = p.blockPosition().relative(ahead, reach + 3);
-        int emeralds = coliseum ? 64 : 24, tribute = coliseum ? 14 : 7;
-        for (int x = -reach - 6; x <= reach + 6; x += 8) for (int z = -reach - 6; z <= reach + 6; z += 8) if (!level.isLoaded(mid.offset(x, 0, z))) return Kit.fail(p, "work.far");
-        Integer y = ground(level, mid, reach);
-        if (y == null) return Kit.fail(p, "work.uneven", reach * 2 + 1);
+        BlockPos mid = p.blockPosition().relative(ahead, (ahead.getAxis() == net.minecraft.core.Direction.Axis.X ? w.rx : w.rz) + 3);
+        int emeralds = w.emeralds, tribute = w.tribute;
+        for (int x = -w.rx - 6; x <= w.rx + 6; x += 8) for (int z = -w.rz - 6; z <= w.rz + 6; z += 8) if (!level.isLoaded(mid.offset(x, 0, z))) return Kit.fail(p, "work.far");
+        Integer y = ground(level, mid, w.rx, w.rz);
+        if (y == null) return Kit.fail(p, "work.uneven", w.rx * 2 + 1);
         BlockPos base = new BlockPos(mid.getX(), y, mid.getZ());
-        BlockPos bad = built(level, base, reach);
+        BlockPos bad = built(level, base, w.rx, w.rz);
         if (bad != null) return Kit.fail(p, "work.built", bad.getX(), bad.getY(), bad.getZ());
-        for (int x = -reach; x <= reach; x += reach) for (int z = -reach; z <= reach; z += reach) if (!allowed(level, p, base.offset(x, -1, z))) return Kit.fail(p, "protected");
+        for (int x = -w.rx; x <= w.rx; x += w.rx) for (int z = -w.rz; z <= w.rz; z += w.rz) if (!allowed(level, p, base.offset(x, -1, z))) return Kit.fail(p, "protected");
         if (!p.hasInfiniteMaterials()) {
             if (p.getInventory().countItem(Items.EMERALD) < emeralds || Kit.tribute(p) < tribute) return Kit.fail(p, "work.poor", emeralds, tribute);
             p.getInventory().clearOrCountMatchingItems(s -> s.is(Items.EMERALD), emeralds, p.inventoryMenu.getCraftSlots());
             Kit.pay(p, tribute);
         }
-        raise(level, base, coliseum, p.getUUID(), p.getGameProfile().getName());
-        Chronicle.add(level, coliseum ? "coliseum" : "bazaar", p.getGameProfile().getName());
-        return Kit.ok(p, coliseum ? "work.coliseum" : "work.bazaar");
+        raise(level, base, w, p.getUUID(), p.getGameProfile().getName());
+        Chronicle.add(level, w == Work.BAZAAR ? "bazaar" : "coliseum", p.getGameProfile().getName());
+        return Kit.ok(p, w == Work.BAZAAR ? "work.bazaar" : "work.coliseum");
     }
 
-    static void raise(ServerLevel level, BlockPos base, boolean coliseum, UUID owner, String name) {
-        Bands.Culture stone = Bands.culture(level, base);
-        Plan plan = coliseum ? Coliseum.draw(stone) : Bazaar.draw(stone);
+    static void raise(ServerLevel level, BlockPos base, Work w, UUID owner, String name) {
+        Culture stone = Bands.culture(level, base);
+        Plan plan = switch (w) {
+            case AMPHITHEATRE -> Amphitheatre.draw(stone);
+            case COLISEUM -> Coliseum.draw(stone);
+            case BAZAAR -> Bazaar.draw(stone);
+        };
         roots(level, base, plan);
         SITES.add(new Site(level, base, plan, () -> {
-            if (coliseum) Coliseum.finish(level, base, owner);
-            else Bazaar.finish(level, base, owner, name);
+            switch (w) {
+                case AMPHITHEATRE -> Amphitheatre.finish(level, base, owner);
+                case COLISEUM -> Coliseum.finish(level, base, owner);
+                case BAZAAR -> Bazaar.finish(level, base, owner, name);
+            }
         }));
     }
 
     /** The commonest height of the ground, when it varies little enough to build on. */
-    private static Integer ground(ServerLevel level, BlockPos mid, int reach) {
+    private static Integer ground(ServerLevel level, BlockPos mid, int rx, int rz) {
         int[] h = new int[81];
         int n = 0;
         for (int i = -4; i <= 4; i++) for (int k = -4; k <= 4; k++) {
-            int x = mid.getX() + i * reach / 5, z = mid.getZ() + k * reach / 5;
+            int x = mid.getX() + i * rx / 5, z = mid.getZ() + k * rz / 5;
             int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
             while (y > level.getMinBuildHeight() + 1 && (level.getBlockState(new BlockPos(x, y - 1, z)).is(BlockTags.LOGS) || level.getBlockState(new BlockPos(x, y - 1, z)).is(BlockTags.LEAVES))) y--;
             h[n++] = y;
@@ -151,8 +172,8 @@ public final class Grand {
     }
 
     /** Something here that somebody made, or null. */
-    private static BlockPos built(ServerLevel level, BlockPos base, int reach) {
-        for (int x = -reach; x <= reach; x++) for (int z = -reach; z <= reach; z++) {
+    private static BlockPos built(ServerLevel level, BlockPos base, int rx, int rz) {
+        for (int x = -rx; x <= rx; x++) for (int z = -rz; z <= rz; z++) {
             int top = level.getHeight(Heightmap.Types.WORLD_SURFACE, base.getX() + x, base.getZ() + z);
             for (int y = base.getY() - 8; y < Math.min(top, base.getY() + 20); y++) {
                 BlockPos q = new BlockPos(base.getX() + x, y, base.getZ() + z);

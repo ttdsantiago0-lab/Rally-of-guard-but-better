@@ -1,5 +1,6 @@
 package net.hfstack.rallyguard.campaign;
 
+import net.hfstack.rallyguard.faction.Culture;
 import com.mojang.logging.LogUtils;
 import net.hfstack.rallyguard.effect.ModEffects;
 import net.hfstack.rallyguard.friends.WarRegistry;
@@ -246,7 +247,7 @@ public final class PowersSelfTest {
         if (tick > 480 && tick < 1100) lowest = Math.min(lowest, faller.getHealth());
         // chiefs, their relic and their cellar
         if (tick == 500) {
-            band = Bands.create(level, new BlockPos(-60, Y, -60), Bands.Kind.BANDITS, Bands.Culture.DESERT);
+            band = Bands.create(level, new BlockPos(-60, Y, -60), Bands.Kind.BANDITS, Culture.DESERT);
             band.power = 8;
             band.treasury = 5;
             Bands.place(level, Bands.Book.get(level), band);
@@ -266,7 +267,7 @@ public final class PowersSelfTest {
             check("jefe: deja la reliquia", level.getEntitiesOfClass(ItemEntity.class, new AABB(band.pos).inflate(30.0D), e -> e.getItem().is(ModItems.SIMOOM_JAR.get())).size() == 1);
             for (UUID id : List.copyOf(band.members)) if (level.getEntity(id) != null) level.getEntity(id).discard();
             arena = new BlockPos(110, Y, 0);
-            Grand.raise(level, arena, true, A, "Prueba");
+            Grand.raise(level, arena, Grand.Work.COLISEUM, A, "Prueba");
         }
         if (tick == 720) {
             check("coliseo: terminado", !Grand.busy());
@@ -279,7 +280,7 @@ public final class PowersSelfTest {
             check("coliseo: el foso no lleva a la camara", !dry(level, arena.offset(0, -7, -10), arena.offset(-20, -7, 2), 90000));
             check("coliseo: de afuera a la arena por las cuatro puertas", reach(level, arena.offset(30, 0, 0), arena, 90000) && reach(level, arena.offset(-30, 0, 0), arena, 90000) && reach(level, arena.offset(0, 0, 30), arena, 90000));
             square = new BlockPos(90, Y, 60);
-            Grand.raise(level, square, false, A, "Prueba");
+            Grand.raise(level, square, Grand.Work.BAZAAR, A, "Prueba");
         }
         if (tick == 780) {
             WanderingTrader t = level.getEntitiesOfClass(WanderingTrader.class, new AABB(square).inflate(20.0D)).stream().findFirst().orElse(null);
@@ -320,7 +321,7 @@ public final class PowersSelfTest {
             siege.discard();
             far.discard();
             for (int i = 0; i < 3; i++) pit.add(guard(level, new BlockPos(150 + i * 3, Y, 20), Items.IRON_SWORD, ItemStack.EMPTY));
-            fort = Bands.create(level, new BlockPos(110, Y, -70), Bands.Kind.BANDITS, Bands.Culture.PLAINS);
+            fort = Bands.create(level, new BlockPos(110, Y, -70), Bands.Kind.BANDITS, Culture.PLAINS);
             fort.power = 14;
             Bands.place(level, Bands.Book.get(level), fort);
             for (int i = 0; i < 6; i++) {
@@ -521,7 +522,76 @@ public final class PowersSelfTest {
             }
             check("practica: golpea el maniqui y aprende", net.hfstack.rallyguard.power.Training.blows > 3 && learned(pupil) > 0.0D, net.hfstack.rallyguard.power.Training.blows, learned(pupil), pupil.position());
             if (dragon != null) check("silla doble: sigue arriba, sano y no en la boca", back.isAlive() && back.getVehicle() == dragon && back.getHealth() == back.getMaxHealth(), back.getHealth(), back.getVehicle(), dragon.getBbHeight(), back.getY() - dragon.getY());
+        }
+        kin(level, t - 470);
+    }
+
+    // ==== The factions ====
+
+    private final List<Bands.Band> peoples = new ArrayList<>();
+    private Mob beast;
+    private Guard mine;
+    private int ground;
+
+    private static boolean hasMod(String id) {
+        return net.neoforged.fml.ModList.get().isLoaded(id);
+    }
+
+    private void kin(ServerLevel level, int t) {
+        var all = net.hfstack.rallyguard.faction.Culture.values();
+        if (t == 0) level.getEntitiesOfClass(Entity.class, new AABB(magic).inflate(100.0D, 30.0D, 45.0D)).forEach(Entity::discard);
+        if (t == 2) for (int i = 0; i < all.length; i++) {
+            Bands.Band b = Bands.create(level, magic.offset(-76 + 38 * i, 0, 0), Bands.Kind.MILITIA, all[i]);
+            b.power = 11;
+            Bands.place(level, Bands.Book.get(level), b);
+            peoples.add(b);
+        }
+        if (t == 60) {
+            for (Bands.Band b : peoples) {
+                List<Guard> men = b.members.stream().map(level::getEntity).filter(e -> e instanceof Guard).map(e -> (Guard) e).toList();
+                var looks = men.stream().map(net.hfstack.rallyguard.faction.Look::of).toList();
+                check("faccion " + b.culture + ": todos con su atuendo, un jefe y varios veteranos", men.size() == 11 && looks.stream().allMatch(l -> l != null && l.culture() == b.culture) && looks.stream().filter(l -> l.tier() == 2).count() == 1 && looks.stream().filter(l -> l.tier() == 1).count() >= 3, men.size(), looks);
+                check("faccion " + b.culture + ": un mago de su escuela", men.stream().anyMatch(g -> net.hfstack.rallyguard.power.Schools.is(g) && net.hfstack.rallyguard.power.Schools.of(g) == Kin.school(b.culture)));
+                check("faccion " + b.culture + ": alguien monta su bestia", men.stream().anyMatch(g -> g.getVehicle() instanceof Mob), men.stream().map(g -> g.getVehicle()).toList());
+                boolean flag = false;
+                for (BlockPos q : BlockPos.betweenClosed(b.pos.offset(-12, -3, -12), b.pos.offset(12, 8, 12))) if (level.getBlockState(q).getBlock() instanceof net.minecraft.world.level.block.BannerBlock) flag = true;
+                check("faccion " + b.culture + ": estandarte en el campamento", flag);
+            }
+        }
+        // the beasts, one by one, beside one of the caller's guards and in front of an enemy
+        int each = 120, k = (t - 80) / each, u = t - 80 - k * each;
+        if (t == 78) {
+            for (Bands.Band b : peoples) Bands.Book.get(level).bands.remove(b.id);
+            level.getEntitiesOfClass(Entity.class, new AABB(magic).inflate(100.0D, 30.0D, 45.0D)).forEach(Entity::discard);
+            for (BlockPos q : BlockPos.betweenClosed(magic.offset(-100, 0, -40), magic.offset(100, 12, 45))) if (!level.getBlockState(q).isAir()) level.setBlock(q, Blocks.AIR.defaultBlockState(), 2);
+        }
+        if (t < 80 || k > 10) return;
+        if (k == 10) {
             finish(level);
+            return;
+        }
+        var c = all[k % 5];
+        boolean great = k >= 5;
+        BlockPos at = magic.offset(-60 + 30 * (k % 5), 0, great ? 20 : -15);
+        if (u == 0) {
+            ground = count(level, at, 9);
+            beast = net.hfstack.rallyguard.faction.WarBeasts.call(level, c, great, at, A, 20 * 60);
+            check("bestia " + c + (great ? " (grande)" : "") + ": acude", beast != null);
+            check("bestia " + c + (great ? " (grande)" : "") + ": es la del mod", beast == null || c == net.hfstack.rallyguard.faction.Culture.FOREST && !great || !hasMod("cataclysm") || !hasMod("iceandfire") || !net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(beast.getType()).getNamespace().equals("minecraft"), beast);
+            mine = guard(level, at.offset(3, 0, 3), Items.IRON_SWORD, new ItemStack(Items.SHIELD));
+            prey = husk(level, at.offset(8, 0, 0));
+            boost(prey, net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH, 600.0D);
+            prey.setHealth(600.0F);
+            prey.setNoAi(true);
+        }
+        if (u == 110 && beast != null) {
+            String name = "bestia " + c + (great ? " (grande)" : "");
+            check(name + ": no hiere a los de quien la llama ni ellos a ella", mine.isAlive() && mine.getHealth() == mine.getMaxHealth() && mine.getTarget() != beast && beast.getTarget() != mine, mine.getHealth(), mine.getTarget(), beast.getTarget());
+            check(name + ": va a por el enemigo", beast.getTarget() == prey || prey.getHealth() < 600.0F, beast.getTarget(), prey.getHealth(), beast.position());
+            check(name + ": no rompe el suelo", count(level, at, 9) == ground, count(level, at, 9), ground);
+        }
+        if (u == 115) {
+            level.getEntitiesOfClass(Entity.class, new AABB(at).inflate(29.0D, 20.0D, 18.0D)).forEach(Entity::discard);
         }
     }
 

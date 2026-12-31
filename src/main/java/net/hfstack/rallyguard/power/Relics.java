@@ -266,7 +266,7 @@ public final class Relics {
 
     // ==== Bits ====
 
-    static void ring(ServerLevel level, Vec3 at, double r, net.minecraft.core.particles.ParticleOptions what) {
+    public static void ring(ServerLevel level, Vec3 at, double r, net.minecraft.core.particles.ParticleOptions what) {
         int n = (int) (r * 6.0D);
         for (int i = 0; i < n; i++) {
             double a = Math.PI * 2.0D * i / n;
@@ -274,7 +274,7 @@ public final class Relics {
         }
     }
 
-    static void sound(ServerLevel level, Vec3 at, SoundEvent what, float pitch) {
+    public static void sound(ServerLevel level, Vec3 at, SoundEvent what, float pitch) {
         level.playSound(null, at.x, at.y, at.z, what, SoundSource.NEUTRAL, 2.0F, pitch);
     }
 

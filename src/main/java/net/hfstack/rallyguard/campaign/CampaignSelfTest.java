@@ -1,5 +1,6 @@
 package net.hfstack.rallyguard.campaign;
 
+import net.hfstack.rallyguard.faction.Culture;
 import com.mojang.authlib.GameProfile;
 import com.mojang.logging.LogUtils;
 import net.hfstack.rallyguard.block.ModBlocks;
@@ -197,7 +198,7 @@ public final class CampaignSelfTest {
         }
         check("emboscada: 4 guardias ganan mas que una mula sola", won > 1300 && won < 1700 && lone < 400, won, lone);
         // scouting
-        Bands.Band b = Bands.create(level, new BlockPos(60, 70, 60), Bands.Kind.BANDITS, Bands.Culture.FOREST);
+        Bands.Band b = Bands.create(level, new BlockPos(60, 70, 60), Bands.Kind.BANDITS, Culture.FOREST);
         String report = Missions.report(level, A, "Ojo", new BlockPos(40, 0, 40)).getString();
         check("explorar: el informe nombra a la banda y queda conocida", report.contains(b.name) && b.known.contains(A), report);
         Bands.Book bb = Bands.Book.load(Bands.Book.get(level).save(new CompoundTag(), level.registryAccess()), level.registryAccess());
@@ -207,7 +208,7 @@ public final class CampaignSelfTest {
         b.truce.put(A, now + 1000L);
         check("bandas: la tregua vale", Boolean.FALSE.equals(Bands.hostile(level, A, b.id)) && Bands.hostile(level, A, B) == null);
         Bands.Book.get(level).bands.remove(b.id);
-        for (Bands.Culture c : Bands.Culture.values()) check("cultura con nombre: " + c, !Bands.create(level, at, Bands.Kind.MILITIA, c).name.isEmpty());
+        for (Culture c : Culture.values()) check("cultura con nombre: " + c, !Bands.create(level, at, Bands.Kind.MILITIA, c).name.isEmpty());
         Bands.Book.get(level).bands.clear();
         Chronicle.add(level, "truce", "A", "B");
         check("cronica: guarda y lee", !Chronicle.Book.load(Chronicle.Book.get(level).save(new CompoundTag(), level.registryAccess()), level.registryAccess()).entries.isEmpty());
@@ -267,13 +268,13 @@ public final class CampaignSelfTest {
         return 1000.0F - h.getHealth();
     }
 
-    private static final Bands.Culture[] ALL = Bands.Culture.values();
+    private static final Culture[] ALL = Culture.values();
 
     private void factions(ServerLevel level) {
         Bands.Book book = Bands.Book.get(level);
         BlockPos far = new BlockPos(9000, 90, 9000);
-        Bands.Band bandits = Bands.create(level, far, Bands.Kind.BANDITS, Bands.Culture.FOREST), rebels = Bands.create(level, far.offset(300, 0, 0), Bands.Kind.GUERRILLA, Bands.Culture.WILD),
-                other = Bands.create(level, far.offset(0, 0, 300), Bands.Kind.BANDITS, Bands.Culture.SNOW), militia = Bands.create(level, far.offset(600, 0, 0), Bands.Kind.MILITIA, Bands.Culture.PLAINS);
+        Bands.Band bandits = Bands.create(level, far, Bands.Kind.BANDITS, Culture.FOREST), rebels = Bands.create(level, far.offset(300, 0, 0), Bands.Kind.GUERRILLA, Culture.WILD),
+                other = Bands.create(level, far.offset(0, 0, 300), Bands.Kind.BANDITS, Culture.SNOW), militia = Bands.create(level, far.offset(600, 0, 0), Bands.Kind.MILITIA, Culture.PLAINS);
         check("facciones: distinta clase, enemigas; misma clase, no", Boolean.TRUE.equals(Bands.hostile(level, bandits.id, rebels.id)) && Boolean.FALSE.equals(Bands.hostile(level, bandits.id, other.id))
                 && Boolean.TRUE.equals(Bands.hostile(level, militia.id, bandits.id)));
         Bands.Band town = Bands.garrison(level, book, bandits, far.offset(400, 0, 400));
@@ -385,7 +386,7 @@ public final class CampaignSelfTest {
         victim = (AbstractVillager) v;
         rescuer = guard(level, new BlockPos(-40, Y, 2), A);
         // the camp, away from everything, with a guard of ours in front
-        Bands.Band b = Bands.create(level, new BlockPos(170, Y, 60), Bands.Kind.BANDITS, Bands.Culture.PLAINS);
+        Bands.Band b = Bands.create(level, new BlockPos(170, Y, 60), Bands.Kind.BANDITS, Culture.PLAINS);
         b.power = 5;
         b.treasury = 60;
         camp = b;

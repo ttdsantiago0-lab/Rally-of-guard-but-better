@@ -1,5 +1,6 @@
 package net.hfstack.rallyguard.campaign;
 
+import net.hfstack.rallyguard.faction.Culture;
 import net.hfstack.rallyguard.block.ModBlocks;
 import net.hfstack.rallyguard.campaign.Grand.Plan;
 import net.hfstack.rallyguard.item.ModItems;
@@ -46,7 +47,7 @@ public final class Bazaar {
         return Math.abs(x) <= r && Math.abs(z) <= r && Math.abs(x) + Math.abs(z) <= r * 14 / 10;
     }
 
-    static Plan draw(Bands.Culture culture) {
+    static Plan draw(Culture culture) {
         Stone s = Stone.of(culture);
         Plan p = new Plan();
         p.reach = REACH;

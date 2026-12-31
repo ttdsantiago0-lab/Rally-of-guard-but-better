@@ -1,5 +1,6 @@
 package net.hfstack.rallyguard.campaign;
 
+import net.hfstack.rallyguard.faction.Culture;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -12,7 +13,7 @@ import net.minecraft.world.level.block.state.properties.SlabType;
 /** 2026-12-31: what the great works are made of in each country. */
 record Stone(Block wall, Block wall2, Block worn, Block trim, Block trimStairs, Block trimSlab, Block column, Block seat, Block aisle, Block floor, Block floor2, Block wood, Block woodStairs, Block woodSlab, Block fence, Block log, Block cloth,
              Block cloth2, Block light, Block sand, Block sand2, Block glass, Block dark) {
-    static Stone of(Bands.Culture c) {
+    static Stone of(Culture c) {
         return switch (c) {
             case DESERT -> new Stone(Blocks.SMOOTH_SANDSTONE, Blocks.CUT_SANDSTONE, Blocks.SANDSTONE, Blocks.SMOOTH_RED_SANDSTONE, Blocks.SMOOTH_RED_SANDSTONE_STAIRS, Blocks.SMOOTH_RED_SANDSTONE_SLAB, Blocks.CHISELED_SANDSTONE, Blocks.SMOOTH_SANDSTONE_STAIRS,
                     Blocks.SMOOTH_RED_SANDSTONE_STAIRS, Blocks.CUT_SANDSTONE, Blocks.CUT_RED_SANDSTONE, Blocks.ACACIA_PLANKS, Blocks.ACACIA_STAIRS, Blocks.ACACIA_SLAB, Blocks.ACACIA_FENCE, Blocks.STRIPPED_ACACIA_LOG, Blocks.ORANGE_WOOL, Blocks.WHITE_WOOL, Blocks.LANTERN,

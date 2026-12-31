@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TTT",
+    "SNS",
+    "TTT"
+  ],
+  "key": {
+    "S": {
+      "item": "rallyguard:war_seal_wild"
+    },
+    "T": {
+      "item": "rallyguard:tribute"
+    },
+    "N": {
+      "item": "minecraft:diamond"
+    }
+  },
+  "result": {
+    "id": "rallyguard:great_seal_wild",
+    "count": 1
+  }
+}

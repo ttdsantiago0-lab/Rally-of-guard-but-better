@@ -27,6 +27,7 @@ public final class Sides {
         UUID id = e instanceof Player p ? p.getUUID() : GuardOwnership.getOwner(e);
         if (id == null && e instanceof OwnableEntity o) id = o.getOwnerUUID();
         if (id == null) id = Relics.packOwner(e);
+        if (id == null) id = net.hfstack.rallyguard.faction.WarBeasts.owner(e);
         return id;
     }
 

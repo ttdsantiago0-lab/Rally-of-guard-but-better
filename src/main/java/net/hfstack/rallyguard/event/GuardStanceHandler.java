@@ -185,7 +185,7 @@ public final class GuardStanceHandler {
     /** A mate's stray arrow makes nobody turn on them: two of ours can't hurt each other, so they would circle for ever. */
     private static boolean mate(Guard guard, LivingEntity other) {
         java.util.UUID owner = GuardOwnership.getOwner(guard);
-        return owner != null && (other.getUUID().equals(owner) || other instanceof Guard && GuardOwnership.isOwnedBy(other, owner))
+        return owner != null && (other.getUUID().equals(owner) || owner.equals(net.hfstack.rallyguard.faction.WarBeasts.owner(other)) || other instanceof Guard && GuardOwnership.isOwnedBy(other, owner))
                 && !net.hfstack.rallyguard.friends.Duels.opponents(guard, other) && !net.hfstack.rallyguard.friends.Arena.opponents(guard, other);
     }
 

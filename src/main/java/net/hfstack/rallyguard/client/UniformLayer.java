@@ -124,6 +124,7 @@ public final class UniformLayer extends RenderLayer<Guard, HumanoidModel<Guard>>
         public static void addLayers(EntityRenderersEvent.AddLayers event) {
             EntityRenderer<?> renderer = event.getRenderer(GuardEntityType.GUARD.get());
             if (renderer instanceof LivingEntityRenderer living && living.getModel() instanceof HumanoidModel) {
+                living.addLayer(new OutfitLayer((RenderLayerParent<Guard, HumanoidModel<Guard>>) living));
                 living.addLayer(new UniformLayer((RenderLayerParent<Guard, HumanoidModel<Guard>>) living));
             }
         }

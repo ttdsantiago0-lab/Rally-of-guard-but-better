@@ -1,5 +1,6 @@
 package net.hfstack.rallyguard.campaign;
 
+import net.hfstack.rallyguard.faction.Culture;
 import net.hfstack.rallyguard.campaign.Grand.Plan;
 import net.hfstack.rallyguard.item.ModItems;
 import net.minecraft.core.BlockPos;
@@ -31,7 +32,7 @@ final class Coliseum {
     private Coliseum() {
     }
 
-    static Plan draw(Bands.Culture culture) {
+    static Plan draw(Culture culture) {
         Stone s = Stone.of(culture);
         Plan p = new Plan();
         p.reach = REACH;
@@ -324,8 +325,19 @@ final class Coliseum {
         p.set(-28, 1, 4, s.woodTrap(Direction.EAST));
     }
 
+    private static java.util.List<BlockPos> seats() {
+        java.util.List<BlockPos> out = new java.util.ArrayList<>();
+        for (int i = 0; i < 18; i++) {
+            double a = i * 2.399963D, r = 15.5D + i % 5 * 1.6D;
+            int x = (int) Math.round(Math.cos(a) * r), z = (int) Math.round(Math.sin(a) * r);
+            if (Math.abs(x) < 4 || Math.abs(z) < 6 || aisle(x, z)) continue;
+            out.add(new BlockPos(x, bank(Math.sqrt(x * x + z * z)) + 1, z));
+        }
+        return out;
+    }
+
     static void finish(ServerLevel level, BlockPos base, UUID owner) {
-        net.hfstack.rallyguard.friends.Arena.found(level, owner, base.below(), ARENA - 1);
+        net.hfstack.rallyguard.friends.Arena.found(level, owner, base.below(), ARENA - 1, ARENA - 1, seats().stream().map(base::offset).toList());
         BlockPos box = base.offset(-22, FLOOR, 1);
         if (level.getBlockEntity(box) instanceof Container chest) {
             chest.setItem(11, new ItemStack(ModItems.TRIBUTE.get(), 7));

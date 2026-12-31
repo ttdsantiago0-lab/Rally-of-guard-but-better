@@ -1,5 +1,6 @@
 package net.hfstack.rallyguard.campaign;
 
+import net.hfstack.rallyguard.faction.Culture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -25,8 +26,10 @@ final class Camps {
 
     /** Builds the camp around {@code c}; the top of the watchtower, or null. */
     @Nullable
-    static BlockPos build(ServerLevel level, Bands.Culture culture, BlockPos c, int power) {
+    static BlockPos build(ServerLevel level, Culture culture, BlockPos c, int power) {
         put(level, c, Blocks.CAMPFIRE.defaultBlockState().setValue(CampfireBlock.SIGNAL_FIRE, false));
+        BlockPos mark = Kit.ground(level, c.getX() - 1, c.getZ() - 4);
+        if (mark != null && Math.abs(mark.getY() - c.getY()) < 4) Kin.totem(level, culture, mark);
         int tents = Math.min(4, 1 + power / 4);
         for (int i = 0; i < tents; i++) {
             BlockPos t = Kit.ground(level, c.getX() + (i % 2 == 0 ? 6 : -6), c.getZ() + (i < 2 ? 5 : -5));
@@ -91,7 +94,7 @@ final class Camps {
         put(level, t, Blocks.BROWN_CARPET);
     }
 
-    private static void fence(ServerLevel level, Bands.Culture culture, BlockPos c) {
+    private static void fence(ServerLevel level, Culture culture, BlockPos c) {
         for (int a = -RING; a <= RING; a++) {
             boolean post = Math.floorMod(a, 3) == 0;
             for (int side = 0; side < 4; side++) {
@@ -115,12 +118,12 @@ final class Camps {
     }
 
     @Nullable
-    private static BlockPos tower(ServerLevel level, Bands.Culture culture, BlockPos at) {
+    private static BlockPos tower(ServerLevel level, Culture culture, BlockPos at) {
         BlockPos g = Kit.ground(level, at.getX(), at.getZ());
         if (g == null || Math.abs(g.getY() - at.getY()) > 5) return null;
-        Block leg = culture == Bands.Culture.DESERT ? Blocks.CUT_SANDSTONE : culture == Bands.Culture.WILD ? Blocks.COBBLESTONE : culture == Bands.Culture.PLAINS ? Blocks.OAK_LOG : Blocks.SPRUCE_LOG;
-        Block floor = culture == Bands.Culture.DESERT ? Blocks.SMOOTH_SANDSTONE : culture == Bands.Culture.PLAINS ? Blocks.OAK_PLANKS : Blocks.SPRUCE_PLANKS;
-        Block rail = culture == Bands.Culture.DESERT ? Blocks.SANDSTONE_WALL : culture == Bands.Culture.PLAINS ? Blocks.OAK_FENCE : Blocks.SPRUCE_FENCE;
+        Block leg = culture == Culture.DESERT ? Blocks.CUT_SANDSTONE : culture == Culture.WILD ? Blocks.COBBLESTONE : culture == Culture.PLAINS ? Blocks.OAK_LOG : Blocks.SPRUCE_LOG;
+        Block floor = culture == Culture.DESERT ? Blocks.SMOOTH_SANDSTONE : culture == Culture.PLAINS ? Blocks.OAK_PLANKS : Blocks.SPRUCE_PLANKS;
+        Block rail = culture == Culture.DESERT ? Blocks.SANDSTONE_WALL : culture == Culture.PLAINS ? Blocks.OAK_FENCE : Blocks.SPRUCE_FENCE;
         int h = 6;
         for (int y = -2; y < h; y++) {
             for (int x = -1; x <= 1; x += 2) for (int z = -1; z <= 1; z += 2) put(level, g.offset(x, y, z), leg);

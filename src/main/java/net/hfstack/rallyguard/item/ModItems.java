@@ -92,6 +92,34 @@ public final class ModItems {
             for (int i = 1; i <= 2; i++) lines.add(net.minecraft.network.chat.Component.translatable("tooltip.rallyguard.tandem_saddle." + i).withStyle(net.minecraft.ChatFormatting.GRAY));
         }
     });
+    /** A faction's clothes for your own guards: its troops', and its chief's. */
+    private static final java.util.Map<String, DeferredHolder<Item, Item>> OUTFITS = new java.util.LinkedHashMap<>();
+
+    static {
+        for (var c : net.hfstack.rallyguard.faction.Culture.values()) for (boolean chief : new boolean[]{false, true}) {
+            String id = (chief ? "regalia_" : "outfit_") + c.name().toLowerCase(java.util.Locale.ROOT);
+            OUTFITS.put(id, REGISTER.register(id, () -> new net.hfstack.rallyguard.faction.OutfitItem(c, chief ? net.hfstack.rallyguard.faction.Look.CHIEF : net.hfstack.rallyguard.faction.Look.VETERAN,
+                    new Item.Properties().stacksTo(16).rarity(chief ? net.minecraft.world.item.Rarity.RARE : net.minecraft.world.item.Rarity.COMMON))));
+        }
+    }
+
+    /** Calls a culture's beast of war to one's side ({@code faction/WarBeasts}). */
+    private static final java.util.Map<String, DeferredHolder<Item, Item>> SEALS = new java.util.LinkedHashMap<>();
+
+    static {
+        for (var c : net.hfstack.rallyguard.faction.Culture.values()) for (boolean great : new boolean[]{false, true}) {
+            String id = (great ? "great_seal_" : "war_seal_") + c.name().toLowerCase(java.util.Locale.ROOT);
+            SEALS.put(id, REGISTER.register(id, () -> new net.hfstack.rallyguard.faction.WarBeasts.SealItem(c, great, new Item.Properties().stacksTo(4).fireResistant().rarity(great ? net.minecraft.world.item.Rarity.EPIC : net.minecraft.world.item.Rarity.RARE))));
+        }
+    }
+
+    public static Item seal(net.hfstack.rallyguard.faction.Culture c, boolean great) {
+        return SEALS.get((great ? "great_seal_" : "war_seal_") + c.name().toLowerCase(java.util.Locale.ROOT)).get();
+    }
+
+    public static Item outfit(net.hfstack.rallyguard.faction.Culture c, boolean chief) {
+        return OUTFITS.get((chief ? "regalia_" : "outfit_") + c.name().toLowerCase(java.util.Locale.ROOT)).get();
+    }
     public static final DeferredHolder<Item, Item> PARACHUTE = REGISTER.register("parachute", () -> new Item(new Item.Properties().durability(48)) {
         @Override
         public void appendHoverText(net.minecraft.world.item.ItemStack stack, TooltipContext context, java.util.List<net.minecraft.network.chat.Component> lines, net.minecraft.world.item.TooltipFlag flag) {
@@ -144,6 +172,8 @@ public final class ModItems {
             event.accept(BONE_STAFF.get());
             event.accept(SCEPTRE.get());
             event.accept(TANDEM_SADDLE.get());
+            OUTFITS.values().forEach(o -> event.accept(o.get()));
+            SEALS.values().forEach(o -> event.accept(o.get()));
             event.accept(PARACHUTE.get());
             event.accept(MINE.get());
             event.accept(RETREAT_HORN.get());

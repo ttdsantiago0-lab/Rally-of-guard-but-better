@@ -4,6 +4,7 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.hfstack.rallyguard.config.RallyConfig;
+import net.hfstack.rallyguard.faction.Culture;
 import net.hfstack.rallyguard.contract.GuardOwnership;
 import net.hfstack.rallyguard.contract.HqRegistry;
 import net.hfstack.rallyguard.contract.Stance;
@@ -29,9 +30,7 @@ import net.minecraft.tags.BiomeTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.*;
-import net.minecraft.world.entity.animal.horse.Horse;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.biome.Biome;
@@ -68,8 +67,6 @@ import java.util.*;
  */
 public final class Bands {
     enum Kind {BANDITS, GUERRILLA, MILITIA}
-
-    enum Culture {FOREST, DESERT, SNOW, PLAINS, WILD}
 
     private static final Map<Culture, String[]> NAMES = Map.of(
             Culture.FOREST, new String[]{"Arco Hendido", "La Linde Gris", "Los del Musgo", "Rama Rota"},
@@ -489,41 +486,13 @@ public final class Bands {
         if (rank > 0) Veterancy.addXp(level, g, Veterancy.xpFor(rank));
         StanceRegistry.get(level).setStance(g.getUUID(), b.kind == Kind.MILITIA ? Stance.DEFENSIVE : Stance.AGGRESSIVE);
         GuardModes.postHere(g);
-        boolean rides = b.culture == Culture.DESERT && i % 2 == 0;
-        if (rides) {
-            Horse h = EntityType.HORSE.spawn(level, at, MobSpawnType.COMMAND);
-            if (h != null) {
-                h.setTamed(true);
-                h.setPersistenceRequired();
-                g.startRiding(h, true);
-            }
+        if (Kin.rides(b, i) && at.getY() <= b.pos.getY() + 3) { // nobody rides on top of a wall
+            Mob m = Kin.mount(level, b.culture, at, i);
+            if (m != null) g.startRiding(m, true);
         }
         // Guard Villagers dresses a new guard a moment after it appears: the band's kit goes on afterwards.
-        Kit.later(level.getServer(), 12, () -> dress(g, b, i, raider));
+        Kit.later(level.getServer(), 12, () -> Kin.dress(g, b, i, raider));
         return g;
-    }
-
-    private static void dress(Guard g, Band b, int i, boolean raider) {
-        if (!g.isAlive() || g.isRemoved()) return;
-        boolean bomber = b.kind == Kind.GUERRILLA && i == 1;
-        Item hand = bomber ? Items.STONE_SWORD : switch (b.culture) {
-            case FOREST -> i % 3 == 0 ? Items.STONE_AXE : Items.BOW;
-            case DESERT -> i % 2 == 0 ? Items.BOW : Items.IRON_SWORD;
-            case SNOW -> i % 4 == 0 ? Items.IRON_AXE : Items.CROSSBOW;
-            case PLAINS -> i % 3 == 0 ? Items.CROSSBOW : Items.IRON_SWORD;
-            case WILD -> i % 2 == 0 ? Items.STONE_SWORD : Items.BOW;
-        };
-        g.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(hand));
-        boolean shoots = hand == Items.BOW || hand == Items.CROSSBOW;
-        g.setItemSlot(EquipmentSlot.OFFHAND, bomber ? new ItemStack(Items.TNT, 4) : shoots ? new ItemStack(Items.ARROW, 48) : b.culture == Culture.PLAINS && !bomber ? new ItemStack(Items.SHIELD) : ItemStack.EMPTY);
-        Item[] kit = switch (b.culture) {
-            case SNOW, FOREST -> new Item[]{Items.LEATHER_HELMET, Items.LEATHER_CHESTPLATE};
-            case PLAINS -> new Item[]{Items.IRON_HELMET, Items.CHAINMAIL_CHESTPLATE};
-            case DESERT -> new Item[]{Items.LEATHER_HELMET, Items.CHAINMAIL_CHESTPLATE};
-            case WILD -> new Item[]{Items.AIR, Items.LEATHER_CHESTPLATE};
-        };
-        g.setItemSlot(EquipmentSlot.HEAD, new ItemStack(kit[0]));
-        g.setItemSlot(EquipmentSlot.CHEST, new ItemStack(kit[1]));
     }
 
     // ==== Raids ====
@@ -699,7 +668,7 @@ public final class Bands {
     private static void leave(Guard g) {
         Entity mount = g.getVehicle();
         g.stopRiding();
-        if (mount instanceof Horse) mount.discard();
+        if (mount != null && mount.getPersistentData().getBoolean("rallyguard:bandMount")) mount.discard();
         if (g.level() instanceof ServerLevel level) net.hfstack.rallyguard.event.GuardRosterCleanupHandler.forget(level, g.getUUID());
         g.discard();
     }
@@ -884,7 +853,7 @@ public final class Bands {
             Guard g = Markets.recruit(level, m.pos.offset(1 + i, 0, 1), p.getUUID(), b.name, 1, "");
             if (g == null) continue;
             g.getPersistentData().putLong(MERC, level.getServer().overworld().getGameTime() + HIRED_DAYS * DAY);
-            Kit.later(level.getServer(), 12, () -> dress(g, b, k + 2, false));
+            Kit.later(level.getServer(), 12, () -> Kin.dress(g, b, k + 2, false));
         }
         Chronicle.add(level, "contract", p.getGameProfile().getName(), b.name);
         return Kit.ok(p, "bands.contract", HIRED, b.name, HIRED_DAYS);

@@ -1,5 +1,6 @@
 package net.hfstack.rallyguard.campaign;
 
+import net.hfstack.rallyguard.faction.Culture;
 import net.hfstack.rallyguard.item.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -40,7 +41,7 @@ final class Forts {
 
     /** The posts of its lookouts, or null when it can't stand here. {@code c} is the middle of the yard. */
     @Nullable
-    static List<BlockPos> build(ServerLevel level, Bands.Culture culture, BlockPos c) {
+    static List<BlockPos> build(ServerLevel level, Culture culture, BlockPos c) {
         int low = 999, high = -999;
         for (int x = -R - 4; x <= R + 4; x += 3) for (int z = -R - 4; z <= R + 4; z += 3) {
             BlockPos q = c.offset(x, 0, z);
@@ -123,7 +124,7 @@ final class Forts {
         return posts;
     }
 
-    static Block banner(Bands.Culture c) {
+    static Block banner(Culture c) {
         return switch (c) {
             case FOREST -> Blocks.GREEN_WALL_BANNER;
             case DESERT -> Blocks.ORANGE_WALL_BANNER;
@@ -138,7 +139,7 @@ final class Forts {
     }
 
     /** Against the north wall: a hall with a high seat, a loft and a stepped roof. */
-    private static void keep(ServerLevel level, Stone s, Bands.Culture culture, BlockPos c, int y0) {
+    private static void keep(ServerLevel level, Stone s, Culture culture, BlockPos c, int y0) {
         int cz = -7;
         for (int x = -5; x <= 5; x++) for (int z = -4; z <= 4; z++) {
             boolean shell = Math.abs(x) == 5 || Math.abs(z) == 4, corner = Math.abs(x) == 5 && Math.abs(z) == 4;

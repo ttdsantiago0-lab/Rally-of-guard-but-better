@@ -83,7 +83,15 @@ public final class Arena {
 
     // ==== State ====
 
-    record Site(UUID owner, String dimension, BlockPos center, int radius) {
+    /** {@code wide}: how far it reaches along x (an oval's long side; the radius when round). {@code seats}: where the public sits. */
+    record Site(UUID owner, String dimension, BlockPos center, int radius, int wide, List<BlockPos> seats) {
+        Site(UUID owner, String dimension, BlockPos center, int radius) {
+            this(owner, dimension, center, radius, radius, List.of());
+        }
+
+        double audience() {
+            return radius + (seats.isEmpty() ? AUDIENCE : wide > radius ? 40.0D : 26.0D);
+        }
     }
 
     private static final class Fighter {
@@ -114,6 +122,7 @@ public final class Arena {
         long bell = -1;
         @Nullable
         ServerBossEvent bar;
+        List<Entity> people = List.of();
         /** The gauntlet: which wave this is, and who pays and is paid; 0 in any other match. */
         int wave;
         @Nullable
@@ -206,10 +215,10 @@ public final class Arena {
     }
 
     /** 2026-12-31: a coliseum comes with its arena; the player's old one, if any, is given up. */
-    public static void found(ServerLevel level, UUID owner, BlockPos center, int radius) {
+    public static void found(ServerLevel level, UUID owner, BlockPos center, int radius, int wide, List<BlockPos> seats) {
         Match old = MATCHES.get(owner);
         if (old != null) close(level.getServer(), old, -1);
-        Book.get(level).put(new Site(owner, level.dimension().location().toString(), center, radius));
+        Book.get(level).put(new Site(owner, level.dimension().location().toString(), center, radius, wide, List.copyOf(seats)));
     }
 
     /** Self-test: starts this owner's gauntlet, and which wave it is on (0: none). */
@@ -240,7 +249,7 @@ public final class Arena {
     private static Site here(ServerPlayer p) {
         String dim = p.level().dimension().location().toString();
         return Book.get(p.serverLevel()).sites.values().stream().filter(s -> s.dimension.equals(dim)
-                        && flat(p.position(), s.center) <= s.radius + AUDIENCE)
+                        && flat(p.position(), s.center) <= s.audience())
                 .min(Comparator.comparingDouble(s -> flat(p.position(), s.center))).orElse(null);
     }
 
@@ -368,6 +377,7 @@ public final class Arena {
         // Under way, only the arena's owner stops it: a player who is losing can't call the bets off.
         if (m.started() ? !site.owner.equals(me.getUUID()) && !me.hasPermissions(2) : !mayRun(me, m)) return fail(me, "not_yours");
         close(me.server, m, -1);
+        Public.leave(me.serverLevel(), m.people, 20);
         announce(me.serverLevel(), site, text("cancelled", me.getDisplayName()));
         return 1;
     }
@@ -427,14 +437,70 @@ public final class Arena {
             return false;
         }
         m.bar = new ServerBossEvent(text("bar", m.count(RED), m.count(BLUE)), BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_10);
+        if (m.wave <= 1) m.people = Public.fill(level, m.site.center, m.site.seats);
+        else m.people = PEOPLE.getOrDefault(m.site.owner, List.of());
+        PEOPLE.put(m.site.owner, m.people);
+        if (m.wave <= 1) publicBets(level, m);
         crowd(level, m.site, SoundEvents.VILLAGER_YES);
         return true;
     }
 
+    /** Those in the seats of each arena now; a gauntlet keeps its public from wave to wave. */
+    private static final Map<UUID, List<Entity>> PEOPLE = new HashMap<>();
+    static final int TICKETS_A_DAY = 3;
+
+    /** The public puts its money on whoever looks stronger, mostly, and pays the owner of the house for the seat. */
+    private static void publicBets(ServerLevel level, Match m) {
+        int n = Public.size(level, m.site.center, m.site.radius, m.people);
+        if (n == 0) return;
+        Book book = Book.get(level);
+        double red = strength(level, m, RED), blue = strength(level, m, BLUE), share = red + blue <= 0.0D ? 0.5D : red / (red + blue);
+        int players = book.pot(m.site.owner, RED) + book.pot(m.site.owner, BLUE), most = (int) (players * Public.MOST), r = 0, b = 0;
+        for (int i = 0; i < n && r + b < most; i++) {
+            int bet = Math.min(most - r - b, 1 + level.random.nextInt(4));
+            if (level.random.nextDouble() < 0.15D + share * 0.7D) r += bet;
+            else b += bet;
+        }
+        if (r > 0) book.stakes.add(new Stake(m.site.owner, Public.ID, RED, r));
+        if (b > 0) book.stakes.add(new Stake(m.site.owner, Public.ID, BLUE, b));
+        if (r + b > 0) announce(level, m.site, text("public_bets", n, r, name(RED), b, name(BLUE)));
+        else if (!m.people.isEmpty()) announce(level, m.site, text("public", n));
+        long day = level.getServer().overworld().getDayTime() / 24000L;
+        long[] sold = SOLD.computeIfAbsent(m.site.owner, k -> new long[2]);
+        if (sold[0] != day) {
+            sold[0] = day;
+            sold[1] = 0;
+        }
+        if (!m.people.isEmpty() && sold[1]++ < TICKETS_A_DAY) {
+            int tickets = (n + 1) / 2;
+            book.debts.merge(m.site.owner, tickets, Integer::sum);
+            ServerPlayer owner = level.getServer().getPlayerList().getPlayer(m.site.owner);
+            if (owner != null) {
+                owner.sendSystemMessage(text("tickets", tickets));
+                collect(owner);
+            }
+        }
+        book.setDirty();
+    }
+
+    private static final Map<UUID, long[]> SOLD = new HashMap<>();
+
+    private static double strength(ServerLevel level, Match m, int team) {
+        double sum = 0.0D;
+        for (Fighter f : m.fighters) if (f.team == team && level.getEntity(f.id) instanceof LivingEntity e) sum += e.getHealth() * (1.0D + e.getArmorValue() * 0.05D);
+        return sum;
+    }
+
     /** Red to the west and blue to the east of the banner, in a line, on the ground. */
+    /** Distance on the sand of an oval, measured in its short side. */
+    private static double inside(Vec3 at, Site s) {
+        double dx = (at.x - s.center.getX() - 0.5D) * s.radius / s.wide, dz = at.z - s.center.getZ() - 0.5D;
+        return Math.sqrt(dx * dx + dz * dz);
+    }
+
     private static Vec3 place(ServerLevel level, Site s, int team, int i) {
         double gap = Math.min(2.0D, s.radius * 1.2D / MAX_TEAM);
-        int x = s.center.getX() + (int) Math.round((team == RED ? -1 : 1) * s.radius * 0.55D);
+        int x = s.center.getX() + (int) Math.round((team == RED ? -1 : 1) * s.wide * 0.55D);
         int z = s.center.getZ() + (int) Math.round((i % 2 == 0 ? 1 : -1) * ((i + 1) / 2) * gap);
         for (int dy = 0; dy <= 5; dy++) {
             for (int sign = 1; sign >= -1; sign -= 2) {
@@ -509,7 +575,7 @@ public final class Arena {
             m.bar.setName(text("bar", red, blue));
             m.bar.setProgress(Math.max(0.0F, Math.min(1.0F, share)));
             for (ServerPlayer p : level.players()) {
-                if (flat(p.position(), m.site.center) <= m.site.radius + AUDIENCE) m.bar.addPlayer(p);
+                if (flat(p.position(), m.site.center) <= m.site.audience()) m.bar.addPlayer(p);
                 else m.bar.removePlayer(p);
             }
         }
@@ -526,7 +592,7 @@ public final class Arena {
     }
 
     private static void keepIn(ServerLevel level, Site s, Mob mob) {
-        double d = flat(mob.position(), s.center);
+        double d = inside(mob.position(), s);
         if (d <= s.radius + 1.0D && Math.abs(mob.getY() - s.center.getY()) <= 12.0D) return;
         double k = Math.max(0.0D, s.radius - 2.0D) / Math.max(d, 0.001D);
         double x = s.center.getX() + 0.5D + (mob.getX() - s.center.getX() - 0.5D) * Math.min(1.0D, k);
@@ -604,7 +670,10 @@ public final class Arena {
         }
         List<UUID> left = m.fighters.stream().filter(f -> f.owner != null && !f.out).map(f -> f.id).toList();
         net.hfstack.rallyguard.campaign.Kit.later(level.getServer(), 160, () -> {
-            if (!wave(level, m.site, m.challenger, m.wave + 1, left)) announce(level, m.site, text("gauntlet_lost", m.wave));
+            if (!wave(level, m.site, m.challenger, m.wave + 1, left)) {
+                announce(level, m.site, text("gauntlet_lost", m.wave));
+                Public.leave(level, PEOPLE.getOrDefault(m.site.owner, List.of()), 60);
+            }
         });
     }
 
@@ -618,8 +687,10 @@ public final class Arena {
         if (m.wave > 0) {
             close(level.getServer(), m, winner);
             next(level, m, winner == RED);
+            if (winner != RED || m.wave >= WAVES) Public.leave(level, m.people, 240);
             return;
         }
+        Public.leave(level, m.people, 240);
         List<Fighter> winners = m.fighters.stream().filter(f -> f.team == winner && f.owner != null).toList();
         close(level.getServer(), m, winner);
         for (Fighter f : winners) if (level.getEntity(f.id) instanceof Guard g) net.hfstack.rallyguard.campaign.Chronicle.deed(level, g, "arena");
@@ -670,6 +741,7 @@ public final class Arena {
         if (mine.isEmpty()) return;
         book.stakes.removeAll(mine);
         shares(mine, winner, arena).forEach((player, n) -> {
+            if (player.equals(Public.ID)) return; // theirs goes home with them
             book.debts.merge(player, n, Integer::sum);
             ServerPlayer p = server.getPlayerList().getPlayer(player);
             if (p != null) p.sendSystemMessage(text(winner < 0 ? "refund" : "prize", n));
@@ -808,6 +880,9 @@ public final class Arena {
     @SubscribeEvent
     public void onServerStopping(ServerStoppingEvent event) {
         for (Match m : List.copyOf(MATCHES.values())) close(event.getServer(), m, -1);
+        PEOPLE.values().forEach(l -> l.forEach(Entity::discard));
+        PEOPLE.clear();
+        SOLD.clear();
         MATCHES.clear();
         ACTIVE.clear();
     }
@@ -828,12 +903,12 @@ public final class Arena {
     }
 
     private static void announce(ServerLevel level, Site s, Component message) {
-        for (ServerPlayer p : level.players()) if (flat(p.position(), s.center) <= s.radius + AUDIENCE) p.sendSystemMessage(message);
+        for (ServerPlayer p : level.players()) if (flat(p.position(), s.center) <= s.audience()) p.sendSystemMessage(message);
     }
 
     private static void title(ServerLevel level, Site s, Component message) {
         for (ServerPlayer p : level.players()) {
-            if (flat(p.position(), s.center) <= s.radius + AUDIENCE) p.connection.send(new ClientboundSetTitleTextPacket(message));
+            if (flat(p.position(), s.center) <= s.audience()) p.connection.send(new ClientboundSetTitleTextPacket(message));
         }
     }
 
@@ -844,7 +919,9 @@ public final class Arena {
     /** The villagers around the ring (up to eight of them) react. */
     private static void crowd(ServerLevel level, Site s, SoundEvent sound) {
         int n = 0;
-        for (AbstractVillager v : level.getEntitiesOfClass(AbstractVillager.class, new AABB(s.center).inflate(s.radius + 16.0D, 10.0D, s.radius + 16.0D))) {
+        List<AbstractVillager> all = new ArrayList<>(level.getEntitiesOfClass(AbstractVillager.class, new AABB(s.center).inflate(s.wide + 16.0D, 14.0D, s.radius + 16.0D)));
+        Collections.shuffle(all);
+        for (AbstractVillager v : all) {
             if (n++ >= 8) return;
             level.playSound(null, v.blockPosition(), sound, SoundSource.NEUTRAL, 1.0F, 0.9F + level.getRandom().nextFloat() * 0.2F);
             level.sendParticles(ParticleTypes.HAPPY_VILLAGER, v.getX(), v.getY(1.1D), v.getZ(), 4, 0.3D, 0.2D, 0.3D, 0.0D);
@@ -886,7 +963,8 @@ public final class Arena {
             Book b = new Book();
             for (Tag x : tag.getList("Sites", Tag.TAG_COMPOUND)) {
                 CompoundTag t = (CompoundTag) x;
-                b.sites.put(t.getUUID("Owner"), new Site(t.getUUID("Owner"), t.getString("Dimension"), BlockPos.of(t.getLong("Center")), t.getInt("Radius")));
+                b.sites.put(t.getUUID("Owner"), new Site(t.getUUID("Owner"), t.getString("Dimension"), BlockPos.of(t.getLong("Center")), t.getInt("Radius"),
+                        t.contains("Wide") ? t.getInt("Wide") : t.getInt("Radius"), Arrays.stream(t.getLongArray("Seats")).mapToObj(BlockPos::of).toList()));
             }
             for (Tag x : tag.getList("Debts", Tag.TAG_COMPOUND)) {
                 CompoundTag t = (CompoundTag) x;
@@ -904,10 +982,12 @@ public final class Arena {
                 t.putString("Dimension", x.dimension);
                 t.putLong("Center", x.center.asLong());
                 t.putInt("Radius", x.radius);
+                t.putInt("Wide", x.wide);
+                t.putLongArray("Seats", x.seats.stream().mapToLong(BlockPos::asLong).toArray());
                 s.add(t);
             }
             debts.forEach((id, n) -> d.add(debt(id, n)));
-            for (Stake x : stakes) d.add(debt(x.player, x.amount));
+            for (Stake x : stakes) if (!x.player.equals(Public.ID)) d.add(debt(x.player, x.amount));
             tag.put("Sites", s);
             tag.put("Debts", d);
             return tag;

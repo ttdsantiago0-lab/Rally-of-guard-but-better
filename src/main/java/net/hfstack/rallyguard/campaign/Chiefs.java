@@ -1,6 +1,7 @@
 package net.hfstack.rallyguard.campaign;
 
 import net.hfstack.rallyguard.config.RallyConfig;
+import net.hfstack.rallyguard.faction.Culture;
 import net.hfstack.rallyguard.contract.GuardOwnership;
 import net.hfstack.rallyguard.item.ModItems;
 import net.hfstack.rallyguard.power.RelicItem;
@@ -51,15 +52,15 @@ public final class Chiefs {
     static final int CELLAR = 7;
     private static final String TAG = "rallyguard:chief";
     private static final String[] NAMES = {"Rufina", "Anselmo", "Tadeo", "Casilda", "Hernando", "Úrsula", "Baltasar", "Jimena", "Ordoño", "Brianda", "Lope", "Mencía", "Gonzalo", "Aldonza", "Fadrique", "Urraca"};
-    private static final Map<Bands.Culture, String[]> TITLES = Map.of(
-            Bands.Culture.FOREST, new String[]{"de la Espesura", "Raíz Vieja", "el Musgo", "Ojo de Corteza"},
-            Bands.Culture.DESERT, new String[]{"del Simún", "Sin Sombra", "Boca de Sal", "la Duna"},
-            Bands.Culture.SNOW, new String[]{"Aliento Blanco", "de la Escarcha", "Manos Frías", "el Mudo"},
-            Bands.Culture.PLAINS, new String[]{"de la Mesnada", "Tres Lanzas", "Pan Duro", "del Estandarte"},
-            Bands.Culture.WILD, new String[]{"de los Lobos", "Diente Roto", "la Zurda", "Sin Perro"});
+    private static final Map<Culture, String[]> TITLES = Map.of(
+            Culture.FOREST, new String[]{"de la Espesura", "Raíz Vieja", "el Musgo", "Ojo de Corteza"},
+            Culture.DESERT, new String[]{"del Simún", "Sin Sombra", "Boca de Sal", "la Duna"},
+            Culture.SNOW, new String[]{"Aliento Blanco", "de la Escarcha", "Manos Frías", "el Mudo"},
+            Culture.PLAINS, new String[]{"de la Mesnada", "Tres Lanzas", "Pan Duro", "del Estandarte"},
+            Culture.WILD, new String[]{"de los Lobos", "Diente Roto", "la Zurda", "Sin Perro"});
     private static final Map<Guard, ServerBossEvent> BARS = new HashMap<>();
 
-    static RelicItem.Kind relic(Bands.Culture c) {
+    static RelicItem.Kind relic(Culture c) {
         return switch (c) {
             case FOREST -> RelicItem.Kind.ROOTS;
             case DESERT -> RelicItem.Kind.STORM;
@@ -94,7 +95,8 @@ public final class Chiefs {
             };
             g.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(blade));
             g.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(ModItems.relic(relic(b.culture))));
-            Item[] kit = b.culture == Bands.Culture.PLAINS || b.culture == Bands.Culture.SNOW ? new Item[]{Items.IRON_HELMET, Items.IRON_CHESTPLATE, Items.IRON_LEGGINGS, Items.IRON_BOOTS}
+            Kin.dress(g, b, 0, false);
+            Item[] kit = b.culture == Culture.PLAINS || b.culture == Culture.SNOW ? new Item[]{Items.IRON_HELMET, Items.IRON_CHESTPLATE, Items.IRON_LEGGINGS, Items.IRON_BOOTS}
                     : new Item[]{Items.LEATHER_HELMET, Items.CHAINMAIL_CHESTPLATE, Items.CHAINMAIL_LEGGINGS, Items.LEATHER_BOOTS};
             EquipmentSlot[] on = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
             for (int i = 0; i < 4; i++) g.setItemSlot(on[i], new ItemStack(kit[i]));
@@ -119,7 +121,7 @@ public final class Chiefs {
     public void onDrops(LivingDropsEvent event) {
         if (!(event.getEntity() instanceof Guard g) || !is(g) || !(g.level() instanceof ServerLevel level)) return;
         try {
-            Item relic = ModItems.relic(relic(Bands.Culture.valueOf(g.getPersistentData().getString(TAG))));
+            Item relic = ModItems.relic(relic(Culture.valueOf(g.getPersistentData().getString(TAG))));
             if (event.getDrops().stream().noneMatch(e -> e.getItem().is(relic))) {
                 event.getDrops().add(new net.minecraft.world.entity.item.ItemEntity(level, g.getX(), g.getY() + 0.5D, g.getZ(), new ItemStack(relic)));
             }
@@ -173,7 +175,7 @@ public final class Chiefs {
             case SNOW -> Blocks.PACKED_ICE;
             case PLAINS -> Blocks.STONE_BRICKS;
             case WILD -> Blocks.COBBLED_DEEPSLATE;
-        }, post = b.culture == Bands.Culture.DESERT ? Blocks.ACACIA_LOG : b.culture == Bands.Culture.PLAINS ? Blocks.OAK_LOG : Blocks.SPRUCE_LOG;
+        }, post = b.culture == Culture.DESERT ? Blocks.ACACIA_LOG : b.culture == Culture.PLAINS ? Blocks.OAK_LOG : Blocks.SPRUCE_LOG;
         for (int x = -3; x <= 3; x++) for (int z = -3; z <= 3; z++) for (int y = -1; y <= 3; y++) {
             boolean shell = Math.abs(x) == 3 || Math.abs(z) == 3 || y == -1 || y == 3;
             boolean corner = Math.abs(x) == 2 && Math.abs(z) == 2;
@@ -189,11 +191,11 @@ public final class Chiefs {
         BlockPos hatch = floor.offset(0, 5, 2);
         level.setBlock(hatch, Blocks.SPRUCE_TRAPDOOR.defaultBlockState().setValue(TrapDoorBlock.HALF, net.minecraft.world.level.block.state.properties.Half.TOP).setValue(TrapDoorBlock.FACING, Direction.NORTH), 2);
         level.setBlock(hatch.above(), Blocks.HAY_BLOCK.defaultBlockState(), 2);
-        level.setBlock(floor.offset(0, 2, 0), (b.culture == Bands.Culture.SNOW || b.culture == Bands.Culture.WILD ? Blocks.SOUL_LANTERN : Blocks.LANTERN).defaultBlockState().setValue(net.minecraft.world.level.block.LanternBlock.HANGING, true), 2);
+        level.setBlock(floor.offset(0, 2, 0), (b.culture == Culture.SNOW || b.culture == Culture.WILD ? Blocks.SOUL_LANTERN : Blocks.LANTERN).defaultBlockState().setValue(net.minecraft.world.level.block.LanternBlock.HANGING, true), 2);
         level.setBlock(floor.offset(2, 0, 0), Blocks.BARREL.defaultBlockState(), 2);
         level.setBlock(floor.offset(2, 0, -1), Blocks.CRAFTING_TABLE.defaultBlockState(), 2);
         level.setBlock(floor.offset(-2, 0, 0), Blocks.HAY_BLOCK.defaultBlockState(), 2);
-        level.setBlock(floor.offset(-2, 0, 1), (b.culture == Bands.Culture.PLAINS ? Blocks.RED_CARPET : Blocks.BROWN_CARPET).defaultBlockState(), 2);
+        level.setBlock(floor.offset(-2, 0, 1), (b.culture == Culture.PLAINS ? Blocks.RED_CARPET : Blocks.BROWN_CARPET).defaultBlockState(), 2);
         BlockPos box = floor.offset(0, 0, -2);
         level.setBlock(box, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, Direction.SOUTH), 2);
         RandomSource r = level.random;

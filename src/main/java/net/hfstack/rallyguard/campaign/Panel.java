@@ -132,7 +132,7 @@ public final class Panel {
         row(Kit.text("panel.catapult"), "build", "/ingeniero catapulta", "fire", "/ingeniero catapulta fuego");
         row(Kit.text("panel.ship"), "ship", "/ingeniero barco ", "dock", "/ingeniero muelle");
         if (Blueprints.installed()) row(Kit.text("panel.mill"), "build", "/ingeniero molino");
-        row(Kit.text("panel.coliseum"), "build", "/obra coliseo");
+        row(Kit.text("panel.coliseum"), "build", "/obra coliseo", "small", "/obra coliseo chico");
         row(Kit.text("panel.bazaar"), "build", "/obra mercado");
         if (posted > 0) row(Kit.text("panel.free"), "go", "/ingeniero libre");
     }
