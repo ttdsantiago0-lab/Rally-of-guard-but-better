@@ -99,6 +99,7 @@ public final class CampaignSelfTest {
             WarRegistry.TEST_ONLINE.addAll(List.of(A, B));
         }
         if (tick == 60) statics(level);
+        if (tick == 62) factions(level);
         if (tick == 80) begin(level);
         if (tick == 95) arm(level);
         if (tick > 95 && tick % 20 == 0) keep(level);
@@ -266,6 +267,70 @@ public final class CampaignSelfTest {
         return 1000.0F - h.getHealth();
     }
 
+    private static final Bands.Culture[] ALL = Bands.Culture.values();
+
+    private void factions(ServerLevel level) {
+        Bands.Book book = Bands.Book.get(level);
+        BlockPos far = new BlockPos(9000, 90, 9000);
+        Bands.Band bandits = Bands.create(level, far, Bands.Kind.BANDITS, Bands.Culture.FOREST), rebels = Bands.create(level, far.offset(300, 0, 0), Bands.Kind.GUERRILLA, Bands.Culture.WILD),
+                other = Bands.create(level, far.offset(0, 0, 300), Bands.Kind.BANDITS, Bands.Culture.SNOW), militia = Bands.create(level, far.offset(600, 0, 0), Bands.Kind.MILITIA, Bands.Culture.PLAINS);
+        check("facciones: distinta clase, enemigas; misma clase, no", Boolean.TRUE.equals(Bands.hostile(level, bandits.id, rebels.id)) && Boolean.FALSE.equals(Bands.hostile(level, bandits.id, other.id))
+                && Boolean.TRUE.equals(Bands.hostile(level, militia.id, bandits.id)));
+        Bands.Band town = Bands.garrison(level, book, bandits, far.offset(400, 0, 400));
+        long now = level.getServer().overworld().getGameTime();
+        check("facciones: la guarnicion es hostil como su banda", Bands.hostileTo(book, town, A, now) && Boolean.FALSE.equals(Bands.hostile(level, town.id, bandits.id)));
+        bandits.truce.put(A, now + 1000L);
+        check("facciones: y respeta su tregua", !Bands.hostileTo(book, town, A, now));
+        militia.ally.put(A, now + 100000L);
+        CompoundTag someone = new CompoundTag();
+        someone.putString("id", "minecraft:villager");
+        bandits.captives.add(someone);
+        book.towns.add(new Bands.Town("minecraft:overworld", far));
+        Bands.Book again = Bands.Book.load(book.save(new CompoundTag(), level.registryAccess()), level.registryAccess());
+        check("facciones: aldeas, alianzas y cautivos se guardan", bandits.id.equals(again.bands.get(town.id).parent) && again.towns.contains(new Bands.Town("minecraft:overworld", far))
+                && again.bands.get(militia.id).ally.containsKey(A) && again.bands.get(bandits.id).captives.size() == 1);
+        bandits.power = 4;
+        Bands.battle(level, book, rebels, bandits);
+        check("facciones: la vencida desaparece y su aldea cambia de dueno", !book.bands.containsKey(bandits.id) && rebels.id.equals(town.parent) && town.kind == Bands.Kind.GUERRILLA);
+        rebels.power = 20;
+        book.towns.clear();
+        book.towns.add(new Bands.Town("minecraft:overworld", far.offset(-300, 0, -300)));
+        for (int i = 0; i < 40 && book.bands.values().stream().filter(b -> rebels.id.equals(b.parent)).count() < 2; i++) {
+            rebels.power = 20; // battles on the way cost it people
+            other.power = 9;
+            Bands.politics(level.getServer(), book);
+        }
+        check("facciones: una fuerte toma una aldea libre, y solo una vez", book.bands.values().stream().filter(b -> b.parent != null && b.pos.closerThan(far.offset(-300, 0, -300), 60.0D)).count() == 1);
+        for (Bands.Band b : List.copyOf(book.bands.values())) if (b != militia) book.bands.remove(b.id);
+        book.bands.put(militia.id, militia);
+        militia.power = 6;
+        // what each culture builds
+        for (int i = 0; i < ALL.length; i++) {
+            BlockPos c = new BlockPos(-46 + i * 26, Y, 76);
+            BlockPos top = Camps.build(level, ALL[i], c, 14);
+            int blocks = 0;
+            for (BlockPos q : BlockPos.betweenClosed(c.offset(-12, 0, -12), c.offset(12, 9, 12))) if (!level.getBlockState(q).isAir()) blocks++;
+            check("base " + ALL[i] + ": cerca, tiendas y torre", top != null && blocks > 90 && level.getBlockState(top).isAir() && !level.getBlockState(top.below()).isAir(), top, blocks);
+        }
+        // a villager taken and put in a cage is the same one
+        BlockPos hut = new BlockPos(-46, Y, 10);
+        AbstractVillager v = Captives.person(level);
+        v.moveTo(hut.getX() + 0.5D, Y, hut.getZ() + 0.5D);
+        level.addFreshEntity(v);
+        UUID id = v.getUUID();
+        CompoundTag tag = Captives.take(level, hut, camp1);
+        boolean gone = v.isRemoved() && level.getEntity(id) == null;
+        check("cautivo: se lo llevan sin copiarlo", tag != null && gone, tag != null, gone);
+        BlockPos cage = new BlockPos(-20, Y, 10);
+        captiveId = id;
+        Kit.later(level.getServer(), 5, () -> Captives.cage(level, cage, tag, camp1));
+    }
+
+    private final UUID camp1 = new UUID(77L, 1L);
+    private UUID captiveId;
+    private Guard rescuer;
+    private double cart = -1.0D, freed = -1.0D;
+
     // ==== Over time ====
 
     private void begin(ServerLevel level) {
@@ -314,6 +379,7 @@ public final class CampaignSelfTest {
         v.moveTo(-5.5D, Y, 35.5D);
         level.addFreshEntity(v);
         victim = (AbstractVillager) v;
+        rescuer = guard(level, new BlockPos(-40, Y, 2), A);
         // the camp, away from everything, with a guard of ours in front
         Bands.Band b = Bands.create(level, new BlockPos(170, Y, 60), Bands.Kind.BANDITS, Bands.Culture.PLAINS);
         b.power = 5;
@@ -328,6 +394,8 @@ public final class CampaignSelfTest {
     private void arm(ServerLevel level) {
         hand(e1, Items.IRON_SWORD, ItemStack.EMPTY);
         hand(e2, Items.IRON_SWORD, ItemStack.EMPTY);
+        hand(rescuer, Items.IRON_SWORD, ItemStack.EMPTY);
+        Missions.send(level, A, Missions.Type.RESCUE, new BlockPos(-23, Y, 13), captiveId, new BlockPos(-46, Y, 0), List.of(rescuer));
         hand(builder, Items.IRON_SHOVEL, ItemStack.EMPTY);
         hand(pit, Items.IRON_SHOVEL, ItemStack.EMPTY);
         for (Guard g : List.of(burner, thief, kidnapper)) hand(g, Items.IRON_SWORD, ItemStack.EMPTY);
@@ -353,6 +421,8 @@ public final class CampaignSelfTest {
 
     private void keep(ServerLevel level) {
         for (BlockPos q : BlockPos.betweenClosed(-2, Y, 58, 2, Y + 4, 62)) burning |= level.getBlockState(q).is(Blocks.FIRE);
+        if (level.getEntity(road.mule == null ? camp1 : road.mule) instanceof Entity m) cart = Math.max(cart, Carts.behind(m));
+        if (freed < 0.0D && level.getEntity(captiveId) instanceof LivingEntity c && !Captives.is(c)) freed = Kit.flat(c.position(), new Vec3(-45.5D, 0, 0.5D));
         rode |= victim.getVehicle() == kidnapper;
         out |= pit.isAlive() && Kit.flat(pit.position(), new Vec3(121.5D, 0, 0.5D)) > 3.0D;
         if (rode && !victim.isPassenger() && left < 0.0D) left = Kit.flat(victim.position(), Vec3.atCenterOf(home));
@@ -382,6 +452,7 @@ public final class CampaignSelfTest {
         level.setBlockAndUpdate(new BlockPos(150, Y, -28), Blocks.CHEST.defaultBlockState());
         ((Container) level.getBlockEntity(new BlockPos(150, Y, -28))).setItem(0, new ItemStack(ModItems.TRIBUTE.get(), 7));
         check("asalto: llega", Bands.raid(level, camp, A, new BlockPos(150, Y, -30)));
+        check("asalto: la milicia aliada manda 4", Bands.helpers() == 4, Bands.helpers());
     }
 
     private String ours(ServerLevel level) {
@@ -413,6 +484,8 @@ public final class CampaignSelfTest {
         for (BlockPos q : BlockPos.betweenClosed(home.offset(-5, -2, -5), home.offset(5, 3, 5))) if (level.getBlockEntity(q) instanceof Container c) diamonds += c.countItem(Items.DIAMOND);
         check("mision saquear: los 7 diamantes estan en casa", diamonds == 7 && ((Container) level.getBlockEntity(chest)).isEmpty(), diamonds);
         check("mision secuestrar: lo cargo y lo dejo en casa", rode && victim.isAlive() && left >= 0.0D && left < 8.0D, rode, left);
+        check("mision rescatar: el cautivo llega a casa, libre y dejando Tributo", freed >= 0.0D && freed < 10.0D && !Travel.busy(rescuer), freed, rescuer.position());
+        check("caravana: la carreta va detras de la mula", cart > 1.5D && cart < 4.0D, cart);
         long alive = raidMen.stream().filter(Guard::isAlive).count();
         int kept = ((Container) level.getBlockEntity(new BlockPos(150, Y, -28))).countItem(ModItems.TRIBUTE.get());
         check("asalto: termina; quien gana se queda el Tributo (vivos nuestros " + alive + ", queda " + kept + ")", Bands.raidsLeft() == 0 && kept == (alive > 0 ? 7 : 0), alive, kept, Bands.raidState());

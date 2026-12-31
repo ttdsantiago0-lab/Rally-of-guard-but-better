@@ -166,7 +166,7 @@ public final class VillageTribute {
 
     /** A grown villager with a trade. MCA's villagers extend {@link Villager}; the wandering trader does not. */
     private static boolean works(Villager v) {
-        if (!v.isAlive() || v.isBaby()) return false;
+        if (!v.isAlive() || v.isBaby() || net.hfstack.rallyguard.compat.McaMobCompat.standIn(v)) return false;
         VillagerProfession p = v.getVillagerData().getProfession();
         return p != VillagerProfession.NONE && p != VillagerProfession.NITWIT;
     }

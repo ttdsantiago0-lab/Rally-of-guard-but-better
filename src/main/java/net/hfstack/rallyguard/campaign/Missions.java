@@ -61,13 +61,14 @@ import java.util.*;
  *     <li>{@code explorar x z}: one guard leaves the loaded world, looks at one chunk and brings news: biome, structures,
  *     bands, other people's headquarters and markets.</li>
  *     <li>{@code quemar}: the block in sight; {@code saquear}: the container in sight, up to a backpack each;
- *     {@code secuestrar}: the villager in sight, who is carried home (MCA Crime books it on the owner).</li>
+ *     {@code secuestrar}: the villager in sight, who is carried home (MCA Crime books it on the owner);
+ *     {@code rescatar}: the nearest captive ({@link Captives}).</li>
  * </ul>
  * A mission is given up when half the group has fallen or after {@value #LEG_TICKS} ticks on a leg. Protected land stays
  * protected: every block touched is asked for in the owner's name first, so claims and spawn protection say no.
  */
 public final class Missions {
-    enum Type {BURN, LOOT, KIDNAP}
+    enum Type {BURN, LOOT, KIDNAP, RESCUE}
 
     private static final int LEG_TICKS = 20 * 100, GROUP = 6;
     private static final double SIGHT = 64.0D, TRAVEL_SPEED = 4.0D;
@@ -97,6 +98,7 @@ public final class Missions {
                 .then(Commands.literal("quemar").executes(c -> group(c, Type.BURN)))
                 .then(Commands.literal("saquear").executes(c -> group(c, Type.LOOT)))
                 .then(Commands.literal("secuestrar").executes(c -> group(c, Type.KIDNAP)))
+                .then(Commands.literal("rescatar").executes(c -> group(c, Type.RESCUE)))
                 .then(Commands.literal("cancelar").executes(Missions::cancel)));
     }
 
@@ -106,7 +108,12 @@ public final class Missions {
         ServerLevel level = p.serverLevel();
         BlockPos target;
         UUID victim = null;
-        if (type == Type.KIDNAP) {
+        if (type == Type.RESCUE) {
+            AbstractVillager v = Captives.near(level, p.position(), SIGHT, p.getUUID());
+            if (v == null) return Kit.fail(p, "mission.no_captive", (int) SIGHT);
+            victim = v.getUUID();
+            target = v.blockPosition();
+        } else if (type == Type.KIDNAP) {
             Vec3 eye = p.getEyePosition(), far = eye.add(p.getViewVector(1.0F).scale(SIGHT));
             var hit = ProjectileUtil.getEntityHitResult(level, p, eye, far, p.getBoundingBox().inflate(SIGHT), e -> e instanceof AbstractVillager && e.isAlive() && !net.hfstack.rallyguard.compat.McaMobCompat.standIn(e));
             if (hit == null) return Kit.fail(p, "mission.no_villager");
@@ -198,17 +205,18 @@ public final class Missions {
         }
         if (!m.back) {
             Entity victim = m.victim == null ? null : m.level.getEntity(m.victim);
-            if (m.type == Type.KIDNAP && (victim == null || !victim.isAlive())) {
+            if (m.victim != null && (victim == null || !victim.isAlive())) {
                 end(m, "mission.gone");
                 return;
             }
             Vec3 to = victim != null ? victim.position() : Vec3.atCenterOf(m.target);
             Guard first = alive.stream().min(Comparator.comparingDouble(g -> g.distanceToSqr(to))).orElseThrow();
-            if (first.position().distanceTo(to) < (victim != null ? 2.2D : 3.4D)) {
+            if (first.position().distanceTo(to) < (victim == null ? 3.4D : m.type == Type.RESCUE ? 2.9D : 2.2D)) {
                 boolean ok = switch (m.type) {
                     case BURN -> burn(m, p);
                     case LOOT -> loot(m, p, alive);
                     case KIDNAP -> kidnap(m, first, (LivingEntity) victim);
+                    case RESCUE -> victim.startRiding(first, true);
                 };
                 first.swing(InteractionHand.MAIN_HAND);
                 m.done = ok;
@@ -222,6 +230,10 @@ public final class Missions {
         Vec3 home = Vec3.atBottomCenterOf(m.home);
         if (alive.stream().allMatch(g -> Kit.flat(g.position(), home) < 5.0D)) {
             if (m.type == Type.LOOT) unload(m, alive);
+            if (m.type == Type.RESCUE && m.done) {
+                if (m.victim != null && m.level.getEntity(m.victim) instanceof LivingEntity v && v.isPassenger()) Captives.home(m.level, v, m.owner, m.home);
+                else m.done = false; // lost on the way
+            }
             end(m, m.done ? "mission.done." + m.type.name().toLowerCase(Locale.ROOT) : "mission.failed");
             return;
         }
@@ -309,6 +321,7 @@ public final class Missions {
     private static boolean kidnap(Mission m, Guard g, LivingEntity victim) {
         victim.stopRiding();
         if (!victim.startRiding(g, true)) return false;
+        Captives.hold(victim, m.owner);
         GuardCrimes.commit(g, victim, "kidnap");
         Chronicle.add(m.level, "kidnap", victim.getName().getString(), Chronicle.playerName(m.level.getServer(), m.owner));
         return true;

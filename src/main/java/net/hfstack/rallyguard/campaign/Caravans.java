@@ -255,7 +255,7 @@ public final class Caravans {
         v.shown = true;
         v.best = v.along(at);
         v.still = 0;
-        level.addFreshEntity(mule);
+        if (level.addFreshEntity(mule)) Carts.hitch(level, mule, v.cargo);
         for (CompoundTag t : v.stored) {
             Guard g = Travel.unpack(level, t, at.add(level.random.nextDouble() * 4.0D - 2.0D, 0.0D, level.random.nextDouble() * 4.0D - 2.0D));
             if (g != null) v.live.add(g.getUUID());
