@@ -1,7 +1,10 @@
 # Servidor con amigos: qué mods van dónde (30-dic-2026)
 
 Probado en un servidor dedicado NeoForge 21.1.249 con los 130 mods de servidor del paquete "veamos (1)": arranca, crea un mundo
-nuevo y pasa las autopruebas de Rally. **No se ha probado un cliente conectándose.**
+nuevo y pasa las autopruebas de Rally. El 31-dic se probó además: dos clientes de verdad conectados a la vez (guerra, uniformes, panel),
+y un cliente normal con los 176 mods del paquete más Rally, que carga hasta el menú; con 99 de ellos (Sodium, Iris, MCA, Create,
+Scorched Guns...) se entró a un mundo y se abrió el panel. **Sin probar:** el paquete entero jugando contra el servidor de Azure.
+**El mismo `.jar` de Rally va en el servidor y en los cuatro clientes.**
 
 ## Al servidor van todos los `.jar` activos, menos estos 46
 Visuales o de cliente: AsyncParticles, BadOptimizations, BetterAdvancements, Controlling, DetailArmorBarReconstructed, Ding,
@@ -23,3 +26,15 @@ Con motivo propio:
 - **Pregenerar el mapa con Chunky** (ya está en el paquete) antes de invitar: generar terreno es lo más pesado; en la prueba, crear
   unos 1.000 chunks de golpe congeló el servidor más de dos minutos (máquina de 2 núcleos).
 - Memoria: la prueba corrió con 5,5 GB y sin jugadores. Con cuatro, calcular 8 GB o más.
+
+## Guion de 20 minutos para la primera vez
+1. **Entrar todos** y leer el primer mensaje: la guía va paso a paso (`/guia`). **Shift + J** abre el panel de campaña; **J**, el Libro.
+2. **Contratar** dos o tres guardias en una aldea (3 esmeraldas, clic derecho). Estandarte en la mano y `/uniforme`: el ejército toma ese color.
+3. **Órdenes:** mirar un bloque y G (van), G al cielo (siguen), G a un enemigo (atacan).
+4. **Arena:** panel, Guerra, Crear; cada uno entra con los suyos en rojo o azul. Nadie muere y la arena presta la munición.
+5. **Bandidos sin esperar días** (operador): `/faccion aparecer bandidos`, y después `/faccion asalto` cerca del cuartel.
+6. **Guerra:** panel, Guerra. Vale solo con los dos conectados. Paz y alianza las tienen que aceptar los dos.
+7. **Ingeniero:** pala en la mano de un guardia; panel, Obras. Con Create: un plano ubicado en el mundo, materiales en un cofre al lado.
+8. **Cañón:** armar el soporte de Create Big Cannons con redstone, cofre con cargas de pólvora y proyectiles al lado, panel, Obras, cañón.
+
+**Anotar** lo que se vea raro con la hora: el registro del servidor (`logs/latest.log`) lo explica casi siempre.

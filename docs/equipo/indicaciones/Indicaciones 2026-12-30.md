@@ -43,6 +43,23 @@ reales del paquete de David, **sin jugadores**: falta la prueba con dos clientes
 | Primeros minutos | `Guide` | `/guia`, `/guia todo` | verlo con alguien que no conozca el mod |
 
 - **Prueba:** `./gradlew runServer -PcampaignTest=true -Prally_mods_dir=` (42 comprobaciones; 44 con el paquete).
+### Tercera tanda (31-dic): lo que faltaba, versión simple
+| Qué | Dónde | Cómo se usa | Queda |
+|---|---|---|---|
+| Planos de Create | `Blueprints` | `/ingeniero plano` con el plano en la mano; repetir la orden repara | que siga tras reiniciar el servidor |
+| Manivela, cañón de Big Cannons | `Duties` | `/ingeniero manivela`, `canon`, `libre`; el puesto sobrevive a reinicios | carreta de cañón, radar, minas |
+| Trinchera | `Engineers` | `/ingeniero trinchera` | taparla |
+| Bandas que crecen, toman aldeas y pelean entre sí | `Bands` (`parent`, `politics`) | solas; `/faccion ocupar` (operador) | que un jugador reciba tributo de una aldea liberada |
+| Alianza con milicia | `Bands.help` | `/faccion aliar`: 14 de Tributo, 7 días, 4 hombres en cada asalto | |
+| Bases por cultura | `Camps` | cerca desde 8 personas, torre desde 11 | |
+| Cautivos y rescate | `Captives` | un asalto sin botín puede llevarse a un aldeano; `/mision rescatar` | |
+| Carreta | `Carts` | sale con cada caravana (block displays) | |
+| Panel de campaña | `Panel` (servidor) + `CampaignScreen` | Shift + J, o el botón del Libro | |
+
+- **MCA Mob Compat pone un aldeano encima de cada guardia:** no es un civil. Usar `McaMobCompat.standIn(e)` antes de contar o perdonar aldeanos.
+  También quita el puesto del guardia por un instante; `GuardModes` lo devuelve en menos de un segundo.
+- **Prueba de Create:** `-Drally.createTest=true` en un servidor con Create y Create Big Cannons (13 comprobaciones).
+- **Otros mods, sin dependencia:** `campaign/Reflect`.
 - **Verlo sin esperar días (operador):** `/faccion aparecer bandidos|guerrilla|milicia` levanta un campamento a unos 40 bloques; `/faccion asalto` manda un asalto ya.
 - **Con un cliente de verdad:** servidor local y `./gradlew runClient -PjoinLocal=true -Prally_mods_dir=` (entra solo a 127.0.0.1, usuario Prueba). Así se
   vieron la guía, el mercado, la arena, el campamento, el puente, la llegada de la caravana y el Libro (se cortaban tres textos, corregido).

@@ -155,6 +155,16 @@ public final class Boarding {
     }
 
     /** Off for any reason (order, boat sunk): the mark goes, so a boat that scoops it up later doesn't keep it. */
+    /** Mounts that hold their rider under them: on the ground a guard on one suffocates in the floor (Alex's Caves' subterranodon). */
+    private static final net.minecraft.tags.TagKey<net.minecraft.world.entity.EntityType<?>> NO_RIDERS = net.minecraft.tags.TagKey.create(
+            net.minecraft.core.registries.Registries.ENTITY_TYPE, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("rallyguard", "no_guard_riders"));
+
+    @SubscribeEvent
+    public void onMount(net.neoforged.neoforge.event.entity.EntityMountEvent event) {
+        if (event.isMounting() && event.getEntityMounting() instanceof tallestegg.guardvillagers.common.entities.Guard && event.getEntityBeingMounted() != null
+                && event.getEntityBeingMounted().getType().is(NO_RIDERS)) event.setCanceled(true);
+    }
+
     @SubscribeEvent
     public void onDismount(EntityMountEvent event) {
         if (event.isDismounting() && event.getEntityMounting() instanceof Guard g && !event.getLevel().isClientSide()) {
