@@ -118,7 +118,7 @@ public final class GuardRosterCleanupHandler {
     }
 
     /** Every per-guard record Rally keeps, dropped in one place. */
-    private static void forget(ServerLevel level, UUID guardId) {
+    public static void forget(ServerLevel level, UUID guardId) {
         GuardRoster.get(level).remove(guardId);
         SquadRegistry.get(level).unassign(guardId);
         // Phase 3C/3D/3E: stance, remembered formation slot and directives would

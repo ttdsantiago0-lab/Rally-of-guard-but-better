@@ -94,6 +94,10 @@ public final class WarRegistry extends SavedData {
 
     /** True when both armies fight on sight right now: declared war and, with {@code warOnlineOnly}, both owners online. */
     public static boolean atWar(Level level, @Nullable UUID x, @Nullable UUID y) {
+        if (x != null && y != null && level instanceof ServerLevel sl) { // 2026-12-30: an armed band is on one of the sides
+            Boolean band = net.hfstack.rallyguard.campaign.Bands.hostile(sl, x, y);
+            if (band != null) return band;
+        }
         if (between(level, x, y) != Relation.WAR) return false;
         return !RallyConfig.on(RallyConfig.WAR_ONLINE_ONLY) || (online(level, x) && online(level, y));
     }

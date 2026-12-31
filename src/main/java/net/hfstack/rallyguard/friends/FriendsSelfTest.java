@@ -95,7 +95,8 @@ public final class FriendsSelfTest {
                 Guard a = guard(level, at.offset(-5, 0, i * 2 - 5), A), b = guard(level, at.offset(5, 0, i * 2 - 5), B);
                 for (Guard g : List.of(a, b)) {
                     g.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_SWORD));
-                    net.hfstack.rallyguard.contract.StanceRegistry.get(level).setStance(g.getUUID(), net.hfstack.rallyguard.contract.Stance.AGGRESSIVE);
+                    // half and half: declared war has to work with the default stance too (2026-12-30)
+                    if (i % 2 == 0) net.hfstack.rallyguard.contract.StanceRegistry.get(level).setStance(g.getUUID(), net.hfstack.rallyguard.contract.Stance.AGGRESSIVE);
                     armies.add(g);
                 }
             }

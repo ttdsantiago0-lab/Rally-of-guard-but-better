@@ -84,7 +84,7 @@ public final class GiftGuard {
         return 1;
     }
 
-    static void transfer(ServerLevel level, Guard g, UUID to) {
+    public static void transfer(ServerLevel level, Guard g, UUID to) {
         SquadRegistry.get(level).unassign(g.getUUID());
         CommanderSelection.forgetGuard(g.getUUID());
         net.hfstack.rallyguard.order.CommandTargeting.disengage(g);

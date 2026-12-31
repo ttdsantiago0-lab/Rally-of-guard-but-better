@@ -67,6 +67,7 @@ public final class RallyOfTheGuard {
     public RallyOfTheGuard(ModContainer container, IEventBus modEventBus) {
         net.hfstack.rallyguard.block.ModBlocks.register(modEventBus); // F670: mine, sandbag, recipe condition
         ModItems.REGISTER.register(modEventBus);
+        net.hfstack.rallyguard.campaign.ConsecratedPower.init(); // its component goes with the others
         net.hfstack.rallyguard.item.Consecration.COMPONENTS.register(modEventBus); // F676: rallyguard:consecrated
         ModEffects.REGISTER.register(modEventBus);
         ModMenus.register(modEventBus);
@@ -119,6 +120,16 @@ public final class RallyOfTheGuard {
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.friends.GuardCrimes());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.friends.Mage());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.friends.Arena());
+        NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.campaign.Kit());
+        NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.campaign.Travel());
+        NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.campaign.Markets());
+        NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.campaign.Caravans());
+        NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.campaign.Chronicle());
+        NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.campaign.Bands());
+        NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.campaign.Missions());
+        NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.campaign.Engineers());
+        NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.campaign.ConsecratedPower());
+        NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.campaign.CampaignSelfTest());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.friends.RareEffects());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.friends.FriendsSelfTest());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.friends.PackSelfTest());

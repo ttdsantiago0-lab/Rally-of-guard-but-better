@@ -49,6 +49,7 @@ public class ConsecrationAltarBlock extends Block {
             player.sendSystemMessage(Component.translatable("gui.rallyguard.altar.off").withStyle(ChatFormatting.GRAY));
             return ItemInteractionResult.CONSUME;
         }
+        if (player.isShiftKeyDown() && hand == InteractionHand.MAIN_HAND) return own(stack, level, pos, player);
         Vec3 at = Vec3.atCenterOf(pos);
         UUID me = player.getUUID();
         Guard best = null;
@@ -65,11 +66,39 @@ public class ConsecrationAltarBlock extends Block {
             player.sendSystemMessage(Component.translatable("gui.rallyguard.altar.no_weapon", best.getDisplayName()).withStyle(ChatFormatting.GRAY));
             return ItemInteractionResult.CONSUME;
         }
-        Consecration.consecrate(weapon, level.getGameTime(), Consecration.duration());
+        // 2026-12-30: a weapon that is already consecrated takes the Tribute as charge (ConsecratedPower) until it is full
+        boolean already = Consecration.active(weapon, level);
+        if (already && !net.hfstack.rallyguard.campaign.ConsecratedPower.feed(weapon)) {
+            Consecration.consecrate(weapon, level.getGameTime(), Consecration.duration());
+        } else if (!already) {
+            Consecration.consecrate(weapon, level.getGameTime(), Consecration.duration());
+            net.hfstack.rallyguard.campaign.ConsecratedPower.feed(weapon);
+        }
         stack.consume(1, player); // not in creative
         level.playSound(null, pos, SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.BLOCKS, 1.0F, 1.0F);
         player.sendSystemMessage(Component.translatable("gui.rallyguard.altar.consecrated", best.getDisplayName(),
                 weapon.getHoverName(), RallyConfig.i(RallyConfig.CONSECRATION_DAYS, 3)).withStyle(ChatFormatting.GOLD));
+        return ItemInteractionResult.CONSUME;
+    }
+
+    /** What a player pays for their own weapon (David, 2026-11-07: dear, and it has to be kept up), for one day. */
+    public static final int OWN_COST = 14;
+
+    /** Sneaking, with the weapon in the off hand: the player's own weapon, for one day. */
+    private static ItemInteractionResult own(ItemStack stack, Level level, BlockPos pos, Player player) {
+        ItemStack weapon = player.getOffhandItem();
+        if (weapon.isEmpty() || weapon.getMaxStackSize() > 1) {
+            player.sendSystemMessage(Component.translatable("gui.rallyguard.altar.own_hand").withStyle(ChatFormatting.GRAY));
+            return ItemInteractionResult.CONSUME;
+        }
+        if (!player.hasInfiniteMaterials() && !(player instanceof net.minecraft.server.level.ServerPlayer p && net.hfstack.rallyguard.campaign.Kit.pay(p, OWN_COST))) {
+            player.sendSystemMessage(Component.translatable("gui.rallyguard.altar.own_cost", OWN_COST).withStyle(ChatFormatting.GRAY));
+            return ItemInteractionResult.CONSUME;
+        }
+        Consecration.consecrate(weapon, level.getGameTime(), Consecration.DAY_TICKS);
+        net.hfstack.rallyguard.campaign.ConsecratedPower.feed(weapon);
+        level.playSound(null, pos, SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.BLOCKS, 1.0F, 1.0F);
+        player.sendSystemMessage(Component.translatable("gui.rallyguard.altar.own", weapon.getHoverName()).withStyle(ChatFormatting.GOLD));
         return ItemInteractionResult.CONSUME;
     }
 

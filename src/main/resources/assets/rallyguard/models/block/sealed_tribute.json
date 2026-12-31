@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "rallyguard:block/sealed_tribute_top",
+    "side": "rallyguard:block/sealed_tribute_side"
+  }
+}

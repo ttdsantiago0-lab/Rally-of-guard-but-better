@@ -173,6 +173,14 @@ public final class RallyConfig {
     public static final ModConfigSpec.BooleanValue MEDIC;
     public static final ModConfigSpec.BooleanValue MAGE;
     public static final ModConfigSpec.BooleanValue ARENA;
+    public static final ModConfigSpec.BooleanValue MARKET;
+    public static final ModConfigSpec.BooleanValue CARAVANS;
+    public static final ModConfigSpec.BooleanValue BANDS;
+    public static final ModConfigSpec.BooleanValue MISSIONS;
+    public static final ModConfigSpec.BooleanValue ENGINEERS;
+    public static final ModConfigSpec.BooleanValue WORLD_CHRONICLE;
+    public static final ModConfigSpec.IntValue CONSECRATED_DAMAGE;
+    public static final ModConfigSpec.IntValue RAID_CHANCE;
     public static final ModConfigSpec.BooleanValue GUARD_CRIMES;
     /** F576 (D-0030, D-0034): one chronicle line in the owner's chat when a squad's fight closes. */
     public static final ModConfigSpec.BooleanValue CHRONICLE_CHAT_LINE;
@@ -784,6 +792,17 @@ public final class RallyConfig {
         MEDIC = b.comment("A guard with splash potions of healing or regeneration in the off hand throws them at wounded friends")
                 .define("medic", true);
         UNIFORMS = b.comment("Guards wear a tabard with the colour of their owner's banner").define("uniforms", true);
+        b.pop();
+
+        b.comment("The campaign (2026-12-30): what there is to fight for").push("campaign");
+        MARKET = b.comment("Market tables: Tribute reserves, sealed loads, trade and guards for hire or sale").define("market", true);
+        CARAVANS = b.comment("/caravana: Tribute sent from market to market with an escort").define("caravans", true);
+        BANDS = b.comment("Armed bands: camps, ambushes on the road, raids on headquarters, truces and hired militia").define("bands", true);
+        RAID_CHANCE = b.comment("Chance (%) each morning that a hostile band raids an online player's headquarters").defineInRange("raidChance", 25, 0, 100);
+        MISSIONS = b.comment("/mision: scout, burn, plunder and kidnap").define("missions", true);
+        ENGINEERS = b.comment("Guards with a shovel: bridges, sandbag parapets and digging themselves out").define("engineers", true);
+        WORLD_CHRONICLE = b.comment("/cronica, villagers' rumours and guards' titles").define("chronicle", true);
+        CONSECRATED_DAMAGE = b.comment("How much harder (%) a consecrated weapon hits while it has Tribute charge; 0 = no difference").defineInRange("consecratedDamage", 35, 0, 200);
         b.pop();
 
         b.comment("Optional systems (turn off to isolate a problem)").push("systems");

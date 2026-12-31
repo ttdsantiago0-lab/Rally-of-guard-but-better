@@ -75,6 +75,11 @@ public final class GuardCrimes {
         book(g, victim, "harm_villager");
     }
 
+    /** A crime somebody ordered on purpose (2026-12-30: the kidnapping mission). */
+    public static void commit(Guard g, LivingEntity victim, String crime) {
+        book(g, victim, crime);
+    }
+
     private static void book(Guard g, LivingEntity victim, String crime) {
         UUID owner = GuardOwnership.getOwner(g);
         if (owner == null || !(g.level() instanceof ServerLevel level) || !available()) return;

@@ -69,6 +69,9 @@ public final class ModItems {
     public static final DeferredHolder<Item, net.minecraft.world.item.BlockItem> CONSECRATION_ALTAR = REGISTER.register("consecration_altar",
             () -> new net.minecraft.world.item.BlockItem(net.hfstack.rallyguard.block.ModBlocks.CONSECRATION_ALTAR.get(), new Item.Properties()));
 
+    public static final DeferredHolder<Item, net.minecraft.world.item.BlockItem> MARKET = REGISTER.register("market",
+            () -> new net.minecraft.world.item.BlockItem(net.hfstack.rallyguard.block.ModBlocks.MARKET.get(), new Item.Properties()));
+
     private ModItems() {
     }
 
@@ -83,7 +86,10 @@ public final class ModItems {
         }
         if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) event.accept(SANDBAG.get()); // F670
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) event.accept(TRIBUTE.get()); // F676
-        if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) event.accept(CONSECRATION_ALTAR.get());
+        if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
+            event.accept(CONSECRATION_ALTAR.get());
+            event.accept(MARKET.get());
+        }
         if (event.getTabKey() == CreativeModeTabs.COMBAT) {
             event.accept(SCUTUM_WOOD.get());
             event.accept(SCUTUM.get());

@@ -549,7 +549,15 @@ public final class GuardStanceHandler {
         }
 
         if (current != null) return; // already fighting something acceptable
-        if (stance == Stance.PASSIVE) return;
+        if (stance == Stance.PASSIVE) {
+            // 2026-12-30: cornered. With both sides broken, enemies at war stood face to face for good; the one that has an enemy
+            // within arm's reach strikes, whatever its morale. (A guard the player set to Passive stays passive.)
+            if (net.hfstack.rallyguard.morale.Morale.state(guard).broken()) {
+                LivingEntity close = enemyInSight(level, guard);
+                if (close != null && guard.distanceToSqr(close) < 3.5D * 3.5D) CommandTargeting.issue(guard, close);
+            }
+            return;
+        }
 
         // Answer another commander's guard that is fighting us - Guard Villagers' own
         // HurtByTargetGoal ignores Guard attackers, so without this two armies would
@@ -560,6 +568,14 @@ public final class GuardStanceHandler {
                 && CommandTargeting.inReach(guard, hurtBy, AGGRO_RADIUS)) {
             guard.setTarget(hurtBy); // it is getLastHurtByMob(), so even DEFENSIVE allows it
             if (guard.getTarget() == hurtBy) countRout(guard, hurtBy); // F612 (sim telemetry only)
+            return;
+        }
+
+        // 2026-12-30: declared war (or an armed band) is on sight for the DEFENSIVE stance too - it is every guard's default, and
+        // what an aggressive guard falls back to when its morale wavers: two armies stood side by side without a blow.
+        if (stance == Stance.DEFENSIVE) {
+            LivingEntity enemy = enemyInSight(level, guard);
+            if (enemy != null) CommandTargeting.issue(guard, enemy);
             return;
         }
 
@@ -617,6 +633,22 @@ public final class GuardStanceHandler {
             if (nearest == null || m.distanceToSqr(ward) < nearest.distanceToSqr(ward)) nearest = m;
         }
         return nearest;
+    }
+
+    private static final double WAR_SIGHT = 20.0D;
+
+    /** The nearest guard of an owner this one is at war with, in sight, within {@link #WAR_SIGHT} and its own leash. */
+    private static LivingEntity enemyInSight(ServerLevel level, Guard guard) {
+        UUID mine = GuardOwnership.getOwner(guard);
+        Guard best = null;
+        for (Guard o : level.getEntitiesOfClass(Guard.class, guard.getBoundingBox().inflate(WAR_SIGHT, 8.0D, WAR_SIGHT))) {
+            UUID theirs = o == guard ? null : GuardOwnership.getOwner(o);
+            if (theirs == null || theirs.equals(mine) || !net.hfstack.rallyguard.friends.WarRegistry.atWar(level, mine, theirs)
+                    || !CommandTargeting.wouldAccept(guard, o) || !CommandTargeting.inReach(guard, o, WAR_SIGHT) || Engagement.isSaturated(guard, o)
+                    || (best != null && guard.distanceToSqr(o) >= guard.distanceToSqr(best)) || !guard.hasLineOfSight(o)) continue;
+            best = o;
+        }
+        return best;
     }
 
     private LivingEntity findTarget(ServerLevel level, Guard guard, Stance stance) {

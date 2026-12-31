@@ -39,6 +39,21 @@ public final class ModBlocks {
             () -> new ConsecrationAltarBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(2.0F, 6.0F)
                     .sound(SoundType.STONE).lightLevel(st -> 7)));
 
+    /** 2026-12-30 ({@code campaign}): the sealed load of Tribute (no item), the market table and an engineer's plank (no item). */
+    public static final DeferredBlock<net.hfstack.rallyguard.campaign.SealedTributeBlock> SEALED_TRIBUTE = BLOCKS.register("sealed_tribute",
+            () -> new net.hfstack.rallyguard.campaign.SealedTributeBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(3.0F, 12.0F)
+                    .sound(SoundType.WOOD).pushReaction(PushReaction.BLOCK).noLootTable()));
+    public static final DeferredBlock<net.hfstack.rallyguard.campaign.MarketBlock> MARKET = BLOCKS.register("market",
+            () -> new net.hfstack.rallyguard.campaign.MarketBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5F, 6.0F)
+                    .sound(SoundType.WOOD).pushReaction(PushReaction.BLOCK)));
+    public static final DeferredBlock<net.hfstack.rallyguard.campaign.PontoonBlock> PONTOON = BLOCKS.register("pontoon",
+            () -> new net.hfstack.rallyguard.campaign.PontoonBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(0.8F, 1.0F)
+                    .sound(SoundType.SCAFFOLDING).noLootTable()));
+
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<net.hfstack.rallyguard.campaign.SealedTributeBlock.Crate>> SEALED_TRIBUTE_ENTITY =
+            BLOCK_ENTITIES.register("sealed_tribute", () -> BlockEntityType.Builder.of(net.hfstack.rallyguard.campaign.SealedTributeBlock.Crate::new, SEALED_TRIBUTE.get()).build(null));
+
     @SuppressWarnings("DataFlowIssue") // the vanilla idiom: no datafixer type for a mod block entity
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MineBlockEntity>> MINE_ENTITY =
             BLOCK_ENTITIES.register("mine", () -> BlockEntityType.Builder.of(MineBlockEntity::new, MINE.get()).build(null));

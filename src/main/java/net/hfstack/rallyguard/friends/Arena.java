@@ -523,7 +523,10 @@ public final class Arena {
         sound(level, m.site, winner < 0 ? SoundEvents.VILLAGER_NO : SoundEvents.PLAYER_LEVELUP);
         crowd(level, m.site, winner < 0 ? SoundEvents.VILLAGER_NO : SoundEvents.VILLAGER_CELEBRATE);
         if (winner >= 0) level.sendParticles(ParticleTypes.FIREWORK, m.site.center.getX() + 0.5D, m.site.center.getY() + 3.0D, m.site.center.getZ() + 0.5D, 120, 2.0D, 1.5D, 2.0D, 0.15D);
+        List<Fighter> winners = m.fighters.stream().filter(f -> f.team == winner && f.owner != null).toList();
         close(level.getServer(), m, winner);
+        for (Fighter f : winners) if (level.getEntity(f.id) instanceof Guard g) net.hfstack.rallyguard.campaign.Chronicle.deed(level, g, "arena");
+        if (winner >= 0) net.hfstack.rallyguard.campaign.Chronicle.record(level, "arena", name(winner).getString(), String.valueOf(winners.size()));
     }
 
     /** Everybody goes back as they came; bets paid ({@code winner} 0 or 1) or returned (-1). */
