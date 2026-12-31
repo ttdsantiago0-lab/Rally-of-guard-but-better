@@ -78,7 +78,7 @@ public final class Bands {
             Culture.PLAINS, new String[]{"Casa Almendral", "Mesnada del Trigo", "Los Condes Pobres", "Espiga Negra"},
             Culture.WILD, new String[]{"Los Sin Techo", "La Banda del Puente", "Mano Sucia", "Los Perdidos"});
     private static final int MAX_POWER = 14, TOP_POWER = 20, TAKES_TOWN = 9, MAX_TOWNS = 3, HELP = 4, SHOW = 80, KNOWN = 64, NEAR_PLAYER = 1000, MAX_NEAR = 3;
-    static final int ALLY = 14;
+    static final int ALLY = 14, REST_DAYS = 2;
     private static final long DAY = 24000L, TRUCE = 7 * DAY, ANGER = 3 * DAY, RAID_TICKS = 9000L;
     private static final String MERC = "rallyguard:mercUntil", RAIDER = "rallyguard:raider";
 
@@ -271,11 +271,16 @@ public final class Bands {
             Vec3 home = Vec3.atCenterOf(seats.getFirst().pos);
             List<Kind> near = book.bands.values().stream().filter(b -> b.parent == null && b.dimension.equals(Kit.dimension(level)) && Kit.flat(home, Vec3.atCenterOf(b.pos)) < NEAR_PLAYER).map(b -> b.kind).toList();
             if (near.size() < MAX_NEAR && level.random.nextFloat() < 0.5F) found(level, home, next(near, level.random));
+            // a new headquarters, and one that was just raided, is left alone for a couple of mornings
+            Long last = book.raided.putIfAbsent(p.getUUID(), day);
+            if (last == null || day - last <= REST_DAYS) continue;
             if (level.random.nextInt(100) >= RallyConfig.i(RallyConfig.RAID_CHANCE, 25)) continue;
             long now = server.overworld().getGameTime();
             book.bands.values().stream().filter(b -> b.parent == null && b.kind != Kind.MILITIA && b.dimension.equals(Kit.dimension(level)) && b.hostileTo(p.getUUID(), now)
                             && Kit.flat(home, Vec3.atCenterOf(b.pos)) < NEAR_PLAYER)
-                    .min(Comparator.comparingDouble(b -> Kit.flat(home, Vec3.atCenterOf(b.pos)))).ifPresent(b -> raid(level, b, p.getUUID(), seats.getFirst().pos));
+                    .min(Comparator.comparingDouble(b -> Kit.flat(home, Vec3.atCenterOf(b.pos)))).ifPresent(b -> {
+                        if (raid(level, b, p.getUUID(), seats.getFirst().pos)) book.raided.put(p.getUUID(), day);
+                    });
         }
     }
 
@@ -368,6 +373,7 @@ public final class Bands {
                 g.kind = won.kind;
             } else g.parent = null; // cut off, on its own
             won.treasury += lost.treasury;
+            won.captives.addAll(lost.captives); // nobody's villager is lost with the band that took it
             book.bands.remove(lost.id);
             say(level.getServer(), lost, Kit.text("bands.wiped_out", won.name, lost.name).withStyle(ChatFormatting.GOLD));
         }
@@ -395,9 +401,7 @@ public final class Bands {
             return;
         }
         if (!b.captives.isEmpty()) {
-            for (CompoundTag t : b.captives) Captives.cage(level, b.pos, t, b.id);
-            b.captives.clear();
-            book.setDirty();
+            if (b.captives.removeIf(t -> Captives.cage(level, b.pos, t, b.id))) book.setDirty();
         }
         if (b.treasury > 0) {
             SealedTributeBlock.spill(level, b.pos.offset(2, 0, 2), b.treasury);
@@ -529,7 +533,9 @@ public final class Bands {
         r.level = level;
         r.goal = goal;
         r.until = level.getGameTime() + RAID_TICKS;
-        int men = 3 + b.power / 4;
+        // as many as they think it takes: one more than the guards they have seen there
+        int seen = level.getEntitiesOfClass(Guard.class, new net.minecraft.world.phys.AABB(goal).inflate(48.0D), g -> g.isAlive() && GuardOwnership.isOwnedBy(g, target)).size();
+        int men = Math.min(3 + b.power / 4, Math.max(2, seen + 1));
         for (int i = 0; i < men; i++) {
             BlockPos q = Kit.ground(level, from.getX() + (i % 3) * 2, from.getZ() + (i / 3) * 2);
             Guard g = soldier(level, b, q == null ? from : q, level.random.nextInt(2), i, true);
@@ -558,6 +564,7 @@ public final class Bands {
             Guard g = soldier(r.level, m, q == null ? r.goal.above() : q, 1, i + 2, true);
             if (g == null) continue;
             r.help.add(g.getUUID());
+            StanceRegistry.get(r.level).setStance(g.getUUID(), Stance.AGGRESSIVE);
             GuardModes.postAndMove(g, Vec3.atBottomCenterOf(r.goal), 1.1D);
         }
         Kit.later(r.level.getServer(), 80, () -> Kit.tell(r.level.getServer(), r.target, Kit.text("bands.help", m.name, r.help.size()).withStyle(ChatFormatting.GREEN)));
@@ -609,7 +616,16 @@ public final class Bands {
     static String raidState() {
         StringBuilder s = new StringBuilder();
         for (Raid r : RAIDS) for (UUID id : r.men) if (r.level.getEntity(id) instanceof Guard g) {
-            s.append(Math.round(Kit.flat(g.position(), Vec3.atCenterOf(r.goal)))).append('/').append(Math.round(g.getHealth())).append(g.getTarget() == null ? "-" : "*").append(why(g)).append(' ');
+            s.append(Math.round(Kit.flat(g.position(), Vec3.atCenterOf(r.goal)))).append('/').append(Math.round(g.getHealth())).append(g.getTarget() == null ? "-" : "*").append(why(g)).append('@').append(g.blockPosition().toShortString())
+                    .append(g.getTarget() == null ? "" : " -> " + g.getTarget().getType().toShortString() + " " + g.getTarget().blockPosition().toShortString() + " a " + Math.round(g.distanceTo(g.getTarget())) + (g.getNavigation().isDone() ? " quieto" : " anda")).append(' ');
+        }
+        return s.toString();
+    }
+
+    static String helpState() {
+        StringBuilder s = new StringBuilder();
+        for (Raid r : RAIDS) for (UUID id : r.help) if (r.level.getEntity(id) instanceof Guard g) {
+            s.append(g.blockPosition().toShortString()).append('/').append(Math.round(g.getHealth())).append(g.getTarget() == null ? "-" : "*").append(why(g)).append(' ');
         }
         return s.toString();
     }
@@ -634,6 +650,11 @@ public final class Bands {
             return;
         }
         if (sack(r)) return;
+        for (UUID id : r.help) { // they came to fight, not to wait for the first blow
+            if (!(r.level.getEntity(id) instanceof Guard g) || !g.isAlive() || g.getTarget() != null) continue;
+            r.men.stream().map(r.level::getEntity).filter(e -> e instanceof Guard m && m.isAlive() && g.distanceTo(m) < 24.0F && g.hasLineOfSight(m))
+                    .map(e -> (Guard) e).min(Comparator.comparingDouble(g::distanceToSqr)).ifPresent(m -> CommandTargeting.issue(g, m));
+        }
         for (UUID id : r.men) {
             if (!(r.level.getEntity(id) instanceof Guard g)) continue;
             engage(r.level, r.band, g, 20.0D);
@@ -893,6 +914,8 @@ public final class Bands {
     static final class Book extends SavedData {
         final Map<UUID, Band> bands = new LinkedHashMap<>();
         final List<Town> towns = new ArrayList<>();
+        /** Player -> the day of the last raid on them (or of their first morning with a headquarters). */
+        final Map<UUID, Long> raided = new HashMap<>();
         long day = -1;
 
         static Book get(ServerLevel level) {
@@ -954,6 +977,7 @@ public final class Bands {
                 for (Tag e : t.getList("Anger", Tag.TAG_COMPOUND)) b.anger.put(((CompoundTag) e).getUUID("P"), ((CompoundTag) e).getLong("T"));
                 book.bands.put(b.id, b);
             }
+            for (Tag e : tag.getList("Raided", Tag.TAG_COMPOUND)) book.raided.put(((CompoundTag) e).getUUID("P"), ((CompoundTag) e).getLong("T"));
             for (Tag x : tag.getList("Towns", Tag.TAG_COMPOUND)) book.towns.add(new Town(((CompoundTag) x).getString("Dimension"), BlockPos.of(((CompoundTag) x).getLong("Pos"))));
             return book;
         }
@@ -992,6 +1016,7 @@ public final class Bands {
                 places.add(t);
             }
             tag.put("Towns", places);
+            tag.put("Raided", times(raided));
             tag.putLong("Day", day);
             return tag;
         }

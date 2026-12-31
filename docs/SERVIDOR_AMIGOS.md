@@ -25,6 +25,10 @@ Con motivo propio:
 - **Mundo nuevo**, y de prueba hasta que Rally cambie de nombre interno.
 - **Pregenerar el mapa con Chunky** (ya está en el paquete) antes de invitar: generar terreno es lo más pesado; en la prueba, crear
   unos 1.000 chunks de golpe congeló el servidor más de dos minutos (máquina de 2 núcleos).
+- **Entra tú solo primero** a un mundo nuevo y espera a que desaparezca la barra "Infinite Railways: ..." de arriba. Mientras planea los
+  trenes el servidor se congela (en la prueba, más de un minuto) y parece que los clics no funcionan.
+- **Rally ya compensa a Alex's Caves:** con 80 guardias de hierro ese mod solo se comía 20 de los 50 ms de cada tick; ahora casi nada.
+- Medido con los 130 mods en una máquina lenta de 2 núcleos: 80 guardias quietos, 10 ms por tick; cuatro ejércitos de 20 en guerra, 17 ms.
 - Memoria: la prueba corrió con 5,5 GB y sin jugadores. Con cuatro, calcular 8 GB o más.
 
 ## Guion de 20 minutos para la primera vez

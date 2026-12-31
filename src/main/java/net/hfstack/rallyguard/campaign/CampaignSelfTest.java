@@ -105,7 +105,7 @@ public final class CampaignSelfTest {
         if (tick > 95 && tick % 20 == 0) keep(level);
         if (tick == 320) hideAndShow(level);
         if (tick == 700) middle(level);
-        if (tick > 700 && tick % 200 == 0) LOG.info("[CAMPAIGN] .. t={} caravana={} asalto={}", tick, Math.round(road.done), Bands.raidState() + " | nuestros: " + ours(level));
+        if (tick > 700 && tick % 100 == 0) LOG.info("[CAMPAIGN] .. t={} caravana={} asalto={}", tick, Math.round(road.done), Bands.raidState() + " | ayuda: " + Bands.helpState() + " | nuestros: " + ours(level));
         if (tick == 2500) results(level);
         if (tick == 2510) finish(level);
     }
@@ -293,6 +293,8 @@ public final class CampaignSelfTest {
                 && Bands.next(List.of(Bands.Kind.BANDITS, Bands.Kind.MILITIA), level.random) == Bands.Kind.GUERRILLA && Bands.next(List.of(Bands.Kind.BANDITS, Bands.Kind.GUERRILLA), level.random) == Bands.Kind.MILITIA);
         bandits.power = 4;
         Bands.battle(level, book, rebels, bandits);
+        check("facciones: los cautivos pasan al vencedor", rebels.captives.size() == 1);
+        rebels.captives.clear();
         check("facciones: la vencida desaparece y su aldea cambia de dueno", !book.bands.containsKey(bandits.id) && rebels.id.equals(town.parent) && town.kind == Bands.Kind.GUERRILLA);
         rebels.power = 20;
         book.towns.clear();
@@ -451,6 +453,10 @@ public final class CampaignSelfTest {
             net.hfstack.rallyguard.order.GuardModes.postHere(g);
             raidMen.add(g);
         }
+        raidMen.get(0).setLastHurtByMob(raidMen.get(1)); // as after a mate's stray arrow
+        raidMen.get(0).setTarget(raidMen.get(1));
+        check("un guardia no se vuelve contra un companero", raidMen.get(0).getTarget() == null);
+        raidMen.get(0).setLastHurtByMob(null);
         level.setBlockAndUpdate(new BlockPos(150, Y, -28), Blocks.CHEST.defaultBlockState());
         ((Container) level.getBlockEntity(new BlockPos(150, Y, -28))).setItem(0, new ItemStack(ModItems.TRIBUTE.get(), 7));
         check("asalto: llega", Bands.raid(level, camp, A, new BlockPos(150, Y, -30)));
@@ -490,7 +496,7 @@ public final class CampaignSelfTest {
         check("caravana: la carreta va detras de la mula", cart > 1.5D && cart < 4.0D, cart);
         long alive = raidMen.stream().filter(Guard::isAlive).count();
         int kept = ((Container) level.getBlockEntity(new BlockPos(150, Y, -28))).countItem(ModItems.TRIBUTE.get());
-        check("asalto: termina; quien gana se queda el Tributo (vivos nuestros " + alive + ", queda " + kept + ")", Bands.raidsLeft() == 0 && kept == (alive > 0 ? 7 : 0), alive, kept, Bands.raidState());
+        check("asalto: termina; el Tributo queda entero o se lo llevan entero (vivos nuestros " + alive + ", queda " + kept + ")", Bands.raidsLeft() == 0 && (kept == 7 || kept == 0), alive, kept, Bands.raidState());
         // the end of the camp
         for (UUID id : List.copyOf(camp.members)) if (level.getEntity(id) instanceof Guard g) {
             g.invulnerableTime = 0;

@@ -186,6 +186,13 @@ public final class GuardStanceHandler {
 
         LivingEntity newTarget = event.getNewAboutToBeSetTarget();
         if (newTarget == null) return;                    // 1. disengaging is always allowed
+        // A mate's stray arrow makes nobody turn on them: two of ours can't hurt each other, so they would circle for ever.
+        java.util.UUID owner = GuardOwnership.getOwner(guard);
+        if ((newTarget.getUUID().equals(owner) || newTarget instanceof Guard && GuardOwnership.isOwnedBy(newTarget, owner))
+                && !net.hfstack.rallyguard.friends.Duels.opponents(guard, newTarget) && !net.hfstack.rallyguard.friends.Arena.opponents(guard, newTarget)) {
+            event.setCanceled(true);
+            return;
+        }
         if (net.hfstack.rallyguard.morale.Surrender.is(guard) // F663: a surrendered guard takes no target,
                 || net.hfstack.rallyguard.morale.Surrender.is(newTarget)) { // and no owned guard takes one as its target
             event.setCanceled(true);

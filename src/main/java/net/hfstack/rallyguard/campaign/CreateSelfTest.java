@@ -42,6 +42,7 @@ public final class CreateSelfTest {
     private final List<String> lines = new ArrayList<>();
     private int tick;
 
+    private int turned;
     private final BlockPos model = new BlockPos(-40, Y, -30), site = new BlockPos(-20, Y, -30), crank = new BlockPos(0, Y, -30), auto = new BlockPos(20, Y, -30), big = new BlockPos(20, Y, 0);
     private Guard mason, miller, gunner, bombardier;
     private Husk near, far;
@@ -117,7 +118,8 @@ public final class CreateSelfTest {
             far = husk(level, big.offset(45, 0, 3));
         }
         if (tick > 60 && tick % 200 == 0) LOG.info("[CREATE] .. t={} obra={} canon={} | grande={} | {} {}", tick, Blueprints.working(mason.getUUID()), Duties.state(gunner), Duties.state(bombardier), near.getHealth(), far.getHealth());
-        if (tick == 200) check("manivela: gira", speed(level) != 0.0F, speed(level), miller.position());
+        if (tick >= 200 && tick <= 500 && speed(level) != 0.0F) turned++; // most of the time: it may leave for a moment and come back
+        if (tick == 500) check("manivela: gira", turned > 150, turned, miller.position());
         if (tick == 900) {
             check("autocanon: carga, apunta y mata a 30 bloques", !near.isAlive(), near.getHealth(), Duties.state(gunner));
             check("canon grande: carga, apunta y mata a 45 bloques", !far.isAlive(), far.getHealth(), Duties.state(bombardier));
