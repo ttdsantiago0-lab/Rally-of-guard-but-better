@@ -93,7 +93,7 @@ public final class Mage {
         }
     }
 
-    public static boolean is(Guard g) {
+    public static boolean book(Guard g) {
         return casterIn(g.getMainHandItem()) || casterIn(g.getOffhandItem());
     }
 

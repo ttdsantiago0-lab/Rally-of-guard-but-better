@@ -70,6 +70,7 @@ import java.util.WeakHashMap;
  * of Tribute, one of YOUR guards who died can come back for good, one rank below what it was: {@code /nigromante caidos}.
  */
 public final class Necromancer {
+    private static final String MASTER = "rallyguard:raisedBy";
     public static final String RISEN = "rallyguard:risenUntil";
     static final int PLAYER_MAX = 3, LASTS = 20 * 60, FRESH = 20 * 60, REMEMBERED = 12;
     private static final double REACH = 18.0D;
@@ -94,6 +95,10 @@ public final class Necromancer {
     public void onDeath(LivingDeathEvent event) {
         LivingEntity e = event.getEntity();
         if (!(e.level() instanceof ServerLevel level) || e instanceof Player || risen(e) || !RallyConfig.on(RallyConfig.POWERS)) return;
+        // what the fallen kill counts for whoever raised them
+        if (event.getSource().getEntity() instanceof Guard k && risen(k) && k.getPersistentData().hasUUID(MASTER) && level.getEntity(k.getPersistentData().getUUID(MASTER)) instanceof Guard n && n.isAlive()) {
+            net.hfstack.rallyguard.veterancy.VeterancyEvents.award(level, n, Math.min(20.0D, 4.0D + e.getMaxHealth() * 0.3D), net.hfstack.rallyguard.contract.VeterancyRegistry.Path.HISTORY);
+        }
         if (e.getBbWidth() > 1.6F || e.getBbHeight() < 0.9F) return; // people, and things about their size
         List<Corpse> all = DEAD.computeIfAbsent(level, l -> new ArrayList<>());
         all.removeIf(c -> level.getGameTime() - c.when > FRESH);
@@ -104,6 +109,11 @@ public final class Necromancer {
             Fallen.get(level).add(g.getOwnerId(), new Lost(g.getName().getString(), Veterancy.rank(g), level.getServer().overworld().getDayTime() / 24000L));
     }
 
+    /** How many a necromancer of this rank keeps on their feet: 2, 3, 4, 6, 8 and, at the very top, 10 (David). */
+    public static int most(int rank) {
+        return new int[]{2, 3, 4, 6, 8, 10}[Math.clamp(rank, 0, 5)];
+    }
+
     @Nullable
     public static Guard raise(ServerLevel level, LivingEntity by, UUID owner, int max) {
         if (!RallyConfig.on(RallyConfig.POWERS)) return null;
@@ -111,7 +121,7 @@ public final class Necromancer {
         long now = level.getGameTime();
         Corpse c = all.stream().filter(x -> now - x.when <= FRESH && x.at.distanceTo(by.position()) <= REACH).min(Comparator.comparingDouble(x -> x.at.distanceToSqr(by.position()))).orElse(null);
         if (c == null) return null;
-        long mine = GuardStanceHandler.loaded(level.dimension()).stream().filter(g -> g.isAlive() && risen(g) && owner.equals(GuardOwnership.getOwner(g)) && g.distanceTo(by) < 48.0F).count();
+        long mine = level.getEntitiesOfClass(Guard.class, by.getBoundingBox().inflate(48.0D), g -> g.isAlive() && risen(g) && g.getPersistentData().hasUUID(MASTER) && g.getPersistentData().getUUID(MASTER).equals(by.getUUID())).size(); // each master their own
         if (mine >= max) return null;
         Guard g = GuardEntityType.GUARD.get().spawn(level, BlockPos.containing(c.at.x, c.at.y + 0.2D, c.at.z), MobSpawnType.COMMAND);
         if (g == null) return null;
@@ -120,20 +130,23 @@ public final class Necromancer {
         g.setOwnerId(owner);
         g.setCustomName((c.name.isEmpty() ? Component.translatable("message.rallyguard.necro.risen") : Component.translatable("message.rallyguard.necro.risen_name", c.name)).withStyle(ChatFormatting.DARK_AQUA));
         var health = g.getAttribute(Attributes.MAX_HEALTH);
-        if (health != null) health.setBaseValue(14.0D);
-        g.setHealth(14.0F);
+        int skill = by instanceof Guard n ? Veterancy.rank(n) : 1; // the better the master, the sturdier the dead
+        if (health != null) health.setBaseValue(12.0D + skill * 3.0D);
+        g.setHealth(g.getMaxHealth());
         StanceRegistry.get(level).setStance(g.getUUID(), Stance.AGGRESSIVE);
         GuardModes.postHere(g);
-        Kit.later(level.getServer(), 12, () -> dress(g, c.hand));
+        Kit.later(level.getServer(), 12, () -> dress(g, c.hand, skill));
         LivingEntity foe = Sides.foes(level, owner, g.position(), 24.0D).stream().min(Comparator.comparingDouble(g::distanceToSqr)).orElse(null);
         if (foe != null) CommandTargeting.issue(g, foe);
         level.sendParticles(ParticleTypes.SOUL, c.at.x, c.at.y + 0.6D, c.at.z, 26, 0.4D, 0.7D, 0.4D, 0.03D);
         level.sendParticles(ParticleTypes.SCULK_SOUL, by.getX(), by.getY(0.7D), by.getZ(), 8, 0.3D, 0.3D, 0.3D, 0.02D);
         Relics.sound(level, c.at, SoundEvents.WITHER_SKELETON_AMBIENT, 0.7F);
+        g.getPersistentData().putUUID(MASTER, by.getUUID());
+        if (by instanceof Guard n) net.hfstack.rallyguard.veterancy.VeterancyEvents.award(level, n, 6.0D, net.hfstack.rallyguard.contract.VeterancyRegistry.Path.HISTORY);
         return g;
     }
 
-    private static void dress(Guard g, ItemStack hand) {
+    private static void dress(Guard g, ItemStack hand, int skill) {
         if (!g.isAlive() || g.isRemoved()) return;
         g.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.SKELETON_SKULL));
         for (var s : new Object[][]{{EquipmentSlot.CHEST, Items.LEATHER_CHESTPLATE}, {EquipmentSlot.LEGS, Items.LEATHER_LEGGINGS}, {EquipmentSlot.FEET, Items.LEATHER_BOOTS}}) {
@@ -141,7 +154,8 @@ public final class Necromancer {
             rag.set(DataComponents.DYED_COLOR, new DyedItemColor(0x2B3438, false));
             g.setItemSlot((EquipmentSlot) s[0], rag);
         }
-        g.setItemSlot(EquipmentSlot.MAINHAND, hand.isEmpty() ? new ItemStack(Items.STONE_SWORD) : hand);
+        g.setItemSlot(EquipmentSlot.MAINHAND, hand.isEmpty() ? new ItemStack(skill >= 4 ? Items.IRON_SWORD : Items.STONE_SWORD) : hand);
+        if (skill >= 3) g.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.CHAINMAIL_CHESTPLATE));
         g.setItemSlot(EquipmentSlot.OFFHAND, ItemStack.EMPTY);
     }
 
@@ -159,7 +173,7 @@ public final class Necromancer {
             UUID owner = GuardOwnership.getOwner(g);
             if (!is(g) || owner == null || now < NEXT.getOrDefault(g, 0L)) continue;
             if (g.getTarget() == null && Sides.foes(level, owner, g.position(), 20.0D).isEmpty()) continue; // not for show
-            boolean done = raise(level, g, owner, 2 + Veterancy.rank(g) / 2) != null;
+            boolean done = raise(level, g, owner, most(Veterancy.rank(g))) != null;
             if (done) g.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
             NEXT.put(g, now + (done ? 140 - 20 * Math.min(4, Veterancy.rank(g)) : 20));
         }
@@ -331,6 +345,9 @@ public final class Necromancer {
         level.sendParticles(ParticleTypes.SOUL, g.getX(), g.getY(0.5D), g.getZ(), 60, 0.5D, 1.0D, 0.5D, 0.05D);
         Relics.sound(level, g.position(), SoundEvents.TOTEM_USE, 0.7F);
         Kit.tell(level.getServer(), owner, text("back", l.name).withStyle(ChatFormatting.GOLD));
+        for (Guard n : level.getEntitiesOfClass(Guard.class, g.getBoundingBox().inflate(12.0D), x -> x != g && is(x) && GuardOwnership.isOwnedBy(x, owner))) {
+            net.hfstack.rallyguard.veterancy.VeterancyEvents.award(level, n, 40.0D, net.hfstack.rallyguard.contract.VeterancyRegistry.Path.HISTORY); // the rite is what a necromancer is for
+        }
         Chronicle.add(level, "revived", l.name, Chronicle.playerName(level.getServer(), owner));
         return g;
     }

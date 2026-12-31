@@ -8,6 +8,9 @@
     "CrimeChallengeBoolMixin",
     "GuardFactionMixin",
     "MagnetScanMixin",
+    "LuckyBlastMixin",
+    "TandemSaddleMixin",
+    "LuckyEffectMixin",
     "CaveDimensionMixin"
   ],
   "injectors": {

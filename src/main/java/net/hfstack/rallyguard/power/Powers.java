@@ -5,7 +5,6 @@ import net.hfstack.rallyguard.campaign.Engineers;
 import net.hfstack.rallyguard.campaign.Kit;
 import net.hfstack.rallyguard.config.RallyConfig;
 import net.hfstack.rallyguard.contract.GuardOwnership;
-import net.hfstack.rallyguard.friends.Mage;
 import net.hfstack.rallyguard.friends.Medic;
 import net.hfstack.rallyguard.veterancy.Veterancy;
 import net.minecraft.ChatFormatting;
@@ -59,9 +58,9 @@ public final class Powers {
     public static Role role(Guard g) {
         if (Engineers.is(g)) return Role.ENGINEER;
         if (Necromancer.is(g)) return Role.NECROMANCER;
-        if (Mage.is(g)) return Role.MAGE;
+        if (Schools.is(g)) return Role.MAGE;
         if (Medic.healing(g.getOffhandItem())) return Role.MEDIC;
-        if (g.getMainHandItem().is(Items.TNT) || g.getOffhandItem().is(Items.TNT)) return Role.BOMBER;
+        if (net.hfstack.rallyguard.friends.Bomber.carries(g)) return Role.BOMBER;
         if (g.getVehicle() instanceof LivingEntity) return Role.RIDER;
         if (g.getOffhandItem().getItem() instanceof ShieldItem) return Role.SHIELD;
         return shoots(g.getMainHandItem()) ? Role.ARCHER : Role.SWORD;
@@ -221,14 +220,11 @@ public final class Powers {
             }
             case NECROMANCER -> {
                 int n = 0;
-                while (n < 4 && Necromancer.raise(level, g, owner, 4 + rank / 2) != null) n++;
+                while (n < 10 && Necromancer.raise(level, g, owner, Necromancer.most(rank) + 1) != null) n++;
                 return n > 0;
             }
             case MAGE -> {
-                if (target == null) return false;
-                for (int i = 0; i < 3; i++) Kit.later(level.getServer(), 1 + i * 8, () -> {
-                    if (g.isAlive()) Mage.burst(level, g);
-                });
+                if (!Schools.unleash(level, g, owner, aim)) return false;
                 level.sendParticles(ParticleTypes.ENCHANT, g.getX(), g.getY(1.0D), g.getZ(), 40, 0.5D, 0.8D, 0.5D, 0.4D);
             }
         }

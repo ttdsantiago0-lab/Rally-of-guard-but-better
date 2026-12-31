@@ -125,6 +125,10 @@ public final class RallyOfTheGuard {
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.power.Parachutes());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.power.Powers());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.power.Ambush());
+        NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.power.Schools());
+        NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.power.CasterGoal.Hook());
+        NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.power.Training());
+        NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.friends.TandemSaddle());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.campaign.Kit());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.campaign.Travel());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.campaign.Markets());

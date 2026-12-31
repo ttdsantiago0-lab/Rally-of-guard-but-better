@@ -358,6 +358,169 @@ public final class PowersSelfTest {
                 int n = level.getBlockEntity(mill.offset(1, 0, 1)) instanceof Container c ? java.util.stream.IntStream.range(0, c.getContainerSize()).map(i -> c.getItem(i).getCount()).sum() : -1;
                 check("molino: del trigo sale harina al cofre", n > 0, n);
             }
+            for (int x = -9; x <= 9; x++) for (int z = 17; z <= 24; z++) level.setChunkForced(x, z, true); // a clean field of its own
+        }
+        if (tick == 1800) level.setDayTime(1000L);
+        if (tick == 1840) for (int x = -100; x <= 100; x++) for (int z = 290; z <= 375; z++) for (int y = Y - 4; y < Y; y++) level.setBlock(new BlockPos(x, y, z), (y == Y - 1 ? Blocks.GRASS_BLOCK : Blocks.STONE).defaultBlockState(), 2);
+        if (tick > 1850) second(level, tick - 1850);
+    }
+
+    // ==== 2026-12-31, second batch ====
+
+    private final BlockPos magic = new BlockPos(0, Y, 330);
+    private final java.util.Map<net.hfstack.rallyguard.power.Schools.School, Guard> mages = new java.util.EnumMap<>(net.hfstack.rallyguard.power.Schools.School.class);
+    private final java.util.Map<net.hfstack.rallyguard.power.Schools.School, List<Mob>> marks = new java.util.EnumMap<>(net.hfstack.rallyguard.power.Schools.School.class);
+    private Guard tipped, sparked, dyn, pupil, back;
+    private Mob poisoned, blasted;
+    private net.minecraft.world.entity.TamableAnimal dragon;
+    private int soil, spells, bolts;
+    private double learnt;
+
+    private static double learned(Guard g) {
+        var r = Veterancy.record(g);
+        return r == null ? 0.0D : r.xp;
+    }
+
+    private static void boost(Mob m, net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> what, double to) {
+        m.getAttribute(what).setBaseValue(to);
+    }
+
+    private static Item item(String id) {
+        return net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(id));
+    }
+
+    private int count(ServerLevel level, BlockPos at, int r) {
+        int n = 0;
+        for (BlockPos q : BlockPos.betweenClosed(at.offset(-r, -4, -r), at.offset(r, -1, r))) if (!level.getBlockState(q).isAir()) n++;
+        return n;
+    }
+
+    private void second(ServerLevel level, int t) {
+        if (t == 1) {
+            level.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, new AABB(magic).inflate(60.0D, 20.0D, 34.0D)).forEach(Entity::discard);
+            int i = 0;
+            for (var s : net.hfstack.rallyguard.power.Schools.School.values()) {
+                BlockPos p = magic.offset(-60 + 22 * i++, 0, 0);
+                Guard g = guard(level, p, ModItems.SCEPTRE.get(), ItemStack.EMPTY);
+                if (s != net.hfstack.rallyguard.power.Schools.School.ARCANE) Kit.later(level.getServer(), 5, () -> {
+                    Veterancy.addXp(level, g, Veterancy.xpFor(3) + 1);
+                    net.hfstack.rallyguard.power.Schools.set(g, s);
+                });
+                mages.put(s, g);
+                if (s == net.hfstack.rallyguard.power.Schools.School.LIFE) {
+                    hurt = guard(level, p.offset(3, 0, 0), Items.IRON_SWORD, ItemStack.EMPTY);
+                    Kit.later(level.getServer(), 20, () -> hurt.setHealth(3.0F));
+                    continue;
+                }
+                List<Mob> m = new ArrayList<>();
+                for (int k = 0; k < 3; k++) {
+                    Mob h = still(level, p.offset(9 + k, 0, k - 1));
+                    boost(h, net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH, 80.0D);
+                    h.setHealth(h.getMaxHealth());
+                    m.add(h);
+                }
+                marks.put(s, m);
+            }
+            soil = count(level, magic, 6) + count(level, magic.offset(10, 0, 0), 6);
+        }
+        if (t == 25) marks.forEach((s, m) -> CommandTargeting.issue(mages.get(s), m.getFirst()));
+        if (t > 25 && t < 260) marks.forEach((s, m) -> {
+            if (mages.get(s).getTarget() == null) m.stream().filter(Entity::isAlive).findFirst().ifPresent(e -> CommandTargeting.issue(mages.get(s), e));
+        });
+        if (t == 90) {
+            for (var s : marks.keySet()) check("mago " + s + ": hiere de lejos", marks.get(s).stream().anyMatch(h -> h.getHealth() < h.getMaxHealth()) && mages.get(s).distanceTo(marks.get(s).getFirst()) > 3.0D, marks.get(s).stream().map(h -> h.getHealth()).toList());
+            check("mago escarcha: frena", marks.get(net.hfstack.rallyguard.power.Schools.School.FROST).stream().anyMatch(h -> h.hasEffect(MobEffects.MOVEMENT_SLOWDOWN)));
+            check("mago fuego: prende", marks.get(net.hfstack.rallyguard.power.Schools.School.FIRE).stream().anyMatch(Entity::isOnFire));
+            check("mago de vida: cura al herido", hurt.isAlive() && hurt.getHealth() > 6.0F, hurt.getHealth());
+        }
+        if (t == 200) {
+            check("magos: han usado el hechizo maestro y el de area", net.hfstack.rallyguard.power.Schools.masters >= 3 && net.hfstack.rallyguard.power.Schools.areas >= 2, net.hfstack.rallyguard.power.Schools.masters, net.hfstack.rallyguard.power.Schools.areas);
+            check("mago: aprende al pelear", mages.get(net.hfstack.rallyguard.power.Schools.School.ARCANE).isAlive() && learned(mages.get(net.hfstack.rallyguard.power.Schools.School.ARCANE)) > 0.0D, learned(mages.get(net.hfstack.rallyguard.power.Schools.School.ARCANE)));
+            check("magos: ni un bloque cambiado", count(level, magic, 6) + count(level, magic.offset(10, 0, 0), 6) == soil);
+            hurt.setHealth(1.0F);
+            net.hfstack.rallyguard.power.Schools.unleash(level, mages.get(net.hfstack.rallyguard.power.Schools.School.LIFE), A, hurt.position());
+            hurt.invulnerableTime = 0;
+            hurt.hurt(level.damageSources().generic(), 200.0F);
+            check("mago de vida, maestro: el golpe mortal no mata", hurt.isAlive() && hurt.getHealth() > 0.0F, hurt.getHealth());
+        }
+        // necromancer: how many, and what it learns
+        if (t == 210) {
+            BlockPos p = magic.offset(0, 0, 22);
+            necro = guard(level, p, ModItems.BONE_STAFF.get(), ItemStack.EMPTY);
+            Kit.later(level.getServer(), 5, () -> Veterancy.addXp(level, necro, Veterancy.xpFor(5) + 1));
+            for (int k = 0; k < 14; k++) {
+                Mob h = husk(level, p.offset(-7 + k, 0, 6));
+                Kit.later(level.getServer(), 20, () -> h.hurt(level.damageSources().generic(), 500.0F));
+            }
+        }
+        if (t == 240) {
+            learnt = learned(necro);
+            spells = 0;
+            for (int k = 0; k < 14; k++) if (Necromancer.raise(level, necro, A, Necromancer.most(Veterancy.rank(necro))) != null) spells++;
+            check("nigromante: diez en el rango maximo y ni uno mas", spells == 10, spells, Veterancy.rank(necro));
+            check("nigromante: gana experiencia al levantar", learned(necro) > learnt, learnt, learned(necro));
+        }
+        // tipped and spell arrows, dynamite, practice, dragon
+        if (t == 260) {
+            level.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, new AABB(magic).inflate(70.0D, 20.0D, 34.0D)).forEach(Entity::discard);
+        }
+        if (t == 262) {
+            ItemStack venom = PotionContents.createItemStack(Items.TIPPED_ARROW, Potions.STRONG_SLOWNESS);
+            venom.setCount(16);
+            tipped = guard(level, magic, Items.BOW, venom);
+            poisoned = still(level, magic.offset(9, 0, 0));
+            if (item("ars_nouveau:spell_arrow") != Items.AIR) {
+                sparked = guard(level, magic.offset(0, 0, 12), Items.BOW, new ItemStack(item("ars_nouveau:spell_arrow"), 16));
+                blasted = still(level, magic.offset(9, 0, 12));
+                boost(blasted, net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH, 100.0D);
+                blasted.setHealth(100.0F);
+            }
+            if (item("luckytntmod:dynamite") != Items.AIR) {
+                dyn = guard(level, magic.offset(0, 0, 24), Items.IRON_SWORD, new ItemStack(item("luckytntmod:dynamite"), 8));
+                prey = still(level, magic.offset(14, 0, 24));
+                boost(prey, net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH, 200.0D);
+                prey.setHealth(200.0F);
+                soil = count(level, magic.offset(14, 0, 24), 6);
+            }
+            pupil = guard(level, magic.offset(-30, 0, 0), Items.IRON_SWORD, ItemStack.EMPTY);
+            var dummy = EntityType.byString("dummmmmmy:target_dummy").orElse(null);
+            Entity d = (dummy != null ? dummy : EntityType.ARMOR_STAND).spawn(level, magic.offset(-22, 0, 0), MobSpawnType.COMMAND);
+            check("maniqui: aparece", d != null);
+            net.hfstack.rallyguard.power.Training.set(pupil, true);
+            var type = EntityType.byString("iceandfire:fire_dragon").orElse(null);
+            if (type != null && type.spawn(level, magic.offset(-60, 0, 0), MobSpawnType.COMMAND) instanceof net.minecraft.world.entity.TamableAnimal x) {
+                dragon = x;
+                var tag = new net.minecraft.nbt.CompoundTag();
+                dragon.saveWithoutId(tag);
+                tag.putInt("AgeTicks", 24000 * 90);
+                tag.putInt("AgeInDays", 90);
+                dragon.load(tag);
+                dragon.setTame(true, false);
+                dragon.setOwnerUUID(A);
+                back = guard(level, magic.offset(-52, 0, 0), Items.BOW, ItemStack.EMPTY);
+            }
+        }
+        if (t == 285) {
+            CommandTargeting.issue(tipped, poisoned);
+            if (sparked != null) CommandTargeting.issue(sparked, blasted);
+            if (dyn != null) CommandTargeting.issue(dyn, prey);
+            if (dragon != null) {
+                dragon.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).addPermanentModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("rallyguard", "tandem_saddle"), 0.0D, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE));
+                check("silla doble: el guardia sube", net.hfstack.rallyguard.friends.TandemSaddle.take(dragon, back) && back.getVehicle() == dragon);
+            }
+        }
+        if (t > 285 && t < 460 && poisoned != null && poisoned.hasEffect(MobEffects.MOVEMENT_SLOWDOWN)) bolts = 1;
+        if (t == 460) {
+            check("flecha con pocion en un guardia: hace su efecto", bolts == 1, tipped.getOffhandItem(), poisoned.getHealth());
+            if (sparked != null) check("flecha de hechizo de Ars en un guardia: vuela y pega", blasted.getHealth() < blasted.getMaxHealth() || sparked.getOffhandItem().getCount() < 16, blasted.getHealth(), sparked.getOffhandItem());
+            if (dyn != null) {
+                check("Lucky TNT: el bombardero lanza su dinamita", net.hfstack.rallyguard.friends.Bomber.sticks > 0 && dyn.getOffhandItem().getCount() < 8, net.hfstack.rallyguard.friends.Bomber.sticks, dyn.getOffhandItem());
+                check("Lucky TNT: hiere al enemigo", prey.getHealth() < prey.getMaxHealth(), prey.getHealth());
+                check("Lucky TNT: no rompe el suelo", count(level, magic.offset(14, 0, 24), 6) == soil, count(level, magic.offset(14, 0, 24), 6), soil);
+                check("Lucky TNT: el que lanza sale ileso", dyn.isAlive() && dyn.getHealth() == dyn.getMaxHealth(), dyn.getHealth());
+            }
+            check("practica: golpea el maniqui y aprende", net.hfstack.rallyguard.power.Training.blows > 3 && learned(pupil) > 0.0D, net.hfstack.rallyguard.power.Training.blows, learned(pupil), pupil.position());
+            if (dragon != null) check("silla doble: sigue arriba, sano y no en la boca", back.isAlive() && back.getVehicle() == dragon && back.getHealth() == back.getMaxHealth(), back.getHealth(), back.getVehicle(), dragon.getBbHeight(), back.getY() - dragon.getY());
             finish(level);
         }
     }

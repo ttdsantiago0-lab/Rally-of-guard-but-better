@@ -67,7 +67,7 @@ public final class Bomber {
         if (!(event.getLevel() instanceof ServerLevel level) || level.getGameTime() % CHECK_EVERY != 0) return;
         if (!RallyConfig.on(RallyConfig.BOMBER)) return;
         for (Guard guard : new ArrayList<>(GuardStanceHandler.loaded(level.dimension()))) {
-            if (!guard.isAlive() || guard.isRemoved() || !KamikazeOrder.isArmed(guard)) continue;
+            if (!guard.isAlive() || guard.isRemoved() || !KamikazeOrder.isArmed(guard) && dynamite(guard) == null) continue;
             LivingEntity target = guard.getTarget();
             if (target != null) tryThrow(level, guard, target, level.getGameTime());
         }
@@ -91,10 +91,18 @@ public final class Bomber {
         Vec3 from = guard.getEyePosition();
         Vec3 to = target.position().add(0.0D, 0.2D, 0.0D);
         int flight = flightTicks(dist);
-        Vec3 speed = launch(from, to, flight);
-        List<Vec3> path = path(from, speed, flight);
+        InteractionHand stick = dynamite(guard);
+        double gravity = stick != null ? 0.05D : GRAVITY, drag = stick != null ? 0.99D : DRAG;
+        Vec3 speed = launch(from, to, flight, gravity, drag);
+        List<Vec3> path = path(from, speed, flight, gravity, drag);
         if (friendNear(level, guard, target, path) || !arcIsFree(level, guard, path)) return false;
 
+        if (stick != null) { // Lucky TNT's own dynamite, with its own effect
+            if (!light(level, guard, stick, from, speed)) return false;
+            if (NEXT_THROW.size() > 4096) NEXT_THROW.clear();
+            NEXT_THROW.put(guard.getUUID(), now + COOLDOWN_TICKS / 2);
+            return true;
+        }
         PrimedTnt tnt = new PrimedTnt(level, from.x, from.y, from.z, guard);
         tnt.setDeltaMovement(speed);
         tnt.setFuse(flight + 1);
@@ -108,6 +116,77 @@ public final class Bomber {
         return true;
     }
 
+    // ==== Lucky TNT's dynamite (2026-12-31) ====
+
+    /** Those whose whole effect is the blast; the rest (lava, islands, forests, tunnels...) remake the land and fly only with bomberBreaksBlocks. */
+    private static final java.util.Set<String> TAME = java.util.Set.of("dynamite", "dynamitex5", "dynamitex20", "accelerating_dynamite", "animal_dynamite", "arrow_dynamite", "big_dynamite", "bouncing_dynamite", "christmas_dynamite", "cluster_dynamite",
+            "dynamite_firework", "end_dynamite", "ender_dynamite", "erupting_dynamite", "floating_dynamite", "gravity_dynamite", "homing_dynamite", "ice_meteor_dynamite", "lightning_dynamite", "meteor_dynamite", "multiplying_dynamite",
+            "pulse_dynamite", "rainbow_dynamite", "reaction_dynamite", "ring_dynamite", "sensor_dynamite", "shatterproof_dynamite", "spiral_dynamite", "timer_dynamite", "ultralight_dynamite", "withering_dynamite");
+    private static java.lang.reflect.Method shoot;
+    private static boolean shootLooked;
+    /** The guard's dynamite whose effect is running now: whatever it throws out is ours too. */
+    private static UUID running;
+    public static int sticks;
+
+    private static boolean isDynamite(ItemStack s) {
+        if (s.isEmpty()) return false;
+        var id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(s.getItem());
+        if (!id.getNamespace().equals("luckytntmod") || !id.getPath().contains("dynamite")) return false;
+        return TAME.contains(id.getPath()) || RallyConfig.get(RallyConfig.BOMBER_BREAKS_BLOCKS::get, Boolean.FALSE);
+    }
+
+    private static InteractionHand dynamite(Guard g) {
+        return isDynamite(g.getOffhandItem()) ? InteractionHand.OFF_HAND : isDynamite(g.getMainHandItem()) ? InteractionHand.MAIN_HAND : null;
+    }
+
+    /** TNT of any kind or Lucky TNT's dynamite: that is what makes a bomber. */
+    public static boolean carries(Guard g) {
+        return KamikazeOrder.isArmed(g) || g.getMainHandItem().is(Items.TNT) || dynamite(g) != null;
+    }
+
+    private static boolean light(ServerLevel level, Guard g, InteractionHand hand, Vec3 from, Vec3 speed) {
+        ItemStack stack = g.getItemInHand(hand);
+        try {
+            if (!shootLooked) {
+                shootLooked = true;
+                shoot = Class.forName("luckytntlib.item.LDynamiteItem").getMethod("shoot", net.minecraft.world.level.Level.class, double.class, double.class, double.class, Vec3.class, float.class, LivingEntity.class);
+            }
+            if (shoot == null) return false;
+            Entity e = (Entity) shoot.invoke(stack.getItem(), level, from.x, from.y, from.z, speed.normalize(), (float) speed.length(), g);
+            if (e == null) return false;
+            e.getPersistentData().putUUID(OWNER_KEY, GuardOwnership.getOwner(g));
+            stack.shrink(1);
+            g.swing(hand);
+            sticks++;
+            return true;
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError x) {
+            shoot = null;
+            org.slf4j.LoggerFactory.getLogger("rallyguard").warn("[rallyguard] Lucky TNT's dynamite can't be thrown by guards: {}", x.toString());
+            return false;
+        }
+    }
+
+    /** {@code mixin/compat/LuckyBlastMixin}: true while the blast must leave the land as it is. */
+    public static boolean spareLand(Entity bomb) {
+        return bomb != null && bomb.getPersistentData().hasUUID(OWNER_KEY) && !RallyConfig.get(RallyConfig.BOMBER_BREAKS_BLOCKS::get, Boolean.FALSE);
+    }
+
+    public static void effect(Entity bomb, boolean begins) {
+        running = begins && bomb.getPersistentData().hasUUID(OWNER_KEY) ? bomb.getPersistentData().getUUID(OWNER_KEY) : null;
+    }
+
+    @SubscribeEvent
+    public void onSpawned(net.neoforged.neoforge.event.entity.EntityJoinLevelEvent event) {
+        if (running != null && !event.getLevel().isClientSide() && !event.getEntity().getPersistentData().hasUUID(OWNER_KEY)) event.getEntity().getPersistentData().putUUID(OWNER_KEY, running);
+    }
+
+    /** What it threw out (arrows, meteors, blasts) never hurts the side that threw it. */
+    @SubscribeEvent
+    public void onHurt(net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent event) {
+        Entity by = event.getSource().getDirectEntity();
+        if (by != null && !(by instanceof LivingEntity) && by.getPersistentData().hasUUID(OWNER_KEY) && ourSide(by.getPersistentData().getUUID(OWNER_KEY), event.getEntity())) event.setCanceled(true);
+    }
+
     static boolean inRange(double dist) {
         return dist >= MIN_RANGE && dist <= MAX_RANGE;
     }
@@ -118,12 +197,16 @@ public final class Bomber {
 
     /** The speed that takes a PrimedTnt from {@code from} to {@code to} in {@code ticks} (gravity, move, then drag). */
     static Vec3 launch(Vec3 from, Vec3 to, int ticks) {
-        double reach = (1.0D - Math.pow(DRAG, ticks)) / (1.0D - DRAG);
+        return launch(from, to, ticks, GRAVITY, DRAG);
+    }
+
+    static Vec3 launch(Vec3 from, Vec3 to, int ticks, double gravity, double drag) {
+        double reach = (1.0D - Math.pow(drag, ticks)) / (1.0D - drag);
         double fall = 0.0D, vy = 0.0D;
         for (int i = 0; i < ticks; i++) {
-            vy -= GRAVITY;
+            vy -= gravity;
             fall += vy;
-            vy *= DRAG;
+            vy *= drag;
         }
         Vec3 d = to.subtract(from);
         return new Vec3(d.x / reach, (d.y - fall) / reach, d.z / reach);
@@ -131,13 +214,17 @@ public final class Bomber {
 
     /** Where the charge is after each tick of its flight. */
     static List<Vec3> path(Vec3 from, Vec3 speed, int ticks) {
+        return path(from, speed, ticks, GRAVITY, DRAG);
+    }
+
+    static List<Vec3> path(Vec3 from, Vec3 speed, int ticks, double gravity, double drag) {
         List<Vec3> out = new ArrayList<>(ticks + 1);
         out.add(from);
         Vec3 p = from, v = speed;
         for (int i = 0; i < ticks; i++) {
-            v = v.add(0.0D, -GRAVITY, 0.0D);
+            v = v.add(0.0D, -gravity, 0.0D);
             p = p.add(v);
-            v = v.scale(DRAG);
+            v = v.scale(drag);
             out.add(p);
         }
         return out;

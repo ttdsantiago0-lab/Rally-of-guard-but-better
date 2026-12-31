@@ -211,6 +211,11 @@ public final class VeterancyEvents {
         return add;
     }
 
+    /** 2026-12-31: for deeds that aren't blows - healing, raising the dead - under the same per-minute cap. */
+    public static void award(ServerLevel level, Guard guard, double xp, VeterancyRegistry.Path path) {
+        capped(level, guard, xp, path, false);
+    }
+
     /** Applies the per-minute cap; returns what was actually added. */
     private static double capAndAdd(ServerLevel level, Guard guard, double xp, VeterancyRegistry.Path path) {
         if (xp <= 0.0D) return 0.0D;

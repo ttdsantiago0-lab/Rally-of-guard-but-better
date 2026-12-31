@@ -148,6 +148,11 @@ public final class Panel {
                     .append(net.hfstack.rallyguard.power.Powers.text("how." + id));
             row(n == 0 ? dim(text) : text, n == 0 ? new String[0] : new String[]{"use", "/poder " + id});
         }
+        if (have.getOrDefault(net.hfstack.rallyguard.power.Powers.Role.MAGE, 0) > 0) {
+            row(Kit.text("panel.school", net.hfstack.rallyguard.power.Schools.waiting(p), net.hfstack.rallyguard.power.Schools.CHANGE), "fire", "/mago escuela fire", "frost", "/mago escuela frost", "storm", "/mago escuela storm");
+            row(Component.empty(), "earth", "/mago escuela earth", "life", "/mago escuela life");
+        }
+        row(Kit.text("panel.train"), "train", "/entrenar");
         for (String[] l : net.hfstack.rallyguard.power.Necromancer.lines(p)) row(Kit.text("panel.fallen", l[0]).withStyle(ChatFormatting.DARK_AQUA), "revive:" + l[2], "/nigromante revivir " + l[3]);
     }
 

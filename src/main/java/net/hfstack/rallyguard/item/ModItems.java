@@ -79,6 +79,19 @@ public final class ModItems {
     public static final DeferredHolder<Item, net.hfstack.rallyguard.power.RelicItem> WAR_STANDARD = relic("war_standard", net.hfstack.rallyguard.power.RelicItem.Kind.STANDARD);
     public static final DeferredHolder<Item, net.hfstack.rallyguard.power.RelicItem> PACK_TOTEM = relic("pack_totem", net.hfstack.rallyguard.power.RelicItem.Kind.PACK);
     public static final DeferredHolder<Item, net.hfstack.rallyguard.power.BoneStaffItem> BONE_STAFF = REGISTER.register("bone_staff", net.hfstack.rallyguard.power.BoneStaffItem::new);
+    /** Makes a mage of whoever holds it ({@code power/Schools}). */
+    public static final DeferredHolder<Item, Item> SCEPTRE = REGISTER.register("mage_sceptre", () -> new Item(new Item.Properties().stacksTo(1)) {
+        @Override
+        public void appendHoverText(net.minecraft.world.item.ItemStack stack, TooltipContext context, java.util.List<net.minecraft.network.chat.Component> lines, net.minecraft.world.item.TooltipFlag flag) {
+            for (int i = 1; i <= 3; i++) lines.add(net.minecraft.network.chat.Component.translatable("tooltip.rallyguard.mage_sceptre." + i).withStyle(net.minecraft.ChatFormatting.GRAY));
+        }
+    });
+    public static final DeferredHolder<Item, Item> TANDEM_SADDLE = REGISTER.register("tandem_saddle", () -> new Item(new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.UNCOMMON)) {
+        @Override
+        public void appendHoverText(net.minecraft.world.item.ItemStack stack, TooltipContext context, java.util.List<net.minecraft.network.chat.Component> lines, net.minecraft.world.item.TooltipFlag flag) {
+            for (int i = 1; i <= 2; i++) lines.add(net.minecraft.network.chat.Component.translatable("tooltip.rallyguard.tandem_saddle." + i).withStyle(net.minecraft.ChatFormatting.GRAY));
+        }
+    });
     public static final DeferredHolder<Item, Item> PARACHUTE = REGISTER.register("parachute", () -> new Item(new Item.Properties().durability(48)) {
         @Override
         public void appendHoverText(net.minecraft.world.item.ItemStack stack, TooltipContext context, java.util.List<net.minecraft.network.chat.Component> lines, net.minecraft.world.item.TooltipFlag flag) {
@@ -129,6 +142,8 @@ public final class ModItems {
             event.accept(SPEAR.get()); // F670
             for (var kind : net.hfstack.rallyguard.power.RelicItem.Kind.values()) event.accept(relic(kind));
             event.accept(BONE_STAFF.get());
+            event.accept(SCEPTRE.get());
+            event.accept(TANDEM_SADDLE.get());
             event.accept(PARACHUTE.get());
             event.accept(MINE.get());
             event.accept(RETREAT_HORN.get());
