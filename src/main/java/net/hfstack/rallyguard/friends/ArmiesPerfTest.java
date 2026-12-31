@@ -26,12 +26,13 @@ import java.util.Locale;
 import java.util.UUID;
 
 /**
- * Development only ({@code -Drally.armiesPerf=N}): what four armies of N guards cost a dedicated server - the empty world,
+ * Development only ({@code -Drally.armiesPerf=N}, {@code -Drally.armies=2..4}): what four armies of N guards cost a dedicated server - the empty world,
  * all of them standing, and all four at war with each other. Prints the server's milliseconds per tick and Rally's share.
  */
 public final class ArmiesPerfTest {
     private static final Logger LOG = LogUtils.getLogger();
     private static final int EACH = Integer.getInteger("rally.armiesPerf", 0);
+    private static final int ARMIES = Integer.getInteger("rally.armies", 4);
     private static final int Y = 200;
     private final UUID[] owners = {new UUID(55L, 1L), new UUID(55L, 2L), new UUID(55L, 3L), new UUID(55L, 4L)};
     private final List<Guard> all = new ArrayList<>();
@@ -51,8 +52,8 @@ public final class ArmiesPerfTest {
         if (tick == 400) start();
         if (tick == 800) {
             report("mundo vacio");
-            for (int k = 0; k < 4; k++) for (int i = 0; i < EACH; i++) {
-                int across = (i % 10) * 2 - 9, deep = 24 + (i / 10) * 2;
+            for (int k = 0; k < ARMIES; k++) for (int i = 0; i < EACH; i++) {
+                int across = (i % 10) * 2 - 9, deep = 11 + (i / 10) * 2;
                 BlockPos p = switch (k) {
                     case 0 -> new BlockPos(across, Y, -deep);
                     case 1 -> new BlockPos(across, Y, deep);
@@ -82,11 +83,35 @@ public final class ArmiesPerfTest {
         if (tick == 1420) start();
         if (tick == 1820) report("guerra de cuatro, primeros 20 s; quedan " + alive());
         if (tick == 1821) start();
-        if (tick == 2221) {
-            report("guerra de cuatro, 20 s siguientes; quedan " + alive());
+        if (tick >= 1420 && tick <= 3000 && tick % 100 == 0) states();
+        if (tick == 2221) report("guerra de cuatro, 20 s siguientes; quedan " + alive());
+        if (tick == 3001) {
             LOG.info("[ARMIES] END");
             event.getServer().halt(false);
         }
+    }
+
+    /** What the living ones are up to: morale, stance, target, retreating, out of ammo, and how far the nearest enemy is. */
+    private void states() {
+        java.util.Map<String, Integer> n = new java.util.TreeMap<>();
+        double near = 0.0D;
+        int k = 0;
+        for (Guard g : all) {
+            if (!g.isAlive() || !(g.level() instanceof ServerLevel level)) continue;
+            n.merge(net.hfstack.rallyguard.morale.Morale.state(g).toString(), 1, Integer::sum);
+            String why = net.hfstack.rallyguard.morale.Morale.cause(g);
+            if (net.hfstack.rallyguard.morale.Morale.value(g) < 55.0D) n.merge("por " + why.substring(why.lastIndexOf('.') + 1), 1, Integer::sum);
+            if (g.getTarget() != null) n.merge("con blanco", 1, Integer::sum);
+            if (net.hfstack.rallyguard.tactics.Tactics.isRetreating(g)) n.merge("en retirada", 1, Integer::sum);
+            if (net.hfstack.rallyguard.combat.GuardPack.isOutOfAmmo(g)) n.merge("sin flechas", 1, Integer::sum);
+            if (net.hfstack.rallyguard.morale.Surrender.is(g)) n.merge("rendido", 1, Integer::sum);
+            for (int o = 0; o < 4; o++) if (owners[o].equals(g.getOwnerId())) n.merge("ejercito " + (o + 1), 1, Integer::sum);
+            double best = 999.0D;
+            for (Guard o : all) if (o.isAlive() && !o.getOwnerId().equals(g.getOwnerId())) best = Math.min(best, o.distanceTo(g));
+            near += best;
+            k++;
+        }
+        LOG.info("[ARMIES] .. t={} vivos={} {} | enemigo mas cercano, media {}", tick, alive(), n, k == 0 ? 0 : Math.round(near / k));
     }
 
     private long alive() {

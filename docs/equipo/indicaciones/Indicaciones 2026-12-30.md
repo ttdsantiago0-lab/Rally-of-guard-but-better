@@ -56,6 +56,12 @@ reales del paquete de David, **sin jugadores**: falta la prueba con dos clientes
 | Carreta | `Carts` | sale con cada caravana (block displays) | |
 | Panel de campaña | `Panel` (servidor) + `CampaignScreen` | Shift + J, o el botón del Libro | |
 
+- **Moral en campo abierto (31-dic), fuera de simulación:** un guardia roto sin capitán ni cuartel huía a ninguna parte y no se recuperaba nunca; cuatro
+  ejércitos quedaban parados a 5 bloques. Ahora huye hacia su jugador o lejos del enemigo (`Tactics.flight`) y se recompone junto a su jugador, tras 5 s sin
+  peligro, o si el enemigo de alrededor también está roto (`Morale.openField`, config `openFieldRally`). Contra otros guardias el miedo pesa `warFear` = 0,4.
+  Medido con `-Drally.armiesPerf=20 -Drally.armies=2`: 20 contra 20 dura ~75 s y acaba 12-4 y 15-5 (antes: 15 s, 15 % de bajas y nadie ganaba).
+- **Alex's Caves costaba 20 de los 50 ms por tick** con 80 guardias de hierro (busca imanes en 2.662 bloques por criatura y tick). `MagnetScanMixin` lo
+  salta cuando no hay imanes cerca: con el paquete entero, 28 a 10 ms quietos y 40 a 17 en guerra. Rally gasta 0,6 a 1,8 ms.
 - **MCA Mob Compat pone un aldeano encima de cada guardia:** no es un civil. Usar `McaMobCompat.standIn(e)` antes de contar o perdonar aldeanos.
   También quita el puesto del guardia por un instante; `GuardModes` lo devuelve en menos de un segundo.
 - **Prueba de Create:** `-Drally.createTest=true` en un servidor con Create y Create Big Cannons (13 comprobaciones).

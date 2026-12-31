@@ -6,7 +6,8 @@
   "mixins": [
     "CrimeChallengeVoidMixin",
     "CrimeChallengeBoolMixin",
-    "GuardFactionMixin"
+    "GuardFactionMixin",
+    "MagnetScanMixin"
   ],
   "injectors": {
     "defaultRequire": 0

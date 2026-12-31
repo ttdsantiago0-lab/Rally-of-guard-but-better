@@ -33,6 +33,7 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
+        if (mixinClassName.endsWith("MagnetScanMixin")) return true; // the target is absent without Alex's Caves, and then so is this
         if (mixinClassName.endsWith("GuardFactionMixin")) return hasBlacklistCheck(targetClassName);
         String ret = challengeReturnType(targetClassName);
         if (mixinClassName.endsWith("CrimeChallengeVoidMixin")) return "V".equals(ret);

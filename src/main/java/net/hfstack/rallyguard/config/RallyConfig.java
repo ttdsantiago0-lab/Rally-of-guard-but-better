@@ -110,6 +110,8 @@ public final class RallyConfig {
     public static final ModConfigSpec.DoubleValue MORALE_STRENGTH;
     public static final ModConfigSpec.BooleanValue MORALE_SHOW_ICONS;
     public static final ModConfigSpec.ConfigValue<List<? extends Double>> MORALE_WEIGHTS, MORALE_SENSITIVITY, MORALE_THRESHOLDS;
+    public static final ModConfigSpec.BooleanValue MORALE_OPEN_FIELD;
+    public static final ModConfigSpec.DoubleValue MORALE_WAR_FEAR;
     public static final ModConfigSpec.IntValue MORALE_RALLY_RADIUS, MORALE_SHATTERED_REST, MORALE_MIN_STATE_SECONDS;
     public static final ModConfigSpec.IntValue MORALE_FEARLESS_RANK;
     public static final ModConfigSpec.BooleanValue MORALE_SURRENDER;
@@ -583,6 +585,9 @@ public final class RallyConfig {
                 .defineList("sensitivityByRank", List.of(1.0D, 0.9D, 0.8D, 0.68D, 0.55D, 0.45D), o -> o instanceof Number n && n.doubleValue() >= 0);
         MORALE_THRESHOLDS = b.comment("Hysteresis: [down to INQUIETO, down to VACILANTE, down to ROTO, up to FIRME, up to INQUIETO, up to VACILANTE, rally]")
                 .defineList("thresholds", List.of(55.0D, 38.0D, 20.0D, 62.0D, 45.0D, 28.0D, 30.0D), o -> o instanceof Number n);
+        MORALE_WAR_FEAR = b.comment("How much fear weighs while guards fight other guards (1 = as against monsters; 0 = nobody runs)").defineInRange("warFear", 0.4D, 0.0D, 2.0D);
+        MORALE_OPEN_FIELD = b.comment("A broken guard with no captain or headquarters near runs from the enemy (or to its player) and pulls itself together near its player, out of danger, or when the enemy around it is broken too")
+                .define("openFieldRally", true);
         MORALE_RALLY_RADIUS = b.comment("A broken or wavering guard rallies when its captain or HQ banner is this close")
                 .defineInRange("rallyRadius", 16, 4, 64);
         // 2026-11-09 (David): "la funcionalidad va primero": veterans never fear or break (rounds 33-34: morale halved the

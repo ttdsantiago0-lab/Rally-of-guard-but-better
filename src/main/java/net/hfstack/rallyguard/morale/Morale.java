@@ -61,6 +61,10 @@ public final class Morale {
     }
 
     static final class Mo {
+        /** Since when it has been out of danger while broken ({@link #openField}); -1 = it isn't. */
+        long calmSince = -1;
+        /** Fighting other guards until this game time: fear weighs {@code morale.warFear} (2026-12-31). */
+        long warUntil = -1;
         double value = 70.0D;
         MoraleState state = MoraleState.FIRME;
         long since;
@@ -116,6 +120,8 @@ public final class Morale {
         List<? extends Double> l = RallyConfig.get(RallyConfig.MORALE_SENSITIVITY::get, List.of());
         double s = rank < l.size() ? l.get(rank) : SENS[Math.min(rank, SENS.length - 1)];
         if (Veterancy.has(g, Trait.STEADY) || Veterancy.has(g, Trait.TANK)) s *= 0.85D;
+        Mo m = MORALE.get(g.getUUID());
+        if (m != null && m.warUntil > g.level().getGameTime()) s *= RallyConfig.d(RallyConfig.MORALE_WAR_FEAR, 0.4D);
         return s;
     }
 
@@ -258,6 +264,9 @@ public final class Morale {
         long now = level.getGameTime();
         rebuildIndex(level, now);
         Mo m = mo(guard);
+        // The numbers above were tuned against monsters, where running early saves lives. Between two armies everybody ran after
+        // 15 s with 15 % dead and nobody won: soldiers against soldiers stand longer.
+        if (!net.hfstack.rallyguard.debug.sim.SimExtras.running() && (guard.getTarget() instanceof Guard || guard.getLastHurtByMob() instanceof Guard)) m.warUntil = now + 200L;
         showState(level, guard, m.state); // David 2026-11-04: see fear, so a fleeing guard isn't mistaken for a bug
         UUID owner = GuardOwnership.getOwner(guard);
         double sens = sensitivity(guard);
@@ -286,7 +295,8 @@ public final class Morale {
         int allies = owner == null ? 1 : FriendIndex.countNear(level, owner, guard.position(), 8.0D);
         if (fighting && allies <= 1) delta -= neg(m, w(7) * sens, "gui.rallyguard.morale.cause.alone");
         LivingEntity target = guard.getTarget();
-        if (target != null && target.isAlive()) {
+        boolean soldier = target instanceof Guard && !net.hfstack.rallyguard.debug.sim.SimExtras.running(); // another guard in iron is no monster (2026-12-31)
+        if (target != null && target.isAlive() && !soldier) {
             double threat = Threat.of(target);
             if (threat >= 4.0D) delta -= neg(m, w(8) * threat / 8.0D * sens, "gui.rallyguard.morale.cause.monster");
         }
@@ -338,7 +348,62 @@ public final class Morale {
             m.value = Math.min(100.0D, m.value + 2.0D + 4.0D * (captain == null || captain == guard ? 0.5D : Leadership.score(captain) / 100.0D));
         }
         transition(level, guard, m, now, captain, casualties, rallyPoint, resting);
+        if (m.state.broken()) openField(level, guard, m, now);
+        else m.calmSince = -1;
         Surrender.second(level, guard); // F663: surrounded + broken 3 s -> surrenders (off by default)
+    }
+
+    // ==== Rallying in the open (2026-12-31) ====
+
+    private static final double DANGER = 20.0D;
+
+    /**
+     * Four armies of 20 at war broke one after the other and then stood five blocks apart for good: a broken guard only came
+     * back near its captain or its headquarters, and most have neither. It also does when its own player stands by it, after
+     * 5 s with no enemy within {@value #DANGER} blocks, or 3 s after every enemy there is broken as well (30 s if its unit was
+     * shattered). It comes back wavering, not brave. Not in simulations: their numbers stay comparable.
+     */
+    private static void openField(ServerLevel level, Guard g, Mo m, long now) {
+        if (!openFieldOn() || now - m.since < 60L) return;
+        net.minecraft.world.entity.player.Player own = ownPlayer(level, g);
+        boolean led = own != null && own.distanceToSqr(g) <= 144.0D;
+        boolean danger = false, facing = false;
+        for (LivingEntity e : enemiesNear(level, g, DANGER)) {
+            facing = true;
+            if (!(e instanceof Guard o) || !state(o).broken()) {
+                danger = true;
+                break;
+            }
+        }
+        if (danger && !led) {
+            m.calmSince = -1;
+            return;
+        }
+        if (m.calmSince < 0) m.calmSince = now;
+        long wait = m.state == MoraleState.DESTROZADO ? 600L : led || facing ? 60L : 100L;
+        if (now - m.calmSince < wait) return;
+        m.calmSince = -1;
+        m.value = Math.max(m.value, 45.0D);
+        setState(g, m, MoraleState.VACILANTE, "gui.rallyguard.morale.cause.rallied");
+    }
+
+    public static boolean openFieldOn() {
+        return RallyConfig.on(RallyConfig.MORALE_OPEN_FIELD) && !net.hfstack.rallyguard.debug.sim.SimExtras.running();
+    }
+
+    /** The guard's own player, if alive in the same level. */
+    @Nullable
+    public static net.minecraft.world.entity.player.Player ownPlayer(ServerLevel level, Guard g) {
+        UUID owner = GuardOwnership.getOwner(g);
+        net.minecraft.world.entity.player.Player p = owner == null ? null : level.getPlayerByUUID(owner);
+        return p == null || !p.isAlive() || p.isSpectator() ? null : p;
+    }
+
+    /** Guards at war with this one, and monsters after it (or right on top of it). */
+    public static List<LivingEntity> enemiesNear(ServerLevel level, Guard g, double reach) {
+        return level.getEntitiesOfClass(LivingEntity.class, g.getBoundingBox().inflate(reach, 8.0D, reach), e -> e != g && e.isAlive()
+                && (e instanceof Guard o ? CommandTargeting.isHostileGuard(g, o) && !Surrender.is(o)
+                : e instanceof net.minecraft.world.entity.monster.Enemy && e instanceof net.minecraft.world.entity.Mob mob && (mob.getTarget() == g || e.distanceToSqr(g) < 64.0D)));
     }
 
     private static double neg(Mo m, double amount, String cause) {

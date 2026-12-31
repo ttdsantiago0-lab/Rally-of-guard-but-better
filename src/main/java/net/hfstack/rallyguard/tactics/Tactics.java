@@ -151,6 +151,27 @@ public final class Tactics {
 
     // ==== Public reads ====
 
+    /** Where a broken guard with nowhere to go runs: its player when that isn't into the enemy, else away from them; null when nobody is near. */
+    @Nullable
+    private static Vec3 flight(ServerLevel level, Guard guard) {
+        List<LivingEntity> near = net.hfstack.rallyguard.morale.Morale.enemiesNear(level, guard, 24.0D);
+        if (near.isEmpty()) return null;
+        Vec3 sum = Vec3.ZERO;
+        for (LivingEntity e : near) {
+            Vec3 d = guard.position().subtract(e.position()).multiply(1, 0, 1);
+            double l = Math.max(1.0D, d.length());
+            sum = sum.add(d.scale(1.0D / (l * l))); // the nearest ones push hardest
+        }
+        Vec3 away = sum.lengthSqr() < 1.0E-6D ? new Vec3(1, 0, 0) : sum.normalize();
+        net.minecraft.world.entity.player.Player own = net.hfstack.rallyguard.morale.Morale.ownPlayer(level, guard);
+        if (own != null && own.distanceToSqr(guard) < 64.0D * 64.0D) {
+            Vec3 to = own.position().subtract(guard.position()).multiply(1, 0, 1);
+            if (to.lengthSqr() < 36.0D) return null; // already with its player
+            if (to.normalize().dot(away) > -0.3D) return guard.position().add(to.normalize().scale(Math.min(16.0D, to.length())));
+        }
+        return guard.position().add(away.scale(16.0D));
+    }
+
     /** The fire style a guard uses: the player's order if any, else its own (alone, rank ≥ 2), else NORMAL. */
     public static FireMode effectiveFireMode(Guard guard, FireMode ordered) {
         if (ordered != FireMode.NORMAL) return ordered;
@@ -380,6 +401,11 @@ public final class Tactics {
                     }
                     if (hq != null) {
                         MountDriver.moveTo(guard, hq, 1.25D);
+                        return;
+                    }
+                    if (net.hfstack.rallyguard.morale.Morale.openFieldOn()) { // 2026-12-31: neither - to its player, or simply away
+                        Vec3 flee = flight(level, guard);
+                        if (flee != null) MountDriver.moveTo(guard, GuardPosts.standableNear(level, flee), 1.25D);
                         return;
                     }
                 }
