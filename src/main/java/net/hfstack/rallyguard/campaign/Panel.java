@@ -112,6 +112,7 @@ public final class Panel {
         row(who == null ? dim(Kit.text("panel.kidnap_none")) : Kit.text("panel.kidnap", who.getEntity().getDisplayName()), who == null ? new String[0] : new String[]{"go", "/mision secuestrar"});
         LivingEntity captive = Captives.near(level, p.position(), 64.0D, p.getUUID());
         row(captive == null ? dim(Kit.text("panel.rescue_none")) : Kit.text("panel.rescue", captive.getDisplayName(), Math.round(captive.distanceTo(p))), captive == null ? new String[0] : new String[]{"go", "/mision rescatar"});
+        row(Kit.text("panel.battle"), "open", "/batalla");
         row(Kit.text("panel.board"), "board", "/abordar");
         row(Kit.text("panel.ambush"), "hide", "/emboscada");
         row(Kit.text("panel.knife", Missions.CONTRACT), "go", "/mision asesinar ");

@@ -145,6 +145,11 @@ public final class UnitOrders {
         for (Guard g : guards) PLAYER_ORDER.remove(g.getUUID());
     }
 
+/** The commander has just put a plan in motion: what they told this guard by hand before no longer holds it back. */
+    static void obey(Guard guard) {
+        PLAYER_ORDER.remove(guard.getUUID());
+    }
+
     public static boolean underPlayerOrder(Guard guard) {
         Long t = PLAYER_ORDER.get(guard.getUUID());
         return t != null && guard.level().getGameTime() - t < 20L * RallyConfig.i(RallyConfig.PLAYER_OVERRIDE_SECONDS, 60);

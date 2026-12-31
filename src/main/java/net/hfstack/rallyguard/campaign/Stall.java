@@ -126,12 +126,14 @@ final class Stall {
         if (!lively) note(Kit.text("market.quiet", Markets.WORKERS));
         else {
             List<Rare> rare = rare(level, m);
-            for (int i = 0; i < rare.size(); i++) card(rare.get(i).what, rare.get(i).what.getHoverName(), dim(Kit.text("stall.rare_sub")), rare.get(i).price, "buy", "/mercado rareza " + (i + 1));
+            note(Kit.text("stall.rare_sub"));
+            for (int i = 0; i < rare.size(); i++) card(rare.get(i).what, rare.get(i).what.getHoverName(), rare.get(i).what.getCount() > 1 ? dim(Kit.text("stall.count", rare.get(i).what.getCount())) : Component.empty(), rare.get(i).price, "buy", "/mercado rareza " + (i + 1));
         }
 
         tab("wares", new ItemStack(Items.CHEST));
         ItemStack hand = p.getMainHandItem();
-        card(hand, Kit.text("stall.sell_hand"), hand.isEmpty() ? dim(Kit.text("stall.hand_empty")) : dim(hand.getHoverName().copy()), 0, hand.isEmpty() ? new String[0] : new String[]{"sell", "/mercado ofrecer "});
+        if (hand.isEmpty()) note(Kit.text("stall.sell_how"));
+        else card(hand, Kit.text("stall.sell_hand"), dim(hand.getHoverName().copy()), 0, "sell", "/mercado ofrecer ");
         for (int i = 0; i < m.wares.size(); i++) {
             Markets.Ware w = m.wares.get(i);
             boolean own = w.seller().equals(me);

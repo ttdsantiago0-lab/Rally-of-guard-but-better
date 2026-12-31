@@ -45,7 +45,9 @@ public final class PlannerService {
     private static final Map<UUID, String> ACTIVE_FORCE = new HashMap<>();
 
     /** Inside one of the player's HQ zones ({@code hq.radius} around its banner, same dimension)? */
+    /** At the table, or anywhere with a battle map in the pack. */
     public static boolean inHqZone(ServerPlayer player, BlockPos pos) {
+        if (player.getInventory().contains(new net.minecraft.world.item.ItemStack(net.hfstack.rallyguard.item.ModItems.BATTLE_MAP.get()))) return true;
         double r = RallyConfig.i(RallyConfig.HQ_RADIUS, 16);
         String dim = player.serverLevel().dimension().location().toString();
         for (HqRegistry.Hq hq : HqRegistry.get(player.serverLevel()).ownedBy(player.getUUID())) {
@@ -74,6 +76,19 @@ public final class PlannerService {
                 switch (payload.action()) {
                     case "refresh" -> {
                     }
+                    case "organize" -> { // 2026-12-31: the short way in (EasyPlans)
+                        int n = EasyPlans.organize(player);
+                        if (n == 0) throw new IllegalArgumentException("nobody");
+                        select(player, forces.find(player.getUUID(), EasyPlans.ARMY));
+                        message = "organized";
+                    }
+                    case "easy" -> {
+                        if (force == null) throw new IllegalArgumentException("force");
+                        Vec3 at = args.has("x") ? net.hfstack.rallyguard.network.NetSafety.point(player, args.get("x").getAsDouble(), player.getY(), args.get("z").getAsDouble()) : player.position();
+                        if (at == null) throw new IllegalArgumentException("far");
+                        EasyPlans.start(level, force, EasyPlans.Easy.valueOf(args.get("plan").getAsString().toUpperCase(Locale.ROOT)), UnitOrders.ground(level, at), player.getYRot());
+                        message = "easy";
+                    }
                     case "select" -> {
                         if (force == null) throw new IllegalArgumentException("force");
                         select(player, force);
@@ -96,6 +111,7 @@ public final class PlannerService {
                         forces.changed();
                     }
                     case "op" -> {
+                        if (force != null) EasyPlans.stop(force);
                         if (force == null) throw new IllegalArgumentException("force");
                         String op = args.get("op").getAsString().toUpperCase(Locale.ROOT);
                         if (op.equals("STOP")) Operations.stop(force);
@@ -108,6 +124,7 @@ public final class PlannerService {
                         }
                     }
                     case "execute" -> {
+                        if (force != null) EasyPlans.stop(force);
                         Plans.Plan plan = Plans.parse(args.get("plan").toString());
                         Plans.checkNear(plan, player); // E3B R6: every point finite and ≤ 512 blocks away
                         ForceRegistry.Force f = forces.find(player.getUUID(), plan.force());
@@ -124,6 +141,7 @@ public final class PlannerService {
                         message = "signal";
                     }
                     case "cancel" -> {
+                        if (force != null) EasyPlans.stop(force);
                         if (force == null) throw new IllegalArgumentException("force");
                         Plans.cancel(force);
                     }

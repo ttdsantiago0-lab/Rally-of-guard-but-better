@@ -202,7 +202,7 @@ public final class MarketScreen extends Screen {
                 g.renderOutline(s.x + 4, sy + 6, 22, 22, 0x608A6A3C);
                 g.renderItem(s.card.item, s.x + 7, sy + 9);
                 g.renderItemDecorations(font, s.card.item, s.x + 7, sy + 9);
-                if (hover && over(mouseX, mouseY, s.x + 4, sy + 6, 22, 22)) tip = s.card.item;
+                if (hover && boxes(s, sy, cw).stream().noneMatch(b -> over(mouseX, mouseY, b.x, b.y, b.w, BUTTON_H))) tip = s.card.item;
                 tx = s.x + 31;
             }
             int room = s.x + cw - tx - 6, px = s.x + cw - 6;

@@ -309,6 +309,7 @@ public final class ForceBrain {
         SituationReports.clearAll();
         UnitOrders.clearAll();
         Operations.clearAll();
+        EasyPlans.clearAll();
         Plans.clearAll();
         Scenarios.clearAll();
     }

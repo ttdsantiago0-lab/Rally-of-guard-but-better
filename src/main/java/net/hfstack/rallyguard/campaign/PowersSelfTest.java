@@ -115,7 +115,7 @@ public final class PowersSelfTest {
     private final BlockPos relics = new BlockPos(0, Y, 0), roles = new BlockPos(0, Y, 45), grave = new BlockPos(45, Y, 0), siegeAt = new BlockPos(-60, Y, 60);
 
     /** Development: start at a part of the suite ({@code -Drally.from=town|sea|trade}). */
-    private static final java.util.Map<String, Integer> PARTS = java.util.Map.of("magic", 1840, "kin", 2310, "oval", 3590, "town", 4315, "sea", 4895, "trade", 7097);
+    private static final java.util.Map<String, Integer> PARTS = java.util.Map.of("magic", 1840, "kin", 2310, "oval", 3590, "town", 4315, "sea", 4895, "trade", 7097, "plan", 8607);
 
     private void run(ServerLevel level) {
         Integer part = PARTS.get(System.getProperty("rally.from", ""));
@@ -828,11 +828,77 @@ public final class PowersSelfTest {
         if (t == 1500) {
             check("asesinos: llegan sin ser vistos y apunalan", Missions.stabs == 1, Missions.stabs, mark.getHealth());
             check("asesinos: su blanco cae, o se paga caro", !mark.isAlive() || mark.getHealth() < mark.getMaxHealth(), mark.getHealth());
-            finish(level);
+        }
+        if (t >= 1510) plans(level, t - 1510);
+        if (false) {
         }
     }
 
     /** On foot: a flood that only climbs one block and falls three. */
+    private final BlockPos table = new BlockPos(-40, Y, 332);
+    private final List<Mob> foes = new ArrayList<>();
+    private int side;
+    private final Set<UUID> fell = new HashSet<>();
+
+    /** The six easy plans of the battle planner, each from the start with fourteen men and nobody giving another order. */
+    private void plans(ServerLevel level, int t) {
+        var all = net.hfstack.rallyguard.force.EasyPlans.Easy.values();
+        int n = t / 820, u = t % 820;
+        if (n >= all.length) {
+            finish(level);
+            return;
+        }
+        var plan = all[n];
+        BlockPos goal = table.offset(0, 0, 34);
+        if (u == 0) {
+            level.getEntitiesOfClass(Entity.class, new AABB(table).inflate(60.0D, 20.0D, 60.0D)).forEach(Entity::discard);
+            pit.clear();
+            foes.clear();
+            side = 0;
+            fell.clear();
+            for (int i = 0; i < 9; i++) pit.add(guard(level, table.offset(i - 4, 0, 0), Items.IRON_SWORD, new ItemStack(Items.SHIELD)));
+            for (int i = 0; i < 4; i++) pit.add(guard(level, table.offset(i - 2, 0, -3), Items.BOW, new ItemStack(Items.ARROW, 64)));
+        }
+        if (u == 40) {
+            int men = net.hfstack.rallyguard.force.EasyPlans.organize(level, A, pit);
+            var f = net.hfstack.rallyguard.contract.ForceRegistry.get(level).find(A, net.hfstack.rallyguard.force.EasyPlans.ARMY);
+            if (n == 0) check("planificador: forma el ejercito por oficios", men == 13 && f != null && f.units.keySet().equals(Set.of("Infanteria", "Reserva", "Arqueros")), men, f == null ? null : f.units);
+            for (Guard g : pit) net.hfstack.rallyguard.force.UnitOrders.notePlayerOrder(List.of(g)); // a hand order just given must not hold the plan back
+            if (plan == net.hfstack.rallyguard.force.EasyPlans.Easy.BAIT) for (int i = 0; i < 4; i++) foes.add(husk(level, goal.offset(i * 2 - 3, 0, 4)));
+            if (plan == net.hfstack.rallyguard.force.EasyPlans.Easy.RING || plan == net.hfstack.rallyguard.force.EasyPlans.Easy.FLANK) for (int i = 0; i < 4; i++) {
+                Mob h = husk(level, goal.offset(i * 2 - 3, 0, 0));
+                h.setNoAi(true);
+                boost(h, net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH, 400.0D);
+                h.setHealth(400.0F);
+                foes.add(h);
+            }
+            net.hfstack.rallyguard.force.EasyPlans.start(level, f, plan, Vec3.atBottomCenterOf(goal), 0.0F);
+        }
+        if (u > 40) {
+            int sides = 0;
+            for (Direction d : Direction.Plane.HORIZONTAL) if (pit.stream().anyMatch(g -> g.isAlive() && g.distanceToSqr(Vec3.atCenterOf(goal)) < 24 * 24 && Direction.getNearest(g.getX() - goal.getX(), 0, g.getZ() - goal.getZ()) == d)) sides++;
+            side = Math.max(side, sides);
+            if (plan == net.hfstack.rallyguard.force.EasyPlans.Easy.BAIT) for (Mob h : foes) if (h.isDeadOrDying() && h.getZ() - table.getZ() < 17) fell.add(h.getUUID());
+        }
+        if (u == 810) {
+            double z = pit.stream().filter(Guard::isAlive).mapToDouble(Entity::getZ).average().orElse(0) - table.getZ();
+            long there = pit.stream().filter(g -> g.isAlive() && g.distanceToSqr(Vec3.atCenterOf(goal)) < 16 * 16).count();
+            float hurt = foes.stream().map(h -> 400.0F - Math.max(0, h.getHealth())).reduce(0.0F, Float::sum);
+            String name = "plan " + plan;
+            switch (plan) {
+                case DEFEND -> check(name + ": forman en el punto", there >= 10, there, z);
+                case ADVANCE -> check(name + ": avanzan hasta el lugar", z > 24.0D && there >= 9, there, z);
+                case FLANK, RING -> {
+                    check(name + ": golpean al enemigo", hurt > 60.0F, hurt, there, z);
+                    if (plan == net.hfstack.rallyguard.force.EasyPlans.Easy.RING) check(name + ": por tres lados o mas", side >= 3, side);
+                }
+                case BAIT -> check(name + ": el enemigo cae ante la linea, no alla", fell.size() >= 3 && z < 17.0D, fell.size(), z, foes.stream().map(h -> h.isAlive() + " " + (int) (h.getZ() - table.getZ())).toList());
+                case RETREAT -> check(name + ": no van hacia el enemigo", z < 10.0D, z);
+            }
+            net.hfstack.rallyguard.contract.ForceRegistry.get(level).dissolve(A, net.hfstack.rallyguard.force.EasyPlans.ARMY);
+        }
+    }
+
     private static boolean walks(ServerLevel level, BlockPos from, BlockPos to, int most) {
         ArrayDeque<BlockPos> next = new ArrayDeque<>(List.of(from));
         Set<BlockPos> seen = new HashSet<>(next);

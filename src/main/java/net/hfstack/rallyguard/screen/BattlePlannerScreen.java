@@ -87,6 +87,12 @@ public class BattlePlannerScreen extends Screen {
 
     private enum Tab { UNITS, SCENARIOS, FILL }
 
+    // 2026-12-31: the short way - six plans that need nothing but a point; everything else is one button away.
+    private static final String[] EASY = {"DEFEND", "ADVANCE", "FLANK", "BAIT", "RING", "RETREAT"};
+    private static final int CARD_H = 27;
+    private static boolean easy = true;
+    private static int easyPlan;
+
     private JsonObject state = new JsonObject();
     private String selectedForce = "";
     private String selectedUnit = "";
@@ -112,7 +118,7 @@ public class BattlePlannerScreen extends Screen {
     private DynamicTexture texture;
     private NativeImage image;
     private double centreX, centreZ;
-    private int scale = 2;
+    private int scale = easy ? 1 : 2;
     private int cursor;
     private int[] lastHeight = new int[MAP_PX];
     // F586: the table moves (middle-drag / arrows), "⌖" recentres on the player, "▢" hides both panels.
@@ -292,7 +298,15 @@ public class BattlePlannerScreen extends Screen {
         if (nameBox != null) nameDraft = nameBox.getValue();
         this.clearWidgets();
         buildMapButtons();
+        addRenderableWidget(Button.builder(Component.translatable(easy ? "gui.rallyguard.planner.advanced" : "gui.rallyguard.planner.easy"), b -> {
+            easy = !easy;
+            rebuild();
+        }).bounds(right() + 76, 4, 80, 14).build());
         if (bigTable) return; // F586: big table - no side panels (the plan being edited is kept as is)
+        if (easy) {
+            buildEasy();
+            return;
+        }
         int y = 24;
         // Forces
         for (JsonObject f : forces()) {
@@ -350,6 +364,197 @@ public class BattlePlannerScreen extends Screen {
             }
         }
         buildPlanPanel();
+    }
+
+    private int easyBottom() {
+        return 38 + EASY.length * (CARD_H + 3) + 4;
+    }
+
+    /** Whether the plan chosen needs a point that isn't there yet. */
+    private boolean needsPoint() {
+        return !EASY[easyPlan].equals("RETREAT") && Double.isNaN(ax);
+    }
+
+    private void buildEasy() {
+        int y = 36;
+        for (JsonObject f : forces()) {
+            String squad = f.get("squad").getAsString();
+            addRenderableWidget(Button.builder(Component.literal((squad.equalsIgnoreCase(selectedForce) ? "▶ " : "") + unitName(squad)), b -> {
+                selectedForce = squad;
+                selectedUnit = "";
+                send("select", forceArgs());
+                cacheTokens();
+                rebuild();
+            }).bounds(left(), y, 154, 14).build());
+            y += 16;
+            if (y > 90) break;
+        }
+        addRenderableWidget(Button.builder(Component.translatable(forces().isEmpty() ? "gui.rallyguard.planner.organize" : "gui.rallyguard.planner.reorganize"), b -> {
+            selectedForce = "";
+            send("organize", new JsonObject());
+        }).tooltip(Tooltip.create(Component.translatable("gui.rallyguard.planner.organize_tip"))).bounds(left(), y + 2, 154, forces().isEmpty() ? 22 : 14).build());
+        y = Math.min(easyBottom(), this.height - 44);
+        Button go = Button.builder(Component.translatable("gui.rallyguard.planner.go"), b -> {
+            JsonObject a = forceArgs();
+            a.addProperty("plan", EASY[easyPlan]);
+            if (!Double.isNaN(ax)) {
+                a.addProperty("x", ax);
+                a.addProperty("z", az);
+            }
+            send("easy", a);
+        }).bounds(right(), y, 156, 18).build();
+        go.active = force() != null && !needsPoint();
+        addRenderableWidget(go);
+        addRenderableWidget(Button.builder(Component.translatable("gui.rallyguard.planner.stop"), b -> {
+            JsonObject a = forceArgs();
+            a.addProperty("op", "STOP");
+            send("cancel", forceArgs());
+            send("op", a);
+        }).bounds(right(), y + 20, 156, 14).build());
+    }
+
+    /** What the easy panels say, and the chosen plan drawn over the map. */
+    private void drawEasy(GuiGraphics g, @Nullable JsonObject f) {
+        g.drawString(this.font, Component.translatable("gui.rallyguard.planner.my_army"), left(), 25, INK, false);
+        g.drawString(this.font, Component.translatable("gui.rallyguard.planner.pick"), right(), 25, INK, false);
+        for (int i = 0; i < EASY.length; i++) {
+            int y = 38 + i * (CARD_H + 3);
+            boolean on = i == easyPlan, over = mouseNowX >= right() && mouseNowX < right() + 156 && mouseNowY >= y && mouseNowY < y + CARD_H;
+            g.fill(right(), y, right() + 156, y + CARD_H, on ? 0xFF8A1F1A : over ? 0xFFD8C08A : 0xFFDCC796);
+            g.renderOutline(right(), y, 156, CARD_H, on ? 0xFF4A0E0B : PARCHMENT_DARK);
+            String key = "gui.rallyguard.planner.easy." + EASY[i].toLowerCase(Locale.ROOT);
+            g.drawString(this.font, Component.translatable(key), right() + 30, y + 4, on ? 0xFFF3D0 : INK, false);
+            g.drawString(this.font, fit(Component.translatable(key + ".sub").getString(), 122), right() + 30, y + 15, on ? 0xE8C8A0 : INK_SOFT, false);
+            glyph(g, EASY[i], right() + 4, y + 3, on ? 0xFFFFE9B0 : 0xFF5A3A1E);
+        }
+        if (f == null) {
+            int y = 80;
+            for (var l : this.font.split(Component.translatable("gui.rallyguard.planner.no_army"), 152)) {
+                g.drawString(this.font, l, left(), y, INK_SOFT, false);
+                y += 10;
+            }
+        } else {
+            int y = 36 + 16 * Math.min(4, forces().size()) + 24;
+            for (JsonObject u : units()) {
+                if (y > this.height - 30) break;
+                String arch = strOf(u, "arch", "");
+                g.fill(left(), y, left() + 4, y + 20, arch.isEmpty() ? 0xFF808080 : GuardCommandScreen.archetypeColor(arch));
+                g.drawString(this.font, fit(unitName(strOf(u, "path", "")), 100) + "  x" + intOf(u, "count", 0), left() + 8, y + 1, INK, false);
+                int health = intOf(u, "health", 100);
+                g.fill(left() + 8, y + 12, left() + 108, y + 15, 0xFF8A7A5A);
+                g.fill(left() + 8, y + 12, left() + 8 + Math.min(100, Math.max(0, health)), y + 15, 0xFFB03030);
+                y += 24;
+            }
+        }
+        // the three steps, the next one lit
+        int step = f == null ? 0 : needsPoint() ? 1 : 2, x = mapX() + 78;
+        for (int i = 0; i < 3; i++) {
+            Component c = Component.translatable("gui.rallyguard.planner.step" + i);
+            g.drawString(this.font, c, x, mapY() + mapSize() + 7, i == step ? 0xFFFFE27A : i < step ? 0xFF9BD07A : 0xFFB8A888, true);
+            x += this.font.width(c) + 7;
+        }
+        preview(g);
+    }
+
+    /** The units the button makes have a proper name in each language; any other keeps its own. */
+    private String unitName(String path) {
+        String own = shortPath(path);
+        return Component.translatableWithFallback("gui.rallyguard.planner.unit." + own.toLowerCase(Locale.ROOT), own).getString();
+    }
+
+    /** A little drawing of what each plan does. */
+    private void glyph(GuiGraphics g, String plan, int x, int y, int c) {
+        int red = 0xFFD0382C;
+        g.fill(x + 8, y + 1, x + 14, y + 4, plan.equals("RETREAT") ? c : red); // them, at the top
+        switch (plan) {
+            case "DEFEND" -> {
+                g.fill(x + 1, y + 14, x + 21, y + 17, c);
+                for (int i = 0; i < 3; i++) g.fill(x + 10, y + 6 + i * 2, x + 12, y + 7 + i * 2, red);
+            }
+            case "ADVANCE" -> {
+                g.fill(x + 3, y + 17, x + 9, y + 20, c);
+                g.fill(x + 13, y + 13, x + 19, y + 16, c);
+                g.fill(x + 10, y + 7, x + 12, y + 12, c);
+                g.fill(x + 9, y + 8, x + 13, y + 9, c);
+            }
+            case "FLANK" -> {
+                g.fill(x + 6, y + 15, x + 16, y + 18, c);
+                g.fill(x + 19, y + 4, x + 21, y + 17, c);
+                g.fill(x + 16, y + 2, x + 21, y + 4, c);
+            }
+            case "BAIT" -> {
+                g.fill(x + 1, y + 17, x + 21, y + 20, c);
+                g.fill(x + 6, y + 6, x + 8, y + 15, c);
+                g.fill(x + 14, y + 6, x + 16, y + 15, c);
+                g.fill(x + 13, y + 13, x + 17, y + 14, c);
+            }
+            case "RING" -> {
+                g.fill(x + 8, y + 1, x + 14, y + 4, c);
+                g.fill(x + 8, y + 17, x + 14, y + 20, c);
+                g.fill(x + 1, y + 8, x + 4, y + 14, c);
+                g.fill(x + 18, y + 8, x + 21, y + 14, c);
+                g.fill(x + 9, y + 9, x + 13, y + 13, red);
+            }
+            default -> {
+                for (int i = 0; i < 4; i++) g.fill(x + 10, y + 5 + i * 3, x + 12, y + 7 + i * 3, c);
+                g.fill(x + 6, y + 17, x + 16, y + 20, 0xFFE0A82A);
+            }
+        }
+    }
+
+    private void preview(GuiGraphics g) {
+        double sx = 0, sz = 0;
+        int n = 0;
+        for (JsonObject u : units()) if (u.has("x")) {
+            int c = Math.max(1, intOf(u, "count", 1));
+            sx += u.get("x").getAsDouble() * c;
+            sz += u.get("z").getAsDouble() * c;
+            n += c;
+        }
+        if (n == 0) return;
+        sx /= n;
+        sz /= n;
+        String plan = EASY[easyPlan];
+        int c = 0xFFB02018;
+        if (plan.equals("RETREAT")) {
+            if (state.has("hqs") && !state.getAsJsonArray("hqs").isEmpty()) {
+                JsonObject h = state.getAsJsonArray("hqs").get(0).getAsJsonObject();
+                arrow(g, sx, sz, h.get("x").getAsDouble(), h.get("z").getAsDouble(), 0xFFE0A82A);
+            }
+            return;
+        }
+        if (Double.isNaN(ax)) return;
+        double dx = ax - sx, dz = az - sz, len = Math.max(0.01, Math.sqrt(dx * dx + dz * dz)), ux = dx / len, uz = dz / len;
+        switch (plan) {
+            case "DEFEND" -> {
+                line(g, toScreenX(ax - uz * 10), toScreenZ(az + ux * 10), toScreenX(ax + uz * 10), toScreenZ(az - ux * 10), c);
+                arrow(g, sx, sz, ax, az, 0xFF5A3A1E);
+            }
+            case "ADVANCE" -> arrow(g, sx, sz, ax, az, c);
+            case "FLANK" -> {
+                arrow(g, sx, sz, ax, az, 0xFF5A3A1E);
+                double mx = sx + dx * 0.6 - uz * 16, mz = sz + dz * 0.6 + ux * 16;
+                line(g, toScreenX(sx), toScreenZ(sz), toScreenX(mx), toScreenZ(mz), c);
+                arrow(g, mx, mz, ax, az, c);
+            }
+            case "BAIT" -> {
+                arrow(g, sx, sz, ax, az, 0xFF5A3A1E);
+                dashed(g, toScreenX(ax - uz * 4), toScreenZ(az + ux * 4), toScreenX(sx - uz * 4), toScreenZ(sz + ux * 4), c);
+                line(g, toScreenX(sx - uz * 10), toScreenZ(sz + ux * 10), toScreenX(sx + uz * 10), toScreenZ(sz - ux * 10), c);
+            }
+            default -> {
+                for (int i = 0; i < 4; i++) {
+                    double a = Math.PI * i / 2.0 + Math.atan2(-dz, -dx);
+                    arrow(g, ax + Math.cos(a) * 15, az + Math.sin(a) * 15, ax + Math.cos(a) * 4, az + Math.sin(a) * 4, c);
+                }
+            }
+        }
+    }
+
+    private void arrow(GuiGraphics g, double x1, double z1, double x2, double z2, int color) {
+        line(g, toScreenX(x1), toScreenZ(z1), toScreenX(x2), toScreenZ(z2), color);
+        line(g, toScreenX(x1) + 1, toScreenZ(z1), toScreenX(x2) + 1, toScreenZ(z2), color);
+        arrowHead(g, toScreenX(x1), toScreenZ(z1), toScreenX(x2), toScreenZ(z2), color);
     }
 
     /** Under the map: zoom +/-, recentre on the player (⌖), big table on/off (▢). */
@@ -855,6 +1060,14 @@ public class BattlePlannerScreen extends Screen {
     @Override
     public boolean mouseClicked(double mx, double my, int button) {
         if (super.mouseClicked(mx, my, button)) return true;
+        if (easy && !bigTable) for (int i = 0; i < EASY.length; i++) {
+            int y = 38 + i * (CARD_H + 3);
+            if (mx < right() || mx >= right() + 156 || my < y || my >= y + CARD_H) continue;
+            easyPlan = i;
+            Minecraft.getInstance().getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK, 1.0F));
+            rebuild();
+            return true;
+        }
         if (button == GLFW.GLFW_MOUSE_BUTTON_MIDDLE && overMap(mx, my)) {
             panning = true; // F586: middle-drag moves the table
             return true;
@@ -886,6 +1099,7 @@ public class BattlePlannerScreen extends Screen {
             if (button == 0) {
                 ax = toWorldX(mx);
                 az = toWorldZ(my);
+                if (easy) rebuild();
             } else if (button == 1) {
                 bx = toWorldX(mx);
                 bz = toWorldZ(my);
@@ -1034,7 +1248,7 @@ public class BattlePlannerScreen extends Screen {
             String scn = strOf(f, "scenario", "");
             Component status = Component.translatable("gui.rallyguard.planner.status", strOf(f, "general", ""),
                     strOf(f, "operation", ""), strOf(f, "plan", ""), intOf(f, "phase", -1) + 1);
-            g.drawString(this.font, status, mapX() + 74, mapY() + ms + 7, 0xF0E0C0, true);
+            if (!easy) g.drawString(this.font, status, mapX() + 74, mapY() + ms + 7, 0xF0E0C0, true);
             if (!scn.isEmpty()) {
                 g.drawString(this.font, Component.translatable("gui.rallyguard.planner.scenario_running",
                         Component.translatable("gui.rallyguard.scenario." + scn.toLowerCase(Locale.ROOT))),
@@ -1109,7 +1323,7 @@ public class BattlePlannerScreen extends Screen {
         } else {
             g.fill(sx - 2, sz - 2, sx + 3, sz + 3, 0xFF8A7A6A);
         }
-        g.drawString(this.font, fit(shortPath(path), 60), sx + 6, sz + 8, selected ? 0xFFFFFF : age > 0 ? 0xA0A0A0 : 0xF0E6D0, true);
+        if (!easy) g.drawString(this.font, fit(shortPath(path), 60), sx + 6, sz + 8, selected ? 0xFFFFFF : age > 0 ? 0xA0A0A0 : 0xF0E6D0, true);
         if (age > 0) g.drawString(this.font, ageLabel(age, longOf(u, "lost")), sx + 6, sz + 17, 0xA0A0A0, true); // F618/F650
     }
 
@@ -1140,6 +1354,11 @@ public class BattlePlannerScreen extends Screen {
      * (never while typing in a text box: the refresh rebuilds the widgets).
      */
     private void fogRefresh() {
+        if (easy && force() != null && !(getFocused() instanceof EditBox) && System.currentTimeMillis() - lastFogRefresh > 1500L) { // the plan is watched as it unfolds
+            lastFogRefresh = System.currentTimeMillis();
+            send("refresh", new JsonObject());
+            return;
+        }
         if (!state.has("fog") || !state.get("fog").getAsBoolean() || getFocused() instanceof EditBox) return;
         long t = System.currentTimeMillis();
         if (t - lastFogRefresh < 5000L) return;
@@ -1238,6 +1457,11 @@ public class BattlePlannerScreen extends Screen {
 
     /** Text on the parchment panels: the selected unit's card, the phases timeline, links, messages. */
     private void drawPanels(GuiGraphics g, @Nullable JsonObject f) {
+        if (easy) {
+            if (!bigTable) drawEasy(g, f);
+            drawMessages(g, f);
+            return;
+        }
         if (bigTable) {
             drawMessages(g, f);
             return;
@@ -1306,7 +1530,8 @@ public class BattlePlannerScreen extends Screen {
         // Warnings and messages
         int wy = this.height - 14;
         if (!message.isEmpty()) {
-            g.drawString(this.font, fit(message, mapSize()), mapX(), wy, 0xFFFF55, true);
+            String said = net.minecraft.client.resources.language.I18n.exists("gui.rallyguard.planner.said." + message) ? Component.translatable("gui.rallyguard.planner.said." + message).getString() : message;
+            g.drawString(this.font, fit(said, mapSize()), mapX(), wy, 0xFFFF55, true);
             wy -= 10;
         }
         if (state.has("warnings")) {

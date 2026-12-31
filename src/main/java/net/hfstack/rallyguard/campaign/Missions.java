@@ -96,6 +96,12 @@ public final class Missions {
 
     @SubscribeEvent
     public void onRegister(RegisterCommandsEvent event) {
+        event.getDispatcher().register(Commands.literal("batalla").executes(c -> {
+            ServerPlayer p = c.getSource().getPlayerOrException();
+            if (!net.hfstack.rallyguard.force.PlannerService.inHqZone(p, p.blockPosition())) return Kit.fail(p, "battle_where");
+            net.hfstack.rallyguard.force.PlannerService.open(p);
+            return 1;
+        }));
         event.getDispatcher().register(Commands.literal("mision")
                 .then(Commands.literal("explorar").then(Commands.argument("x", IntegerArgumentType.integer(-29000000, 29000000))
                         .then(Commands.argument("z", IntegerArgumentType.integer(-29000000, 29000000)).executes(Missions::explore))))

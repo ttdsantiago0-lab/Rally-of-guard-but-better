@@ -122,6 +122,20 @@ public final class ModItems {
         return PLANS.get(work).get();
     }
 
+    /** The planning table, folded: opens the battle planner wherever one stands. */
+    public static final DeferredHolder<Item, Item> BATTLE_MAP = REGISTER.register("battle_map", () -> new Item(new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.UNCOMMON)) {
+        @Override
+        public net.minecraft.world.InteractionResultHolder<net.minecraft.world.item.ItemStack> use(net.minecraft.world.level.Level level, net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand) {
+            if (player instanceof net.minecraft.server.level.ServerPlayer p) net.hfstack.rallyguard.force.PlannerService.open(p);
+            return net.minecraft.world.InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), level.isClientSide());
+        }
+
+        @Override
+        public void appendHoverText(net.minecraft.world.item.ItemStack stack, TooltipContext context, java.util.List<net.minecraft.network.chat.Component> lines, net.minecraft.world.item.TooltipFlag flag) {
+            lines.add(net.minecraft.network.chat.Component.translatable("tooltip.rallyguard.battle_map").withStyle(net.minecraft.ChatFormatting.GRAY));
+        }
+    });
+
     public static final DeferredHolder<Item, Item> TANDEM_SADDLE = REGISTER.register("tandem_saddle", () -> new Item(new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.UNCOMMON)) {
         @Override
         public void appendHoverText(net.minecraft.world.item.ItemStack stack, TooltipContext context, java.util.List<net.minecraft.network.chat.Component> lines, net.minecraft.world.item.TooltipFlag flag) {
@@ -208,6 +222,7 @@ public final class ModItems {
             for (var kind : net.hfstack.rallyguard.power.RelicItem.Kind.values()) event.accept(relic(kind));
             event.accept(BONE_STAFF.get());
             event.accept(SCEPTRE.get());
+            event.accept(BATTLE_MAP.get());
             event.accept(TANDEM_SADDLE.get());
             PLANS.values().forEach(o -> event.accept(o.get()));
             event.accept(RAMROD.get());
