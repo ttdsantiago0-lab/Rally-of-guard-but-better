@@ -43,6 +43,10 @@ reales del paquete de David, **sin jugadores**: falta la prueba con dos clientes
 | Primeros minutos | `Guide` | `/guia`, `/guia todo` | verlo con alguien que no conozca el mod |
 
 - **Prueba:** `./gradlew runServer -PcampaignTest=true -Prally_mods_dir=` (42 comprobaciones; 44 con el paquete).
+- **Verlo sin esperar días (operador):** `/faccion aparecer bandidos|guerrilla|milicia` levanta un campamento a unos 40 bloques; `/faccion asalto` manda un asalto ya.
+- **Con un cliente de verdad:** servidor local y `./gradlew runClient -PjoinLocal=true -Prally_mods_dir=` (entra solo a 127.0.0.1, usuario Prueba). Así se
+  vieron la guía, el mercado, la arena, el campamento, el puente, la llegada de la caravana y el Libro (se cortaban tres textos, corregido).
+  **Sin ver:** dos jugadores reales a la vez y un cliente con el modpack completo.
 - **Cambios en el motor que salieron de aquí:** (1) en guerra declarada, la postura DEFENSIVA también ataca al enemigo a la vista (20 bloques):
   antes dos ejércitos con la postura normal no peleaban; (2) un guardia con la moral rota y un enemigo de guerra a menos de 3,5 bloques se
   defiende: antes ambos bandos rotos se quedaban quietos frente a frente. Solo actúan con `WarRegistry.atWar`; los laboratorios no cambian.

@@ -35,7 +35,7 @@
   "gui.rallyguard.command.summoned": "Guardia llamado: mantiene su posición frente a ti.",
   "gui.rallyguard.command.patrol_on": "Patrulla iniciada en tu posición.",
   "gui.rallyguard.command.patrol_off": "Patrulla detenida.",
-  "gui.rallyguard.command.squad_placeholder": "Nombre de escuadra (o usa ▾ para elegir)",
+  "gui.rallyguard.command.squad_placeholder": "Nombre de escuadra, o ▾",
   "gui.rallyguard.command.squad_assign": "Asignar",
   "gui.rallyguard.command.squad_clear": "Quitar",
   "gui.rallyguard.command.squad_assigned": "%s guardia(s) asignado(s) a la escuadra \"%s\".",
@@ -65,7 +65,7 @@
   "gui.rallyguard.command.retreat_issued": "%s guardia(s) en retirada.",
   "item.rallyguard.commanders_ledger.tooltip_mark": "Agachado + clic derecho: marca un objetivo o un punto de formación (al aire: borrar marcas).",
   "gui.rallyguard.order.break_ranks": "Romper filas",
-  "gui.rallyguard.order.hold_fire": "Alto el fuego",
+  "gui.rallyguard.order.hold_fire": "Alto fuego",
   "gui.rallyguard.order.release_fire": "Fuego libre",
   "gui.rallyguard.target.nearest": "Hostil más cercano",
   "gui.rallyguard.target.attacker": "Contraataque: %s",
@@ -82,7 +82,7 @@
   "message.rallyguard.target_marked": "Objetivo marcado: %s",
   "gui.rallyguard.command.select_all": "Todos",
   "gui.rallyguard.command.select_none": "Ninguno",
-  "gui.rallyguard.command.select_hint": "Haz clic en los guardias (o en un chip de arriba) para seleccionarlos",
+  "gui.rallyguard.command.select_hint": "Haz clic en un guardia para elegirlo",
   "gui.rallyguard.order.kamikaze": "Kamikaze",
   "gui.rallyguard.command.kamikaze_issued": "%s guardia(s) cargan contra %s. No hay vuelta atrás.",
   "gui.rallyguard.command.kamikaze_unarmed": "Ningún guardia seleccionado lleva TNT en la mano secundaria (dásela en su inventario).",
@@ -1001,5 +1001,8 @@
   "message.rallyguard.campaign.guide.all.bands": "Bandas que conoces:",
   "message.rallyguard.campaign.guide.all.uniform": "Uniforme, con un estandarte en la mano:",
   "message.rallyguard.campaign.guide.all.gift": "Entregar un guardia a otro jugador:",
-  "message.rallyguard.campaign.guide.all.chronicle": "Lo que ha pasado en este mundo:"
+  "message.rallyguard.campaign.guide.all.chronicle": "Lo que ha pasado en este mundo:",
+  "message.rallyguard.campaign.bands.appears": "%s acampa a unos 40 bloques frente a ti",
+  "message.rallyguard.campaign.bands.no_raid": "Ahora no puede empezar un asalto aquí",
+  "message.rallyguard.campaign.bands.sacked_nothing": "%s registró tu base, no encontró Tributo y se fue"
 }

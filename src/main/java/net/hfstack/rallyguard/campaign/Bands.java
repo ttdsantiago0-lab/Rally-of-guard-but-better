@@ -275,6 +275,10 @@ public final class Bands {
             if (best == null || g.distanceToSqr(p) < g.distanceToSqr(best)) best = p;
         }
         if (best != null) CommandTargeting.issue(g, best);
+        else if (b.kind != Kind.MILITIA) {
+            LivingEntity mule = Caravans.prey(level, g, reach, owner -> b.hostileTo(owner, now)); // a caravan passing by their camp
+            if (mule != null) CommandTargeting.issue(g, mule);
+        }
     }
 
     static boolean place(ServerLevel level, Book book, Band b) {
@@ -437,7 +441,7 @@ public final class Bands {
         r.band.treasury += took;
         r.band.known.add(r.target); // now they know whom to look for
         Book.get(r.level).setDirty();
-        Kit.tell(r.level.getServer(), r.target, Kit.text("bands.sacked", r.band.name, took).withStyle(ChatFormatting.RED));
+        Kit.tell(r.level.getServer(), r.target, (took > 0 ? Kit.text("bands.sacked", r.band.name, took) : Kit.text("bands.sacked_nothing", r.band.name)).withStyle(ChatFormatting.RED));
         RAIDS.remove(r);
         for (UUID id : r.men) if (r.level.getEntity(id) instanceof Guard g) leave(g);
         return true;
@@ -544,11 +548,38 @@ public final class Bands {
     @SubscribeEvent
     public void onRegister(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal("faccion")
+                // operators: a band 40 blocks ahead, or a raid now, to see them without waiting for days
+                .then(Commands.literal("aparecer").requires(s -> s.hasPermission(2)).then(Commands.argument("tipo", StringArgumentType.word())
+                        .suggests((c, b) -> SharedSuggestionProvider.suggest(List.of("bandidos", "guerrilla", "milicia"), b)).executes(Bands::appear)))
+                .then(Commands.literal("asalto").requires(s -> s.hasPermission(2)).executes(Bands::raidNow))
                 .then(Commands.literal("lista").executes(Bands::list))
                 .then(Commands.literal("tregua").then(Commands.argument("nombre", StringArgumentType.greedyString()).suggests((c, b) -> SharedSuggestionProvider.suggest(names(c), b))
                         .executes(c -> deal(c, Bands::truce))))
                 .then(Commands.literal("contratar").then(Commands.argument("nombre", StringArgumentType.greedyString()).suggests((c, b) -> SharedSuggestionProvider.suggest(names(c), b))
                         .executes(c -> deal(c, Bands::contract)))));
+    }
+
+    private static int appear(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        ServerPlayer p = c.getSource().getPlayerOrException();
+        Kind kind = switch (StringArgumentType.getString(c, "tipo")) {
+            case "guerrilla" -> Kind.GUERRILLA;
+            case "milicia" -> Kind.MILITIA;
+            default -> Kind.BANDITS;
+        };
+        BlockPos at = BlockPos.containing(p.position().add(p.getViewVector(1.0F).multiply(1, 0, 1).normalize().scale(40.0D)));
+        Band b = create(p.serverLevel(), at, kind, culture(p.serverLevel(), at));
+        learn(p.serverLevel(), b, p.getUUID());
+        return Kit.ok(p, "bands.appears", b.name);
+    }
+
+    private static int raidNow(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        ServerPlayer p = c.getSource().getPlayerOrException();
+        ServerLevel level = p.serverLevel();
+        BlockPos goal = HqRegistry.get(level).ownedBy(p.getUUID()).stream().filter(h -> h.dimension.equals(Kit.dimension(level))).map(h -> h.pos)
+                .min(Comparator.comparingDouble(h -> h.distSqr(p.blockPosition()))).orElse(p.blockPosition());
+        Band b = Book.get(level).bands.values().stream().filter(x -> x.kind != Kind.MILITIA && x.dimension.equals(Kit.dimension(level)) && x.hostileTo(p.getUUID(), level.getServer().overworld().getGameTime()))
+                .min(Comparator.comparingDouble(x -> x.pos.distSqr(goal))).orElseGet(() -> found(level, Vec3.atCenterOf(goal), Kind.BANDITS));
+        return b != null && raid(level, b, p.getUUID(), goal) ? 1 : Kit.fail(p, "bands.no_raid");
     }
 
     private static List<String> names(CommandContext<CommandSourceStack> c) {

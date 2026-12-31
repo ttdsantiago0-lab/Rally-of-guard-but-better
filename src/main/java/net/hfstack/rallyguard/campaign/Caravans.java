@@ -369,6 +369,18 @@ public final class Caravans {
         if (event.getEntity() instanceof Mule m && m.getPersistentData().hasUUID(TAG)) event.setCanceled(true);
     }
 
+    /** The nearest caravan mule in sight whose owner {@code hostile} says is fair game. */
+    @Nullable
+    static LivingEntity prey(ServerLevel level, Guard g, double reach, java.util.function.Predicate<UUID> hostile) {
+        Mule best = null;
+        for (Mule m : level.getEntitiesOfClass(Mule.class, g.getBoundingBox().inflate(reach), x -> x.isAlive() && x.getPersistentData().hasUUID(TAG))) {
+            Caravan v = Book.get(level).byId(m.getPersistentData().getUUID(TAG));
+            if (v == null || !hostile.test(v.owner) || !g.hasLineOfSight(m) || (best != null && g.distanceToSqr(m) >= g.distanceToSqr(best))) continue;
+            best = m;
+        }
+        return best;
+    }
+
     /** Whoever touches the mule answers to the escort. */
     @SubscribeEvent
     public void onHurt(LivingDamageEvent.Post event) {

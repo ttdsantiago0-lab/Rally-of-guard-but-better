@@ -35,7 +35,7 @@
   "gui.rallyguard.command.summoned": "Guard summoned - holding position in front of you.",
   "gui.rallyguard.command.patrol_on": "Patrol started at your position.",
   "gui.rallyguard.command.patrol_off": "Patrol stopped.",
-  "gui.rallyguard.command.squad_placeholder": "Squad name (or use ▾ to pick)",
+  "gui.rallyguard.command.squad_placeholder": "Squad name, or ▾",
   "gui.rallyguard.command.squad_assign": "Assign",
   "gui.rallyguard.command.squad_clear": "Clear",
   "gui.rallyguard.command.squad_assigned": "%s guard(s) assigned to squad \"%s\".",
@@ -82,7 +82,7 @@
   "message.rallyguard.target_marked": "Target marked: %s",
   "gui.rallyguard.command.select_all": "All",
   "gui.rallyguard.command.select_none": "None",
-  "gui.rallyguard.command.select_hint": "Click guards (or a chip above) to select them",
+  "gui.rallyguard.command.select_hint": "Click guards to select them",
   "gui.rallyguard.order.kamikaze": "Kamikaze",
   "gui.rallyguard.command.kamikaze_issued": "%s guard(s) charging %s. There is no way back.",
   "gui.rallyguard.command.kamikaze_unarmed": "No selected guard carries TNT in its off hand (give it one in its inventory).",
@@ -1001,5 +1001,8 @@
   "message.rallyguard.campaign.guide.all.bands": "Bands you know of:",
   "message.rallyguard.campaign.guide.all.uniform": "Uniform, with a banner in your hand:",
   "message.rallyguard.campaign.guide.all.gift": "Give a guard to another player:",
-  "message.rallyguard.campaign.guide.all.chronicle": "What has happened in this world:"
+  "message.rallyguard.campaign.guide.all.chronicle": "What has happened in this world:",
+  "message.rallyguard.campaign.bands.appears": "%s camps some 40 blocks ahead of you",
+  "message.rallyguard.campaign.bands.no_raid": "No raid can start here now",
+  "message.rallyguard.campaign.bands.sacked_nothing": "%s searched your base, found no Tribute and left"
 }

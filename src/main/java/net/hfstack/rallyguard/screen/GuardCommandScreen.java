@@ -247,7 +247,7 @@ public class GuardCommandScreen extends Screen {
      *  the width right of {@link #BAR_LEFT} equally ({@link #barSlots}). */
     /** Phase 3E: the target selector at the start of the Attack bar. */
     private static final int TARGET_SELECT_W = 112;
-    private static final int TAB_W = 70;
+    private static final int TAB_W = 76;
     /** E2A block 5: bars start right of their group caption. */
     private static final int BAR_LEFT = 64;
     private static final int SQUAD_ATTACK_W = 20;
@@ -1772,7 +1772,11 @@ public class GuardCommandScreen extends Screen {
         String count = selected.isEmpty()
                 ? Component.translatable("gui.rallyguard.command.select_hint").getString()
                 : Component.translatable("gui.rallyguard.command.selected", selected.size()).getString();
-        g.drawString(this.font, count, x + 6 + 3 * (TAB_W + BTN_GAP) + 4, y + 8, selected.isEmpty() ? 0xAAAAAA : 0x55FF55, true);
+        int countX = x + 6 + 3 * (TAB_W + BTN_GAP) + 4;
+        // 2026-12-30: seen on screen at 1280 x 720 - a long line ran out of the panel
+        int room = x + PANEL_W - 8 - countX - (anchor.isEmpty() ? 0 : this.font.width(Component.translatable("gui.rallyguard.command.anchor", anchor).getString()) + 6);
+        if (this.font.width(count) > room) count = this.font.plainSubstrByWidth(count, Math.max(0, room - this.font.width("…"))) + "…";
+        g.drawString(this.font, count, countX, y + 8, selected.isEmpty() ? 0xAAAAAA : 0x55FF55, true);
         if (!anchor.isEmpty()) {
             String anchorText = Component.translatable("gui.rallyguard.command.anchor", anchor).getString();
             g.drawString(this.font, anchorText, x + PANEL_W - 8 - this.font.width(anchorText), y + 8, 0xFFFF55, true);

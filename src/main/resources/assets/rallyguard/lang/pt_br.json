@@ -35,7 +35,7 @@
   "gui.rallyguard.command.summoned": "Guarda convocado.",
   "gui.rallyguard.command.patrol_on": "Patrulha iniciada no local.",
   "gui.rallyguard.command.patrol_off": "Patrulha encerrada.",
-  "gui.rallyguard.command.squad_placeholder": "Nome do esquadrão (ou use ▾ para escolher)",
+  "gui.rallyguard.command.squad_placeholder": "Nome do esquadrão, ou ▾",
   "gui.rallyguard.command.squad_assign": "Atribuir",
   "gui.rallyguard.command.squad_clear": "Remover",
   "gui.rallyguard.command.squad_assigned": "%s guarda(s) atribuído(s) ao esquadrão \"%s\".",
@@ -82,7 +82,7 @@
   "message.rallyguard.target_marked": "Alvo marcado: %s",
   "gui.rallyguard.command.select_all": "Todos",
   "gui.rallyguard.command.select_none": "Nenhum",
-  "gui.rallyguard.command.select_hint": "Clique nos guardas (ou num chip acima) para selecioná-los",
+  "gui.rallyguard.command.select_hint": "Clique num guarda para escolhê-lo",
   "gui.rallyguard.order.kamikaze": "Kamikaze",
   "gui.rallyguard.command.kamikaze_issued": "%s guarda(s) investem contra %s. Não há volta.",
   "gui.rallyguard.command.kamikaze_unarmed": "Nenhum guarda selecionado leva TNT na mão secundária (coloque no inventário dele).",
@@ -1001,5 +1001,8 @@
   "message.rallyguard.campaign.guide.all.bands": "Bandos que você conhece:",
   "message.rallyguard.campaign.guide.all.uniform": "Uniforme, com um estandarte na mão:",
   "message.rallyguard.campaign.guide.all.gift": "Dar um guarda a outro jogador:",
-  "message.rallyguard.campaign.guide.all.chronicle": "O que aconteceu neste mundo:"
+  "message.rallyguard.campaign.guide.all.chronicle": "O que aconteceu neste mundo:",
+  "message.rallyguard.campaign.bands.appears": "%s acampa a uns 40 blocos à sua frente",
+  "message.rallyguard.campaign.bands.no_raid": "Nenhum ataque pode começar aqui agora",
+  "message.rallyguard.campaign.bands.sacked_nothing": "%s revistou sua base, não achou Tributo e foi embora"
 }

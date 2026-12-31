@@ -240,6 +240,7 @@ public final class CampaignSelfTest {
             p.tickCount = 7;
             data.getClass().getMethod("setKeyPressed", boolean.class).invoke(data, true);
             Class.forName("tschipp.carryon.common.carry.CarryOnDataManager").getMethod("setCarryData", net.minecraft.world.entity.player.Player.class, data.getClass()).invoke(null, p, data);
+            p.tickCount = 23; // Carry On refuses twice in one tick
             Class<?> pick = Class.forName("tschipp.carryon.common.carry.PickupHandler"), put = Class.forName("tschipp.carryon.common.carry.PlacementHandler");
             Object ok = pick.getMethod("tryPickUpBlock", net.minecraft.server.level.ServerPlayer.class, BlockPos.class, net.minecraft.world.level.Level.class, java.util.function.BiFunction.class).invoke(null, p, q, level, null);
             boolean clean = level.getBlockState(q).isAir() && loose(level, q) == 0;

@@ -173,7 +173,6 @@ public final class Markets {
         Market m = Book.get(level).at(Kit.dimension(level), pos);
         if (m == null) m = open(level, pos, p);
         int mine = m.reserve(p.getUUID());
-        p.sendSystemMessage(Kit.text("market.title", m.name, mine).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
         p.sendSystemMessage(Kit.button(Kit.text("market.b.deposit"), "/mercado depositar", false).append(" ")
                 .append(Kit.button(Kit.text("market.b.withdraw"), "/mercado retirar 7", true)).append(" ")
                 .append(Kit.button(Kit.text("market.b.seal", SealedTributeBlock.LOAD), "/mercado sellar", false)).append(" ")
@@ -204,6 +203,8 @@ public final class Markets {
         }
         p.sendSystemMessage(Kit.button(Kit.text("market.b.sell"), "/mercado vender ", true).append(" ").append(Kit.button(Kit.text("market.b.value"), "/mercado valorar", false))
                 .append(" ").append(Kit.button(Kit.text("market.b.bands"), "/faccion lista", false)));
+        // last, so it is what is seen with the chat closed
+        p.sendSystemMessage(Kit.text("market.title", m.name, mine).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
     }
 
     static String quoted(String s) {
