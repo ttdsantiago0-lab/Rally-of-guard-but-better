@@ -179,6 +179,7 @@ public final class RallyConfig {
     public static final ModConfigSpec.BooleanValue MISSIONS;
     public static final ModConfigSpec.BooleanValue ENGINEERS;
     public static final ModConfigSpec.BooleanValue WORLD_CHRONICLE;
+    public static final ModConfigSpec.BooleanValue GUIDE;
     public static final ModConfigSpec.IntValue CONSECRATED_DAMAGE;
     public static final ModConfigSpec.IntValue RAID_CHANCE;
     public static final ModConfigSpec.BooleanValue GUARD_CRIMES;
@@ -802,6 +803,7 @@ public final class RallyConfig {
         MISSIONS = b.comment("/mision: scout, burn, plunder and kidnap").define("missions", true);
         ENGINEERS = b.comment("Guards with a shovel: bridges, sandbag parapets and digging themselves out").define("engineers", true);
         WORLD_CHRONICLE = b.comment("/cronica, villagers' rumours and guards' titles").define("chronicle", true);
+        GUIDE = b.comment("/guia: the first ten minutes, step by step, for whoever joins for the first time").define("guide", true);
         CONSECRATED_DAMAGE = b.comment("How much harder (%) a consecrated weapon hits while it has Tribute charge; 0 = no difference").defineInRange("consecratedDamage", 35, 0, 200);
         b.pop();
 

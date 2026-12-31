@@ -27,6 +27,28 @@ reales del paquete de David, **sin jugadores**: falta la prueba con dos clientes
 | Rasgos raros (3) | `RareEffects` | | |
 | Crímenes de guardias | `GuardCrimes` | con MCA Crime cuentan para el dueño | el dueño debe estar conectado; secuestro por orden |
 
+
+### Segunda tanda (30-dic, noche): el contenido, versión simple. Paquete `campaign/`, config `[campaign]`
+| Pieza | Dónde | Cómo se usa | Falta |
+|---|---|---|---|
+| Mercado y reserva | `Markets`, `MarketBlock` | mesa de mercado; clic derecho = lista en el chat; `/mercado` | pantalla propia; precios |
+| Carga sellada (49) | `SealedTributeBlock` | `/mercado sellar`, `registrar`; se mueve con Carry On, Create o caravana | probar en trenes y naves de Create |
+| Armas consagradas con carga | `ConsecratedPower`, altar | cada Tributo = 100 golpes con +35 %; el guardia recarga solo de su mochila; el jugador paga 14 por un día (agachado) | números; que caiga al morir (TRIBUTO §9) |
+| Venta y contratación de guardias | `Markets` | `/mercado vender`, `comprar`, `contratar`, `valorar` | |
+| Caravanas | `Caravans`, `Travel` | `/caravana enviar <mercado> <tributo>` con guardias elegidos | carreta visible; rutas con puntos |
+| Misiones | `Missions` | `/mision explorar x z`, `quemar`, `saquear`, `secuestrar` | rescatar; horarios; Battle Planner |
+| Ingenieros | `Engineers`, `PontoonBlock` | guardia con pala: `/ingeniero puente`, `parapeto`; cava solo si queda encerrado | trinchera |
+| Bandas (bandidos, guerrilla, milicia) | `Bands` | aparecen, acampan, emboscan caravanas, asaltan cuarteles; `/faccion lista`, `tregua`, `contratar` | que crezcan, conquisten y se alíen; bases por cultura |
+| Crónica, rumores, títulos | `Chronicle` | `/cronica`; aldeanos por la mañana; tres hazañas = un nombre | |
+| Primeros minutos | `Guide` | `/guia`, `/guia todo` | verlo con alguien que no conozca el mod |
+
+- **Prueba:** `./gradlew runServer -PcampaignTest=true -Prally_mods_dir=` (42 comprobaciones; 44 con el paquete).
+- **Cambios en el motor que salieron de aquí:** (1) en guerra declarada, la postura DEFENSIVA también ataca al enemigo a la vista (20 bloques):
+  antes dos ejércitos con la postura normal no peleaban; (2) un guardia con la moral rota y un enemigo de guerra a menos de 3,5 bloques se
+  defiende: antes ambos bandos rotos se quedaban quietos frente a frente. Solo actúan con `WarRegistry.atWar`; los laboratorios no cambian.
+- **Reglas que no se tocan sin David:** nadie es atacado estando desconectado; el Tributo no entra en mochilas (`PackRules`); todo bloque se
+  toca en nombre del dueño (las zonas protegidas mandan).
+
 - **Prueba en limpio:** `./gradlew runServer -PfriendsTest=true -Prally_mods_dir=` (57 comprobaciones).
 - **Prueba con el paquete:** `PackSelfTest`, un servidor con `-Drally.friendsTest=true -Drally.packTest=true`: pone cada arma del
   paquete en un guardia, 14 monturas, los barcos y dos magos. El equipo de fábrica del guardia llega unos ticks después de

@@ -135,6 +135,7 @@ public final class CampaignSelfTest {
         level.destroyBlock(crate, true);
         int spilt = loose(level, crate);
         check("carga: rota suelta exactamente 49", spilt == 49, spilt);
+        others(level, p, at);
         // sell and buy a guard
         String name = "Marcial";
         g.setCustomName(net.minecraft.network.chat.Component.literal(name));
@@ -164,6 +165,15 @@ public final class CampaignSelfTest {
         left += loose(level, at);
         check("mercado roto: suelta todo lo guardado, ni mas ni menos", left == before + 9 + 11 && Markets.Book.get(level).at("minecraft:overworld", at) == null, left, before + 20);
         if (sold != null) sold.discard();
+        // the guide notices what is done
+        p.getPersistentData().remove(net.minecraft.world.entity.player.Player.PERSISTED_NBT_TAG);
+        CompoundTag kept = new CompoundTag();
+        kept.putInt("rallyguard:guide", 0);
+        p.getPersistentData().put(net.minecraft.world.entity.player.Player.PERSISTED_NBT_TAG, kept);
+        boolean early = Guide.advance(p);
+        Guard first = guard(level, at.offset(2, 0, 2), A);
+        check("guia: el paso 1 espera a tener un guardia", !early && Guide.advance(p) && kept.getInt("rallyguard:guide") == 1, early, kept);
+        first.discard();
         // consecrated charge
         Guard s = guard(level, at.offset(0, 0, 8), A);
         Husk h = EntityType.HUSK.spawn(level, at.offset(2, 0, 8), MobSpawnType.COMMAND);
@@ -205,6 +215,46 @@ public final class CampaignSelfTest {
         for (int i = 0; i < 5; i++) Chronicle.deed(level, hero, "arena");
         check("titulo: al tercer triunfo, una sola vez", hero.getName().getString().startsWith("Teo ") && hero.getName().getString().length() < 24, hero.getName().getString());
         hero.discard();
+    }
+
+    /** Mods of the pack that could break the rules of the Tribute; nothing to check without them. */
+    private void others(ServerLevel level, FakePlayer p, BlockPos at) {
+        if (net.neoforged.fml.ModList.get().isLoaded("sophisticatedbackpacks")) {
+            try {
+                Object server = Class.forName("net.p3pp3rf1y.sophisticatedbackpacks.Config").getField("SERVER").get(null), rule = server.getClass().getField("disallowedItems").get(server);
+                var no = rule.getClass().getMethod("isItemDisallowed", net.minecraft.world.item.Item.class);
+                check("mochila de Sophisticated: el Tributo no entra (el pan si)", (boolean) no.invoke(rule, ModItems.TRIBUTE.get()) && !(boolean) no.invoke(rule, Items.BREAD));
+            } catch (ReflectiveOperationException e) {
+                lines.add("FAIL Sophisticated: " + e);
+            }
+        }
+        if (!net.neoforged.fml.ModList.get().isLoaded("carryon")) return;
+        try {
+            BlockPos q = at.offset(-6, 0, -6);
+            level.setBlockAndUpdate(q, ModBlocks.SEALED_TRIBUTE.get().defaultBlockState());
+            ((SealedTributeBlock.Crate) level.getBlockEntity(q)).set(49);
+            p.setPos(Vec3.atBottomCenterOf(q.offset(1, 0, 0)));
+            p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+            Object data = Class.forName("tschipp.carryon.common.carry.CarryOnDataManager").getMethod("getCarryData", net.minecraft.world.entity.player.Player.class).invoke(null, p);
+            p.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND, ItemStack.EMPTY);
+            p.tickCount = 7;
+            data.getClass().getMethod("setKeyPressed", boolean.class).invoke(data, true);
+            Class.forName("tschipp.carryon.common.carry.CarryOnDataManager").getMethod("setCarryData", net.minecraft.world.entity.player.Player.class, data.getClass()).invoke(null, p, data);
+            Class<?> pick = Class.forName("tschipp.carryon.common.carry.PickupHandler"), put = Class.forName("tschipp.carryon.common.carry.PlacementHandler");
+            Object ok = pick.getMethod("tryPickUpBlock", net.minecraft.server.level.ServerPlayer.class, BlockPos.class, net.minecraft.world.level.Level.class, java.util.function.BiFunction.class).invoke(null, p, q, level, null);
+            boolean clean = level.getBlockState(q).isAir() && loose(level, q) == 0;
+            p.tickCount = 40;
+            put.getMethod("tryPlaceBlock", net.minecraft.server.level.ServerPlayer.class, BlockPos.class, Direction.class, java.util.function.BiFunction.class).invoke(null, p, q.offset(1, -1, 1), Direction.UP, null);
+            int amount = level.getBlockEntity(q.offset(1, 0, 1)) instanceof SealedTributeBlock.Crate c ? c.amount : -1;
+            check("Carry On: levanta la carga, no suelta nada y al ponerla siguen los 49", Boolean.TRUE.equals(ok) && clean && amount == 49, ok, clean, amount);
+            for (BlockPos x : List.of(q, q.offset(1, 0, 1))) if (level.getBlockEntity(x) instanceof SealedTributeBlock.Crate c) {
+                c.amount = 0;
+                level.removeBlock(x, false);
+            }
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            lines.add("FAIL Carry On: " + e + " " + e.getCause());
+        }
+        p.setPos(Vec3.atBottomCenterOf(at.offset(1, 0, 0)));
     }
 
     private static float hit(ServerLevel level, Guard g, Husk h) {
