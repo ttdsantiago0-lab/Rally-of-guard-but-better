@@ -769,7 +769,7 @@ public final class RallyConfig {
         VILLAGE_TRIBUTE = b.comment("Every morning the village around your oldest headquarters leaves Tribute in a chest next to the banner")
                 .define("villageTribute", true);
         VILLAGERS_PER_TRIBUTE = b.comment("Working villagers needed for each Tribute per day (at least 1 Tribute with one worker)")
-                .defineInRange("villagersPerTribute", 3, 1, 100);
+                .defineInRange("villagersPerTribute", 1, 1, 100); // 2026-12-31: was 3; two a day never paid for anything
         WAGES = b.comment("Guards beyond wagesFreeGuards cost Tribute every morning, taken from the headquarters chest")
                 .define("wages", true);
         WAGES_FREE_GUARDS = b.comment("Guards that never cost wages").defineInRange("wagesFreeGuards", 8, 0, 10000);

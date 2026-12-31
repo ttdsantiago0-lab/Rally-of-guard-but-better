@@ -289,6 +289,8 @@ public final class CampaignSelfTest {
         Bands.Book again = Bands.Book.load(book.save(new CompoundTag(), level.registryAccess()), level.registryAccess());
         check("facciones: aldeas, alianzas y cautivos se guardan", bandits.id.equals(again.bands.get(town.id).parent) && again.towns.contains(new Bands.Town("minecraft:overworld", far))
                 && again.bands.get(militia.id).ally.containsKey(A) && again.bands.get(bandits.id).captives.size() == 1);
+        check("facciones: siempre hay enemigos cerca, y una milicia como mucho", Bands.next(List.of(), level.random) == Bands.Kind.BANDITS && Bands.next(List.of(Bands.Kind.MILITIA), level.random) == Bands.Kind.BANDITS
+                && Bands.next(List.of(Bands.Kind.BANDITS, Bands.Kind.MILITIA), level.random) == Bands.Kind.GUERRILLA && Bands.next(List.of(Bands.Kind.BANDITS, Bands.Kind.GUERRILLA), level.random) == Bands.Kind.MILITIA);
         bandits.power = 4;
         Bands.battle(level, book, rebels, bandits);
         check("facciones: la vencida desaparece y su aldea cambia de dueno", !book.bands.containsKey(bandits.id) && rebels.id.equals(town.parent) && town.kind == Bands.Kind.GUERRILLA);

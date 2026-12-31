@@ -269,17 +269,21 @@ public final class Bands {
             List<HqRegistry.Hq> seats = HqRegistry.get(level).ownedBy(p.getUUID()).stream().filter(h -> h.dimension.equals(Kit.dimension(level))).toList();
             if (seats.isEmpty()) continue; // whoever has nothing yet is left alone
             Vec3 home = Vec3.atCenterOf(seats.getFirst().pos);
-            long near = book.bands.values().stream().filter(b -> b.parent == null && b.dimension.equals(Kit.dimension(level)) && Kit.flat(home, Vec3.atCenterOf(b.pos)) < NEAR_PLAYER).count();
-            if (near < MAX_NEAR && level.random.nextFloat() < 0.5F) {
-                float k = level.random.nextFloat();
-                found(level, home, k < 0.45F ? Kind.BANDITS : k < 0.7F ? Kind.GUERRILLA : Kind.MILITIA);
-            }
+            List<Kind> near = book.bands.values().stream().filter(b -> b.parent == null && b.dimension.equals(Kit.dimension(level)) && Kit.flat(home, Vec3.atCenterOf(b.pos)) < NEAR_PLAYER).map(b -> b.kind).toList();
+            if (near.size() < MAX_NEAR && level.random.nextFloat() < 0.5F) found(level, home, next(near, level.random));
             if (level.random.nextInt(100) >= RallyConfig.i(RallyConfig.RAID_CHANCE, 25)) continue;
             long now = server.overworld().getGameTime();
             book.bands.values().stream().filter(b -> b.parent == null && b.kind != Kind.MILITIA && b.dimension.equals(Kit.dimension(level)) && b.hostileTo(p.getUUID(), now)
                             && Kit.flat(home, Vec3.atCenterOf(b.pos)) < NEAR_PLAYER)
                     .min(Comparator.comparingDouble(b -> Kit.flat(home, Vec3.atCenterOf(b.pos)))).ifPresent(b -> raid(level, b, p.getUUID(), seats.getFirst().pos));
         }
+    }
+
+    /** Enemies first, and one militia at most: a neighbourhood of three peaceful bands would never attack anybody. */
+    static Kind next(List<Kind> near, RandomSource r) {
+        if (!near.contains(Kind.BANDITS)) return Kind.BANDITS;
+        if (near.contains(Kind.MILITIA)) return Kind.GUERRILLA;
+        return near.contains(Kind.GUERRILLA) || r.nextBoolean() ? Kind.MILITIA : Kind.GUERRILLA;
     }
 
     // ==== Villages, and bands against bands ====
@@ -423,7 +427,9 @@ public final class Bands {
         BlockPos c = null;
         for (int i = 0; i < 24 && c == null; i++) {
             BlockPos q = Kit.ground(level, b.pos.getX() + (i == 0 ? 0 : level.random.nextInt(33) - 16), b.pos.getZ() + (i == 0 ? 0 : level.random.nextInt(33) - 16));
-            if (q != null && level.isPositionEntityTicking(q)) c = q;
+            if (q == null || !level.isPositionEntityTicking(q)) continue;
+            if (i < 20 && !Kit.field(level, q)) continue; // somebody's roof or a slope only when there is nothing better
+            c = q;
         }
         if (c == null) return false;
         b.pos = c;

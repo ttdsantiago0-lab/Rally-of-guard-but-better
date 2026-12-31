@@ -58,6 +58,8 @@ import java.util.UUID;
  * <p>
  * A headquarters whose chunk isn't loaded at dawn is settled when it loads (one day only, never a backlog). The very
  * first day a headquarters is seen nothing is paid: the first Tribute comes the next morning.
+ * <p>
+ * 2026-12-31: every other village with a headquarters and a guard of theirs pays too (wages are still owed once).
  */
 public final class VillageTribute {
 
@@ -84,15 +86,20 @@ public final class VillageTribute {
         List<Seat> seats = seats(overworld);
         Set<UUID> done = new HashSet<>();
         for (Seat seat : seats) { // oldest first
-            if (done.contains(seat.owner())) continue;
             Account account = ledger.of(seat.owner(), day);
-            if (account.day == day) {
-                done.add(seat.owner());
-                continue;
-            }
+            if (account.day == day) done.add(seat.owner());
             ServerLevel level = levelOf(server, seat.dimension());
             if (level == null || !level.isPositionEntityTicking(seat.pos())) continue; // the next oldest one, or later today
+            Account own = ledger.of(seat.id(), day);
+            if (done.contains(seat.owner())) { // another village of theirs
+                if (own.day == day || !tribute) continue;
+                own.day = day;
+                ledger.setDirty();
+                if (!ownVillage(seat, seats)) tell(server, seat, income(level, seat, seats));
+                continue;
+            }
             done.add(seat.owner());
+            own.day = day;
             account.day = day;
             ledger.setDirty();
             tell(server, seat, settle(level, seat, seats, ledger, day));
@@ -125,22 +132,36 @@ public final class VillageTribute {
         return null;
     }
 
-    /** Tribute in, wages out, for one headquarters whose surroundings are loaded. */
-    private static Payday settle(ServerLevel level, Seat seat, List<Seat> seats, Ledger ledger, long day) {
+    /** An older headquarters of the same owner already collects from this village. */
+    private static boolean ownVillage(Seat seat, List<Seat> seats) {
+        for (Seat other : seats) {
+            if (other.id().equals(seat.id())) return false;
+            if (other.owner().equals(seat.owner()) && other.dimension().equals(seat.dimension()) && other.pos().distSqr(seat.pos()) < 4 * RADIUS * RADIUS) return true;
+        }
+        return false;
+    }
+
+    /** What a village leaves in the chest of the headquarters there, if one of the owner's guards defends it. */
+    private static Payday income(ServerLevel level, Seat seat, List<Seat> seats) {
         AABB area = new AABB(seat.pos()).inflate(RADIUS);
         int workers = level.getEntitiesOfClass(Villager.class, area, VillageTribute::works).size();
-        boolean guarded = !level.getEntitiesOfClass(Guard.class, area,
-                g -> g.isAlive() && GuardOwnership.isOwnedBy(g, seat.owner())).isEmpty();
+        boolean guarded = !level.getEntitiesOfClass(Guard.class, area, g -> g.isAlive() && GuardOwnership.isOwnedBy(g, seat.owner())).isEmpty();
         boolean rival = olderRival(seat, seats);
-
         int tribute = 0;
         BlockPos chest = findChest(level, seat.pos());
         if (RallyConfig.on(RallyConfig.VILLAGE_TRIBUTE) && workers > 0 && guarded && !rival) {
-            tribute = Math.max(1, workers / Math.max(1, RallyConfig.i(RallyConfig.VILLAGERS_PER_TRIBUTE, 3)));
+            tribute = Math.max(1, workers / Math.max(1, RallyConfig.i(RallyConfig.VILLAGERS_PER_TRIBUTE, 1)));
             if (chest == null) chest = placeChest(level, seat.pos());
             int left = chest != null && level.getBlockEntity(chest) instanceof Container c ? insert(c, tribute) : tribute;
             if (left > 0) drop(level, seat.pos(), left);
         }
+        return new Payday(workers, guarded, rival, tribute, 0, true, 0, 0, chest);
+    }
+
+    /** Tribute in, wages out, for one headquarters whose surroundings are loaded. */
+    private static Payday settle(ServerLevel level, Seat seat, List<Seat> seats, Ledger ledger, long day) {
+        Payday in = income(level, seat, seats);
+        BlockPos chest = in.chest();
 
         Account account = ledger.of(seat.owner(), day);
         int wages = 0, weakened = 0;
@@ -161,7 +182,7 @@ public final class VillageTribute {
             }
             ledger.setDirty();
         }
-        return new Payday(workers, guarded, rival, tribute, wages, paid, account.unpaid, weakened, chest);
+        return new Payday(in.workers(), in.guarded(), in.rival(), in.tribute(), wages, paid, account.unpaid, weakened, chest);
     }
 
     /** A grown villager with a trade. MCA's villagers extend {@link Villager}; the wandering trader does not. */
@@ -374,7 +395,7 @@ public final class VillageTribute {
                 put(level, v, at.offset(i - 3, 0, 5), made);
             }
             int workers = already + 7;
-            int expected = Math.max(1, workers / Math.max(1, RallyConfig.i(RallyConfig.VILLAGERS_PER_TRIBUTE, 3)));
+            int expected = Math.max(1, workers / Math.max(1, RallyConfig.i(RallyConfig.VILLAGERS_PER_TRIBUTE, 1)));
 
             Payday p = settle(level, seatOf(level, hq), seats(level), ledger, 0);
             check(out, "tribute: no guard, no Tribute", p.tribute() == 0 && !p.guarded() && p.workers() == workers, p);

@@ -703,10 +703,18 @@ public class GuardCommandScreen extends Screen {
         }
     }
 
+    /** A grey line in the middle of the panel, broken into as many as it takes. */
+    private void centered(GuiGraphics g, String text, int top) {
+        for (net.minecraft.util.FormattedCharSequence line : this.font.split(Component.literal(text), PANEL_W - 40)) {
+            g.drawString(this.font, line, (this.width - this.font.width(line)) / 2, top, 0xAAAAAA, true);
+            top += 11;
+        }
+    }
+
     private void drawHqRows(GuiGraphics g, int x, int y) {
         if (hqs.isEmpty()) {
             String msg = Component.translatable("gui.rallyguard.hq.none").getString();
-            g.drawString(this.font, msg, (this.width - this.font.width(msg)) / 2, y + ROW_TOP + ROW_HEIGHT, 0xAAAAAA, true);
+            centered(g, msg, y + ROW_TOP + ROW_HEIGHT);
             return;
         }
         int actionsLeft = x + PANEL_W - MARGIN_R - (BTN_W1 + BTN_GAP + BTN_W2);
@@ -1955,7 +1963,7 @@ public class GuardCommandScreen extends Screen {
         List<SquadSummary> squads = squadSummaries();
         if (squads.isEmpty()) {
             String msg = Component.translatable("gui.rallyguard.command.no_squads").getString();
-            g.drawString(this.font, msg, (this.width - this.font.width(msg)) / 2, y + ROW_TOP + ROW_HEIGHT, 0xAAAAAA, true);
+            centered(g, msg, y + ROW_TOP + ROW_HEIGHT);
             return;
         }
         int actionsLeft = x + PANEL_W - MARGIN_R - (BTN_W1 + BTN_GAP + BTN_W2);

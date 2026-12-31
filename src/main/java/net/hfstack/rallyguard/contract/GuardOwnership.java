@@ -78,6 +78,7 @@ public final class GuardOwnership {
 
         g.setOwnerId(player.getUUID());
 
+        if (!g.hasCustomName()) g.setCustomName(Component.literal(GuardNames.pick(g, player.getUUID())));
         applyGoldName(g);
 
         String display = g.getName().getString();

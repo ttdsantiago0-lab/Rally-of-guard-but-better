@@ -57,6 +57,8 @@ public class HireGuardScreen extends AbstractContainerScreen<HireGuardMenu> {
      */
     @Override
     public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+        // 1.21.1 draws a container's panel from here: with nothing in it nobody ever saw the price (found 2026-12-31)
+        this.renderBg(g, partialTick, mouseX, mouseY);
     }
 
     @Override

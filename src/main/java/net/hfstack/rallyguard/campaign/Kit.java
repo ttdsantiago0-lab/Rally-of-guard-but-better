@@ -128,6 +128,18 @@ public final class Kit {
         return level.getFluidState(p.below()).isEmpty() && level.getFluidState(p).isEmpty() ? p : null;
     }
 
+    /** Open ground with room for a few tents: earth, sand, stone or snow - nobody's roof - and roughly level. */
+    public static boolean field(ServerLevel level, BlockPos p) {
+        for (int[] d : new int[][]{{0, 0}, {5, 0}, {-5, 0}, {0, 5}, {0, -5}}) {
+            BlockPos q = ground(level, p.getX() + d[0], p.getZ() + d[1]);
+            if (q == null || Math.abs(q.getY() - p.getY()) > 3) return false;
+            var s = level.getBlockState(q.below());
+            if (!s.is(net.minecraft.tags.BlockTags.DIRT) && !s.is(net.minecraft.tags.BlockTags.SAND) && !s.is(net.minecraft.tags.BlockTags.SNOW) && !s.is(net.minecraft.tags.BlockTags.BASE_STONE_OVERWORLD)
+                    && !s.is(net.minecraft.tags.BlockTags.TERRACOTTA) && !s.is(net.neoforged.neoforge.common.Tags.Blocks.GRAVELS)) return false;
+        }
+        return true;
+    }
+
     public static double flat(Vec3 a, Vec3 b) {
         double dx = a.x - b.x, dz = a.z - b.z;
         return Math.sqrt(dx * dx + dz * dz);

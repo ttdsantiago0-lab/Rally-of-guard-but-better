@@ -139,6 +139,7 @@ public final class RallyOfTheGuard {
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.friends.RareEffects());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.friends.FriendsSelfTest());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.friends.PackSelfTest());
+        NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.friends.ArmiesPerfTest());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.friends.PackTrace());
 
         // E1: Rally's own settings (config/rallyguard-common.toml).

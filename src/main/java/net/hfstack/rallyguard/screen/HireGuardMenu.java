@@ -48,7 +48,9 @@ public class HireGuardMenu extends AbstractContainerMenu {
 
     @Override
     public boolean stillValid(Player player) {
-        return true;
+        if (player.level().isClientSide()) return true;
+        Entity guard = player.level().getEntity(this.guardEntityId);
+        return guard != null && guard.isAlive() && guard.distanceToSqr(player) < 100.0D;
     }
 
     /**
