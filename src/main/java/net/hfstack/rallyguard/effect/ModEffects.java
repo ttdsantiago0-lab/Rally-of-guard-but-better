@@ -22,6 +22,11 @@ public final class ModEffects {
     public static final DeferredHolder<MobEffect, RallyCommanderEffect> RALLY_COMMANDER =
             REGISTER.register("rally_commander", RallyCommanderEffect::new);
 
+    /** 2026-12-31: inside somebody else's simoom: slow, half blind, and grounded ({@code power/Relics}). */
+    public static final DeferredHolder<MobEffect, MobEffect> SANDSTORM = REGISTER.register("sandstorm", () -> new MobEffect(net.minecraft.world.effect.MobEffectCategory.HARMFUL, 0xD9B36A) {
+    }.addAttributeModifier(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(RallyOfTheGuard.MOD_ID, "sandstorm"),
+            -0.25D, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+
     private ModEffects() {
     }
 }

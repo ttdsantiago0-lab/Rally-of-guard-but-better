@@ -49,6 +49,7 @@ public final class Panel {
         x.missions();
         x.works();
         x.trade();
+        x.roles();
         x.bands();
         x.war();
         x.news();
@@ -127,7 +128,26 @@ public final class Panel {
             row(Kit.text("panel.crank"), "go", "/ingeniero manivela");
         }
         if (net.neoforged.fml.ModList.get().isLoaded("createbigcannons")) row(Kit.text("panel.cannon"), "go", "/ingeniero canon");
+        row(Kit.text("panel.catapult"), "build", "/ingeniero catapulta", "fire", "/ingeniero catapulta fuego");
+        row(Kit.text("panel.ship"), "ship", "/ingeniero barco ", "dock", "/ingeniero muelle");
+        if (Blueprints.installed()) row(Kit.text("panel.mill"), "build", "/ingeniero molino");
+        row(Kit.text("panel.coliseum"), "build", "/obra coliseo");
+        row(Kit.text("panel.bazaar"), "build", "/obra mercado");
         if (posted > 0) row(Kit.text("panel.free"), "go", "/ingeniero libre");
+    }
+
+    private void roles() {
+        tab("roles");
+        var have = net.hfstack.rallyguard.power.Powers.count(p);
+        row(Kit.text("panel.powers"), "all", "/poder");
+        for (var r : net.hfstack.rallyguard.power.Powers.Role.values()) {
+            int n = have.getOrDefault(r, 0);
+            String id = r.name().toLowerCase(Locale.ROOT);
+            MutableComponent text = Component.empty().append(net.hfstack.rallyguard.power.Powers.name(r)).append(" ×" + n + " · ").append(net.hfstack.rallyguard.power.Powers.text("name." + id).withStyle(ChatFormatting.GOLD)).append(": ")
+                    .append(net.hfstack.rallyguard.power.Powers.text("how." + id));
+            row(n == 0 ? dim(text) : text, n == 0 ? new String[0] : new String[]{"use", "/poder " + id});
+        }
+        for (String[] l : net.hfstack.rallyguard.power.Necromancer.lines(p)) row(Kit.text("panel.fallen", l[0]).withStyle(ChatFormatting.DARK_AQUA), "revive:" + l[2], "/nigromante revivir " + l[3]);
     }
 
     private void trade() {

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " SB",
+    " TS",
+    "B  "
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:soul_sand"
+    },
+    "B": {
+      "item": "minecraft:bone_block"
+    },
+    "T": {
+      "item": "rallyguard:tribute"
+    }
+  },
+  "result": {
+    "id": "rallyguard:bone_staff",
+    "count": 1
+  }
+}

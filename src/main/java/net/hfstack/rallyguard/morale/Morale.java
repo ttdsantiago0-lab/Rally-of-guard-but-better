@@ -227,6 +227,11 @@ public final class Morale {
         }
     }
 
+    /** 2026-12-31: a standard planted nearby: courage comes back at once. */
+    public static void steady(Guard g) {
+        if (enabled()) mo(g).pending += w(8);
+    }
+
     /** E3B M: the unit lost more captains than it can replace ({@code CaptainSuccession}) - its routed state IS ROTO. */
     public static void breakUnit(Collection<Guard> unit) {
         if (!enabled()) return;

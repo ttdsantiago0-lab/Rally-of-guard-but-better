@@ -200,6 +200,17 @@ public final class Arena {
         return 1;
     }
 
+    /** 2026-12-31: a coliseum comes with its arena; the player's old one, if any, is given up. */
+    public static void found(ServerLevel level, UUID owner, BlockPos center, int radius) {
+        Match old = MATCHES.get(owner);
+        if (old != null) close(level.getServer(), old, -1);
+        Book.get(level).put(new Site(owner, level.dimension().location().toString(), center, radius));
+    }
+
+    public static boolean has(ServerLevel level, UUID owner) {
+        return Book.get(level).sites.containsKey(owner);
+    }
+
     private static int delete(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
         ServerPlayer me = c.getSource().getPlayerOrException();
         Match m = MATCHES.get(me.getUUID());

@@ -180,6 +180,9 @@ public final class RallyConfig {
     public static final ModConfigSpec.BooleanValue BANDS;
     public static final ModConfigSpec.BooleanValue MISSIONS;
     public static final ModConfigSpec.BooleanValue ENGINEERS;
+    public static final ModConfigSpec.BooleanValue POWERS;
+    public static final ModConfigSpec.BooleanValue WORKS;
+    public static final ModConfigSpec.BooleanValue PARACHUTES;
     public static final ModConfigSpec.BooleanValue WORLD_CHRONICLE;
     public static final ModConfigSpec.BooleanValue GUIDE;
     public static final ModConfigSpec.IntValue CONSECRATED_DAMAGE;
@@ -807,6 +810,9 @@ public final class RallyConfig {
         RAID_CHANCE = b.comment("Chance (%) each morning that a hostile band raids an online player's headquarters").defineInRange("raidChance", 25, 0, 100);
         MISSIONS = b.comment("/mision: scout, burn, plunder and kidnap").define("missions", true);
         ENGINEERS = b.comment("Guards with a shovel: bridges, sandbag parapets and digging themselves out").define("engineers", true);
+        POWERS = b.comment("Relics, necromancers and each role's power (/poder)").define("powers", true);
+        WORKS = b.comment("/obra: a coliseum or a market hall, raised on natural ground").define("works", true);
+        PARACHUTES = b.comment("A parachute opens by itself in a fall of more than 6 blocks").define("parachutes", true);
         WORLD_CHRONICLE = b.comment("/cronica, villagers' rumours and guards' titles").define("chronicle", true);
         GUIDE = b.comment("/guia: the first ten minutes, step by step, for whoever joins for the first time").define("guide", true);
         CONSECRATED_DAMAGE = b.comment("How much harder (%) a consecrated weapon hits while it has Tribute charge; 0 = no difference").defineInRange("consecratedDamage", 35, 0, 200);

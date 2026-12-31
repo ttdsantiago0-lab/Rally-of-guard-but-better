@@ -73,6 +73,8 @@ public final class CommanderHotkeys {
 
     public static final String KEY_ORDER = "ORDER";
     public static final String KEY_FIRE = "FIRE";
+    /** 2026-12-31: Alt+G, each selected guard's power. */
+    public static final String KEY_POWER = "POWER";
     /** F615 (D-0021): general-mode shortcut, {@code MODE:<ORDER>}; only {@link #MODE_ORDERS} is accepted. */
     public static final String KEY_MODE = "MODE:";
     /** General-mode whitelist: shortcut -> an order already in {@link OrderRegistry} (FIRE = the H toggle). */
@@ -106,6 +108,8 @@ public final class CommanderHotkeys {
             if (sneaking) manage(player); else command(player);
         } else if (KEY_FIRE.equals(key)) {
             if (sneaking) retreat(player); else toggleFire(player);
+        } else if (KEY_POWER.equals(key)) {
+            net.hfstack.rallyguard.power.Powers.order(player, null);
         }
     }
 

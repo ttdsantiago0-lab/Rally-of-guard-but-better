@@ -42,7 +42,7 @@ public final class Chronicle {
         }
     }
 
-    static void add(ServerLevel level, String key, String... args) {
+    public static void add(ServerLevel level, String key, String... args) {
         if (!RallyConfig.on(RallyConfig.WORLD_CHRONICLE)) return;
         Book b = Book.get(level);
         b.entries.add(new Entry(level.getServer().overworld().getDayTime() / 24000L, key, List.of(args)));
@@ -55,7 +55,7 @@ public final class Chronicle {
         add(level, key, args);
     }
 
-    static String playerName(MinecraftServer server, UUID id) {
+    public static String playerName(MinecraftServer server, UUID id) {
         ServerPlayer p = server.getPlayerList().getPlayer(id);
         if (p != null) return p.getGameProfile().getName();
         return server.getProfileCache() == null ? "?" : server.getProfileCache().get(id).map(com.mojang.authlib.GameProfile::getName).orElse("?");

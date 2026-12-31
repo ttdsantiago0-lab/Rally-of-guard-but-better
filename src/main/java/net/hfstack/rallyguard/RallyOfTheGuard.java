@@ -120,12 +120,21 @@ public final class RallyOfTheGuard {
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.friends.GuardCrimes());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.friends.Mage());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.friends.Arena());
+        NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.power.Relics()); // 2026-12-31
+        NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.power.Necromancer());
+        NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.power.Parachutes());
+        NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.power.Powers());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.campaign.Kit());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.campaign.Travel());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.campaign.Markets());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.campaign.Caravans());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.campaign.Chronicle());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.campaign.Bands());
+        NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.campaign.Chiefs());
+        NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.campaign.Grand());
+        NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.campaign.Crafts());
+        NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.campaign.Catapults());
+        NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.campaign.Bazaar());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.campaign.Guide());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.campaign.PackRules());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.campaign.Missions());
@@ -136,10 +145,12 @@ public final class RallyOfTheGuard {
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.campaign.ConsecratedPower());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.campaign.CampaignSelfTest());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.campaign.CreateSelfTest());
+        NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.campaign.PowersSelfTest());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.friends.RareEffects());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.friends.FriendsSelfTest());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.friends.PackSelfTest());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.friends.ArmiesPerfTest());
+        NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.friends.PlayersPerfTest());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.friends.PackTrace());
 
         // E1: Rally's own settings (config/rallyguard-common.toml).

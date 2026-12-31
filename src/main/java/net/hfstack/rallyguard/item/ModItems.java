@@ -72,6 +72,36 @@ public final class ModItems {
     public static final DeferredHolder<Item, net.minecraft.world.item.BlockItem> MARKET = REGISTER.register("market",
             () -> new net.minecraft.world.item.BlockItem(net.hfstack.rallyguard.block.ModBlocks.MARKET.get(), new Item.Properties()));
 
+    // 2026-12-31 (package power): one relic per culture, the necromancer's staff and the parachute.
+    public static final DeferredHolder<Item, net.hfstack.rallyguard.power.RelicItem> ROOT_HORN = relic("root_horn", net.hfstack.rallyguard.power.RelicItem.Kind.ROOTS);
+    public static final DeferredHolder<Item, net.hfstack.rallyguard.power.RelicItem> SIMOOM_JAR = relic("simoom_jar", net.hfstack.rallyguard.power.RelicItem.Kind.STORM);
+    public static final DeferredHolder<Item, net.hfstack.rallyguard.power.RelicItem> FROST_HEART = relic("frost_heart", net.hfstack.rallyguard.power.RelicItem.Kind.FROST);
+    public static final DeferredHolder<Item, net.hfstack.rallyguard.power.RelicItem> WAR_STANDARD = relic("war_standard", net.hfstack.rallyguard.power.RelicItem.Kind.STANDARD);
+    public static final DeferredHolder<Item, net.hfstack.rallyguard.power.RelicItem> PACK_TOTEM = relic("pack_totem", net.hfstack.rallyguard.power.RelicItem.Kind.PACK);
+    public static final DeferredHolder<Item, net.hfstack.rallyguard.power.BoneStaffItem> BONE_STAFF = REGISTER.register("bone_staff", net.hfstack.rallyguard.power.BoneStaffItem::new);
+    public static final DeferredHolder<Item, Item> PARACHUTE = REGISTER.register("parachute", () -> new Item(new Item.Properties().durability(48)) {
+        @Override
+        public void appendHoverText(net.minecraft.world.item.ItemStack stack, TooltipContext context, java.util.List<net.minecraft.network.chat.Component> lines, net.minecraft.world.item.TooltipFlag flag) {
+            lines.add(net.minecraft.network.chat.Component.translatable("tooltip.rallyguard.parachute").withStyle(net.minecraft.ChatFormatting.GRAY));
+        }
+    });
+    /** Only ever seen above somebody's head. */
+    public static final DeferredHolder<Item, Item> CANOPY = REGISTER.register("canopy", () -> new Item(new Item.Properties()));
+
+    private static DeferredHolder<Item, net.hfstack.rallyguard.power.RelicItem> relic(String id, net.hfstack.rallyguard.power.RelicItem.Kind kind) {
+        return REGISTER.register(id, () -> new net.hfstack.rallyguard.power.RelicItem(kind));
+    }
+
+    public static net.hfstack.rallyguard.power.RelicItem relic(net.hfstack.rallyguard.power.RelicItem.Kind kind) {
+        return (switch (kind) {
+            case ROOTS -> ROOT_HORN;
+            case STORM -> SIMOOM_JAR;
+            case FROST -> FROST_HEART;
+            case STANDARD -> WAR_STANDARD;
+            case PACK -> PACK_TOTEM;
+        }).get();
+    }
+
     private ModItems() {
     }
 
@@ -97,6 +127,9 @@ public final class ModItems {
             event.accept(SCUTUM_NETHERITE.get());
             event.accept(SCUTUM_DRAGONSTEEL.get());
             event.accept(SPEAR.get()); // F670
+            for (var kind : net.hfstack.rallyguard.power.RelicItem.Kind.values()) event.accept(relic(kind));
+            event.accept(BONE_STAFF.get());
+            event.accept(PARACHUTE.get());
             event.accept(MINE.get());
             event.accept(RETREAT_HORN.get());
             event.accept(SANDBAG.get());

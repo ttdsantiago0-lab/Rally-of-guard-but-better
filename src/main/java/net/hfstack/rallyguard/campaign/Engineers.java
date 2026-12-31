@@ -84,6 +84,14 @@ public final class Engineers {
                 .then(Commands.literal("plano").executes(c -> order(c, "plano")))
                 .then(Commands.literal("manivela").executes(c -> order(c, "manivela")))
                 .then(Commands.literal("canon").executes(c -> order(c, "canon")))
+                // 2026-12-31: what each trade makes by itself (Crafts, Catapults)
+                .then(Commands.literal("muelle").executes(c -> order(c, "muelle")))
+                .then(Commands.literal("molino").executes(c -> order(c, "molino")))
+                .then(Commands.literal("barco").executes(c -> ship(c, "cog")).then(Commands.argument("tipo", com.mojang.brigadier.arguments.StringArgumentType.word())
+                        .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(List.of("cog", "drakkar", "dhow", "caravel", "galley", "brigg", "galleon"), b))
+                        .executes(c -> ship(c, com.mojang.brigadier.arguments.StringArgumentType.getString(c, "tipo")))))
+                .then(Commands.literal("catapulta").executes(c -> order(c, "catapulta")).then(Commands.literal("fuego").executes(c -> Catapults.fire(c.getSource().getPlayerOrException())))
+                        .then(Commands.literal("quitar").executes(c -> Catapults.remove(c.getSource().getPlayerOrException()))))
                 .then(Commands.literal("libre").executes(Engineers::release)));
     }
 
@@ -92,7 +100,7 @@ public final class Engineers {
     private static Guard idle(ServerPlayer p) {
         Set<UUID> selected = net.hfstack.rallyguard.order.CommanderSelection.of(p.getUUID());
         return p.serverLevel().getEntitiesOfClass(Guard.class, p.getBoundingBox().inflate(24.0D), x -> x.isAlive() && GuardOwnership.isOwnedBy(x, p.getUUID()) && is(x) && !Travel.busy(x)
-                && !Blueprints.working(x.getUUID()) && !Duties.has(x) && JOBS.stream().noneMatch(j -> j.guard.equals(x.getUUID()))).stream()
+                && !Blueprints.working(x.getUUID()) && !Crafts.working(x.getUUID()) && !Duties.has(x) && JOBS.stream().noneMatch(j -> j.guard.equals(x.getUUID()))).stream()
                 .min(Comparator.comparingDouble(x -> (selected.contains(x.getUUID()) ? 0.0D : 10000.0D) + x.distanceToSqr(p))).orElse(null);
     }
 
@@ -104,6 +112,9 @@ public final class Engineers {
         if (g == null) return Kit.fail(p, "engineer.none");
         if (what.equals("plano")) return Blueprints.order(p, g);
         if (what.equals("manivela") || what.equals("canon")) return Duties.order(p, g, what.equals("canon"));
+        if (what.equals("muelle")) return Crafts.dock(p, g);
+        if (what.equals("molino")) return Crafts.windmill(p, g);
+        if (what.equals("catapulta")) return Catapults.build(p, g);
         boolean bags = what.equals("parapeto"), dig = what.equals("trinchera");
         if (dig && !level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)) return Kit.fail(p, "off");
         List<BlockPos> todo = bags ? parapet(level, p.blockPosition(), p.getDirection()) : dig ? trench(level, p.blockPosition(), p.getDirection()) : gap(level, p.blockPosition(), p.getDirection());
@@ -112,6 +123,13 @@ public final class Engineers {
         JOBS.add(new Job(level, g.getUUID(), p.getUUID(), todo, bags, dig));
         CommandTargeting.disengage(g);
         return Kit.ok(p, bags ? "engineer.parapet" : dig ? "engineer.trench" : "engineer.bridge", g.getDisplayName(), todo.size());
+    }
+
+    private static int ship(CommandContext<CommandSourceStack> c, String kind) throws CommandSyntaxException {
+        ServerPlayer p = c.getSource().getPlayerOrException();
+        if (!RallyConfig.on(RallyConfig.ENGINEERS)) return Kit.fail(p, "off");
+        Guard g = idle(p);
+        return g == null ? Kit.fail(p, "engineer.none") : Crafts.ship(p, g, kind);
     }
 
     private static int release(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {

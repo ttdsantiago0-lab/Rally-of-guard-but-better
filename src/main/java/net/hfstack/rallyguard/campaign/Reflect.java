@@ -69,6 +69,15 @@ final class Reflect {
                 : c == long.class ? Long.class : c == byte.class ? Byte.class : c == short.class ? Short.class : Character.class;
     }
 
+    static void set(Object target, String name, Object value) {
+        get(target, name); // finds and opens it
+        try {
+            FIELDS.get(target.getClass().getName() + '#' + name).set(target, value);
+        } catch (IllegalAccessException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
     static Object get(Object target, String name) {
         Field f = FIELDS.computeIfAbsent(target.getClass().getName() + '#' + name, k -> {
             for (Class<?> c = target.getClass(); c != null; c = c.getSuperclass()) {

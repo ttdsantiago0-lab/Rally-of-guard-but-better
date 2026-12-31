@@ -93,6 +93,16 @@ public final class Mage {
         }
     }
 
+    public static boolean is(Guard g) {
+        return casterIn(g.getMainHandItem()) || casterIn(g.getOffhandItem());
+    }
+
+    /** 2026-12-31 (/poder): one cast now, whatever its pause. */
+    public static void burst(ServerLevel level, Guard g) {
+        NEXT.remove(g);
+        think(level, g);
+    }
+
     /** Casts once if there is a reason to; whether it did. */
     static boolean think(ServerLevel level, Guard g) {
         ItemStack book = casterIn(g.getMainHandItem()) ? g.getMainHandItem() : casterIn(g.getOffhandItem()) ? g.getOffhandItem() : ItemStack.EMPTY;

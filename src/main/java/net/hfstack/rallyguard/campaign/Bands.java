@@ -145,6 +145,10 @@ public final class Bands {
         return id == null ? null : Book.get(level).bands.get(id);
     }
 
+    public static boolean isBand(ServerLevel level, @Nullable UUID id) {
+        return byId(level, id) != null;
+    }
+
     /** Null when neither side is a band: then it is the players' own war or peace. */
     @Nullable
     public static Boolean hostile(ServerLevel level, UUID x, UUID y) {
@@ -460,8 +464,11 @@ public final class Bands {
             BlockPos q = Kit.ground(level, c.getX() + Math.cos(a) * 4.5D, c.getZ() + Math.sin(a) * 4.5D);
             if (i == b.power - 1 && watch != null) q = watch; // the lookout
             Guard g = soldier(level, b, q == null ? c.above() : q, i == 0 ? 3 : level.random.nextInt(2), i, false);
-            if (g != null) b.members.add(g.getUUID());
+            if (g == null) continue;
+            b.members.add(g.getUUID());
+            if (i == 0 && b.parent == null) Chiefs.crown(level, b, g);
         }
+        if (b.parent == null && b.power >= Chiefs.CELLAR) Chiefs.cellar(level, b, c);
         book.setDirty();
         return true;
     }
@@ -705,7 +712,7 @@ public final class Bands {
         RAIDS.clear();
     }
 
-    // ==== Blood ====
+    // ==== Blood (the chief's own death: Chiefs) ====
 
     @SubscribeEvent
     public void onDeath(LivingDeathEvent event) {

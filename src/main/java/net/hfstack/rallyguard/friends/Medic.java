@@ -41,7 +41,7 @@ public final class Medic {
         }
     }
 
-    static boolean healing(ItemStack stack) {
+    public static boolean healing(ItemStack stack) {
         if (!stack.is(Items.SPLASH_POTION) && !stack.is(Items.LINGERING_POTION)) return false;
         PotionContents contents = stack.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY);
         for (var effect : contents.getAllEffects()) {

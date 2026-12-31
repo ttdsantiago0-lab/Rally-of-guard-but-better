@@ -97,13 +97,17 @@ public final class Markets {
     // ==== Opening and closing ====
 
     static Market open(ServerLevel level, BlockPos pos, ServerPlayer owner) {
+        return open(level, pos, owner.getUUID(), owner.getGameProfile().getName());
+    }
+
+    static Market open(ServerLevel level, BlockPos pos, UUID owner, String who) {
         Book b = Book.get(level);
         int n = 1;
-        for (Market m : b.markets.values()) if (m.owner.equals(owner.getUUID())) n++;
-        String name = owner.getGameProfile().getName() + "-" + n;
-        while (b.named(name) != null) name = owner.getGameProfile().getName() + "-" + ++n;
-        Market m = b.add(owner.getUUID(), Kit.dimension(level), pos.immutable(), name);
-        Kit.ok(owner, "market.open", name);
+        for (Market m : b.markets.values()) if (m.owner.equals(owner)) n++;
+        String name = who + "-" + n;
+        while (b.named(name) != null) name = who + "-" + ++n;
+        Market m = b.add(owner, Kit.dimension(level), pos.immutable(), name);
+        Kit.tell(level.getServer(), owner, Kit.text("market.open", name).withStyle(net.minecraft.ChatFormatting.GOLD));
         return m;
     }
 
@@ -377,7 +381,7 @@ public final class Markets {
 
     /** A new guard of {@code owner} with a name, a rank and maybe a rare trait. */
     @Nullable
-    static Guard recruit(ServerLevel level, BlockPos pos, UUID owner, String name, int rank, String rare) {
+    public static Guard recruit(ServerLevel level, BlockPos pos, UUID owner, String name, int rank, String rare) {
         Guard g = GuardEntityType.GUARD.get().spawn(level, pos, MobSpawnType.COMMAND);
         if (g == null) return null;
         g.setOwnerId(owner);

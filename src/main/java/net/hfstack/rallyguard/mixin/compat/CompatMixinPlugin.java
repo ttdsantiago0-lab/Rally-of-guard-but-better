@@ -33,7 +33,7 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
-        if (mixinClassName.endsWith("MagnetScanMixin")) return true; // the target is absent without Alex's Caves, and then so is this
+        if (mixinClassName.endsWith("MagnetScanMixin") || mixinClassName.endsWith("CaveDimensionMixin")) return true; // the target is absent without Alex's Caves, and then so is this
         if (mixinClassName.endsWith("GuardFactionMixin")) return hasBlacklistCheck(targetClassName);
         String ret = challengeReturnType(targetClassName);
         if (mixinClassName.endsWith("CrimeChallengeVoidMixin")) return "V".equals(ret);
@@ -101,5 +101,8 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public void postApply(String targetClassName, ClassNode targetClass, String mixinClassName, IMixinInfo mixinInfo) {
+        if (mixinClassName.endsWith("CaveDimensionMixin")) for (MethodNode m : targetClass.methods) {
+            if (m.name.equals("setDimension")) m.access &= ~org.objectweb.asm.Opcodes.ACC_SYNCHRONIZED;
+        }
     }
 }

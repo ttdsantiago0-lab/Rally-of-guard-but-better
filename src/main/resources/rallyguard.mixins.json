@@ -6,6 +6,9 @@
     "GuardHeroOfTheVillageMixin",
     "GuardRaiseShieldMixin",
     "GuardFollowShieldMixin",
+    "RecipeFloodMixin",
+    "WideBiomeScanMixin",
+    "CriterionInvoker",
     "sim.MobAiLodMixin",
     "sim.GuardMeleeSyncMixin"
   ],

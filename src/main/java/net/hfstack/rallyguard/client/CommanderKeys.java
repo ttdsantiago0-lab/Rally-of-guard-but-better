@@ -49,12 +49,17 @@ public final class CommanderKeys {
     public static final KeyMapping CAMPAIGN = new KeyMapping("key.rallyguard.campaign",
             KeyConflictContext.IN_GAME, net.neoforged.neoforge.client.settings.KeyModifier.SHIFT, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_J, CATEGORY); // K is Quark's rotation lock in David's pack
 
+    /** 2026-12-31: every selected guard uses its role's power. */
+    public static final KeyMapping POWER = new KeyMapping("key.rallyguard.power",
+            KeyConflictContext.IN_GAME, net.neoforged.neoforge.client.settings.KeyModifier.ALT, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_G, CATEGORY);
+
     @SubscribeEvent
     public static void register(RegisterKeyMappingsEvent event) {
         event.register(COMMAND);
         event.register(FIRE);
         event.register(LEDGER);
         event.register(CAMPAIGN);
+        event.register(POWER);
     }
 
     /** Game-bus half: turns key presses into payloads once per client tick. */
@@ -109,6 +114,7 @@ public final class CommanderKeys {
             while (FIRE.consumeClick()) {
                 PacketDistributor.sendToServer(new CommandKeyC2SPayload("FIRE", sneaking));
             }
+            while (POWER.consumeClick()) PacketDistributor.sendToServer(new CommandKeyC2SPayload("POWER", false));
             while (CAMPAIGN.consumeClick()) net.hfstack.rallyguard.screen.CampaignScreen.request();
             while (LEDGER.consumeClick()) {
                 net.hfstack.rallyguard.screen.GuardCommandScreen.markRequested(); // E3B R6
