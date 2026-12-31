@@ -46,15 +46,52 @@ public final class PlayersPerfTest {
     private int tick, slow;
     private long began, spent, worst, ticks;
 
+    private static final java.lang.management.ThreadMXBean CPU = java.lang.management.ManagementFactory.getThreadMXBean();
+    private volatile long since;
+    private long cpuFrom, cpu;
+    private final Map<String, Integer> stuck = new java.util.concurrent.ConcurrentHashMap<>();
+    private Thread watch;
+
     @SubscribeEvent
     public void onBegin(ServerTickEvent.Pre event) {
+        if (N <= 0) return;
         began = System.nanoTime();
+        since = began;
+        cpuFrom = CPU.getCurrentThreadCpuTime();
+        if (watch != null) return;
+        Thread main = Thread.currentThread();
+        watch = new Thread(() -> { // what the server is doing when a tick has already taken 0.25 s
+            while (true) {
+                try {
+                    Thread.sleep(50);
+                } catch (InterruptedException e) {
+                    return;
+                }
+                if (since == 0 || System.nanoTime() - since < 250_000_000L) continue;
+                StringBuilder key = new StringBuilder();
+                int n = 0;
+                boolean wait = false;
+                for (StackTraceElement f : main.getStackTrace()) {
+                    String at = f.getClassName().substring(f.getClassName().lastIndexOf('.') + 1) + "." + f.getMethodName();
+                    if (at.contains("managedBlock") || at.contains("AwaitChunk")) wait = true;
+                    if (f.getClassName().startsWith("java.") || f.getClassName().startsWith("jdk.") || at.contains("ServerChunkCache") || at.contains("EventLoop") || at.contains(".getChunk")) continue;
+                    if (at.contains("lambda$tick$") || n >= 7) break;
+                    key.append(at).append(" < ");
+                    n++;
+                }
+                stuck.merge((wait ? "ESPERA CHUNK " : "") + key, 50, Integer::sum);
+            }
+        }, "rally-watch");
+        watch.setDaemon(true);
+        watch.start();
     }
 
     @SubscribeEvent
     public void onTick(ServerTickEvent.Post event) {
         if (N <= 0) return;
         long took = System.nanoTime() - began;
+        since = 0;
+        cpu += CPU.getCurrentThreadCpuTime() - cpuFrom;
         spent += took;
         ticks++;
         worst = Math.max(worst, took);
@@ -68,6 +105,8 @@ public final class PlayersPerfTest {
         if (tick == 20) for (int i = 0; i < N; i++) join(server, level, i);
         for (Bot b : bots) answer(b);
         if (tick < 60 || bots.isEmpty()) return;
+        if (tick == 1590) record("guardias");
+        if (tick == 1700) record(null);
         if (tick == 1600) for (Bot b : bots) for (int g = 0; g < GUARDS; g++) {
             BlockPos at = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, b.player.blockPosition().offset(g % 5 * 2 - 4, 0, 3 + g / 5 * 2));
             Guard x = tallestegg.guardvillagers.GuardEntityType.GUARD.get().spawn(level, at, MobSpawnType.COMMAND);
@@ -86,6 +125,7 @@ public final class PlayersPerfTest {
         if (tick == 4400) say(level, "corriendo a tierra nueva");
         if (tick == 4401) {
             record(null);
+            stuck.entrySet().stream().sorted((a, b) -> b.getValue() - a.getValue()).limit(25).forEach(e -> LOG.info("[PLAYERS] ATASCO {} ms {}", e.getValue(), e.getKey()));
             LOG.info("[PLAYERS] END");
             server.halt(false);
         }
@@ -112,6 +152,7 @@ public final class PlayersPerfTest {
 
     private void reset() {
         spent = worst = ticks = slow = 0;
+        cpu = 0;
     }
 
     private void say(ServerLevel level, String what) {
@@ -123,7 +164,7 @@ public final class PlayersPerfTest {
         }
         List<Map.Entry<String, Integer>> top = new ArrayList<>(kinds.entrySet());
         top.sort((a, b) -> b.getValue() - a.getValue());
-        LOG.info("[PLAYERS] {}: {} ms por tick, peor {}, ticks de mas de 50 ms {} de {} | {} entidades, {} chunks | {}", what, String.format(Locale.ROOT, "%.1f", spent / 1e6D / Math.max(1, ticks)),
+        LOG.info("[PLAYERS] {}: CPU {} ms, {} ms por tick, peor {}, ticks de mas de 50 ms {} de {} | {} entidades, {} chunks | {}", what, String.format(Locale.ROOT, "%.1f", cpu / 1e6D / Math.max(1, ticks)), String.format(Locale.ROOT, "%.1f", spent / 1e6D / Math.max(1, ticks)),
                 worst / 1_000_000L, slow, ticks, all, level.getChunkSource().getLoadedChunksCount(), top.subList(0, Math.min(14, top.size())));
         reset();
     }

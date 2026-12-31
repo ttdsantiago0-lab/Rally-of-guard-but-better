@@ -8,6 +8,8 @@
     "GuardFollowShieldMixin",
     "RecipeFloodMixin",
     "WideBiomeScanMixin",
+    "NeighbourSignalMixin",
+    "EdgeMachineMixin",
     "FarMobMixin",
     "CriterionInvoker",
     "AirTimeAccessor",
