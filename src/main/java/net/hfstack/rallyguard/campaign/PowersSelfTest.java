@@ -362,7 +362,7 @@ public final class PowersSelfTest {
             for (int x = -9; x <= 9; x++) for (int z = 17; z <= 24; z++) level.setChunkForced(x, z, true); // a clean field of its own
         }
         if (tick == 1800) level.setDayTime(1000L);
-        if (tick == 1840) for (int x = -100; x <= 100; x++) for (int z = 290; z <= 375; z++) for (int y = Y - 4; y < Y; y++) level.setBlock(new BlockPos(x, y, z), (y == Y - 1 ? Blocks.GRASS_BLOCK : Blocks.STONE).defaultBlockState(), 2);
+        if (tick == 1840) for (int x = -100; x <= 100; x++) for (int z = 280; z <= 385; z++) for (int y = Y - 4; y < Y; y++) level.setBlock(new BlockPos(x, y, z), (y == Y - 1 ? Blocks.GRASS_BLOCK : Blocks.STONE).defaultBlockState(), 2);
         if (tick > 1850) second(level, tick - 1850);
     }
 
@@ -526,6 +526,47 @@ public final class PowersSelfTest {
         kin(level, t - 470);
     }
 
+    // ==== The grand coliseum ====
+
+    private BlockPos big;
+    private final List<Guard> team = new ArrayList<>();
+    private int seated;
+
+    private void oval(ServerLevel level, int t) {
+        if (t == 0) {
+            level.getEntitiesOfClass(Entity.class, new AABB(magic).inflate(100.0D, 30.0D, 55.0D)).forEach(Entity::discard);
+            big = magic;
+            Grand.raise(level, big, Grand.Work.AMPHITHEATRE, A, "Prueba");
+        }
+        if (t == 230) {
+            check("coliseo grande: terminado", !Grand.busy());
+            BlockPos out = big.offset(31, 1, 41), sandy = big.offset(8, 0, 6);
+            check("coliseo grande: de fuera a la arena", reach(level, out, sandy, 400000));
+            check("coliseo grande: de fuera al pasillo de las gradas", dry(level, out, big.offset(0, 13, 25), 400000));
+            check("coliseo grande: de las gradas a la galeria de arriba", dry(level, big.offset(0, 13, 25), big.offset(0, 23, 37), 400000));
+            check("coliseo grande: del pasillo al palco", dry(level, big.offset(0, 13, 25), big.offset(3, 8, -18), 400000));
+            check("coliseo grande: de la puerta al sotano", reach(level, big.offset(30, 0, 0), big.offset(12, -7, 0), 400000));
+            check("coliseo grande: del palco a la camara", reach(level, big.offset(3, 8, -18), big.offset(3, -7, -15), 400000));
+            check("coliseo grande: la camara no se ve desde el sotano", !dry(level, big.offset(1, -7, -9), big.offset(3, -7, -15), 60000));
+            check("coliseo grande: cofre con su tesoro", level.getBlockEntity(big.offset(6, -7, -13)) instanceof Container c && !c.isEmpty());
+            int dark = 0;
+            for (BlockPos q : BlockPos.betweenClosed(big.offset(-50, -8, -42), big.offset(50, 26, 42))) if (level.getBlockState(q).isAir() && level.getBlockState(q.below()).isValidSpawn(level, q.below(), EntityType.ZOMBIE) && level.getBlockState(q.above()).isAir()
+                    && level.getBrightness(net.minecraft.world.level.LightLayer.BLOCK, q) == 0 && level.getBrightness(net.minecraft.world.level.LightLayer.SKY, q) == 0) dark++;
+            check("coliseo grande: sin rincones donde nazcan monstruos", dark == 0, dark);
+            for (int i = 0; i < 4; i++) team.add(guard(level, big.offset(-12 + i * 2, 0, 0), Items.DIAMOND_SWORD, new ItemStack(Items.SHIELD)));
+        }
+        if (t == 250) {
+            check("coliseo grande: empieza el desafio", net.hfstack.rallyguard.friends.Arena.testGauntlet(level, A, team.stream().map(Entity::getUUID).toList()));
+            seated = level.getEntitiesOfClass(net.minecraft.world.entity.npc.AbstractVillager.class, new AABB(big).inflate(50.0D, 20.0D, 45.0D), v -> net.hfstack.rallyguard.friends.Public.is(v)).size();
+            check("coliseo grande: publico en las gradas", seated >= 20, seated, level.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, new AABB(big).inflate(50.0D, 20.0D, 45.0D)).size());
+        }
+        if (t > 250) best = Math.max(t == 251 ? 0 : best, net.hfstack.rallyguard.friends.Arena.testWave(A));
+        if (t == 700) {
+            check("coliseo grande: se pelea y pasa de oleada", best >= 2, best);
+            finish(level);
+        }
+    }
+
     // ==== The factions ====
 
     private final List<Bands.Band> peoples = new ArrayList<>();
@@ -565,9 +606,10 @@ public final class PowersSelfTest {
             level.getEntitiesOfClass(Entity.class, new AABB(magic).inflate(100.0D, 30.0D, 45.0D)).forEach(Entity::discard);
             for (BlockPos q : BlockPos.betweenClosed(magic.offset(-100, 0, -40), magic.offset(100, 12, 45))) if (!level.getBlockState(q).isAir()) level.setBlock(q, Blocks.AIR.defaultBlockState(), 2);
         }
+        if (t >= 80 && k > 10) oval(level, t - 80 - 10 * each);
         if (t < 80 || k > 10) return;
         if (k == 10) {
-            finish(level);
+            oval(level, u);
             return;
         }
         var c = all[k % 5];

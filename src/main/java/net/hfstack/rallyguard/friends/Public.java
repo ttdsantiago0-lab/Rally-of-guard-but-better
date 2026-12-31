@@ -33,7 +33,7 @@ public final class Public {
     private Public() {
     }
 
-    static boolean is(Entity e) {
+    public static boolean is(Entity e) {
         return e.getPersistentData().getBoolean(TAG);
     }
 
@@ -41,8 +41,9 @@ public final class Public {
         List<Entity> out = new ArrayList<>();
         for (BlockPos seat : seats) {
             if (!level.isPositionEntityTicking(seat)) continue;
-            Villager v = EntityType.VILLAGER.create(level);
-            if (v == null) continue;
+            // MCA swaps every Villager for a person of its own and writes them in its family tree for ever: this isn't exactly one
+            Villager v = new Villager(EntityType.VILLAGER, level) {
+            };
             var r = level.random;
             v.getPersistentData().putBoolean(TAG, true);
             v.setVillagerData(new VillagerData(BuiltInRegistries.VILLAGER_TYPE.getRandom(r).orElseThrow().value(), BuiltInRegistries.VILLAGER_PROFESSION.getRandom(r).orElseThrow().value(), 2));

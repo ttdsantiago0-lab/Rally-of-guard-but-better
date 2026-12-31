@@ -57,7 +57,7 @@ final class Amphitheatre {
             if (u * u + v * v > 1.0D) lo = m;
             else hi = m;
         }
-        return lo;
+        return lo + 0.001D; // on the axes the answer is a whole number: always the same side of it
     }
 
     /** Position along the oval, 0..1, from the east gate. */
@@ -142,7 +142,7 @@ final class Amphitheatre {
         boolean aisle = aisle(u, d);
         Direction out = facing(x, z, d);
         p.set(x, -1, z, s.dark());
-        for (int y = 0; y < h - 1; y++) p.set(x, y, z, s.dark());
+        for (int y = 0; y < h - 1; y++) p.set(x, y, z, d >= 23.0D ? (Math.abs(off(u, BAYS, d)) > 1.9D ? s.trim() : s.wall(x, y, z)) : s.dark()); // the back of the walks is seen from outside
         p.set(x, h - 1, z, s.wall());
         if (d >= WALK && d < ROW2) { // the walk, and the wall of the upper bank with cloth on it
             p.set(x, h, z, Math.floorMod((int) Math.floor(d), 2) == 0 ? s.floor2() : s.floor());
@@ -180,6 +180,14 @@ final class Amphitheatre {
         return nx >= nz ? (x >= 0 ? Direction.EAST : Direction.WEST) : z >= 0 ? Direction.SOUTH : Direction.NORTH;
     }
 
+    /** Which way the arch's shoulder leans: up towards its own pier. */
+    private static Direction curve(int x, int z, double d, double u) {
+        Direction out = facing(x, z, d);
+        boolean after = off(u, BAYS, d) > 0.0D; // the oval runs from east to south
+        Direction on = out == Direction.EAST ? Direction.SOUTH : out == Direction.SOUTH ? Direction.WEST : out == Direction.WEST ? Direction.NORTH : Direction.EAST;
+        return after ? on : on.getOpposite();
+    }
+
     /** Four storeys: three of arches with a walk behind each, and an attic with windows, brackets and the cornice. */
     private static void front(Stone s, Plan p, int x, int z, double d, double u) {
         double q = Math.abs(off(u, BAYS, d));
@@ -200,25 +208,22 @@ final class Amphitheatre {
             int y0 = k * STOREY;
             if (wall) {
                 for (int y = 0; y < STOREY; y++) {
-                    boolean open = k < 3 ? y <= 3 && q <= 1.85D || y == 4 && q <= 1.0D : y >= 2 && y <= 3 && q <= 0.6D || y == 4 && q <= 0.6D && bay % 2 == 0;
-                    Block b = y == 6 ? s.trim() : k < 3 && y == 4 && q <= 1.9D || k < 3 && y == 5 && q <= 0.6D ? s.trim() : k == 3 && y == 0 ? s.wall2() : s.wall(x, y0 + y, z);
-                    if (!open) p.set(x, y0 + y, z, b);
+                    boolean open = k < 3 ? y <= 3 && q <= 1.55D || y == 4 && q <= 0.55D : y >= 2 && y <= 3 && q <= 0.6D || y == 4 && q <= 0.6D && bay % 2 == 0;
+                    Block b = y == 6 ? s.trim() : k < 3 && (y == 4 && q <= 1.55D || y == 5 && q <= 0.55D) ? s.trim() : k == 3 && y == 0 ? s.wall2() : s.wall(x, y0 + y, z);
+                    if (!open) p.set(x, y0 + y, z, k < 3 && y == 4 && q <= 1.55D ? Stone.stair(s.trimStairs(), curve(x, z, d, u), true) : b.defaultBlockState());
+                    else if (k > 0 && k < 3 && y >= 2 && q <= 0.55D && bay % 3 == 1) p.set(x, y0 + y, z, y == 2 ? s.cloth2() : s.cloth()); // cloth hanging in every third arch
                 }
-                if (k == 1 || k == 2) if (q <= 1.85D) p.set(x, y0, z, s.fence()); // a rail in the arches one can fall from
+                if (k == 1 || k == 2) if (q <= 1.55D) p.set(x, y0, z, s.fence()); // a rail in the arches one can fall from
             } else { // half columns, cornices and brackets stand out
-                if (q > 2.05D) for (int y = 0; y < 6; y++) p.set(x, y0 + y, z, y == 0 ? s.trim() : y == 5 ? s.trim() : k == 3 ? s.wall2() : s.column());
-                else if (k < 3 && q > 1.2D) p.set(x, y0 + 4, z, Stone.slab(s.trimSlab(), true));
+                if (q > 2.2D) for (int y = 0; y < 6; y++) p.set(x, y0 + y, z, y == 0 ? s.trim() : y == 5 ? s.trim() : k == 3 ? s.wall2() : s.column());
+                else if (k == 3) p.set(x, y0, z, Stone.slab(s.trimSlab(), false));
                 p.set(x, y0 + 6, z, k == 3 ? s.trim().defaultBlockState() : Stone.stair(s.trimStairs(), out.getOpposite(), true));
                 if (k == 3 && q <= 0.55D) p.set(x, y0 + 5, z, Stone.stair(s.trimStairs(), out.getOpposite(), true));
-                if (k > 0 && k < 3 && q <= 0.55D && bay % 3 == 1) { // cloth down the front of every third arch
-                    p.set(x, y0 + 4, z, s.cloth());
-                    p.set(x, y0 + 5, z, s.cloth2());
-                }
             }
         }
         int top = 4 * STOREY;
         p.set(x, top, z, q > 1.6D || !wall ? s.trim().defaultBlockState() : Stone.slab(s.trimSlab(), false));
-        if (!wall) p.set(x, top + 1, z, q > 2.05D ? s.trim().defaultBlockState() : Math.floorMod((int) Math.rint(q * 2.0D), 2) == 0 ? Stone.slab(s.trimSlab(), false) : Blocks.AIR.defaultBlockState());
+        if (!wall) p.set(x, top + 1, z, q > 2.2D ? s.trim().defaultBlockState() : Math.floorMod((int) Math.rint(q * 2.0D), 2) == 0 ? Stone.slab(s.trimSlab(), false) : Blocks.AIR.defaultBlockState());
     }
 
     /** Masts round the crown, and cloth strung from one in four to the next over the gallery's edge. */
