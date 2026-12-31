@@ -154,6 +154,18 @@ public final class NetworkBootstrap {
                 net.hfstack.rallyguard.network.payload.GroupCardS2CPayload.STREAM_CODEC,
                 (payload, context) -> context.enqueueWork(() -> net.hfstack.rallyguard.screen.GuardCommandScreen.onGroupCard(payload.card())));
 
+        // 2026-12-31: the campaign panel.
+        registrar.playToServer(
+                net.hfstack.rallyguard.network.payload.OpenCampaignC2SPayload.TYPE,
+                net.hfstack.rallyguard.network.payload.OpenCampaignC2SPayload.STREAM_CODEC,
+                (payload, context) -> context.enqueueWork(() -> {
+                    if (context.player() instanceof net.minecraft.server.level.ServerPlayer p) net.hfstack.rallyguard.campaign.Panel.open(p);
+                }));
+        registrar.playToClient(
+                net.hfstack.rallyguard.network.payload.CampaignS2CPayload.TYPE,
+                net.hfstack.rallyguard.network.payload.CampaignS2CPayload.STREAM_CODEC,
+                (payload, context) -> context.enqueueWork(() -> net.hfstack.rallyguard.screen.CampaignScreen.show(payload.data())));
+
         // 2026-12-30: uniforms (owner -> banner) and captains.
         registrar.playToClient(
                 net.hfstack.rallyguard.network.payload.UniformsS2CPayload.TYPE,

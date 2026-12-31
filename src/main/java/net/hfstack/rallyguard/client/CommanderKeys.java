@@ -45,12 +45,16 @@ public final class CommanderKeys {
             KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_H, CATEGORY);
     public static final KeyMapping LEDGER = new KeyMapping("key.rallyguard.ledger",
             KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_J, CATEGORY);
+    /** 2026-12-31: the campaign panel. */
+    public static final KeyMapping CAMPAIGN = new KeyMapping("key.rallyguard.campaign",
+            KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_K, CATEGORY);
 
     @SubscribeEvent
     public static void register(RegisterKeyMappingsEvent event) {
         event.register(COMMAND);
         event.register(FIRE);
         event.register(LEDGER);
+        event.register(CAMPAIGN);
     }
 
     /** Game-bus half: turns key presses into payloads once per client tick. */
@@ -105,6 +109,7 @@ public final class CommanderKeys {
             while (FIRE.consumeClick()) {
                 PacketDistributor.sendToServer(new CommandKeyC2SPayload("FIRE", sneaking));
             }
+            while (CAMPAIGN.consumeClick()) net.hfstack.rallyguard.screen.CampaignScreen.request();
             while (LEDGER.consumeClick()) {
                 net.hfstack.rallyguard.screen.GuardCommandScreen.markRequested(); // E3B R6
                 PacketDistributor.sendToServer(new OpenGuardCommandC2SPayload());

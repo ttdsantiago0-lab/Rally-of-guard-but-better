@@ -54,7 +54,7 @@ public final class Guide {
 
     private static void show(ServerPlayer p, int step) {
         if (step >= STEPS.size()) {
-            p.sendSystemMessage(Kit.text("guide.end").withStyle(ChatFormatting.GOLD).append(" ").append(Kit.button(Kit.text("guide.b.all"), "/guia todo", false)));
+            p.sendSystemMessage(Kit.text("guide.end").withStyle(ChatFormatting.GOLD).append(" ").append(Kit.button(Kit.text("guide.b.all"), "/guia todo", false)).append(" ").append(Kit.text("guide.panel", Component.keybind("key.rallyguard.campaign")).withStyle(ChatFormatting.AQUA)));
             return;
         }
         p.sendSystemMessage(Kit.text("guide.head", step + 1, STEPS.size()).withStyle(ChatFormatting.GOLD).append(" ").append(Kit.text("guide." + (step + 1)).withStyle(ChatFormatting.WHITE)));
@@ -65,6 +65,7 @@ public final class Guide {
         if (!(event.getEntity() instanceof ServerPlayer p) || !RallyConfig.on(RallyConfig.GUIDE) || data(p).contains(STEP)) return;
         data(p).putInt(STEP, 0);
         p.sendSystemMessage(Kit.text("guide.hello").withStyle(ChatFormatting.GOLD).append(" ").append(Kit.button(Kit.text("guide.b.skip"), "/guia saltar", false)));
+        p.sendSystemMessage(Kit.text("guide.panel", Component.keybind("key.rallyguard.campaign")).withStyle(ChatFormatting.AQUA));
         show(p, 0);
     }
 
@@ -111,7 +112,7 @@ public final class Guide {
     }
 
     private static final String[][] ALL = {{"war", "/guerra estado", "/guerra declarar "}, {"arena", "/arena estado", "/arena crear 12"}, {"duel", "/duelo "}, {"market", "/mercado"}, {"caravan", "/caravana lista"},
-            {"mission", "/mision explorar ", "/mision quemar", "/mision saquear", "/mision secuestrar"}, {"engineer", "/ingeniero puente", "/ingeniero parapeto"}, {"bands", "/faccion lista"},
+            {"mission", "/mision explorar ", "/mision quemar", "/mision saquear", "/mision secuestrar", "/mision rescatar"}, {"engineer", "/ingeniero puente", "/ingeniero parapeto", "/ingeniero trinchera", "/ingeniero plano", "/ingeniero manivela", "/ingeniero canon"}, {"bands", "/faccion lista"},
             {"uniform", "/uniforme"}, {"gift", "/entregar "}, {"chronicle", "/cronica"}};
 
     private static int all(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {

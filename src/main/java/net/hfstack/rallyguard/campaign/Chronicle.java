@@ -83,10 +83,19 @@ public final class Chronicle {
         ServerPlayer p = c.getSource().getPlayerOrException();
         List<Entry> all = Book.get(p.serverLevel()).entries;
         if (all.isEmpty()) return Kit.fail(p, "chronicle.empty");
-        for (Entry e : all.subList(Math.max(0, all.size() - SHOW), all.size())) {
-            p.sendSystemMessage(Kit.text("chronicle.day", e.day + 1).withStyle(ChatFormatting.DARK_AQUA).append(" ").append(e.line().copy().withStyle(ChatFormatting.WHITE)));
-        }
+        last(p.serverLevel(), SHOW).reversed().forEach(p::sendSystemMessage);
         return 1;
+    }
+
+    /** The last {@code n} entries, newest first. */
+    static List<Component> last(ServerLevel level, int n) {
+        List<Entry> all = Book.get(level).entries;
+        List<Component> out = new java.util.ArrayList<>();
+        for (int i = all.size() - 1; i >= Math.max(0, all.size() - n); i--) {
+            Entry e = all.get(i);
+            out.add(Kit.text("chronicle.day", e.day + 1).withStyle(ChatFormatting.DARK_AQUA).append(" ").append(e.line().copy().withStyle(ChatFormatting.WHITE)));
+        }
+        return out;
     }
 
     // ==== Rumours ====
