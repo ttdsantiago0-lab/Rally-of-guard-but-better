@@ -86,6 +86,31 @@ public final class ModItems {
             for (int i = 1; i <= 3; i++) lines.add(net.minecraft.network.chat.Component.translatable("tooltip.rallyguard.mage_sceptre." + i).withStyle(net.minecraft.ChatFormatting.GRAY));
         }
     });
+    /** Makes a gunner of whoever holds it ({@code campaign/Gunner}). */
+    public static final DeferredHolder<Item, Item> RAMROD = REGISTER.register("ramrod", () -> new Item(new Item.Properties().stacksTo(1)) {
+        @Override
+        public void appendHoverText(net.minecraft.world.item.ItemStack stack, TooltipContext context, java.util.List<net.minecraft.network.chat.Component> lines, net.minecraft.world.item.TooltipFlag flag) {
+            for (int i = 1; i <= 2; i++) lines.add(net.minecraft.network.chat.Component.translatable("tooltip.rallyguard.ramrod." + i).withStyle(net.minecraft.ChatFormatting.GRAY));
+        }
+    });
+    // the arena's: a quick short sword, a trident that keeps them away, and the net
+    public static final DeferredHolder<Item, Item> GLADIUS = REGISTER.register("gladius", () -> new net.minecraft.world.item.SwordItem(net.minecraft.world.item.Tiers.IRON, new Item.Properties().rarity(net.minecraft.world.item.Rarity.UNCOMMON).durability(500)
+            .attributes(net.minecraft.world.item.SwordItem.createAttributes(net.minecraft.world.item.Tiers.IRON, 3, -1.7F))));
+    public static final DeferredHolder<Item, Item> FUSCINA = REGISTER.register("fuscina", () -> new net.minecraft.world.item.SwordItem(net.minecraft.world.item.Tiers.IRON, new Item.Properties().rarity(net.minecraft.world.item.Rarity.UNCOMMON).durability(500)
+            .attributes(net.minecraft.world.item.SwordItem.createAttributes(net.minecraft.world.item.Tiers.IRON, 5, -2.8F).withModifierAdded(net.minecraft.world.entity.ai.attributes.Attributes.ENTITY_INTERACTION_RANGE,
+                    new net.minecraft.world.entity.ai.attributes.AttributeModifier(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("rallyguard", "fuscina_reach"), 1.5D, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE), net.minecraft.world.entity.EquipmentSlotGroup.MAINHAND)
+                    .withModifierAdded(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_KNOCKBACK, new net.minecraft.world.entity.ai.attributes.AttributeModifier(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("rallyguard", "fuscina_push"), 0.8D, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE), net.minecraft.world.entity.EquipmentSlotGroup.MAINHAND))));
+    public static final DeferredHolder<Item, Item> NET = REGISTER.register("arena_net", () -> new net.hfstack.rallyguard.friends.Gladiators.NetItem(new Item.Properties().durability(64)));
+    private static final java.util.Map<net.hfstack.rallyguard.friends.Gladiators.Mail, DeferredHolder<Item, Item>> BARDINGS = new java.util.EnumMap<>(net.hfstack.rallyguard.friends.Gladiators.Mail.class);
+
+    static {
+        for (var m : net.hfstack.rallyguard.friends.Gladiators.Mail.values()) BARDINGS.put(m, REGISTER.register("beast_mail_" + m.name().toLowerCase(java.util.Locale.ROOT), () -> new net.hfstack.rallyguard.friends.Gladiators.BardingItem(m, new Item.Properties().stacksTo(8))));
+    }
+
+    public static Item barding(net.hfstack.rallyguard.friends.Gladiators.Mail m) {
+        return BARDINGS.get(m).get();
+    }
+
     public static final DeferredHolder<Item, Item> TANDEM_SADDLE = REGISTER.register("tandem_saddle", () -> new Item(new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.UNCOMMON)) {
         @Override
         public void appendHoverText(net.minecraft.world.item.ItemStack stack, TooltipContext context, java.util.List<net.minecraft.network.chat.Component> lines, net.minecraft.world.item.TooltipFlag flag) {
@@ -172,6 +197,11 @@ public final class ModItems {
             event.accept(BONE_STAFF.get());
             event.accept(SCEPTRE.get());
             event.accept(TANDEM_SADDLE.get());
+            event.accept(RAMROD.get());
+            event.accept(GLADIUS.get());
+            event.accept(FUSCINA.get());
+            event.accept(NET.get());
+            BARDINGS.values().forEach(o -> event.accept(o.get()));
             OUTFITS.values().forEach(o -> event.accept(o.get()));
             SEALS.values().forEach(o -> event.accept(o.get()));
             event.accept(PARACHUTE.get());

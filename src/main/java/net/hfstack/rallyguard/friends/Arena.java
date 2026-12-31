@@ -38,6 +38,7 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.npc.AbstractVillager;
 import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.AbstractBannerBlock;
@@ -662,6 +663,12 @@ public final class Arena {
             if (t > 0) net.hfstack.rallyguard.campaign.Kit.give(p, new ItemStack(net.hfstack.rallyguard.item.ModItems.TRIBUTE.get()), t);
         }
         announce(level, m.site, text("gauntlet_wave", m.wave, WAVES, e, t));
+        if (p != null && (m.wave == 4 || m.wave >= WAVES)) { // the public throws down something to fight with
+            Item[] prize = {net.hfstack.rallyguard.item.ModItems.GLADIUS.get(), net.hfstack.rallyguard.item.ModItems.FUSCINA.get(), net.hfstack.rallyguard.item.ModItems.NET.get()};
+            ItemStack s = new ItemStack(prize[level.random.nextInt(prize.length)]);
+            if (m.wave >= WAVES) s = net.minecraft.world.item.enchantment.EnchantmentHelper.enchantItem(level.random, s, 28, level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).listElements().map(h -> (net.minecraft.core.Holder<net.minecraft.world.item.enchantment.Enchantment>) h));
+            net.hfstack.rallyguard.campaign.Kit.give(p, s, 1);
+        }
         if (m.wave >= WAVES) {
             title(level, m.site, text("champions"));
             sound(level, m.site, SoundEvents.UI_TOAST_CHALLENGE_COMPLETE);

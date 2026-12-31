@@ -122,6 +122,10 @@ public final class UniformLayer extends RenderLayer<Guard, HumanoidModel<Guard>>
         @SubscribeEvent
         @SuppressWarnings({"unchecked", "rawtypes"})
         public static void addLayers(EntityRenderersEvent.AddLayers event) {
+            for (var type : event.getEntityTypes()) { // mail for beasts: whatever isn't shaped like a person
+                if (event.getRenderer(type) instanceof LivingEntityRenderer beast && beast.getModel() != null && !(beast.getModel() instanceof HumanoidModel)
+                        && !(beast.getModel() instanceof net.minecraft.client.model.VillagerModel)) beast.addLayer(new BardingLayer(beast));
+            }
             EntityRenderer<?> renderer = event.getRenderer(GuardEntityType.GUARD.get());
             if (renderer instanceof LivingEntityRenderer living && living.getModel() instanceof HumanoidModel) {
                 living.addLayer(new OutfitLayer((RenderLayerParent<Guard, HumanoidModel<Guard>>) living));

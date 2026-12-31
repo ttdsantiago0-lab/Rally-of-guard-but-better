@@ -116,6 +116,7 @@ public final class Kin {
                 if (c == Culture.PLAINS) h.setBodyArmorItem(new ItemStack(Items.IRON_HORSE_ARMOR));
                 else if (c == Culture.DESERT) h.setBodyArmorItem(new ItemStack(Items.GOLDEN_HORSE_ARMOR));
             }
+            if (c == Culture.SNOW || c == Culture.WILD || c == Culture.FOREST) net.hfstack.rallyguard.friends.Gladiators.harness(m, net.hfstack.rallyguard.friends.Gladiators.Mail.IRON);
             var size = m.getAttribute(Attributes.SCALE);
             if (size != null && m.getBbWidth() < 1.5F && c == Culture.SNOW) size.setBaseValue(1.15D);
             return m;

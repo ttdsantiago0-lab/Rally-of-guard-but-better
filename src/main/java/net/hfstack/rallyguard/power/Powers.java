@@ -49,10 +49,10 @@ import java.util.UUID;
  * campaign panel or {@code /poder}. It lasts seconds and rests a minute (less with rank), so the moment is the skill.
  */
 public final class Powers {
-    public enum Role {ENGINEER, NECROMANCER, MAGE, MEDIC, BOMBER, RIDER, SHIELD, ARCHER, SWORD}
+    public enum Role {ENGINEER, NECROMANCER, MAGE, MEDIC, BOMBER, GUNNER, RIDER, SHIELD, ARCHER, SWORD}
 
     static final int REST = 20 * 60;
-    private static final double REACH = 48.0D;
+    private static final double REACH = 64.0D;
     private static final Map<UUID, Long> READY = new HashMap<>();
 
     public static Role role(Guard g) {
@@ -61,6 +61,7 @@ public final class Powers {
         if (Schools.is(g)) return Role.MAGE;
         if (Medic.healing(g.getOffhandItem())) return Role.MEDIC;
         if (net.hfstack.rallyguard.friends.Bomber.carries(g)) return Role.BOMBER;
+        if (net.hfstack.rallyguard.campaign.Gunner.is(g)) return Role.GUNNER;
         if (g.getVehicle() instanceof LivingEntity) return Role.RIDER;
         if (g.getOffhandItem().getItem() instanceof ShieldItem) return Role.SHIELD;
         return shoots(g.getMainHandItem()) ? Role.ARCHER : Role.SWORD;
@@ -118,6 +119,10 @@ public final class Powers {
         LivingEntity target = g.getTarget() != null && g.getTarget().isAlive() ? g.getTarget() : null;
         Vec3 at = g.position();
         switch (role) {
+            case GUNNER -> { // The barrage: every machine around loaded at once on that spot, and a shot of their own
+                Vec3 to = aim != null && aim.distanceTo(at) > 8.0D ? aim : target != null ? target.position() : null;
+                return to != null && net.hfstack.rallyguard.campaign.Gunner.barrage(level, g, owner, to, rank);
+            }
             case SHIELD -> { // The wall: whoever stands by it takes much less
                 for (LivingEntity e : Sides.friends(level, owner, at, 4.5D)) e.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 160 + 20 * rank, 1));
                 g.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 160, 1));

@@ -130,10 +130,13 @@ public final class Panel {
         }
         if (net.neoforged.fml.ModList.get().isLoaded("createbigcannons")) row(Kit.text("panel.cannon"), "go", "/ingeniero canon");
         row(Kit.text("panel.catapult"), "build", "/ingeniero catapulta", "fire", "/ingeniero catapulta fuego");
+        row(Kit.text("panel.turret"), "build", "/ingeniero torreta", "radar", "/ingeniero radar", "take_down", "/ingeniero catapulta quitar");
         row(Kit.text("panel.ship"), "ship", "/ingeniero barco ", "dock", "/ingeniero muelle");
         if (Blueprints.installed()) row(Kit.text("panel.mill"), "build", "/ingeniero molino");
         row(Kit.text("panel.coliseum"), "build", "/obra coliseo", "small", "/obra coliseo chico");
         row(Kit.text("panel.bazaar"), "build", "/obra mercado");
+        row(Kit.text("panel.wall"), "build", "/obra muralla");
+        row(Kit.text("panel.hamlet"), "build", "/obra aldea", "house", "/obra casa ");
         if (posted > 0) row(Kit.text("panel.free"), "go", "/ingeniero libre");
     }
 

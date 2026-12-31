@@ -89,11 +89,16 @@ public final class Grand {
     @SubscribeEvent
     public void onRegister(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal("obra").then(Commands.literal("coliseo").executes(c -> order(c, Work.AMPHITHEATRE)).then(Commands.literal("chico").executes(c -> order(c, Work.COLISEUM))))
-                .then(Commands.literal("mercado").executes(c -> order(c, Work.BAZAAR))));
+                .then(Commands.literal("mercado").executes(c -> order(c, Work.BAZAAR)))
+                .then(Commands.literal("aldea").executes(c -> order(c, Work.HAMLET)))
+                .then(Commands.literal("muralla").executes(c -> RallyConfig.on(RallyConfig.WORKS) ? Walls.order(c.getSource().getPlayerOrException()) : Kit.fail(c.getSource().getPlayerOrException(), "off")))
+                .then(Commands.literal("casa").then(Commands.argument("tipo", com.mojang.brigadier.arguments.StringArgumentType.word())
+                        .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(Arrays.stream(Hamlet.House.values()).map(h -> h.name().toLowerCase(java.util.Locale.ROOT)), b)).executes(c -> order(c, Work.HOUSE)))));
     }
 
     enum Work {
-        AMPHITHEATRE(Amphitheatre.REACH_X, Amphitheatre.REACH_Z, 128, 28), COLISEUM(Coliseum.REACH, Coliseum.REACH, 64, 14), BAZAAR(Bazaar.REACH, Bazaar.REACH, 24, 7);
+        AMPHITHEATRE(Amphitheatre.REACH_X, Amphitheatre.REACH_Z, 128, 28), COLISEUM(Coliseum.REACH, Coliseum.REACH, 64, 14), BAZAAR(Bazaar.REACH, Bazaar.REACH, 24, 7),
+        HAMLET(Hamlet.REACH, Hamlet.REACH, 96, 14), HOUSE(4, 4, 12, 1);
 
         final int rx, rz, emeralds, tribute;
 
@@ -112,6 +117,7 @@ public final class Grand {
         var ahead = p.getDirection();
         BlockPos mid = p.blockPosition().relative(ahead, (ahead.getAxis() == net.minecraft.core.Direction.Axis.X ? w.rx : w.rz) + 3);
         int emeralds = w.emeralds, tribute = w.tribute;
+        Hamlet.House house = w == Work.HOUSE ? Arrays.stream(Hamlet.House.values()).filter(h -> h.name().equalsIgnoreCase(com.mojang.brigadier.arguments.StringArgumentType.getString(c, "tipo"))).findFirst().orElse(Hamlet.House.CASA) : null;
         for (int x = -w.rx - 6; x <= w.rx + 6; x += 8) for (int z = -w.rz - 6; z <= w.rz + 6; z += 8) if (!level.isLoaded(mid.offset(x, 0, z))) return Kit.fail(p, "work.far");
         Integer y = ground(level, mid, w.rx, w.rz);
         if (y == null) return Kit.fail(p, "work.uneven", w.rx * 2 + 1);
@@ -119,14 +125,28 @@ public final class Grand {
         BlockPos bad = built(level, base, w.rx, w.rz);
         if (bad != null) return Kit.fail(p, "work.built", bad.getX(), bad.getY(), bad.getZ());
         for (int x = -w.rx; x <= w.rx; x += w.rx) for (int z = -w.rz; z <= w.rz; z += w.rz) if (!allowed(level, p, base.offset(x, -1, z))) return Kit.fail(p, "protected");
-        if (!p.hasInfiniteMaterials()) {
-            if (p.getInventory().countItem(Items.EMERALD) < emeralds || Kit.tribute(p) < tribute) return Kit.fail(p, "work.poor", emeralds, tribute);
-            p.getInventory().clearOrCountMatchingItems(s -> s.is(Items.EMERALD), emeralds, p.inventoryMenu.getCraftSlots());
-            Kit.pay(p, tribute);
+        if (!charge(p, emeralds, tribute)) return Kit.fail(p, "work.poor", emeralds, tribute);
+        if (w == Work.HOUSE) {
+            UUID owner = p.getUUID();
+            raise(level, base, Hamlet.house(Bands.culture(level, base), house, ahead.getOpposite()), () -> Hamlet.settle(level, base.relative(ahead.getOpposite(), 6), owner, house == Hamlet.House.ESTABLO ? 0 : house == Hamlet.House.CASA ? 2 : 1));
+            return Kit.ok(p, "work.house");
         }
         raise(level, base, w, p.getUUID(), p.getGameProfile().getName());
-        Chronicle.add(level, w == Work.BAZAAR ? "bazaar" : "coliseum", p.getGameProfile().getName());
-        return Kit.ok(p, w == Work.BAZAAR ? "work.bazaar" : "work.coliseum");
+        Chronicle.add(level, w == Work.BAZAAR ? "bazaar" : w == Work.HAMLET ? "hamlet" : "coliseum", p.getGameProfile().getName());
+        return Kit.ok(p, w == Work.BAZAAR ? "work.bazaar" : w == Work.HAMLET ? "work.hamlet" : "work.coliseum");
+    }
+
+    static boolean charge(ServerPlayer p, int emeralds, int tribute) {
+        if (p.hasInfiniteMaterials()) return true;
+        if (p.getInventory().countItem(Items.EMERALD) < emeralds || Kit.tribute(p) < tribute) return false;
+        p.getInventory().clearOrCountMatchingItems(s -> s.is(Items.EMERALD), emeralds, p.inventoryMenu.getCraftSlots());
+        Kit.pay(p, tribute);
+        return true;
+    }
+
+    static void raise(ServerLevel level, BlockPos base, Plan plan, Runnable done) {
+        roots(level, base, plan);
+        SITES.add(new Site(level, base, plan, done));
     }
 
     static void raise(ServerLevel level, BlockPos base, Work w, UUID owner, String name) {
@@ -135,6 +155,7 @@ public final class Grand {
             case AMPHITHEATRE -> Amphitheatre.draw(stone);
             case COLISEUM -> Coliseum.draw(stone);
             case BAZAAR -> Bazaar.draw(stone);
+            case HAMLET, HOUSE -> Hamlet.draw(stone);
         };
         roots(level, base, plan);
         SITES.add(new Site(level, base, plan, () -> {
@@ -142,6 +163,7 @@ public final class Grand {
                 case AMPHITHEATRE -> Amphitheatre.finish(level, base, owner);
                 case COLISEUM -> Coliseum.finish(level, base, owner);
                 case BAZAAR -> Bazaar.finish(level, base, owner, name);
+                case HAMLET, HOUSE -> Hamlet.settle(level, base, owner, 8);
             }
         }));
     }
@@ -184,7 +206,7 @@ public final class Grand {
         return null;
     }
 
-    private static boolean allowed(ServerLevel level, ServerPlayer p, BlockPos q) {
+    static boolean allowed(ServerLevel level, ServerPlayer p, BlockPos q) {
         return level.mayInteract(p, q) && !NeoForge.EVENT_BUS.post(new BlockEvent.BreakEvent(level, q, level.getBlockState(q), p)).isCanceled();
     }
 

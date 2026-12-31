@@ -13,6 +13,7 @@
     "FarMobMixin",
     "CriterionInvoker",
     "AirTimeAccessor",
+    "ArrowPierce",
     "sim.MobAiLodMixin",
     "sim.GuardMeleeSyncMixin"
   ],

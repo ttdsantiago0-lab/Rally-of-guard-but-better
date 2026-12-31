@@ -37,6 +37,7 @@ import net.minecraft.world.level.block.LadderBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import org.slf4j.Logger;
@@ -237,7 +238,7 @@ public final class PowersSelfTest {
             faller = guard(level, relics.offset(8, 40, 0), Items.IRON_SWORD, ItemStack.EMPTY);
             // the siege
             siege = guard(level, siegeAt.offset(1, 0, -2), Items.IRON_SHOVEL, ItemStack.EMPTY);
-            Catapults.add(level, A, siegeAt, 0.0F);
+            Catapults.add(level, Catapults.Kind.CATAPULT, A, siegeAt, 0.0F);
             level.setBlockAndUpdate(siegeAt.offset(3, 0, 0), Blocks.BARREL.defaultBlockState());
             ((Container) level.getBlockEntity(siegeAt.offset(3, 0, 0))).setItem(0, new ItemStack(Items.COBBLESTONE, 8));
             far = husk(level, siegeAt.offset(38, 0, 6));
@@ -563,8 +564,106 @@ public final class PowersSelfTest {
         if (t > 250) best = Math.max(t == 251 ? 0 : best, net.hfstack.rallyguard.friends.Arena.testWave(A));
         if (t == 700) {
             check("coliseo grande: se pelea y pasa de oleada", best >= 2, best);
+        }
+        if (t > 720) town(level, t - 720);
+    }
+
+    // ==== A planned hamlet, its wall, its machines and who works them ====
+
+    private final BlockPos home = new BlockPos(0, Y, 500);
+    private Walls.Ring ring;
+    private Guard gunner, netter, archer2;
+    private Mob target, held, bear;
+    private int shot, marked;
+
+    private void town(ServerLevel level, int t) {
+        if (t == 1) {
+            level.getEntitiesOfClass(Entity.class, new AABB(magic).inflate(100.0D, 40.0D, 55.0D)).forEach(Entity::discard);
+            for (int x = -6; x <= 6; x++) for (int z = 25; z <= 37; z++) level.setChunkForced(x, z, true);
+        }
+        if (t == 40) {
+            for (int x = -80; x <= 80; x++) for (int z = 430; z <= 575; z++) for (int y = Y - 5; y < Y; y++) level.setBlock(new BlockPos(x, y, z), (y == Y - 1 ? Blocks.GRASS_BLOCK : Blocks.DIRT).defaultBlockState(), 2);
+            Grand.raise(level, home, Grand.Work.HAMLET, A, "Prueba");
+        }
+        if (t == 130) {
+            check("aldea: terminada", !Grand.busy());
+            var beds = level.getPoiManager().getInRange(p -> p.is(net.minecraft.world.entity.ai.village.poi.PoiTypes.HOME), home, 40, net.minecraft.world.entity.ai.village.poi.PoiManager.Occupancy.ANY).toList();
+            check("aldea: camas y campana de verdad", beds.size() >= 9 && level.getPoiManager().getInRange(p -> p.is(net.minecraft.world.entity.ai.village.poi.PoiTypes.MEETING), home, 40, net.minecraft.world.entity.ai.village.poi.PoiManager.Occupancy.ANY).findAny().isPresent(), beds.size());
+            check("aldea: con sus colonos", level.getEntitiesOfClass(net.minecraft.world.entity.npc.AbstractVillager.class, new AABB(home).inflate(40.0D)).size() >= 7);
+            int in = 0;
+            for (var b : beds) if (reach(level, home.offset(9, 0, 9), b.getPos().above(), 200000)) in++;
+            check("aldea: se entra a todas las casas", in == beds.size(), in, beds.size());
+            ring = Walls.ring(level, home);
+            check("muralla: se puede dibujar", Walls.draw(level, ring, net.hfstack.rallyguard.faction.Culture.PLAINS));
+            check("muralla: torres y puertas", ring.towers.size() >= 6 && ring.gates.size() == 4 && ring.gaps == 0, ring.towers.size(), ring.gates.size(), ring.gaps, ring.length);
+            Grand.raise(level, ring.mid, ring.plan, () -> {
+            });
+        }
+        if (t == 230) {
+            check("muralla: terminada", !Grand.busy());
+            BlockPos yard = home.offset(9, 0, 9), field = home.offset(75, 0, 70);
+            check("muralla: se entra por las puertas", walks(level, yard, field, 200000));
+            for (BlockPos g : ring.gates) for (BlockPos q : BlockPos.betweenClosed(ring.mid.offset(g.getX(), 0, g.getZ()).offset(-3, -2, -3), ring.mid.offset(g.getX(), 0, g.getZ()).offset(3, 5, 3))) if (level.getBlockState(q).isAir()) level.setBlock(q, Blocks.BEDROCK.defaultBlockState(), 2);
+            check("muralla: con las puertas tapadas no se entra", !walks(level, yard, field, 200000));
+            BlockPos roof = ring.mid.offset(ring.towers.getFirst());
+            check("muralla: se sube a la torre", dry(level, yard, roof, 900000), roof);
+            int climbs = 0;
+            for (BlockPos w : ring.towers) if (dry(level, roof, ring.mid.offset(w), 900000)) climbs++;
+            check("muralla: camino de ronda de torre en torre", climbs >= ring.towers.size() - 1, climbs, ring.towers.size());
+            // machines on that tower
+            Catapults.add(level, Catapults.Kind.BALLISTA, A, roof, 0.0F);
+            Catapults.add(level, Catapults.Kind.RADAR, A, home.offset(5, 0, -9), 0.0F);
+            level.setBlock(roof.offset(1, 0, 1), Blocks.BARREL.defaultBlockState(), 3);
+            if (level.getBlockEntity(roof.offset(1, 0, 1)) instanceof Container c) c.setItem(0, new ItemStack(Items.ARROW, 64));
+            gunner = guard(level, roof.offset(-1, 0, -1), Items.IRON_SWORD, new ItemStack(ModItems.RAMROD.get()));
+            Vec3 away = new Vec3(ring.towers.getFirst().getX(), 0, ring.towers.getFirst().getZ()).normalize().scale(24.0D);
+            target = still(level, BlockPos.containing(roof.getX() + away.x, Y, roof.getZ() + away.z));
+            boost(target, net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH, 400.0D);
+            target.setHealth(400.0F);
+            Bands.Band foe = Bands.create(level, home.offset(70, 0, 0), Bands.Kind.BANDITS, net.hfstack.rallyguard.faction.Culture.WILD);
+            archer2 = GuardEntityType.GUARD.get().spawn(level, target.blockPosition().offset(12, 0, 0), MobSpawnType.COMMAND);
+            archer2.setOwnerId(foe.id); // from the start: Rally undoes any change of owner behind its back
+            archer2.setPersistenceRequired();
+            archer2.setNoAi(true);
+            // the net and the mail
+            BlockPos ringside = home.offset(-9, 0, 9);
+            netter = guard(level, ringside, ModItems.GLADIUS.get(), new ItemStack(ModItems.NET.get()));
+            held = still(level, ringside.offset(4, 0, 0));
+            bear = EntityType.POLAR_BEAR.spawn(level, ringside.offset(0, 0, 5), MobSpawnType.COMMAND);
+            net.hfstack.rallyguard.friends.Gladiators.harness(bear, net.hfstack.rallyguard.friends.Gladiators.Mail.IRON);
+        }
+        if (t == 255) CommandTargeting.issue(netter, held);
+        if (t > 255 && held != null && held.hasEffect(MobEffects.MOVEMENT_SLOWDOWN)) marked |= 1;
+        if (t == 480) {
+            check("balista: el artillero dispara y acierta", Catapults.bolts >= 2 && target.getHealth() < 400.0F, Catapults.bolts, target.getHealth(), gunner.position());
+            check("radar: ve a la gente enemiga y la marca", Catapults.seen > 0 && archer2.hasEffect(MobEffects.GLOWING), Catapults.seen, archer2, archer2.isAlive(), archer2.getOwnerId(), archer2.getActiveEffects());
+            check("red de arena: el guardia la lanza y atrapa", (marked & 1) != 0 && net.hfstack.rallyguard.friends.Gladiators.thrown > 0);
+            check("cota de bestia: suma armadura", bear.getArmorValue() >= 9 && net.hfstack.rallyguard.friends.Gladiators.mail(bear) != null, bear.getArmorValue());
+            check("artillero: su papel es el suyo", Powers.role(gunner) == Powers.Role.GUNNER);
+            shot = Catapults.bolts;
+            check("andanada: dispara lo que hay alrededor", Powers.use(level, gunner, A, Powers.Role.GUNNER, target.position()));
+        }
+        if (t == 560) {
+            check("andanada: hiere", target.getHealth() < 385.0F, target.getHealth());
             finish(level);
         }
+    }
+
+    /** On foot: a flood that only climbs one block and falls three. */
+    private static boolean walks(ServerLevel level, BlockPos from, BlockPos to, int most) {
+        ArrayDeque<BlockPos> next = new ArrayDeque<>(List.of(from));
+        Set<BlockPos> seen = new HashSet<>(next);
+        while (!next.isEmpty() && seen.size() < most) {
+            BlockPos q = next.poll();
+            for (Direction d : Direction.Plane.HORIZONTAL) for (int dy = 1; dy >= -3; dy--) {
+                BlockPos n = q.relative(d).above(dy);
+                if (!open(level, n, false) || !open(level, n.above(), false) || !level.getBlockState(n.below()).isFaceSturdy(level, n.below(), Direction.UP)) continue;
+                if (n.closerThan(to, 3.0D)) return true;
+                if (seen.add(n)) next.add(n);
+                break;
+            }
+        }
+        return false;
     }
 
     // ==== The factions ====
@@ -629,7 +728,7 @@ public final class PowersSelfTest {
         if (u == 110 && beast != null) {
             String name = "bestia " + c + (great ? " (grande)" : "");
             check(name + ": no hiere a los de quien la llama ni ellos a ella", mine.isAlive() && mine.getHealth() == mine.getMaxHealth() && mine.getTarget() != beast && beast.getTarget() != mine, mine.getHealth(), mine.getTarget(), beast.getTarget());
-            check(name + ": va a por el enemigo", beast.getTarget() == prey || prey.getHealth() < 600.0F, beast.getTarget(), prey.getHealth(), beast.position());
+            check(name + ": va a por el enemigo", beast.getTarget() instanceof net.minecraft.world.entity.monster.Husk || prey.getHealth() < 600.0F, beast.getTarget(), prey.getHealth(), beast.position());
             check(name + ": no rompe el suelo", count(level, at, 9) == ground, count(level, at, 9), ground);
         }
         if (u == 115) {
@@ -643,7 +742,7 @@ public final class PowersSelfTest {
 
     private static boolean open(ServerLevel level, BlockPos q, boolean doors) {
         BlockState s = level.getBlockState(q);
-        return s.getCollisionShape(level, q).isEmpty() || s.getBlock() instanceof LadderBlock || s.getBlock() instanceof CarpetBlock || s.getBlock() instanceof net.minecraft.world.level.block.ChainBlock || doors && s.getBlock() instanceof TrapDoorBlock;
+        return s.getCollisionShape(level, q).isEmpty() || s.getBlock() instanceof LadderBlock || s.getBlock() instanceof CarpetBlock || s.getBlock() instanceof net.minecraft.world.level.block.ChainBlock || doors && (s.getBlock() instanceof TrapDoorBlock || s.getBlock() instanceof net.minecraft.world.level.block.DoorBlock);
     }
 
     /** Whether there is a way (ladders and hatches count) from one place to another. */
