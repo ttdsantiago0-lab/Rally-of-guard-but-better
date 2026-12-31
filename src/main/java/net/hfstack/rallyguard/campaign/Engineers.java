@@ -41,26 +41,29 @@ import java.util.*;
  * 2026-12-30 (D-0026, VETERANIA.md §6): the engineer - an owned guard with a shovel in either hand. {@code /ingeniero puente}
  * bridges the gap ahead of the player (up to {@value #GAP} blocks, two wide, gone by itself in 8 minutes);
  * {@code /ingeniero parapeto} puts five sandbags across the player's front, from its backpack or a container within 8
- * blocks. By itself, it digs its way out (earth only) when it can't get to its post. Never houses or walls (David). Every
+ * blocks; {@code trinchera} digs a trench of {@value #TRENCH}; {@code plano} builds a Create schematic ({@link Blueprints});
+ * {@code manivela} and {@code canon} post it at a machine ({@link Duties}); {@code libre} ends that. By itself, it digs its way out (earth only) when it can't get to its post. Never houses or walls (David). Every
  * block is placed in the owner's name, so claims say no.
  */
 public final class Engineers {
     static final int GAP = 6;
     private static final int WIDE = 5;
+    private static final int TRENCH = 9;
 
     private static final class Job {
         final ServerLevel level;
         final UUID guard, owner;
         final Deque<BlockPos> todo;
-        final boolean bags;
+        final boolean bags, dig;
         int waited, placed;
 
-        Job(ServerLevel level, UUID guard, UUID owner, Collection<BlockPos> todo, boolean bags) {
+        Job(ServerLevel level, UUID guard, UUID owner, Collection<BlockPos> todo, boolean bags, boolean dig) {
             this.level = level;
             this.guard = guard;
             this.owner = owner;
             this.todo = new ArrayDeque<>(todo);
             this.bags = bags;
+            this.dig = dig;
         }
     }
 
@@ -75,23 +78,71 @@ public final class Engineers {
     @SubscribeEvent
     public void onRegister(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal("ingeniero")
-                .then(Commands.literal("puente").executes(c -> order(c, false)))
-                .then(Commands.literal("parapeto").executes(c -> order(c, true))));
+                .then(Commands.literal("puente").executes(c -> order(c, "puente")))
+                .then(Commands.literal("parapeto").executes(c -> order(c, "parapeto")))
+                .then(Commands.literal("trinchera").executes(c -> order(c, "trinchera")))
+                .then(Commands.literal("plano").executes(c -> order(c, "plano")))
+                .then(Commands.literal("manivela").executes(c -> order(c, "manivela")))
+                .then(Commands.literal("canon").executes(c -> order(c, "canon")))
+                .then(Commands.literal("libre").executes(Engineers::release)));
     }
 
-    private static int order(CommandContext<CommandSourceStack> c, boolean bags) throws CommandSyntaxException {
+    /** An engineer at the player's orders that isn't in the middle of something: a selected one first, then the nearest. */
+    @Nullable
+    private static Guard idle(ServerPlayer p) {
+        Set<UUID> selected = net.hfstack.rallyguard.order.CommanderSelection.of(p.getUUID());
+        return p.serverLevel().getEntitiesOfClass(Guard.class, p.getBoundingBox().inflate(24.0D), x -> x.isAlive() && GuardOwnership.isOwnedBy(x, p.getUUID()) && is(x) && !Travel.busy(x)
+                && !Blueprints.working(x.getUUID()) && !Duties.has(x) && JOBS.stream().noneMatch(j -> j.guard.equals(x.getUUID()))).stream()
+                .min(Comparator.comparingDouble(x -> (selected.contains(x.getUUID()) ? 0.0D : 10000.0D) + x.distanceToSqr(p))).orElse(null);
+    }
+
+    private static int order(CommandContext<CommandSourceStack> c, String what) throws CommandSyntaxException {
         ServerPlayer p = c.getSource().getPlayerOrException();
         if (!RallyConfig.on(RallyConfig.ENGINEERS)) return Kit.fail(p, "off");
         ServerLevel level = p.serverLevel();
-        Guard g = level.getEntitiesOfClass(Guard.class, p.getBoundingBox().inflate(24.0D), x -> x.isAlive() && GuardOwnership.isOwnedBy(x, p.getUUID()) && is(x) && !Travel.busy(x)
-                && JOBS.stream().noneMatch(j -> j.guard.equals(x.getUUID()))).stream().min(Comparator.comparingDouble(x -> x.distanceToSqr(p))).orElse(null);
+        Guard g = idle(p);
         if (g == null) return Kit.fail(p, "engineer.none");
-        List<BlockPos> todo = bags ? parapet(level, p.blockPosition(), p.getDirection()) : gap(level, p.blockPosition(), p.getDirection());
-        if (todo.isEmpty()) return Kit.fail(p, bags ? "engineer.no_room" : "engineer.no_gap", GAP);
+        if (what.equals("plano")) return Blueprints.order(p, g);
+        if (what.equals("manivela") || what.equals("canon")) return Duties.order(p, g, what.equals("canon"));
+        boolean bags = what.equals("parapeto"), dig = what.equals("trinchera");
+        if (dig && !level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)) return Kit.fail(p, "off");
+        List<BlockPos> todo = bags ? parapet(level, p.blockPosition(), p.getDirection()) : dig ? trench(level, p.blockPosition(), p.getDirection()) : gap(level, p.blockPosition(), p.getDirection());
+        if (todo.isEmpty()) return Kit.fail(p, bags ? "engineer.no_room" : dig ? "engineer.no_earth" : "engineer.no_gap", GAP);
         if (bags && bags(level, g) == 0) return Kit.fail(p, "engineer.no_bags");
-        JOBS.add(new Job(level, g.getUUID(), p.getUUID(), todo, bags));
+        JOBS.add(new Job(level, g.getUUID(), p.getUUID(), todo, bags, dig));
         CommandTargeting.disengage(g);
-        return Kit.ok(p, bags ? "engineer.parapet" : "engineer.bridge", g.getDisplayName(), todo.size());
+        return Kit.ok(p, bags ? "engineer.parapet" : dig ? "engineer.trench" : "engineer.bridge", g.getDisplayName(), todo.size());
+    }
+
+    private static int release(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        ServerPlayer p = c.getSource().getPlayerOrException();
+        int n = 0;
+        for (Guard g : p.serverLevel().getEntitiesOfClass(Guard.class, p.getBoundingBox().inflate(24.0D), x -> GuardOwnership.isOwnedBy(x, p.getUUID()) && Duties.has(x))) {
+            Duties.clear(g);
+            GuardModes.follow(g);
+            n++;
+        }
+        return n == 0 ? Kit.fail(p, "duty.nobody") : Kit.ok(p, "duty.free", n);
+    }
+
+    /** A line of earth across the player's front, one block deep: a guard in it shows only its head and shoulders. */
+    static List<BlockPos> trench(ServerLevel level, BlockPos from, Direction ahead) {
+        List<BlockPos> out = new ArrayList<>();
+        BlockPos line = from.relative(ahead, 2);
+        for (int i = -TRENCH / 2; i <= TRENCH / 2; i++) {
+            BlockPos p = line.relative(ahead.getClockWise(), i);
+            for (int dy = 2; dy >= -4; dy--) {
+                BlockPos q = p.above(dy);
+                if (level.getBlockState(q).getCollisionShape(level, q).isEmpty()) continue;
+                if (earth(level, q) && level.getFluidState(q.above()).isEmpty() && solid(level, q.below())) out.add(q);
+                break;
+            }
+        }
+        return out;
+    }
+
+    private static boolean earth(ServerLevel level, BlockPos p) {
+        return level.getBlockState(p).is(BlockTags.MINEABLE_WITH_SHOVEL) && level.getBlockEntity(p) == null;
     }
 
     /** The planks of a two-wide bridge from the edge ahead of {@code from} to the other side, or none. */
@@ -164,6 +215,13 @@ public final class Engineers {
         }
         j.todo.poll();
         g.getLookControl().setLookAt(at.x, at.y, at.z);
+        if (j.dig) {
+            if (!earth(j.level, next) || !allowed(j.level, g, next)) return;
+            j.level.destroyBlock(next, true, g);
+            j.placed++;
+            g.swing(is(g) && g.getOffhandItem().is(ItemTags.SHOVELS) ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND);
+            return;
+        }
         if (!j.level.getBlockState(next).canBeReplaced()) return;
         BlockState s = (j.bags ? ModBlocks.SANDBAG : ModBlocks.PONTOON).get().defaultBlockState();
         if (j.bags && !takeBag(j.level, g)) {
@@ -264,7 +322,7 @@ public final class Engineers {
 
     /** Development: a job as the command would give it. */
     static void testJob(ServerLevel level, Guard g, List<BlockPos> todo, boolean bags) {
-        JOBS.add(new Job(level, g.getUUID(), GuardOwnership.getOwner(g), todo, bags));
+        JOBS.add(new Job(level, g.getUUID(), GuardOwnership.getOwner(g), todo, bags, false));
     }
 
     @Nullable
