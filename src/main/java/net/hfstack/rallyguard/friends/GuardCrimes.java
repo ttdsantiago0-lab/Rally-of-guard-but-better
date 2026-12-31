@@ -59,6 +59,7 @@ public final class GuardCrimes {
     public void onDeath(LivingDeathEvent event) {
         if (!(event.getSource().getEntity() instanceof Guard g)) return;
         LivingEntity victim = event.getEntity();
+        if (net.hfstack.rallyguard.compat.McaMobCompat.standIn(victim)) return; // a guard under its MCA villager
         if (victim instanceof AbstractVillager) book(g, victim, "kill_villager");
         else if (victim instanceof Player p && !WarRegistry.atWar(g.level(), GuardOwnership.getOwner(g), p.getUUID())) book(g, victim, "murder_player");
     }
@@ -66,7 +67,7 @@ public final class GuardCrimes {
     @SubscribeEvent
     public void onHurt(LivingDamageEvent.Post event) {
         if (!(event.getSource().getEntity() instanceof Guard g) || !(event.getEntity() instanceof AbstractVillager victim)
-                || !victim.isAlive() || event.getNewDamage() <= 0.0F) return;
+                || !victim.isAlive() || event.getNewDamage() <= 0.0F || net.hfstack.rallyguard.compat.McaMobCompat.standIn(victim)) return;
         long now = g.level().getGameTime();
         String key = GuardOwnership.getOwner(g) + "/" + victim.getUUID();
         if (now - LAST_HARM.getOrDefault(key, -HARM_COOLDOWN) < HARM_COOLDOWN) return;
@@ -87,7 +88,7 @@ public final class GuardCrimes {
         ServerPlayer player = level.getServer().getPlayerList().getPlayer(owner);
         if (player == null) return;
         boolean witnessed = !level.getEntitiesOfClass(AbstractVillager.class, victim.getBoundingBox().inflate(16.0D),
-                v -> v != victim && v.isAlive() && v.hasLineOfSight(victim)).isEmpty();
+                v -> v != victim && v.isAlive() && !net.hfstack.rallyguard.compat.McaMobCompat.standIn(v) && v.hasLineOfSight(victim)).isEmpty();
         try {
             commit.invoke(null, player, ResourceLocation.fromNamespaceAndPath("mcacrime", crime), victim, level, witnessed, 0);
             booked++;

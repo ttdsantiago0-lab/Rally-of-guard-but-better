@@ -50,7 +50,7 @@ public final class HqAlarm {
         Entity by = event.getSource().getEntity();
         if (by == null || Duels.inDuel(victim)) return;
         UUID side = GuardOwnership.getOwner(victim);
-        if (side == null && !(victim instanceof AbstractVillager)) return;
+        if (side == null && (!(victim instanceof AbstractVillager) || net.hfstack.rallyguard.compat.McaMobCompat.standIn(victim))) return;
         HqRegistry.Hq hq = nearest(level, victim.blockPosition(), side);
         if (hq == null || !hostile(by, hq.owner)) return;
         long now = level.getGameTime();

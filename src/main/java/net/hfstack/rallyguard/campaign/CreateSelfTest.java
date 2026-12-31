@@ -137,6 +137,7 @@ public final class CreateSelfTest {
             check("canon: no dispara con un amigo al lado del enemigo", foe.isAlive() && foe.getHealth() >= foe.getMaxHealth() - 0.1F, foe.getHealth());
             friend.discard();
         }
+        if (tick == 1500) LOG.info("[CREATE] enemigo: {}", Duties.why(level, bombardier, foe));
         if (tick == 1900) check("canon: en guerra, mata al guardia enemigo", !foe.isAlive(), foe.getHealth(), Duties.state(bombardier));
         if (tick == 1900) {
             check("plano: la obra es igual al modelo", !Blueprints.working(mason.getUUID()) && wrong(level).isEmpty(), Blueprints.last, wrong(level));

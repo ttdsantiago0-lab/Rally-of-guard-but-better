@@ -57,6 +57,7 @@ public final class McaMobCompat {
     private McaMobCompat() {
     }
 
+    private static final String PROXY_CLASS = "dev.otectus.mcamobcompat.bridge.GuardProxy";
     private static final String EVENT_CLASS = "dev.otectus.mcamobcompat.api.event.GuardInteractEvent";
     private static final Logger LOGGER = LogUtils.getLogger();
 
@@ -64,6 +65,34 @@ public final class McaMobCompat {
     private static Method getPlayer, getGuard, getHand, setResult;
 
     /** True when Mob Compat is installed and the bridge is listening. */
+    private static Method isProxy;
+    private static boolean looked;
+
+    /**
+     * 2026-12-31: MCA Mob Compat keeps an MCA villager standing exactly where each guard stands, to give it a face. It is not
+     * somebody: code that spares or counts villagers has to leave it out, or no bomb, spell or gun is ever used on a guard.
+     */
+    public static boolean standIn(net.minecraft.world.entity.Entity e) {
+        if (!(e instanceof net.minecraft.world.entity.npc.AbstractVillager)) return false;
+        if (!looked) {
+            looked = true;
+            if (net.neoforged.fml.ModList.get().isLoaded("mcamobcompat")) {
+                try {
+                    isProxy = java.util.Arrays.stream(Class.forName(PROXY_CLASS).getMethods())
+                            .filter(m -> m.getName().equals("isProxy") && m.getParameterCount() == 1).findFirst().orElseThrow();
+                } catch (ReflectiveOperationException | RuntimeException | LinkageError x) {
+                    LOGGER.warn("[rallyguard] MCA Mob Compat found but its GuardProxy changed: guards' stand-ins count as villagers", x);
+                }
+            }
+        }
+        if (isProxy == null) return false;
+        try {
+            return isProxy.getParameterTypes()[0].isInstance(e) && (boolean) isProxy.invoke(null, e);
+        } catch (ReflectiveOperationException x) {
+            return false;
+        }
+    }
+
     public static boolean active() {
         return active && RallyConfig.on(RallyConfig.MCA_GUARD);
     }

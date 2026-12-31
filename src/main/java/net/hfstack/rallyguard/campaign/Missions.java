@@ -108,7 +108,7 @@ public final class Missions {
         UUID victim = null;
         if (type == Type.KIDNAP) {
             Vec3 eye = p.getEyePosition(), far = eye.add(p.getViewVector(1.0F).scale(SIGHT));
-            var hit = ProjectileUtil.getEntityHitResult(level, p, eye, far, p.getBoundingBox().inflate(SIGHT), e -> e instanceof AbstractVillager && e.isAlive());
+            var hit = ProjectileUtil.getEntityHitResult(level, p, eye, far, p.getBoundingBox().inflate(SIGHT), e -> e instanceof AbstractVillager && e.isAlive() && !net.hfstack.rallyguard.compat.McaMobCompat.standIn(e));
             if (hit == null) return Kit.fail(p, "mission.no_villager");
             victim = hit.getEntity().getUUID();
             target = hit.getEntity().blockPosition();

@@ -168,7 +168,7 @@ public final class Bomber {
     /** Our side, villagers, any guard we aren't fighting, and any player who isn't the one we are fighting. */
     private static boolean spared(Guard guard, LivingEntity target, LivingEntity e) {
         UUID owner = GuardOwnership.getOwner(guard);
-        if (e == guard || ourSide(owner, e) || e instanceof AbstractVillager) return true;
+        if (e == guard || ourSide(owner, e) || e instanceof AbstractVillager && !net.hfstack.rallyguard.compat.McaMobCompat.standIn(e)) return true;
         if (e instanceof Guard other) return !CommandTargeting.isHostileGuard(guard, other);
         if (e instanceof Player p) {
             Player commander = guard.level().getPlayerByUUID(owner);

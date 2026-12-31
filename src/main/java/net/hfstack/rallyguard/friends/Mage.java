@@ -154,7 +154,7 @@ public final class Mage {
         if (d < 4.0D || d > RANGE || !g.hasLineOfSight(t)) return null;
         net.minecraft.world.phys.Vec3 from = g.getEyePosition(), to = t.getBoundingBox().getCenter();
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(from, to).inflate(SAFETY),
-                e -> e != g && e.isAlive() && (friend(level, owner, e) || e instanceof AbstractVillager))) {
+                e -> e != g && e.isAlive() && (friend(level, owner, e) || e instanceof AbstractVillager && !net.hfstack.rallyguard.compat.McaMobCompat.standIn(e)))) {
             if (e.distanceTo(t) < SAFETY || e.getBoundingBox().inflate(0.4D).clip(from, to).isPresent()) return null;
         }
         return t;

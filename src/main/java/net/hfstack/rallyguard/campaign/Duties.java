@@ -401,7 +401,7 @@ public final class Duties {
         for (LivingEntity o : level.getEntitiesOfClass(LivingEntity.class, new AABB(from, to).inflate(SPLASH), x -> x != g && x.isAlive() && !enemy(level, g, x))) {
             boolean ours = o instanceof Player q && !q.isSpectator() || o instanceof Guard || o instanceof net.minecraft.world.entity.npc.AbstractVillager
                     || o instanceof OwnableEntity pet && pet.getOwnerUUID() != null;
-            if (!ours) continue;
+            if (!ours || net.hfstack.rallyguard.compat.McaMobCompat.standIn(o)) continue;
             Vec3 c = o.getBoundingBox().getCenter();
             if (c.distanceTo(to) < SPLASH) return true;
             double k = Mth.clamp(c.subtract(from).dot(line) / length, 0.0D, 1.0D);
@@ -455,6 +455,14 @@ public final class Duties {
 
     /** Development: shots since the server started. */
     static int fired;
+
+    static String why(ServerLevel level, Guard g, LivingEntity o) {
+        Vec3 from = Vec3.atCenterOf(ON.get(g).machine).add(0.0D, 2.0D, 0.0D), to = o.getBoundingBox().getCenter();
+        StringBuilder near = new StringBuilder();
+        for (LivingEntity x : level.getEntitiesOfClass(LivingEntity.class, new AABB(from, to).inflate(SPLASH), x -> x != g && x.isAlive() && !enemy(level, g, x))) near.append(x).append(' ');
+        return "alive=" + o.isAlive() + " enemy=" + enemy(level, g, o) + " range=" + Kit.flat(from, to) + " friends=" + friends(level, g, from, to) + " near=" + near
+                + " clip=" + level.clip(new ClipContext(from.add(to.subtract(from).normalize().scale(3.0D)), to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, g)).getLocation();
+    }
 
     static String state(Guard g) {
         Post p = ON.get(g);
