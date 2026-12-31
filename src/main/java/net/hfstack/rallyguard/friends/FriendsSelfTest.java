@@ -129,6 +129,11 @@ public final class FriendsSelfTest {
             }
             phase = 35;
         }
+        if (phase == 35 && tick == 598) for (int i = 0; i < armies.size(); i++) { // the default gear has arrived by now; two carry an empty crossbow
+            armies.get(i).setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new net.minecraft.world.item.ItemStack(i % 2 == 0
+                    ? net.minecraft.world.item.Items.IRON_SWORD : net.minecraft.world.item.Items.CROSSBOW));
+            armies.get(i).setItemSlot(net.minecraft.world.entity.EquipmentSlot.OFFHAND, net.minecraft.world.item.ItemStack.EMPTY);
+        }
         if (phase == 35 && tick == 600) Arena.testMatch(level, new BlockPos(0, 200, 0), A, armies, net.minecraft.world.entity.EntityType.HUSK, 3);
         if (phase == 35 && tick > 610 && (Arena.testState(A).isEmpty() || tick > 3000)) {
             check("arena viva: 4 guardias contra 3 husks termina (" + (tick - 700) / 20 + " s de pelea, queda '" + Arena.testState(A) + "')", tick <= 3000);

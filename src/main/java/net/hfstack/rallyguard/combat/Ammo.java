@@ -89,11 +89,13 @@ public final class Ammo {
 
     /** True if at least one more shot can be paid. */
     public static boolean available(Guard guard, Predicate<ItemStack> isAmmo) {
-        return CREDIT.getOrDefault(guard.getUUID(), 0) > 0 || count(guard, isAmmo) > 0;
+        return CREDIT.getOrDefault(guard.getUUID(), 0) > 0 || count(guard, isAmmo) > 0
+                || net.hfstack.rallyguard.friends.Arena.fighting(guard); // the ring lends the ammo (2026-12-30)
     }
 
     /** Pays for {@code shots}; returns how many were actually paid (0 = dry). */
     public static int consume(Guard guard, Predicate<ItemStack> isAmmo, int shots) {
+        if (net.hfstack.rallyguard.friends.Arena.fighting(guard)) return shots; // nothing spent, no item made
         UUID id = guard.getUUID();
         int credit = CREDIT.getOrDefault(id, 0);
         int paid = Math.min(credit, shots);
