@@ -53,12 +53,14 @@ final class Camps {
 
     /** Two cloth walls and a ridge, with a log to sit on at the mouth. */
     private static void ridge(ServerLevel level, BlockPos t, Block cloth, Block log) {
-        for (int k = -1; k <= 1; k++) {
-            put(level, t.offset(-1, 0, k), cloth);
-            put(level, t.offset(1, 0, k), cloth);
-            put(level, t.offset(0, 1, k), cloth);
+        for (int k = -2; k <= 1; k++) for (int y = 0; y < 3; y++) {
+            put(level, t.offset(y - 2, y, k), cloth);
+            put(level, t.offset(2 - y, y, k), cloth);
         }
-        put(level, t.offset(2, 0, 2), log);
+        put(level, t.offset(0, 0, -2), cloth); // closed at the back
+        put(level, t.offset(0, 1, -2), cloth);
+        put(level, t.offset(0, 0, 0), Blocks.HAY_BLOCK);
+        put(level, t.offset(3, 0, 3), log);
     }
 
     /** A flat shade on four posts, open to the wind. */

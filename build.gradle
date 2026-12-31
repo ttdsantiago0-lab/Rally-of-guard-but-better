@@ -32,7 +32,13 @@ runs {
 
     client {
         systemProperty 'forge.enabledGameTestNamespaces', project.mod_id
+        if (project.hasProperty('packClient')) { // 2026-12-31: a client with a whole modpack in runs/Pack/mods, into its world "prueba"
+            workingDirectory project.file('runs/Pack')
+            jvmArguments.addAll '-Xmx5200m'
+            programArguments.addAll '--quickPlaySingleplayer', 'prueba', '--username', 'Prueba', '--width', '1280', '--height', '720'
+        }
         if (project.hasProperty('joinLocal')) { // 2026-12-30: straight into a local server, for screenshots without a person
+            if (project.hasProperty('player')) workingDirectory project.file('runs/' + project.findProperty('player')) // a second client beside the first
             programArguments.addAll '--quickPlayMultiplayer', '127.0.0.1:25565', '--username', (project.findProperty('player') ?: 'Prueba'), '--width', '1280', '--height', '720'
         }
     }

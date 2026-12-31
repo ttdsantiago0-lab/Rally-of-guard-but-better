@@ -78,7 +78,9 @@ public final class Panel {
         ListTag b = new ListTag();
         for (int i = 0; i + 1 < buttons.length; i += 2) {
             CompoundTag x = new CompoundTag();
-            x.putString("Label", json(Kit.text("panel.b." + buttons[i])));
+            String[] label = buttons[i].split(":"); // "truce:7" - what it costs goes on the button
+            MutableComponent l = Kit.text("panel.b." + label[0]);
+            x.putString("Label", json(label.length > 1 ? l.append(" (" + label[1] + ")") : l));
             x.putString("Run", buttons[i + 1]);
             b.add(x);
         }
@@ -160,8 +162,8 @@ public final class Panel {
             MutableComponent text = Kit.text("bands.line", b.name, Kit.text("bands.kind." + b.kind.name().toLowerCase(Locale.ROOT)), Kit.text("bands.culture." + b.culture.name().toLowerCase(Locale.ROOT)),
                     b.placed ? b.members.size() : b.power, Math.round(Kit.flat(p.position(), at)), Kit.heading(p.position(), at)).withStyle(hostile ? ChatFormatting.RED : ChatFormatting.GREEN);
             if (b.parent != null) row(text.append(" ").append(Kit.text("bands.holds_village").withStyle(ChatFormatting.GOLD)));
-            else if (hostile) row(text, "truce", "/faccion tregua " + b.name);
-            else if (b.kind == Bands.Kind.MILITIA) row(text, "hire", "/faccion contratar " + b.name, "ally", "/faccion aliar " + b.name);
+            else if (hostile) row(text, "truce:" + Bands.cost(b), "/faccion tregua " + b.name);
+            else if (b.kind == Bands.Kind.MILITIA) row(text, "hire:" + Bands.CONTRACT, "/faccion contratar " + b.name, "ally:" + Bands.ALLY, "/faccion aliar " + b.name);
             else row(text.append(" ").append(Kit.text("panel.at_truce").withStyle(ChatFormatting.GRAY)));
         }
         row(dim(Kit.text("panel.prices")));

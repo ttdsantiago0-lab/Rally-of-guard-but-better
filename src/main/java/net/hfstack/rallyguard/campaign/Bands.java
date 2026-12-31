@@ -77,7 +77,8 @@ public final class Bands {
             Culture.SNOW, new String[]{"Los Callados", "Colmillo Blanco", "Aliento Frío", "La Última Hoguera"},
             Culture.PLAINS, new String[]{"Casa Almendral", "Mesnada del Trigo", "Los Condes Pobres", "Espiga Negra"},
             Culture.WILD, new String[]{"Los Sin Techo", "La Banda del Puente", "Mano Sucia", "Los Perdidos"});
-    private static final int MAX_POWER = 14, TOP_POWER = 20, TAKES_TOWN = 9, MAX_TOWNS = 3, ALLY = 14, HELP = 4, SHOW = 80, KNOWN = 64, NEAR_PLAYER = 1000, MAX_NEAR = 3;
+    private static final int MAX_POWER = 14, TOP_POWER = 20, TAKES_TOWN = 9, MAX_TOWNS = 3, HELP = 4, SHOW = 80, KNOWN = 64, NEAR_PLAYER = 1000, MAX_NEAR = 3;
+    static final int ALLY = 14;
     private static final long DAY = 24000L, TRUCE = 7 * DAY, ANGER = 3 * DAY, RAID_TICKS = 9000L;
     private static final String MERC = "rallyguard:mercUntil", RAIDER = "rallyguard:raider";
 
@@ -778,7 +779,7 @@ public final class Bands {
         return n == 0 ? Kit.fail(p, "bands.none") : n;
     }
 
-    private static int cost(Band b) {
+    static int cost(Band b) {
         return 3 + b.power;
     }
 
@@ -831,7 +832,7 @@ public final class Bands {
         return 1;
     }
 
-    private static final int CONTRACT = 8, HIRED = 3, HIRED_DAYS = 3;
+    static final int CONTRACT = 8, HIRED = 3, HIRED_DAYS = 3;
 
     private static int contract(ServerPlayer p, Markets.Market m, Band b) {
         ServerLevel level = p.serverLevel();

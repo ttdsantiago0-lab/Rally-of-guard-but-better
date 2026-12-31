@@ -457,6 +457,9 @@ public class GuardCommandScreen extends Screen {
 
         this.addRenderableWidget(prev);
         this.addRenderableWidget(next);
+        // 2026-12-31: the way to the campaign panel for whoever doesn't know its key
+        this.addRenderableWidget(Button.builder(Component.translatable("gui.rallyguard.campaign.title"), b -> CampaignScreen.request())
+                .bounds(x + PANEL_W - 30 - 74, y + panelH - 24, 70, 20).build());
 
         if (batches > 1 && tab == TAB_GUARDS) {
             Button prevBatch = Button.builder(Component.literal("«"), b -> {

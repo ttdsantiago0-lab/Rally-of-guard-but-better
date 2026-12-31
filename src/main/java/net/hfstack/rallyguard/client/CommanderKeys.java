@@ -47,7 +47,7 @@ public final class CommanderKeys {
             KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_J, CATEGORY);
     /** 2026-12-31: the campaign panel. */
     public static final KeyMapping CAMPAIGN = new KeyMapping("key.rallyguard.campaign",
-            KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_K, CATEGORY);
+            KeyConflictContext.IN_GAME, net.neoforged.neoforge.client.settings.KeyModifier.SHIFT, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_J, CATEGORY); // K is Quark's rotation lock in David's pack
 
     @SubscribeEvent
     public static void register(RegisterKeyMappingsEvent event) {
