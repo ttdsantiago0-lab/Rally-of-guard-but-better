@@ -21,23 +21,27 @@ reales del paquete de David, **sin jugadores**: falta la prueba con dos clientes
 | Bombardero | `Bomber` | guardia con TNT en la mano | que Lucky TNT vuele con su propio efecto |
 | Mago | `Mage` | guardia con un libro de Ars Nouveau: lanza el hechizo escrito en él | equilibrio, animación, rol en el Libro |
 | Duelos | `Duels` | `/duelo` | |
+| Coliseo | `Arena` | `/arena crear\|equipo\|criatura\|apostar\|empezar\|estado` junto a un estandarte | probarlo con 2 jugadores; pelea de jugadores; menú |
 | Uniformes | `Uniforms`, `client/UniformLayer` | `/uniforme` con un estandarte en la mano | **nadie los ha visto en pantalla** |
 | Alarma, entregar, médico | `HqAlarm`, `GiftGuard`, `Medic` | `/entregar`, pociones arrojadizas | |
 | Rasgos raros (3) | `RareEffects` | | |
 | Crímenes de guardias | `GuardCrimes` | con MCA Crime cuentan para el dueño | el dueño debe estar conectado; secuestro por orden |
 
-- **Prueba en limpio:** `./gradlew runServer -PfriendsTest=true -Prally_mods_dir=` (43 comprobaciones).
+- **Prueba en limpio:** `./gradlew runServer -PfriendsTest=true -Prally_mods_dir=` (57 comprobaciones).
 - **Prueba con el paquete:** `PackSelfTest`, un servidor con `-Drally.friendsTest=true -Drally.packTest=true`: pone cada arma del
   paquete en un guardia, 14 monturas, los barcos y dos magos. El equipo de fábrica del guardia llega unos ticks después de
   aparecer: cualquier prueba que le dé un arma antes la pierde.
 - **Fallos que solo salieron con los mods de verdad:** las monturas de Citadel e Ice and Fire rechazan velocidades de más de 2.0
   (Rally pedía 3.0: quietas y un error en el log por intento); Small Ships rechaza a quien ya va sentado (no subía nadie).
-- **Armas, tres corridas válidas:** la última, 210 de 244; 231 pegaron en al menos una. Nunca pegaron en las tres, todas de
-  Scorched Guns: blunderbuss, brawler, doublet, fencer_thumper, lone_wonder, rg_jigsaw, rusty_gnat, scrapper, thunderhead,
-  venturi, waltz_conversion, weevil, zilk_45. Tienen munición y ven el blanco. Algunos guardias mueren o se alejan en la prueba.
-- **Monturas, sin cerrar:** caballo, camello, tusklin y amphithere, siempre desde el arreglo. Oso grizzly, dragón de Komodo, canguro,
-  elefante, gorila, tremorsaurio, candicorn e hipogrifo caminan unas corridas y otras no: **primer trabajo del viernes**. Dar
-  flechas al guardia no lo cambió. Subterranodon (voladora): el guardia muere; no se usa.
+- **Armas:** cerradas: las 264 armas de otros mods hacen daño en manos de un guardia (206 en el barrido, las otras 58 aisladas).
+  Los fallos del barrido eran del montaje: 7 s no alcanzan para recargar armas lentas (hasta 140 ticks) y los guardias se estorban.
+  Las habilidades propias (bastones, armas de Cataclysm) no están: pegan como un arma normal.
+- **Monturas, cerradas:** 12 especies, tres copias cada una, 36 de 36 llegan a su puesto (`PackTrace`). Causa: Minecraft sienta a
+  todo animal domado cuyo dueño no está conectado; `MountDriver.keepStanding` lo evita mientras un guardia lo monta.
+  Subterranodon (voladora): el guardia muere; no se usa.
+- **Servidor completo:** 130 mods, ver `docs/SERVIDOR_AMIGOS.md`.
+- **Prueba fina:** `-Drally.packTrace=id,id,last:N` (y `-Drally.packCopies=N`): armas o monturas aisladas, con traza por segundo. Las
+  órdenes de prueba van por `GuardModes`, no por `GuardPosts`: si no, Rally devuelve al guardia a su modo anterior.
 - **Infinite Railways 0.3.1 solo arranca con Railways Untold 1.2.2.** Con la 1.2.4.2 el juego se cae al cargar.
 
 ## 1. Guerra entre jugadores (primero)

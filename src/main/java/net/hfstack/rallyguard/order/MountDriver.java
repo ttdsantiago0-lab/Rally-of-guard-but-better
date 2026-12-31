@@ -368,6 +368,20 @@ public final class MountDriver {
     /** A running path whose end is this close to the wanted spot is kept as is. */
     private static final double KEEP_PATH_WITHIN = 2.5D;
 
+    /**
+     * 2026-12-30: vanilla's {@code SitWhenOrderedToGoal} sits a tamed animal down whenever its owner isn't in the level
+     * (offline, or in another dimension), order or no order - so a commander's cavalry froze under its riders as soon as he
+     * left. While a guard rides it and nobody ordered it to sit, the goals that move the animal are held off, exactly as the
+     * game does for a horse under a mob; the flags come back by themselves (Mob#updateControlFlags) once it gets off.
+     */
+    public static void keepStanding(Guard guard) {
+        if (!(guard.getVehicle() instanceof net.minecraft.world.entity.TamableAnimal t) || !t.isTame() || t.isOrderedToSit()
+                || t.getFirstPassenger() != guard || t.getOwner() != null) return;
+        t.goalSelector.setControlFlag(net.minecraft.world.entity.ai.goal.Goal.Flag.MOVE, false);
+        t.goalSelector.setControlFlag(net.minecraft.world.entity.ai.goal.Goal.Flag.JUMP, false);
+        if (t.isInSittingPose()) t.setInSittingPose(false);
+    }
+
     private static final java.util.Map<PathfinderMob, Long> FOREIGN_SINCE = new java.util.WeakHashMap<>();
     /** Citadel (Alex's Mobs, Alex's Caves) and Ice and Fire animals bring their own path finder, which refuses any speed over
      *  2.0 with an error in the log and doesn't move: at Rally's gallop (3.0) the elephant, gorilla, tusklin, tremorsaurus,

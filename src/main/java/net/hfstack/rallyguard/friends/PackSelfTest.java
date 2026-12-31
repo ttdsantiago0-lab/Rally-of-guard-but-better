@@ -40,7 +40,7 @@ public final class PackSelfTest {
     private static final Logger LOG = LogUtils.getLogger();
     static final boolean ON = Boolean.getBoolean("rally.packTest");
     private static final UUID ME = new UUID(21L, 1L);
-    private static final int WEAPON_TICKS = 750, BATCH = 49, EACH = 150, MOUNT_TICKS = 300;
+    private static final int WEAPON_TICKS = 900, BATCH = 49, EACH = 150, MOUNT_TICKS = 300;
 
     private record Pen(String id, Guard guard, LivingEntity dummy, float full, ItemStack arma) {
     }
@@ -173,7 +173,8 @@ public final class PackSelfTest {
                 && !(s.getItem() instanceof net.minecraft.world.item.BlockItem);
     }
 
-    private void weapons(ServerLevel level) {
+    /** Every modded weapon of the pack, in registry order. */
+    static List<ItemStack> all() {
         List<ItemStack> all = new ArrayList<>();
         for (var item : BuiltInRegistries.ITEM) {
             ItemStack s = item.getDefaultInstance();
@@ -183,6 +184,11 @@ public final class PackSelfTest {
                 LOG.warn("[PACK] {} no se deja leer: {}", BuiltInRegistries.ITEM.getKey(item), e.toString());
             }
         }
+        return all;
+    }
+
+    private void weapons(ServerLevel level) {
+        List<ItemStack> all = all();
         LOG.info("[PACK] {} armas encontradas", all.size());
         for (int x = 325; x < 590; x++) for (int z = -110; z < 120; z++) level.setBlock(new BlockPos(x, 199, z), Blocks.STONE.defaultBlockState(), 2);
         todo.addAll(all);
@@ -236,7 +242,7 @@ public final class PackSelfTest {
                     continue;
                 }
                 BlockPos to = at.offset(30, 0, 0);
-                GuardPosts.post(g, to);
+                net.hfstack.rallyguard.order.GuardModes.postAndMove(g, net.minecraft.world.phys.Vec3.atBottomCenterOf(to), 1.0D);
                 rides.add(new Ride(id, g, mob, to, Math.sqrt(at.distSqr(to))));
             } catch (RuntimeException e) {
                 LOG.info("[PACK] montura ERROR {} {}", id, e.toString());

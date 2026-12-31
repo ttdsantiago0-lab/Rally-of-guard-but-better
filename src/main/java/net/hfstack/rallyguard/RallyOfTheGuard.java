@@ -118,9 +118,11 @@ public final class RallyOfTheGuard {
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.friends.Medic());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.friends.GuardCrimes());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.friends.Mage());
+        NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.friends.Arena());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.friends.RareEffects());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.friends.FriendsSelfTest());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.friends.PackSelfTest());
+        NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.friends.PackTrace());
 
         // E1: Rally's own settings (config/rallyguard-common.toml).
         container.registerConfig(ModConfig.Type.COMMON, RallyConfig.SPEC);

@@ -1,0 +1,44 @@
+{
+  "values": [
+    "minecraft:zombie",
+    "minecraft:husk",
+    "minecraft:stray",
+    "minecraft:skeleton",
+    "minecraft:spider",
+    "minecraft:cave_spider",
+    "minecraft:vindicator",
+    "minecraft:pillager",
+    "minecraft:ravager",
+    "minecraft:piglin_brute",
+    "minecraft:hoglin",
+    "minecraft:wither_skeleton",
+    {
+      "id": "iceandfire:troll",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dread_knight",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:grizzly_bear",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:tusklin",
+      "required": false
+    },
+    {
+      "id": "alexscaves:vallumraptor",
+      "required": false
+    },
+    {
+      "id": "cataclysm:koboleton",
+      "required": false
+    },
+    {
+      "id": "cataclysm:deepling",
+      "required": false
+    }
+  ]
+}

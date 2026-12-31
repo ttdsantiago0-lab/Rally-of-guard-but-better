@@ -88,6 +88,7 @@ public final class FriendsSelfTest {
             run("entregar", GiftGuard::selfTest, level, at);
             run("medico", Medic::selfTest, level, at.offset(20, 0, -20));
             run("rasgos", RareEffects::selfTest, level, at.offset(20, 0, -20));
+            run("arena", Arena::selfTest, level, at.offset(-20, 0, 20));
             rules(level, at);
             // two armies of 6, 10 blocks apart, neutral
             for (int i = 0; i < 6; i++) {
@@ -118,6 +119,19 @@ public final class FriendsSelfTest {
         }
         if (phase == 3 && tick == 580) { // 6 s allied
             check("guerra viva: aliados no pelean (vida " + before + " -> " + health() + ")", health() >= before - 0.5F);
+            for (Guard g : armies) g.discard();
+            armies.clear();
+            for (int i = 0; i < 4; i++) {
+                Guard g = guard(level, new BlockPos(-30, 200, i * 2), A);
+                g.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_SWORD));
+                armies.add(g);
+            }
+            phase = 35;
+        }
+        if (phase == 35 && tick == 600) Arena.testMatch(level, new BlockPos(0, 200, 0), A, armies, net.minecraft.world.entity.EntityType.HUSK, 3);
+        if (phase == 35 && tick > 610 && (Arena.testState(A).isEmpty() || tick > 3000)) {
+            check("arena viva: 4 guardias contra 3 husks termina (" + (tick - 700) / 20 + " s de pelea, queda '" + Arena.testState(A) + "')", tick <= 3000);
+            check("arena viva: los 4 vuelven vivos y con su vida (" + alive() + ", " + health() + ")", alive() == 4 && health() >= 79.0F);
             for (Guard g : armies) g.discard();
             for (String s : lines) LOG.info("[FRIENDS] {}", s);
             LOG.info("[FRIENDS] END {} pass, {} fail", lines.stream().filter(s -> s.startsWith("PASS")).count(),

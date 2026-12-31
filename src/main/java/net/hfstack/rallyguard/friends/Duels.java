@@ -104,11 +104,12 @@ public final class Duels {
     private static final Map<UUID, Grace> GRACE = new HashMap<>();
 
     public static boolean inDuel(Entity e) {
-        return !BY_GUARD.isEmpty() && BY_GUARD.containsKey(e.getUUID());
+        return !BY_GUARD.isEmpty() && BY_GUARD.containsKey(e.getUUID()) || Arena.fighting(e); // the arena follows the same rules
     }
 
     /** True while {@code a} and {@code b} are fighting (or about to fight) each other in a duel. */
     public static boolean opponents(@Nullable Entity a, @Nullable Entity b) {
+        if (Arena.opponents(a, b)) return true;
         if (a == null || b == null || a == b || BY_GUARD.isEmpty()) return false;
         Duel d = BY_GUARD.get(a.getUUID());
         return d != null && d == BY_GUARD.get(b.getUUID());

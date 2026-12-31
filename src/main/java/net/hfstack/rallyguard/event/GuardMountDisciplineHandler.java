@@ -71,6 +71,7 @@ public final class GuardMountDisciplineHandler {
         // still gets two updates a second, spread instead of all at once).
         long t0 = net.hfstack.rallyguard.debug.Perf.t0();
         List<Guard> loaded = GuardStanceHandler.loaded(level.dimension());
+        for (Guard guard : loaded) MountDriver.keepStanding(guard);
         int phase = (int) (level.getGameTime() % DRIVE_INTERVAL_TICKS);
         for (int i = phase; i < loaded.size(); i += DRIVE_INTERVAL_TICKS) {
             Guard guard = loaded.get(i);
