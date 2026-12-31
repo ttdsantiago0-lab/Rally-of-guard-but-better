@@ -14,6 +14,7 @@
     "CriterionInvoker",
     "AirTimeAccessor",
     "ArrowPierce",
+    "BoardingAccessor",
     "sim.MobAiLodMixin",
     "sim.GuardMeleeSyncMixin"
   ],

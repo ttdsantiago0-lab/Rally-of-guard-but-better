@@ -73,6 +73,10 @@ public final class Boarding {
 
     /** Sneak + G on a vessel. */
     public static void toggle(ServerPlayer player, Entity vessel) {
+        if (player.level() instanceof ServerLevel l && !Boarders.crew(l, vessel, player.getUUID(), true).isEmpty()) {
+            Boarders.order(player, vessel); // theirs: at them
+            return;
+        }
         List<Guard> waiting = new ArrayList<>();
         for (Guard g : CommanderHotkeys.scope(player)) {
             if (!g.isPassenger() && g.distanceToSqr(vessel) <= RADIUS * RADIUS) waiting.add(g);

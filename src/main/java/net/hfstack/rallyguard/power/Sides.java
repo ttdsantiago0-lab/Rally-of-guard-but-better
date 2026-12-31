@@ -49,6 +49,10 @@ public final class Sides {
         return level.getEntitiesOfClass(LivingEntity.class, AABB.ofSize(at, r * 2, r * 2, r * 2), e -> e.isAlive() && e.position().distanceToSqr(at) <= r * r && friend(level, owner, e));
     }
 
+    public static int count(ServerLevel level, UUID owner, Vec3 at, double r) {
+        return friends(level, owner, at, r).size();
+    }
+
     static List<LivingEntity> foes(ServerLevel level, UUID owner, Vec3 at, double r) {
         return level.getEntitiesOfClass(LivingEntity.class, AABB.ofSize(at, r * 2, r * 2, r * 2), e -> e.position().distanceToSqr(at) <= r * r && foe(level, owner, e));
     }

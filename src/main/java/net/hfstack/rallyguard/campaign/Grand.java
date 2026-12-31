@@ -116,7 +116,7 @@ public final class Grand {
         ServerLevel level = p.serverLevel();
         var ahead = p.getDirection();
         BlockPos mid = p.blockPosition().relative(ahead, (ahead.getAxis() == net.minecraft.core.Direction.Axis.X ? w.rx : w.rz) + 3);
-        int emeralds = w.emeralds, tribute = w.tribute;
+        int half = drawings(p, w.name().toLowerCase(java.util.Locale.ROOT)) ? 2 : 1, emeralds = w.emeralds / half, tribute = (w.tribute + half - 1) / half;
         Hamlet.House house = w == Work.HOUSE ? Arrays.stream(Hamlet.House.values()).filter(h -> h.name().equalsIgnoreCase(com.mojang.brigadier.arguments.StringArgumentType.getString(c, "tipo"))).findFirst().orElse(Hamlet.House.CASA) : null;
         for (int x = -w.rx - 6; x <= w.rx + 6; x += 8) for (int z = -w.rz - 6; z <= w.rz + 6; z += 8) if (!level.isLoaded(mid.offset(x, 0, z))) return Kit.fail(p, "work.far");
         Integer y = ground(level, mid, w.rx, w.rz);
@@ -134,6 +134,11 @@ public final class Grand {
         raise(level, base, w, p.getUUID(), p.getGameProfile().getName());
         Chronicle.add(level, w == Work.BAZAAR ? "bazaar" : w == Work.HAMLET ? "hamlet" : "coliseum", p.getGameProfile().getName());
         return Kit.ok(p, w == Work.BAZAAR ? "work.bazaar" : w == Work.HAMLET ? "work.hamlet" : "work.coliseum");
+    }
+
+    /** With the drawings of it on you, half. */
+    static boolean drawings(ServerPlayer p, String work) {
+        return p.getInventory().hasAnyMatching(s -> s.getItem() instanceof net.hfstack.rallyguard.item.WorkPlanItem w && w.work.equals(work));
     }
 
     static boolean charge(ServerPlayer p, int emeralds, int tribute) {

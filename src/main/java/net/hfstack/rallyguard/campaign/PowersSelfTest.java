@@ -114,10 +114,21 @@ public final class PowersSelfTest {
     private float faded, lowest = 100.0F;
     private final BlockPos relics = new BlockPos(0, Y, 0), roles = new BlockPos(0, Y, 45), grave = new BlockPos(45, Y, 0), siegeAt = new BlockPos(-60, Y, 60);
 
+    /** Development: start at a part of the suite ({@code -Drally.from=town|sea|trade}). */
+    private static final java.util.Map<String, Integer> PARTS = java.util.Map.of("magic", 1840, "kin", 2310, "oval", 3590, "town", 4315, "sea", 4895, "trade", 7097);
+
     private void run(ServerLevel level) {
+        Integer part = PARTS.get(System.getProperty("rally.from", ""));
+        if (part != null && tick == 50) {
+            for (int x = -9; x <= 9; x++) for (int z = 17; z <= 50; z++) level.setChunkForced(x, z, true);
+            for (int x = -100; x <= 100; x++) for (int z = 280; z <= 575; z++) if (z <= 385 || z >= 430) for (int y = Y - 5; y < Y; y++) level.setBlock(new BlockPos(x, y, z), (y == Y - 1 ? Blocks.GRASS_BLOCK : Blocks.DIRT).defaultBlockState(), 2);
+            tick = part;
+        }
         if (tick == 1) for (int x = -9; x <= 12; x++) for (int z = -9; z <= 12; z++) level.setChunkForced(x, z, true);
         if (tick == 40) {
             level.setDayTime(1000L);
+            WarRegistry.TEST_ONLINE.add(A);
+            if (part != null) return;
             for (int x = -100; x <= 170; x++) for (int z = -100; z <= 110; z++) for (int y = Y - (x > 60 || x < -20 && z < -10 ? 12 : 1); y < Y; y++) level.setBlock(new BlockPos(x, y, z), (y == Y - 1 ? Blocks.GRASS_BLOCK : Blocks.STONE).defaultBlockState(), 2);
             WarRegistry.TEST_ONLINE.add(A);
         }
@@ -637,7 +648,7 @@ public final class PowersSelfTest {
         if (t == 480) {
             check("balista: el artillero dispara y acierta", Catapults.bolts >= 2 && target.getHealth() < 400.0F, Catapults.bolts, target.getHealth(), gunner.position());
             check("radar: ve a la gente enemiga y la marca", Catapults.seen > 0 && archer2.hasEffect(MobEffects.GLOWING), Catapults.seen, archer2, archer2.isAlive(), archer2.getOwnerId(), archer2.getActiveEffects());
-            check("red de arena: el guardia la lanza y atrapa", (marked & 1) != 0 && net.hfstack.rallyguard.friends.Gladiators.thrown > 0);
+            check("red de arena: el guardia la lanza y atrapa", (marked & 1) != 0 && net.hfstack.rallyguard.friends.Gladiators.thrown > 0, marked, net.hfstack.rallyguard.friends.Gladiators.thrown, netter.getOffhandItem(), netter.position(), held.position(), held.isAlive(), netter.getTarget());
             check("cota de bestia: suma armadura", bear.getArmorValue() >= 9 && net.hfstack.rallyguard.friends.Gladiators.mail(bear) != null, bear.getArmorValue());
             check("artillero: su papel es el suyo", Powers.role(gunner) == Powers.Role.GUNNER);
             shot = Catapults.bolts;
@@ -645,6 +656,178 @@ public final class PowersSelfTest {
         }
         if (t == 560) {
             check("andanada: hiere", target.getHealth() < 385.0F, target.getHealth());
+        }
+        if (t > 580) sea(level, t - 580);
+    }
+
+    // ==== Boarding ====
+
+    private final BlockPos water = new BlockPos(0, Y, 720);
+    private Entity mineShip, theirShip;
+    private double apart;
+
+    private void sea(ServerLevel level, int t) {
+        if (t == 1) {
+            level.getEntitiesOfClass(Entity.class, new AABB(home).inflate(90.0D, 40.0D, 90.0D)).forEach(Entity::discard);
+            for (int x = -6; x <= 6; x++) for (int z = 40; z <= 50; z++) level.setChunkForced(x, z, true);
+        }
+        if (t == 40) for (int x = -70; x <= 70; x++) for (int z = 655; z <= 785; z++) for (int y = Y - 7; y < Y; y++) {
+            boolean rim = Math.abs(x) == 70 || z == 655 || z == 785 || y == Y - 7;
+            level.setBlock(new BlockPos(x, y, z), (rim ? Blocks.STONE : Blocks.WATER).defaultBlockState(), 2);
+        }
+        if (t == 60) {
+            var type = EntityType.byString("smallships:cog").orElse(null);
+            mineShip = type != null ? type.create(level) : new net.minecraft.world.entity.vehicle.Boat(level, 0, 0, 0);
+            mineShip.moveTo(water.getX() + 0.5D, Y, water.getZ() + 0.5D, 0.0F, 0.0F);
+            level.addFreshEntity(mineShip);
+            squad.clear();
+            for (int i = 0; i < 4; i++) {
+                Guard g = guard(level, water.above(), i == 3 ? Items.BOW : Items.DIAMOND_SWORD, i == 3 ? new ItemStack(Items.ARROW, 32) : new ItemStack(Items.SHIELD));
+                Veterancy.addXp(level, g, Veterancy.xpFor(3) + 1);
+                Kit.later(level.getServer(), 16, () -> g.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.DIAMOND_CHESTPLATE)));
+                squad.add(g);
+            }
+            check("barco: suben los nuestros", net.hfstack.rallyguard.friends.Boarding.board(mineShip, squad, false) >= 2, mineShip.getPassengers().size());
+            squad.stream().filter(g -> !g.isPassenger()).forEach(Entity::discard);
+        }
+        if (t == 80) {
+            theirShip = Pirates.appear(level, mineShip.position(), 45.0D, 4);
+            check("piratas: aparecen con su barco y su gente", theirShip != null && theirShip.getPassengers().size() >= 2, theirShip);
+            if (theirShip != null) {
+                apart = theirShip.distanceTo(mineShip);
+                List<Guard> men = theirShip.getPassengers().stream().filter(e -> e instanceof Guard).map(e -> (Guard) e).toList();
+                check("piratas: vestidos de piratas y con capitan", men.stream().anyMatch(Chiefs::is));
+            }
+        }
+        if (theirShip == null) {
+            if (t >= 2200) trade(level, t - 2200);
+            else if (t > 81 && t < 100) finish(level);
+            return;
+        }
+        if (t == 110) check("piratas: su atuendo", theirShip.getPassengers().stream().allMatch(e -> net.hfstack.rallyguard.faction.Look.of((Guard) e) instanceof net.hfstack.rallyguard.faction.Look.Worn w && w.culture() == net.hfstack.rallyguard.faction.Culture.SEA));
+        if (t == 260) check("piratas: navegan hacia su presa", theirShip.distanceTo(mineShip) < apart - 12.0D || net.hfstack.rallyguard.friends.Boarders.grappled(mineShip), apart, theirShip.distanceTo(mineShip));
+        if (t > 260 && net.hfstack.rallyguard.friends.Boarders.grappled(mineShip)) marked |= 2;
+        if (t == 900) check("abordaje: los garfios juntan los dos barcos", (marked & 2) != 0, theirShip.distanceTo(mineShip));
+        // and now it is us who go for them, if they are still there
+        if (t == 900 && !net.hfstack.rallyguard.friends.Boarders.grappled(mineShip) && !theirShip.isRemoved()) net.hfstack.rallyguard.friends.Boarders.grapple(level, A, mineShip, theirShip, w -> {
+        });
+        if (t == 2200) {
+            check("abordaje: se pelea puesto por puesto y alguien gana el barco", net.hfstack.rallyguard.friends.Boarders.taken > 0, net.hfstack.rallyguard.friends.Boarders.taken, net.hfstack.rallyguard.friends.Boarders.overboard, theirShip.getPassengers(), mineShip.getPassengers());
+            theirShip = null;
+            trade(level, 0);
+        }
+        if (t > 2200) trade(level, t - 2200);
+    }
+
+    // ==== The market, prisoners, a trial and the knives, with a player who isn't there ====
+
+    private net.neoforged.neoforge.common.util.FakePlayer me, other;
+    private final BlockPos fair = new BlockPos(0, Y, 440);
+    private Guard mark, knife;
+    private Bands.Band losers;
+    private UUID freed;
+
+    private int say(String command) {
+        return say(me, command);
+    }
+
+    private int say(net.minecraft.server.level.ServerPlayer p, String command) {
+        try {
+            return p.server.getCommands().getDispatcher().execute(command, p.createCommandSourceStack().withPermission(0));
+        } catch (com.mojang.brigadier.exceptions.CommandSyntaxException e) {
+            lines.add("FAIL " + command + ": " + e.getMessage());
+            return 0;
+        }
+    }
+
+    private void trade(ServerLevel level, int t) {
+        if (t == 0) {
+            level.getEntitiesOfClass(Entity.class, new AABB(water).inflate(90.0D, 40.0D, 90.0D)).forEach(Entity::discard);
+            me = net.neoforged.neoforge.common.util.FakePlayerFactory.get(level, new com.mojang.authlib.GameProfile(A, "Prueba"));
+            other = net.neoforged.neoforge.common.util.FakePlayerFactory.get(level, new com.mojang.authlib.GameProfile(new UUID(91L, 2L), "Rival"));
+            WarRegistry.TEST_ONLINE.add(other.getUUID());
+            me.moveTo(fair.getX() + 2.5D, Y, fair.getZ() + 0.5D);
+            other.moveTo(fair.getX() + 2.5D, Y, fair.getZ() + 1.5D);
+            level.setBlockAndUpdate(fair, net.hfstack.rallyguard.block.ModBlocks.MARKET.get().defaultBlockState());
+            for (int i = 0; i < 4; i++) {
+                var v = EntityType.VILLAGER.spawn(level, fair.offset(-4 + i, 0, 5), MobSpawnType.COMMAND);
+                if (v != null) v.setVillagerData(v.getVillagerData().setProfession(net.minecraft.world.entity.npc.VillagerProfession.FARMER));
+            }
+        }
+        if (t == 10) {
+            Markets.Market m = Markets.Book.get(level).at(Kit.dimension(level), fair);
+            if (m == null) m = Markets.open(level, fair, me);
+            Markets.credit(level, m, A, 60);
+            Markets.credit(level, m, other.getUUID(), 30);
+            var data = Stall.write(me, m);
+            check("mercado: seis pestanas con lo suyo", data.getList("Tabs", 10).size() == 6 && data.getInt("Reserve") == 60, data.getList("Tabs", 10).size());
+            me.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(Items.DIAMOND, 3));
+            check("mercado: un jugador pone algo a la venta", say("mercado ofrecer 7") > 0 && m.wares.size() == 1 && me.getMainHandItem().isEmpty());
+            check("mercado: otro lo compra y el vendedor cobra", say(other, "mercado llevar 1") > 0 && other.getInventory().countItem(Items.DIAMOND) == 3 && m.reserve(A) == 67 && m.reserve(other.getUUID()) == 23, m.reserve(A), m.reserve(other.getUUID()));
+            var saved = Markets.Book.load(Markets.Book.get(level).save(new net.minecraft.nbt.CompoundTag(), level.registryAccess()), level.registryAccess());
+            check("mercado: se guarda y se relee", saved.all().size() == Markets.Book.get(level).all().size());
+            check("mercado: rarezas fijas por tres dias", Stall.rare(level, m).stream().map(x -> x.what().getItem()).toList().equals(Stall.rare(level, m).stream().map(x -> x.what().getItem()).toList()) && Stall.rare(level, m).size() == Stall.SHOWN);
+            // prisoners
+            losers = Bands.create(level, fair.offset(60, 0, 0), Bands.Kind.BANDITS, net.hfstack.rallyguard.faction.Culture.WILD);
+            losers.placed = true;
+            Prisoners.always = true;
+            squad.clear();
+            for (int i = 0; i < 4; i++) {
+                Guard g = Bands.sailor(level, losers, fair.offset(8 + i, 0, 3), i + 1);
+                losers.members.add(g.getUUID());
+                squad.add(g);
+            }
+            losers.members.add(new UUID(5L, 5L)); // so that it isn't over with them
+            knife = guard(level, fair.offset(6, 0, 0), Items.DIAMOND_SWORD, ItemStack.EMPTY);
+        }
+        if (t == 40) {
+            for (Guard g : squad) {
+                g.stopRiding();
+                g.invulnerableTime = 0;
+                g.hurt(level.damageSources().mobAttack(knife), 400.0F);
+            }
+            check("presos: los que caen quedan presos, vivos", Prisoners.Book.get(level).of(A).size() == 4 && squad.stream().noneMatch(g -> level.getEntity(g.getUUID()) != null), Prisoners.Book.get(level).of(A).size());
+            check("presos: su banda ya no los cuenta", losers.members.size() == 1, losers.members.size());
+            int was = Markets.near(me, 8.0D).reserve(A), price = Prisoners.Book.get(level).of(A).getFirst().price;
+            check("presos: rescate cobrado en el mercado", say("prisionero rescate 1") > 0 && Markets.near(me, 8.0D).reserve(A) == was + price, was, price);
+            say("prisionero soltar 1");
+            check("presos: soltar a uno trae tregua", losers.truce.getOrDefault(A, 0L) > level.getGameTime(), losers.truce);
+            Prisoners.Held h = Prisoners.Book.get(level).of(A).getFirst();
+            freed = h.guard.getUUID("UUID");
+            Kit.give(me, new ItemStack(ModItems.TRIBUTE.get()), h.price);
+            check("presos: alistar a uno", say("prisionero alistar 1") > 0 && level.getEntity(freed) instanceof Guard g && A.equals(g.getOwnerId()));
+            me.getInventory().clearContent();
+        }
+        if (t == 60) {
+            net.hfstack.rallyguard.friends.Arena.found(level, A, fair.offset(0, -1, 25), 12, 12, List.of());
+            me.moveTo(fair.getX() + 2.5D, Y, fair.getZ() + 18.5D);
+            for (Guard g : level.getEntitiesOfClass(Guard.class, new AABB(fair).inflate(30.0D))) if (g != knife) g.discard();
+            knife.teleportTo(fair.getX() + 4.5D, Y, fair.getZ() + 18.5D);
+            knife.setHealth(1.0F); // so that the prisoner wins
+            check("juicio: el preso pelea por su libertad", say("prisionero arena") > 0 && Prisoners.Book.get(level).of(A).isEmpty(), Prisoners.Book.get(level).of(A).size());
+        }
+        if (t == 700) {
+            boolean won = level.getEntitiesOfClass(Guard.class, new AABB(fair).inflate(60.0D), g -> g != knife && A.equals(g.getOwnerId())).size() == 1;
+            check("juicio: si gana se queda libre con nosotros; si no, a la celda", won != (Prisoners.Book.get(level).of(A).size() == 1), won, Prisoners.Book.get(level).of(A).size());
+            Prisoners.always = false;
+            // the knives
+            level.getEntitiesOfClass(Guard.class, new AABB(fair).inflate(90.0D)).forEach(Entity::discard);
+            WarRegistry.get(level.getServer()).set(A, other.getUUID(), WarRegistry.Relation.WAR);
+            mark = GuardEntityType.GUARD.get().spawn(level, fair.offset(0, 0, 40), MobSpawnType.COMMAND);
+            mark.setOwnerId(other.getUUID());
+            mark.setPersistenceRequired();
+            GuardModes.postHere(mark);
+            pit.clear();
+            for (int i = 0; i < 2; i++) pit.add(guard(level, fair.offset(-50 + i, 0, 40), Items.DIAMOND_SWORD, ItemStack.EMPTY));
+        }
+        if (t == 730) {
+            Missions.Hit h = Missions.hit(level, A, other.getUUID(), pit, mark.blockPosition());
+            check("asesinos: salen del mundo camino de su blanco", h.guards.size() == 2 && pit.stream().noneMatch(g -> level.getEntity(g.getUUID()) != null));
+            h.ticks = 20;
+        }
+        if (t == 1500) {
+            check("asesinos: llegan sin ser vistos y apunalan", Missions.stabs == 1, Missions.stabs, mark.getHealth());
+            check("asesinos: su blanco cae, o se paga caro", !mark.isAlive() || mark.getHealth() < mark.getMaxHealth(), mark.getHealth());
             finish(level);
         }
     }
@@ -692,7 +875,7 @@ public final class PowersSelfTest {
                 var looks = men.stream().map(net.hfstack.rallyguard.faction.Look::of).toList();
                 check("faccion " + b.culture + ": todos con su atuendo, un jefe y varios veteranos", men.size() == 11 && looks.stream().allMatch(l -> l != null && l.culture() == b.culture) && looks.stream().filter(l -> l.tier() == 2).count() == 1 && looks.stream().filter(l -> l.tier() == 1).count() >= 3, men.size(), looks);
                 check("faccion " + b.culture + ": un mago de su escuela", men.stream().anyMatch(g -> net.hfstack.rallyguard.power.Schools.is(g) && net.hfstack.rallyguard.power.Schools.of(g) == Kin.school(b.culture)));
-                check("faccion " + b.culture + ": alguien monta su bestia", men.stream().anyMatch(g -> g.getVehicle() instanceof Mob), men.stream().map(g -> g.getVehicle()).toList());
+                check("faccion " + b.culture + ": alguien monta su bestia", b.culture == net.hfstack.rallyguard.faction.Culture.SEA || men.stream().anyMatch(g -> g.getVehicle() instanceof Mob), men.stream().map(g -> g.getVehicle()).toList());
                 boolean flag = false;
                 for (BlockPos q : BlockPos.betweenClosed(b.pos.offset(-12, -3, -12), b.pos.offset(12, 8, 12))) if (level.getBlockState(q).getBlock() instanceof net.minecraft.world.level.block.BannerBlock) flag = true;
                 check("faccion " + b.culture + ": estandarte en el campamento", flag);

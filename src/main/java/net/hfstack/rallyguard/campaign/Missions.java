@@ -68,7 +68,7 @@ import java.util.*;
  * protected: every block touched is asked for in the owner's name first, so claims and spawn protection say no.
  */
 public final class Missions {
-    enum Type {BURN, LOOT, KIDNAP, RESCUE}
+    enum Type {BURN, LOOT, KIDNAP, RESCUE, ASSASSIN}
 
     private static final int LEG_TICKS = 20 * 100, GROUP = 6;
     private static final double SIGHT = 64.0D, TRAVEL_SPEED = 4.0D;
@@ -84,6 +84,10 @@ public final class Missions {
         int sent, leg;
         boolean back, done;
         int taken;
+        /** Assassins: who sent them from where, and whether the knife is already out. */
+        BlockPos away;
+        boolean struck;
+        UUID foe;
     }
 
     private static final List<Mission> RUNNING = new ArrayList<>();
@@ -99,6 +103,7 @@ public final class Missions {
                 .then(Commands.literal("saquear").executes(c -> group(c, Type.LOOT)))
                 .then(Commands.literal("secuestrar").executes(c -> group(c, Type.KIDNAP)))
                 .then(Commands.literal("rescatar").executes(c -> group(c, Type.RESCUE)))
+                .then(Commands.literal("asesinar").then(Commands.argument("jugador", net.minecraft.commands.arguments.EntityArgument.player()).executes(Missions::contract)))
                 .then(Commands.literal("cancelar").executes(Missions::cancel)));
     }
 
@@ -183,7 +188,10 @@ public final class Missions {
         MinecraftServer server = event.getServer();
         if (server.getTickCount() % 10 != 6) return;
         for (Mission m : List.copyOf(RUNNING)) step(m);
-        if (server.getTickCount() % 20 == 6) scouts(server);
+        if (server.getTickCount() % 20 == 6) {
+            scouts(server);
+            hits(server);
+        }
     }
 
     static void step(Mission m) {
@@ -199,6 +207,7 @@ public final class Missions {
             m.back = true; // half of them gone: home
             m.leg = 0;
         }
+        if (m.type == Type.ASSASSIN && assassins(m, alive)) return;
         if (m.leg > LEG_TICKS) {
             end(m, "mission.late");
             return;
@@ -217,6 +226,7 @@ public final class Missions {
                     case LOOT -> loot(m, p, alive);
                     case KIDNAP -> kidnap(m, first, (LivingEntity) victim);
                     case RESCUE -> victim.startRiding(first, true);
+                    case ASSASSIN -> false;
                 };
                 first.swing(InteractionHand.MAIN_HAND);
                 m.done = ok;
@@ -331,6 +341,12 @@ public final class Missions {
         RUNNING.remove(m);
         for (UUID id : m.group) {
             if (!(m.level.getEntity(id) instanceof Guard g)) continue;
+            if (m.type == Type.ASSASSIN) { // gone as they came
+                g.removeAllEffects();
+                CompoundTag tag = Travel.pack(g);
+                if (tag != null) Travel.arrive(m.level, m.away, tag);
+                continue;
+            }
             g.ejectPassengers();
             Travel.setBusy(g, null);
             GuardModes.postHere(g);
@@ -342,6 +358,159 @@ public final class Missions {
     public void onStopping(ServerStoppingEvent event) {
         for (Mission m : List.copyOf(RUNNING)) end(m, "mission.cancelled");
         RUNNING.clear();
+    }
+
+    // ==== Assassins (2026-12-31, David: only while the other player is there) ====
+
+    static final int KNIVES = 3, CONTRACT = 5;
+
+    static final class Hit {
+        UUID owner, foe;
+        String dimension = "";
+        BlockPos from = BlockPos.ZERO, to = BlockPos.ZERO;
+        int ticks;
+        final List<CompoundTag> guards = new ArrayList<>();
+    }
+
+    private static int contract(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        ServerPlayer p = c.getSource().getPlayerOrException(), foe = net.minecraft.commands.arguments.EntityArgument.getPlayer(c, "jugador");
+        if (!RallyConfig.on(RallyConfig.MISSIONS)) return Kit.fail(p, "off");
+        ServerLevel level = p.serverLevel();
+        if (foe == p || !net.hfstack.rallyguard.friends.WarRegistry.atWar(level, p.getUUID(), foe.getUUID())) return Kit.fail(p, "knife.no_war", foe.getDisplayName());
+        HqRegistry.Hq seat = HqRegistry.get(level).ownedBy(foe.getUUID()).stream().filter(h -> h.dimension.equals(Kit.dimension(level))).min(Comparator.comparingDouble(h -> h.pos.distSqr(foe.blockPosition()))).orElse(null);
+        if (seat == null) return Kit.fail(p, "knife.no_seat", foe.getDisplayName());
+        List<Guard> g = Kit.chosen(p, 32.0D, KNIVES);
+        if (g.isEmpty()) return Kit.fail(p, "no_guards");
+        if (!p.hasInfiniteMaterials() && !Kit.pay(p, CONTRACT)) return Kit.fail(p, "prison.poor", CONTRACT);
+        Hit h = hit(level, p.getUUID(), foe.getUUID(), g, seat.pos);
+        return Kit.ok(p, "knife.go", h.guards.size(), Math.max(1, Math.round(h.ticks / 1200.0F)));
+    }
+
+    static Hit hit(ServerLevel level, UUID owner, UUID foe, List<Guard> group, BlockPos seat) {
+        Hit h = new Hit();
+        h.owner = owner;
+        h.foe = foe;
+        h.dimension = Kit.dimension(level);
+        h.from = group.getFirst().blockPosition();
+        h.to = seat;
+        h.ticks = (int) (200 + Kit.flat(group.getFirst().position(), Vec3.atCenterOf(seat)) / TRAVEL_SPEED * 20.0D);
+        for (Guard g : group) {
+            Travel.setBusy(g, "mission");
+            CompoundTag tag = Travel.pack(g);
+            if (tag != null) h.guards.add(tag);
+        }
+        Book.get(level).hits.add(h);
+        Book.get(level).setDirty();
+        return h;
+    }
+
+    private static void hits(MinecraftServer server) {
+        Book b = Book.get(server.overworld());
+        for (Hit h : b.hits.isEmpty() ? List.<Hit>of() : List.copyOf(b.hits)) {
+            h.ticks -= 20;
+            b.setDirty();
+            if (h.ticks > 0) continue;
+            b.hits.remove(h);
+            ServerLevel level = Kit.level(server, h.dimension);
+            boolean there = server.getPlayerList().getPlayer(h.foe) != null || net.hfstack.rallyguard.friends.WarRegistry.TEST_ONLINE.contains(h.foe);
+            if (level == null || !there || !level.isPositionEntityTicking(h.to) || !net.hfstack.rallyguard.friends.WarRegistry.atWar(level, h.owner, h.foe) || arrive(level, h) == null) {
+                // nobody is touched while they are away: the knives come home
+                for (CompoundTag t : h.guards) Travel.arrive(level == null ? server.overworld() : level, h.from, t);
+                Kit.tell(server, h.owner, Kit.text("knife.nobody").withStyle(ChatFormatting.GRAY));
+            }
+        }
+    }
+
+    /** The best of their people round the headquarters; themselves only if they stand alone. */
+    @Nullable
+    private static LivingEntity mark(ServerLevel level, Hit h) {
+        LivingEntity best = level.getEntitiesOfClass(Guard.class, new net.minecraft.world.phys.AABB(h.to).inflate(64.0D, 32.0D, 64.0D), g -> g.isAlive() && GuardOwnership.isOwnedBy(g, h.foe)).stream()
+                .max(Comparator.comparingInt((Guard g) -> net.hfstack.rallyguard.veterancy.Veterancy.rank(g)).thenComparingDouble(Guard::getHealth)).orElse(null);
+        ServerPlayer p = level.getServer().getPlayerList().getPlayer(h.foe);
+        return best != null || p == null || p.serverLevel() != level || p.isCreative() || Kit.flat(p.position(), Vec3.atCenterOf(h.to)) > 64.0D ? best : p;
+    }
+
+    @Nullable
+    private static Mission arrive(ServerLevel level, Hit h) {
+        LivingEntity mark = mark(level, h);
+        BlockPos at = null;
+        for (int i = 0; i < 24 && at == null && mark != null; i++) {
+            double a = level.random.nextDouble() * Math.PI * 2.0D, d = 38.0D - i * 0.5D;
+            BlockPos q = BlockPos.containing(mark.getX() + Math.cos(a) * d, mark.getY(), mark.getZ() + Math.sin(a) * d);
+            if (level.isPositionEntityTicking(q)) at = Kit.ground(level, q.getX(), q.getZ());
+        }
+        if (at == null) return null;
+        List<Guard> men = new ArrayList<>();
+        for (CompoundTag t : h.guards) {
+            Guard g = Travel.unpack(level, t, Vec3.atBottomCenterOf(at).add(men.size() * 0.8D, 0.0D, 0.0D));
+            if (g == null) {
+                Travel.arrive(level, h.from, t);
+                continue;
+            }
+            cloak(g, 60 * 20);
+            men.add(g);
+        }
+        if (men.isEmpty()) return null;
+        Mission m = send(level, h.owner, Type.ASSASSIN, mark.blockPosition(), mark.getUUID(), at, men);
+        m.away = h.from;
+        m.foe = h.foe;
+        return m;
+    }
+
+    private static void cloak(Guard g, int ticks) {
+        g.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.INVISIBILITY, ticks, 0, false, false));
+        g.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED, ticks, 0, false, false));
+    }
+
+    static int stabs;
+
+    /** Creep up unseen, one blow in the back, and fight until it is done or it costs too much. False: the ordinary way home. */
+    private static boolean assassins(Mission m, List<Guard> alive) {
+        if (m.back) return false;
+        LivingEntity mark = m.level.getEntity(m.victim) instanceof LivingEntity e && e.isAlive() ? e : null;
+        if (mark == null) {
+            m.done = m.struck;
+            m.back = true;
+            m.leg = 0;
+            for (Guard g : alive) {
+                CommandTargeting.disengage(g);
+                cloak(g, 600);
+            }
+            if (m.done) {
+                Kit.tell(m.level.getServer(), m.foe, Kit.text("knife.done_to").withStyle(ChatFormatting.DARK_RED));
+                Chronicle.add(m.level, "assassin", Chronicle.playerName(m.level.getServer(), m.owner), Chronicle.playerName(m.level.getServer(), m.foe));
+            }
+            return true;
+        }
+        if (m.leg > 1500 || alive.stream().allMatch(g -> g.getHealth() < g.getMaxHealth() * 0.3F)) {
+            m.back = true;
+            m.leg = 0;
+            for (Guard g : alive) {
+                CommandTargeting.disengage(g);
+                cloak(g, 400);
+            }
+            return true;
+        }
+        if (m.struck) {
+            for (Guard g : alive) if (g.getTarget() != mark) CommandTargeting.issue(g, mark);
+            return true;
+        }
+        Guard first = alive.stream().min(Comparator.comparingDouble(g -> g.distanceToSqr(mark))).orElseThrow();
+        if (first.distanceTo(mark) < 2.4F + mark.getBbWidth() * 0.5F) {
+            m.struck = true;
+            stabs++;
+            for (Guard g : alive) g.removeEffect(net.minecraft.world.effect.MobEffects.INVISIBILITY);
+            first.swing(InteractionHand.MAIN_HAND);
+            mark.invulnerableTime = 0;
+            mark.hurt(m.level.damageSources().mobAttack(first), 12.0F + 2.0F * net.hfstack.rallyguard.veterancy.Veterancy.rank(first));
+            m.level.sendParticles(net.minecraft.core.particles.ParticleTypes.DAMAGE_INDICATOR, mark.getX(), mark.getY(0.7D), mark.getZ(), 12, 0.2D, 0.2D, 0.2D, 0.1D);
+            m.level.playSound(null, mark.blockPosition(), SoundEvents.PLAYER_ATTACK_CRIT, SoundSource.HOSTILE, 1.5F, 0.7F);
+            Kit.tell(m.level.getServer(), m.foe, Kit.text("knife.alarm", mark.getDisplayName()).withStyle(ChatFormatting.RED, ChatFormatting.BOLD));
+            return true;
+        }
+        for (Guard g : alive) if (g.getTarget() != null) CommandTargeting.disengage(g); // nothing else matters
+        march(m, alive, mark.position());
+        return true;
     }
 
     // ==== Scouts: out of the loaded world ====
@@ -433,6 +602,7 @@ public final class Missions {
 
     static final class Book extends SavedData {
         final List<Scout> scouts = new ArrayList<>();
+        final List<Hit> hits = new ArrayList<>();
 
         static Book get(ServerLevel level) {
             return level.getServer().overworld().getDataStorage().computeIfAbsent(new SavedData.Factory<>(Book::new, Book::load, null), "rallyguard_scouts");
@@ -452,6 +622,18 @@ public final class Missions {
                 s.guard = t.getCompound("Guard");
                 b.scouts.add(s);
             }
+            for (Tag x : tag.getList("Hits", Tag.TAG_COMPOUND)) {
+                CompoundTag t = (CompoundTag) x;
+                Hit h = new Hit();
+                h.owner = t.getUUID("Owner");
+                h.foe = t.getUUID("Foe");
+                h.dimension = t.getString("Dimension");
+                h.from = BlockPos.of(t.getLong("From"));
+                h.to = BlockPos.of(t.getLong("To"));
+                h.ticks = t.getInt("Ticks");
+                for (Tag g : t.getList("Guards", Tag.TAG_COMPOUND)) h.guards.add((CompoundTag) g);
+                b.hits.add(h);
+            }
             return b;
         }
 
@@ -469,6 +651,21 @@ public final class Missions {
                 t.put("Guard", s.guard);
                 l.add(t);
             }
+            ListTag k = new ListTag();
+            for (Hit h : hits) {
+                CompoundTag t = new CompoundTag();
+                t.putUUID("Owner", h.owner);
+                t.putUUID("Foe", h.foe);
+                t.putString("Dimension", h.dimension);
+                t.putLong("From", h.from.asLong());
+                t.putLong("To", h.to.asLong());
+                t.putInt("Ticks", h.ticks);
+                ListTag gs = new ListTag();
+                gs.addAll(h.guards);
+                t.put("Guards", gs);
+                k.add(t);
+            }
+            tag.put("Hits", k);
             tag.put("Scouts", l);
             return tag;
         }

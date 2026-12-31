@@ -124,6 +124,9 @@ public final class Arena {
         @Nullable
         ServerBossEvent bar;
         List<Entity> people = List.of();
+        /** Told who won, with whoever fought on the blue side, once everybody is back in place. */
+        @Nullable
+        java.util.function.IntConsumer after;
         /** The gauntlet: which wave this is, and who pays and is paid; 0 in any other match. */
         int wave;
         @Nullable
@@ -634,6 +637,29 @@ public final class Arena {
         return 1;
     }
 
+    /** Prisoners against the chosen guards, on the captor's own sand; null, or why not (a campaign message). */
+    @Nullable
+    public static String trial(ServerLevel level, ServerPlayer me, List<Guard> mine, List<CompoundTag> prisoners, java.util.function.BiConsumer<Boolean, List<Guard>> done) {
+        Site site = here(me);
+        if (!RallyConfig.on(RallyConfig.ARENA)) return "off";
+        if (site == null || !site.owner.equals(me.getUUID())) return "prison.no_arena";
+        if (MATCHES.containsKey(site.owner)) return "prison.busy";
+        List<Guard> blue = new ArrayList<>();
+        for (CompoundTag t : prisoners) {
+            Guard g = net.hfstack.rallyguard.campaign.Travel.unpack(level, t, Vec3.atBottomCenterOf(site.center.above()));
+            if (g != null) blue.add(g);
+        }
+        Match m = new Match(site);
+        for (Guard g : mine) m.fighters.add(new Fighter(g.getUUID(), RED, me.getUUID()));
+        for (Guard g : blue) m.fighters.add(new Fighter(g.getUUID(), BLUE, Public.ID));
+        m.after = winner -> done.accept(winner == BLUE, blue);
+        MATCHES.put(site.owner, m);
+        if (begin(level, m)) return null;
+        MATCHES.remove(site.owner);
+        for (Guard g : blue) g.discard(); // their captor still has them written down
+        return "prison.busy";
+    }
+
     static boolean wave(ServerLevel level, Site site, UUID challenger, int n, List<UUID> squad) {
         if (MATCHES.containsKey(site.owner)) return false;
         Match m = new Match(site);
@@ -727,6 +753,7 @@ public final class Arena {
         }
         if (winner < 0) refund(server, m.site.owner);
         else payOut(server, m.site.owner, winner);
+        if (m.after != null) m.after.accept(winner);
     }
 
     // ==== Bets ====

@@ -195,6 +195,7 @@ final class Hamlet {
             case SNOW -> Blocks.LIGHT_BLUE_BED;
             case PLAINS -> Blocks.RED_BED;
             case WILD -> Blocks.BROWN_BED;
+            case SEA -> Blocks.CYAN_BED;
         };
         f.set(x, 0, z, b.defaultBlockState().setValue(BedBlock.FACING, Direction.SOUTH).setValue(BedBlock.PART, BedPart.FOOT));
         f.set(x, 0, z + 1, b.defaultBlockState().setValue(BedBlock.FACING, Direction.SOUTH).setValue(BedBlock.PART, BedPart.HEAD));

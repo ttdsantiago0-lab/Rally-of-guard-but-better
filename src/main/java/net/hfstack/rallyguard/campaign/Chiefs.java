@@ -57,7 +57,8 @@ public final class Chiefs {
             Culture.DESERT, new String[]{"del Simún", "Sin Sombra", "Boca de Sal", "la Duna"},
             Culture.SNOW, new String[]{"Aliento Blanco", "de la Escarcha", "Manos Frías", "el Mudo"},
             Culture.PLAINS, new String[]{"de la Mesnada", "Tres Lanzas", "Pan Duro", "del Estandarte"},
-            Culture.WILD, new String[]{"de los Lobos", "Diente Roto", "la Zurda", "Sin Perro"});
+            Culture.WILD, new String[]{"de los Lobos", "Diente Roto", "la Zurda", "Sin Perro"},
+            Culture.SEA, new String[]{"Dos Mareas", "la Tuerta", "Barba de Sal", "del Arrecife"});
     private static final Map<Guard, ServerBossEvent> BARS = new HashMap<>();
 
     static RelicItem.Kind relic(Culture c) {
@@ -67,6 +68,7 @@ public final class Chiefs {
             case SNOW -> RelicItem.Kind.FROST;
             case PLAINS -> RelicItem.Kind.STANDARD;
             case WILD -> RelicItem.Kind.PACK;
+            case SEA -> RelicItem.Kind.TIDE;
         };
     }
 
@@ -175,6 +177,7 @@ public final class Chiefs {
             case SNOW -> Blocks.PACKED_ICE;
             case PLAINS -> Blocks.STONE_BRICKS;
             case WILD -> Blocks.COBBLED_DEEPSLATE;
+            case SEA -> Blocks.PRISMARINE_BRICKS;
         }, post = b.culture == Culture.DESERT ? Blocks.ACACIA_LOG : b.culture == Culture.PLAINS ? Blocks.OAK_LOG : Blocks.SPRUCE_LOG;
         for (int x = -3; x <= 3; x++) for (int z = -3; z <= 3; z++) for (int y = -1; y <= 3; y++) {
             boolean shell = Math.abs(x) == 3 || Math.abs(z) == 3 || y == -1 || y == 3;
@@ -205,6 +208,7 @@ public final class Chiefs {
             chest.setItem(12, new ItemStack(ModItems.MINE.get(), 1 + r.nextInt(3)));
             chest.setItem(14, new ItemStack(Items.IRON_INGOT, 5 + r.nextInt(8)));
             chest.setItem(16, new ItemStack(Items.GOLDEN_APPLE, 1 + r.nextInt(2)));
+            if (r.nextInt(4) == 0) chest.setItem(20, new ItemStack(ModItems.plan(net.hfstack.rallyguard.item.WorkPlanItem.WORKS[r.nextInt(net.hfstack.rallyguard.item.WorkPlanItem.WORKS.length)])));
             if (r.nextInt(3) == 0) chest.setItem(22, new ItemStack(ModItems.PARACHUTE.get()));
             if (r.nextInt(6) == 0) chest.setItem(21, new ItemStack(ModItems.BONE_STAFF.get()));
         }

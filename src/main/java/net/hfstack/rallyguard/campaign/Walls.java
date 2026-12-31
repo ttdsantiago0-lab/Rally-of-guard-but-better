@@ -243,6 +243,7 @@ final class Walls {
             case SNOW -> Blocks.LIGHT_BLUE_WALL_BANNER;
             case PLAINS -> Blocks.RED_WALL_BANNER;
             case WILD -> Blocks.GRAY_WALL_BANNER;
+            case SEA -> Blocks.CYAN_WALL_BANNER;
         };
         for (int k = -2; k <= 2; k += 4) {
             int x = g.getX() + side.getStepX() * k + out.getStepX(), z = g.getZ() + side.getStepZ() * k + out.getStepZ();
@@ -330,7 +331,7 @@ final class Walls {
         if (r.gaps * 3 > r.length * 2) return Kit.fail(p, "wall.already");
         for (BlockPos t : r.towers) if (!Grand.allowed(level, p, r.mid.offset(t.getX(), 0, t.getZ()))) return Kit.fail(p, "protected");
         Quote q = QUOTES.get(p.getUUID());
-        int e = emeralds(r), t = tribute(r);
+        int half = Grand.drawings(p, "wall") ? 2 : 1, e = emeralds(r) / half, t = (tribute(r) + half - 1) / half;
         if (q == null || !q.heart.equals(heart) || q.until < level.getGameTime()) {
             QUOTES.put(p.getUUID(), new Quote(heart, level.getGameTime() + 600));
             return Kit.ok(p, "wall.quote", r.length, r.towers.size(), r.gates.size(), e, t);
@@ -340,6 +341,42 @@ final class Walls {
         Grand.raise(level, r.mid, r.plan, () -> Kit.tell(level.getServer(), p.getUUID(), Kit.text("wall.done", r.towers.size()).withStyle(net.minecraft.ChatFormatting.GOLD)));
         Chronicle.add(level, "wall", p.getGameProfile().getName());
         return Kit.ok(p, "wall.start");
+    }
+
+    /** Villages already looked at, walled or not. */
+    static final class Seen extends net.minecraft.world.level.saveddata.SavedData {
+        final java.util.Set<Long> bells = new java.util.HashSet<>();
+
+        static Seen get(ServerLevel level) {
+            return level.getDataStorage().computeIfAbsent(new Factory<>(Seen::new, (t, r) -> {
+                Seen s = new Seen();
+                for (long l : t.getLongArray("Bells")) s.bells.add(l);
+                return s;
+            }, null), "rallyguard_walled");
+        }
+
+        @Override
+        public net.minecraft.nbt.CompoundTag save(net.minecraft.nbt.CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries) {
+            tag.putLongArray("Bells", bells.stream().mapToLong(Long::longValue).toArray());
+            return tag;
+        }
+    }
+
+    /** One village in three, before anybody gets near enough to see it done: nobody has lived round its bell for more than five minutes. */
+    static void seek(ServerLevel level) {
+        if (Grand.busy() || level.players().isEmpty()) return;
+        ServerPlayer p = level.players().get(level.random.nextInt(level.players().size()));
+        Seen seen = Seen.get(level);
+        BlockPos bell = level.getPoiManager().getInRange(t -> t.is(PoiTypes.MEETING), p.blockPosition(), 176, PoiManager.Occupancy.ANY).map(x -> x.getPos().immutable())
+                .filter(b -> !seen.bells.contains(b.asLong())).min(java.util.Comparator.comparingDouble(b -> b.distSqr(p.blockPosition()))).orElse(null);
+        if (bell == null) return;
+        double near = Kit.nearestPlayer(level, net.minecraft.world.phys.Vec3.atCenterOf(bell));
+        boolean lived = level.isLoaded(bell) && level.getChunkAt(bell).getInhabitedTime() > 6000L;
+        if (near > 104.0D && !lived) for (int x = -72; x <= 72; x += 16) for (int z = -72; z <= 72; z += 16) if (!level.isLoaded(bell.offset(x, 0, z))) return; // still far: later
+        seen.bells.add(bell.asLong());
+        seen.setDirty();
+        if (near < 96.0D || lived || level.random.nextInt(3) != 0 || HqRegistry.get(level).all().stream().anyMatch(h -> h.dimension.equals(Kit.dimension(level)) && h.pos.closerThan(bell, 128.0D))) return;
+        wild(level, bell);
     }
 
     /** A village nobody has seen yet may have been walled long ago. */

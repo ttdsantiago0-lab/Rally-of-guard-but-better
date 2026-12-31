@@ -54,13 +54,15 @@ public final class WarBeasts {
             Culture.DESERT, new String[]{"cataclysm:kobolediator", "minecraft:ravager"},
             Culture.SNOW, new String[]{"cataclysm:aptrgangr", "minecraft:ravager"},
             Culture.PLAINS, new String[]{"cataclysm:ignited_revenant", "minecraft:iron_golem"},
-            Culture.WILD, new String[]{"iceandfire:cyclops", "minecraft:ravager"});
+            Culture.WILD, new String[]{"iceandfire:cyclops", "minecraft:ravager"},
+            Culture.SEA, new String[]{"cataclysm:coralssus", "minecraft:ravager"});
     private static final Map<Culture, String[]> GREAT = Map.of(
             Culture.FOREST, new String[]{"iceandfire:hydra", "minecraft:ravager"},
             Culture.DESERT, new String[]{"cataclysm:ancient_remnant", "minecraft:ravager"},
             Culture.SNOW, new String[]{"cataclysm:maledictus", "minecraft:ravager"},
             Culture.PLAINS, new String[]{"cataclysm:ignis", "minecraft:iron_golem"},
-            Culture.WILD, new String[]{"cataclysm:netherite_monstrosity", "minecraft:ravager"});
+            Culture.WILD, new String[]{"cataclysm:netherite_monstrosity", "minecraft:ravager"},
+            Culture.SEA, new String[]{"cataclysm:scylla", "minecraft:ravager"});
 
     @Nullable
     public static UUID owner(@Nullable Entity e) {

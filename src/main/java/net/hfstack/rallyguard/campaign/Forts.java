@@ -131,6 +131,7 @@ final class Forts {
             case SNOW -> Blocks.LIGHT_BLUE_WALL_BANNER;
             case PLAINS -> Blocks.RED_WALL_BANNER;
             case WILD -> Blocks.PURPLE_WALL_BANNER;
+            case SEA -> Blocks.BLACK_WALL_BANNER;
         };
     }
 

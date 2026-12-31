@@ -67,7 +67,7 @@ public final class Kin {
             case DESERT -> Schools.School.FIRE;
             case SNOW -> Schools.School.FROST;
             case PLAINS -> Schools.School.LIFE;
-            case WILD -> Schools.School.STORM;
+            case WILD, SEA -> Schools.School.STORM;
         };
     }
 
@@ -95,11 +95,12 @@ public final class Kin {
             Culture.DESERT, new String[]{"minecraft:camel"},
             Culture.SNOW, new String[]{"minecraft:polar_bear"},
             Culture.PLAINS, new String[]{"minecraft:horse"},
-            Culture.WILD, new String[]{"alexsmobs:grizzly_bear", "minecraft:horse"});
+            Culture.WILD, new String[]{"alexsmobs:grizzly_bear", "minecraft:horse"},
+            Culture.SEA, new String[]{"minecraft:horse"});
 
     /** Every other desert rider is on a horse, the rest on camels; elsewhere only the elite rides. */
     static boolean rides(Bands.Band b, int i) {
-        return b.culture == Culture.DESERT ? i % 2 == 0 && i > 0 : elite(b, i);
+        return b.culture == Culture.DESERT ? i % 2 == 0 && i > 0 : b.culture != Culture.SEA && elite(b, i);
     }
 
     @Nullable
@@ -151,6 +152,7 @@ public final class Kin {
                 case DESERT -> arm(g, new ItemStack(Items.IRON_SWORD), new ItemStack(Items.GOLDEN_SWORD), Items.CHAINMAIL_HELMET, Items.CHAINMAIL_CHESTPLATE, Items.LEATHER_LEGGINGS, Items.LEATHER_BOOTS);
                 case SNOW -> arm(g, new ItemStack(Items.IRON_AXE), new ItemStack(Items.SHIELD), Items.IRON_HELMET, Items.IRON_CHESTPLATE, Items.LEATHER_LEGGINGS, Items.LEATHER_BOOTS);
                 case PLAINS -> arm(g, new ItemStack(Items.IRON_SWORD), new ItemStack(Items.SHIELD), Items.IRON_HELMET, Items.IRON_CHESTPLATE, Items.IRON_LEGGINGS, Items.IRON_BOOTS);
+                case SEA -> arm(g, new ItemStack(ModItems.GLADIUS.get()), new ItemStack(ModItems.NET.get()), Items.AIR, Items.CHAINMAIL_CHESTPLATE, Items.LEATHER_LEGGINGS, Items.LEATHER_BOOTS);
                 case WILD -> arm(g, new ItemStack(Items.IRON_AXE), new ItemStack(Items.STONE_AXE), Items.AIR, Items.CHAINMAIL_CHESTPLATE, Items.LEATHER_LEGGINGS, Items.LEATHER_BOOTS);
             }
             return;
@@ -161,6 +163,7 @@ public final class Kin {
             case SNOW -> i % 4 == 0 ? Items.IRON_AXE : Items.CROSSBOW;
             case PLAINS -> i % 3 == 0 ? Items.CROSSBOW : Items.IRON_SWORD;
             case WILD -> i % 2 == 0 ? Items.STONE_SWORD : Items.BOW;
+            case SEA -> i % 3 == 0 ? Items.CROSSBOW : Items.IRON_SWORD;
         };
         boolean shoots = hand == Items.BOW || hand == Items.CROSSBOW;
         ItemStack off = bomber ? new ItemStack(Items.TNT, 4) : shoots ? new ItemStack(Items.ARROW, 48) : b.culture == Culture.PLAINS ? new ItemStack(Items.SHIELD) : ItemStack.EMPTY;
@@ -168,7 +171,7 @@ public final class Kin {
             case SNOW, FOREST -> new Item[]{Items.LEATHER_HELMET, Items.LEATHER_CHESTPLATE};
             case PLAINS -> new Item[]{Items.IRON_HELMET, Items.CHAINMAIL_CHESTPLATE};
             case DESERT -> new Item[]{Items.LEATHER_HELMET, Items.CHAINMAIL_CHESTPLATE};
-            case WILD -> new Item[]{Items.AIR, Items.LEATHER_CHESTPLATE};
+            case WILD, SEA -> new Item[]{Items.AIR, Items.LEATHER_CHESTPLATE};
         };
         arm(g, new ItemStack(hand), off, kit[0], kit[1], Items.AIR, Items.AIR);
     }
@@ -203,7 +206,7 @@ public final class Kin {
                 e.setTicksFrozen(Math.min(e.getTicksRequiredToFreeze() + 60, e.getTicksFrozen() + 60));
                 e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 0), g);
             }
-            case PLAINS, WILD -> {
+            case PLAINS, WILD, SEA -> {
             }
         }
     }
@@ -216,6 +219,7 @@ public final class Kin {
             if (owner != null && level.getEntitiesOfClass(Guard.class, event.getEntity().getBoundingBox().inflate(6.0D), x -> x.isAlive() && x != event.getEntity() && GuardOwnership.isOwnedBy(x, owner)).size() >= 3) event.setAmount(event.getAmount() * 0.84F);
         }
         if (event.getSource().getEntity() instanceof Guard g && g.getHealth() < g.getMaxHealth() * 0.5F && trait(g) == Culture.WILD) event.setAmount(event.getAmount() * 1.3F);
+        if (event.getSource().getEntity() instanceof Guard g && (g.isInWaterOrRain() || g.getVehicle() instanceof net.minecraft.world.entity.vehicle.VehicleEntity) && trait(g) == Culture.SEA) event.setAmount(event.getAmount() * 1.25F); // at home on the water
     }
 
     // ==== The beast ====
@@ -275,6 +279,7 @@ public final class Kin {
             case SNOW -> new Arms(DyeColor.WHITE, new Object[]{BannerPatterns.GRADIENT, DyeColor.LIGHT_BLUE, BannerPatterns.CROSS, DyeColor.CYAN, BannerPatterns.RHOMBUS_MIDDLE, DyeColor.WHITE});
             case PLAINS -> new Arms(DyeColor.RED, new Object[]{BannerPatterns.HALF_VERTICAL, DyeColor.WHITE, BannerPatterns.STRAIGHT_CROSS, DyeColor.YELLOW, BannerPatterns.BORDER, DyeColor.YELLOW});
             case WILD -> new Arms(DyeColor.GRAY, new Object[]{BannerPatterns.STRIPE_DOWNLEFT, DyeColor.BLACK, BannerPatterns.STRIPE_DOWNRIGHT, DyeColor.BLACK, BannerPatterns.SKULL, DyeColor.WHITE});
+            case SEA -> new Arms(DyeColor.BLACK, new Object[]{BannerPatterns.TRIANGLES_BOTTOM, DyeColor.CYAN, BannerPatterns.STRIPE_BOTTOM, DyeColor.CYAN, BannerPatterns.SKULL, DyeColor.WHITE});
         };
     }
 
@@ -313,6 +318,7 @@ public final class Kin {
             case DESERT -> new Block[]{Blocks.CHISELED_SANDSTONE, Blocks.CUT_SANDSTONE, Blocks.CHISELED_RED_SANDSTONE, Blocks.CUT_SANDSTONE, Blocks.GOLD_BLOCK};
             case SNOW -> new Block[]{Blocks.PACKED_ICE, Blocks.PACKED_ICE, Blocks.BLUE_ICE, Blocks.PACKED_ICE, Blocks.SOUL_LANTERN};
             case PLAINS -> new Block[]{Blocks.STONE_BRICKS, Blocks.CHISELED_STONE_BRICKS, Blocks.OAK_FENCE, Blocks.OAK_FENCE};
+            case SEA -> new Block[]{Blocks.DARK_PRISMARINE, Blocks.STRIPPED_OAK_LOG, Blocks.PRISMARINE_BRICKS, Blocks.BARREL, Blocks.SEA_LANTERN};
             case WILD -> new Block[]{Blocks.BONE_BLOCK, Blocks.BONE_BLOCK, Blocks.MUD_BRICKS, Blocks.BONE_BLOCK, Blocks.SKELETON_SKULL};
         };
         int y = 0;

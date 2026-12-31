@@ -77,6 +77,7 @@ public final class ModItems {
     public static final DeferredHolder<Item, net.hfstack.rallyguard.power.RelicItem> SIMOOM_JAR = relic("simoom_jar", net.hfstack.rallyguard.power.RelicItem.Kind.STORM);
     public static final DeferredHolder<Item, net.hfstack.rallyguard.power.RelicItem> FROST_HEART = relic("frost_heart", net.hfstack.rallyguard.power.RelicItem.Kind.FROST);
     public static final DeferredHolder<Item, net.hfstack.rallyguard.power.RelicItem> WAR_STANDARD = relic("war_standard", net.hfstack.rallyguard.power.RelicItem.Kind.STANDARD);
+    public static final DeferredHolder<Item, net.hfstack.rallyguard.power.RelicItem> TIDE_SHELL = relic("tide_shell", net.hfstack.rallyguard.power.RelicItem.Kind.TIDE);
     public static final DeferredHolder<Item, net.hfstack.rallyguard.power.RelicItem> PACK_TOTEM = relic("pack_totem", net.hfstack.rallyguard.power.RelicItem.Kind.PACK);
     public static final DeferredHolder<Item, net.hfstack.rallyguard.power.BoneStaffItem> BONE_STAFF = REGISTER.register("bone_staff", net.hfstack.rallyguard.power.BoneStaffItem::new);
     /** Makes a mage of whoever holds it ({@code power/Schools}). */
@@ -109,6 +110,16 @@ public final class ModItems {
 
     public static Item barding(net.hfstack.rallyguard.friends.Gladiators.Mail m) {
         return BARDINGS.get(m).get();
+    }
+
+    private static final java.util.Map<String, DeferredHolder<Item, Item>> PLANS = new java.util.LinkedHashMap<>();
+
+    static {
+        for (String w : WorkPlanItem.WORKS) PLANS.put(w, REGISTER.register("work_plan_" + w, () -> new WorkPlanItem(w, new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.UNCOMMON))));
+    }
+
+    public static Item plan(String work) {
+        return PLANS.get(work).get();
     }
 
     public static final DeferredHolder<Item, Item> TANDEM_SADDLE = REGISTER.register("tandem_saddle", () -> new Item(new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.UNCOMMON)) {
@@ -165,6 +176,7 @@ public final class ModItems {
             case FROST -> FROST_HEART;
             case STANDARD -> WAR_STANDARD;
             case PACK -> PACK_TOTEM;
+            case TIDE -> TIDE_SHELL;
         }).get();
     }
 
@@ -197,6 +209,7 @@ public final class ModItems {
             event.accept(BONE_STAFF.get());
             event.accept(SCEPTRE.get());
             event.accept(TANDEM_SADDLE.get());
+            PLANS.values().forEach(o -> event.accept(o.get()));
             event.accept(RAMROD.get());
             event.accept(GLADIUS.get());
             event.accept(FUSCINA.get());

@@ -50,7 +50,7 @@ import java.util.*;
  */
 public final class Markets {
     static final double REACH = 8.0D;
-    private static final int VILLAGE = 48, WORKERS = 3;
+    static final int VILLAGE = 48, WORKERS = 3, WARES = 24;
 
     public static final class Market {
         public final UUID id, owner;
@@ -60,6 +60,7 @@ public final class Markets {
         final Map<UUID, Integer> reserve = new LinkedHashMap<>();
         final List<Sale> sales = new ArrayList<>();
         final List<Aspirant> aspirants = new ArrayList<>();
+        final List<Ware> wares = new ArrayList<>();
         long day = -1;
 
         Market(UUID id, UUID owner, String dimension, BlockPos pos, String name) {
@@ -85,10 +86,14 @@ public final class Markets {
     record Aspirant(String name, int rank, String rare, int price) {
     }
 
-    private record Offer(String id, int tribute, Item item, int count) {
+    /** Anything a player leaves on the counter with a price. */
+    record Ware(UUID seller, int price, ItemStack what) {
     }
 
-    private static final List<Offer> OFFERS = List.of(new Offer("esmeraldas", 1, Items.EMERALD, 5), new Offer("flechas", 1, Items.ARROW, 32),
+    record Offer(String id, int tribute, Item item, int count) {
+    }
+
+    static final List<Offer> OFFERS = List.of(new Offer("esmeraldas", 1, Items.EMERALD, 5), new Offer("flechas", 1, Items.ARROW, 32),
             new Offer("hierro", 2, Items.IRON_INGOT, 16), new Offer("manzana", 2, Items.GOLDEN_APPLE, 1), new Offer("tnt", 3, Items.TNT, 4),
             new Offer("diamante", 4, Items.DIAMOND, 1), new Offer("netherita", 16, Items.NETHERITE_SCRAP, 1), new Offer("totem", 40, Items.TOTEM_OF_UNDYING, 1));
     private static final String[] NAMES = {"Aldo", "Berta", "Ciro", "Dalia", "Efraín", "Fermina", "Gaspar", "Hilda", "Ismael", "Jacinta", "Lázaro", "Mara",
@@ -120,6 +125,7 @@ public final class Markets {
         int all = m.reserve.values().stream().mapToInt(Integer::intValue).sum();
         SealedTributeBlock.spill(level, pos, all);
         for (Sale s : m.sales) Travel.arrive(level, pos, s.guard); // unsold guards are still their owner's
+        for (Ware w : m.wares) net.minecraft.world.level.block.Block.popResource(level, pos, w.what);
         for (UUID p : m.reserve.keySet()) Kit.tell(level.getServer(), p, Kit.text("market.lost", m.name, m.reserve(p)).withStyle(ChatFormatting.RED));
     }
 
@@ -170,45 +176,10 @@ public final class Markets {
                 && v.getVillagerData().getProfession() != VillagerProfession.NONE && v.getVillagerData().getProfession() != VillagerProfession.NITWIT).size() >= WORKERS;
     }
 
-    // ==== The list in chat ====
+    // ==== The counter (screen/MarketScreen) ====
 
     static void panel(ServerPlayer p, BlockPos pos) {
-        ServerLevel level = p.serverLevel();
-        Market m = Book.get(level).at(Kit.dimension(level), pos);
-        if (m == null) m = open(level, pos, p);
-        int mine = m.reserve(p.getUUID());
-        p.sendSystemMessage(Kit.button(Kit.text("market.b.deposit"), "/mercado depositar", false).append(" ")
-                .append(Kit.button(Kit.text("market.b.withdraw"), "/mercado retirar 7", true)).append(" ")
-                .append(Kit.button(Kit.text("market.b.seal", SealedTributeBlock.LOAD), "/mercado sellar", false)).append(" ")
-                .append(Kit.button(Kit.text("market.b.register"), "/mercado registrar", false)));
-        MutableComponent routes = Kit.text("market.routes");
-        int n = 0;
-        for (Market other : Book.get(level).markets.values()) {
-            if (other == m || !other.dimension.equals(m.dimension) || n++ >= 6) continue;
-            routes.append(" ").append(Kit.button(Component.literal(other.name + " " + Math.round(other.at().distanceTo(m.at()))), "/caravana enviar " + quoted(other.name) + " ", true));
-        }
-        if (n > 0) p.sendSystemMessage(routes);
-        if (!lively(level, m)) p.sendSystemMessage(Kit.text("market.quiet", WORKERS).withStyle(ChatFormatting.GRAY));
-        else {
-            MutableComponent goods = Kit.text("market.goods");
-            for (Offer o : OFFERS) goods.append(" ").append(Kit.button(Component.literal(o.tribute + " → " + o.count + " ").append(o.item.getDescription()), "/mercado cambiar " + o.id, false));
-            p.sendSystemMessage(goods);
-            refresh(level, m);
-            for (int i = 0; i < m.aspirants.size(); i++) {
-                Aspirant a = m.aspirants.get(i);
-                p.sendSystemMessage(Kit.text("market.aspirant", a.name, Veterancy.rankComponent(a.rank), a.rare.isEmpty() ? Component.literal("—")
-                        : Component.translatable("gui.rallyguard.rare." + a.rare), a.price).append(" ").append(Kit.button(Kit.text("market.b.hire"), "/mercado contratar " + (i + 1), false)));
-            }
-        }
-        for (int i = 0; i < m.sales.size(); i++) {
-            Sale s = m.sales.get(i);
-            p.sendSystemMessage(Kit.text("market.sale", s.name, Veterancy.rankComponent(s.rank), s.price).append(" ").append(
-                    Kit.button(Kit.text(s.seller.equals(p.getUUID()) ? "market.b.take_back" : "market.b.buy"), "/mercado comprar " + (i + 1), false)));
-        }
-        p.sendSystemMessage(Kit.button(Kit.text("market.b.sell"), "/mercado vender ", true).append(" ").append(Kit.button(Kit.text("market.b.value"), "/mercado valorar", false))
-                .append(" ").append(Kit.button(Kit.text("market.b.bands"), "/faccion lista", false)));
-        // last, so it is what is seen with the chat closed
-        p.sendSystemMessage(Kit.text("market.title", m.name, mine).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
+        Stall.open(p, pos);
     }
 
     static String quoted(String s) {
@@ -216,7 +187,7 @@ public final class Markets {
     }
 
     /** Two guards looking for work a day, better ones now and then. */
-    private static void refresh(ServerLevel level, Market m) {
+    static void refresh(ServerLevel level, Market m) {
         long day = level.getDayTime() / 24000L;
         if (m.day == day) return;
         m.day = day;
@@ -268,6 +239,9 @@ public final class Markets {
                 }))))
                 .then(Commands.literal("cambiar").then(Commands.argument("oferta", StringArgumentType.word())
                         .suggests((c, b) -> SharedSuggestionProvider.suggest(OFFERS.stream().map(Offer::id), b)).executes(c -> at(c, (p, m) -> trade(p, m, StringArgumentType.getString(c, "oferta"))))))
+                .then(Commands.literal("rareza").then(Commands.argument("numero", IntegerArgumentType.integer(1, Stall.SHOWN)).executes(c -> at(c, (p, m) -> rare(p, m, IntegerArgumentType.getInteger(c, "numero"))))))
+                .then(Commands.literal("ofrecer").then(Commands.argument("precio", IntegerArgumentType.integer(1, 999)).executes(c -> at(c, (p, m) -> offer(p, m, IntegerArgumentType.getInteger(c, "precio"))))))
+                .then(Commands.literal("llevar").then(Commands.argument("numero", IntegerArgumentType.integer(1, WARES)).executes(c -> at(c, (p, m) -> take(p, m, IntegerArgumentType.getInteger(c, "numero"))))))
                 .then(Commands.literal("valorar").executes(c -> at(c, (p, m) -> {
                     List<Guard> g = Kit.chosen(p, 24.0D, 6);
                     if (g.isEmpty()) return Kit.fail(p, "no_guards");
@@ -322,6 +296,39 @@ public final class Markets {
         if (!spend(p.serverLevel(), m, p.getUUID(), o.tribute)) return Kit.fail(p, "market.poor", o.tribute, m.reserve(p.getUUID()));
         Kit.give(p, new ItemStack(o.item), o.count);
         return Kit.ok(p, "market.traded", o.tribute, o.count, o.item.getDescription(), m.reserve(p.getUUID()));
+    }
+
+    private static int rare(ServerPlayer p, Market m, int number) {
+        if (!lively(p.serverLevel(), m)) return Kit.fail(p, "market.quiet", WORKERS);
+        Stall.Rare r = Stall.rare(p.serverLevel(), m).get(number - 1);
+        if (!spend(p.serverLevel(), m, p.getUUID(), r.price())) return Kit.fail(p, "market.poor", r.price(), m.reserve(p.getUUID()));
+        Kit.give(p, r.what(), r.what().getCount());
+        return Kit.ok(p, "market.traded", r.price(), r.what().getCount(), r.what().getHoverName(), m.reserve(p.getUUID()));
+    }
+
+    /** What the player holds goes on the counter; whoever buys pays into the seller's reserve here. */
+    private static int offer(ServerPlayer p, Market m, int price) {
+        ItemStack s = p.getMainHandItem();
+        if (s.isEmpty()) return Kit.fail(p, "stall.hand_empty");
+        if (m.wares.size() >= WARES) return Kit.fail(p, "market.full");
+        m.wares.add(new Ware(p.getUUID(), price, s.copy()));
+        p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        Book.get(p.serverLevel()).setDirty();
+        return Kit.ok(p, "market.listed", m.wares.getLast().what.getHoverName(), price);
+    }
+
+    private static int take(ServerPlayer p, Market m, int number) {
+        if (number > m.wares.size()) return Kit.fail(p, "market.no_offer");
+        Ware w = m.wares.get(number - 1);
+        boolean own = w.seller.equals(p.getUUID());
+        if (!own && !spend(p.serverLevel(), m, p.getUUID(), w.price)) return Kit.fail(p, "market.poor", w.price, m.reserve(p.getUUID()));
+        m.wares.remove(number - 1);
+        Book.get(p.serverLevel()).setDirty();
+        Kit.give(p, w.what, w.what.getCount());
+        if (own) return Kit.ok(p, "market.taken_back", w.what.getHoverName());
+        credit(p.serverLevel(), m, w.seller, w.price);
+        Kit.tell(p.server, w.seller, Kit.text("market.sold", w.what.getHoverName(), p.getDisplayName(), w.price, m.name).withStyle(ChatFormatting.GOLD));
+        return Kit.ok(p, "market.bought", w.what.getHoverName(), w.price);
     }
 
     // ==== Guards ====
@@ -439,6 +446,11 @@ public final class Markets {
                     CompoundTag s = (CompoundTag) y;
                     m.sales.add(new Sale(s.getUUID("Seller"), s.getInt("Price"), s.getString("Name"), s.getInt("Rank"), s.getCompound("Guard")));
                 }
+                for (Tag y : t.getList("Wares", Tag.TAG_COMPOUND)) {
+                    CompoundTag s = (CompoundTag) y;
+                    ItemStack what = ItemStack.parseOptional(registries, s.getCompound("What"));
+                    if (!what.isEmpty()) m.wares.add(new Ware(s.getUUID("Seller"), s.getInt("Price"), what));
+                }
                 for (Tag y : t.getList("Aspirants", Tag.TAG_COMPOUND)) {
                     CompoundTag s = (CompoundTag) y;
                     m.aspirants.add(new Aspirant(s.getString("Name"), s.getInt("Rank"), s.getString("Rare"), s.getInt("Price")));
@@ -483,6 +495,15 @@ public final class Markets {
                     e.putInt("Price", x.price);
                     a.add(e);
                 }
+                ListTag w = new ListTag();
+                for (Ware x : m.wares) {
+                    CompoundTag e = new CompoundTag();
+                    e.putUUID("Seller", x.seller);
+                    e.putInt("Price", x.price);
+                    e.put("What", x.what.save(registries));
+                    w.add(e);
+                }
+                t.put("Wares", w);
                 t.put("Reserve", r);
                 t.put("Sales", s);
                 t.put("Aspirants", a);

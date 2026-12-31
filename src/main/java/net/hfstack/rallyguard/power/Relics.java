@@ -138,6 +138,30 @@ public final class Relics {
                 sound(level, at, SoundEvents.RAID_HORN.value(), 1.2F);
                 ring(level, at, STANDARD, ParticleTypes.WAX_ON);
             }
+            case TIDE -> { // a wave out of the shell: throws them back, puts fires out, and one's own breathe and swim
+                for (LivingEntity e : Sides.foes(level, owner, at, 10.0D)) {
+                    Vec3 push = e.position().subtract(at).multiply(1, 0, 1).normalize().scale(1.5D * (1.0D - e.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE)));
+                    if (e.isPassenger() && !(e instanceof Player)) e.stopRiding();
+                    e.setDeltaMovement(push.x, 0.55D, push.z);
+                    e.hurtMarked = true;
+                    e.hurt(level.damageSources().indirectMagic(by, by), 5.0F);
+                    e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1), by);
+                }
+                for (LivingEntity e : Sides.friends(level, owner, at, 12.0D)) {
+                    e.clearFire();
+                    e.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, 1200, 0));
+                    e.addEffect(new MobEffectInstance(MobEffects.DOLPHINS_GRACE, 400, 0));
+                }
+                for (int i = 1; i <= 5; i++) {
+                    double r = i * 2.0D;
+                    net.hfstack.rallyguard.campaign.Kit.later(level.getServer(), i * 2, () -> {
+                        ring(level, at, r, ParticleTypes.SPLASH);
+                        ring(level, at.add(0.0D, 0.7D, 0.0D), r, ParticleTypes.FALLING_WATER);
+                    });
+                }
+                sound(level, at, SoundEvents.PLAYER_SPLASH_HIGH_SPEED, 0.6F);
+                sound(level, at, SoundEvents.CONDUIT_ACTIVATE, 1.2F);
+            }
             case PACK -> {
                 for (int i = 0; i < 4; i++) {
                     double a = Math.PI * i / 2.0D + 0.6D;

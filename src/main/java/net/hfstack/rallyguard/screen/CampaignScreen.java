@@ -51,6 +51,10 @@ public final class CampaignScreen extends Screen {
     }
 
     public static void show(CompoundTag data) {
+        if (data.contains("Market")) { // the same letter brings both
+            MarketScreen.show(data);
+            return;
+        }
         Minecraft.getInstance().setScreen(new CampaignScreen(data));
     }
 

@@ -73,7 +73,8 @@ public final class Bands {
             Culture.DESERT, new String[]{"Jinetes de la Sal", "Viento Rojo", "Los Sin Pozo", "Cola de Escorpión"},
             Culture.SNOW, new String[]{"Los Callados", "Colmillo Blanco", "Aliento Frío", "La Última Hoguera"},
             Culture.PLAINS, new String[]{"Casa Almendral", "Mesnada del Trigo", "Los Condes Pobres", "Espiga Negra"},
-            Culture.WILD, new String[]{"Los Sin Techo", "La Banda del Puente", "Mano Sucia", "Los Perdidos"});
+            Culture.WILD, new String[]{"Los Sin Techo", "La Banda del Puente", "Mano Sucia", "Los Perdidos"},
+            Culture.SEA, new String[]{"Hermandad de la Marea", "Los Ahogados", "Sal y Pólvora", "Viento en Contra"});
     private static final int MAX_POWER = 14, TOP_POWER = 20, TAKES_TOWN = 9, MAX_TOWNS = 3, HELP = 4, SHOW = 80, KNOWN = 64, NEAR_PLAYER = 1000, MAX_NEAR = 3;
     static final int ALLY = 14, REST_DAYS = 2;
     private static final long DAY = 24000L, TRUCE = 7 * DAY, ANGER = 3 * DAY, RAID_TICKS = 9000L;
@@ -197,6 +198,7 @@ public final class Bands {
 
     static Culture culture(ServerLevel level, BlockPos p) {
         Holder<Biome> b = level.getUncachedNoiseBiome(p.getX() >> 2, Math.max(level.getSeaLevel(), p.getY()) >> 2, p.getZ() >> 2);
+        if (b.is(BiomeTags.IS_BEACH) || b.is(BiomeTags.IS_OCEAN) || b.is(Tags.Biomes.IS_MUSHROOM)) return Culture.SEA; // they live where the ships are
         if (b.is(Tags.Biomes.IS_SNOWY) || b.is(Tags.Biomes.IS_ICY)) return Culture.SNOW;
         if (b.is(Tags.Biomes.IS_DESERT) || b.is(BiomeTags.IS_BADLANDS)) return Culture.DESERT;
         if (b.is(BiomeTags.IS_FOREST) || b.is(BiomeTags.IS_TAIGA)) return Culture.FOREST;
@@ -255,6 +257,7 @@ public final class Bands {
         }
         for (Raid r : List.copyOf(RAIDS)) step(r);
         if (server.getTickCount() % 400 == 17) for (ServerPlayer p : server.getPlayerList().getPlayers()) bell(p.serverLevel(), book, p.blockPosition());
+        if (server.getTickCount() % 100 == 57 && RallyConfig.on(RallyConfig.WORKS)) for (ServerLevel l : server.getAllLevels()) Walls.seek(l);
         if (server.getTickCount() % 200 == 17) for (ServerLevel l : server.getAllLevels()) mercenaries(l);
     }
 
@@ -476,6 +479,11 @@ public final class Bands {
     }
 
     @Nullable
+    static Guard sailor(ServerLevel level, Band b, BlockPos at, int i) {
+        return soldier(level, b, at, level.random.nextInt(2), i, false);
+    }
+
+    @Nullable
     private static Guard soldier(ServerLevel level, Band b, BlockPos at, int rank, int i, boolean raider) {
         Guard g = GuardEntityType.GUARD.get().spawn(level, at, MobSpawnType.COMMAND);
         if (g == null) return null;
@@ -686,15 +694,28 @@ public final class Bands {
         RAIDS.clear();
     }
 
+    /** Somebody of theirs was sent home unharmed. */
+    static void thank(ServerLevel level, Band b, UUID player) {
+        long now = level.getServer().overworld().getGameTime();
+        Band r = root(Book.get(level), b);
+        if (r.kind == Kind.MILITIA) r.anger.remove(player);
+        else r.truce.merge(player, now + 2 * DAY, (x, y) -> Math.max(x, now) + 2 * DAY);
+        Book.get(level).setDirty();
+    }
+
     // ==== Blood (the chief's own death: Chiefs) ====
 
     @SubscribeEvent
     public void onDeath(LivingDeathEvent event) {
         if (!(event.getEntity() instanceof Guard g) || !(g.level() instanceof ServerLevel level)) return;
+        Entity by = event.getSource().getEntity();
+        fallen(level, g, by instanceof Player p ? p.getUUID() : by instanceof Guard k ? GuardOwnership.getOwner(k) : null, by);
+    }
+
+    /** One of a band's is no longer with it: dead, or taken. */
+    static void fallen(ServerLevel level, Guard g, @Nullable UUID killer, @Nullable Entity by) {
         Band b = byId(level, GuardOwnership.getOwner(g));
         if (b == null) return;
-        Entity by = event.getSource().getEntity();
-        UUID killer = by instanceof Player p ? p.getUUID() : by instanceof Guard k ? GuardOwnership.getOwner(k) : null;
         if (b.kind == Kind.MILITIA && killer != null && byId(level, killer) == null) b.anger.put(killer, level.getServer().overworld().getGameTime() + ANGER);
         Book book = Book.get(level);
         book.setDirty();
@@ -704,6 +725,11 @@ public final class Bands {
         for (Band g2 : towns(book, b)) g2.parent = null; // each garrison is on its own now
         Band foe = killer == null ? null : book.bands.get(killer);
         String who = killer == null ? "?" : foe != null ? foe.name : Chronicle.playerName(level.getServer(), killer);
+        if (b.id.equals(b.parent)) { // a crew at sea
+            level.getServer().getPlayerList().broadcastSystemMessage(Kit.text("pirates.over", b.name, who).withStyle(ChatFormatting.GOLD), false);
+            Chronicle.add(level, "pirates", who, b.name);
+            return;
+        }
         if (b.parent != null) {
             level.getServer().getPlayerList().broadcastSystemMessage(Kit.text("bands.village_free", b.name, who).withStyle(ChatFormatting.GOLD), false);
             Chronicle.add(level, "village_free", who, b.name);
@@ -722,7 +748,7 @@ public final class Bands {
         event.getDispatcher().register(Commands.literal("faccion")
                 // operators: a band 40 blocks ahead, or a raid now, to see them without waiting for days
                 .then(Commands.literal("aparecer").requires(s -> s.hasPermission(2)).then(Commands.argument("tipo", StringArgumentType.word())
-                        .suggests((c, b) -> SharedSuggestionProvider.suggest(List.of("bandidos", "guerrilla", "milicia", "fortaleza"), b)).executes(Bands::appear)))
+                        .suggests((c, b) -> SharedSuggestionProvider.suggest(List.of("bandidos", "guerrilla", "milicia", "fortaleza", "piratas"), b)).executes(Bands::appear)))
                 .then(Commands.literal("asalto").requires(s -> s.hasPermission(2)).executes(Bands::raidNow))
                 .then(Commands.literal("lista").executes(Bands::list))
                 .then(Commands.literal("tregua").then(Commands.argument("nombre", StringArgumentType.greedyString()).suggests((c, b) -> SharedSuggestionProvider.suggest(names(c), b))
@@ -741,6 +767,7 @@ public final class Bands {
             case "milicia" -> Kind.MILITIA;
             default -> Kind.BANDITS;
         };
+        if (StringArgumentType.getString(c, "tipo").equals("piratas")) return Pirates.appear(p.serverLevel(), p.position(), 45.0D, 5) == null ? Kit.fail(p, "craft.no_water") : 1;
         BlockPos at = BlockPos.containing(p.position().add(p.getViewVector(1.0F).multiply(1, 0, 1).normalize().scale(40.0D)));
         Band b = create(p.serverLevel(), at, kind, culture(p.serverLevel(), at));
         b.power = StringArgumentType.getString(c, "tipo").equals("fortaleza") ? Forts.FROM + 2 : Math.min(b.power, Forts.FROM - 1);
@@ -957,6 +984,7 @@ public final class Bands {
                 for (Tag e : t.getList("Captives", Tag.TAG_COMPOUND)) b.captives.add((CompoundTag) e);
                 if (t.hasUUID("Parent")) b.parent = t.getUUID("Parent");
                 for (Tag e : t.getList("Anger", Tag.TAG_COMPOUND)) b.anger.put(((CompoundTag) e).getUUID("P"), ((CompoundTag) e).getLong("T"));
+                if (b.id.equals(b.parent)) continue; // pirates: gone with their ship
                 book.bands.put(b.id, b);
             }
             for (Tag e : tag.getList("Raided", Tag.TAG_COMPOUND)) book.raided.put(((CompoundTag) e).getUUID("P"), ((CompoundTag) e).getLong("T"));
