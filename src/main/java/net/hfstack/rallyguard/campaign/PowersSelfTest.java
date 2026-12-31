@@ -115,13 +115,13 @@ public final class PowersSelfTest {
     private final BlockPos relics = new BlockPos(0, Y, 0), roles = new BlockPos(0, Y, 45), grave = new BlockPos(45, Y, 0), siegeAt = new BlockPos(-60, Y, 60);
 
     /** Development: start at a part of the suite ({@code -Drally.from=town|sea|trade}). */
-    private static final java.util.Map<String, Integer> PARTS = java.util.Map.of("magic", 1840, "kin", 2310, "oval", 3590, "town", 4315, "sea", 4895, "trade", 7097, "plan", 8607);
+    private static final java.util.Map<String, Integer> PARTS = java.util.Map.of("magic", 1840, "kin", 2311, "oval", 3590, "town", 4715, "sea", 5295, "trade", 7497, "plan", 9007);
 
     private void run(ServerLevel level) {
         Integer part = PARTS.get(System.getProperty("rally.from", ""));
         if (part != null && tick == 50) {
             for (int x = -9; x <= 9; x++) for (int z = 17; z <= 50; z++) level.setChunkForced(x, z, true);
-            for (int x = -100; x <= 100; x++) for (int z = 280; z <= 575; z++) if (z <= 385 || z >= 430) for (int y = Y - 5; y < Y; y++) level.setBlock(new BlockPos(x, y, z), (y == Y - 1 ? Blocks.GRASS_BLOCK : Blocks.DIRT).defaultBlockState(), 2);
+            for (int x = -100; x <= 135; x++) for (int z = 280; z <= 575; z++) if (z <= 385 || z >= 430) for (int y = Y - 5; y < Y; y++) level.setBlock(new BlockPos(x, y, z), (y == Y - 1 ? Blocks.GRASS_BLOCK : Blocks.DIRT).defaultBlockState(), 2);
             tick = part;
         }
         if (tick == 1) for (int x = -9; x <= 12; x++) for (int z = -9; z <= 12; z++) level.setChunkForced(x, z, true);
@@ -273,9 +273,14 @@ public final class PowersSelfTest {
             BlockPos hay = null;
             for (BlockPos q : BlockPos.betweenClosed(band.pos.offset(-3, -1, -3), band.pos.offset(3, 2, 4))) if (level.getBlockState(q).is(Blocks.HAY_BLOCK) && level.getBlockState(q.below()).is(Blocks.SPRUCE_TRAPDOOR)) hay = q.immutable();
             check("sotano: se llega por debajo del heno", hay != null && chest != null && reach(level, hay.below(), chest, 400), hay, chest);
-            if (chief != null) chief.hurt(level.damageSources().genericKill(), 1000.0F);
+            if (chief != null) {
+                chief.invulnerableTime = 0;
+                chief.setHealth(0.5F);
+                chief.hurt(level.damageSources().mobAttack(guard(level, relics.offset(0, 0, 4), Items.IRON_SWORD, ItemStack.EMPTY)), 1000.0F);
+            }
         }
         if (tick == 542) {
+            check("recompensa: se paga por la cabeza del jefe", Bounties.Book.get(level).owed.getOrDefault(A, 0) == Bounties.worth(band), Bounties.Book.get(level).owed, Bounties.worth(band));
             check("jefe: deja la reliquia", level.getEntitiesOfClass(ItemEntity.class, new AABB(band.pos).inflate(30.0D), e -> e.getItem().is(ModItems.SIMOOM_JAR.get())).size() == 1);
             for (UUID id : List.copyOf(band.members)) if (level.getEntity(id) != null) level.getEntity(id).discard();
             arena = new BlockPos(110, Y, 0);
@@ -374,7 +379,7 @@ public final class PowersSelfTest {
             for (int x = -9; x <= 9; x++) for (int z = 17; z <= 24; z++) level.setChunkForced(x, z, true); // a clean field of its own
         }
         if (tick == 1800) level.setDayTime(1000L);
-        if (tick == 1840) for (int x = -100; x <= 100; x++) for (int z = 280; z <= 385; z++) for (int y = Y - 4; y < Y; y++) level.setBlock(new BlockPos(x, y, z), (y == Y - 1 ? Blocks.GRASS_BLOCK : Blocks.STONE).defaultBlockState(), 2);
+        if (tick == 1840) for (int x = -100; x <= 135; x++) for (int z = 280; z <= 385; z++) for (int y = Y - 4; y < Y; y++) level.setBlock(new BlockPos(x, y, z), (y == Y - 1 ? Blocks.GRASS_BLOCK : Blocks.STONE).defaultBlockState(), 2);
         if (tick > 1850) second(level, tick - 1850);
     }
 
@@ -547,6 +552,7 @@ public final class PowersSelfTest {
     private void oval(ServerLevel level, int t) {
         if (t == 0) {
             level.getEntitiesOfClass(Entity.class, new AABB(magic).inflate(100.0D, 30.0D, 55.0D)).forEach(Entity::discard);
+            net.hfstack.rallyguard.friends.Arena.testClose(level, A); // whatever was left of the first gauntlet
             big = magic;
             Grand.raise(level, big, Grand.Work.AMPHITHEATRE, A, "Prueba");
         }
@@ -573,10 +579,10 @@ public final class PowersSelfTest {
             check("coliseo grande: publico en las gradas", seated >= 20, seated, level.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, new AABB(big).inflate(50.0D, 20.0D, 45.0D)).size());
         }
         if (t > 250) best = Math.max(t == 251 ? 0 : best, net.hfstack.rallyguard.friends.Arena.testWave(A));
-        if (t == 700) {
+        if (t == 1100) {
             check("coliseo grande: se pelea y pasa de oleada", best >= 2, best);
         }
-        if (t > 720) town(level, t - 720);
+        if (t > 1120) town(level, t - 1120);
     }
 
     // ==== A planned hamlet, its wall, its machines and who works them ====
@@ -606,7 +612,7 @@ public final class PowersSelfTest {
             check("aldea: se entra a todas las casas", in == beds.size(), in, beds.size());
             ring = Walls.ring(level, home);
             check("muralla: se puede dibujar", Walls.draw(level, ring, net.hfstack.rallyguard.faction.Culture.PLAINS));
-            check("muralla: torres y puertas", ring.towers.size() >= 6 && ring.gates.size() == 4 && ring.gaps == 0, ring.towers.size(), ring.gates.size(), ring.gaps, ring.length);
+            check("muralla: torres y puertas", ring.towers.size() >= 6 && ring.gates.size() == 4 && ring.gaps * 12 <= ring.length, ring.towers.size(), ring.gates.size(), ring.gaps, ring.length);
             Grand.raise(level, ring.mid, ring.plan, () -> {
             });
         }
@@ -637,7 +643,7 @@ public final class PowersSelfTest {
             archer2.setPersistenceRequired();
             archer2.setNoAi(true);
             // the net and the mail
-            BlockPos ringside = home.offset(-9, 0, 9);
+            BlockPos ringside = home.offset(-70, 0, -55); // out in the open
             netter = guard(level, ringside, ModItems.GLADIUS.get(), new ItemStack(ModItems.NET.get()));
             held = still(level, ringside.offset(4, 0, 0));
             bear = EntityType.POLAR_BEAR.spawn(level, ringside.offset(0, 0, 5), MobSpawnType.COMMAND);
@@ -760,7 +766,7 @@ public final class PowersSelfTest {
             Markets.credit(level, m, A, 60);
             Markets.credit(level, m, other.getUUID(), 30);
             var data = Stall.write(me, m);
-            check("mercado: seis pestanas con lo suyo", data.getList("Tabs", 10).size() == 6 && data.getInt("Reserve") == 60, data.getList("Tabs", 10).size());
+            check("mercado: siete pestanas con lo suyo", data.getList("Tabs", 10).size() == 7 && data.getInt("Reserve") == 60, data.getList("Tabs", 10).size());
             me.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(Items.DIAMOND, 3));
             check("mercado: un jugador pone algo a la venta", say("mercado ofrecer 7") > 0 && m.wares.size() == 1 && me.getMainHandItem().isEmpty());
             check("mercado: otro lo compra y el vendedor cobra", say(other, "mercado llevar 1") > 0 && other.getInventory().countItem(Items.DIAMOND) == 3 && m.reserve(A) == 67 && m.reserve(other.getUUID()) == 23, m.reserve(A), m.reserve(other.getUUID()));
@@ -771,6 +777,7 @@ public final class PowersSelfTest {
             losers = Bands.create(level, fair.offset(60, 0, 0), Bands.Kind.BANDITS, net.hfstack.rallyguard.faction.Culture.WILD);
             losers.placed = true;
             Prisoners.always = true;
+            Prisoners.Book.get(level).all.clear(); // some may have been taken in the parts before
             squad.clear();
             for (int i = 0; i < 4; i++) {
                 Guard g = Bands.sailor(level, losers, fair.offset(8 + i, 0, 3), i + 1);

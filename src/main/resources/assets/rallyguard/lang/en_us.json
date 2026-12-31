@@ -1528,5 +1528,22 @@
   "message.rallyguard.campaign.panel.lost": "%s is a prisoner of %s",
   "message.rallyguard.campaign.panel.b.free": "Release",
   "message.rallyguard.campaign.panel.b.enlist": "Enlist",
-  "message.rallyguard.campaign.panel.b.pay": "Pay"
+  "message.rallyguard.campaign.panel.b.pay": "Pay",
+  "message.rallyguard.campaign.stall.tab.wanted": "Wanted",
+  "message.rallyguard.campaign.stall.no_wanted": "No band at large around here",
+  "message.rallyguard.campaign.stall.chief": "Chief of %s",
+  "message.rallyguard.campaign.stall.in_war": "Paid for a fall in war",
+  "message.rallyguard.campaign.stall.put": "Put a price on someone",
+  "message.rallyguard.campaign.stall.put_sub": "A player and how much Tribute",
+  "message.rallyguard.campaign.stall.b.trail": "Trail",
+  "message.rallyguard.campaign.stall.b.put": "Put",
+  "message.rallyguard.campaign.bounty.head": "%s, chief of %s, has fallen: %s Tribute",
+  "message.rallyguard.campaign.bounty.paid": "%s collects the price on %s: %s Tribute",
+  "message.rallyguard.campaign.bounty.owed": "Bounties collected while you were away: %s Tribute",
+  "message.rallyguard.campaign.bounty.none": "That poster is no longer there",
+  "message.rallyguard.campaign.bounty.trail": "%s: %s blocks to the %s (x %s, z %s). They pay %s Tribute for its chief",
+  "message.rallyguard.campaign.bounty.self": "Not on yourself",
+  "message.rallyguard.campaign.bounty.put": "%s puts a price on %s: %s Tribute (%s in all). It is paid if they fall in war",
+  "message.rallyguard.campaign.chronicle.bounty": "%s collected the price on %s: %s Tribute",
+  "message.rallyguard.campaign.guide.all.bounty": "Put a price on a player:"
 }

@@ -155,6 +155,16 @@ final class Stall {
         }
         card(new ItemStack(Items.PAPER), Kit.text("stall.sell_guard"), dim(Kit.text("stall.sell_guard_sub")), 0, "sell", "/mercado vender ", "value", "/mercado valorar");
 
+        tab("wanted", new ItemStack(Items.WITHER_SKELETON_SKULL));
+        List<Bands.Band> heads = Bounties.wanted(level, m.at());
+        if (heads.isEmpty()) note(Kit.text("stall.no_wanted"));
+        for (int i = 0; i < heads.size(); i++) {
+            Bands.Band b = heads.get(i);
+            card(new ItemStack(ModItems.relic(Chiefs.relic(b.culture))), Kit.text("stall.chief", b.name), dim(Kit.text("stall.blocks", Math.round(Kit.flat(p.position(), net.minecraft.world.phys.Vec3.atCenterOf(b.pos)))).append(" · ").append(Kit.heading(p.position(), net.minecraft.world.phys.Vec3.atCenterOf(b.pos)))), Bounties.worth(b), "trail", "/recompensa rastro " + (i + 1));
+        }
+        Bounties.players(level).forEach((who, n) -> card(new ItemStack(Items.PLAYER_HEAD), Component.literal(Chronicle.playerName(level.getServer(), who)).withStyle(ChatFormatting.RED), dim(Kit.text("stall.in_war")), n));
+        card(new ItemStack(Items.WRITABLE_BOOK), Kit.text("stall.put"), dim(Kit.text("stall.put_sub")), 0, "put", "/recompensa poner ");
+
         tab("prisoners", new ItemStack(Items.IRON_BARS));
         Prisoners.Book cells = Prisoners.Book.get(level);
         List<Prisoners.Held> held = cells.of(me), lost = cells.lost(me);

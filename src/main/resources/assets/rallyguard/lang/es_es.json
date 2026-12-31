@@ -1528,5 +1528,22 @@
   "message.rallyguard.campaign.panel.lost": "%s está preso de %s",
   "message.rallyguard.campaign.panel.b.free": "Soltar",
   "message.rallyguard.campaign.panel.b.enlist": "Alistar",
-  "message.rallyguard.campaign.panel.b.pay": "Pagar"
+  "message.rallyguard.campaign.panel.b.pay": "Pagar",
+  "message.rallyguard.campaign.stall.tab.wanted": "Se busca",
+  "message.rallyguard.campaign.stall.no_wanted": "Ninguna banda suelta por aquí",
+  "message.rallyguard.campaign.stall.chief": "Cabecilla de %s",
+  "message.rallyguard.campaign.stall.in_war": "Se paga si cae en guerra",
+  "message.rallyguard.campaign.stall.put": "Poner precio a alguien",
+  "message.rallyguard.campaign.stall.put_sub": "Un jugador y cuánto Tributo",
+  "message.rallyguard.campaign.stall.b.trail": "Rastro",
+  "message.rallyguard.campaign.stall.b.put": "Poner",
+  "message.rallyguard.campaign.bounty.head": "Cayó %s, cabecilla de %s: %s de Tributo",
+  "message.rallyguard.campaign.bounty.paid": "%s cobra la recompensa por %s: %s de Tributo",
+  "message.rallyguard.campaign.bounty.owed": "Recompensas cobradas en tu ausencia: %s de Tributo",
+  "message.rallyguard.campaign.bounty.none": "Ese cartel ya no está",
+  "message.rallyguard.campaign.bounty.trail": "%s: a %s bloques al %s (x %s, z %s). Pagan %s de Tributo por su cabecilla",
+  "message.rallyguard.campaign.bounty.self": "A ti mismo no",
+  "message.rallyguard.campaign.bounty.put": "%s pone precio a %s: %s de Tributo (%s en total). Se paga si cae en guerra",
+  "message.rallyguard.campaign.chronicle.bounty": "%s cobró la recompensa por %s: %s de Tributo",
+  "message.rallyguard.campaign.guide.all.bounty": "Poner precio a un jugador:"
 }

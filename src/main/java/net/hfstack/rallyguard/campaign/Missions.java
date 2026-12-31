@@ -87,6 +87,8 @@ public final class Missions {
         /** Assassins: who sent them from where, and whether the knife is already out. */
         BlockPos away;
         boolean struck;
+        double near = 999.0D;
+        long since;
         UUID foe;
     }
 
@@ -515,6 +517,27 @@ public final class Missions {
             return true;
         }
         for (Guard g : alive) if (g.getTarget() != null) CommandTargeting.disengage(g); // nothing else matters
+        double d = first.distanceTo(mark);
+        long now = m.level.getGameTime();
+        if (d < m.near - 2.0D || m.since == 0L) {
+            m.near = Math.min(d, m.near);
+            m.since = now;
+        } else if (now - m.since > 160L) { // walls, water, a shut gate: they know how to get over one
+            Vec3 to = mark.position().add(first.position().subtract(mark.position()).multiply(1.0D, 0.0D, 1.0D).normalize().scale(Math.max(4.0D, d * 0.45D)));
+            for (int i = 0; i < 24; i++) {
+                double r = i * 0.35D, a = i * 2.4D;
+                BlockPos q = BlockPos.containing(to.x + Math.cos(a) * r, mark.getY() + 1.0D, to.z + Math.sin(a) * r);
+                for (int y = 0; y < 5 && m.level.getBlockState(q.below()).getCollisionShape(m.level, q.below()).isEmpty(); y++) q = q.below();
+                if (m.level.getBlockState(q.below()).getCollisionShape(m.level, q.below()).isEmpty() || !m.level.noCollision(first, first.getDimensions(first.getPose()).makeBoundingBox(Vec3.atBottomCenterOf(q)))) continue;
+                for (Guard g : alive) {
+                    g.teleportTo(q.getX() + 0.5D, q.getY(), q.getZ() + 0.5D);
+                    g.getNavigation().stop();
+                }
+                break;
+            }
+            m.near = 999.0D;
+            m.since = now;
+        }
         march(m, alive, mark.position());
         return true;
     }

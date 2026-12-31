@@ -315,7 +315,7 @@ public final class MarketScreen extends Screen {
             return true;
         }
         mc.player.connection.sendCommand(b.run.substring(1));
-        if (b.run.equals("/prisionero arena") || b.run.equals("/mercado valorar")) onClose(); // its answer is in the chat, or on the sand
+        if (b.run.equals("/prisionero arena") || b.run.startsWith("/recompensa") || b.run.equals("/mercado valorar")) onClose(); // its answer is in the chat, or on the sand
         else mc.player.connection.sendCommand("mercado"); // and the counter again, as it is now
         return true;
     }

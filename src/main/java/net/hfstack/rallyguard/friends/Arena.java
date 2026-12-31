@@ -230,6 +230,11 @@ public final class Arena {
         return wave(level, Book.get(level).sites.get(owner), owner, 1, squad);
     }
 
+    public static void testClose(ServerLevel level, UUID owner) {
+        Match m = MATCHES.get(owner);
+        if (m != null) close(level.getServer(), m, -1);
+    }
+
     public static int testWave(UUID owner) {
         Match m = MATCHES.get(owner);
         return m == null ? 0 : m.wave;
