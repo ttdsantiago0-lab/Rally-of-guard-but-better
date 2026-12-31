@@ -75,7 +75,7 @@ final class Forts {
                 }
                 level.setBlock(at(c, x, top, z), (in == 0 ? s.wall() : in == 1 ? s.floor() : s.wood()).defaultBlockState(), 2);
                 if (in == 0) level.setBlock(at(c, x, top + 1, z), (Math.floorMod(a, 2) == 0 ? s.wall() : Blocks.AIR).defaultBlockState(), 2);
-                if (in == 2 && Math.floorMod(a, 4) == 0 && Math.abs(a) < R - 3) for (int y = g; y < top; y++) level.setBlock(at(c, x, y, z), s.log().defaultBlockState(), 2); // posts under the walk
+                if (in == 2 && Math.floorMod(a, 4) == 0 && Math.abs(a) < R - 3 && !(side == 2 && a == 0)) for (int y = g; y < top; y++) level.setBlock(at(c, x, y, z), s.log().defaultBlockState(), 2); // posts under the walk
             }
         }
         for (int i = 0; i < 4; i++) { // the towers

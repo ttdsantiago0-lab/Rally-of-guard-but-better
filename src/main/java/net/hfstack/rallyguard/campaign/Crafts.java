@@ -207,7 +207,7 @@ public final class Crafts {
         HitResult hit = level.clip(new ClipContext(p.getEyePosition(), p.getEyePosition().add(p.getViewVector(1.0F).scale(32.0D)), ClipContext.Block.OUTLINE, ClipContext.Fluid.ANY, p));
         BlockPos at = BlockPos.containing(hit.getLocation());
         BlockPos best = null;
-        for (BlockPos q : BlockPos.betweenClosed(at.offset(-10, -4, -10), at.offset(10, 3, 10))) {
+        for (BlockPos q : BlockPos.betweenClosed(at.offset(-14, -4, -14), at.offset(14, 3, 14))) {
             if (!water(level, q) || best != null && q.distSqr(at) >= best.distSqr(at)) continue;
             int n = 0;
             for (int x = -room; x <= room; x += room) for (int z = -room; z <= room; z += room) if (water(level, q.offset(x, 0, z))) n++;
@@ -218,9 +218,9 @@ public final class Crafts {
 
     static int ship(ServerPlayer p, Guard g, String kind) {
         ServerLevel level = p.serverLevel();
-        BlockPos at = sea(p, 3);
-        if (at == null) return Kit.fail(p, "craft.no_water");
         boolean mod = ModList.get().isLoaded("smallships");
+        BlockPos at = sea(p, !mod ? 2 : kind.equals("galley") || kind.equals("galleon") || kind.equals("brigg") ? 7 : 5);
+        if (at == null) return Kit.fail(p, "craft.no_water");
         EntityType<?> type = mod ? BuiltInRegistries.ENTITY_TYPE.getOptional(ResourceLocation.fromNamespaceAndPath("smallships", kind)).orElse(null) : EntityType.CHEST_BOAT;
         if (type == null) return Kit.fail(p, "craft.no_ship", kind);
         int size = switch (kind) {

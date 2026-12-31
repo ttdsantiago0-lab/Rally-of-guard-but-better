@@ -466,6 +466,7 @@ public final class Bands {
             BlockPos q = Kit.ground(level, c.getX() + Math.cos(a) * 4.5D, c.getZ() + Math.sin(a) * 4.5D);
             if (i == b.power - 1 && watch != null) q = watch; // the lookout
             if (walls != null && i > 0 && i <= walls.size() + 1) q = walls.get((i - 1) % walls.size());
+            if (walls != null && i > walls.size() + 1) q = Kit.ground(level, c.getX() - 7 + (i * 5) % 15, c.getZ() + 2 + (i * 3) % 7); // in the yard, not on the roof
             if (walls != null && i == 0) q = c.offset(0, 0, -8); // the chief, by the high seat
             Guard g = soldier(level, b, q == null ? c.above() : q, i == 0 ? 3 : level.random.nextInt(2), i, false);
             if (g == null) continue;
