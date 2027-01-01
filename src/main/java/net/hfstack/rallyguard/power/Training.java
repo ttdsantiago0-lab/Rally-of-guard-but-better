@@ -58,9 +58,9 @@ public final class Training {
             Powers.Role role = Powers.role(g);
             boolean far = role == Powers.Role.ARCHER;
             double dist = g.distanceTo(d);
-            if (far ? dist > 12.0D || !g.hasLineOfSight(d) : dist > 2.7D) {
+            if (far ? dist > 12.0D || !g.hasLineOfSight(d) : dist > 3.1D) {
                 if (level.getGameTime() % 40 == 8 || g.getNavigation().isDone()) {
-                    double a = (g.getId() * 2.399D) % (Math.PI * 2.0D), r = far ? 9.0D : 1.9D; // each on its own side of it
+                    double a = (g.getId() * 2.399D) % (Math.PI * 2.0D), r = far ? 9.0D : 1.5D; // each on its own side of it
                     GuardModes.postAndMove(g, d.position().add(Math.cos(a) * r, 0.0D, Math.sin(a) * r), 1.0D);
                 }
                 continue;

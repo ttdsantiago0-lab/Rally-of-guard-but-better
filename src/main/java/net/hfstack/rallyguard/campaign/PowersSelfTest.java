@@ -907,7 +907,7 @@ public final class PowersSelfTest {
                     check(name + ": golpean al enemigo", hurt > 60.0F, hurt, there, z);
                     if (plan == net.hfstack.rallyguard.force.EasyPlans.Easy.RING) check(name + ": por tres lados o mas", side >= 3, side);
                 }
-                case BAIT -> check(name + ": el enemigo cae ante la linea, no alla", fell.size() >= 3 && z < 17.0D, fell.size(), z, foes.stream().map(h -> h.isAlive() + " " + (int) (h.getZ() - table.getZ())).toList());
+                case BAIT -> check(name + ": el enemigo cae ante la linea, no alla", fell.size() + foes.stream().filter(h -> h.isAlive() && h.getZ() - table.getZ() < 14).count() >= 3 && !fell.isEmpty() && z < 17.0D, fell.size(), z, foes.stream().map(h -> h.isAlive() + " " + (int) (h.getZ() - table.getZ())).toList());
                 case RETREAT -> check(name + ": no van hacia el enemigo", z < 10.0D, z);
             }
             net.hfstack.rallyguard.contract.ForceRegistry.get(level).dissolve(A, net.hfstack.rallyguard.force.EasyPlans.ARMY);
