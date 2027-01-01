@@ -294,9 +294,10 @@ public final class Grand {
                 || s.is(BlockTags.SNOW) || s.is(BlockTags.ICE) || s.is(BlockTags.FLOWERS) || s.is(BlockTags.SAPLINGS) || s.is(BlockTags.CROPS) || !s.getFluidState().isEmpty()
                 || s.is(net.neoforged.neoforge.common.Tags.Blocks.ORES) || s.is(net.neoforged.neoforge.common.Tags.Blocks.SANDSTONE_BLOCKS) || s.is(net.neoforged.neoforge.common.Tags.Blocks.GRAVELS)
                 || s.is(net.neoforged.neoforge.common.Tags.Blocks.OBSIDIANS) || s.is(net.neoforged.neoforge.common.Tags.Blocks.STONES) || s.is(net.neoforged.neoforge.common.Tags.Blocks.COBBLESTONES)
+                || s.is(net.neoforged.neoforge.common.Tags.Blocks.END_STONES) || s.is(BlockTags.BASE_STONE_NETHER) || s.is(BlockTags.NYLIUM) || s.is(BlockTags.SOUL_FIRE_BASE_BLOCKS) || s.is(BlockTags.WART_BLOCKS)
                 || s.is(BlockTags.WALL_POST_OVERRIDE) || s.is(BlockTags.CAVE_VINES) || s.is(BlockTags.SWORD_EFFICIENT)
                 || java.util.Set.of("clay", "calcite", "tuff", "dripstone_block", "pointed_dripstone", "moss_block", "moss_carpet", "cactus", "sugar_cane", "bamboo", "pumpkin", "melon", "mushroom_stem", "red_mushroom_block",
-                "brown_mushroom_block", "bee_nest", "glow_lichen", "amethyst_block", "budding_amethyst", "smooth_basalt", "vine", "brown_mushroom", "red_mushroom", "azalea", "flowering_azalea", "spore_blossom")
+                "brown_mushroom_block", "bee_nest", "glow_lichen", "magma_block", "shroomlight", "glowstone", "chorus_plant", "chorus_flower", "crimson_roots", "warped_roots", "nether_sprouts", "amethyst_block", "budding_amethyst", "smooth_basalt", "vine", "brown_mushroom", "red_mushroom", "azalea", "flowering_azalea", "spore_blossom")
                 .contains(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(s.getBlock()).getPath());
     }
 

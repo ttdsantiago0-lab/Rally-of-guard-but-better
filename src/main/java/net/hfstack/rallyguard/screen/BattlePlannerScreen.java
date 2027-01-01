@@ -461,7 +461,7 @@ public class BattlePlannerScreen extends Screen {
             g.drawString(this.font, l, left(), y, 0x8A1F1A, false);
             y += 10;
         }
-        int c = 0xFFB02018;
+        int c = 0xFF1F4E96; // the blue of a plan; red is for the enemy
         if (wall) {
             for (int i = 0; i < trace.size(); i++) {
                 double[] a = trace.get(i), b = trace.get((i + 1) % trace.size());
@@ -473,6 +473,7 @@ public class BattlePlannerScreen extends Screen {
         if (Double.isNaN(ax)) return;
         boolean side = turned % 2 == 1;
         double rx = side ? d.rz : d.rx, rz = side ? d.rx : d.rz;
+        g.fill(Math.max(mapX(), toScreenX(ax - rx)), Math.max(mapY(), toScreenZ(az - rz)), Math.min(mapX() + mapSize(), toScreenX(ax + rx)), Math.min(mapY() + mapSize(), toScreenZ(az + rz)), 0x403A7BD5);
         double[][] q = {{ax - rx, az - rz}, {ax + rx, az - rz}, {ax + rx, az + rz}, {ax - rx, az + rz}};
         for (int i = 0; i < 4; i++) line(g, toScreenX(q[i][0]), toScreenZ(q[i][1]), toScreenX(q[(i + 1) % 4][0]), toScreenZ(q[(i + 1) % 4][1]), c);
         int[][] way = {{0, 1}, {-1, 0}, {0, -1}, {1, 0}}; // south, west, north, east: where the door looks
@@ -1389,6 +1390,7 @@ public class BattlePlannerScreen extends Screen {
                 g.drawString(this.font, h.get("name").getAsString(), sx + 5, sz - 4, 0xFFD700, true);
             }
         }
+        drawYou(g);
         drawPosts(g);
         if (!Double.isNaN(ax)) drawPoint(g, ax, az, "A", 0xFFFFFFFF);
         if (!Double.isNaN(bx)) drawPoint(g, bx, bz, "B", 0xFFFFFF55);
@@ -1805,6 +1807,21 @@ public class BattlePlannerScreen extends Screen {
         if (!inMap(sx, sz)) return;
         line(g, sx, sz, sx + (int) Math.round(fx * 8), sz + (int) Math.round(fz * 8), color); // facing tick
         if (!label.isEmpty()) g.drawString(this.font, fit(label, 60), sx + 4, sz - 10, color, true);
+    }
+
+    /** Where the player stands and looks: a white arrowhead. */
+    private void drawYou(GuiGraphics g) {
+        var me = Minecraft.getInstance().player;
+        if (me == null) return;
+        int sx = toScreenX(me.getX()), sz = toScreenZ(me.getZ());
+        if (!inMap(sx, sz)) return;
+        g.pose().pushPose();
+        g.pose().translate(sx + 0.5F, sz + 0.5F, 0.0F);
+        g.pose().mulPose(com.mojang.math.Axis.ZP.rotationDegrees(me.getYRot() + 180.0F));
+        for (int i = 0; i < 7; i++) g.fill(-i / 2 - 1, i - 5, i / 2 + 2, i - 4, 0xFF1A120A);
+        g.fill(-4, 2, 5, 3, 0xFF1A120A);
+        for (int i = 1; i < 6; i++) g.fill(-i / 2, i - 4, i / 2 + 1, i - 3, 0xFFFFFFFF);
+        g.pose().popPose();
     }
 
     private void drawPoint(GuiGraphics g, double wx, double wz, String label, int color) {

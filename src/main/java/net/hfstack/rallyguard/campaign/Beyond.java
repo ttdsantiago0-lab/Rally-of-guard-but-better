@@ -111,7 +111,7 @@ public final class Beyond {
     static Bands.Band settle(ServerLevel end) {
         if (end.getDragonFight() != null && !end.getDragonFight().hasPreviouslyKilledDragon() || !end.getDragons().stream().filter(EnderDragon::isAlive).toList().isEmpty()) return null;
         double a = end.random.nextDouble() * Math.PI * 2.0D;
-        BlockPos q = BlockPos.containing(Math.cos(a) * 82.0D, 62.0D, Math.sin(a) * 82.0D);
+        BlockPos q = BlockPos.containing(Math.cos(a) * 70.0D, 62.0D, Math.sin(a) * 70.0D);
         Bands.Band b = Bands.create(end, q, Bands.Kind.GUERRILLA, Culture.VOID);
         b.power = 16 + end.random.nextInt(4);
         b.treasury = 28;

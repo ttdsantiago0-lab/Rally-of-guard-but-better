@@ -39,19 +39,27 @@ final class Forts {
         return y;
     }
 
-    /** The posts of its lookouts, or null when it can't stand here. {@code c} is the middle of the yard. */
-    @Nullable
-    static List<BlockPos> build(ServerLevel level, Culture culture, BlockPos c) {
+    /** The highest floor under the walls, or {@link Integer#MIN_VALUE} where there is no room for them. */
+    static int fits(ServerLevel level, BlockPos c) {
         int low = 999, high = -999;
         for (int x = -R - 4; x <= R + 4; x += 3) for (int z = -R - 4; z <= R + 4; z += 3) {
             BlockPos q = c.offset(x, 0, z);
-            if (!level.isLoaded(q)) return null;
+            if (!level.isLoaded(q)) return Integer.MIN_VALUE;
             int y = floor(level, q.getX(), q.getZ());
+            if (y <= level.getMinBuildHeight() + 1) return Integer.MIN_VALUE; // the void has a very even floor
             low = Math.min(low, y);
             high = Math.max(high, y);
-            for (int k = -2; k <= 8; k++) if (!Grand.natural(level.getBlockState(new BlockPos(q.getX(), y + k, q.getZ())))) return null;
+            for (int k = -2; k <= 8; k++) if (!Grand.natural(level.getBlockState(new BlockPos(q.getX(), y + k, q.getZ())))) return Integer.MIN_VALUE;
         }
-        if (high - low > 7 || !level.getFluidState(new BlockPos(c.getX(), low - 1, c.getZ())).isEmpty()) return null;
+        if (high - low > (level.dimension() == net.minecraft.world.level.Level.END ? 11 : 7) || !level.getFluidState(new BlockPos(c.getX(), low - 1, c.getZ())).isEmpty()) return Integer.MIN_VALUE;
+        return high;
+    }
+
+    /** The posts of its lookouts, or null when it can't stand here. {@code c} is the middle of the yard. */
+    @Nullable
+    static List<BlockPos> build(ServerLevel level, Culture culture, BlockPos c) {
+        int high = fits(level, c);
+        if (high == Integer.MIN_VALUE) return null;
         Stone s = Stone.of(culture);
         int base = c.getY(), top = Math.max(base, high - 1) + 5; // the walk on the wall
         List<BlockPos> posts = new ArrayList<>();
@@ -76,6 +84,7 @@ final class Forts {
                 }
                 level.setBlock(at(c, x, top, z), (in == 0 ? s.wall() : in == 1 ? s.floor() : s.wood()).defaultBlockState(), 2);
                 if (in == 0) level.setBlock(at(c, x, top + 1, z), (Math.floorMod(a, 2) == 0 ? s.wall() : Blocks.AIR).defaultBlockState(), 2);
+                if (in == 0 && culture == Culture.VOID && Math.floorMod(a, 6) == 0) level.setBlock(at(c, x, top + 2, z), Blocks.END_ROD.defaultBlockState(), 2); // no day there
                 if (in == 2 && Math.floorMod(a, 4) == 0 && Math.abs(a) < R - 3 && !(side == 2 && a == 0)) for (int y = g; y < top; y++) level.setBlock(at(c, x, y, z), s.log().defaultBlockState(), 2); // posts under the walk
             }
         }
@@ -96,6 +105,7 @@ final class Forts {
                     level.setBlock(at(c, tx + x, y, tz + z), b, 2);
                 }
             }
+            if (culture == Culture.VOID) for (int x = -4; x <= 4; x += 8) for (int z = -1; z <= 1; z++) if (!level.getBlockState(at(c, tx + x, top + 5, tz + z)).isAir()) level.setBlock(at(c, tx + x, top + 6, tz + z), Blocks.END_ROD.defaultBlockState(), 2);
             for (int y = top + 1; y <= top + 4; y++) level.setBlock(at(c, tx, y, tz - 2), Blocks.LADDER.defaultBlockState().setValue(LadderBlock.FACING, Direction.SOUTH), 2);
             level.setBlock(at(c, tx, top + 3, tz), s.light().defaultBlockState().setValue(LanternBlock.HANGING, true), 2);
             posts.add(at(c, tx, top + 5, tz));

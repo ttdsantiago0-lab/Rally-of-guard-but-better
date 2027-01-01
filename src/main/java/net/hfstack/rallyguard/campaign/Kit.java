@@ -126,6 +126,7 @@ public final class Kit {
     public static BlockPos ground(ServerLevel level, double x, double z) {
         if (level.dimensionType().hasCeiling()) return cave(level, x, z);
         BlockPos p = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, BlockPos.containing(x, 0, z));
+        if (p.getY() <= level.getMinBuildHeight() + 1) return null; // nothing under it
         return level.getFluidState(p.below()).isEmpty() && level.getFluidState(p).isEmpty() ? p : null;
     }
 

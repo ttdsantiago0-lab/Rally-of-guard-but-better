@@ -467,9 +467,12 @@ public final class Bands {
 
     static boolean place(ServerLevel level, Book book, Band b) {
         BlockPos c = null;
-        for (int i = 0; i < 24 && c == null; i++) {
-            BlockPos q = Kit.ground(level, b.pos.getX() + (i == 0 ? 0 : level.random.nextInt(33) - 16), b.pos.getZ() + (i == 0 ? 0 : level.random.nextInt(33) - 16));
+        boolean strong = b.parent == null && b.power >= Forts.FROM && !level.dimensionType().hasCeiling();
+        for (int i = strong ? -40 : 0; i < 24 && c == null; i++) {
+            int wide = i < 0 ? b.culture == Culture.VOID ? 81 : 49 : 33;
+            BlockPos q = Kit.ground(level, b.pos.getX() + (i == 0 ? 0 : level.random.nextInt(wide) - wide / 2), b.pos.getZ() + (i == 0 ? 0 : level.random.nextInt(wide) - wide / 2));
             if (q == null || !level.isPositionEntityTicking(q)) continue;
+            if (i < 0 && Forts.fits(level, q) == Integer.MIN_VALUE) continue; // walls first
             if (i < 20 && !Kit.field(level, q)) continue; // somebody's roof or a slope only when there is nothing better
             c = q;
         }
@@ -479,7 +482,7 @@ public final class Bands {
         if (b.parent == null && b.power >= Chiefs.CELLAR) Chiefs.cellar(level, b, c);
         List<BlockPos> walls = b.parent == null && b.power >= Forts.FROM && !level.dimensionType().hasCeiling() ? Forts.build(level, b.culture, c) : null; // the strong live behind stone
         BlockPos watch = Camps.build(level, b.culture, c, walls == null ? b.power : 7);
-        BlockPos box = Kit.ground(level, c.getX() + 3, c.getZ() - 2);
+        BlockPos box = Kit.ground(level, c.getX() + 3, c.getZ() + (walls == null ? -2 : 3)); // in the yard, not on the hall's roof
         if (box != null && Camps.put(level, box, Blocks.BARREL.defaultBlockState()) && level.getBlockEntity(box) instanceof Container chest) {
             RandomSource r = level.random;
             chest.setItem(4, new ItemStack(Items.BREAD, 4 + r.nextInt(12)));

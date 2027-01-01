@@ -134,6 +134,7 @@ public final class Kin {
     static void dress(Guard g, Bands.Band b, int i, boolean raider) {
         if (!g.isAlive() || g.isRemoved()) return;
         g.getPersistentData().putBoolean("rallyguard:kin", true);
+        if (b.culture == Culture.ASH) g.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE, -1, 0, false, false)); // fire is home
         boolean chief = Chiefs.is(g), bomber = b.kind == Bands.Kind.GUERRILLA && i == 1, caster = !chief && !bomber && caster(b, i), elite = !chief && !bomber && !caster && elite(b, i);
         Look.wear(g, b.culture, chief ? Look.CHIEF : elite || caster ? Look.VETERAN : Look.TROOP, mark(b.kind));
         if (chief) { // Chiefs arms them

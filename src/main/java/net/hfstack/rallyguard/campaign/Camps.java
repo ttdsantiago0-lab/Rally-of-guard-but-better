@@ -112,7 +112,10 @@ final class Camps {
                     case PLAINS -> stack(level, g, post ? Blocks.STRIPPED_OAK_LOG : Blocks.OAK_FENCE, post ? 3 : 2);
                     case SEA -> stack(level, g, post ? Blocks.DARK_OAK_LOG : Blocks.DARK_OAK_FENCE, post ? 3 : 1);
                     case ASH -> stack(level, g, post ? Blocks.BASALT : Blocks.NETHER_BRICK_FENCE, post ? 3 : 2);
-                    case VOID -> stack(level, g, post ? Blocks.PURPUR_PILLAR : Blocks.END_STONE_BRICK_WALL, post ? 3 : 1);
+                    case VOID -> {
+                        stack(level, g, post ? Blocks.PURPUR_PILLAR : Blocks.END_STONE_BRICK_WALL, post ? 3 : 1);
+                        if (post) put(level, g.above(3), Blocks.END_ROD); // there is no day where they live
+                    }
                     case WILD -> stack(level, g, post ? Blocks.MOSSY_COBBLESTONE : Blocks.COBBLESTONE_WALL, post ? 2 : 1);
                 }
             }
@@ -127,9 +130,9 @@ final class Camps {
     private static BlockPos tower(ServerLevel level, Culture culture, BlockPos at) {
         BlockPos g = Kit.ground(level, at.getX(), at.getZ());
         if (g == null || Math.abs(g.getY() - at.getY()) > 5) return null;
-        Block leg = culture == Culture.DESERT ? Blocks.CUT_SANDSTONE : culture == Culture.WILD ? Blocks.COBBLESTONE : culture == Culture.PLAINS ? Blocks.OAK_LOG : Blocks.SPRUCE_LOG;
-        Block floor = culture == Culture.DESERT ? Blocks.SMOOTH_SANDSTONE : culture == Culture.PLAINS ? Blocks.OAK_PLANKS : Blocks.SPRUCE_PLANKS;
-        Block rail = culture == Culture.DESERT ? Blocks.SANDSTONE_WALL : culture == Culture.PLAINS ? Blocks.OAK_FENCE : Blocks.SPRUCE_FENCE;
+        Block leg = culture == Culture.DESERT ? Blocks.CUT_SANDSTONE : culture == Culture.WILD ? Blocks.COBBLESTONE : culture == Culture.PLAINS ? Blocks.OAK_LOG : culture == Culture.ASH ? Blocks.BASALT : culture == Culture.VOID ? Blocks.PURPUR_PILLAR : Blocks.SPRUCE_LOG;
+        Block floor = culture == Culture.DESERT ? Blocks.SMOOTH_SANDSTONE : culture == Culture.PLAINS ? Blocks.OAK_PLANKS : culture == Culture.ASH ? Blocks.RED_NETHER_BRICKS : culture == Culture.VOID ? Blocks.PURPUR_BLOCK : Blocks.SPRUCE_PLANKS;
+        Block rail = culture == Culture.DESERT ? Blocks.SANDSTONE_WALL : culture == Culture.PLAINS ? Blocks.OAK_FENCE : culture == Culture.ASH ? Blocks.NETHER_BRICK_FENCE : culture == Culture.VOID ? Blocks.END_STONE_BRICK_WALL : Blocks.SPRUCE_FENCE;
         int h = 6;
         for (int y = -2; y < h; y++) {
             for (int x = -1; x <= 1; x += 2) for (int z = -1; z <= 1; z += 2) put(level, g.offset(x, y, z), leg);
@@ -142,6 +145,7 @@ final class Camps {
             if (x != 0 || z != 0) put(level, g.offset(x, h, z), floor);
             if (Math.max(Math.abs(x), Math.abs(z)) == 2) put(level, g.offset(x, h + 1, z), rail);
         }
+        if (culture == Culture.VOID || culture == Culture.ASH) for (int x = -2; x <= 2; x += 4) for (int z = -2; z <= 2; z += 4) put(level, g.offset(x, h + 2, z), culture == Culture.VOID ? Blocks.END_ROD : Blocks.LANTERN);
         put(level, g.offset(0, h, 0), Blocks.LADDER.defaultBlockState().setValue(LadderBlock.FACING, Direction.SOUTH));
         return g.offset(1, h + 1, 1);
     }
