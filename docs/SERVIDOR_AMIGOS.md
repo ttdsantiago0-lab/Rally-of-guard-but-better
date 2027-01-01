@@ -118,5 +118,34 @@ Con motivo propio:
 43. **Acémila:** un burro, mula o llama tuya con cofre y flechas dentro, y `/acemila` al lado. Va detrás del ejército; quien se queda sin
     flechas va por ellas. Todo lo de esta lista está también en el panel de campaña, con botones.
 
+### Lo nuevo del mediodía del 1-ene (30 minutos más)
+44. **Turnos en los campamentos:** cada banda reparte oficios: muralla, puerta, ronda, patrulla por fuera, artillero, patio. De noche unos
+    duermen. El que te ve toca el cuerno y los demás acuden. Entrar callado, de noche y por el lado de los dormidos, sirve.
+45. **Ronda propia:** guardias elegidos y `/ronda` (o `/ronda 30`): dan la vuelta al lugar donde estás. `/ronda parar`.
+46. **Camas en el cuartel:** los guardias en descanso a menos de 20 bloques usan las camas libres de noche y se curan. Siempre queda alguien
+    despierto.
+47. **Aviso de territorio:** si entra un enemigo al cuartel (48 bloques) o a un trozo reclamado en el mapa, le llega un aviso al dueño con el lugar.
+48. **Módulos y reclamos:** planificador, página Obras: casona, cuartel, capilla, torre, puestos, fuente, huerto y los de antes. Ninguno sale
+    igual a otro. Rally no toca la generación de aldeas de Minecraft. En tierra reclamada por otro no se construye, y si la campana de la aldea
+    está en un trozo reclamado, la aldea solo crece dentro de lo reclamado: más trozos, más casas (hasta 24).
+49. **Magos con Ars Nouveau:** con un cetro, el mago lanza hechizos de Ars según su escuela y su rango: volcán, prisión de hielo, trueno,
+    colmillos, curación y otros siete. No hieren a los tuyos ni rompen bloques.
+50. **Rasgos raros:** los nueve que solo tenían nombre ya hacen algo (matadragones, corazón de hierro, maestro de armas, instructor, cazador de
+    gigantes, rompepuertas, cebo, muro, escolta). El instructor enseña a los novatos que tenga cerca.
+51. **Escudo de energía (ShieldGrid):** ingeniero y `/ingeniero escudo` junto a un controlador, o con las piezas en un cofre al lado
+    (controlador, módulo, estabilizador, generador y baterías): lo arma, le echa carbón y le da energía. Desde rango 3, mientras siga ahí y haya
+    energía, se traga las bombas enemigas a 32, 48 o 64 bloques (rangos 3, 4 y 5). Cada bomba cuesta según su tamaño: TNT 25, x100 160, nuclear
+    450, x2000 600, zar 1200; a rango 5 cuesta el 60 %. Un escudo de netherita con tres baterías guarda 2200: con rango 5 aguanta tres bombas zar seguidas y el ingeniero repone 17 por segundo.
+    Si no alcanza, avisa y la bomba pasa.
+52. **Bombas:** un ingeniero de rango 2 corre a apagar TNT enemiga encendida a 12 bloques y se queda con ella. `/ingeniero bomba`, mirando un
+    bloque: pone la TNT o Lucky TNT que tenga en la mano o en un cofre, la enciende y se aleja. La explosión sí rompe el terreno.
+
+**ShieldGrid** echaba de su escudo a los guardias del propio dueño y a los aldeanos. Con Rally entran y salen los del dueño y sus aliados, con sus
+flechas y monturas. Los enemigos siguen afuera.
+
+**Mapa que "se borra":** Xaero guarda lo explorado en una carpeta por dirección del servidor (`xaero/world-map/Multiplayer_<dirección>` y
+`xaero/minimap/Multiplayer_<dirección>`). Si cambia la IP, empieza otra. No se perdió: con el juego cerrado, se copia la carpeta vieja con el
+nombre de la nueva. Para que no vuelva a pasar, darle a la máquina de Azure una IP fija o un nombre DNS y entrar siempre por ese nombre.
+
 **Explosion Overhaul:** ese mod abría cráteres hasta con las explosiones que no deben romper nada (minas, TNT del bombardero, armas
 especiales). Rally ya lo evita para las suyas; las de creepers y TNT normales siguen igual.

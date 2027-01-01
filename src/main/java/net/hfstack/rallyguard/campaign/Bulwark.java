@@ -126,11 +126,11 @@ public final class Bulwark {
     public static boolean passes(Entity e, Object shield) {
         if (!(e.level() instanceof ServerLevel level) || !installed()) return false;
         if (e instanceof net.minecraft.world.entity.npc.AbstractVillager) return true;
-        Entity by = e instanceof net.minecraft.world.entity.projectile.Projectile p ? p.getOwner() : e;
-        if (!(by instanceof LivingEntity l) || by instanceof net.minecraft.world.entity.player.Player && by == e) return false;
-        UUID who = by instanceof net.minecraft.world.entity.player.Player p ? p.getUUID() : GuardOwnership.getOwner(l);
-        if (who == null && l instanceof net.minecraft.world.entity.OwnableEntity pet) who = pet.getOwnerUUID();
-        if (who == null) who = l.getPassengers().stream().map(x -> x instanceof net.minecraft.world.entity.player.Player p ? p.getUUID() : x instanceof LivingEntity r ? GuardOwnership.getOwner(r) : null).filter(java.util.Objects::nonNull).findFirst().orElse(null);
+        boolean thrown = e instanceof TraceableEntity && !(e instanceof LivingEntity); // arrows, shells, the trebuchet's powder
+        if (!thrown && !(e instanceof LivingEntity)) return false;
+        UUID who = thrown ? thrower(e) : e instanceof net.minecraft.world.entity.player.Player p ? p.getUUID() : GuardOwnership.getOwner((LivingEntity) e);
+        if (who == null && e instanceof net.minecraft.world.entity.OwnableEntity pet) who = pet.getOwnerUUID();
+        if (who == null && !thrown) who = e.getPassengers().stream().map(x -> x instanceof net.minecraft.world.entity.player.Player p ? p.getUUID() : x instanceof LivingEntity r ? GuardOwnership.getOwner(r) : null).filter(java.util.Objects::nonNull).findFirst().orElse(null);
         if (who == null) return false;
         try {
             BlockEntity be = level.getBlockEntity((BlockPos) shield.getClass().getMethod("sourcePos").invoke(shield));

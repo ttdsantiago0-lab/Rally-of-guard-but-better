@@ -158,6 +158,17 @@ reales del paquete de David, **sin jugadores**: falta la prueba con dos clientes
   órdenes de prueba van por `GuardModes`, no por `GuardPosts`: si no, Rally devuelve al guardia a su modo anterior.
 - **Infinite Railways 0.3.1 solo arranca con Railways Untold 1.2.2.** Con la 1.2.4.2 el juego se cae al cargar.
 
+### Octava tanda (mañana del 1-ene): oficios, camas, módulos, hechizos de Ars, escudo
+| Qué | Dónde | Cómo se usa | Queda |
+|---|---|---|---|
+| Oficios y alarma en los campamentos, ronda propia | `campaign/Watch` | solos; `/ronda [radio]`, `/ronda parar` | |
+| Camas del cuartel, aviso de territorio | `campaign/Barracks`, `compat/Claims` | solos; Open Parties and Claims por reflexión | con dos jugadores |
+| Los nueve rasgos raros que faltaban | `friends/RareDeeds` | solos | |
+| Repertorio de Ars Nouveau | `friends/Mage`, config `arsRepertoire` | cetro en la mano; 12 hechizos por escuela y rango | |
+| Módulos de aldea con semilla, crecimiento por reclamos | `campaign/Quarter`, `Hamlet`, `Growth` | planificador, Obras | no toca la generación del mundo |
+| Escudo de ShieldGrid, cúpula, zapador | `campaign/Bulwark`, `mixin/compat/ShieldGridMixin`, `LuckyBlastMixin` | `/ingeniero escudo`, `/ingeniero bomba` | contra bombas de otro jugador real |
+Pruebas: `-Drally.dayTest=true`, marca `[DAY] END`. Las del escudo solo corren con ShieldGrid y Lucky TNT puestos.
+
 ## 1. Guerra entre jugadores (primero)
 Sale de [[D-0023 Multijugador]]: declaración como forma limpia, y libertad de atacar por la espalda.
 - **Estado por pareja de jugadores:** neutral (como hoy), guerra o alianza. Se guarda con el mundo.

@@ -53,7 +53,7 @@ public final class DaySelfTest {
     private static final boolean ON = Boolean.getBoolean("rally.dayTest");
     private static final UUID A = new UUID(99L, 1L), B = new UUID(99L, 2L);
     private static final int Y = 200;
-    private static final BlockPos MAGES = new BlockPos(0, Y, 0), FORT = new BlockPos(0, Y, 120), HOME = new BlockPos(120, Y, 0), TRAITS = new BlockPos(120, Y, 120), ROW = new BlockPos(-110, Y, 0), CITY = new BlockPos(-120, Y, 130);
+    private static final BlockPos MAGES = new BlockPos(0, Y, 0), FORT = new BlockPos(0, Y, 120), HOME = new BlockPos(120, Y, 0), TRAITS = new BlockPos(240, Y, 120), ROW = new BlockPos(-110, Y, 0), CITY = new BlockPos(-120, Y, 130);
     private final List<String> lines = new ArrayList<>();
     private int tick;
 
@@ -102,14 +102,14 @@ public final class DaySelfTest {
         tick++;
         try {
             if (tick == 1) {
-                for (BlockPos c : List.of(MAGES, FORT, HOME, TRAITS, ROW, CITY)) for (int x = -4; x <= 4; x++) for (int z = -4; z <= 4; z++) level.setChunkForced((c.getX() >> 4) + x, (c.getZ() >> 4) + z, true);
+                for (BlockPos c : List.of(MAGES, FORT, HOME, TRAITS, ROW, CITY)) for (int x = -5; x <= 5; x++) for (int z = -5; z <= 5; z++) level.setChunkForced((c.getX() >> 4) + x, (c.getZ() >> 4) + z, true);
                 event.getServer().tickRateManager().setTickRate(60.0F);
                 level.setDayTime(4000L);
                 WarRegistry.TEST_ONLINE.add(A);
                 WarRegistry.TEST_ONLINE.add(B);
                 WarRegistry.get(event.getServer()).set(A, B, WarRegistry.Relation.WAR);
             }
-            if (tick == 40) for (BlockPos c : List.of(MAGES, FORT, HOME, TRAITS, ROW, CITY)) floor(level, c, 50, 50, 22);
+            if (tick == 40) for (BlockPos c : List.of(MAGES, FORT, HOME, TRAITS, ROW, CITY)) floor(level, c, c == FORT ? 68 : 50, c == FORT ? 68 : 50, 22);
             mages(level);
             fort(level);
             home(level);
@@ -387,7 +387,6 @@ public final class DaySelfTest {
         if (tick == 420) check("zapador: la pone, la enciende y se va", Bulwark.planted >= 1 && sapper.isAlive() && sapper.distanceToSqr(Vec3.atCenterOf(CITY.offset(13, 0, -40))) > 100.0D, Bulwark.planted, sapper.isAlive(), sapper.blockPosition());
         if (!grids) return;
         try {
-            if (tick > 105 && tick <= 400 && tick % 25 == 0) LOG.info("[DAY] herrero {} {} puesto {} sigue {} camina {} blanco {} metas {}", tick, smith.blockPosition(), CommandTargeting.postOf(smith), smith.isFollowing(), smith.getNavigation().getTargetPos(), smith.getTarget(), smith.goalSelector.getAvailableGoals().stream().filter(x -> x.isRunning()).map(x -> x.getGoal().getClass().getSimpleName()).toList());
             if (tick == 110) {
                 level.setBlockAndUpdate(CITY.offset(0, 0, 2), Blocks.CHEST.defaultBlockState());
                 var chest = (net.minecraft.world.Container) level.getBlockEntity(CITY.offset(0, 0, 2));

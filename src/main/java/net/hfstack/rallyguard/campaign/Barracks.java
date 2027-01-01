@@ -68,11 +68,12 @@ public final class Barracks {
         if (now % 40 == 21 && RallyConfig.on(RallyConfig.TERRITORY)) watch(level);
         if (now % 40 != 11 || !RallyConfig.on(RallyConfig.BARRACKS) || !Watch.night(level)) return;
         for (Guard g : List.copyOf(GuardStanceHandler.loaded(level.dimension()))) {
-            if (BEDS.containsKey(g.getUUID()) || !g.isAlive() || g.isPassenger() || g.getTarget() != null || g.isFollowing() || g.getPersistentData().contains("rallyguard:round") || Math.floorMod(g.getUUID().hashCode() + level.getDayTime() / 24000L, 3L) == 0) continue;
+            if (BEDS.containsKey(g.getUUID()) || !g.isAlive() || g.isPassenger() || g.getTarget() != null || g.isFollowing() || g.getPersistentData().contains("rallyguard:round")) continue;
             BlockPos hq = home(level, g), bed = hq == null ? null : free(level, hq);
             if (bed == null) continue;
             UUID owner = GuardOwnership.getOwner(g);
-            if (GuardStanceHandler.loaded(level.dimension()).stream().noneMatch(x -> x != g && x.isAlive() && !BEDS.containsKey(x.getUUID()) && java.util.Objects.equals(owner, GuardOwnership.getOwner(x)) && x.blockPosition().closerThan(hq, 40.0D))) continue; // the last one up stays up
+            List<Guard> house = GuardStanceHandler.loaded(level.dimension()).stream().filter(x -> x.isAlive() && java.util.Objects.equals(owner, GuardOwnership.getOwner(x)) && x.blockPosition().closerThan(hq, 40.0D)).toList();
+            if (house.stream().filter(x -> BEDS.containsKey(x.getUUID())).count() >= house.size() * 2 / 3) continue; // one in three stays up
             boolean relaxed = HqRelax.isRelaxed(g);
             BlockPos post = net.hfstack.rallyguard.order.CommandTargeting.postOf(g), side = net.hfstack.rallyguard.order.GuardPosts.standableNear(level, Vec3.atBottomCenterOf(bed));
             if (relaxed) GuardModes.postRelaxed(g, side);

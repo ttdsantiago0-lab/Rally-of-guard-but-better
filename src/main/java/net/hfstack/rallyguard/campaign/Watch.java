@@ -48,7 +48,7 @@ import java.util.UUID;
 public final class Watch {
     enum Duty {CHIEF, WALL, GATE, ROUND, PATROL, GUNNER, YARD}
 
-    private static final String DUTY = "rallyguard:watch", STEP = "rallyguard:dutyStep", SINCE = "rallyguard:dutySince", ROUND = "rallyguard:round";
+    private static final String DUTY = "rallyguard:watch", STEP = "rallyguard:dutyStep", SINCE = "rallyguard:dutySince", ROUND = "rallyguard:round", FROM_AT = "rallyguard:dutyFrom";
     private static final int CALM = 600;
     private static final Map<UUID, Long> ALARM = new HashMap<>();
     static int horns;
@@ -227,6 +227,7 @@ public final class Watch {
         Duty d = duty(g);
         CompoundTag t = g.getPersistentData();
         if (d == Duty.YARD) {
+            if (g.distanceToSqr(Vec3.atCenterOf(b.pos)) > 400.0D && level.getGameTime() % 100 < 20) back(level, b, g); // left behind by the chase
             if (sleeps(level, g) && level.getGameTime() % 100 < 20) level.sendParticles(net.minecraft.core.particles.ParticleTypes.WHITE_ASH, g.getX(), g.getY() + 1.8D, g.getZ(), 2, 0.1D, 0.1D, 0.1D, 0.0D);
             return;
         }
@@ -260,6 +261,12 @@ public final class Watch {
         Vec3 to = way.get(i);
         if (since == 0L || now - since > 300L || g.position().distanceToSqr(to) < 7.0D) {
             if (since != 0L) i = (i + 1) % way.size();
+            long was = t.getLong(FROM_AT);
+            if (since != 0L && now - since > 300L && g.blockPosition().distSqr(BlockPos.of(was)) < 4.0D && g.getPersistentData().contains(DUTY) && level.getNearestPlayer(g, 32.0D) == null) { // caught somewhere for fifteen seconds, and nobody looking
+                Vec3 free = Vec3.atBottomCenterOf(net.hfstack.rallyguard.order.GuardPosts.standableNear(level, way.get(i)));
+                if (level.isPositionEntityTicking(BlockPos.containing(free))) (g.getVehicle() == null ? g : g.getVehicle()).moveTo(free);
+            }
+            t.putLong(FROM_AT, g.blockPosition().asLong());
             t.putInt(STEP, i);
             t.putLong(SINCE, now);
             to = way.get(i);

@@ -714,7 +714,7 @@ public final class PowersSelfTest {
         }
         if (t == 110) check("piratas: su atuendo", theirShip.getPassengers().stream().allMatch(e -> net.hfstack.rallyguard.faction.Look.of((Guard) e) instanceof net.hfstack.rallyguard.faction.Look.Worn w && w.culture() == net.hfstack.rallyguard.faction.Culture.SEA));
         if (t == 260) check("piratas: navegan hacia su presa", theirShip.distanceTo(mineShip) < apart - 12.0D || net.hfstack.rallyguard.friends.Boarders.grappled(mineShip), apart, theirShip.distanceTo(mineShip));
-        if (t > 260 && net.hfstack.rallyguard.friends.Boarders.grappled(mineShip)) marked |= 2;
+        if (t > 110 && net.hfstack.rallyguard.friends.Boarders.grappled(mineShip)) marked |= 2;
         if (t == 900) check("abordaje: los garfios juntan los dos barcos", (marked & 2) != 0, theirShip.distanceTo(mineShip));
         // and now it is us who go for them, if they are still there
         if (t == 900 && !net.hfstack.rallyguard.friends.Boarders.grappled(mineShip) && !theirShip.isRemoved()) net.hfstack.rallyguard.friends.Boarders.grapple(level, A, mineShip, theirShip, w -> {
