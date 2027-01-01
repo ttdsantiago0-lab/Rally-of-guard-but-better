@@ -68,7 +68,7 @@ public final class Boarding {
     /** True while the guard sits in a vessel it was told to board. */
     public static boolean aboard(Guard guard) {
         Entity v = guard.getVehicle();
-        return v != null && !(v instanceof LivingEntity) && on() && guard.getPersistentData().getBoolean(ABOARD);
+        return v != null && (!(v instanceof LivingEntity l) || TandemSaddle.saddled(l)) && on() && guard.getPersistentData().getBoolean(ABOARD);
     }
 
     /** Sneak + G on a vessel. */

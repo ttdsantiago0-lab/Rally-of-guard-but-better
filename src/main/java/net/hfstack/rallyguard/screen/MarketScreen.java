@@ -206,15 +206,15 @@ public final class MarketScreen extends Screen {
                 tx = s.x + 31;
             }
             int room = s.x + cw - tx - 6, px = s.x + cw - 6;
-            if (s.card.price > 0) {
-                String n = String.valueOf(s.card.price);
+            if (s.card.price != 0) { // below zero: what one is paid
+                String n = s.card.price < 0 ? "+" + -s.card.price : String.valueOf(s.card.price);
                 px -= 14 + font.width(n);
                 g.pose().pushPose();
                 g.pose().translate(px, sy + 4, 0);
                 g.pose().scale(0.75F, 0.75F, 1.0F);
                 g.renderItem(coin, 0, 0);
                 g.pose().popPose();
-                g.drawString(font, n, px + 14, sy + 6, reserve >= s.card.price ? 0x9BE86A : 0xE0705A, false);
+                g.drawString(font, n, px + 14, sy + 6, s.card.price < 0 ? 0xFFD76A : reserve >= s.card.price ? 0x9BE86A : 0xE0705A, false);
                 room = px - tx - 3;
             }
             if (s.card.item.isEmpty() && s.card.buttons.isEmpty()) {

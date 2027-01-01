@@ -538,6 +538,7 @@ public final class PowersSelfTest {
                 check("Lucky TNT: el que lanza sale ileso", dyn.isAlive() && dyn.getHealth() == dyn.getMaxHealth(), dyn.getHealth());
             }
             check("practica: golpea el maniqui y aprende", net.hfstack.rallyguard.power.Training.blows > 3 && learned(pupil) > 0.0D, net.hfstack.rallyguard.power.Training.blows, learned(pupil), pupil.position());
+            if (dragon != null) check("silla doble: va de pasajero, no la conduce", net.hfstack.rallyguard.friends.Boarding.aboard(back) && net.hfstack.rallyguard.order.MountDriver.mountOf(back) == null);
             if (dragon != null) check("silla doble: sigue arriba, sano y no en la boca", back.isAlive() && back.getVehicle() == dragon && back.getHealth() == back.getMaxHealth(), back.getHealth(), back.getVehicle(), dragon.getBbHeight(), back.getY() - dragon.getY());
         }
         kin(level, t - 470);

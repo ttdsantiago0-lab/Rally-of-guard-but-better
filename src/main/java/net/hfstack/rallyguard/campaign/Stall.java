@@ -158,12 +158,13 @@ final class Stall {
         tab("wanted", new ItemStack(Items.WITHER_SKELETON_SKULL));
         List<Bands.Band> heads = Bounties.wanted(level, m.at());
         if (heads.isEmpty()) note(Kit.text("stall.no_wanted"));
+        else note(Kit.text("stall.heads"));
         for (int i = 0; i < heads.size(); i++) {
             Bands.Band b = heads.get(i);
-            card(new ItemStack(ModItems.relic(Chiefs.relic(b.culture))), Kit.text("stall.chief", b.name), dim(Kit.text("stall.blocks", Math.round(Kit.flat(p.position(), net.minecraft.world.phys.Vec3.atCenterOf(b.pos)))).append(" · ").append(Kit.heading(p.position(), net.minecraft.world.phys.Vec3.atCenterOf(b.pos)))), Bounties.worth(b), "trail", "/recompensa rastro " + (i + 1));
+            card(new ItemStack(ModItems.relic(Chiefs.relic(b.culture))), Component.literal(b.name), dim(Component.literal(Math.round(Kit.flat(p.position(), net.minecraft.world.phys.Vec3.atCenterOf(b.pos))) + " m ").append(Kit.heading(p.position(), net.minecraft.world.phys.Vec3.atCenterOf(b.pos)))), -Bounties.worth(b), "trail", "/recompensa rastro " + (i + 1));
         }
-        Bounties.players(level).forEach((who, n) -> card(new ItemStack(Items.PLAYER_HEAD), Component.literal(Chronicle.playerName(level.getServer(), who)).withStyle(ChatFormatting.RED), dim(Kit.text("stall.in_war")), n));
-        card(new ItemStack(Items.WRITABLE_BOOK), Kit.text("stall.put"), dim(Kit.text("stall.put_sub")), 0, "put", "/recompensa poner ");
+        Bounties.players(level).forEach((who, n) -> card(new ItemStack(Items.PLAYER_HEAD), Component.literal(Chronicle.playerName(level.getServer(), who)).withStyle(ChatFormatting.RED), dim(Kit.text("stall.in_war")), -n));
+        card(new ItemStack(Items.WRITABLE_BOOK), Kit.text("stall.put"), Component.empty(), 0, "put", "/recompensa poner ");
 
         tab("prisoners", new ItemStack(Items.IRON_BARS));
         Prisoners.Book cells = Prisoners.Book.get(level);

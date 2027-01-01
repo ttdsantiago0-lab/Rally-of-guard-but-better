@@ -139,7 +139,7 @@ public final class EasyPlans {
     }
 
     private static List<Forces.UnitView> live(ServerLevel level, ForceRegistry.Force f) {
-        return Forces.units(level, f).stream().filter(u -> !u.members().isEmpty()).toList();
+        return Forces.units(level, f).stream().filter(u -> !u.members().isEmpty()).sorted(java.util.Comparator.comparing(Forces.UnitView::path)).toList();
     }
 
     private static void order(ServerLevel level, ForceRegistry.Force f, Forces.UnitView u, UnitOrders.Kind kind, @org.jetbrains.annotations.Nullable Vec3 at, float yaw, FormationShape shape, double radius) {
@@ -301,7 +301,8 @@ public final class EasyPlans {
             if (r.phase == 0) order(level, f, u, UnitOrders.Kind.MOVE, spot, Operations.facing(spot, r.at), FormationShape.LINE, 0.0D);
             all &= there(u, spot, 6.0D);
         }
-        if (r.phase++ == 0 || !all && r.ticks < 25) return true;
+        boolean met = foe(level, units, centre(units, r.from), 8.0D) != null; // they came out: no more walking round
+        if (r.phase++ == 0 || !all && !met && r.ticks < 25) return true;
         Vec3 foe = foe(level, units, r.at, 24.0D);
         charge(level, f, units, foe == null ? r.at : foe);
         return false;

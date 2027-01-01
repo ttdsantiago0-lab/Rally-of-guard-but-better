@@ -76,12 +76,39 @@ public final class TandemSaddle {
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public void onInteract(PlayerInteractEvent.EntityInteract event) {
-        if (!(event.getTarget() instanceof TamableAnimal dragon) || event.getHand() != InteractionHand.MAIN_HAND || !isDragon(dragon)) return;
-        Player p = event.getEntity();
+        if (event.getHand() == InteractionHand.MAIN_HAND && event.getTarget() instanceof TamableAnimal dragon && isDragon(dragon) && touch(event, event.getEntity(), dragon)) {
+            event.setCanceled(true);
+            event.setCancellationResult(InteractionResult.sidedSuccess(event.getLevel().isClientSide()));
+        }
+    }
+
+    /** Head, neck, wings and tail are entities of their own, and send the click on past the game's events. */
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public void onPart(PlayerInteractEvent.EntityInteractSpecific event) {
+        TamableAnimal dragon = event.getHand() == InteractionHand.MAIN_HAND ? whole(event.getTarget()) : null;
+        if (dragon != null && touch(event, event.getEntity(), dragon)) {
+            event.setCanceled(true);
+            event.setCancellationResult(InteractionResult.sidedSuccess(event.getLevel().isClientSide()));
+        }
+    }
+
+    @org.jetbrains.annotations.Nullable
+    private static TamableAnimal whole(Entity part) {
+        ResourceLocation id = BuiltInRegistries.ENTITY_TYPE.getKey(part.getType());
+        if (!id.getNamespace().equals("iceandfire") || !id.getPath().contains("multipart")) return null;
+        try {
+            Object of = part.getClass().getMethod("getParentId").invoke(part);
+            return part.level().getEntitiesOfClass(TamableAnimal.class, part.getBoundingBox().inflate(32.0D), e -> isDragon(e) && e.getUUID().equals(of)).stream().findFirst().orElse(null);
+        } catch (ReflectiveOperationException e) {
+            return null;
+        }
+    }
+
+    /** Whether the click was ours. Runs on both sides. */
+    private static boolean touch(PlayerInteractEvent event, Player p, TamableAnimal dragon) {
         boolean saddle = p.getMainHandItem().is(ModItems.TANDEM_SADDLE.get()), owner = dragon.isTame() && dragon.isOwnedBy(p);
         if (saddle) {
-            done(event);
-            if (!(event.getLevel() instanceof ServerLevel level)) return;
+            if (!(event.getLevel() instanceof ServerLevel level)) return true;
             var health = dragon.getAttribute(Attributes.MAX_HEALTH);
             if (!owner || health == null) say(p, "not_yours", ChatFormatting.RED);
             else if (saddled(dragon)) say(p, "already", ChatFormatting.GRAY);
@@ -91,38 +118,39 @@ public final class TandemSaddle {
                 level.playSound(null, dragon.blockPosition(), SoundEvents.HORSE_SADDLE, SoundSource.PLAYERS, 1.5F, 0.7F);
                 say(p, "on", ChatFormatting.GOLD);
             }
-            return;
+            return true;
         }
-        if (!p.getMainHandItem().isEmpty() || !saddled(dragon) || !dragon.isTame()) return;
+        if (!p.getMainHandItem().isEmpty() || !saddled(dragon) || !dragon.isTame()) return false;
         boolean room = dragon.getPassengers().stream().noneMatch(e -> person(e) && !(e instanceof LivingEntity l && dragon.isOwnedBy(l)));
         if (owner) {
-            if (!p.isShiftKeyDown()) return; // the dragon's own business: getting on
+            if (!p.isShiftKeyDown()) return false; // the dragon's own business: getting on
             Guard up = dragon.getPassengers().stream().filter(e -> e instanceof Guard).map(e -> (Guard) e).findFirst().orElse(null);
-            if (!(event.getLevel() instanceof ServerLevel level)) {
-                if (up != null) done(event);
-                return;
-            }
+            if (!(event.getLevel() instanceof ServerLevel level)) return up != null || guard(dragon, p) != null;
             if (up != null) {
-                done(event);
                 up.stopRiding();
                 GuardModes.follow(up);
-                return;
+                return true;
             }
-            Guard g = level.getEntitiesOfClass(Guard.class, dragon.getBoundingBox().inflate(6.0D), x -> x.isAlive() && !x.isPassenger() && GuardOwnership.isOwnedBy(x, p.getUUID())).stream()
-                    .min(Comparator.comparingDouble(x -> x.distanceToSqr(p))).orElse(null);
-            if (g == null || !room) return; // nobody to take up: Ice and Fire's own menu
-            done(event);
+            Guard g = guard(dragon, p);
+            if (g == null || !room) return false; // nobody to take up: Ice and Fire's own menu
             take(dragon, g);
-            return;
+            return true;
         }
-        done(event);
-        if (!(event.getLevel() instanceof ServerLevel) || !(p instanceof ServerPlayer)) return;
+        if (!(event.getLevel() instanceof ServerLevel) || !(p instanceof ServerPlayer)) return true;
         if (!room) say(p, "full", ChatFormatting.GRAY);
         else if (dragon.getPassengers().isEmpty()) say(p, "owner_first", ChatFormatting.GRAY); // alone it would not know who flies it
         else {
             p.setShiftKeyDown(false);
             p.startRiding(dragon, true);
         }
+        return true;
+    }
+
+    /** The guard that would go up: the nearest of one's own beside the dragon. */
+    @org.jetbrains.annotations.Nullable
+    private static Guard guard(TamableAnimal dragon, Player p) {
+        return p.level().getEntitiesOfClass(Guard.class, dragon.getBoundingBox().inflate(8.0D), x -> x.isAlive() && !x.isPassenger() && GuardOwnership.isOwnedBy(x, p.getUUID())).stream()
+                .min(Comparator.comparingDouble(x -> x.distanceToSqr(p))).orElse(null);
     }
 
     public static boolean take(TamableAnimal dragon, Guard g) {
@@ -131,11 +159,6 @@ public final class TandemSaddle {
         g.getNavigation().stop();
         g.getPersistentData().putBoolean("rallyguard:aboard", true);
         return g.startRiding(dragon, true);
-    }
-
-    private static void done(PlayerInteractEvent.EntityInteract event) {
-        event.setCanceled(true);
-        event.setCancellationResult(InteractionResult.sidedSuccess(event.getLevel().isClientSide()));
     }
 
     /** A dragon on guard duty doesn't go for whoever sits on it. */

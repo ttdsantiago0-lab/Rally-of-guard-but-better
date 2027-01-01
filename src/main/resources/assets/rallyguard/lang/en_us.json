@@ -1149,7 +1149,7 @@
   "message.rallyguard.power.role.sword": "Swordsman",
   "message.rallyguard.power.name.engineer": "Caltrops",
   "message.rallyguard.power.name.necromancer": "Harvest",
-  "message.rallyguard.power.name.mage": "Arcane burst",
+  "message.rallyguard.power.name.mage": "Great spell",
   "message.rallyguard.power.name.medic": "Balm",
   "message.rallyguard.power.name.bomber": "Smoke",
   "message.rallyguard.power.name.rider": "Stampede",
@@ -1545,5 +1545,6 @@
   "message.rallyguard.campaign.bounty.self": "Not on yourself",
   "message.rallyguard.campaign.bounty.put": "%s puts a price on %s: %s Tribute (%s in all). It is paid if they fall in war",
   "message.rallyguard.campaign.chronicle.bounty": "%s collected the price on %s: %s Tribute",
-  "message.rallyguard.campaign.guide.all.bounty": "Put a price on a player:"
+  "message.rallyguard.campaign.guide.all.bounty": "Put a price on a player:",
+  "message.rallyguard.campaign.stall.heads": "Paid for each chief's head, to whoever gets there first"
 }

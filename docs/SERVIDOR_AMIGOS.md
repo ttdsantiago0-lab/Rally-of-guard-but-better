@@ -35,6 +35,10 @@ Con motivo propio:
 - Medido con los 130 mods en una máquina lenta de 2 núcleos: 80 guardias quietos, 10 ms por tick; cuatro ejércitos de 20 en guerra, 17 ms.
 - **`allow-flight=true` en `server.properties`.** Si no, Minecraft expulsa por "volar" a quien pase más de 4 s en el aire (naves, monturas).
 - **Distant Horizons fuera del servidor:** sus hilos gastaron un tercio de toda la CPU en la prueba. En los clientes sigue funcionando con lo que cada uno ve.
+- **Distant Horizons en los clientes (probado el 31-dic con Rally y 99 mods, versión 3.3.3):** carga, entra al mundo y se juega. Avisa de tres
+  cosas: pide **4 GB o más** para Minecraft, recomienda el recolector **ZGC** (argumento de Java `-XX:+UseZGC`) y pide ajustar Alex's Caves
+  para que se dibuje bien el fondo (en `config/alexscaves-client.toml`, probar `biome_sky_fog_overrides = false`). Mientras dibuja el terreno
+  lejano por primera vez ocupa un núcleo entero.
 - **Distancias:** `view-distance=8` y `simulation-distance=6`. Con cuatro jugadores separados, lo que más pesa son las criaturas (unas 1.000).
 - **Arreglado dentro de Rally (31-dic, medido con cuatro jugadores simulados en un mundo normal):**
   - Alex's Caves tomaba un candado global en **cada** consulta de chunk: 13 % del tick, ahora menos del 2 %.

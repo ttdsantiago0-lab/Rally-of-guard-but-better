@@ -1149,7 +1149,7 @@
   "message.rallyguard.power.role.sword": "Espada",
   "message.rallyguard.power.name.engineer": "Abrojos",
   "message.rallyguard.power.name.necromancer": "Cosecha",
-  "message.rallyguard.power.name.mage": "Ráfaga arcana",
+  "message.rallyguard.power.name.mage": "Gran hechizo",
   "message.rallyguard.power.name.medic": "Bálsamo",
   "message.rallyguard.power.name.bomber": "Humo",
   "message.rallyguard.power.name.rider": "Estampida",
@@ -1545,5 +1545,6 @@
   "message.rallyguard.campaign.bounty.self": "A ti mismo no",
   "message.rallyguard.campaign.bounty.put": "%s pone precio a %s: %s de Tributo (%s en total). Se paga si cae en guerra",
   "message.rallyguard.campaign.chronicle.bounty": "%s cobró la recompensa por %s: %s de Tributo",
-  "message.rallyguard.campaign.guide.all.bounty": "Poner precio a un jugador:"
+  "message.rallyguard.campaign.guide.all.bounty": "Poner precio a un jugador:",
+  "message.rallyguard.campaign.stall.heads": "Se paga por la cabeza de cada jefe, al primero que llegue"
 }

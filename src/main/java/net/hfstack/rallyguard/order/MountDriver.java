@@ -74,7 +74,7 @@ public final class MountDriver {
      *  must be saddled. Flying mounts are not handled (on hold). */
     public static boolean isDrivable(@Nullable Entity vehicle) {
         if (!(vehicle instanceof PathfinderMob mob) || mob instanceof Guard
-                || mob.getControllingPassenger() instanceof Player) return false;
+                || mob.getControllingPassenger() instanceof Player || net.hfstack.rallyguard.friends.TandemSaddle.saddled(mob)) return false; // on a saddled dragon a guard is a passenger
         if (mob instanceof Pig pig && !pig.isSaddled()) return false;
         if (mob.getType().is(GUARD_MOUNTS)) return true;
         return !RallyConfig.get(RallyConfig.MOUNTS_FROM_TAG_ONLY::get, Boolean.FALSE) && !(mob instanceof Enemy);
