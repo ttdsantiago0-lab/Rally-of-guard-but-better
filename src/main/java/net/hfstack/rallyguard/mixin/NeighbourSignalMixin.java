@@ -22,7 +22,7 @@ public abstract class NeighbourSignalMixin {
         int x = pos.getX(), z = pos.getZ(), cx = x >> 4, cz = z >> 4;
         for (int i = 0; i < 4; i++) {
             int nx = (i == 0 ? x + 2 : i == 1 ? x - 2 : x) >> 4, nz = (i == 2 ? z + 2 : i == 3 ? z - 2 : z) >> 4;
-            if ((nx != cx || nz != cz) && level.getChunkSource().getChunkNow(nx, nz) == null) {
+            if ((nx != cx || nz != cz) && level.getChunkSource().getChunkNow(nx, nz) == null && !net.hfstack.rallyguard.compat.Edge.aboard(level, nx, nz)) {
                 ci.cancel();
                 return;
             }

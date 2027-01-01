@@ -26,6 +26,34 @@ public final class Edge {
         time = t;
         ready = true;
         for (int i = -1; i <= 1 && ready; i++) for (int k = -1; k <= 1 && ready; k++) if ((i != 0 || k != 0) && l.getChunkSource().getChunkNow(x + i, z + k) == null) ready = false;
+        if (!ready && aboard(l, x, z)) ready = true;
         return ready;
+    }
+
+    private static java.lang.reflect.Method plots;
+    private static Object sable;
+    private static boolean looked;
+
+    /**
+     * 2027-01-01: the blocks of a ship (Sable, Create Aeronautics) are kept in chunks of their own with nothing around them, and
+     * nothing ever will be: waiting for the neighbours stopped every engine, wheel and burner of every airship.
+     */
+    public static boolean aboard(ServerLevel l, int x, int z) {
+        if (!looked) {
+            looked = true;
+            if (net.neoforged.fml.ModList.get().isLoaded("sable")) try {
+                Class<?> c = Class.forName("dev.ryanhcode.sable.companion.SableCompanion");
+                sable = c.getField("INSTANCE").get(null);
+                plots = c.getMethod("isInPlotGrid", net.minecraft.world.level.Level.class, int.class, int.class);
+            } catch (ReflectiveOperationException | LinkageError e) {
+                plots = null;
+            }
+        }
+        if (plots == null) return false;
+        try {
+            return (boolean) plots.invoke(sable, l, x, z);
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            return false;
+        }
     }
 }

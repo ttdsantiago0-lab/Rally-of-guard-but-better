@@ -131,30 +131,34 @@ public final class AirSelfTest {
 
     private void build(ServerLevel level) {
         List<BlockPos> all = new ArrayList<>();
-        for (int x = -3; x <= 3; x++) for (int z = -5; z <= 6; z++) {
-            put(level, SHIP.offset(x, 0, z), "aeronautics:levitite");
+        for (int x = -4; x <= 4; x++) for (int z = -5; z <= 7; z++) {
+            put(level, SHIP.offset(x, 0, z), (x + z) % 2 == 0 ? "aeronautics:levitite" : "minecraft:spruce_planks");
             all.add(SHIP.offset(x, 0, z));
         }
-        Object[][] parts = {
+        List<Object[]> list = new ArrayList<>(Arrays.asList(new Object[][]{
                 {0, 1, 1, "simulated:steering_wheel[facing=south,on_floor=true]"}, {0, 1, 2, "create:red_seat"},
-                {0, 1, 3, "create:creative_motor[facing=south]"}, {0, 1, 4, "simulated:analog_transmission[axis=z]"},
-                {0, 1, 5, "simulated:throttle_lever[face=floor,facing=north]"},
-                {-1, 1, 4, "create:cogwheel[axis=z]"}, {1, 1, 4, "create:cogwheel[axis=z]"}, {-1, 1, 5, "create:clutch[axis=z]"}, {1, 1, 5, "create:clutch[axis=z]"},
-                {-1, 1, 6, "aeronautics:wooden_propeller[facing=south]"}, {1, 1, 6, "aeronautics:wooden_propeller[facing=south]"},
-                // a comparator reads each side of the wheel; that side's signal parts that side's propeller from the engine
-                {-1, 1, 1, "minecraft:comparator[facing=east]"}, {-2, 1, 1, "minecraft:repeater[facing=east]"}, {1, 1, 1, "minecraft:comparator[facing=west]"}, {2, 1, 1, "minecraft:repeater[facing=west]"},
-                {3, 1, -4, "aeronautics:adjustable_burner"}, {2, 1, -4, "simulated:throttle_lever[face=floor,facing=north]"},
-                {-3, 1, -4, "minecraft:barrel"}};
-        List<Object[]> list = new ArrayList<>(Arrays.asList(parts));
-        for (int z = 1; z <= 5; z++) for (int s = -1; s <= 1; s += 2) list.add(new Object[]{3 * s, 1, z, "minecraft:redstone_wire"});
-        for (int s = -1; s <= 1; s += 2) list.add(new Object[]{2 * s, 1, 5, "minecraft:redstone_wire"});
+                {0, 1, 3, "create:creative_motor[facing=south]"}, {0, 1, 4, "simulated:analog_transmission[axis=z]"}, {0, 1, 5, "simulated:throttle_lever[face=floor,facing=north]"},
+                {3, 1, -4, "aeronautics:adjustable_burner"}, {2, 1, -4, "simulated:throttle_lever[face=floor,facing=north]"}, {-3, 1, -4, "minecraft:barrel"}}));
+        for (int s = -1; s <= 1; s += 2) { // a comparator reads each side of the wheel; that side's signal parts that side's propeller from the engine
+            list.add(new Object[]{s, 1, 4, "create:cogwheel[axis=z]"});
+            list.add(new Object[]{2 * s, 1, 4, "create:cogwheel[axis=z]"});
+            list.add(new Object[]{2 * s, 1, 5, "create:shaft[axis=z]"});
+            list.add(new Object[]{2 * s, 1, 6, "create:clutch[axis=z]"});
+            list.add(new Object[]{2 * s, 1, 7, "aeronautics:wooden_propeller[facing=south]"});
+            list.add(new Object[]{s, 1, 1, "minecraft:comparator[facing=" + (s < 0 ? "east" : "west") + "]"});
+            list.add(new Object[]{2 * s, 1, 1, "minecraft:repeater[facing=" + (s < 0 ? "east" : "west") + "]"});
+            list.add(new Object[]{3 * s, 1, 1, "minecraft:redstone_wire"});
+            for (int z = 1; z <= 6; z++) list.add(new Object[]{4 * s, 1, z, "minecraft:redstone_wire"});
+            list.add(new Object[]{3 * s, 1, 6, "minecraft:redstone_wire"});
+        }
         for (Object[] o : list) {
             BlockPos p = SHIP.offset((int) o[0], (int) o[1], (int) o[2]);
             if (!put(level, p, (String) o[3])) check("nave: pieza " + o[3], false);
             all.add(p);
         }
+        for (BlockPos p : all) level.setBlock(p, net.minecraft.world.level.block.Block.updateFromNeighbourShapes(level.getBlockState(p), level, p), 18);
         for (BlockPos p : all) level.updateNeighborsAt(p, level.getBlockState(p).getBlock());
-        Reflect.call(Reflect.get(level.getBlockEntity(SHIP.offset(0, 1, 3)), "generatedSpeed"), "setValue", 128);
+        Reflect.call(Reflect.get(level.getBlockEntity(SHIP.offset(0, 1, 3)), "generatedSpeed"), "setValue", 256);
         blocks = all;
     }
 
@@ -163,7 +167,7 @@ public final class AirSelfTest {
     private void assemble(ServerLevel level) {
         try {
             Class<?> box = Reflect.type("dev.ryanhcode.sable.companion.math.BoundingBox3i"), ic = Reflect.type("dev.ryanhcode.sable.companion.math.BoundingBox3ic");
-            Object b = box.getConstructor(int.class, int.class, int.class, int.class, int.class, int.class).newInstance(SHIP.getX() - 3, SHIP.getY(), SHIP.getZ() - 5, SHIP.getX() + 3, SHIP.getY() + 1, SHIP.getZ() + 6);
+            Object b = box.getConstructor(int.class, int.class, int.class, int.class, int.class, int.class).newInstance(SHIP.getX() - 4, SHIP.getY(), SHIP.getZ() - 5, SHIP.getX() + 4, SHIP.getY() + 1, SHIP.getZ() + 7);
             ship = Reflect.type("dev.ryanhcode.sable.api.SubLevelAssemblyHelper").getMethod("assembleBlocks", ServerLevel.class, BlockPos.class, Iterable.class, ic).invoke(null, level, SHIP, blocks, b);
             anchor = (BlockPos) Reflect.call(Reflect.call(ship, "getPlot"), "getCenterBlock");
             wheel = aboard(SHIP.offset(0, 1, 1));
@@ -179,6 +183,18 @@ public final class AirSelfTest {
         LOG.info("[AIR] .. {} nave {} rumbo {} {}", tick, String.format("%.1f %.1f %.1f", c.x, c.y, c.z), String.format("%.0f", h == null ? 0.0D : h.yaw), h == null ? "sin piloto" : String.format("%s avance %.2f quiere %.2f gas %.2f timon %.2f (signo %d, proa %d) giro %.2f libre %.0f alza %.2f sube %.2f", h.course, h.ahead, h.wanted, h.power, h.ask, h.turn, h.nose, h.rate, h.free, h.lift, h.climb));
     }
 
+    private void gears(ServerLevel level) {
+        StringBuilder out = new StringBuilder();
+        for (int[] p : new int[][]{{0, 3}, {0, 4}, {-1, 4}, {-2, 4}, {-2, 6}, {-2, 7}, {2, 6}, {2, 7}}) {
+            BlockEntity b = level.getBlockEntity(aboard(SHIP.offset(p[0], 1, p[1])));
+            out.append(b == null ? "nada" : BuiltInRegistries.BLOCK.getKey(b.getBlockState().getBlock()).getPath() + "=" + Reflect.call(b, "getSpeed")).append(' ');
+            if (p[1] == 7 && b != null) out.append("empuje ").append(Reflect.call(b, "getThrust")).append(' ');
+        }
+        var k = level.getChunkAt(wheel);
+        LOG.info("[AIR] .. {} plot {} estado {} entidades {} late {} borde {}", tick, k.getPos(), k.getFullStatus(), level.areEntitiesLoaded(k.getPos().toLong()), level.shouldTickBlocksAt(k.getPos().toLong()), level.getWorldBorder().isWithinBounds(wheel));
+        LOG.info("[AIR] .. {} maquina {} palanca {} volante {} de {} masa {}", tick, out, state(level, SHIP.offset(0, 1, 5)), Reflect.call(level.getBlockEntity(wheel), "getAngle"), Reflect.get(level.getBlockEntity(wheel), "targetAngleToUpdate"), Reflect.call(Reflect.call(ship, "getMassTracker"), "getMass"));
+    }
+
     private int state(ServerLevel level, BlockPos p) {
         return (int) Reflect.call(level.getBlockEntity(aboard(p)), "getState");
     }
@@ -191,12 +207,13 @@ public final class AirSelfTest {
         }
         if (tick < 90) return;
         if (tick % 100 == 0) log(level);
+        if (tick % 400 == 199 || tick == 340) gears(level);
         if (tick == 200) {
             Vec3 c = Decks.centre(ship);
             check("nave: flota sola", Math.abs(c.y - Y) < 6.0D, c);
-            floor(level, SHIP.offset(9, 0, 0), 4, 4);
-            me.setPos(Vec3.atBottomCenterOf(SHIP.offset(8, 0, 2)));
-            pilot = guard(level, SHIP.offset(8, 0, 0), 5);
+            floor(level, SHIP.offset(11, 0, 0), 4, 4);
+            me.setPos(Vec3.atBottomCenterOf(SHIP.offset(9, 0, 2)));
+            pilot = guard(level, SHIP.offset(9, 0, 0), 5);
         }
         if (tick == 240) {
             me.getInventory().clearContent();
@@ -205,9 +222,10 @@ public final class AirSelfTest {
             check("piloto: se sienta al timon", ok == 1 && pilot.isPassenger() && h != null, ok, pilot.position(), pilot.getVehicle());
             check("piloto: sabe que palanca es el gas y cual la altura", h != null && h.levers.size() == 2 && h.has(Pilots.Works.THRUST) && h.has(Pilots.Works.LIFT), h == null ? 0 : h.levers.size());
         }
+        if (tick == 230) check("nave: sus maquinas andan (Edge no las para)", Math.abs((float) Reflect.call(level.getBlockEntity(aboard(SHIP.offset(0, 1, 3))), "getSpeed")) > 200.0F, Reflect.call(level.getBlockEntity(aboard(SHIP.offset(0, 1, 3))), "getSpeed"));
         if (tick == 260) check("piloto: cierra el gas al tomarla", state(level, SHIP.offset(0, 1, 5)) == 15, state(level, SHIP.offset(0, 1, 5)));
         if (tick == 300) {
-            for (BlockPos q : BlockPos.betweenClosed(SHIP.offset(4, -1, -5), SHIP.offset(14, -1, 5))) level.setBlock(q, Blocks.AIR.defaultBlockState(), 2);
+            for (BlockPos q : BlockPos.betweenClosed(SHIP.offset(4, -1, -5), SHIP.offset(16, -1, 5))) level.setBlock(q, Blocks.AIR.defaultBlockState(), 2);
             check("piloto: va en su asiento, con la nave", Decks.world(level, pilot.position()).distanceTo(Decks.world(level, wheel)) < 3.5D, pilot.position(), Decks.world(level, wheel));
             Vec3 c = Decks.centre(ship);
             start = c;
