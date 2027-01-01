@@ -358,6 +358,34 @@ public final class NightSelfTest {
             GuardModes.postAndMove(men.getFirst(), Vec3.atBottomCenterOf(SKY.offset(0, 0, -5)), 1.0D);
             check("asientos de Create: una orden de moverse no los baja", men.getFirst().isPassenger());
         }
+        ship(level);
+    }
+
+    private final List<Guard> airmen = new ArrayList<>();
+    private BlockPos deck;
+
+    /** A ship of Aeronautics (Sable keeps its blocks somewhere else): three seats on a raft in the air, which falls. */
+    private void ship(ServerLevel level) {
+        if (!mod("sable") || !mod("create")) return;
+        BlockPos at = SKY.offset(14, 14, -14);
+        if (tick == 1000) {
+            Block seat = BuiltInRegistries.BLOCK.get(ResourceLocation.parse("create:red_seat"));
+            for (int x = -2; x <= 2; x++) for (int z = -1; z <= 1; z++) level.setBlockAndUpdate(at.offset(x, 0, z), Blocks.OAK_PLANKS.defaultBlockState());
+            for (int x = -1; x <= 1; x++) level.setBlockAndUpdate(at.offset(x, 1, 0), seat.defaultBlockState());
+            for (int i = 0; i < 3; i++) airmen.add(guard(level, SKY.offset(12 + i, 0, -14), A, new ItemStack(Items.IRON_SWORD), ItemStack.EMPTY));
+        }
+        if (tick == 1030) {
+            BlockPos a = at.offset(-2, 0, -1), b = at.offset(2, 1, 1);
+            level.getServer().getCommands().performPrefixedCommand(level.getServer().createCommandSourceStack(), "sable assemble area " + a.getX() + " " + a.getY() + " " + a.getZ() + " " + b.getX() + " " + b.getY() + " " + b.getZ());
+        }
+        if (tick == 1032) {
+            check("nave: los bloques ya no estan en el mundo", level.getBlockState(at).isAir(), level.getBlockState(at));
+            var hit = level.clip(new net.minecraft.world.level.ClipContext(Vec3.atCenterOf(at.above(4)), Vec3.atCenterOf(at.below(4)), net.minecraft.world.level.ClipContext.Block.OUTLINE, net.minecraft.world.level.ClipContext.Fluid.NONE, airmen.getFirst()));
+            deck = hit.getBlockPos();
+            int n = Seats.isSeat(level.getBlockState(deck)) ? Seats.board(level, deck, new ArrayList<>(airmen)) : -1;
+            check("nave: suben a los asientos", n == 3, n, deck, level.getBlockState(deck), hit.getLocation());
+        }
+        if (tick == 1180) check("nave: siguen sentados y van con ella", airmen.stream().allMatch(g -> g.isAlive() && g.isPassenger()) && airmen.getFirst().distanceToSqr(Vec3.atCenterOf(at)) < 900.0D, airmen.stream().map(g -> g.getVehicle() + " " + g.position()).toList());
     }
 
     private void sea(ServerLevel level) {
