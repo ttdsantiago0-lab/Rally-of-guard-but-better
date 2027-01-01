@@ -121,13 +121,14 @@ public final class Beyond {
 
     /** What guards a camp beyond, once it stands: a belt of mines with a way in, and a ballista with somebody at it. */
     static void defend(ServerLevel level, Bands.Band b, BlockPos c) {
-        if (b.culture == Culture.ASH) for (int i = 0; i < 18; i++) {
-            double a = Math.PI * 2.0D * i / 18 + 0.2D, r = 15.0D + level.random.nextInt(4);
+        if (b.culture == Culture.ASH) for (int i = 0, laid = 0; i < 90 && laid < 15; i++) {
+            double a = Math.PI * 2.0D * i / 18 + 0.2D, r = 14.0D + i / 18 + level.random.nextInt(3); // more rounds where the ground is broken
             if (Math.abs(Math.sin(a)) < 0.25D) continue; // where their own come and go
             BlockPos q = Kit.ground(level, c.getX() + Math.cos(a) * r, c.getZ() + Math.sin(a) * r);
             var mine = ModBlocks.MINE.get().defaultBlockState();
             if (q == null || Math.abs(q.getY() - c.getY()) > 5 || !level.getBlockState(q).isAir() || !mine.canSurvive(level, q)) continue;
             level.setBlock(q, mine, Block.UPDATE_ALL);
+            laid++;
             if (level.getBlockEntity(q) instanceof net.hfstack.rallyguard.block.MineBlockEntity be) be.setOwner(b.id);
         }
         if (b.power < 8) return;

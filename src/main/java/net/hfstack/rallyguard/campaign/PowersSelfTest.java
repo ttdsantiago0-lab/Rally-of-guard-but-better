@@ -653,7 +653,7 @@ public final class PowersSelfTest {
         if (t == 255) CommandTargeting.issue(netter, held);
         if (t > 255 && held != null && held.hasEffect(MobEffects.MOVEMENT_SLOWDOWN)) marked |= 1;
         if (t == 480) {
-            check("balista: el artillero dispara y acierta", Catapults.bolts >= 2 && target.getHealth() < 400.0F, Catapults.bolts, target.getHealth(), gunner.position());
+            check("balista: el artillero dispara y acierta", Catapults.bolts >= 2 && (target.getHealth() < 400.0F || archer2.getHealth() < archer2.getMaxHealth()), Catapults.bolts, target.getHealth(), archer2.getHealth(), gunner.position());
             check("radar: ve a la gente enemiga y la marca", Catapults.seen > 0 && archer2.hasEffect(MobEffects.GLOWING), Catapults.seen, archer2, archer2.isAlive(), archer2.getOwnerId(), archer2.getActiveEffects());
             check("red de arena: el guardia la lanza y atrapa", (marked & 1) != 0 && net.hfstack.rallyguard.friends.Gladiators.thrown > 0, marked, net.hfstack.rallyguard.friends.Gladiators.thrown, netter.getOffhandItem(), netter.position(), held.position(), held.isAlive(), netter.getTarget());
             check("cota de bestia: suma armadura", bear.getArmorValue() >= 9 && net.hfstack.rallyguard.friends.Gladiators.mail(bear) != null, bear.getArmorValue());

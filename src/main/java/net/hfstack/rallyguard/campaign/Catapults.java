@@ -500,13 +500,13 @@ public final class Catapults {
         Vec3 from = m.at().add(0.0D, 1.55D * m.kind.size, 0.0D), way = to.subtract(from);
         m.yaw = (float) Math.toDegrees(Math.atan2(-way.x, way.z));
         turn(m);
-        from = from.add(way.normalize().scale(Math.min(over(level, m), way.length() * 0.5D)));
+        from = muzzle(level, from, to, over(level, m));
         var arrow = new net.minecraft.world.entity.projectile.Arrow(level, from.x, from.y, from.z, new ItemStack(Items.ARROW), null);
         arrow.setOwner(crew);
         arrow.getPersistentData().putUUID("rallyguard:bolt", m.owner);
         arrow.pickup = net.minecraft.world.entity.projectile.AbstractArrow.Pickup.DISALLOWED;
         double d = way.horizontalDistance();
-        arrow.shoot(way.x, way.y + d * d * 0.0028D, way.z, 3.2F, crew == null ? 2.5F : Math.max(0.4F, 1.6F - rank * 0.25F));
+        arrow.shoot(way.x, way.y + d * d * 0.0028D, way.z, 3.2F, crew == null ? 2.5F : Math.max(0.3F, 1.0F - rank * 0.2F));
         arrow.setBaseDamage(5.0D + rank * 0.5D);
         ((net.hfstack.rallyguard.mixin.ArrowPierce) arrow).rallyguard$pierce((byte) 3);
         arrow.setInvisible(true);
@@ -667,8 +667,16 @@ public final class Catapults {
         return level.canSeeSky(m.pos.above(2)) ? 4.7D : 1.4D;
     }
 
+    /** Where the bolt comes out: past the battlements, and never inside one (it would stay stuck in it). */
+    private static Vec3 muzzle(ServerLevel level, Vec3 a, Vec3 b, double from) {
+        Vec3 way = b.subtract(a).normalize();
+        double most = a.distanceTo(b) * 0.5D, d = Math.min(from, most);
+        for (; d < most && !level.getBlockState(BlockPos.containing(a.add(way.scale(d)))).getCollisionShape(level, BlockPos.containing(a.add(way.scale(d)))).isEmpty() && d < from + 3.0D; d += 0.25D) ;
+        return a.add(way.scale(d));
+    }
+
     private static boolean clear(ServerLevel level, Vec3 a, Vec3 b, double from) {
-        return level.clip(new net.minecraft.world.level.ClipContext(a.add(b.subtract(a).normalize().scale(Math.min(from, a.distanceTo(b) * 0.5D))), b, net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, net.minecraft.world.phys.shapes.CollisionContext.empty())).getType() == HitResult.Type.MISS;
+        return level.clip(new net.minecraft.world.level.ClipContext(muzzle(level, a, b, from), b, net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, net.minecraft.world.phys.shapes.CollisionContext.empty())).getType() == HitResult.Type.MISS;
     }
 
     /** One of what it shoots, from a chest or barrel within five blocks (or six below: the tower's store). */
