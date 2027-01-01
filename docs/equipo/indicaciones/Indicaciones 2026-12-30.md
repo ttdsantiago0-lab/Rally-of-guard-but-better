@@ -90,7 +90,15 @@ reales del paquete de David, **sin jugadores**: falta la prueba con dos clientes
 | Silla de dos plazas | `friends/TandemSaddle` | clic derecho en el dragón; agachado + clic sube a un guardia (visto en pantalla) | verlo con dos jugadores |
 | Se busca | `campaign/Bounties` | mercado; `/recompensa poner` | precios |
 | Planificador fácil | `force/EasyPlans`, Mapa de Batalla | seis planes a un clic | |
-- **Partes de la suite por separado:** `-Drally.from=magic|kin|oval|town|sea|trade|plan`. La suite entera tarda unos 12 minutos.
+
+### Sexta tanda (31-dic, noche): radares, oficio de ingeniero, artillería grande y mapa de guerra
+| Qué | Dónde | Cómo se usa | Queda |
+|---|---|---|---|
+| Create: Radars | `campaign/CreateRadars`, `RadarNetworkMixin` | El radar del mod da la alarma y alarga las máquinas; `/ingeniero operar` en el controlador de red: elige blancos y nunca a los suyos; las torretas con controladores de apuntado disparan solas y un guardia las recarga | verlo con dos jugadores |
+| Oficio de ingeniero | `campaign/Trade`, `Grand` (cuadrillas) | peleando no pasa de rango 2; el resto sale de construir. Rango = obras nuevas, más barato, más rápido. Hasta 8 en una obra, martillando | números |
+| Artillería grande | `campaign/Catapults`, `Bolts` | balista y catapulta más grandes, `/ingeniero trabuquete`: de 26 a 120 bloques; giran poco a poco | |
+| Mapa de guerra | `campaign/WarMapBlock`, `client/WarMapRenderer` | bloque en pared, mesa o piso; juntos forman un mapa de hasta 8 x 6; clic = planificador en ese punto; agachado + clic = escala | |
+- **Partes de la suite por separado:** `-Drally.from=magic|kin|oval|town|sea|trade|plan|craft`. La suite entera tarda unos 13 minutos.
 - **Prueba:** `-Drally.powersTest=true`. **Rendimiento con jugadores simulados:** `-Drally.playersPerf=4` en un mundo normal; deja grabaciones JFR en `/tmp/players-*.jfr`.
 
 - **Moral en campo abierto (31-dic), fuera de simulación:** un guardia roto sin capitán ni cuartel huía a ninguna parte y no se recuperaba nunca; cuatro

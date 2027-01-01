@@ -79,5 +79,12 @@ Con motivo propio:
     jugador hace clic con la mano vacía. Agachado + clic, el dueño sube o baja a uno de sus guardias, que dispara desde atrás.
 25. **Se busca:** en el mercado, la cabeza de cada jefe de banda paga Tributo al primero que llegue; "Rastro" dice dónde está.
     `/recompensa poner <jugador> <tributo>` pone precio a un amigo: se cobra solo si cae en guerra.
+26. **Radar y torretas de Create:** radar encendido, controlador de red y torreta con sus controladores de apuntado. El ingeniero junto al
+    controlador y `/ingeniero operar`. Ojo: los autocañones cargan **cartuchos completos** (`autocannon_cartridge`), no balas sueltas.
+27. **Trabuquete:** ingeniero de rango 2 (o con los planos), `/ingeniero trabuquete`: de 26 a 120 bloques. Piedra o TNT en un cofre al lado.
+28. **Cuadrilla:** `/obra aldea` con dos o más ingenieros cerca y sin seguirte: se suman solos y aprenden. El ingeniero llega a rango 2
+    peleando; de ahí en adelante solo construyendo. Coliseo grande: rango 3, o rango 2 con los planos.
+29. **Mapa de guerra:** 8 tablones alrededor de un Mapa de Batalla dan 6 hojas. Pegarlas en una pared, mesa o piso. Clic abre el
+    planificador en ese punto; agachado + clic cambia la escala.
 
 **Anotar** lo que se vea raro con la hora: el registro del servidor (`logs/latest.log`) lo explica casi siempre.
