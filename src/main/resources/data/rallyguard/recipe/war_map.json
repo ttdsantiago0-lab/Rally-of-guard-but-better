@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "PMP",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "M": {
+      "item": "rallyguard:battle_map"
+    }
+  },
+  "result": {
+    "id": "rallyguard:war_map",
+    "count": 6
+  }
+}

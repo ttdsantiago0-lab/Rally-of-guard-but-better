@@ -1224,7 +1224,7 @@
   "message.rallyguard.campaign.cat.fire": "%s catapults aim there for 20 s",
   "message.rallyguard.campaign.cat.nobody": "No catapult of yours within 8 blocks",
   "message.rallyguard.campaign.cat.gone": "Catapult taken apart",
-  "message.rallyguard.campaign.cat.empty": "The catapult has no stones: put stone or TNT in a chest within 5 blocks",
+  "message.rallyguard.campaign.cat.empty": "No stones left: put stone or TNT in a chest next to the machine",
   "message.rallyguard.campaign.chronicle.ship": "%s launched a new ship",
   "message.rallyguard.campaign.chronicle.mill": "%s set a windmill turning",
   "message.rallyguard.campaign.panel.tab.roles": "Roles",
@@ -1355,7 +1355,7 @@
   "message.rallyguard.campaign.cat.start.ballista": "%s starts on the ballista.",
   "message.rallyguard.campaign.cat.start.radar": "%s starts on the radar.",
   "message.rallyguard.campaign.cat.done.catapult": "The catapult is ready. Stones or TNT go in a chest beside it, and somebody has to be at it: an engineer or a gunner.",
-  "message.rallyguard.campaign.cat.done.ballista": "The ballista is ready: 48 blocks. Arrows go in a chest beside it or in the tower below. A gunner works it; with a radar near it shoots alone, slower.",
+  "message.rallyguard.campaign.cat.done.ballista": "The ballista is ready: 56 blocks. Arrows go in a chest beside it or in the tower below. A gunner works it; with a radar near it shoots alone, slower.",
   "message.rallyguard.campaign.cat.done.radar": "The radar is turning: it tells you who comes within 96 blocks, and your machines within 48 reach half as far again.",
   "message.rallyguard.campaign.cat.no_arrows": "A ballista has no arrows left.",
   "message.rallyguard.campaign.cat.radar": "Radar: %s enemies to the %s, the nearest at %s blocks.",
@@ -1557,5 +1557,11 @@
   "message.rallyguard.campaign.cat.done.trebuchet": "The trebuchet stands: 26 to 120 blocks. Stones or TNT in a chest within nine blocks, and somebody at it: a gunner or an engineer.",
   "message.rallyguard.campaign.panel.trebuchet": "Trebuchet: seven blocks tall, throws to 120",
   "message.rallyguard.campaign.panel.operate": "Radar of Create: an engineer picks the targets of its turrets",
-  "message.rallyguard.campaign.panel.trade": "Your best engineer: %s, rank %s of 5. They fight up to rank 2; the rest is learned by building"
+  "message.rallyguard.campaign.panel.trade": "Your best engineer: %s, rank %s of 5. They fight up to rank 2; the rest is learned by building",
+  "block.rallyguard.war_map": "War Map",
+  "item.rallyguard.war_map": "War Map",
+  "tooltip.rallyguard.war_map": "Sheets side by side on a wall, a table or the floor join into one map, up to 8 x 6",
+  "tooltip.rallyguard.war_map.use": "Click: plan a battle at that point. Sneak + click: scale",
+  "message.rallyguard.campaign.warmap.not_yours": "This is %s's war map",
+  "message.rallyguard.campaign.warmap.scale": "The map now covers %s x %s blocks"
 }

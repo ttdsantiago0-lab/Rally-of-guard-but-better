@@ -351,6 +351,9 @@ public final class Catapults {
         float k = m.kind.size;
         Entity e = Relics.block(level, m.at(), s, sx * k, sy * k, sz * k, x * k, y * k, z * k);
         if (e == null) return null;
+        CompoundTag smooth = e.saveWithoutId(new CompoundTag());
+        smooth.putInt("teleport_duration", 10); // it turns without jumps
+        e.load(smooth);
         CompoundTag t = e.getPersistentData();
         t.putBoolean(TAG, true);
         t.putFloat("tx", x * k);
@@ -456,6 +459,15 @@ public final class Catapults {
         for (Entity e : m.parts) e.setYRot(m.yaw);
     }
 
+    /** Brings it round towards there, a piece at a time: the bigger, the slower. True once it points at it. */
+    private static boolean brought(Machine m, Vec3 to) {
+        float want = (float) Math.toDegrees(Math.atan2(-(to.x - m.at().x), to.z - m.at().z)), off = net.minecraft.util.Mth.wrapDegrees(want - m.yaw);
+        float most = m.kind == Kind.TREBUCHET ? 20.0F : m.kind == Kind.CATAPULT ? 32.0F : 50.0F;
+        m.yaw = net.minecraft.util.Mth.wrapDegrees(m.yaw + Math.clamp(off, -most, most));
+        turn(m);
+        return Math.abs(off) <= most;
+    }
+
     private static void clear(Machine m) {
         m.parts.forEach(Entity::discard);
         m.parts.clear();
@@ -550,6 +562,16 @@ public final class Catapults {
                 || e instanceof net.minecraft.world.entity.Mob x && x.getTarget() != null && Sides.friend(level, owner, x.getTarget()));
     }
 
+    /** Whom this owner's own radars see now. */
+    static List<LivingEntity> seenBy(ServerLevel level, UUID owner) {
+        List<LivingEntity> out = new ArrayList<>();
+        for (Machine m : Book.get(level).all) {
+            if (m.kind != Kind.RADAR || !m.owner.equals(owner) || !m.dimension.equals(Kit.dimension(level)) || !level.isLoaded(m.pos)) continue;
+            out.addAll(level.getEntitiesOfClass(LivingEntity.class, new AABB(m.pos).inflate(m.kind.far, 40.0D, m.kind.far), e -> news(level, owner, e) && Kit.flat(e.position(), m.at()) <= m.kind.far));
+        }
+        return out;
+    }
+
     private static String side(Vec3 v) {
         String[] names = {"s", "sw", "w", "nw", "n", "ne", "e", "se"};
         return names[Math.floorMod((int) Math.round(Math.toDegrees(Math.atan2(-v.x, v.z)) / 45.0D), 8)];
@@ -586,6 +608,7 @@ public final class Catapults {
             if (at == null) return;
             Vec3 line = at;
             for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(eye, line).inflate(0.8D), e -> e != crew && Sides.friend(level, m.owner, e))) if (e.getBoundingBox().inflate(0.4D).clip(eye.add(line.subtract(eye).normalize().scale(1.5D)), line).isPresent()) return;
+            if (!brought(m, line)) return;
             if (feed(level, m, s -> s.is(net.minecraft.tags.ItemTags.ARROWS)).isEmpty()) {
                 m.ready = now + 100;
                 if (now - m.toldAt > 1200) Kit.tell(level.getServer(), m.owner, Kit.text("cat.no_arrows"));
@@ -612,10 +635,14 @@ public final class Catapults {
         if (to == null) return;
         Vec3 goal = to;
         if (!level.getEntitiesOfClass(LivingEntity.class, AABB.ofSize(goal, m.kind == Kind.TREBUCHET ? 16 : 9, 9, m.kind == Kind.TREBUCHET ? 16 : 9), e -> Sides.friend(level, m.owner, e)).isEmpty()) return; // never on our own
+        if (!brought(m, goal)) return;
         ItemStack load = load(level, m);
         if (load.isEmpty()) {
             m.ready = now + 100;
-            Kit.tell(level.getServer(), m.owner, Kit.text("cat.empty"));
+            if (now - m.toldAt > 1200) {
+                m.toldAt = now;
+                Kit.tell(level.getServer(), m.owner, Kit.text("cat.empty"));
+            }
             return;
         }
         m.yaw = (float) Math.toDegrees(Math.atan2(-(goal.x - m.at().x), goal.z - m.at().z));

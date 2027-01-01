@@ -46,6 +46,9 @@ public final class ModBlocks {
     public static final DeferredBlock<net.hfstack.rallyguard.campaign.MarketBlock> MARKET = BLOCKS.register("market",
             () -> new net.hfstack.rallyguard.campaign.MarketBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5F, 6.0F)
                     .sound(SoundType.WOOD).pushReaction(PushReaction.BLOCK)));
+    public static final DeferredBlock<net.hfstack.rallyguard.campaign.WarMapBlock> WAR_MAP = BLOCKS.register("war_map",
+            () -> new net.hfstack.rallyguard.campaign.WarMapBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(0.8F)
+                    .sound(SoundType.WOOD).noOcclusion().noCollission()));
     public static final DeferredBlock<net.hfstack.rallyguard.campaign.PontoonBlock> PONTOON = BLOCKS.register("pontoon",
             () -> new net.hfstack.rallyguard.campaign.PontoonBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(0.8F, 1.0F)
                     .sound(SoundType.SCAFFOLDING).noLootTable()));
@@ -53,6 +56,10 @@ public final class ModBlocks {
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<net.hfstack.rallyguard.campaign.SealedTributeBlock.Crate>> SEALED_TRIBUTE_ENTITY =
             BLOCK_ENTITIES.register("sealed_tribute", () -> BlockEntityType.Builder.of(net.hfstack.rallyguard.campaign.SealedTributeBlock.Crate::new, SEALED_TRIBUTE.get()).build(null));
+
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<net.hfstack.rallyguard.campaign.WarMapBlock.Sheet>> WAR_MAP_ENTITY =
+            BLOCK_ENTITIES.register("war_map", () -> BlockEntityType.Builder.of(net.hfstack.rallyguard.campaign.WarMapBlock.Sheet::new, WAR_MAP.get()).build(null));
 
     @SuppressWarnings("DataFlowIssue") // the vanilla idiom: no datafixer type for a mod block entity
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MineBlockEntity>> MINE_ENTITY =

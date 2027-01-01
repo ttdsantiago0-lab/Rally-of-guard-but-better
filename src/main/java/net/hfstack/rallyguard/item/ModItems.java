@@ -136,6 +136,9 @@ public final class ModItems {
         }
     });
 
+    public static final DeferredHolder<Item, Item> WAR_MAP = REGISTER.register("war_map",
+            () -> new net.minecraft.world.item.BlockItem(net.hfstack.rallyguard.block.ModBlocks.WAR_MAP.get(), new Item.Properties()));
+
     public static final DeferredHolder<Item, Item> TANDEM_SADDLE = REGISTER.register("tandem_saddle", () -> new Item(new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.UNCOMMON)) {
         @Override
         public void appendHoverText(net.minecraft.world.item.ItemStack stack, TooltipContext context, java.util.List<net.minecraft.network.chat.Component> lines, net.minecraft.world.item.TooltipFlag flag) {
@@ -223,6 +226,7 @@ public final class ModItems {
             event.accept(BONE_STAFF.get());
             event.accept(SCEPTRE.get());
             event.accept(BATTLE_MAP.get());
+            event.accept(WAR_MAP.get());
             event.accept(TANDEM_SADDLE.get());
             PLANS.values().forEach(o -> event.accept(o.get()));
             event.accept(RAMROD.get());

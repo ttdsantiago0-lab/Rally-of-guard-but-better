@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "rallyguard:block/war_map"
+    },
+    "facing=down": {
+      "model": "rallyguard:block/war_map",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "rallyguard:block/war_map",
+      "x": 90
+    },
+    "facing=east": {
+      "model": "rallyguard:block/war_map",
+      "x": 90,
+      "y": 90
+    },
+    "facing=south": {
+      "model": "rallyguard:block/war_map",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west": {
+      "model": "rallyguard:block/war_map",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

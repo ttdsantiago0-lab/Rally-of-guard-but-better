@@ -160,6 +160,13 @@ public class BattlePlannerScreen extends Screen {
             screen.accept(s);
             screen.centreX = screen.playerX;
             screen.centreZ = screen.playerZ;
+            if (s.has("pointX")) { // opened from a war map, at the place that was touched
+                screen.ax = s.get("pointX").getAsDouble();
+                screen.az = s.get("pointZ").getAsDouble();
+                screen.centreX = (screen.playerX + screen.ax) / 2.0D;
+                screen.centreZ = (screen.playerZ + screen.az) / 2.0D;
+                if (Math.max(Math.abs(screen.ax - screen.playerX), Math.abs(screen.az - screen.playerZ)) > 110.0D) screen.scale = 4;
+            }
             mc.setScreen(screen);
         }
     }
@@ -996,7 +1003,7 @@ public class BattlePlannerScreen extends Screen {
             int px = cursor % MAP_PX, pz = cursor / MAP_PX;
             int wx = (int) Math.floor(x0 + px * scale), wz = (int) Math.floor(z0 + pz * scale);
             int abgr = 0xFF202020;
-            if (level.hasChunk(wx >> 4, wz >> 4)) {
+            if (level.getChunkSource().getChunk(wx >> 4, wz >> 4, net.minecraft.world.level.chunk.status.ChunkStatus.FULL, false) != null) { // hasChunk says yes to anything on a client
                 int h = level.getHeight(Heightmap.Types.WORLD_SURFACE, wx, wz);
                 BlockPos pos = new BlockPos(wx, h - 1, wz);
                 BlockState bs = level.getBlockState(pos);

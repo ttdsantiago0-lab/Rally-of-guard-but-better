@@ -110,6 +110,26 @@ public final class EasyPlans {
         RUNS.remove(ForceBrain.forceKey(f));
     }
 
+    /** For the war map: from where to where, while a plan is under way. */
+    public static Vec3[] under(ForceRegistry.Force f) {
+        Run r = RUNS.get(ForceBrain.forceKey(f));
+        return r == null ? null : new Vec3[]{r.from, r.at};
+    }
+
+    /** 0 foot, 1 bows, 2 riders, 3 mages. */
+    public static int trade(Forces.UnitView u) {
+        int[] n = new int[4];
+        for (Guard g : u.members()) n[switch (Powers.role(g)) {
+            case ARCHER -> 1;
+            case RIDER -> 2;
+            case MAGE, NECROMANCER -> 3;
+            default -> 0;
+        }]++;
+        int best = 0;
+        for (int i = 1; i < 4; i++) if (n[i] > n[best]) best = i;
+        return best;
+    }
+
     public static void clearAll() {
         RUNS.clear();
     }

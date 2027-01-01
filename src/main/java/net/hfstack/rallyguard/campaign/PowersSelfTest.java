@@ -115,7 +115,7 @@ public final class PowersSelfTest {
     private final BlockPos relics = new BlockPos(0, Y, 0), roles = new BlockPos(0, Y, 45), grave = new BlockPos(45, Y, 0), siegeAt = new BlockPos(-60, Y, 60);
 
     /** Development: start at a part of the suite ({@code -Drally.from=town|sea|trade}). */
-    private static final java.util.Map<String, Integer> PARTS = java.util.Map.of("magic", 1840, "kin", 2311, "oval", 3590, "town", 4715, "sea", 5295, "trade", 7497, "plan", 9007);
+    private static final java.util.Map<String, Integer> PARTS = java.util.Map.of("magic", 1840, "kin", 2311, "oval", 3590, "town", 4715, "sea", 5295, "trade", 7497, "plan", 9007, "craft", 13967);
 
     private void run(ServerLevel level) {
         Integer part = PARTS.get(System.getProperty("rally.from", ""));
@@ -860,7 +860,7 @@ public final class PowersSelfTest {
         var all = net.hfstack.rallyguard.force.EasyPlans.Easy.values();
         int n = t / 820, u = t % 820;
         if (n >= all.length) {
-            finish(level);
+            craft(level, t - all.length * 820);
             return;
         }
         var plan = all[n];
@@ -913,6 +913,83 @@ public final class PowersSelfTest {
             net.hfstack.rallyguard.contract.ForceRegistry.get(level).dissolve(A, net.hfstack.rallyguard.force.EasyPlans.ARMY);
         }
     }
+
+    /** The engineer's trade, the great machine and the map on the wall. */
+    private void craft(ServerLevel level, int t) {
+        if (t == 1) {
+            for (int x = -4; x <= 3; x++) for (int z = 60; z <= 67; z++) level.setChunkForced(x, z, true);
+            for (int x = -50; x <= 50; x++) for (int z = 975; z <= 1070; z++) for (int y = Y - 2; y < Y + 4; y++) level.setBlock(new BlockPos(x, y, z), (y >= Y ? Blocks.AIR : y == Y - 1 ? Blocks.GRASS_BLOCK : Blocks.DIRT).defaultBlockState(), 2);
+        }
+        if (t == 60) {
+            level.getEntitiesOfClass(Entity.class, new AABB(table).inflate(70.0D, 20.0D, 70.0D)).forEach(Entity::discard);
+            pit.clear();
+            for (int i = 0; i < 3; i++) pit.add(guard(level, table.offset(i * 2 - 2, 0, -20), Items.IRON_SHOVEL, ItemStack.EMPTY));
+            pit.add(guard(level, table.offset(20, 0, -20), Items.IRON_SWORD, ItemStack.EMPTY));
+        }
+        if (t == 80) {
+            Guard smith = pit.getFirst(), soldier = pit.get(3);
+            for (int i = 0; i < 400; i++) for (Guard g : List.of(smith, soldier)) net.hfstack.rallyguard.veterancy.Veterancy.addXp(level, g, 50.0D, net.hfstack.rallyguard.contract.VeterancyRegistry.Path.HISTORY, false);
+            int a = net.hfstack.rallyguard.veterancy.Veterancy.rank(smith), b = net.hfstack.rallyguard.veterancy.Veterancy.rank(soldier);
+            check("ingeniero: peleando llega hasta su tope y el soldado sigue", a == Trade.SOLDIER && b > Trade.SOLDIER, a, b);
+            Trade.learn(level, smith, 50000.0D);
+            check("ingeniero: con obras pasa de ahi", net.hfstack.rallyguard.veterancy.Veterancy.rank(smith) > Trade.SOLDIER, net.hfstack.rallyguard.veterancy.Veterancy.rank(smith));
+            check("ingeniero: con rango sale mas barato y mas rapido", Trade.price(64, 4) < Trade.price(64, 0) && Trade.ticks(smith, 200) < Trade.ticks(pit.get(1), 200));
+            best = net.hfstack.rallyguard.veterancy.Veterancy.rank(pit.get(1));
+            raisedAt = 0;
+            Grand.raise(level, table.offset(0, 0, -30), Hamlet.house(net.hfstack.rallyguard.faction.Culture.values()[0], Hamlet.House.CASA, Direction.SOUTH), () -> raisedAt = tick);
+            Grand.hire(A, smith);
+            check("cuadrilla: los ingenieros libres se suman y el soldado no", Grand.working(pit.get(1).getUUID()) && Grand.working(pit.get(2).getUUID()) && !Grand.working(soldier.getUUID()));
+            xpWas = learnt(pit.get(1));
+        }
+        if (t == 700) {
+            check("cuadrilla: la casa queda en pie", raisedAt > 0 && !Grand.busy(A), raisedAt, tick);
+            check("cuadrilla: la obra ensena", learnt(pit.get(1)) > xpWas, xpWas, learnt(pit.get(1)));
+            BlockPos at = table.offset(-30, 0, 0);
+            Catapults.add(level, Catapults.Kind.TREBUCHET, A, at, 180.0F);
+            level.setBlockAndUpdate(at.offset(5, 0, 0), Blocks.BARREL.defaultBlockState());
+            ((Container) level.getBlockEntity(at.offset(5, 0, 0))).setItem(0, new ItemStack(Items.COBBLESTONE, 16));
+            guard(level, at.offset(3, 0, -3), Items.IRON_SHOVEL, ItemStack.EMPTY);
+            far = husk(level, at.offset(40, 0, 50));
+            boost(far, net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, 0.0D);
+            boost(far, net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH, 400.0D);
+            far.setHealth(400.0F);
+            BlockState sheet = net.hfstack.rallyguard.block.ModBlocks.WAR_MAP.get().defaultBlockState().setValue(WarMapBlock.FACING, Direction.NORTH);
+            BlockPos wall = table.offset(10, 0, 10);
+            for (int x = 0; x < 5; x++) for (int y = 0; y < 3; y++) {
+                level.setBlockAndUpdate(wall.offset(x, y, 1), Blocks.STONE.defaultBlockState());
+                level.setBlockAndUpdate(wall.offset(x, y, 0), sheet);
+            }
+            WarMapBlock.Group g = WarMapBlock.group(level, wall.offset(2, 1, 0), sheet);
+            Vec3 left = g.ground(0.0D, 1.0D, 1), mid = g.ground(0.5D, 0.5D, 1);
+            check("mapa de guerra: quince hojas son un solo mapa", g.w == 5 && g.h == 3 && g.cells.size() == 15, g.w, g.h);
+            check("mapa de guerra: arriba es el norte y el centro es donde cuelga", left.z < mid.z && left.x < mid.x && Kit.flat(mid, Vec3.atCenterOf(wall)) < 4.0D, left, mid);
+        }
+        if (t == 725) husk(level, pit.get(3).blockPosition().offset(12, 0, 0));
+        if (t == 730) {
+            WarMapBlock.Group g = WarMapBlock.group(level, table.offset(10, 0, 10), level.getBlockState(table.offset(10, 0, 10)));
+            int[] m = WarMapBlock.marks(level, A, g, 1);
+            int own = 0, foe = 0, machine = 0;
+            for (int i = 0; i < m.length; i += 5) {
+                if (m[i] == WarMapBlock.GUARD) own++;
+                if (m[i] == WarMapBlock.FOE) foe++;
+                if (m[i] == WarMapBlock.MACHINE) machine++;
+            }
+            check("mapa de guerra: los suyos, el enemigo y la maquina", own >= 5 && foe >= 1 && machine == 1, own, foe, machine);
+        }
+        if (t == 1400) {
+            check("trabuquete: se vuelve y acierta a 64 bloques", far.isDeadOrDying() || far.getHealth() < 400.0F, far.getHealth(), Catapults.hits);
+            finish(level);
+        }
+    }
+
+    private int raisedAt;
+
+    private static double learnt(Guard g) {
+        var r = net.hfstack.rallyguard.veterancy.Veterancy.record(g);
+        return r == null ? 0.0D : r.xp;
+    }
+
+    private double xpWas;
 
     private static boolean walks(ServerLevel level, BlockPos from, BlockPos to, int most) {
         ArrayDeque<BlockPos> next = new ArrayDeque<>(List.of(from));

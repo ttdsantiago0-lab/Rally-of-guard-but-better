@@ -110,6 +110,16 @@ public final class CreateRadars {
         return false;
     }
 
+    /** Where its radars turn, and how far each sees. */
+    static Map<BlockPos, Integer> sites(ServerLevel level, UUID owner) {
+        Map<BlockPos, Integer> out = new HashMap<>();
+        for (BlockPos q : Book.get(level).here(level, owner)) {
+            BlockEntity be = radar(level, q);
+            if (be != null && (boolean) Reflect.call(be, "isRunning")) out.put(q, Math.round((float) Reflect.call(be, "getRange")));
+        }
+        return out;
+    }
+
     /** Whom any of this owner's radars near here sees. */
     static List<LivingEntity> seen(ServerLevel level, UUID owner, BlockPos at, double within) {
         List<LivingEntity> out = new ArrayList<>();

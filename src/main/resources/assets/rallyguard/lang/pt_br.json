@@ -1224,7 +1224,7 @@
   "message.rallyguard.campaign.cat.fire": "%s catapultas miram ali por 20 s",
   "message.rallyguard.campaign.cat.nobody": "Não há catapulta sua a menos de 8 blocos",
   "message.rallyguard.campaign.cat.gone": "Catapulta desmontada",
-  "message.rallyguard.campaign.cat.empty": "A catapulta não tem pedras: ponha rocha ou TNT num baú a menos de 5 blocos",
+  "message.rallyguard.campaign.cat.empty": "Não há pedras: ponha rocha ou TNT num baú junto da máquina",
   "message.rallyguard.campaign.chronicle.ship": "%s lançou um barco novo",
   "message.rallyguard.campaign.chronicle.mill": "%s pôs um moinho a girar",
   "message.rallyguard.campaign.panel.tab.roles": "Papéis",
@@ -1355,7 +1355,7 @@
   "message.rallyguard.campaign.cat.start.ballista": "%s começa a balista.",
   "message.rallyguard.campaign.cat.start.radar": "%s começa o radar.",
   "message.rallyguard.campaign.cat.done.catapult": "A catapulta está pronta. Pedras ou TNT vão num baú ao lado, e alguém deve operá-la: um engenheiro ou artilheiro.",
-  "message.rallyguard.campaign.cat.done.ballista": "A balista está pronta: 48 blocos. As flechas vão num baú ao lado ou embaixo na torre. Um artilheiro a opera; com um radar perto dispara sozinha, mais devagar.",
+  "message.rallyguard.campaign.cat.done.ballista": "A balista está pronta: 56 blocos. As flechas vão num baú ao lado ou embaixo na torre. Um artilheiro a opera; com um radar perto dispara sozinha, mais devagar.",
   "message.rallyguard.campaign.cat.done.radar": "O radar já gira: avisa quem vem a 96 blocos, e suas máquinas a 48 blocos alcançam metade mais.",
   "message.rallyguard.campaign.cat.no_arrows": "Uma balista ficou sem flechas.",
   "message.rallyguard.campaign.cat.radar": "Radar: %s inimigos a %s, o mais próximo a %s blocos.",
@@ -1557,5 +1557,11 @@
   "message.rallyguard.campaign.cat.done.trebuchet": "O trabuco está de pé: de 26 a 120 blocos. Pedras ou TNT num baú a menos de nove blocos, e alguém que o atenda: um artilheiro ou um engenheiro.",
   "message.rallyguard.campaign.panel.trebuchet": "Trabuco: sete blocos de altura, atira a 120",
   "message.rallyguard.campaign.panel.operate": "Radar do Create: um engenheiro escolhe os alvos das suas torretas",
-  "message.rallyguard.campaign.panel.trade": "Seu melhor engenheiro: %s, posto %s de 5. Lutando chega ao posto 2; o resto aprende construindo"
+  "message.rallyguard.campaign.panel.trade": "Seu melhor engenheiro: %s, posto %s de 5. Lutando chega ao posto 2; o resto aprende construindo",
+  "block.rallyguard.war_map": "Mapa de Guerra",
+  "item.rallyguard.war_map": "Mapa de Guerra",
+  "tooltip.rallyguard.war_map": "As folhas juntas numa parede, mesa ou chão formam um só mapa, até 8 x 6",
+  "tooltip.rallyguard.war_map.use": "Clique: planejar uma batalha nesse ponto. Agachado + clique: escala",
+  "message.rallyguard.campaign.warmap.not_yours": "Este é o mapa de guerra de %s",
+  "message.rallyguard.campaign.warmap.scale": "O mapa agora cobre %s x %s blocos"
 }

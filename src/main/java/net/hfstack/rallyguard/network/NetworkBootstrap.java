@@ -166,6 +166,11 @@ public final class NetworkBootstrap {
                 net.hfstack.rallyguard.network.payload.CampaignS2CPayload.STREAM_CODEC,
                 (payload, context) -> context.enqueueWork(() -> net.hfstack.rallyguard.screen.CampaignScreen.show(payload.data())));
 
+        registrar.playToClient(
+                net.hfstack.rallyguard.network.payload.WarMapS2CPayload.TYPE,
+                net.hfstack.rallyguard.network.payload.WarMapS2CPayload.STREAM_CODEC,
+                (payload, context) -> context.enqueueWork(() -> net.hfstack.rallyguard.client.WarMapRenderer.receive(payload.lead(), payload.marks())));
+
         // 2026-12-30: uniforms (owner -> banner) and captains.
         registrar.playToClient(
                 net.hfstack.rallyguard.network.payload.UniformsS2CPayload.TYPE,

@@ -47,6 +47,7 @@ public final class PlannerService {
     /** Inside one of the player's HQ zones ({@code hq.radius} around its banner, same dimension)? */
     /** At the table, or anywhere with a battle map in the pack. */
     public static boolean inHqZone(ServerPlayer player, BlockPos pos) {
+        if (net.hfstack.rallyguard.campaign.WarMapBlock.near(player)) return true;
         if (player.getInventory().contains(new net.minecraft.world.item.ItemStack(net.hfstack.rallyguard.item.ModItems.BATTLE_MAP.get()))) return true;
         double r = RallyConfig.i(RallyConfig.HQ_RADIUS, 16);
         String dim = player.serverLevel().dimension().location().toString();
@@ -58,6 +59,14 @@ public final class PlannerService {
 
     public static void open(ServerPlayer player) {
         send(player, true, null, null);
+    }
+
+    /** From the war map: the table opens with its point already there. */
+    private static final Map<UUID, net.minecraft.world.phys.Vec3> POINT = new HashMap<>();
+
+    public static void open(ServerPlayer player, net.minecraft.world.phys.Vec3 at) {
+        POINT.put(player.getUUID(), at);
+        open(player);
     }
 
     public static void handle(PlannerActionC2SPayload payload, IPayloadContext context) {
@@ -341,6 +350,11 @@ public final class PlannerService {
         state.addProperty("px", player.getX());
         state.addProperty("pz", player.getZ());
         if (message != null) state.addProperty("message", message);
+        net.minecraft.world.phys.Vec3 point = open ? POINT.remove(player.getUUID()) : null;
+        if (point != null) {
+            state.addProperty("pointX", point.x);
+            state.addProperty("pointZ", point.z);
+        }
         if (loaded != null) state.add("loaded", loaded);
         String json = state.toString();
         if (json.length() > PlannerStateS2CPayload.MAX_JSON) json = "{\"message\":\"state too large\"}";
