@@ -155,7 +155,7 @@ public final class Wings {
 
     private static void land(ServerLevel level, Mob m, Flight f, double ground) {
         if (!f.aloft) return;
-        if (m.onGround() || m.getY() - ground < 0.6D) {
+        if (m.onGround() || m.getY() - ground < 1.3D) {
             f.aloft = false;
             f.to = null;
             fly(m, false);

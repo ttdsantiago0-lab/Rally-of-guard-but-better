@@ -143,6 +143,9 @@ public final class EasyPlans {
         Plans.cancel(f);
         Operations.stop(f);
         stop(f);
+        List<Guard> men = new java.util.ArrayList<>();
+        for (Forces.UnitView u : units) men.addAll(u.members());
+        Lessons.begin(level, f.owner, what, at, men);
         if (what == Easy.DEFEND) {
             Operations.start(level, f, Operations.Type.HOLD_LINE, at, yaw);
             return;

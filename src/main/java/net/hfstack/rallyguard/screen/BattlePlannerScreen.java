@@ -91,6 +91,10 @@ public class BattlePlannerScreen extends Screen {
     private static final String[] EASY = {"DEFEND", "ADVANCE", "FLANK", "BAIT", "RING", "RETREAT"};
     private static final int CARD_H = 27;
     private static boolean easy = true;
+    /** 2027-01-01: the Works page of the easy planner: what to build, turned which way, and the points of a wall. */
+    private static boolean works;
+    private static int draft, turned, high = 6, doors = 4;
+    private final List<double[]> trace = new ArrayList<>();
     private static int easyPlan;
 
     private JsonObject state = new JsonObject();
@@ -176,7 +180,7 @@ public class BattlePlannerScreen extends Screen {
         // F586: a new state updates where the player is, never the table's centre (moved or not).
         if (s.has("px")) playerX = s.get("px").getAsDouble();
         if (s.has("pz")) playerZ = s.get("pz").getAsDouble();
-        if (s.has("message")) message = s.get("message").getAsString();
+        if (s.has("message")) message = s.get("message").getAsString().startsWith("work_") ? Component.translatable("gui.rallyguard.works." + s.get("message").getAsString()).getString() : s.get("message").getAsString();
         if (selectedForce.isEmpty() && s.has("active")) selectedForce = s.get("active").getAsString();
         if (selectedForce.isEmpty() && !forces().isEmpty()) selectedForce = forces().get(0).get("squad").getAsString();
         if (s.has("loaded")) loadPlan(s.getAsJsonObject("loaded"));
@@ -309,9 +313,14 @@ public class BattlePlannerScreen extends Screen {
             easy = !easy;
             rebuild();
         }).bounds(right() + 76, 4, 80, 14).build());
+        if (easy) addRenderableWidget(Button.builder(Component.translatable(works ? "gui.rallyguard.planner.plans" : "gui.rallyguard.planner.works"), b -> {
+            works = !works;
+            rebuild();
+        }).bounds(right(), 4, 72, 14).build());
         if (bigTable) return; // F586: big table - no side panels (the plan being edited is kept as is)
         if (easy) {
-            buildEasy();
+            if (works) buildWorks();
+            else buildEasy();
             return;
         }
         int y = 24;
@@ -382,6 +391,94 @@ public class BattlePlannerScreen extends Screen {
         return !EASY[easyPlan].equals("RETREAT") && Double.isNaN(ax);
     }
 
+    private void buildWorks() {
+        var all = net.hfstack.rallyguard.campaign.Drafts.values();
+        for (int i = 0; i < all.length; i++) {
+            int k = i;
+            addRenderableWidget(Button.builder(Component.literal(k == draft ? "▶ " : "").append(Component.translatable("gui.rallyguard.works." + all[i].name().toLowerCase(Locale.ROOT))), b -> {
+                draft = k;
+                rebuild();
+            }).tooltip(Tooltip.create(Component.translatable("gui.rallyguard.works." + all[i].name().toLowerCase(Locale.ROOT) + ".tip"))).bounds(right(), 36 + i * 15, 156, 14).build());
+        }
+        int y = 36 + all.length * 15 + 4;
+        boolean wall = all[draft] == net.hfstack.rallyguard.campaign.Drafts.MURALLA;
+        if (wall) {
+            addRenderableWidget(Button.builder(Component.translatable("gui.rallyguard.works.high", high), b -> {
+                high = high >= 10 ? 4 : high + 2;
+                rebuild();
+            }).bounds(right(), y, 77, 14).build());
+            addRenderableWidget(Button.builder(Component.translatable("gui.rallyguard.works.doors", doors), b -> {
+                doors = doors % 4 + 1;
+                rebuild();
+            }).bounds(right() + 79, y, 77, 14).build());
+            addRenderableWidget(Button.builder(Component.translatable("gui.rallyguard.works.clear"), b -> {
+                trace.clear();
+                rebuild();
+            }).bounds(right(), y + 16, 156, 14).build());
+        } else addRenderableWidget(Button.builder(Component.translatable("gui.rallyguard.works.turn"), b -> {
+            turned = (turned + 1) % 4;
+            rebuild();
+        }).bounds(right(), y, 156, 14).build());
+        Button go = Button.builder(Component.translatable("gui.rallyguard.works.go"), b -> {
+            JsonObject a = new JsonObject();
+            a.addProperty("work", all[draft].name());
+            if (wall) {
+                JsonArray l = new JsonArray();
+                for (double[] q : trace) {
+                    l.add(q[0]);
+                    l.add(q[1]);
+                }
+                a.add("points", l);
+                a.addProperty("high", high);
+                a.addProperty("gates", doors);
+            } else {
+                a.addProperty("x", ax);
+                a.addProperty("z", az);
+                a.addProperty("face", turned);
+            }
+            send("work", a);
+        }).bounds(right(), Math.min(y + 34, this.height - 24), 156, 18).build();
+        go.active = wall ? trace.size() >= 3 : !Double.isNaN(ax);
+        addRenderableWidget(go);
+    }
+
+    private void drawWorks(GuiGraphics g) {
+        var d = net.hfstack.rallyguard.campaign.Drafts.values()[draft];
+        boolean wall = d == net.hfstack.rallyguard.campaign.Drafts.MURALLA;
+        g.drawString(this.font, Component.translatable("gui.rallyguard.works.title"), left(), 25, INK, false);
+        int y = 40;
+        for (var l : this.font.split(Component.translatable("gui.rallyguard.works." + d.name().toLowerCase(Locale.ROOT) + ".tip"), 152)) {
+            g.drawString(this.font, l, left(), y, INK_SOFT, false);
+            y += 10;
+        }
+        y += 6;
+        for (var l : this.font.split(Component.translatable(wall ? "gui.rallyguard.works.how_wall" : "gui.rallyguard.works.how"), 152)) {
+            g.drawString(this.font, l, left(), y, INK, false);
+            y += 10;
+        }
+        y += 6;
+        if (!message.isEmpty()) for (var l : this.font.split(Component.literal(message), 152)) {
+            g.drawString(this.font, l, left(), y, 0x8A1F1A, false);
+            y += 10;
+        }
+        int c = 0xFFB02018;
+        if (wall) {
+            for (int i = 0; i < trace.size(); i++) {
+                double[] a = trace.get(i), b = trace.get((i + 1) % trace.size());
+                line(g, toScreenX(a[0]), toScreenZ(a[1]), toScreenX(b[0]), toScreenZ(b[1]), c);
+                g.fill((int) toScreenX(a[0]) - 2, (int) toScreenZ(a[1]) - 2, (int) toScreenX(a[0]) + 2, (int) toScreenZ(a[1]) + 2, 0xFFFFE27A);
+            }
+            return;
+        }
+        if (Double.isNaN(ax)) return;
+        boolean side = turned % 2 == 1;
+        double rx = side ? d.rz : d.rx, rz = side ? d.rx : d.rz;
+        double[][] q = {{ax - rx, az - rz}, {ax + rx, az - rz}, {ax + rx, az + rz}, {ax - rx, az + rz}};
+        for (int i = 0; i < 4; i++) line(g, toScreenX(q[i][0]), toScreenZ(q[i][1]), toScreenX(q[(i + 1) % 4][0]), toScreenZ(q[(i + 1) % 4][1]), c);
+        int[][] way = {{0, 1}, {-1, 0}, {0, -1}, {1, 0}}; // south, west, north, east: where the door looks
+        arrow(g, ax, az, ax + way[turned][0] * (rx + 4), az + way[turned][1] * (rz + 4), 0xFFE0A82A);
+    }
+
     private void buildEasy() {
         int y = 36;
         for (JsonObject f : forces()) {
@@ -422,6 +519,20 @@ public class BattlePlannerScreen extends Screen {
 
     /** What the easy panels say, and the chosen plan drawn over the map. */
     private void drawEasy(GuiGraphics g, @Nullable JsonObject f) {
+        if (works) {
+            drawWorks(g);
+            return;
+        }
+        if (state.has("lesson")) {
+            Component l = Component.Serializer.fromJson(state.get("lesson").getAsString(), Minecraft.getInstance().level.registryAccess());
+            if (l != null) {
+                int ly = this.height - 34;
+                for (var row : this.font.split(l, 152)) {
+                    g.drawString(this.font, row, left(), ly, 0x2A5A2A, false);
+                    ly += 10;
+                }
+            }
+        }
         g.drawString(this.font, Component.translatable("gui.rallyguard.planner.my_army"), left(), 25, INK, false);
         g.drawString(this.font, Component.translatable("gui.rallyguard.planner.pick"), right(), 25, INK, false);
         for (int i = 0; i < EASY.length; i++) {
@@ -1067,7 +1178,13 @@ public class BattlePlannerScreen extends Screen {
     @Override
     public boolean mouseClicked(double mx, double my, int button) {
         if (super.mouseClicked(mx, my, button)) return true;
-        if (easy && !bigTable) for (int i = 0; i < EASY.length; i++) {
+        if (easy && works && overMap(mx, my) && button <= 1 && net.hfstack.rallyguard.campaign.Drafts.values()[draft] == net.hfstack.rallyguard.campaign.Drafts.MURALLA) {
+            if (button == 0 && trace.size() < 16) trace.add(new double[]{toWorldX(mx), toWorldZ(my)});
+            else if (button == 1 && !trace.isEmpty()) trace.removeLast();
+            rebuild();
+            return true;
+        }
+        if (easy && !works && !bigTable) for (int i = 0; i < EASY.length; i++) {
             int y = 38 + i * (CARD_H + 3);
             if (mx < right() || mx >= right() + 156 || my < y || my >= y + CARD_H) continue;
             easyPlan = i;

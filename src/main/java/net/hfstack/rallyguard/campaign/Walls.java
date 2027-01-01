@@ -41,6 +41,8 @@ final class Walls {
         final double[] far = new double[8];
         Plan plan;
         int length, gaps;
+        /** How high the walk is over the ground, and how many gates at most (David, 2027-01-01: his to choose). */
+        int high = HIGH, doors = 4;
         final List<BlockPos> gates = new ArrayList<>(), towers = new ArrayList<>();
         final Map<BlockPos, Direction> faces = new HashMap<>();
     }
@@ -93,6 +95,26 @@ final class Walls {
         return r;
     }
 
+    /** One traced on the map: the wall goes round all the points, as tight as eight straight sides can. */
+    static Ring traced(ServerLevel level, List<net.minecraft.world.phys.Vec3> points, int high, int doors) {
+        Ring r = new Ring();
+        r.high = Math.clamp(high, 4, 10);
+        r.doors = Math.clamp(doors, 1, 4);
+        double sx = 0.0D, sz = 0.0D;
+        for (var v : points) {
+            sx += v.x / points.size();
+            sz += v.z / points.size();
+        }
+        r.mid = BlockPos.containing(sx, ground(level, (int) sx, (int) sz), sz);
+        for (int i = 0; i < 8; i++) {
+            double most = 0.0D;
+            for (var v : points) most = Math.max(most, (v.x - r.mid.getX()) * SIDES[i][0] + (v.z - r.mid.getZ()) * SIDES[i][1]);
+            r.far[i] = Math.clamp(most, SMALLEST, WIDEST);
+        }
+        for (int i = 0; i < 8; i++) r.far[i] = Math.min(r.far[i], (r.far[(i + 7) % 8] + r.far[(i + 1) % 8]) * D - 5.0D);
+        return r;
+    }
+
     private static int ground(ServerLevel level, int x, int z) {
         int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
         while (y > level.getMinBuildHeight() + 2) { // trees and water don't count
@@ -127,7 +149,7 @@ final class Walls {
             int top = e.getValue();
             for (int dx = -4; dx <= 4; dx++) for (int dz = -4; dz <= 4; dz++) top = Math.max(top, floor.getOrDefault(key(q.getX() + dx, q.getZ() + dz), -999));
             if (top - e.getValue() > 16) return false;
-            walk.put(e.getKey(), top + HIGH);
+            walk.put(e.getKey(), top + r.high);
         }
         for (boolean moved = true; moved; ) { // a walk goes up one step at a time
             moved = false;
@@ -207,6 +229,7 @@ final class Walls {
             r.gates.add(g);
             r.faces.put(g, side == 0 ? Direction.EAST : side == 2 ? Direction.SOUTH : side == 4 ? Direction.WEST : Direction.NORTH);
         }
+        while (r.gates.size() > Math.max(1, r.doors)) r.faces.remove(r.gates.removeLast());
     }
 
     private static void gate(ServerLevel level, Ring r, Stone s, BlockPos g, Map<Long, Integer> floor, Map<Long, Integer> walk, Culture culture) {
@@ -310,7 +333,7 @@ final class Walls {
     // ==== Asked for, and found ====
 
     static int emeralds(Ring r) {
-        return 8 + r.length / 4;
+        return 8 + r.length * r.high / (4 * HIGH);
     }
 
     static int tribute(Ring r) {
@@ -328,7 +351,11 @@ final class Walls {
         BlockPos heart = heart(level, p.blockPosition(), p.getUUID());
         if (heart == null) return Kit.fail(p, "wall.no_village");
         if (Grand.busy(p.getUUID())) return Kit.fail(p, "work.busy");
-        Ring r = ring(level, heart);
+        return order(p, ring(level, heart), heart);
+    }
+
+    static int order(ServerPlayer p, Ring r, BlockPos heart) {
+        ServerLevel level = p.serverLevel();
         if (!draw(level, r, Bands.culture(level, heart))) return Kit.fail(p, "wall.ground");
         if (r.gaps * 3 > r.length * 2) return Kit.fail(p, "wall.already");
         for (BlockPos t : r.towers) if (!Grand.allowed(level, p, r.mid.offset(t.getX(), 0, t.getZ()))) return Kit.fail(p, "protected");

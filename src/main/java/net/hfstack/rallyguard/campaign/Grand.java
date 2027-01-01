@@ -138,6 +138,14 @@ public final class Grand {
         for (UUID id : s.crew) {
             i++;
             if (!(s.level.getEntity(id) instanceof Guard g) || g.getTarget() != null) continue;
+            if (g.distanceToSqr(s.base.getX(), g.getY(), s.base.getZ()) > (s.reach + 16.0D) * (s.reach + 16.0D)) { // still on the way there
+                if ((now + i * 7L) % 50 == 0) {
+                    net.minecraft.world.phys.Vec3 way = net.minecraft.world.phys.Vec3.atBottomCenterOf(s.base).subtract(g.position()).multiply(1, 0, 1), next = way.length() > 24.0D ? g.position().add(way.normalize().scale(24.0D)) : net.minecraft.world.phys.Vec3.atBottomCenterOf(s.base);
+                    BlockPos f = Kit.ground(s.level, next.x, next.z);
+                    net.hfstack.rallyguard.order.GuardModes.postAndMove(g, f == null ? next : net.minecraft.world.phys.Vec3.atBottomCenterOf(f), 1.2D);
+                }
+                continue;
+            }
             rate += 4.0D + 4.0D * net.hfstack.rallyguard.veterancy.Veterancy.rank(g);
             if ((now + i * 7L) % 50 == 0 && s.next < s.todo.size()) {
                 BlockPos at = s.todo.get(s.next).getKey();
@@ -195,17 +203,21 @@ public final class Grand {
 
     private static int order(CommandContext<CommandSourceStack> c, Work w) throws CommandSyntaxException {
         ServerPlayer p = c.getSource().getPlayerOrException();
+        var ahead = p.getDirection();
+        Hamlet.House house = w == Work.HOUSE ? Arrays.stream(Hamlet.House.values()).filter(h -> h.name().equalsIgnoreCase(com.mojang.brigadier.arguments.StringArgumentType.getString(c, "tipo"))).findFirst().orElse(Hamlet.House.CASA) : null;
+        return order(p, w, house, p.blockPosition().relative(ahead, (ahead.getAxis() == net.minecraft.core.Direction.Axis.X ? w.rx : w.rz) + 3), ahead);
+    }
+
+    /** Wherever it is wanted, on the map or ahead. */
+    static int order(ServerPlayer p, Work w, Hamlet.House house, BlockPos mid, net.minecraft.core.Direction ahead) {
         if (!RallyConfig.on(RallyConfig.WORKS)) return Kit.fail(p, "off");
         ServerLevel level = p.serverLevel();
-        var ahead = p.getDirection();
-        BlockPos mid = p.blockPosition().relative(ahead, (ahead.getAxis() == net.minecraft.core.Direction.Axis.X ? w.rx : w.rz) + 3);
         boolean plans = drawings(p, w.name().toLowerCase(java.util.Locale.ROOT));
         String trade = w == Work.AMPHITHEATRE ? "coliseo" : w == Work.COLISEUM ? "coliseo_chico" : w == Work.BAZAAR ? "mercado" : w == Work.HAMLET ? "aldea" : "casa";
         Guard master = Engineers.idle(p, false, Trade.need(trade));
         if (master == null) return Kit.fail(p, "engineer.none");
         if (!Trade.able(p, master, trade, plans)) return 0;
         int half = plans ? 2 : 1, rank = net.hfstack.rallyguard.veterancy.Veterancy.rank(master), emeralds = Trade.price(w.emeralds / half, rank), tribute = Trade.price((w.tribute + half - 1) / half, rank);
-        Hamlet.House house = w == Work.HOUSE ? Arrays.stream(Hamlet.House.values()).filter(h -> h.name().equalsIgnoreCase(com.mojang.brigadier.arguments.StringArgumentType.getString(c, "tipo"))).findFirst().orElse(Hamlet.House.CASA) : null;
         for (int x = -w.rx - 6; x <= w.rx + 6; x += 8) for (int z = -w.rz - 6; z <= w.rz + 6; z += 8) if (!level.isLoaded(mid.offset(x, 0, z))) return Kit.fail(p, "work.far");
         Integer y = ground(level, mid, w.rx, w.rz);
         if (y == null) return Kit.fail(p, "work.uneven", w.rx * 2 + 1);

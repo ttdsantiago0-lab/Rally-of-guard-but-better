@@ -98,6 +98,7 @@ public final class PlannerService {
                         EasyPlans.start(level, force, EasyPlans.Easy.valueOf(args.get("plan").getAsString().toUpperCase(Locale.ROOT)), UnitOrders.ground(level, at), player.getYRot());
                         message = "easy";
                     }
+                    case "work" -> message = net.hfstack.rallyguard.campaign.Drafts.order(player, args) ? "work_ok" : "work_no"; // 2027-01-01
                     case "select" -> {
                         if (force == null) throw new IllegalArgumentException("force");
                         select(player, force);
@@ -350,6 +351,8 @@ public final class PlannerService {
         state.addProperty("px", player.getX());
         state.addProperty("pz", player.getZ());
         if (message != null) state.addProperty("message", message);
+        net.minecraft.network.chat.Component lesson = Lessons.advice(level, player.getUUID(), player.position());
+        if (lesson != null) state.addProperty("lesson", net.minecraft.network.chat.Component.Serializer.toJson(lesson, level.registryAccess()));
         net.minecraft.world.phys.Vec3 point = open ? POINT.remove(player.getUUID()) : null;
         if (point != null) {
             state.addProperty("pointX", point.x);

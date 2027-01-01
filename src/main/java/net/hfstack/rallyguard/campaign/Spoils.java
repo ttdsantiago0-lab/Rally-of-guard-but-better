@@ -153,7 +153,7 @@ public final class Spoils {
     static double interest(Guard g, ItemStack s) {
         if (!weapon(s)) return -1.0D;
         String type = WeaponMastery.archetype(s);
-        double d = Math.min(14.0D, power(s)) / 14.0D;
+        double d = Math.min(14.0D, power(s)) / 10.0D;
         d += switch (type) {
             case "bow", "crossbow", "gun", "ranged" -> Veterancy.has(g, Trait.MARKSMAN) ? 0.35D : Veterancy.has(g, Trait.DUELIST) ? -0.2D : 0.0D;
             case "sword" -> Veterancy.has(g, Trait.DUELIST) ? 0.35D : 0.0D;
@@ -223,7 +223,8 @@ public final class Spoils {
 
     private static boolean take(ServerLevel level, Guard g, ItemStack s) {
         if (wears(g, s)) {
-            equip(level, g, s.split(1), s.getItem() instanceof ArmorItem a ? a.getEquipmentSlot() : EquipmentSlot.OFFHAND);
+            EquipmentSlot slot = s.getItem() instanceof ArmorItem a ? a.getEquipmentSlot() : EquipmentSlot.OFFHAND;
+            equip(level, g, s.split(1), slot);
             return true;
         }
         if (weapon(s) && sameRole(g, s) && interest(g, s) > interest(g, g.getMainHandItem()) + 0.15D) {
@@ -446,7 +447,7 @@ public final class Spoils {
                 d = 2.0D + armour(s, slot) - mine;
             } else if (weapon(s) && ordinary(g.getMainHandItem())) {
                 double more = interest(g, s) - interest(g, g.getMainHandItem());
-                if (more < 0.25D || GuardPack.ammoFor(s) != null && !feeds(c, s)) continue;
+                if (more < 0.18D || GuardPack.ammoFor(s) != null && !feeds(c, s)) continue;
                 String type = WeaponMastery.archetype(s);
                 if (others.stream().anyMatch(o -> o != g && ordinary(o.getMainHandItem()) && WeaponMastery.archetype(o.getMainHandItem()).equals(type) && interest(o, s) - interest(o, o.getMainHandItem()) > more + 0.1D)) continue; // better in other hands
                 d = 1.0D + more;

@@ -52,7 +52,7 @@ public final class Arts {
     public static int done;
 
     /** How long to hold it, how near the enemy must be and how often, or null when it has nothing to show. */
-    public record Way(int hold, double near, double far, int rest) {
+    public record Way(int hold, double near, double far, int rest, String how) {
     }
 
     @Nullable
@@ -63,7 +63,7 @@ public final class Arts {
             String[] p = line.split("\\s+");
             if (p.length < 5 || !p[0].equals(id)) continue;
             try {
-                return new Way(Integer.parseInt(p[1]), Double.parseDouble(p[2]), Double.parseDouble(p[3]), Integer.parseInt(p[4]));
+                return new Way(Integer.parseInt(p[1]), Double.parseDouble(p[2]), Double.parseDouble(p[3]), Integer.parseInt(p[4]), p.length > 5 ? p[5] : "");
             } catch (NumberFormatException e) {
                 return null;
             }
@@ -83,11 +83,11 @@ public final class Arts {
             if (w == null || owner == null || g.distanceTo(t) < w.near || g.distanceTo(t) > w.far || !g.hasLineOfSight(t) || !Sides.foe(level, owner, t)) continue;
             READY.put(g.getUUID(), now + Math.max(60, w.rest - 20 * Veterancy.rank(g)));
             if (!Sides.friends(level, owner, t.position(), 2.5D).isEmpty() && w.far > 6.0D) continue; // one of ours is in the way
-            act(level, g, owner, t, w.hold);
+            act(level, g, owner, t, w.hold, w.how);
         }
     }
 
-    public static void act(ServerLevel level, Guard g, UUID owner, LivingEntity t, int hold) {
+    public static void act(ServerLevel level, Guard g, UUID owner, LivingEntity t, int hold, String how) {
         if (g.getMainHandItem().isEmpty() || ACTS.stream().anyMatch(a -> a.guard == g)) return;
         FakePlayer hands = HANDS.get(g.getUUID());
         if (hands == null || hands.level() != level) HANDS.put(g.getUUID(), hands = new FakePlayer(level, new GameProfile(owner, "Rally")));
@@ -102,13 +102,26 @@ public final class Arts {
         place(a);
         hands.setDeltaMovement(Vec3.ZERO);
         hands.setItemInHand(InteractionHand.MAIN_HAND, a.weapon);
+        if (how.equals("dual")) hands.setItemInHand(InteractionHand.OFF_HAND, a.weapon.copy()); // made to be held in both hands
         hands.getCooldowns().removeCooldown(a.weapon.getItem());
         ACTS.add(a);
         done++;
         g.swing(InteractionHand.MAIN_HAND);
         try {
-            a.weapon.use(level, hands, InteractionHand.MAIN_HAND);
-        } catch (RuntimeException | LinkageError e) {
+            switch (how) {
+                case "ground" -> {
+                    net.minecraft.core.BlockPos under = t.getOnPos();
+                    a.weapon.getItem().useOn(new net.minecraft.world.item.context.UseOnContext(hands, InteractionHand.MAIN_HAND, new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(under).add(0.0D, 0.5D, 0.0D), net.minecraft.core.Direction.UP, under, false)));
+                }
+                case "left" -> {
+                    for (java.lang.reflect.Method m : a.weapon.getItem().getClass().getMethods()) if (m.getName().equals("onLeftClick") && m.getParameterCount() == 2) {
+                        m.invoke(a.weapon.getItem(), a.weapon, hands);
+                        break;
+                    }
+                }
+                default -> a.weapon.use(level, hands, InteractionHand.MAIN_HAND);
+            }
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError e) {
             over(a);
             return;
         }

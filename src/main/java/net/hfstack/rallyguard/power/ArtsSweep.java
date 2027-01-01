@@ -61,6 +61,7 @@ public final class ArtsSweep {
             List<String> ns = List.of(ON.split(","));
             for (Item i : BuiltInRegistries.ITEM) {
                 var id = BuiltInRegistries.ITEM.getKey(i);
+                if (ns.contains("list") && Arts.of(new ItemStack(i)) != null) for (int k = 0; k < 2; k++) todo.add(i);
                 if (!ns.contains(id.getNamespace()) && !ns.contains(id.toString()) || i instanceof BlockItem || i instanceof SpawnEggItem || i.getDefaultInstance().getFoodProperties(null) != null || i instanceof net.minecraft.world.item.ArmorItem) continue;
                 if (i.getDefaultMaxStackSize() == 1) for (int k = 0; k < 2; k++) todo.add(i);
             }
@@ -107,7 +108,8 @@ public final class ArtsSweep {
             ground = solid(level, at);
             user.setNoAi(false);
             try {
-                Arts.act(level, user, A, foe, 30);
+                Arts.Way w = Arts.of(new ItemStack(item));
+                Arts.act(level, user, A, foe, w == null ? 30 : w.hold(), w == null ? "" : w.how());
             } catch (RuntimeException | LinkageError e) {
                 born.put("THREW " + e.getClass().getSimpleName(), 1);
             }

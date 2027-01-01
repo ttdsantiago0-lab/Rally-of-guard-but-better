@@ -270,11 +270,16 @@ final class Hamlet {
     }
 
     static void settle(ServerLevel level, BlockPos base, UUID owner, int people) {
+        move(level, base, people);
+        Kit.tell(level.getServer(), owner, Kit.text(people > 2 ? "work.hamlet_done" : "work.house_done", people).withStyle(net.minecraft.ChatFormatting.GOLD));
+    }
+
+    /** They move in. */
+    static void move(ServerLevel level, BlockPos base, int people) {
         for (int i = 0; i < people; i++) {
             double a = Math.PI * 2.0D * i / people;
             Entity v = EntityType.VILLAGER.spawn(level, base.offset((int) Math.round(Math.cos(a) * 5.0D), 0, (int) Math.round(Math.sin(a) * 5.0D)), MobSpawnType.STRUCTURE);
             if (v instanceof net.minecraft.world.entity.Mob m) m.setPersistenceRequired();
         }
-        Kit.tell(level.getServer(), owner, Kit.text(people > 2 ? "work.hamlet_done" : "work.house_done", people).withStyle(net.minecraft.ChatFormatting.GOLD));
     }
 }

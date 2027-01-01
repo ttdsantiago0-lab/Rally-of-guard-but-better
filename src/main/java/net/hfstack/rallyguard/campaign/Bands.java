@@ -162,6 +162,7 @@ public final class Bands {
         BlockPos goal;
         long until;
         final Set<UUID> men = new LinkedHashSet<>(), help = new LinkedHashSet<>();
+        int way;
     }
 
     private static final List<Raid> RAIDS = new ArrayList<>();
@@ -570,12 +571,28 @@ public final class Bands {
             if (g != null) r.men.add(g.getUUID());
         }
         if (r.men.isEmpty()) return false;
+        r.way = net.hfstack.rallyguard.force.Lessons.choose(level, tribe(b.culture), target.toString(), 3);
+        if (r.way == 1 && r.men.size() >= 4) { // half of them from the other side
+            Vec3 over = Vec3.atCenterOf(goal).add(Vec3.atCenterOf(goal).subtract(Vec3.atCenterOf(from)).multiply(1, 0, 1).yRot((level.random.nextBoolean() ? 1.0F : -1.0F) * 0.9F).scale(0.9D));
+            BlockPos q = level.isPositionEntityTicking(BlockPos.containing(over)) ? Kit.ground(level, over.x, over.z) : null;
+            int i = 0;
+            if (q != null) for (UUID id : r.men) if (i++ % 2 == 1 && level.getEntity(id) instanceof Guard g) {
+                Entity m = g.getVehicle() == null ? g : g.getVehicle();
+                m.teleportTo(q.getX() + 0.5D + i % 3, q.getY(), q.getZ() + 0.5D + i / 3);
+                GuardModes.postHere(g);
+            }
+        } else if (r.way == 2) for (UUID id : r.men) if (level.getEntity(id) instanceof Guard g) g.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.INVISIBILITY, 500, 0, true, false)); // nobody sees them come
         RAIDS.add(r);
         Component where = Kit.heading(Vec3.atCenterOf(goal), Vec3.atCenterOf(from));
         Kit.later(level.getServer(), 60, () -> Kit.tell(level.getServer(), target, Kit.text("bands.raid", b.name, men, where).withStyle(ChatFormatting.RED)));
         Chronicle.add(level, "raid", b.name, Chronicle.playerName(level.getServer(), target));
         help(r, from);
         return true;
+    }
+
+    /** What a people learns, all its bands know. */
+    private static UUID tribe(Culture c) {
+        return UUID.nameUUIDFromBytes(("rallyguard:tribe:" + c.name()).getBytes(java.nio.charset.StandardCharsets.UTF_8));
     }
 
     /** An allied militia sends people to the other side of the headquarters. */
@@ -625,6 +642,8 @@ public final class Bands {
             Chronicle.add(r.level, "band_kidnap", r.band.name, who);
         }
         r.band.treasury += took;
+        net.hfstack.rallyguard.force.Lessons.result(r.level, tribe(r.band.culture), r.target.toString(), r.way, true);
+        Growth.setback(r.level, r.goal);
         r.band.known.add(r.target); // now they know whom to look for
         Book.get(r.level).setDirty();
         Kit.tell(r.level.getServer(), r.target, (took > 0 ? Kit.text("bands.sacked", r.band.name, took) : Kit.text("bands.sacked_nothing", r.band.name)).withStyle(ChatFormatting.RED));
@@ -705,6 +724,7 @@ public final class Bands {
     private static void end(Raid r) {
         RAIDS.remove(r);
         for (UUID id : r.help) if (r.level.getEntity(id) instanceof Guard g) leave(g);
+        net.hfstack.rallyguard.force.Lessons.result(r.level, tribe(r.band.culture), r.target.toString(), r.way, false);
         if (r.men.isEmpty()) {
             Kit.tell(r.level.getServer(), r.target, Kit.text("bands.raid_beaten", r.band.name).withStyle(ChatFormatting.GREEN));
             r.band.power = Math.max(3, r.band.power - 1);

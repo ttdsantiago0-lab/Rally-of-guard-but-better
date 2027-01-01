@@ -61,6 +61,9 @@ public final class Caravans {
         Vec3 start = Vec3.ZERO, end = Vec3.ZERO;
         int cargo;
         double done, nextRisk = RISK_EVERY;
+        /** A trading round: the markets it goes to in turn, for as long as it is let; and where it is in it. */
+        final List<UUID> round = new ArrayList<>();
+        int stop, earned;
         /** Guards while the caravan is only a record. */
         final List<CompoundTag> stored = new ArrayList<>();
         /** Guards while it is in the world. */
@@ -95,6 +98,9 @@ public final class Caravans {
                 .then(Commands.literal("enviar").then(Commands.argument("mercado", StringArgumentType.string())
                         .suggests((c, b) -> SharedSuggestionProvider.suggest(Markets.Book.get(c.getSource().getLevel()).all().stream().map(m -> Markets.quoted(m.name)), b))
                         .then(Commands.argument("tributo", IntegerArgumentType.integer(1, 9999)).executes(Caravans::send))))
+                .then(Commands.literal("ruta").then(Commands.argument("tributo", IntegerArgumentType.integer(5, 9999)).then(Commands.argument("mercados", StringArgumentType.greedyString())
+                        .suggests((c, b) -> SharedSuggestionProvider.suggest(List.of(String.join(" > ", Markets.Book.get(c.getSource().getLevel()).all().stream().map(m -> m.name).toList())), b)).executes(Caravans::round))))
+                .then(Commands.literal("parar").executes(Caravans::halt))
                 .then(Commands.literal("lista").executes(Caravans::list)));
     }
 
@@ -115,6 +121,75 @@ public final class Caravans {
         Kit.ok(p, "caravan.leaves", n, to.name, Math.round(v.length()), escort.size(), Math.max(1, Math.round(v.length() / SPEED / 60.0D)));
         if (escort.isEmpty()) Kit.fail(p, "caravan.alone");
         return 1;
+    }
+
+    /** From the market here round the others and back, over and over; what it carries is its stock, and each stop leaves a profit. */
+    private static int round(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        ServerPlayer p = c.getSource().getPlayerOrException();
+        ServerLevel level = p.serverLevel();
+        if (!RallyConfig.on(RallyConfig.CARAVANS)) return Kit.fail(p, "off");
+        Markets.Market from = Markets.near(p, Markets.REACH);
+        int n = IntegerArgumentType.getInteger(c, "tributo");
+        if (from == null) return Kit.fail(p, "market.none", (int) Markets.REACH);
+        List<Markets.Market> stops = new ArrayList<>(List.of(from));
+        for (String s : StringArgumentType.getString(c, "mercados").split(">")) {
+            Markets.Market m = Markets.Book.get(level).named(s.strip());
+            if (m == null || !m.dimension.equals(from.dimension)) return Kit.fail(p, "caravan.no_market");
+            if (m != stops.getLast()) stops.add(m);
+        }
+        if (stops.size() > 2 && stops.getLast() == from) stops.removeLast();
+        if (stops.size() < 2) return Kit.fail(p, "caravan.no_market");
+        for (int i = 0; i < stops.size(); i++) if (Kit.flat(stops.get(i).at(), stops.get((i + 1) % stops.size()).at()) < MIN_ROUTE) return Kit.fail(p, "caravan.near", MIN_ROUTE);
+        if (Book.get(level).caravans.stream().filter(v -> v.owner.equals(p.getUUID()) && !v.round.isEmpty()).count() >= 2) return Kit.fail(p, "caravan.two");
+        if (!Markets.spend(level, from, p.getUUID(), n)) return Kit.fail(p, "market.poor", n, from.reserve(p.getUUID()));
+        List<Guard> escort = net.hfstack.rallyguard.order.CommanderSelection.of(p.getUUID()).isEmpty() ? List.of() : Kit.chosen(p, 32.0D, MAX_ESCORT);
+        Caravan v = create(level, p.getUUID(), from, stops.get(1), n);
+        stops.forEach(m -> v.round.add(m.id));
+        v.stop = 1;
+        escort.forEach(g -> enlist(v, g));
+        show(level, v, from.at());
+        if (escort.isEmpty()) Kit.fail(p, "caravan.alone");
+        return Kit.ok(p, "caravan.round", stops.size(), n, escort.size());
+    }
+
+    /** They finish the leg they are on, and stay there. */
+    private static int halt(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        ServerPlayer p = c.getSource().getPlayerOrException();
+        int n = 0;
+        for (Caravan v : Book.get(p.serverLevel()).caravans) if (v.owner.equals(p.getUUID()) && !v.round.isEmpty()) {
+            v.round.clear();
+            n++;
+        }
+        Book.get(p.serverLevel()).setDirty();
+        return n == 0 ? Kit.fail(p, "caravan.none") : Kit.ok(p, "caravan.halt", n);
+    }
+
+    /** What a leg leaves: more the longer it is and the more stock there was to sell. */
+    static int profit(Caravan v) {
+        return (int) Math.clamp(Math.round(v.length() / 300.0D * Math.min(3.0D, 0.5D + v.cargo / 20.0D)), 1, 12);
+    }
+
+    private static boolean next(ServerLevel level, Book b, Caravan v) {
+        if (v.round.isEmpty()) return false;
+        int won = profit(v);
+        Markets.Market here = Markets.Book.get(level).markets.get(v.market), to = null;
+        for (int i = 0; i < v.round.size() && (to == null || to == here); i++) to = Markets.Book.get(level).markets.get(v.round.get(v.stop = (v.stop + 1) % v.round.size()));
+        if (here == null || to == null || to == here) return false;
+        Markets.credit(level, here, v.owner, won);
+        v.earned += won;
+        for (UUID id : v.live) if (level.getEntity(id) instanceof Guard g) Chronicle.deed(level, g, "road");
+        Kit.tell(level.getServer(), v.owner, Kit.text("caravan.sold", here.name, won, v.earned, to.name).withStyle(ChatFormatting.GREEN));
+        v.market = to.id;
+        v.from = here.name;
+        v.to = to.name;
+        v.start = here.at();
+        v.end = to.at();
+        v.done = 0.0D;
+        v.best = 0.0D;
+        v.still = 0;
+        v.nextRisk = RISK_EVERY;
+        b.setDirty();
+        return true;
     }
 
     static Caravan create(ServerLevel level, UUID owner, Markets.Market from, Markets.Market to, int cargo) {
@@ -314,6 +389,7 @@ public final class Caravans {
     // ==== The end of the road ====
 
     static void arrive(ServerLevel level, Book b, Caravan v) {
+        if (next(level, b, v)) return;
         Markets.Market m = Markets.Book.get(level).markets.get(v.market);
         if (m == null) { // the market is gone: the load waits there for whoever comes
             if (!level.isPositionEntityTicking(BlockPos.containing(v.end))) return;
@@ -494,6 +570,9 @@ public final class Caravans {
                 v.done = t.getDouble("Done");
                 v.nextRisk = t.getDouble("Risk");
                 v.shown = t.getBoolean("Shown");
+                v.stop = t.getInt("Stop");
+                v.earned = t.getInt("Earned");
+                for (Tag g : t.getList("Round", Tag.TAG_COMPOUND)) v.round.add(((CompoundTag) g).getUUID("G"));
                 if (t.hasUUID("Mule")) v.mule = t.getUUID("Mule");
                 for (Tag g : t.getList("Stored", Tag.TAG_COMPOUND)) v.stored.add((CompoundTag) g);
                 for (Tag g : t.getList("Live", Tag.TAG_COMPOUND)) v.live.add(((CompoundTag) g).getUUID("G"));
@@ -523,6 +602,15 @@ public final class Caravans {
                 t.putDouble("Done", v.done);
                 t.putDouble("Risk", v.nextRisk);
                 t.putBoolean("Shown", v.shown);
+                t.putInt("Stop", v.stop);
+                t.putInt("Earned", v.earned);
+                ListTag round = new ListTag();
+                for (UUID id : v.round) {
+                    CompoundTag e = new CompoundTag();
+                    e.putUUID("G", id);
+                    round.add(e);
+                }
+                t.put("Round", round);
                 if (v.mule != null) t.putUUID("Mule", v.mule);
                 ListTag s = new ListTag(), g = new ListTag();
                 s.addAll(v.stored);
