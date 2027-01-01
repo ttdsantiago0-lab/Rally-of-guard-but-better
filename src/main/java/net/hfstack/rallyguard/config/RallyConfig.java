@@ -184,7 +184,7 @@ public final class RallyConfig {
     public static final ModConfigSpec.IntValue FAR_MOBS;
     public static final ModConfigSpec.BooleanValue WORKS;
     // 2027-01-01
-    public static final ModConfigSpec.BooleanValue TECHNIQUES, ARTS, SPOILS, LOYALTY, DIPLOMACY, WINGS, SEATS, SHIP_GUNS, SPIES, GROWTH, LESSONS, DIMENSIONS, PACK_MULES, DUTIES, BARRACKS, TERRITORY, ARS_REPERTOIRE;
+    public static final ModConfigSpec.BooleanValue TECHNIQUES, ARTS, SPOILS, LOYALTY, DIPLOMACY, WINGS, SEATS, PILOTS, STOREKEEPERS, SHIP_GUNS, SPIES, GROWTH, LESSONS, DIMENSIONS, PACK_MULES, DUTIES, BARRACKS, TERRITORY, ARS_REPERTOIRE;
     public static final ModConfigSpec.DoubleValue ARROWS_AT_GUARDS;
     public static final ModConfigSpec.BooleanValue CROWDED_ARCHERS;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> WEAPON_ARTS;
@@ -826,6 +826,8 @@ public final class RallyConfig {
         DIPLOMACY = b.comment("Every people of the world remembers what a player did: gifts, pacts, hostages, revenge").define("diplomacy", true);
         WINGS = b.comment("Guards fly tamed hippogryphs and the like").define("wings", true);
         SEATS = b.comment("Guards take the seats of Create: trains, contraptions, airships").define("createSeats", true);
+        PILOTS = b.comment("/piloto: a guard at the steering wheel of a Create Aeronautics ship flies it with the ship's own controls").define("airshipPilots", true);
+        STOREKEEPERS = b.comment("/intendente: a guard carries what is needed between the containers you mark").define("quartermasters", true);
         SHIP_GUNS = b.comment("Guards aboard fire the ship's cannons and harpoons, and one of them can steer").define("shipGuns", true);
         SPIES = b.comment("/mision espiar and sobornar, and messengers").define("spies", true);
         DUTIES = b.comment("In a band's camp everybody has a duty: wall, gate, rounds, patrol; and there is an alarm").define("bandDuties", true);

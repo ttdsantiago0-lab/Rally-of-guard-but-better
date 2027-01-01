@@ -378,7 +378,7 @@ public final class Spoils {
         return null;
     }
 
-    private static boolean closed(BlockEntity b) {
+    static boolean closed(BlockEntity b) {
         String name = b instanceof Nameable n && n.getCustomName() != null ? n.getCustomName().getString().toLowerCase(Locale.ROOT) : "";
         return name.contains("privado") || name.contains("private") || b instanceof BaseContainerBlockEntity c && c.saveWithoutMetadata(c.getLevel().registryAccess()).contains("Lock");
     }

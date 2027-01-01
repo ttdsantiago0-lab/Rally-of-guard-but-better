@@ -132,6 +132,8 @@ public final class RallyOfTheGuard {
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.campaign.Loyalty());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.campaign.Wings());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.campaign.Seats());
+        NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.campaign.Pilots());
+        NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.campaign.Quartermaster());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.campaign.Fleet());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.campaign.Agents());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.campaign.Beyond());
@@ -183,6 +185,7 @@ public final class RallyOfTheGuard {
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.campaign.NightSelfTest());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.campaign.BalanceTest());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.campaign.DaySelfTest());
+        NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.campaign.AirSelfTest());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.campaign.PowersSelfTest());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.friends.RareEffects());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.friends.FriendsSelfTest());

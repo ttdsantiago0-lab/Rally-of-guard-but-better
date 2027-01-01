@@ -48,7 +48,7 @@ public final class PackMule {
         if (on) h.setPersistenceRequired();
     }
 
-    private static List<SlotAccess> chest(AbstractChestedHorse h) {
+    static List<SlotAccess> chest(AbstractChestedHorse h) {
         List<SlotAccess> out = new ArrayList<>();
         for (int i = 500; i < 530; i++) {
             SlotAccess s = h.getSlot(i);

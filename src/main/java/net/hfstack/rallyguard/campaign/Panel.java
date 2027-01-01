@@ -120,6 +120,10 @@ public final class Panel {
         row(Kit.text("panel.rounds"), "start", "/ronda", "cancel", "/ronda parar");
         row(Kit.text("panel.mule"), "go", "/acemila");
         if (Seats.ready()) row(Kit.text("panel.seats"), "sit", "/abordo", "off", "/abordo bajar");
+        if (Pilots.ready()) {
+            row(Kit.text("panel.pilot"), "helm", "/piloto aqui", "go", "/piloto ir", "follow", "/piloto seguir", "still", "/piloto quieto");
+            row(Kit.text("panel.pilot_more"), "to_hq", "/piloto cuartel", "let_go", "/piloto dejar");
+        }
         if (net.neoforged.fml.ModList.get().isLoaded("smallships")) row(Kit.text("panel.helm"), "follow", "/timonel seguir", "hunt", "/timonel ir", "still", "/timonel quieto");
         row(Kit.text("panel.knife", Missions.CONTRACT), "go", "/mision asesinar ");
         row(Kit.text("panel.cancel"), "cancel", "/mision cancelar");
@@ -178,6 +182,10 @@ public final class Panel {
         tab("trade");
         Markets.Market m = Markets.near(p, Markets.REACH);
         row(Kit.text("panel.hand", Kit.tribute(p)));
+        if (net.hfstack.rallyguard.config.RallyConfig.on(net.hfstack.rallyguard.config.RallyConfig.STOREKEEPERS)) {
+            row(Kit.text("panel.stock"), "mark_from", "/intendente origen", "mark_to", "/intendente destino", "list", "/intendente", "free", "/intendente libre");
+            row(Kit.text("panel.stock_platform"), "load", "/intendente anden cargar", "unload", "/intendente anden descargar");
+        }
         if (m == null) row(dim(Kit.text("panel.no_market", (int) Markets.REACH)));
         else {
             row(Kit.text("panel.market", m.name, m.reserve(p.getUUID())), "open", "/mercado");

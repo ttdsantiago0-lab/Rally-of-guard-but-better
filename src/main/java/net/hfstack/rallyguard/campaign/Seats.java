@@ -73,7 +73,7 @@ public final class Seats {
         return ready() && contraption.isInstance(e);
     }
 
-    private static List<Guard> waiting(ServerPlayer p) {
+    static List<Guard> waiting(ServerPlayer p) {
         List<Guard> out = new ArrayList<>();
         for (Guard g : CommanderHotkeys.scope(p)) if (!g.isPassenger() && g.distanceToSqr(p) <= REACH * REACH * 2 && !Travel.busy(g)) out.add(g);
         out.sort(Comparator.comparingDouble(g -> g.distanceToSqr(p)));
@@ -85,6 +85,19 @@ public final class Seats {
         g.setFollowing(false);
         GuardPosts.unpost(g);
         g.getNavigation().stop();
+    }
+
+    /** That one, on that seat. */
+    static boolean sit(ServerLevel level, BlockPos q, Guard g) {
+        try {
+            if (!ready() || (boolean) occupied.invoke(null, level, q)) return false;
+            sitDown.invoke(null, level, q, g);
+        } catch (ReflectiveOperationException e) {
+            return false;
+        }
+        if (!g.isPassenger()) return false;
+        settle(g);
+        return true;
     }
 
     /** The free seats of a contraption, a train's carriage included. */
