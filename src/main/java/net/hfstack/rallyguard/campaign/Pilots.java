@@ -345,7 +345,7 @@ public final class Pilots {
             h.over = top + 6.0D + at.y - box.minY;
             h.overUntil = now + 300;
         }
-        boolean stuck = going && h.free < 5.0D && !h.has(Works.LIFT);
+        boolean stuck = going && h.free < 5.0D; // with a lever for the height it also tries to rise over it
         if (stuck && !h.blocked) Kit.tell(level.getServer(), h.owner, Kit.text("pilot.blocked", g.getDisplayName()).withStyle(ChatFormatting.YELLOW));
         h.blocked = stuck || h.blocked && h.free < 9.0D;
         h.wanted = want;
