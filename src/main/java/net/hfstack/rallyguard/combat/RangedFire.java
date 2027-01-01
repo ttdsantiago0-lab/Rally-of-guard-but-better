@@ -98,6 +98,7 @@ public final class RangedFire {
         }
         if (spawningRallyArrow || event.loadedFromDisk()) return;
         if (!(event.getEntity() instanceof AbstractArrow arrow)) return;
+        if (arrow.getPersistentData().hasUUID("rallyguard:bolt")) return; // a ballista's, paid for from the barrel: not the gunner's own
         if (!(arrow.getOwner() instanceof Guard shooter) || !GuardOwnership.hasOwner(shooter)) return;
         if (!RallyConfig.on(RallyConfig.FINITE_ARROWS)) return;
         if (Ammo.consume(shooter, Ammo.ARROWS, 1) == 0) {
