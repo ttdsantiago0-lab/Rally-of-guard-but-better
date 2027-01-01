@@ -45,7 +45,9 @@ public final class MageSelfTest {
     private static final Logger LOG = LoggerFactory.getLogger("Rally/Mage");
     private static final UUID A = new UUID(77L, 1L);
     private static final int Y = 200, STEP = 26, WIDE = 6;
-    private static final BlockPos KNOWN = new BlockPos(0, Y, 0), FORMS = new BlockPos(0, Y, 400), NECRO = new BlockPos(400, Y, 0);
+    private static final BlockPos KNOWN = new BlockPos(0, Y, 0), FORMS = new BlockPos(0, Y, 400), NECRO = new BlockPos(400, Y, 0), PROBE = new BlockPos(400, Y, 400);
+    /** {@code -Drally.mageProbe=p:cataclysm_nouveau:x,s:y...}: try these glyphs too, thrown (p) or on oneself (s), and say what each does. */
+    private static final String[] TRY = System.getProperty("rally.mageProbe", "").isEmpty() ? new String[0] : System.getProperty("rally.mageProbe").split(",");
     private final List<String> lines = new ArrayList<>();
     private int tick;
 
@@ -173,12 +175,12 @@ public final class MageSelfTest {
 
     @SubscribeEvent
     public void onHurt(net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post event) {
-        for (List<Ring> all : List.of(new ArrayList<>(rings.values()), forms)) for (Ring r : all) {
+        for (List<Ring> all : List.of(new ArrayList<>(rings.values()), forms, probes)) for (Ring r : all) {
             if (event.getNewDamage() > 0.0F && event.getEntity() == r.friend || event.getNewDamage() > 0.0F && event.getEntity() == r.mage && !r.name.contains("necro")) {
                 if (event.getEntity() == r.friend) r.friendLost += event.getNewDamage();
                 LOG.info("[MAGE] nuestro {} {} {} por {} de {} / {}", tick, r.name, event.getNewDamage(), event.getSource().getMsgId(), event.getSource().getEntity(), event.getSource().getDirectEntity());
             }
-            if (r.foes.contains(event.getEntity()) && tick >= 120) r.foesLost += event.getNewDamage();
+            if (r.foes.contains(event.getEntity()) && tick >= 120 && !(event.getSource().getDirectEntity() == r.mage && event.getSource().is(net.minecraft.world.damagesource.DamageTypes.MOB_ATTACK))) r.foesLost += event.getNewDamage();
         }
     }
 
@@ -197,7 +199,7 @@ public final class MageSelfTest {
         tick++;
         try {
             if (tick == 1) {
-                for (BlockPos c : List.of(KNOWN, FORMS, NECRO)) for (int x = -1; x <= 11; x++) for (int z = -1; z <= 11; z++) level.setChunkForced((c.getX() >> 4) + x, (c.getZ() >> 4) + z, true);
+                for (BlockPos c : List.of(KNOWN, FORMS, NECRO, PROBE)) for (int x = -1; x <= 11; x++) for (int z = -1; z <= 12; z++) level.setChunkForced((c.getX() >> 4) + x, (c.getZ() >> 4) + z, true);
                 event.getServer().tickRateManager().setTickRate(60.0F);
                 level.setDayTime(4000L);
                 level.getGameRules().getRule(net.minecraft.world.level.GameRules.RULE_DOMOBSPAWNING).set(false, event.getServer());
@@ -207,14 +209,15 @@ public final class MageSelfTest {
                     kinds.forEach((k, all) -> LOG.info("[MAGE] TABLA   {} {}: {}", ns, k, String.join(" ", all)));
                 });
             }
-            if (tick == 20) for (BlockPos c : List.of(KNOWN, FORMS, NECRO)) floor(level, c.offset(70, 0, 70), 88, 88);
-            if (tick == 24) for (BlockPos c : List.of(KNOWN, FORMS)) for (int x = -13; x <= 13 + WIDE * STEP; x++) for (int z = -10; z <= 16 + 6 * STEP; z++) {
+            if (tick == 20) for (BlockPos c : List.of(KNOWN, FORMS, NECRO, PROBE)) floor(level, c.offset(70, 0, 80), 88, 98);
+            if (tick == 24) for (BlockPos c : List.of(KNOWN, FORMS, PROBE)) for (int x = -13; x <= 13 + WIDE * STEP; x++) for (int z = -10; z <= 16 + 7 * STEP; z++) {
                 if (Math.floorMod(x + 13, STEP) == 0 || Math.floorMod(z + 10, STEP) == 0) for (int y = 0; y < 8; y++) level.setBlock(c.offset(x, y, z), Blocks.BARRIER.defaultBlockState(), 2); // each to its own
             }
             if (tick == 60) start(level);
             if (tick > 60) {
                 known(level);
                 forms(level);
+                probe(level);
                 necro(level);
             }
         } catch (Throwable e) {
@@ -243,6 +246,17 @@ public final class MageSelfTest {
             rings.put(n, r);
         }
         i = 0;
+        for (String n : TRY) {
+            Ring r = new Ring(n, PROBE.offset(i % WIDE * STEP, 0, i / WIDE * STEP));
+            i++;
+            r.mage = guard(level, r.at, ItemStack.EMPTY, 5);
+            r.foes.add(husk(level, r.at.offset(0, 0, n.startsWith("s:") ? 5 : 9), 400.0D));
+            r.friend = guard(level, r.at.offset(6, 0, n.startsWith("s:") ? 5 : 9), ItemStack.EMPTY, 0);
+            r.mage.setNoAi(true);
+            r.friend.setNoAi(true);
+            probes.add(r);
+        }
+        i = 0;
         for (Case c : cases()) {
             Ring r = new Ring(c.name, FORMS.offset(i % WIDE * STEP, 0, i / WIDE * STEP));
             i++;
@@ -259,6 +273,20 @@ public final class MageSelfTest {
             r.friend.setNoAi(true);
             forms.add(r);
         }
+    }
+
+    private final List<Ring> probes = new ArrayList<>();
+
+    private void probe(ServerLevel level) {
+        if (tick == 110) for (Ring r : probes) r.soil = soil(level, r.at);
+        if (tick == 130 || tick == 210) for (Ring r : probes) {
+            CommandTargeting.issue(r.mage, r.foes.getFirst());
+            r.out |= Mage.probe(level, r.mage, A, r.name.startsWith("s:") ? "self" : "projectile", r.name.substring(2));
+        }
+        if (tick > 120 && tick < 700 && tick % 5 == 0) for (Ring r : probes) watch(level, r);
+        if (tick > 130 && tick < 500 && tick % 4 == 0) for (List<Ring> all : List.of(probes, new ArrayList<>(rings.values()))) for (Ring r : all)
+            for (net.minecraft.world.entity.Entity e : level.getEntities((net.minecraft.world.entity.Entity) null, new AABB(r.at).inflate(12.0D, 8.0D, 12.0D), e -> !(e instanceof LivingEntity) && e.tickCount > 1)) r.cast.add(e.getType().toShortString());
+        if (tick == 1400) for (Ring r : probes) LOG.info("[MAGE] PRUEBA {} sale {} dano {} {} amigo {} {} bloques {} cosas {}", r.name, r.out, r.foesLost, r.foeIll, r.friendLost, r.friendIll, changed(r.soil, soil(level, r.at)), r.cast);
     }
 
     // ==== What they know ====
@@ -284,7 +312,7 @@ public final class MageSelfTest {
             check("sabe " + r.name + ": ningun amigo", r.friendLost == 0.0F && r.friendIll.isEmpty(), r.friendLost, r.friendIll);
             String diff = changed(r.soil, soil(level, r.at));
             check("sabe " + r.name + ": ningun bloque", diff.equals("{}"), diff);
-            LOG.info("[MAGE] .. {} dano {} efectos {}", r.name, r.foesLost, r.foeIll);
+            LOG.info("[MAGE] .. {} dano {} efectos {} cosas {}", r.name, r.foesLost, r.foeIll, r.cast);
         }
     }
 

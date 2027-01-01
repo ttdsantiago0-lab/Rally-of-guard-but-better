@@ -149,6 +149,11 @@ public final class Mage {
                 }
             }
         }
+        if (form.equals("homing_projectile") && !refused) { // it goes for whoever is nearest, our own included: the mage aims it instead
+            List<Object> parts = new java.util.ArrayList<>();
+            for (String s : glyphs) parts.add(Glyphs.part(Glyphs.bare(s).equals("homing_projectile") ? "projectile" : s));
+            if (!parts.contains(null)) spell = Class.forName("com.hollingsworth.arsnouveau.api.spell.Spell").getConstructor(List.class).newInstance(parts);
+        }
         // thrown at somebody else, blink takes the caster to where it lands: a way into a fight, not out of one
         return new Plan(slot, spell, form, glyphs, harm, support, heal, move, summon, area, refused || form.isEmpty() || !harm && !support && !move && !summon);
     }
@@ -402,27 +407,28 @@ public final class Mage {
             new Known(net.hfstack.rallyguard.power.Schools.School.EARTH, 0, "stone", "projectile", "harm", "gust"),
             new Known(net.hfstack.rallyguard.power.Schools.School.EARTH, 2, "fall", "projectile", "launch", "amplify", "delay", "gravity", "harm"),
             new Known(net.hfstack.rallyguard.power.Schools.School.EARTH, 3, "fangs", "projectile", "fangs", "amplify"),
-            // 2027-01-01: what Ars Elemental and Cataclysm & Nouveau teach, when they are there
-            new Known(net.hfstack.rallyguard.power.Schools.School.ARCANE, 1, "seeker", "ars_elemental:homing_projectile", "harm", "amplify", "amplify"),
+            // 2027-01-01: what Ars Elemental and Cataclysm & Nouveau teach, when they are there. Each of these was seen to hurt an enemy when a
+            // guard casts it: many of Cataclysm's (arrays, rings, serpents, fireballs, the lightning spear) did nothing from a guard's hands in the test
+            new Known(net.hfstack.rallyguard.power.Schools.School.ARCANE, 1, "seeker", "projectile", "cataclysm_nouveau:guardian_bullet"),
             new Known(net.hfstack.rallyguard.power.Schools.School.ARCANE, 3, "rune", "projectile", "cataclysm_nouveau:void_rune"),
-            new Known(net.hfstack.rallyguard.power.Schools.School.ARCANE, 4, "phantom", "projectile", "cataclysm_nouveau:phantom_arrow"),
-            new Known(net.hfstack.rallyguard.power.Schools.School.ARCANE, 5, "abyss", "projectile", "cataclysm_nouveau:abyss_orb_array"),
+            new Known(net.hfstack.rallyguard.power.Schools.School.ARCANE, 4, "phantom", "projectile", "cataclysm_nouveau:phantom_halberd"),
+            new Known(net.hfstack.rallyguard.power.Schools.School.ARCANE, 5, "abyss", "projectile", "cataclysm_nouveau:abyss_orb"),
             new Known(net.hfstack.rallyguard.power.Schools.School.FIRE, 1, "sear", "projectile", "ignite", "ars_elemental:conflagrate"),
             new Known(net.hfstack.rallyguard.power.Schools.School.FIRE, 3, "jet", "projectile", "cataclysm_nouveau:flame_jet"),
-            new Known(net.hfstack.rallyguard.power.Schools.School.FIRE, 4, "ignis", "projectile", "cataclysm_nouveau:ignis_fireball"),
-            new Known(net.hfstack.rallyguard.power.Schools.School.FIRE, 5, "rings", "projectile", "cataclysm_nouveau:flame_ring"),
+            new Known(net.hfstack.rallyguard.power.Schools.School.FIRE, 4, "ignis", "projectile", "ignite", "explosion", "amplify"),
+            new Known(net.hfstack.rallyguard.power.Schools.School.FIRE, 5, "rings", "projectile", "burst", "ignite", "flare"),
             new Known(net.hfstack.rallyguard.power.Schools.School.FROST, 1, "squirt", "projectile", "ars_elemental:water_jet"),
             new Known(net.hfstack.rallyguard.power.Schools.School.FROST, 3, "spear", "projectile", "cataclysm_nouveau:water_spear"),
             new Known(net.hfstack.rallyguard.power.Schools.School.FROST, 4, "wave", "projectile", "cataclysm_nouveau:wave"),
-            new Known(net.hfstack.rallyguard.power.Schools.School.FROST, 5, "tentacle", "projectile", "cataclysm_nouveau:tidal_tentacle"),
+            new Known(net.hfstack.rallyguard.power.Schools.School.FROST, 5, "tentacle", "projectile", "cataclysm_nouveau:abyss_mine"),
             new Known(net.hfstack.rallyguard.power.Schools.School.STORM, 1, "spark", "projectile", "ars_elemental:spark", "amplify"),
-            new Known(net.hfstack.rallyguard.power.Schools.School.STORM, 3, "javelin", "projectile", "cataclysm_nouveau:lightning_spear"),
-            new Known(net.hfstack.rallyguard.power.Schools.School.STORM, 4, "serpents", "projectile", "cataclysm_nouveau:storm_serpent"),
-            new Known(net.hfstack.rallyguard.power.Schools.School.STORM, 5, "tempest", "projectile", "cataclysm_nouveau:lightning_storm"),
+            new Known(net.hfstack.rallyguard.power.Schools.School.STORM, 3, "javelin", "projectile", "cataclysm_nouveau:bolt_strike"),
+            new Known(net.hfstack.rallyguard.power.Schools.School.STORM, 4, "serpents", "projectile", "ars_elemental:spark", "ars_elemental:discharge"),
+            new Known(net.hfstack.rallyguard.power.Schools.School.STORM, 5, "tempest", "projectile", "burst", "lightning"),
             new Known(net.hfstack.rallyguard.power.Schools.School.EARTH, 1, "spike", "projectile", "ars_elemental:spike"),
-            new Known(net.hfstack.rallyguard.power.Schools.School.EARTH, 3, "amethyst", "projectile", "cataclysm_nouveau:amethyst_cluster"),
+            new Known(net.hfstack.rallyguard.power.Schools.School.EARTH, 3, "amethyst", "projectile", "cataclysm_nouveau:ground_quake"),
             new Known(net.hfstack.rallyguard.power.Schools.School.EARTH, 4, "stele", "projectile", "cataclysm_nouveau:desert_stele"),
-            new Known(net.hfstack.rallyguard.power.Schools.School.EARTH, 5, "steles", "projectile", "cataclysm_nouveau:desert_stele_array"),
+            new Known(net.hfstack.rallyguard.power.Schools.School.EARTH, 5, "steles", "projectile", "cataclysm_nouveau:cursed_sandstorm"),
             new Known(net.hfstack.rallyguard.power.Schools.School.LIFE, 2, "ward", "projectile", "ars_elemental:bubble_shield"),
             new Known(net.hfstack.rallyguard.power.Schools.School.LIFE, 0, "mend", "projectile", "heal", "amplify"));
 
@@ -465,6 +471,11 @@ public final class Mage {
 
     public static boolean speak(ServerLevel level, Guard g, UUID owner, String name) {
         return KNOWN.stream().filter(k -> k.name.equals(name)).findFirst().map(k -> knows() && speak(level, g, owner, k)).orElse(false);
+    }
+
+    /** Self-test: any glyphs at all, as if it knew them. */
+    static boolean probe(ServerLevel level, Guard g, UUID owner, String... glyphs) {
+        return knows() && speak(level, g, owner, new Known(net.hfstack.rallyguard.power.Schools.School.ARCANE, 0, String.join("+", glyphs), glyphs));
     }
 
     private static boolean speak(ServerLevel level, Guard g, UUID owner, Known k) {

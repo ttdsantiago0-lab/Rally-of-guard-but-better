@@ -226,7 +226,7 @@ public final class Glyphs {
             Kind k = kind(key);
             HitResult at = (HitResult) hit.get(event);
             boolean no = k == Kind.REFUSED;
-            if (!no && at instanceof BlockHitResult && k != Kind.SUMMON && k != Kind.MOVE && changes(key, part)) {
+            if (!no && at instanceof BlockHitResult && k != Kind.SUMMON && k != Kind.MOVE && k != Kind.CARRY && changes(key, part)) {
                 no = true;
                 still++;
             }
