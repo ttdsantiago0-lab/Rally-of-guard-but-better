@@ -223,7 +223,7 @@ final class Exposure {
         return out;
     }
 
-    /** Where a scout would tell them to come from, as a direction from the base: no wall, few guards, and the nearer to {@code dir} the better. */
+    /** Where a scout would tell them to come from, as a direction from the base: no wall (nobody climbs one), few guards, and the nearer to {@code dir} the better. */
     static Vec3 weakest(ServerLevel level, UUID owner, BlockPos c, Vec3 dir) {
         boolean[] walls = walls(level, c);
         List<Guard> men = level.getEntitiesOfClass(Guard.class, new net.minecraft.world.phys.AABB(c).inflate(R), g -> g.isAlive() && GuardOwnership.isOwnedBy(g, owner));
@@ -234,7 +234,7 @@ final class Exposure {
             Vec3 v = new Vec3(-Math.sin(a), 0.0D, Math.cos(a));
             BlockPos at = BlockPos.containing(c.getX() + v.x * 48.0D, c.getY(), c.getZ() + v.z * 48.0D);
             if (!level.isPositionEntityTicking(at) || Kit.ground(level, at.getX(), at.getZ()) == null) continue; // water
-            double cost = (walls[i] ? 6.0D : 0.0D) + (1.0D - v.dot(dir));
+            double cost = (walls[i] ? 30.0D : 0.0D) + (1.0D - v.dot(dir));
             for (Guard g : men) {
                 Vec3 to = g.position().subtract(Vec3.atCenterOf(c)).multiply(1, 0, 1);
                 if (to.length() > 3.0D && to.normalize().dot(v) > 0.7D) cost += 1.5D;

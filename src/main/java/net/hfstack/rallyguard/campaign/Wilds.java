@@ -4,6 +4,7 @@ import net.hfstack.rallyguard.config.RallyConfig;
 import net.hfstack.rallyguard.contract.GuardOwnership;
 import net.hfstack.rallyguard.contract.HqRegistry;
 import net.hfstack.rallyguard.item.ModItems;
+import net.hfstack.rallyguard.order.CommandTargeting;
 import net.hfstack.rallyguard.order.GuardModes;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -44,7 +45,8 @@ import java.util.UUID;
  * 2027-01-01 (David: "puede que alguien no construya HQ y aún debería poder encontrarse con facciones"): the bands of the open
  * country. From the third day on, whoever travels finds them ahead, 180 to 320 blocks away: a record until somebody comes near,
  * like all of them. Nobody is told in a menu: a column of smoke by day, a horn at dawn and at dusk, a patrol that crosses the
- * road - the hostile ones only see those who let themselves be seen from close - or a peddler who has heard things. Nothing of
+ * road - the hostile ones only see those who let themselves be seen from close -, two bands fighting, or a peddler who has
+ * heard things. Nothing of
  * this happens near where somebody lives.
  */
 public final class Wilds {
@@ -60,6 +62,9 @@ public final class Wilds {
         Vec3 to;
         long until;
         boolean hailed, turned;
+        /** The rivals they have met: they fight it out. */
+        @Nullable
+        Party foe;
     }
 
     static final List<Party> PARTIES = new ArrayList<>();
@@ -102,7 +107,9 @@ public final class Wilds {
             if (q != null) return Bands.create(level, q, Bands.next(Bands.around(level, book, at, 1200.0D).stream().map(b -> b.kind).toList(), level.random), Bands.culture(level, q));
         }
         if (!walks || p == null || !RallyConfig.on(RallyConfig.ENCOUNTERS) || PARTIES.size() >= PARTIES_AT_ONCE || NEXT.getOrDefault(id, 0L) > level.getGameTime() || level.random.nextFloat() >= 0.3F) return null;
-        Party x = level.random.nextInt(5) < 2 ? peddler(level, book, p, way.normalize()) : patrol(level, book, p, way.normalize());
+        int what = level.random.nextInt(6);
+        Party x = what == 0 && PARTIES.isEmpty() ? skirmish(level, book, p, way.normalize()) : null;
+        if (x == null) x = what < 3 ? peddler(level, book, p, way.normalize()) : patrol(level, book, p, way.normalize());
         if (x == null) return null;
         NEXT.put(id, level.getGameTime() + REST);
         return x.band;
@@ -140,6 +147,25 @@ public final class Wilds {
         // across the road, not straight at anybody
         Vec3 side = p.position().add(way.scale(20.0D)).add(way.yRot((float) Math.PI / 2.0F * (level.random.nextBoolean() ? 1.0F : -1.0F)).scale(18.0D));
         x.to = side;
+        return x;
+    }
+
+    /** Two bands of different kinds that run into each other: whoever passes by can watch, help or go round. */
+    @Nullable
+    static Party skirmish(ServerLevel level, Bands.Book book, ServerPlayer p, Vec3 way) {
+        List<Bands.Band> near = new ArrayList<>(Bands.around(level, book, p.position(), 900.0D));
+        near.sort(Comparator.comparingDouble(b -> b.pos.distSqr(p.blockPosition())));
+        Bands.Band one = near.isEmpty() ? null : near.getFirst(), other = near.stream().filter(b -> one != null && b.kind != one.kind).findFirst().orElse(null);
+        BlockPos at = other == null ? null : ahead(level, p, way);
+        if (at == null) return null;
+        Vec3 side = way.yRot((float) Math.PI / 2.0F).scale(16.0D);
+        BlockPos over = BlockPos.containing(at.getX() + side.x, at.getY(), at.getZ() + side.z);
+        if (!level.isPositionEntityTicking(over) || (over = Kit.ground(level, over.getX(), over.getZ())) == null) return null;
+        Party x = party(level, one, p, at, 3), y = party(level, other, p, over, 3);
+        x.foe = y;
+        y.foe = x;
+        x.to = Vec3.atBottomCenterOf(over);
+        y.to = Vec3.atBottomCenterOf(at);
         return x;
     }
 
@@ -204,6 +230,13 @@ public final class Wilds {
         for (Guard g : men) {
             Bands.engage(level, x.band, g, 16.0D); // one can let them go by
             if (g.getTarget() != null) continue;
+            if (x.foe != null) {
+                Guard enemy = x.foe.men.stream().map(level::getEntity).filter(e -> e instanceof Guard o && o.isAlive() && o.distanceTo(g) < 32.0F).map(e -> (Guard) e).min(Comparator.comparingDouble(g::distanceToSqr)).orElse(null);
+                if (enemy != null) {
+                    CommandTargeting.issue(g, enemy);
+                    continue;
+                }
+            }
             if (t != null) {
                 if (g.distanceToSqr(t) > 25.0D) GuardModes.postAndMove(g, t.position().add(1.5D, 0.0D, 1.5D), 0.9D);
             } else if (now / 20L % 3 == 0) walk(level, g, x.to);
@@ -225,6 +258,11 @@ public final class Wilds {
         if (t != null) {
             Component what = Bands.rumour(p);
             p.sendSystemMessage(Component.literal("<").append(t.getDisplayName()).append("> ").append(what == null ? Kit.text("wilds.quiet") : what).withStyle(ChatFormatting.ITALIC));
+            return;
+        }
+        if (x.foe != null) {
+            x.foe.hailed = true;
+            p.sendSystemMessage(Kit.text("wilds.skirmish", x.band.name, x.foe.band.name, Kit.heading(p.position(), at)).withStyle(ChatFormatting.GOLD));
             return;
         }
         if (Bands.hostileTo(Bands.Book.get(x.level), x.band, p.getUUID(), x.level.getServer().overworld().getGameTime())) {

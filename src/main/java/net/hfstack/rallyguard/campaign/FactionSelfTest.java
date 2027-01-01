@@ -74,7 +74,9 @@ public final class FactionSelfTest {
             if (tick == 3240) blindRaid(level);
             if (tick == 3250) encounters(level);
             if (tick == 3400) met(level);
-            if (tick == 3460) finish(level);
+            if (tick == 3410) fight(level);
+            if (tick == 4300) fought(level);
+            if (tick == 4310) finish(level);
         } catch (RuntimeException e) {
             LOG.error("[FACT]", e);
             lines.add("FAIL tick " + tick + " threw " + e);
@@ -362,10 +364,34 @@ public final class FactionSelfTest {
     private void met(ServerLevel level) {
         Guard g = patrol == null ? null : patrol.men.stream().map(level::getEntity).filter(e -> e instanceof Guard).map(e -> (Guard) e).findFirst().orElse(null);
         check("patrulla: camina", g != null && Kit.flat(g.position(), patrol.to) < 45.0D, g == null ? null : Math.round(Kit.flat(g.position(), patrol.to)), patrol == null ? null : patrol.hailed);
+        for (Wilds.Party x : List.copyOf(Wilds.PARTIES)) {
+            net.minecraft.world.entity.Entity e = level.getEntity(x.trader != null ? x.trader : x.men.iterator().next());
+            p.setPos(e.position().add(10.0D, 0.0D, 0.0D));
+            Wilds.step(x);
+        }
+        check("de cerca se hacen notar los dos", patrol.hailed && peddler.hailed);
         Kit.TEST_EYES.set(0, p.position().add(0.0D, 0.0D, 5000.0D)); // everybody leaves
         for (Wilds.Party x : List.copyOf(Wilds.PARTIES)) Wilds.step(x);
         long left = level.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, new AABB(ROAD).inflate(90.0D), e -> e.isAlive() && (e instanceof WanderingTrader || e instanceof Guard)).size();
         check("al alejarse no queda nadie", Wilds.PARTIES.isEmpty() && left == 0, Wilds.PARTIES.size(), left);
         Kit.TEST_EYES.clear();
+    }
+
+    private Wilds.Party one;
+
+    private void fight(ServerLevel level) {
+        Bands.Book book = Bands.Book.get(level);
+        p.setPos(Vec3.atBottomCenterOf(ROAD));
+        Kit.TEST_EYES.add(p.position());
+        for (Bands.Band b : bands(level)) b.power = 9;
+        one = Wilds.skirmish(level, book, p, new Vec3(1.0D, 0.0D, 0.0D));
+        check("dos bandas se encuentran: tres y tres", one != null && one.foe != null && one.men.size() == 3 && one.foe.men.size() == 3);
+    }
+
+    private void fought(ServerLevel level) {
+        long a = one.men.stream().filter(id -> level.getEntity(id) instanceof Guard g && g.isAlive()).count(), b = one.foe.men.stream().filter(id -> level.getEntity(id) instanceof Guard g && g.isAlive()).count();
+        check("y pelean de verdad: hay caidos", a + b < 6, a, b);
+        check("a quien no le vuelve nadie, le queda menos gente", a > 0 && b > 0 || bands(level).stream().anyMatch(x -> x.power == 8), bands(level).stream().map(x -> x.name + " " + x.power).toList());
+        Wilds.clear();
     }
 }
