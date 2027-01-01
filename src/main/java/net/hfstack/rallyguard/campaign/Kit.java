@@ -124,8 +124,31 @@ public final class Kit {
     /** Dry ground at x, z of a loaded chunk, or null over water or lava. */
     @Nullable
     public static BlockPos ground(ServerLevel level, double x, double z) {
+        if (level.dimensionType().hasCeiling()) return cave(level, x, z);
         BlockPos p = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, BlockPos.containing(x, 0, z));
         return level.getFluidState(p.below()).isEmpty() && level.getFluidState(p).isEmpty() ? p : null;
+    }
+
+    /** Under a roof there are many floors: the one nearest in height to whoever is nearest. */
+    @Nullable
+    private static BlockPos cave(ServerLevel level, double x, double z) {
+        double near = Double.MAX_VALUE, y = 64.0D;
+        for (ServerPlayer p : level.players()) if (!p.isSpectator() && p.distanceToSqr(x, p.getY(), z) < near) {
+            near = p.distanceToSqr(x, p.getY(), z);
+            y = p.getY();
+        }
+        for (Vec3 eye : TEST_EYES) if (near == Double.MAX_VALUE) y = eye.y;
+        BlockPos.MutableBlockPos q = new BlockPos.MutableBlockPos((int) Math.floor(x), 0, (int) Math.floor(z));
+        if (!level.isLoaded(q)) return null;
+        for (int i = 0; i < 90; i++) for (int s = -1; s <= 1; s += 2) {
+            int at = (int) y + i * s;
+            if (at < level.getMinBuildHeight() + 2 || at > level.getMinBuildHeight() + level.dimensionType().logicalHeight() - 6) continue;
+            q.setY(at);
+            if (!level.getBlockState(q).getCollisionShape(level, q).isEmpty() || !level.getFluidState(q).isEmpty() || !level.getBlockState(q.above()).getCollisionShape(level, q.above()).isEmpty()
+                    || !level.getBlockState(q.above(2)).getCollisionShape(level, q.above(2)).isEmpty()) continue;
+            if (level.getBlockState(q.below()).isFaceSturdy(level, q.below(), net.minecraft.core.Direction.UP)) return q.immutable();
+        }
+        return null;
     }
 
     /** Open ground with room for a few tents: earth, sand, stone or snow - nobody's roof - and roughly level. */
@@ -134,6 +157,7 @@ public final class Kit {
             BlockPos q = ground(level, p.getX() + d[0], p.getZ() + d[1]);
             if (q == null || Math.abs(q.getY() - p.getY()) > 3) return false;
             var s = level.getBlockState(q.below());
+            if (level.dimension() != net.minecraft.world.level.Level.OVERWORLD) continue;
             if (!s.is(net.minecraft.tags.BlockTags.DIRT) && !s.is(net.minecraft.tags.BlockTags.SAND) && !s.is(net.minecraft.tags.BlockTags.SNOW) && !s.is(net.minecraft.tags.BlockTags.BASE_STONE_OVERWORLD)
                     && !s.is(net.minecraft.tags.BlockTags.TERRACOTTA) && !s.is(net.neoforged.neoforge.common.Tags.Blocks.GRAVELS)) return false;
         }

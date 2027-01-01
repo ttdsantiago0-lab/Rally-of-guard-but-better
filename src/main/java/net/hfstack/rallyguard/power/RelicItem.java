@@ -16,7 +16,7 @@ import java.util.List;
 
 /** 2026-12-31: what the chief of each culture carries, and drops. A player uses it by hand; a guard that holds one uses it in battle. */
 public final class RelicItem extends Item {
-    public enum Kind {ROOTS, STORM, FROST, STANDARD, PACK, TIDE}
+    public enum Kind {ROOTS, STORM, FROST, STANDARD, PACK, TIDE, EMBER, RIFT}
 
     public static final int COOLDOWN = 20 * 90;
     public final Kind kind;

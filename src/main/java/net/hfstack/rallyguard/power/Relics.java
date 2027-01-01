@@ -138,6 +138,46 @@ public final class Relics {
                 sound(level, at, SoundEvents.RAID_HORN.value(), 1.2F);
                 ring(level, at, STANDARD, ParticleTypes.WAX_ON);
             }
+            case EMBER -> { // the ground burns under them and never under one's own
+                for (LivingEntity e : Sides.friends(level, owner, at, 12.0D)) e.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 600, 0));
+                for (int i = 0; i < 8; i++) {
+                    double r = 2.0D + i * 1.2D;
+                    net.hfstack.rallyguard.campaign.Kit.later(level.getServer(), 1 + i * 3, () -> {
+                        ring(level, at, r, ParticleTypes.LAVA);
+                        ring(level, at, r, ParticleTypes.FLAME);
+                        for (LivingEntity e : Sides.foes(level, owner, at, r + 0.8D)) if (e.position().distanceTo(at) > r - 1.6D) {
+                            e.igniteForSeconds(6.0F);
+                            e.hurt(level.damageSources().indirectMagic(by, by), 4.0F);
+                            e.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 160, 0), by);
+                        }
+                    });
+                }
+                sound(level, at, SoundEvents.BLAZE_SHOOT, 0.5F);
+                sound(level, at, SoundEvents.LAVA_POP, 0.6F);
+            }
+            case RIFT -> { // the enemy is scattered, one's own come together
+                int n = 0;
+                for (LivingEntity e : Sides.foes(level, owner, at, 12.0D)) {
+                    if (e.getMaxHealth() > 150.0F || e.isPassenger()) continue;
+                    for (int i = 0; i < 12; i++) {
+                        double a = level.random.nextDouble() * Math.PI * 2.0D, r = 14.0D + level.random.nextDouble() * 8.0D;
+                        if (e.randomTeleport(at.x + Math.cos(a) * r, at.y + level.random.nextInt(7) - 3, at.z + Math.sin(a) * r, true)) break;
+                    }
+                    e.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 120, 0), by);
+                    e.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 100, 0), by);
+                    if (e instanceof Mob m) m.setTarget(null);
+                    n++;
+                }
+                for (LivingEntity e : Sides.friends(level, owner, at, 40.0D)) {
+                    if (e == by || e.position().distanceTo(at) < 10.0D || e.isPassenger() || !(e instanceof Guard)) continue;
+                    for (int i = 0; i < 6; i++) if (e.randomTeleport(at.x + level.random.nextInt(9) - 4, at.y + 1.0D, at.z + level.random.nextInt(9) - 4, true)) break;
+                }
+                ring(level, at, 3.0D, ParticleTypes.REVERSE_PORTAL);
+                ring(level, at, 8.0D, ParticleTypes.PORTAL);
+                sound(level, at, SoundEvents.ENDERMAN_TELEPORT, 0.5F);
+                sound(level, at, SoundEvents.END_PORTAL_SPAWN, 1.6F);
+                if (n == 0 && by instanceof Guard) return false;
+            }
             case TIDE -> { // a wave out of the shell: throws them back, puts fires out, and one's own breathe and swim
                 for (LivingEntity e : Sides.foes(level, owner, at, 10.0D)) {
                     Vec3 push = e.position().subtract(at).multiply(1, 0, 1).normalize().scale(1.5D * (1.0D - e.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE)));

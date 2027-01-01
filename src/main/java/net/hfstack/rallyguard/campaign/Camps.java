@@ -40,6 +40,8 @@ final class Camps {
                 case SNOW -> dome(level, t);
                 case PLAINS -> ridge(level, t, i % 2 == 0 ? Blocks.RED_WOOL : Blocks.WHITE_WOOL, Blocks.OAK_LOG);
                 case WILD -> ruin(level, t);
+                case ASH -> ridge(level, t, i % 2 == 0 ? Blocks.RED_WOOL : Blocks.BLACK_WOOL, Blocks.CRIMSON_STEM);
+                case VOID -> ridge(level, t, i % 2 == 0 ? Blocks.PURPLE_WOOL : Blocks.BLACK_WOOL, Blocks.PURPUR_PILLAR);
                 case SEA -> ridge(level, t, i % 2 == 0 ? Blocks.BLACK_WOOL : Blocks.CYAN_WOOL, Blocks.DARK_OAK_LOG);
             }
         }
@@ -109,6 +111,8 @@ final class Camps {
                     case SNOW -> stack(level, g, post ? Blocks.SPRUCE_LOG : Blocks.SNOW_BLOCK, post ? 3 : 1);
                     case PLAINS -> stack(level, g, post ? Blocks.STRIPPED_OAK_LOG : Blocks.OAK_FENCE, post ? 3 : 2);
                     case SEA -> stack(level, g, post ? Blocks.DARK_OAK_LOG : Blocks.DARK_OAK_FENCE, post ? 3 : 1);
+                    case ASH -> stack(level, g, post ? Blocks.BASALT : Blocks.NETHER_BRICK_FENCE, post ? 3 : 2);
+                    case VOID -> stack(level, g, post ? Blocks.PURPUR_PILLAR : Blocks.END_STONE_BRICK_WALL, post ? 3 : 1);
                     case WILD -> stack(level, g, post ? Blocks.MOSSY_COBBLESTONE : Blocks.COBBLESTONE_WALL, post ? 2 : 1);
                 }
             }

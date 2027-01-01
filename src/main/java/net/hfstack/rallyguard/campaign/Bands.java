@@ -74,7 +74,9 @@ public final class Bands {
             Culture.SNOW, new String[]{"Los Callados", "Colmillo Blanco", "Aliento Frío", "La Última Hoguera"},
             Culture.PLAINS, new String[]{"Casa Almendral", "Mesnada del Trigo", "Los Condes Pobres", "Espiga Negra"},
             Culture.WILD, new String[]{"Los Sin Techo", "La Banda del Puente", "Mano Sucia", "Los Perdidos"},
-            Culture.SEA, new String[]{"Hermandad de la Marea", "Los Ahogados", "Sal y Pólvora", "Viento en Contra"});
+            Culture.SEA, new String[]{"Hermandad de la Marea", "Los Ahogados", "Sal y Pólvora", "Viento en Contra"},
+            Culture.ASH, new String[]{"La Brasa Muda", "Hijos del Basalto", "Cadena Roja", "Los Calcinados"},
+            Culture.VOID, new String[]{"El Ojo Cerrado", "Los Sin Cielo", "Coro del Vacío", "La Última Orilla"});
     private static final int MAX_POWER = 14, TOP_POWER = 20, TAKES_TOWN = 9, MAX_TOWNS = 3, HELP = 4, SHOW = 80, KNOWN = 64, NEAR_PLAYER = 1000, MAX_NEAR = 3;
     static final int ALLY = 14, REST_DAYS = 2;
     private static final long DAY = 24000L, TRUCE = 7 * DAY, ANGER = 3 * DAY, RAID_TICKS = 9000L;
@@ -225,6 +227,8 @@ public final class Bands {
     // ==== Bands come and grow ====
 
     static Culture culture(ServerLevel level, BlockPos p) {
+        if (level.dimension() == net.minecraft.world.level.Level.NETHER) return Culture.ASH;
+        if (level.dimension() == net.minecraft.world.level.Level.END) return Culture.VOID;
         Holder<Biome> b = level.getUncachedNoiseBiome(p.getX() >> 2, Math.max(level.getSeaLevel(), p.getY()) >> 2, p.getZ() >> 2);
         if (b.is(BiomeTags.IS_BEACH) || b.is(BiomeTags.IS_OCEAN) || b.is(Tags.Biomes.IS_MUSHROOM)) return Culture.SEA; // they live where the ships are
         if (b.is(Tags.Biomes.IS_SNOWY) || b.is(Tags.Biomes.IS_ICY)) return Culture.SNOW;
@@ -430,7 +434,7 @@ public final class Bands {
             if (b.parent != null) p.sendSystemMessage(Kit.text("bands.holds_village").withStyle(ChatFormatting.GOLD));
         }
         if (!b.placed) {
-            if (Kit.nearestPlayer(level, at) <= SHOW) place(level, book, b);
+            if (Kit.nearestPlayer(level, at) <= SHOW && !place(level, book, b) && level.dimension() != net.minecraft.world.level.Level.OVERWORLD) b.pos = b.pos.offset(level.random.nextInt(41) - 20, 0, level.random.nextInt(41) - 20); // lava, or nothing at all: a bit further
             return;
         }
         if (!b.captives.isEmpty()) {
@@ -472,7 +476,7 @@ public final class Bands {
         b.pos = c;
         b.placed = true;
         if (b.parent == null && b.power >= Chiefs.CELLAR) Chiefs.cellar(level, b, c);
-        List<BlockPos> walls = b.parent == null && b.power >= Forts.FROM ? Forts.build(level, b.culture, c) : null; // the strong live behind stone
+        List<BlockPos> walls = b.parent == null && b.power >= Forts.FROM && !level.dimensionType().hasCeiling() ? Forts.build(level, b.culture, c) : null; // the strong live behind stone
         BlockPos watch = Camps.build(level, b.culture, c, walls == null ? b.power : 7);
         BlockPos box = Kit.ground(level, c.getX() + 3, c.getZ() - 2);
         if (box != null && Camps.put(level, box, Blocks.BARREL.defaultBlockState()) && level.getBlockEntity(box) instanceof Container chest) {
@@ -502,6 +506,7 @@ public final class Bands {
             b.members.add(g.getUUID());
             if (i == 0 && b.parent == null) Chiefs.crown(level, b, g);
         }
+        if (level.dimension() != net.minecraft.world.level.Level.OVERWORLD) Beyond.defend(level, b, c);
 
         book.setDirty();
         return true;
@@ -784,7 +789,7 @@ public final class Bands {
         event.getDispatcher().register(Commands.literal("faccion")
                 // operators: a band 40 blocks ahead, or a raid now, to see them without waiting for days
                 .then(Commands.literal("aparecer").requires(s -> s.hasPermission(2)).then(Commands.argument("tipo", StringArgumentType.word())
-                        .suggests((c, b) -> SharedSuggestionProvider.suggest(List.of("bandidos", "guerrilla", "milicia", "fortaleza", "piratas"), b)).executes(Bands::appear)))
+                        .suggests((c, b) -> SharedSuggestionProvider.suggest(List.of("bandidos", "guerrilla", "milicia", "fortaleza", "piratas", "ceniza", "vacio"), b)).executes(Bands::appear)))
                 .then(Commands.literal("asalto").requires(s -> s.hasPermission(2)).executes(Bands::raidNow))
                 .then(Commands.literal("lista").executes(Bands::list))
                 .then(Commands.literal("tregua").then(Commands.argument("nombre", StringArgumentType.greedyString()).suggests((c, b) -> SharedSuggestionProvider.suggest(names(c), b))
@@ -805,6 +810,13 @@ public final class Bands {
         };
         if (StringArgumentType.getString(c, "tipo").equals("piratas")) return Pirates.appear(p.serverLevel(), p.position(), 45.0D, 5) == null ? Kit.fail(p, "craft.no_water") : 1;
         BlockPos at = BlockPos.containing(p.position().add(p.getViewVector(1.0F).multiply(1, 0, 1).normalize().scale(40.0D)));
+        String which = StringArgumentType.getString(c, "tipo");
+        if (which.equals("ceniza") || which.equals("vacio")) { // wherever one is, to see them
+            Band x = create(p.serverLevel(), at, Kind.GUERRILLA, which.equals("ceniza") ? Culture.ASH : Culture.VOID);
+            x.power = which.equals("ceniza") ? 10 : 17;
+            learn(p.serverLevel(), x, p.getUUID());
+            return Kit.ok(p, "bands.appears", x.name);
+        }
         Band b = create(p.serverLevel(), at, kind, culture(p.serverLevel(), at));
         b.power = StringArgumentType.getString(c, "tipo").equals("fortaleza") ? Forts.FROM + 2 : Math.min(b.power, Forts.FROM - 1);
         learn(p.serverLevel(), b, p.getUUID());

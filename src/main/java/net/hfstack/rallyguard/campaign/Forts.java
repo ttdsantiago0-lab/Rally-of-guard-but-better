@@ -132,6 +132,8 @@ final class Forts {
             case PLAINS -> Blocks.RED_WALL_BANNER;
             case WILD -> Blocks.PURPLE_WALL_BANNER;
             case SEA -> Blocks.BLACK_WALL_BANNER;
+            case ASH -> Blocks.RED_WALL_BANNER;
+            case VOID -> Blocks.MAGENTA_WALL_BANNER;
         };
     }
 

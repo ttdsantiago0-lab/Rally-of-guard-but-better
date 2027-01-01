@@ -244,6 +244,8 @@ final class Walls {
             case PLAINS -> Blocks.RED_WALL_BANNER;
             case WILD -> Blocks.GRAY_WALL_BANNER;
             case SEA -> Blocks.CYAN_WALL_BANNER;
+            case ASH -> Blocks.RED_WALL_BANNER;
+            case VOID -> Blocks.PURPLE_WALL_BANNER;
         };
         for (int k = -2; k <= 2; k += 4) {
             int x = g.getX() + side.getStepX() * k + out.getStepX(), z = g.getZ() + side.getStepZ() * k + out.getStepZ();

@@ -49,8 +49,8 @@ final class Stall {
     static List<Rare> rare(ServerLevel level, Markets.Market m) {
         long turn = level.getServer().overworld().getDayTime() / 24000L / DAYS;
         List<Rare> all = new ArrayList<>();
-        for (Culture c : Culture.values()) all.add(new Rare(new ItemStack(ModItems.outfit(c, false)), 4));
-        for (Culture c : Culture.values()) all.add(new Rare(new ItemStack(ModItems.seal(c, false)), 21));
+        for (Culture c : Culture.LAND) all.add(new Rare(new ItemStack(ModItems.outfit(c, false)), 4));
+        for (Culture c : Culture.LAND) all.add(new Rare(new ItemStack(ModItems.seal(c, false)), 21));
         for (String w : WorkPlanItem.WORKS) all.add(new Rare(new ItemStack(ModItems.plan(w)), w.equals("amphitheatre") ? 14 : 9));
         all.add(new Rare(new ItemStack(ModItems.GLADIUS.get()), 6));
         all.add(new Rare(new ItemStack(ModItems.FUSCINA.get()), 6));

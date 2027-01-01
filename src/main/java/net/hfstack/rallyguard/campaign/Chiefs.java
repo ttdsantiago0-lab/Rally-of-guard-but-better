@@ -58,7 +58,9 @@ public final class Chiefs {
             Culture.SNOW, new String[]{"Aliento Blanco", "de la Escarcha", "Manos Frías", "el Mudo"},
             Culture.PLAINS, new String[]{"de la Mesnada", "Tres Lanzas", "Pan Duro", "del Estandarte"},
             Culture.WILD, new String[]{"de los Lobos", "Diente Roto", "la Zurda", "Sin Perro"},
-            Culture.SEA, new String[]{"Dos Mareas", "la Tuerta", "Barba de Sal", "del Arrecife"});
+            Culture.SEA, new String[]{"Dos Mareas", "la Tuerta", "Barba de Sal", "del Arrecife"},
+            Culture.ASH, new String[]{"Sangre de Lava", "el Calcinado", "Doce Cadenas", "de la Fragua"},
+            Culture.VOID, new String[]{"del Otro Lado", "Ojo Blanco", "la que No Duerme", "sin Sombra"});
     private static final Map<Guard, ServerBossEvent> BARS = new HashMap<>();
 
     static RelicItem.Kind relic(Culture c) {
@@ -69,6 +71,8 @@ public final class Chiefs {
             case PLAINS -> RelicItem.Kind.STANDARD;
             case WILD -> RelicItem.Kind.PACK;
             case SEA -> RelicItem.Kind.TIDE;
+            case ASH -> RelicItem.Kind.EMBER;
+            case VOID -> RelicItem.Kind.RIFT;
         };
     }
 
@@ -93,12 +97,14 @@ public final class Chiefs {
                 case FOREST -> Items.IRON_AXE;
                 case SNOW -> Items.DIAMOND_AXE;
                 case WILD -> Items.IRON_SWORD;
+                case ASH -> Items.NETHERITE_AXE;
+                case VOID -> Items.NETHERITE_SWORD;
                 default -> Items.DIAMOND_SWORD;
             };
             g.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(blade));
             g.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(ModItems.relic(relic(b.culture))));
             Kin.dress(g, b, 0, false);
-            Item[] kit = b.culture == Culture.PLAINS || b.culture == Culture.SNOW ? new Item[]{Items.IRON_HELMET, Items.IRON_CHESTPLATE, Items.IRON_LEGGINGS, Items.IRON_BOOTS}
+            Item[] kit = b.culture == Culture.ASH || b.culture == Culture.VOID ? new Item[]{Items.DIAMOND_HELMET, Items.NETHERITE_CHESTPLATE, Items.DIAMOND_LEGGINGS, Items.DIAMOND_BOOTS} : b.culture == Culture.PLAINS || b.culture == Culture.SNOW ? new Item[]{Items.IRON_HELMET, Items.IRON_CHESTPLATE, Items.IRON_LEGGINGS, Items.IRON_BOOTS}
                     : new Item[]{Items.LEATHER_HELMET, Items.CHAINMAIL_CHESTPLATE, Items.CHAINMAIL_LEGGINGS, Items.LEATHER_BOOTS};
             EquipmentSlot[] on = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
             for (int i = 0; i < 4; i++) g.setItemSlot(on[i], new ItemStack(kit[i]));
@@ -178,6 +184,8 @@ public final class Chiefs {
             case PLAINS -> Blocks.STONE_BRICKS;
             case WILD -> Blocks.COBBLED_DEEPSLATE;
             case SEA -> Blocks.PRISMARINE_BRICKS;
+            case ASH -> Blocks.POLISHED_BLACKSTONE_BRICKS;
+            case VOID -> Blocks.END_STONE_BRICKS;
         }, post = b.culture == Culture.DESERT ? Blocks.ACACIA_LOG : b.culture == Culture.PLAINS ? Blocks.OAK_LOG : Blocks.SPRUCE_LOG;
         for (int x = -3; x <= 3; x++) for (int z = -3; z <= 3; z++) for (int y = -1; y <= 3; y++) {
             boolean shell = Math.abs(x) == 3 || Math.abs(z) == 3 || y == -1 || y == 3;

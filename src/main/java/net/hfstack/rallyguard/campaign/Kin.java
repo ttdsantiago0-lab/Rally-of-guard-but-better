@@ -68,6 +68,8 @@ public final class Kin {
             case SNOW -> Schools.School.FROST;
             case PLAINS -> Schools.School.LIFE;
             case WILD, SEA -> Schools.School.STORM;
+            case ASH -> Schools.School.FIRE;
+            case VOID -> Schools.School.ARCANE;
         };
     }
 
@@ -96,7 +98,9 @@ public final class Kin {
             Culture.SNOW, new String[]{"minecraft:polar_bear"},
             Culture.PLAINS, new String[]{"minecraft:horse"},
             Culture.WILD, new String[]{"alexsmobs:grizzly_bear", "minecraft:horse"},
-            Culture.SEA, new String[]{"minecraft:horse"});
+            Culture.SEA, new String[]{"minecraft:horse"},
+            Culture.ASH, new String[]{"minecraft:zombie_horse"},
+            Culture.VOID, new String[]{"iceandfire:hippogryph", "minecraft:skeleton_horse"});
 
     /** Every other desert rider is on a horse, the rest on camels; elsewhere only the elite rides. */
     static boolean rides(Bands.Band b, int i) {
@@ -153,6 +157,8 @@ public final class Kin {
                 case SNOW -> arm(g, new ItemStack(Items.IRON_AXE), new ItemStack(Items.SHIELD), Items.IRON_HELMET, Items.IRON_CHESTPLATE, Items.LEATHER_LEGGINGS, Items.LEATHER_BOOTS);
                 case PLAINS -> arm(g, new ItemStack(Items.IRON_SWORD), new ItemStack(Items.SHIELD), Items.IRON_HELMET, Items.IRON_CHESTPLATE, Items.IRON_LEGGINGS, Items.IRON_BOOTS);
                 case SEA -> arm(g, new ItemStack(ModItems.GLADIUS.get()), new ItemStack(ModItems.NET.get()), Items.AIR, Items.CHAINMAIL_CHESTPLATE, Items.LEATHER_LEGGINGS, Items.LEATHER_BOOTS);
+                case ASH -> arm(g, new ItemStack(Items.NETHERITE_AXE), new ItemStack(Items.GOLDEN_APPLE, 2), Items.IRON_HELMET, Items.DIAMOND_CHESTPLATE, Items.IRON_LEGGINGS, Items.IRON_BOOTS);
+                case VOID -> arm(g, new ItemStack(Items.DIAMOND_SWORD), new ItemStack(Items.GOLDEN_APPLE, 2), Items.DIAMOND_HELMET, Items.DIAMOND_CHESTPLATE, Items.DIAMOND_LEGGINGS, Items.DIAMOND_BOOTS);
                 case WILD -> arm(g, new ItemStack(Items.IRON_AXE), new ItemStack(Items.STONE_AXE), Items.AIR, Items.CHAINMAIL_CHESTPLATE, Items.LEATHER_LEGGINGS, Items.LEATHER_BOOTS);
             }
             return;
@@ -164,6 +170,8 @@ public final class Kin {
             case PLAINS -> i % 3 == 0 ? Items.CROSSBOW : Items.IRON_SWORD;
             case WILD -> i % 2 == 0 ? Items.STONE_SWORD : Items.BOW;
             case SEA -> i % 3 == 0 ? Items.CROSSBOW : Items.IRON_SWORD;
+            case ASH -> i % 3 == 0 ? Items.CROSSBOW : i % 3 == 1 ? Items.DIAMOND_AXE : Items.GOLDEN_SWORD;
+            case VOID -> i % 2 == 0 ? Items.BOW : Items.DIAMOND_SWORD;
         };
         boolean shoots = hand == Items.BOW || hand == Items.CROSSBOW;
         ItemStack off = bomber ? new ItemStack(Items.TNT, 4) : shoots ? new ItemStack(Items.ARROW, 48) : b.culture == Culture.PLAINS ? new ItemStack(Items.SHIELD) : ItemStack.EMPTY;
@@ -172,6 +180,7 @@ public final class Kin {
             case PLAINS -> new Item[]{Items.IRON_HELMET, Items.CHAINMAIL_CHESTPLATE};
             case DESERT -> new Item[]{Items.LEATHER_HELMET, Items.CHAINMAIL_CHESTPLATE};
             case WILD, SEA -> new Item[]{Items.AIR, Items.LEATHER_CHESTPLATE};
+            case ASH, VOID -> new Item[]{Items.IRON_HELMET, Items.IRON_CHESTPLATE};
         };
         arm(g, new ItemStack(hand), off, kit[0], kit[1], Items.AIR, Items.AIR);
     }
@@ -206,6 +215,10 @@ public final class Kin {
                 e.setTicksFrozen(Math.min(e.getTicksRequiredToFreeze() + 60, e.getTicksFrozen() + 60));
                 e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 0), g);
             }
+            case ASH -> e.igniteForSeconds(4.0F);
+            case VOID -> {
+                if (g.getRandom().nextInt(4) == 0) e.addEffect(new MobEffectInstance(MobEffects.LEVITATION, 30, 1), g);
+            }
             case PLAINS, WILD, SEA -> {
             }
         }
@@ -214,7 +227,15 @@ public final class Kin {
     /** The host holds together: a sixth less damage with three of theirs at their side. The wolves are worst when they bleed. */
     @SubscribeEvent
     public void onHurt(LivingIncomingDamageEvent event) {
-        if (trait(event.getEntity()) == Culture.PLAINS && event.getEntity().level() instanceof ServerLevel level) {
+        Culture own = trait(event.getEntity());
+        if (own == Culture.ASH && event.getSource().is(net.minecraft.tags.DamageTypeTags.IS_FIRE)) event.setCanceled(true); // born in it
+        if (own == Culture.VOID && event.getEntity() instanceof Guard v && !v.isPassenger() && event.getSource().getEntity() != null && v.getRandom().nextInt(5) == 0) { // it wasn't there any more
+            for (int i = 0; i < 6; i++) if (v.randomTeleport(v.getX() + v.getRandom().nextInt(13) - 6, v.getY() + v.getRandom().nextInt(3), v.getZ() + v.getRandom().nextInt(13) - 6, true)) {
+                event.setCanceled(true);
+                return;
+            }
+        }
+        if (own == Culture.PLAINS && event.getEntity().level() instanceof ServerLevel level) {
             var owner = GuardOwnership.getOwner(event.getEntity());
             if (owner != null && level.getEntitiesOfClass(Guard.class, event.getEntity().getBoundingBox().inflate(6.0D), x -> x.isAlive() && x != event.getEntity() && GuardOwnership.isOwnedBy(x, owner)).size() >= 3) event.setAmount(event.getAmount() * 0.84F);
         }
@@ -279,6 +300,8 @@ public final class Kin {
             case SNOW -> new Arms(DyeColor.WHITE, new Object[]{BannerPatterns.GRADIENT, DyeColor.LIGHT_BLUE, BannerPatterns.CROSS, DyeColor.CYAN, BannerPatterns.RHOMBUS_MIDDLE, DyeColor.WHITE});
             case PLAINS -> new Arms(DyeColor.RED, new Object[]{BannerPatterns.HALF_VERTICAL, DyeColor.WHITE, BannerPatterns.STRAIGHT_CROSS, DyeColor.YELLOW, BannerPatterns.BORDER, DyeColor.YELLOW});
             case WILD -> new Arms(DyeColor.GRAY, new Object[]{BannerPatterns.STRIPE_DOWNLEFT, DyeColor.BLACK, BannerPatterns.STRIPE_DOWNRIGHT, DyeColor.BLACK, BannerPatterns.SKULL, DyeColor.WHITE});
+            case ASH -> new Arms(DyeColor.BLACK, new Object[]{BannerPatterns.GRADIENT_UP, DyeColor.RED, BannerPatterns.TRIANGLE_BOTTOM, DyeColor.ORANGE, BannerPatterns.PIGLIN, DyeColor.ORANGE});
+            case VOID -> new Arms(DyeColor.PURPLE, new Object[]{BannerPatterns.GRADIENT, DyeColor.BLACK, BannerPatterns.GRADIENT_UP, DyeColor.BLACK, BannerPatterns.CIRCLE_MIDDLE, DyeColor.MAGENTA, BannerPatterns.RHOMBUS_MIDDLE, DyeColor.WHITE});
             case SEA -> new Arms(DyeColor.BLACK, new Object[]{BannerPatterns.TRIANGLES_BOTTOM, DyeColor.CYAN, BannerPatterns.STRIPE_BOTTOM, DyeColor.CYAN, BannerPatterns.SKULL, DyeColor.WHITE});
         };
     }
@@ -319,6 +342,8 @@ public final class Kin {
             case SNOW -> new Block[]{Blocks.PACKED_ICE, Blocks.PACKED_ICE, Blocks.BLUE_ICE, Blocks.PACKED_ICE, Blocks.SOUL_LANTERN};
             case PLAINS -> new Block[]{Blocks.STONE_BRICKS, Blocks.CHISELED_STONE_BRICKS, Blocks.OAK_FENCE, Blocks.OAK_FENCE};
             case SEA -> new Block[]{Blocks.DARK_PRISMARINE, Blocks.STRIPPED_OAK_LOG, Blocks.PRISMARINE_BRICKS, Blocks.BARREL, Blocks.SEA_LANTERN};
+            case ASH -> new Block[]{Blocks.BASALT, Blocks.CHISELED_POLISHED_BLACKSTONE, Blocks.BASALT, Blocks.GILDED_BLACKSTONE, Blocks.SHROOMLIGHT};
+            case VOID -> new Block[]{Blocks.OBSIDIAN, Blocks.PURPUR_PILLAR, Blocks.CRYING_OBSIDIAN, Blocks.PURPUR_PILLAR, Blocks.DRAGON_HEAD};
             case WILD -> new Block[]{Blocks.BONE_BLOCK, Blocks.BONE_BLOCK, Blocks.MUD_BRICKS, Blocks.BONE_BLOCK, Blocks.SKELETON_SKULL};
         };
         int y = 0;

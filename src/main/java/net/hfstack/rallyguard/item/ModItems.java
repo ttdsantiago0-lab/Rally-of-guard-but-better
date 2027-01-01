@@ -77,6 +77,8 @@ public final class ModItems {
     public static final DeferredHolder<Item, net.hfstack.rallyguard.power.RelicItem> SIMOOM_JAR = relic("simoom_jar", net.hfstack.rallyguard.power.RelicItem.Kind.STORM);
     public static final DeferredHolder<Item, net.hfstack.rallyguard.power.RelicItem> FROST_HEART = relic("frost_heart", net.hfstack.rallyguard.power.RelicItem.Kind.FROST);
     public static final DeferredHolder<Item, net.hfstack.rallyguard.power.RelicItem> WAR_STANDARD = relic("war_standard", net.hfstack.rallyguard.power.RelicItem.Kind.STANDARD);
+    public static final DeferredHolder<Item, net.hfstack.rallyguard.power.RelicItem> EMBER_CROWN = relic("ember_brazier", net.hfstack.rallyguard.power.RelicItem.Kind.EMBER);
+    public static final DeferredHolder<Item, net.hfstack.rallyguard.power.RelicItem> RIFT_EYE = relic("rift_eye", net.hfstack.rallyguard.power.RelicItem.Kind.RIFT);
     public static final DeferredHolder<Item, net.hfstack.rallyguard.power.RelicItem> TIDE_SHELL = relic("tide_shell", net.hfstack.rallyguard.power.RelicItem.Kind.TIDE);
     public static final DeferredHolder<Item, net.hfstack.rallyguard.power.RelicItem> PACK_TOTEM = relic("pack_totem", net.hfstack.rallyguard.power.RelicItem.Kind.PACK);
     public static final DeferredHolder<Item, net.hfstack.rallyguard.power.BoneStaffItem> BONE_STAFF = REGISTER.register("bone_staff", net.hfstack.rallyguard.power.BoneStaffItem::new);
@@ -195,6 +197,8 @@ public final class ModItems {
             case STANDARD -> WAR_STANDARD;
             case PACK -> PACK_TOTEM;
             case TIDE -> TIDE_SHELL;
+            case EMBER -> EMBER_CROWN;
+            case RIFT -> RIFT_EYE;
         }).get();
     }
 
