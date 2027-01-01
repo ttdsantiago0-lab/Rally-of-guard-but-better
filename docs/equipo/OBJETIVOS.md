@@ -53,6 +53,7 @@ a lo de abajo.
 - Temporal hasta 2026-11-21T00:00Z: orquestador 32, ejecutor 40, analista 48, espera 15
 - Temporal hasta 2026-11-30T00:00Z: orquestador 32, ejecutor 48, analista 60, espera 10
 - Parada hasta 2027-01-01T22:00Z: David, 2026-12-29 ("detén los turnos hasta el viernes a las 5 pm", hora de Bogotá)
+(2027-01-01: el equipo sigue en `pausa: true` mientras el mod se trabaja a mano con David; se reanuda con `pausa: false` cuando él lo diga.)
 (2026-12-27, David: "sé un poco más medido con el uso". Se retira el presupuesto temporal que iba hasta el 31-dic; vale la tabla: 4 / 4 / 5.)
 (2026-11-17, David: "tenemos un montón de tokens hasta el viernes, dale todo lo que necesites". Caduca solo el viernes
 a medianoche UTC. Más turnos no es la meta: cada turno de Fable debe decidir algo que la cola no tenía.)
