@@ -115,6 +115,8 @@ Con motivo propio:
 42. **Nether y End:** el pueblo de la Ceniza tiene campamentos en el Nether. El del Vacío se instala en el End unos días después de que alguien
     llegue y muera el dragón; luego visita de vez en cuando a quien lo despertó. Para verlos ya, con permisos: `/faccion aparecer ceniza` o
     `/faccion aparecer vacio`, estando en esa dimensión.
+43. **Acémila:** un burro, mula o llama tuya con cofre y flechas dentro, y `/acemila` al lado. Va detrás del ejército; quien se queda sin
+    flechas va por ellas. Todo lo de esta lista está también en el panel de campaña, con botones.
 
 **Explosion Overhaul:** ese mod abría cráteres hasta con las explosiones que no deben romper nada (minas, TNT del bombardero, armas
 especiales). Rally ya lo evita para las suyas; las de creepers y TNT normales siguen igual.

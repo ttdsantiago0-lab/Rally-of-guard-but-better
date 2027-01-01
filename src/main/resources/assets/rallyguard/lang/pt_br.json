@@ -1740,5 +1740,21 @@
   "message.rallyguard.campaign.caravan.two": "No máximo duas rotas comerciais",
   "message.rallyguard.campaign.caravan.sold": "Sua caravana vendeu em %s: +%s de Tributo (%s no total). Segue para %s",
   "gui.rallyguard.works.work_ok": "Pronto: veja o chat",
-  "gui.rallyguard.works.work_no": "Não dá: o chat diz por quê"
+  "gui.rallyguard.works.work_no": "Não dá: o chat diz por quê",
+  "message.rallyguard.campaign.pack.none": "Nenhum burro, mula ou lhama sua a 10 blocos",
+  "message.rallyguard.campaign.pack.no_chest": "Falta um baú nas costas",
+  "message.rallyguard.campaign.pack.on": "%s vai com o exército. Ponha flechas ou munição no baú",
+  "message.rallyguard.campaign.pack.off": "%s fica aqui",
+  "message.rallyguard.campaign.panel.spy": "Espionar um jogador ou um bando",
+  "message.rallyguard.campaign.panel.messenger": "Mensageiro a um esquadrão distante: ele marcha até aqui",
+  "message.rallyguard.campaign.panel.mule": "Seu burro ou mula com baú leva flechas para o exército",
+  "message.rallyguard.campaign.panel.seats": "Guardas aos assentos do Create próximos (trem, nave)",
+  "message.rallyguard.campaign.panel.helm": "Um guarda no leme do navio",
+  "message.rallyguard.campaign.panel.round": "Caravana fixa: 10 de Tributo, mercado > mercado",
+  "message.rallyguard.campaign.panel.b.look": "Espionar",
+  "message.rallyguard.campaign.panel.b.bribe": "Subornar",
+  "message.rallyguard.campaign.panel.b.sit": "Subir",
+  "message.rallyguard.campaign.panel.b.follow": "Seguir-me",
+  "message.rallyguard.campaign.panel.b.hunt": "À caça",
+  "message.rallyguard.campaign.panel.b.still": "Parado"
 }

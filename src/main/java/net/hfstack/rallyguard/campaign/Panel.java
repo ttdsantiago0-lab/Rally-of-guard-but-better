@@ -115,6 +115,11 @@ public final class Panel {
         row(Kit.text("panel.battle"), "open", "/batalla");
         row(Kit.text("panel.board"), "board", "/abordar");
         row(Kit.text("panel.ambush"), "hide", "/emboscada");
+        row(Kit.text("panel.spy"), "look", "/espia ver ", "bribe", "/espia sobornar ");
+        row(Kit.text("panel.messenger"), "go", "/mensajero ");
+        row(Kit.text("panel.mule"), "go", "/acemila");
+        if (Seats.ready()) row(Kit.text("panel.seats"), "sit", "/abordo", "off", "/abordo bajar");
+        if (net.neoforged.fml.ModList.get().isLoaded("smallships")) row(Kit.text("panel.helm"), "follow", "/timonel seguir", "hunt", "/timonel ir", "still", "/timonel quieto");
         row(Kit.text("panel.knife", Missions.CONTRACT), "go", "/mision asesinar ");
         row(Kit.text("panel.cancel"), "cancel", "/mision cancelar");
     }
@@ -179,6 +184,7 @@ public final class Panel {
                 if (o == m || !o.dimension.equals(m.dimension)) continue;
                 row(Kit.text("panel.caravan", o.name, Math.round(Kit.flat(o.at(), m.at()))), "send", "/caravana enviar " + Markets.quoted(o.name) + " ");
             }
+            row(Kit.text("panel.round"), "start", "/caravana ruta 10 ", "cancel", "/caravana parar");
         }
         for (Caravans.Caravan v : Caravans.Book.get(level).caravans) {
             if (v.owner.equals(p.getUUID())) row(Kit.text("panel.road", v.to, v.cargo, Math.round(100.0D * v.done / v.length())).withStyle(ChatFormatting.AQUA));

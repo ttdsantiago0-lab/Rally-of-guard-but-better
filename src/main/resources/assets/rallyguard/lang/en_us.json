@@ -1740,5 +1740,21 @@
   "message.rallyguard.campaign.caravan.two": "Two trading rounds at most",
   "message.rallyguard.campaign.caravan.sold": "Your caravan sold in %s: +%s Tribute (%s in all). On to %s",
   "gui.rallyguard.works.work_ok": "Done: read the chat",
-  "gui.rallyguard.works.work_no": "It can't be: the chat says why"
+  "gui.rallyguard.works.work_no": "It can't be: the chat says why",
+  "message.rallyguard.campaign.pack.none": "No donkey, mule or llama of yours within 10 blocks",
+  "message.rallyguard.campaign.pack.no_chest": "It needs a chest on its back",
+  "message.rallyguard.campaign.pack.on": "%s goes with the army. Put arrows or ammunition in its chest",
+  "message.rallyguard.campaign.pack.off": "%s stays here",
+  "message.rallyguard.campaign.panel.spy": "Spy on a player or a band",
+  "message.rallyguard.campaign.panel.messenger": "Messenger to a far squad: it marches here",
+  "message.rallyguard.campaign.panel.mule": "Your donkey or mule with a chest carries arrows for the army",
+  "message.rallyguard.campaign.panel.seats": "Guards to the Create seats near you (train, ship)",
+  "message.rallyguard.campaign.panel.helm": "A guard at the helm of the ship",
+  "message.rallyguard.campaign.panel.round": "Trading round: 10 Tribute, market > market",
+  "message.rallyguard.campaign.panel.b.look": "Spy",
+  "message.rallyguard.campaign.panel.b.bribe": "Bribe",
+  "message.rallyguard.campaign.panel.b.sit": "Aboard",
+  "message.rallyguard.campaign.panel.b.follow": "Follow me",
+  "message.rallyguard.campaign.panel.b.hunt": "Hunt",
+  "message.rallyguard.campaign.panel.b.still": "Stay"
 }

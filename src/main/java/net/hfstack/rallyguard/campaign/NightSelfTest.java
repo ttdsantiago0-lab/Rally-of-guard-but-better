@@ -179,6 +179,7 @@ public final class NightSelfTest {
         people(level);
         sky(level);
         sea(level);
+        pack(level);
         town(level);
         beyond(level);
         if (tick == 1900) end(level);
@@ -361,6 +362,24 @@ public final class NightSelfTest {
         ship(level);
     }
 
+    private Guard spent;
+    private net.minecraft.world.entity.animal.horse.Mule mule;
+
+    private void pack(ServerLevel level) {
+        BlockPos at = SKY.offset(-14, 0, -22);
+        if (tick == 60) {
+            floor(level, at.getX() - 6, at.getZ() - 6, at.getX() + 16, at.getZ() + 6, Blocks.GRASS_BLOCK, 4);
+            spent = guard(level, at, A, new ItemStack(Items.BOW), ItemStack.EMPTY);
+            mule = EntityType.MULE.spawn(level, at.offset(12, 0, 0), MobSpawnType.COMMAND);
+            mule.setTamed(true);
+            mule.setOwnerUUID(A);
+            mule.getSlot(499).set(new ItemStack(Items.CHEST));
+            mule.getSlot(502).set(new ItemStack(Items.ARROW, 64));
+            PackMule.load(mule, true);
+        }
+        if (tick == 420) check("acemila: quien no tiene flechas va por ellas", PackMule.served >= 1 && net.hfstack.rallyguard.combat.Ammo.count(spent, net.hfstack.rallyguard.combat.Ammo.ARROWS) >= 16 && mule.getSlot(502).get().getCount() < 64, PackMule.served, mule.hasChest(), mule.getSlot(502).get(), spent.position(), mule.position(), spent.getOffhandItem());
+    }
+
     private final List<Guard> airmen = new ArrayList<>();
     private BlockPos deck;
 
@@ -498,8 +517,9 @@ public final class NightSelfTest {
             check("End: nadie se instala con el dragon vivo", Beyond.settle(end) == null);
             Kit.TEST_EYES.add(new Vec3(0, 64, 0));
             BlockPos c = null;
-            for (int i = 0; i < 200 && c == null; i++) {
-                BlockPos q = Kit.ground(nether, nether.random.nextInt(81) - 40, nether.random.nextInt(81) - 40);
+            for (int i = 0; i < 900 && c == null; i++) {
+                if (i % 300 == 299) Kit.TEST_EYES.set(Kit.TEST_EYES.size() - 1, new Vec3(0, i < 300 ? 90 : 40, 0)); // one seed in a few has only lava here
+                BlockPos q = Kit.ground(nether, nether.random.nextInt(113) - 56, nether.random.nextInt(113) - 56);
                 if (q != null && Kit.field(nether, q)) c = q;
             }
             check("Nether: hay suelo bajo techo", c != null && c.getY() < 120, c);

@@ -659,10 +659,11 @@ public final class PowersSelfTest {
             check("cota de bestia: suma armadura", bear.getArmorValue() >= 9 && net.hfstack.rallyguard.friends.Gladiators.mail(bear) != null, bear.getArmorValue());
             check("artillero: su papel es el suyo", Powers.role(gunner) == Powers.Role.GUNNER);
             shot = Catapults.bolts;
+            beforeVolley = target.getHealth();
             check("andanada: dispara lo que hay alrededor", Powers.use(level, gunner, A, Powers.Role.GUNNER, target.position()));
         }
         if (t == 560) {
-            check("andanada: hiere", target.getHealth() < 385.0F, target.getHealth());
+            check("andanada: hiere", target.getHealth() < beforeVolley, beforeVolley, target.getHealth());
         }
         if (t > 580) sea(level, t - 580);
     }
@@ -1012,6 +1013,7 @@ public final class PowersSelfTest {
     private final List<Bands.Band> peoples = new ArrayList<>();
     private Mob beast;
     private Guard mine;
+    private float beforeVolley;
     private int ground;
 
     private static boolean hasMod(String id) {

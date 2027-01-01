@@ -1740,5 +1740,21 @@
   "message.rallyguard.campaign.caravan.two": "Máximo dos rutas comerciales",
   "message.rallyguard.campaign.caravan.sold": "Tu caravana vendió en %s: +%s de Tributo (%s en total). Sigue a %s",
   "gui.rallyguard.works.work_ok": "Listo: mira el chat",
-  "gui.rallyguard.works.work_no": "No se puede: el chat dice por qué"
+  "gui.rallyguard.works.work_no": "No se puede: el chat dice por qué",
+  "message.rallyguard.campaign.pack.none": "No hay un burro, mula o llama tuya a 10 bloques",
+  "message.rallyguard.campaign.pack.no_chest": "Le falta un cofre encima",
+  "message.rallyguard.campaign.pack.on": "%s va con el ejército. Ponle flechas o munición en el cofre",
+  "message.rallyguard.campaign.pack.off": "%s se queda aquí",
+  "message.rallyguard.campaign.panel.spy": "Espiar a un jugador o una banda",
+  "message.rallyguard.campaign.panel.messenger": "Mensajero a una escuadra lejana: marcha hasta aquí",
+  "message.rallyguard.campaign.panel.mule": "Tu burro o mula con cofre lleva flechas para el ejército",
+  "message.rallyguard.campaign.panel.seats": "Guardias a los asientos de Create cercanos (tren, nave)",
+  "message.rallyguard.campaign.panel.helm": "Un guardia al timón del barco",
+  "message.rallyguard.campaign.panel.round": "Caravana fija: 10 de Tributo, mercado > mercado",
+  "message.rallyguard.campaign.panel.b.look": "Espiar",
+  "message.rallyguard.campaign.panel.b.bribe": "Sobornar",
+  "message.rallyguard.campaign.panel.b.sit": "Subir",
+  "message.rallyguard.campaign.panel.b.follow": "Seguirme",
+  "message.rallyguard.campaign.panel.b.hunt": "A la caza",
+  "message.rallyguard.campaign.panel.b.still": "Quieto"
 }

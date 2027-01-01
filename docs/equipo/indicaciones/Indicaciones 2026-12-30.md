@@ -98,6 +98,26 @@ reales del paquete de David, **sin jugadores**: falta la prueba con dos clientes
 | Oficio de ingeniero | `campaign/Trade`, `Grand` (cuadrillas) | peleando no pasa de rango 2; el resto sale de construir. Rango = obras nuevas, más barato, más rápido. Hasta 8 en una obra, martillando | números |
 | Artillería grande | `campaign/Catapults`, `Bolts` | balista y catapulta más grandes, `/ingeniero trabuquete`: de 26 a 120 bloques; giran poco a poco | |
 | Mapa de guerra | `campaign/WarMapBlock`, `client/WarMapRenderer` | bloque en pared, mesa o piso; juntos forman un mapa de hasta 8 x 6; clic = planificador en ese punto; agachado + clic = escala | |
+
+### Séptima tanda (noche del 1-ene): lo que seguía simple, técnicas, botín, aire, mar, lealtad, Nether y End
+| Qué | Dónde | Cómo se usa | Queda |
+|---|---|---|---|
+| Técnicas de veterano | `power/Techniques` | solas, rango 2 y algo de maestría; nunca al primer golpe | |
+| Armas especiales de otros mods | `power/Arts`, config `weaponArts` | solas; un jugador suplente invisible las usa. `-Drally.artsSweep=list` las prueba una por una | 7 quitadas porque no hacían nada |
+| Botín, almacén común, apego a un arma | `campaign/Spoils` | tras la pelea; los cofres "privado" no se tocan | |
+| Lealtad, diplomacia, espía, mensajero | `campaign/Loyalty`, `Diplomacy`, `Agents` | `/lealtad`, `/faccion fama\|regalo\|pacto\|rehen`, `/espia`, `/mensajero` | con jugadores de verdad |
+| Hipogrifos y anfípteros | `campaign/Wings` | montarlos y dar un enemigo | |
+| Asientos de Create, trenes, naves de Aeronautics | `campaign/Seats` | agacharse + G o `/abordo` | visto en nave; un tren en marcha, no |
+| Cañones, arpón y timón | `campaign/Fleet` | Small Ships; `/timonel` | combate naval entre jugadores |
+| Obras en el planificador, muralla trazada | `campaign/Drafts`, `Walls`, `BattlePlannerScreen` | botón Obras | |
+| Aldeas que crecen, caravana fija, planes aprendidos | `campaign/Growth`, `Caravans`, `force/Lessons` | solas; `/caravana ruta` | |
+| Ceniza (Nether) y Vacío (End) | `campaign/Beyond`, `Kin`, `Forts` | `/faccion aparecer ceniza\|vacio` (operador) | que lleguen solas en una partida larga |
+| Acémila con munición | `campaign/PackMule` | `/acemila` junto a un burro con cofre | |
+| Escudo bajo el fuego | `combat/Brace` | un escudo que para una flecha ya no retrocede; flechas a guardias y jugadores x0,75 | |
+- **Suites nuevas:** `-Drally.nightTest=true` (48 pruebas) y `-Drally.balanceTest=5` (siete contra siete, 26 parejas, 2 min).
+- **Ballestas:** el objetivo de Guard Villagers borraba el blanco cada vez que arrancaba; un guardia con ballesta casi no disparaba (`GuardCrossbowGoalMixin`).
+- **Explosion Overhaul** abre cráteres aunque la explosión diga que no rompe nada; `CraterMixin` lo evita para las nuestras.
+
 - **Partes de la suite por separado:** `-Drally.from=magic|kin|oval|town|sea|trade|plan|craft`. La suite entera tarda unos 13 minutos.
 - **Prueba:** `-Drally.powersTest=true`. **Rendimiento con jugadores simulados:** `-Drally.playersPerf=4` en un mundo normal; deja grabaciones JFR en `/tmp/players-*.jfr`.
 

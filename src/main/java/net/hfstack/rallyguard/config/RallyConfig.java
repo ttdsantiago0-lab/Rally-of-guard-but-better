@@ -184,7 +184,7 @@ public final class RallyConfig {
     public static final ModConfigSpec.IntValue FAR_MOBS;
     public static final ModConfigSpec.BooleanValue WORKS;
     // 2027-01-01
-    public static final ModConfigSpec.BooleanValue TECHNIQUES, ARTS, SPOILS, LOYALTY, DIPLOMACY, WINGS, SEATS, SHIP_GUNS, SPIES, GROWTH, LESSONS, DIMENSIONS;
+    public static final ModConfigSpec.BooleanValue TECHNIQUES, ARTS, SPOILS, LOYALTY, DIPLOMACY, WINGS, SEATS, SHIP_GUNS, SPIES, GROWTH, LESSONS, DIMENSIONS, PACK_MULES;
     public static final ModConfigSpec.DoubleValue ARROWS_AT_GUARDS;
     public static final ModConfigSpec.BooleanValue CROWDED_ARCHERS;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> WEAPON_ARTS;
@@ -828,6 +828,7 @@ public final class RallyConfig {
         SEATS = b.comment("Guards take the seats of Create: trains, contraptions, airships").define("createSeats", true);
         SHIP_GUNS = b.comment("Guards aboard fire the ship's cannons and harpoons, and one of them can steer").define("shipGuns", true);
         SPIES = b.comment("/mision espiar and sobornar, and messengers").define("spies", true);
+        PACK_MULES = b.comment("/acemila: a donkey or mule with a chest goes with the army and gives out its arrows").define("packMules", true);
         GROWTH = b.comment("A protected village of Rally's grows by itself").define("villageGrowth", true);
         LESSONS = b.comment("Armies and bands remember which plan worked against whom").define("lessons", true);
         DIMENSIONS = b.comment("Peoples of the Nether and, some days after somebody has reached it, of the End").define("otherDimensions", true);
