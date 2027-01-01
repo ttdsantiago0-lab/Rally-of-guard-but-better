@@ -1,5 +1,6 @@
 package net.hfstack.rallyguard.campaign;
 
+import net.hfstack.rallyguard.compat.Claims;
 import net.hfstack.rallyguard.config.RallyConfig;
 import net.hfstack.rallyguard.contract.GuardOwnership;
 import net.hfstack.rallyguard.contract.HqRegistry;
@@ -53,13 +54,24 @@ public final class Growth {
         }
     }
 
+    private static final Hamlet.House[] NEXT = {Hamlet.House.CASA, Hamlet.House.HUERTO, Hamlet.House.HERRERIA, Hamlet.House.CASONA, Hamlet.House.BIBLIOTECA, Hamlet.House.PUESTOS, Hamlet.House.CASA, Hamlet.House.CAPILLA, Hamlet.House.TABERNA, Hamlet.House.GRANJA,
+            Hamlet.House.CASONA, Hamlet.House.TALLER, Hamlet.House.FUENTE, Hamlet.House.CASA, Hamlet.House.ESTABLO, Hamlet.House.TORRE};
+
+    /** Ten buildings; in a village whose bell stands on claimed land, as many as the land around it allows, up to 24. */
+    private static int most(ServerLevel level, UUID owner, BlockPos heart) {
+        if (!owner.equals(Claims.of(level, heart))) return MOST;
+        int n = 0;
+        for (int x = -5; x <= 5; x++) for (int z = -5; z <= 5; z++) if (owner.equals(Claims.of(level, heart.offset(x * 16, 0, z * 16)))) n++;
+        return Math.clamp(n / 2, 4, 24);
+    }
+
     static boolean morning(ServerLevel level, UUID owner, BlockPos heart, int[] s) {
         long guards = level.getEntitiesOfClass(Guard.class, new AABB(heart).inflate(56.0D, 24.0D, 56.0D), g -> g.isAlive() && GuardOwnership.isOwnedBy(g, owner)).size();
         int people = level.getEntitiesOfClass(AbstractVillager.class, new AABB(heart).inflate(56.0D, 24.0D, 56.0D), v -> v.isAlive() && !net.hfstack.rallyguard.compat.McaMobCompat.standIn(v)).size();
-        if (guards < 3 || people < 4 || s[1] >= MOST) return false;
+        if (guards < 3 || people < 4 || s[1] >= most(level, owner, heart)) return false;
         s[0] += guards >= 8 ? 2 : 1;
         if (s[0] < ENOUGH) return false;
-        Hamlet.House what = s[1] % 4 == 1 ? Hamlet.House.GRANJA : s[1] == 2 ? Hamlet.House.HERRERIA : s[1] == 4 ? Hamlet.House.BIBLIOTECA : s[1] == 6 ? Hamlet.House.TABERNA : Hamlet.House.CASA;
+        Hamlet.House what = NEXT[s[1] % NEXT.length];
         if (!build(level, owner, heart, what)) return false;
         s[0] = 0;
         s[1]++;
@@ -74,15 +86,18 @@ public final class Growth {
     }
 
     static boolean build(ServerLevel level, UUID owner, BlockPos heart, Hamlet.House what) {
-        for (int i = 0; i < 60; i++) {
+        boolean claimed = owner.equals(Claims.of(level, heart));
+        for (int i = 0; i < 160; i++) {
             double a = i * 2.39996D, r = 14.0D + Math.sqrt(i) * 5.0D;
             BlockPos q = BlockPos.containing(heart.getX() + Math.cos(a) * r, 0, heart.getZ() + Math.sin(a) * r);
             if (!level.isPositionEntityTicking(q)) continue;
-            BlockPos base = plot(level, q);
+            UUID whose = Claims.of(level, q);
+            if (claimed ? !owner.equals(whose) : whose != null && !owner.equals(whose)) continue; // on their own land, and never on somebody else's
+            BlockPos base = plot(level, q, Math.max(what.rx, what.rz) + 2);
             if (base == null || Math.abs(base.getY() - heart.getY()) > 8) continue;
             Direction face = Direction.getNearest(heart.getX() - q.getX(), 0, heart.getZ() - q.getZ());
-            Grand.raise(level, base, Hamlet.house(Bands.culture(level, base), what, face), () -> {
-                Hamlet.move(level, base.relative(face, 6), what == Hamlet.House.CASA ? 2 : 1);
+            Grand.raise(level, base, Hamlet.house(Bands.culture(level, base), what, face, base.asLong()), () -> {
+                Hamlet.move(level, base.relative(face, what.rz + 2), what.people);
                 Kit.tell(level.getServer(), owner, Kit.text("growth.house", Kit.text("house." + what.name().toLowerCase(java.util.Locale.ROOT))).withStyle(ChatFormatting.GREEN));
             });
             return true;
@@ -91,9 +106,9 @@ public final class Growth {
     }
 
     /** Level, dry and nobody's, five blocks each way and a little room around. */
-    private static BlockPos plot(ServerLevel level, BlockPos q) {
+    private static BlockPos plot(ServerLevel level, BlockPos q, int r) {
         int low = 999, high = -999;
-        for (int x = -6; x <= 6; x += 2) for (int z = -6; z <= 6; z += 2) {
+        for (int x = -r; x <= r; x += 2) for (int z = -r; z <= r; z += 2) {
             int y = level.getHeight(Heightmap.Types.WORLD_SURFACE, q.getX() + x, q.getZ() + z);
             var s = level.getBlockState(new BlockPos(q.getX() + x, y - 1, q.getZ() + z));
             if (!s.getFluidState().isEmpty() || !Grand.natural(s) || s.is(net.minecraft.tags.BlockTags.LOGS) || s.is(net.minecraft.tags.BlockTags.LEAVES) || s.is(net.minecraft.tags.BlockTags.CROPS)) return null;

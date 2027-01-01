@@ -165,6 +165,11 @@ public final class Kit {
         return true;
     }
 
+    /** A camp of a band that is this player's enemy. */
+    public static boolean enemyCamp(ServerLevel level, Vec3 at, UUID owner, double r) {
+        return Bands.within(level, at, r).stream().anyMatch(b -> !b.id.equals(owner) && net.hfstack.rallyguard.friends.WarRegistry.atWar(level, owner, b.id));
+    }
+
     public static double flat(Vec3 a, Vec3 b) {
         double dx = a.x - b.x, dz = a.z - b.z;
         return Math.sqrt(dx * dx + dz * dz);

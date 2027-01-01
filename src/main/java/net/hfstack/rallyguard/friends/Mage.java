@@ -1,6 +1,7 @@
 package net.hfstack.rallyguard.friends;
 
 import com.mojang.logging.LogUtils;
+import net.hfstack.rallyguard.campaign.Kit;
 import net.hfstack.rallyguard.config.RallyConfig;
 import net.hfstack.rallyguard.contract.GuardOwnership;
 import net.hfstack.rallyguard.event.GuardStanceHandler;
@@ -110,7 +111,7 @@ public final class Mage {
         if (book.isEmpty() || owner == null || !available()) return false;
         try {
             Object spell = casterSpell.invoke(casterFrom.invoke(null, book));
-            if (spell == null || (boolean) spellEmpty.invoke(spell)) return false;
+            if (spell == null || (boolean) spellEmpty.invoke(spell)) return repertoire(level, g, owner); // nothing written: what it knows
             boolean support = false;
             for (Object id : (List<?>) spellIds.invoke(spell)) {
                 String glyph = ((ResourceLocation) id).getPath();
@@ -137,6 +138,94 @@ public final class Mage {
         } catch (ReflectiveOperationException e) {
             LOG.warn("[rallyguard] a guard's spell failed, mages are off until restart: {}", String.valueOf(e.getCause() == null ? e : e.getCause()));
             cast = null;
+            return false;
+        }
+    }
+
+    // ==== What they know by themselves (2027-01-01, David: "que los magos realmente puedan utilizar los hechizos de Ars de manera divertida") ====
+
+    /** School, rank from which it is known, its glyphs. None of them changes a block; real glyphs, with the mod's own colours and rules. */
+    private record Known(net.hfstack.rallyguard.power.Schools.School school, int rank, String name, String... glyphs) {
+    }
+
+    private static final List<Known> KNOWN = List.of(
+            new Known(net.hfstack.rallyguard.power.Schools.School.ARCANE, 0, "missile", "projectile", "harm", "amplify"),
+            new Known(net.hfstack.rallyguard.power.Schools.School.ARCANE, 2, "volley", "projectile", "split", "split", "harm", "hex"),
+            new Known(net.hfstack.rallyguard.power.Schools.School.FIRE, 0, "flare", "projectile", "harm", "ignite", "flare"),
+            new Known(net.hfstack.rallyguard.power.Schools.School.FIRE, 2, "volcano", "projectile", "launch", "ignite", "delay", "flare", "aoe"),
+            new Known(net.hfstack.rallyguard.power.Schools.School.FROST, 0, "shard", "projectile", "freeze", "cold_snap"),
+            new Known(net.hfstack.rallyguard.power.Schools.School.FROST, 2, "prison", "projectile", "snare", "freeze", "cold_snap", "amplify"),
+            new Known(net.hfstack.rallyguard.power.Schools.School.STORM, 0, "gust", "projectile", "launch", "amplify", "wind_shear"),
+            new Known(net.hfstack.rallyguard.power.Schools.School.STORM, 2, "thunder", "projectile", "snare", "delay", "lightning"),
+            new Known(net.hfstack.rallyguard.power.Schools.School.EARTH, 0, "stone", "projectile", "harm", "gust"),
+            new Known(net.hfstack.rallyguard.power.Schools.School.EARTH, 2, "fall", "projectile", "launch", "amplify", "delay", "gravity", "harm"),
+            new Known(net.hfstack.rallyguard.power.Schools.School.EARTH, 3, "fangs", "projectile", "fangs", "amplify"),
+            new Known(net.hfstack.rallyguard.power.Schools.School.LIFE, 0, "mend", "projectile", "heal", "amplify"));
+
+    private static Method glyph;
+    private static Constructor<?> written;
+    public static final java.util.Set<String> USED = new java.util.TreeSet<>();
+
+    public static boolean knows() {
+        return available() && RallyConfig.on(RallyConfig.ARS_REPERTOIRE);
+    }
+
+    /** Real spells of its school, the last it learnt more often; a friend's wounds first for a mage of life. */
+    public static boolean repertoire(ServerLevel level, Guard g, UUID owner) {
+        if (!knows()) return false;
+        var school = net.hfstack.rallyguard.power.Schools.of(g);
+        int rank = Veterancy.rank(g);
+        List<Known> mine = KNOWN.stream().filter(k -> k.school == school && k.rank <= rank).toList();
+        if (mine.isEmpty()) return false;
+        Known k = mine.size() > 1 && level.random.nextInt(5) < 2 ? mine.getFirst() : mine.get(mine.size() - 1 - (mine.size() > 2 ? level.random.nextInt(2) : 0));
+        return speak(level, g, owner, k);
+    }
+
+    public static List<String> names() {
+        return KNOWN.stream().map(Known::name).toList();
+    }
+
+    public static boolean speak(ServerLevel level, Guard g, UUID owner, String name) {
+        return KNOWN.stream().filter(k -> k.name.equals(name)).findFirst().map(k -> knows() && speak(level, g, owner, k)).orElse(false);
+    }
+
+    private static boolean speak(ServerLevel level, Guard g, UUID owner, Known k) {
+        try {
+            if (glyph == null) {
+                glyph = Class.forName("com.hollingsworth.arsnouveau.api.registry.GlyphRegistry").getMethod("getSpellPart", ResourceLocation.class);
+                written = Class.forName("com.hollingsworth.arsnouveau.api.spell.Spell").getConstructor(List.class);
+            }
+            List<Object> parts = new java.util.ArrayList<>();
+            for (String s : k.glyphs) {
+                Object part = glyph.invoke(null, ResourceLocation.fromNamespaceAndPath("ars_nouveau", "glyph_" + s));
+                if (part == null) {
+                    LOG.warn("[rallyguard] Ars Nouveau has no glyph {}", s);
+                    return false; // another version: that one isn't there
+                }
+                parts.add(part);
+            }
+            boolean heals = k.name.equals("mend"), self = k.glyphs[0].equals("self");
+            LivingEntity at = heals ? wounded(level, g, owner) : target(level, g, owner);
+            if (at == null) return false;
+            g.lookAt(EntityAnchorArgument.Anchor.EYES, at.getBoundingBox().getCenter());
+            Object made = resolver.newInstance(context.newInstance(level, written.newInstance(parts), g, livingFrom.invoke(null, g)));
+            if (heals) onHit.invoke(made, level, new net.minecraft.world.phys.EntityHitResult(at));
+            else {
+                net.hfstack.rallyguard.power.Arts.noFire(level, at.blockPosition(), 20);
+                ItemStack book = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("ars_nouveau", "novice_spell_book")).getDefaultInstance();
+                cast.invoke(made, book, level);
+                for (int wait : new int[]{12, 30, 50}) Kit.later(level.getServer(), wait, () -> { // what burns the enemy doesn't burn ours
+                    for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, at.getBoundingBox().inflate(8.0D), e -> e.isOnFire() && friend(level, owner, e))) e.clearFire();
+                });
+            }
+            casts++;
+            USED.add(k.name);
+            g.swing(InteractionHand.MAIN_HAND);
+            net.hfstack.rallyguard.power.Techniques.sign(level, g, net.hfstack.rallyguard.power.Powers.text("ars." + k.name));
+            NEXT.put(g, level.getGameTime() + (self ? 600L : 60L + 15L * k.glyphs.length - 8L * Veterancy.rank(g)));
+            return true;
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            LOG.warn("[rallyguard] the spell {} failed: {}", k.name, String.valueOf(e.getCause() == null ? e : e.getCause()));
             return false;
         }
     }
@@ -168,6 +257,14 @@ public final class Mage {
             if (e.distanceTo(t) < SAFETY || e.getBoundingBox().inflate(0.4D).clip(from, to).isPresent()) return null;
         }
         return t;
+    }
+
+    /** A spell that spreads spares the side of whoever cast it. */
+    @SubscribeEvent
+    public void onHurt(net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent event) {
+        if (!(event.getSource().getEntity() instanceof Guard g) || event.getSource().is(net.minecraft.world.damagesource.DamageTypes.MOB_ATTACK) || !NEXT.containsKey(g) || !(g.level() instanceof ServerLevel level)) return;
+        UUID owner = GuardOwnership.getOwner(g);
+        if (owner != null && event.getEntity() != g && friend(level, owner, event.getEntity())) event.setCanceled(true);
     }
 
     private static boolean friend(ServerLevel level, UUID owner, LivingEntity e) {

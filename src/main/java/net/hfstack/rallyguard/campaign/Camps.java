@@ -19,7 +19,7 @@ import javax.annotation.Nullable;
  */
 final class Camps {
     static final int FENCED = 8, TOWERED = 11;
-    private static final int RING = 10;
+    static final int RING = 10;
 
     private Camps() {
     }

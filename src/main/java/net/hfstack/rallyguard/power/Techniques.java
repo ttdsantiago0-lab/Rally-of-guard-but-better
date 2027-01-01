@@ -102,7 +102,7 @@ public final class Techniques {
     }
 
     private static int rest(Guard g) {
-        return 360 - 30 * Math.min(5, Veterancy.rank(g));
+        return (360 - 30 * Math.min(5, Veterancy.rank(g))) * (Veterancy.hasRare(g, net.hfstack.rallyguard.veterancy.RareTrait.WEAPON_MASTER) ? 3 : 4) / 4;
     }
 
     @SubscribeEvent

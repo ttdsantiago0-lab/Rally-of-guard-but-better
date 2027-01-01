@@ -33,10 +33,27 @@ import java.util.UUID;
 final class Hamlet {
     static final int REACH = 27;
 
-    enum House {CASA, HERRERIA, TABERNA, BIBLIOTECA, GRANJA, ESTABLO, TALLER}
+    /** Those of two floors or more, and the open ones, are drawn by {@link Quarter}. */
+    enum House {
+        CASA(4, 4, 2), HERRERIA(4, 4, 1), TABERNA(4, 4, 1), BIBLIOTECA(4, 4, 1), GRANJA(4, 4, 1), ESTABLO(4, 4, 0), TALLER(4, 4, 1),
+        CASONA(5, 5, 4), CUARTEL(5, 7, 0), CAPILLA(4, 8, 1), TORRE(3, 3, 0), PUESTOS(6, 3, 1), FUENTE(4, 4, 0), HUERTO(5, 5, 0);
+
+        final int rx, rz, people;
+
+        House(int rx, int rz, int people) {
+            this.rx = rx;
+            this.rz = rz;
+            this.people = people;
+        }
+
+        /** What it costs beside a plain house. */
+        int times() {
+            return this == CASONA || this == CUARTEL ? 2 : this == CAPILLA ? 3 : 1;
+        }
+    }
 
     /** Draws as if everything looked north, and turns it. */
-    private record Frame(Plan p, int ox, int oz, Rotation turn) {
+    record Frame(Plan p, int ox, int oz, Rotation turn) {
         void set(int x, int y, int z, BlockState s) {
             BlockPos q = new BlockPos(x, 0, z).rotate(turn);
             p.set(ox + q.getX(), y, oz + q.getZ(), s.rotate(turn));
@@ -50,7 +67,7 @@ final class Hamlet {
     private Hamlet() {
     }
 
-    private static Rotation turn(Direction front) {
+    static Rotation turn(Direction front) {
         return switch (front) {
             case EAST -> Rotation.CLOCKWISE_90;
             case SOUTH -> Rotation.CLOCKWISE_180;
@@ -60,27 +77,36 @@ final class Hamlet {
     }
 
     static Plan house(Culture c, House kind, Direction front) {
+        return house(c, kind, front, 0L);
+    }
+
+    /** {@code seed}: where it stands. No two alike, and the same one always there. */
+    static Plan house(Culture c, House kind, Direction front, long seed) {
         Plan p = new Plan();
-        p.reach = 6;
-        house(p, Stone.of(c), c, 0, 0, front, kind);
+        p.reach = Math.max(kind.rx, kind.rz) + 2;
+        if (kind.ordinal() >= House.CASONA.ordinal()) Quarter.draw(p, Stone.of(c), c, 0, 0, front, kind, seed);
+        else house(p, Stone.of(c), c, 0, 0, front, kind, seed);
         return p;
     }
 
-    private static Block door(Stone s) {
+    static Block door(Stone s) {
         return s.wood() == Blocks.ACACIA_PLANKS ? Blocks.ACACIA_DOOR : s.wood() == Blocks.SPRUCE_PLANKS ? Blocks.SPRUCE_DOOR : Blocks.DARK_OAK_DOOR;
     }
 
     /** Nine by nine with its eaves: walls from -3 to 3, the door to the north. */
-    private static void house(Plan p, Stone s, Culture c, int ox, int oz, Direction front, House kind) {
+    private static void house(Plan p, Stone s, Culture c, int ox, int oz, Direction front, House kind, long seed) {
+        net.minecraft.util.RandomSource rnd = net.minecraft.util.RandomSource.create(seed * 31L + 7L);
+        int up = seed == 0L ? 0 : rnd.nextInt(2), look = seed == 0L ? 0 : rnd.nextInt(3), side = seed != 0L && rnd.nextBoolean() ? -1 : 1;
+        Block tiles = seed != 0L && rnd.nextInt(3) == 0 ? s.trimStairs() : s.woodStairs(), ridge = tiles == s.woodStairs() ? s.wood() : s.trim(), cap = tiles == s.woodStairs() ? s.woodSlab() : s.trimSlab();
         Frame f = new Frame(p, ox, oz, turn(front));
         boolean flat = c == Culture.DESERT, open = kind == House.ESTABLO || kind == House.HERRERIA;
-        for (int x = -4; x <= 4; x++) for (int z = -4; z <= 4; z++) for (int y = 0; y <= 9; y++) f.set(x, y, z, Blocks.AIR);
+        for (int x = -4; x <= 4; x++) for (int z = -4; z <= 4; z++) for (int y = 0; y <= 10; y++) f.set(x, y, z, Blocks.AIR);
         for (int x = -3; x <= 3; x++) for (int z = -3; z <= 3; z++) {
             f.set(x, -1, z, kind == House.ESTABLO ? Blocks.COARSE_DIRT : Math.abs(x) == 3 || Math.abs(z) == 3 ? s.trim() : s.wood());
             boolean edge = Math.abs(x) == 3 || Math.abs(z) == 3, corner = Math.abs(x) == 3 && Math.abs(z) == 3;
-            for (int y = 0; y <= 3; y++) {
+            for (int y = 0; y <= 3 + up; y++) {
                 if (corner) f.set(x, y, z, s.log());
-                else if (edge && !(open && z == -3 && y < 3)) f.set(x, y, z, y == 0 ? s.wall(x, y, z) : y == 3 ? s.log().defaultBlockState().setValue(BlockStateProperties.AXIS, Math.abs(x) == 3 ? Direction.Axis.Z : Direction.Axis.X).getBlock() : flat ? s.wall(x, y, z) : (x + z) % 2 == 0 || kind == House.CASA ? s.wood() : s.wall(x, y, z));
+                else if (edge && !(open && z == -3 && y < 3)) f.set(x, y, z, y == 0 ? s.wall(x, y, z) : y == 3 + up ? s.log().defaultBlockState().setValue(BlockStateProperties.AXIS, Math.abs(x) == 3 ? Direction.Axis.Z : Direction.Axis.X).getBlock() : flat ? look == 1 ? s.wall2() : s.wall(x, y, z) : look == 1 ? s.trim() : look == 2 ? s.wall(x, y, z) : (x + z) % 2 == 0 || kind == House.CASA ? s.wood() : s.wall(x, y, z));
             }
         }
         // windows, with a box of something green under those of the front
@@ -103,26 +129,26 @@ final class Hamlet {
         // the roof: a gable from side to side, or a terrace with its awning in the desert
         if (flat) {
             for (int x = -3; x <= 3; x++) for (int z = -3; z <= 3; z++) {
-                f.set(x, 4, z, s.wall2());
-                if (Math.abs(x) == 3 || Math.abs(z) == 3) f.set(x, 5, z, (x + z) % 2 == 0 ? s.trim().defaultBlockState() : Stone.slab(s.trimSlab(), false));
-                if (x >= -2 && x <= 0 && z >= 0 && z <= 2) f.set(x, 7, z, (x + z) % 2 == 0 ? s.cloth() : s.cloth2());
+                f.set(x, 4 + up, z, s.wall2());
+                if (Math.abs(x) == 3 || Math.abs(z) == 3) f.set(x, 5 + up, z, (x + z) % 2 == 0 ? s.trim().defaultBlockState() : Stone.slab(s.trimSlab(), false));
+                if (x >= -2 && x <= 0 && z >= 0 && z <= 2) f.set(x, 7 + up, z, (x + z) % 2 == 0 ? s.cloth() : s.cloth2());
             }
-            for (int x : new int[]{-2, 0}) for (int z : new int[]{0, 2}) for (int y = 5; y <= 6; y++) f.set(x, y, z, s.fence());
+            for (int x : new int[]{-2, 0}) for (int z : new int[]{0, 2}) for (int y = 5; y <= 6; y++) f.set(x, y + up, z, s.fence());
         } else {
             for (int z = -4; z <= 4; z++) for (int x = -4; x <= 4; x++) {
-                int w = Math.abs(x), y = 7 - w;
-                if (w == 0) f.set(0, 8, z, Stone.slab(s.woodSlab(), false));
-                f.set(x, w == 0 ? 7 : y, z, w == 0 ? s.wood().defaultBlockState() : Stone.stair(s.woodStairs(), x < 0 ? Direction.EAST : Direction.WEST, false));
-                if (Math.abs(z) == 3) for (int k = 4; k < y; k++) f.set(x, k, z, k == 5 && w == 0 ? s.glass() : s.wall(x, k, z));
-                if (Math.abs(z) == 4 && w == 4) f.set(x, 3, z, Stone.stair(s.woodStairs(), x < 0 ? Direction.EAST : Direction.WEST, true));
+                int w = Math.abs(x), y = 7 + up - w;
+                if (w == 0) f.set(0, 8 + up, z, Stone.slab(cap, false));
+                f.set(x, y, z, w == 0 ? ridge.defaultBlockState() : Stone.stair(tiles, x < 0 ? Direction.EAST : Direction.WEST, false));
+                if (Math.abs(z) == 3) for (int k = 4 + up; k < y; k++) f.set(x, k, z, k == 5 + up && w == 0 ? s.glass() : s.wall(x, k, z));
+                if (Math.abs(z) == 4 && w == 4) f.set(x, 3 + up, z, Stone.stair(tiles, x < 0 ? Direction.EAST : Direction.WEST, true));
             }
-            f.set(2, 8, 1, Blocks.BRICKS);
-            f.set(2, 7, 1, Blocks.BRICKS);
-            f.set(2, 9, 1, Blocks.CAMPFIRE);
-            f.set(2, 6, 1, Blocks.BRICKS);
+            f.set(2 * side, 8 + up, 1, Blocks.BRICKS);
+            f.set(2 * side, 7 + up, 1, Blocks.BRICKS);
+            f.set(2 * side, 9 + up, 1, Blocks.CAMPFIRE);
+            f.set(2 * side, 6 + up, 1, Blocks.BRICKS);
         }
-        f.set(0, 3, 0, s.light().defaultBlockState().setValue(LanternBlock.HANGING, true));
-        if (!flat) f.set(0, 4, 0, s.wood());
+        f.set(0, 3 + up, 0, s.light().defaultBlockState().setValue(LanternBlock.HANGING, true));
+        if (!flat) f.set(0, 4 + up, 0, s.wood());
         switch (kind) {
             case CASA -> {
                 for (int x = -2; x <= 2; x += 4) bed(f, x, c);
@@ -187,9 +213,8 @@ final class Hamlet {
         bed(f, x, 1, c);
     }
 
-    /** Head to the south. */
-    private static void bed(Frame f, int x, int z, Culture c) {
-        Block b = switch (c) {
+    static Block bedOf(Culture c) {
+        return switch (c) {
             case FOREST -> Blocks.GREEN_BED;
             case DESERT -> Blocks.ORANGE_BED;
             case SNOW -> Blocks.LIGHT_BLUE_BED;
@@ -199,17 +224,44 @@ final class Hamlet {
             case ASH -> Blocks.BLACK_BED;
             case VOID -> Blocks.PURPLE_BED;
         };
-        f.set(x, 0, z, b.defaultBlockState().setValue(BedBlock.FACING, Direction.SOUTH).setValue(BedBlock.PART, BedPart.FOOT));
-        f.set(x, 0, z + 1, b.defaultBlockState().setValue(BedBlock.FACING, Direction.SOUTH).setValue(BedBlock.PART, BedPart.HEAD));
+    }
+
+    private static void bed(Frame f, int x, int z, Culture c) {
+        bed(f, x, 0, z, c);
+    }
+
+    /** Head to the south. */
+    static void bed(Frame f, int x, int y, int z, Culture c) {
+        f.set(x, y, z, bedOf(c).defaultBlockState().setValue(BedBlock.FACING, Direction.SOUTH).setValue(BedBlock.PART, BedPart.FOOT));
+        f.set(x, y, z + 1, bedOf(c).defaultBlockState().setValue(BedBlock.FACING, Direction.SOUTH).setValue(BedBlock.PART, BedPart.HEAD));
     }
 
     static Plan draw(Culture c) {
+        return draw(c, 0L);
+    }
+
+    /** Each village its own: what stands in the square, which trade has which house, how each one looks, and which way it all faces. */
+    static Plan draw(Culture c, long seed) {
+        net.minecraft.util.RandomSource rnd = net.minecraft.util.RandomSource.create(seed * 31L + 11L);
+        Plan p = raw(c, seed, rnd);
+        if (seed == 0L) return p;
+        Rotation turn = Rotation.getRandom(rnd);
+        Plan out = new Plan();
+        out.reach = p.reach;
+        p.blocks.forEach((q, b) -> {
+            BlockPos t = new BlockPos(q.getX(), 0, q.getZ()).rotate(turn);
+            out.set(t.getX(), q.getY(), t.getZ(), b.rotate(turn));
+        });
+        return out;
+    }
+
+    private static Plan raw(Culture c, long seed, net.minecraft.util.RandomSource rnd) {
         Stone s = Stone.of(c);
         Plan p = new Plan();
         p.reach = REACH;
         for (int x = -26; x <= 26; x++) for (int z = -26; z <= 26; z++) {
             if (Math.abs(x) + Math.abs(z) > 44) continue;
-            for (int y = 0; y <= 9; y++) p.set(x, y, z, Blocks.AIR);
+            for (int y = 0; y <= 13; y++) p.set(x, y, z, Blocks.AIR);
             double r = Math.sqrt(x * x + z * z);
             boolean street = Math.abs(x) <= 1 || Math.abs(z) <= 1;
             Block b = r < 7.4D ? (Math.abs(r - 6.6D) < 0.7D ? s.trim() : Math.floorMod(x + z, 2) == 0 ? s.floor() : s.floor2()) : street ? (Math.floorMod(x * 7 + z * 3, 5) == 0 ? s.wall2() : Blocks.DIRT_PATH)
@@ -218,6 +270,10 @@ final class Hamlet {
             if (p.at(x, -2, z) == null) p.set(x, -2, z, c == Culture.DESERT ? Blocks.SANDSTONE : Blocks.DIRT);
         }
         // the well and the bell
+        int heart = seed == 0L ? 0 : rnd.nextInt(3); // a well, a fountain or an old tree
+        if (heart == 1) Quarter.fountain(new Frame(p, 0, 0, Rotation.NONE), s);
+        if (heart == 2) Quarter.tree(new Frame(p, 0, 0, Rotation.NONE), s, rnd);
+        if (heart == 0) {
         for (int x = -2; x <= 2; x++) for (int z = -2; z <= 2; z++) {
             int w = Math.max(Math.abs(x), Math.abs(z));
             if (w == 2) p.set(x, 0, z, Math.abs(x) == Math.abs(z) ? s.trim().defaultBlockState() : Stone.slab(s.trimSlab(), false));
@@ -232,6 +288,7 @@ final class Hamlet {
         }
         p.set(0, 3, 0, Blocks.CHAIN);
         p.set(0, 2, 0, Blocks.CHAIN);
+        }
         p.set(5, 0, 4, s.trim());
         p.set(5, 1, 4, Blocks.BELL);
         p.set(-5, 0, 4, Blocks.BARREL);
@@ -239,10 +296,15 @@ final class Hamlet {
             p.set(i * 2, 0, -6, Stone.stair(s.woodStairs(), Direction.NORTH, false));
         }
         House[] kinds = {House.CASA, House.TABERNA, House.HERRERIA, House.CASA, House.BIBLIOTECA, House.CASA, House.TALLER, House.ESTABLO};
+        if (seed != 0L) {
+            java.util.List<House> l = new java.util.ArrayList<>(java.util.List.of(House.CASA, House.TABERNA, House.HERRERIA, House.CASA, House.BIBLIOTECA, rnd.nextBoolean() ? House.CASA : House.GRANJA, House.TALLER, House.ESTABLO));
+            net.minecraft.Util.shuffle(l, rnd);
+            kinds = l.toArray(House[]::new);
+        }
         // two along each street: those of the north-south one look at it, those of the other too
         int[][] spots = {{6, -13}, {-6, -13}, {6, 13}, {-6, 13}, {17, -6}, {17, 6}, {-17, -6}, {-17, 6}};
         Direction[] look = {Direction.WEST, Direction.EAST, Direction.WEST, Direction.EAST, Direction.SOUTH, Direction.NORTH, Direction.SOUTH, Direction.NORTH};
-        for (int i = 0; i < spots.length; i++) house(p, s, c, spots[i][0], spots[i][1], look[i], kinds[i]);
+        for (int i = 0; i < spots.length; i++) house(p, s, c, spots[i][0], spots[i][1], look[i], kinds[i], seed == 0L ? 0L : rnd.nextLong() | 1L);
         // two fields at the far ends, fenced
         for (int side = -1; side <= 1; side += 2) for (int x = 3; x <= 11; x++) for (int z = 19; z <= 25; z++) {
             int fx = side * x, fz = side * z;

@@ -77,7 +77,7 @@ public final class Bands {
             Culture.SEA, new String[]{"Hermandad de la Marea", "Los Ahogados", "Sal y Pólvora", "Viento en Contra"},
             Culture.ASH, new String[]{"La Brasa Muda", "Hijos del Basalto", "Cadena Roja", "Los Calcinados"},
             Culture.VOID, new String[]{"El Ojo Cerrado", "Los Sin Cielo", "Coro del Vacío", "La Última Orilla"});
-    private static final int MAX_POWER = 14, TOP_POWER = 20, TAKES_TOWN = 9, MAX_TOWNS = 3, HELP = 4, SHOW = 80, KNOWN = 64, NEAR_PLAYER = 1000, MAX_NEAR = 3;
+    private static final int MAX_POWER = 16, TOP_POWER = 28, TAKES_TOWN = 9, MAX_TOWNS = 3, HELP = 4, SHOW = 80, KNOWN = 64, NEAR_PLAYER = 1000, MAX_NEAR = 3;
     static final int ALLY = 14, REST_DAYS = 2;
     private static final long DAY = 24000L, TRUCE = 7 * DAY, ANGER = 3 * DAY, RAID_TICKS = 9000L;
     private static final String MERC = "rallyguard:mercUntil", RAIDER = "rallyguard:raider";
@@ -90,6 +90,9 @@ public final class Bands {
         BlockPos pos = BlockPos.ZERO;
         int power = 4, treasury;
         boolean placed;
+        /** Where the lookouts stand, and whether everybody has been given their duty ({@link Watch}). */
+        final List<BlockPos> posts = new ArrayList<>();
+        boolean posted;
         final Set<UUID> members = new LinkedHashSet<>(), known = new LinkedHashSet<>();
         /** Player -> game time until which there is a truce (or, for a militia, a grudge). */
         final Map<UUID, Long> truce = new HashMap<>(), anger = new HashMap<>();
@@ -296,7 +299,7 @@ public final class Bands {
 
     private static void morning(MinecraftServer server, Book book, long day) {
         if (day % 3 == 0) for (Band b : book.bands.values()) {
-            if (b.parent == null && !b.placed && b.power < Math.min(TOP_POWER, MAX_POWER + 2 * towns(book, b).size())) b.power++;
+            if (b.parent == null && !b.placed && b.power < Math.min(TOP_POWER, MAX_POWER + 4 * towns(book, b).size())) b.power++;
         }
         for (Band b : book.bands.values()) if (b.parent != null) b.treasury = Math.min(PLUNDER, b.treasury + 2); // what the village gives them
         if (!server.getPlayerList().getPlayers().isEmpty()) politics(server, book);
@@ -446,11 +449,11 @@ public final class Bands {
             b.treasury = 0;
             book.setDirty();
         }
-        for (UUID id : b.members) if (level.getEntity(id) instanceof Guard g) engage(level, b, g, 24.0D);
+        Watch.step(level, b);
     }
 
     /** Guards see enemy guards by themselves; a hostile player has to be pointed out. */
-    private static void engage(ServerLevel level, Band b, Guard g, double reach) {
+    static void engage(ServerLevel level, Band b, Guard g, double reach) {
         if (g.getTarget() != null) return;
         long now = level.getServer().overworld().getGameTime();
         ServerPlayer best = null;
@@ -498,6 +501,9 @@ public final class Bands {
             chest.setChanged();
         }
         if (b.kind != Kind.MILITIA && b.parent == null && b.captives.isEmpty() && level.random.nextFloat() < 0.4F) Captives.cage(level, c, null, b.id);
+        b.posts.clear();
+        if (walls != null) b.posts.addAll(walls);
+        else if (watch != null) b.posts.add(watch);
         for (int i = 0; i < b.power; i++) {
             double a = Math.PI * 2.0D * i / b.power;
             BlockPos q = Kit.ground(level, c.getX() + Math.cos(a) * 4.5D, c.getZ() + Math.sin(a) * 4.5D);
@@ -762,6 +768,7 @@ public final class Bands {
     public void onStopping(ServerStoppingEvent event) {
         for (Raid r : List.copyOf(RAIDS)) dismiss(r);
         RAIDS.clear();
+        Watch.clear();
     }
 
     /** Somebody of theirs was sent home unharmed. */
@@ -1063,6 +1070,8 @@ public final class Bands {
                 b.power = t.getInt("Power");
                 b.treasury = t.getInt("Treasury");
                 b.placed = t.getBoolean("Placed");
+                b.posted = t.getBoolean("Posted");
+                for (long q : t.getLongArray("Posts")) b.posts.add(BlockPos.of(q));
                 for (Tag e : t.getList("Members", Tag.TAG_COMPOUND)) b.members.add(((CompoundTag) e).getUUID("P"));
                 for (Tag e : t.getList("Known", Tag.TAG_COMPOUND)) b.known.add(((CompoundTag) e).getUUID("P"));
                 for (Tag e : t.getList("Truce", Tag.TAG_COMPOUND)) b.truce.put(((CompoundTag) e).getUUID("P"), ((CompoundTag) e).getLong("T"));
@@ -1092,6 +1101,8 @@ public final class Bands {
                 t.putInt("Power", b.power);
                 t.putInt("Treasury", b.treasury);
                 t.putBoolean("Placed", b.placed);
+                t.putBoolean("Posted", b.posted);
+                t.putLongArray("Posts", b.posts.stream().mapToLong(BlockPos::asLong).toArray());
                 t.put("Members", ids(b.members));
                 t.put("Known", ids(b.known));
                 t.put("Truce", times(b.truce));

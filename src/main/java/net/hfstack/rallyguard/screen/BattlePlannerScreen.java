@@ -398,9 +398,9 @@ public class BattlePlannerScreen extends Screen {
             addRenderableWidget(Button.builder(Component.literal(k == draft ? "▶ " : "").append(Component.translatable("gui.rallyguard.works." + all[i].name().toLowerCase(Locale.ROOT))), b -> {
                 draft = k;
                 rebuild();
-            }).tooltip(Tooltip.create(Component.translatable("gui.rallyguard.works." + all[i].name().toLowerCase(Locale.ROOT) + ".tip"))).bounds(right(), 36 + i * 15, 156, 14).build());
+            }).tooltip(Tooltip.create(Component.translatable("gui.rallyguard.works." + all[i].name().toLowerCase(Locale.ROOT) + ".tip"))).bounds(right() + i % 2 * 79, 36 + i / 2 * 15, 77, 14).build());
         }
-        int y = 36 + all.length * 15 + 4;
+        int y = 36 + (all.length + 1) / 2 * 15 + 4;
         boolean wall = all[draft] == net.hfstack.rallyguard.campaign.Drafts.MURALLA;
         if (wall) {
             addRenderableWidget(Button.builder(Component.translatable("gui.rallyguard.works.high", high), b -> {

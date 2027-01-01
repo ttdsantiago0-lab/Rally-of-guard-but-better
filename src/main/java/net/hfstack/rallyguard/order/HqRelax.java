@@ -46,7 +46,7 @@ public final class HqRelax {
         long now = level.getGameTime();
         Long next = RELAXED.get(guard.getUUID());
         if (next != null) {
-            if (now >= next && guard.getTarget() == null) stroll(level, guard, now);
+            if (now >= next && guard.getTarget() == null && !net.hfstack.rallyguard.campaign.Barracks.resting(guard)) stroll(level, guard, now);
             return;
         }
         BlockPos post = CommandTargeting.postOf(guard);

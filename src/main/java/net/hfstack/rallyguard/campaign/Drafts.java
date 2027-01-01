@@ -15,6 +15,7 @@ import java.util.Locale;
 /** 2027-01-01 (David: villages and walls one can plan): what the planner's Works page can draw on the map, and how big it is. */
 public enum Drafts {
     CASA(4, 4), HERRERIA(4, 4), TABERNA(4, 4), BIBLIOTECA(4, 4), GRANJA(4, 4), ESTABLO(4, 4), TALLER(4, 4),
+    CASONA(5, 5), CUARTEL(5, 7), CAPILLA(4, 8), TORRE(3, 3), PUESTOS(6, 3), FUENTE(4, 4), HUERTO(5, 5),
     ALDEA(Hamlet.REACH, Hamlet.REACH), MERCADO(Bazaar.REACH, Bazaar.REACH), COLISEO_CHICO(Coliseum.REACH, Coliseum.REACH), COLISEO(Amphitheatre.REACH_X, Amphitheatre.REACH_Z), MURALLA(0, 0);
 
     public final int rx, rz;

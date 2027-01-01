@@ -188,6 +188,10 @@ public final class Schools {
             }
         }
         if (now < next[0] || !sceptre(g)) return; // with a book, the plain cast is the book's own
+        if (!duel && d > 4.0D && level.random.nextInt(5) < 3 && Mage.repertoire(level, g, owner)) { // a real spell of Ars Nouveau
+            next[0] = now + 90 - rank * 8L;
+            return;
+        }
         bolt(level, g, owner, s, rank, t);
         next[0] = now + 50 - rank * 5L;
     }

@@ -376,6 +376,7 @@ public final class VeterancyEvents {
         if (!guard.isAlive()) return;
         long seconds = (fight[1] - fight[0]) / 20L;
         long day = level.getDayTime() / 24000L;
+        net.hfstack.rallyguard.friends.RareDeeds.fought(level, guard);
         if (seconds >= RallyConfig.i(RallyConfig.XP_LONG_FIGHT_SECONDS, 12)) {
             VeterancyRegistry.Record r = Veterancy.edit(level, guard.getUUID());
             r.battles++;

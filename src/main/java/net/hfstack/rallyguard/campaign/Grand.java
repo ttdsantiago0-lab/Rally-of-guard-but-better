@@ -205,7 +205,7 @@ public final class Grand {
         ServerPlayer p = c.getSource().getPlayerOrException();
         var ahead = p.getDirection();
         Hamlet.House house = w == Work.HOUSE ? Arrays.stream(Hamlet.House.values()).filter(h -> h.name().equalsIgnoreCase(com.mojang.brigadier.arguments.StringArgumentType.getString(c, "tipo"))).findFirst().orElse(Hamlet.House.CASA) : null;
-        return order(p, w, house, p.blockPosition().relative(ahead, (ahead.getAxis() == net.minecraft.core.Direction.Axis.X ? w.rx : w.rz) + 3), ahead);
+        return order(p, w, house, p.blockPosition().relative(ahead, (house != null ? house.rz : ahead.getAxis() == net.minecraft.core.Direction.Axis.X ? w.rx : w.rz) + 3), ahead);
     }
 
     /** Wherever it is wanted, on the map or ahead. */
@@ -217,18 +217,20 @@ public final class Grand {
         Guard master = Engineers.idle(p, false, Trade.need(trade));
         if (master == null) return Kit.fail(p, "engineer.none");
         if (!Trade.able(p, master, trade, plans)) return 0;
-        int half = plans ? 2 : 1, rank = net.hfstack.rallyguard.veterancy.Veterancy.rank(master), emeralds = Trade.price(w.emeralds / half, rank), tribute = Trade.price((w.tribute + half - 1) / half, rank);
-        for (int x = -w.rx - 6; x <= w.rx + 6; x += 8) for (int z = -w.rz - 6; z <= w.rz + 6; z += 8) if (!level.isLoaded(mid.offset(x, 0, z))) return Kit.fail(p, "work.far");
-        Integer y = ground(level, mid, w.rx, w.rz);
-        if (y == null) return Kit.fail(p, "work.uneven", w.rx * 2 + 1);
+        int half = plans ? 2 : 1, rank = net.hfstack.rallyguard.veterancy.Veterancy.rank(master), times = house == null ? 1 : house.times(), emeralds = Trade.price(w.emeralds * times / half, rank), tribute = Trade.price((w.tribute * times + half - 1) / half, rank);
+        boolean across = ahead.getAxis() == net.minecraft.core.Direction.Axis.X;
+        int rx = house == null ? w.rx : across ? house.rz : house.rx, rz = house == null ? w.rz : across ? house.rx : house.rz;
+        for (int x = -rx - 6; x <= rx + 6; x += 8) for (int z = -rz - 6; z <= rz + 6; z += 8) if (!level.isLoaded(mid.offset(x, 0, z))) return Kit.fail(p, "work.far");
+        Integer y = ground(level, mid, rx, rz);
+        if (y == null) return Kit.fail(p, "work.uneven", rx * 2 + 1);
         BlockPos base = new BlockPos(mid.getX(), y, mid.getZ());
-        BlockPos bad = built(level, base, w.rx, w.rz);
+        BlockPos bad = built(level, base, rx, rz);
         if (bad != null) return Kit.fail(p, "work.built", bad.getX(), bad.getY(), bad.getZ());
-        for (int x = -w.rx; x <= w.rx; x += w.rx) for (int z = -w.rz; z <= w.rz; z += w.rz) if (!allowed(level, p, base.offset(x, -1, z))) return Kit.fail(p, "protected");
+        for (int x = -rx; x <= rx; x += rx) for (int z = -rz; z <= rz; z += rz) if (!allowed(level, p, base.offset(x, -1, z))) return Kit.fail(p, "protected");
         if (!charge(p, emeralds, tribute)) return Kit.fail(p, "work.poor", emeralds, tribute);
         if (w == Work.HOUSE) {
             UUID owner = p.getUUID();
-            raise(level, base, Hamlet.house(Bands.culture(level, base), house, ahead.getOpposite()), () -> Hamlet.settle(level, base.relative(ahead.getOpposite(), 6), owner, house == Hamlet.House.ESTABLO ? 0 : house == Hamlet.House.CASA ? 2 : 1));
+            raise(level, base, Hamlet.house(Bands.culture(level, base), house, ahead.getOpposite(), base.asLong()), () -> Hamlet.settle(level, base.relative(ahead.getOpposite(), house.rz + 2), owner, house.people));
             hire(owner, master);
             return Kit.ok(p, "work.house");
         }
@@ -262,7 +264,7 @@ public final class Grand {
             case AMPHITHEATRE -> Amphitheatre.draw(stone);
             case COLISEUM -> Coliseum.draw(stone);
             case BAZAAR -> Bazaar.draw(stone);
-            case HAMLET, HOUSE -> Hamlet.draw(stone);
+            case HAMLET, HOUSE -> Hamlet.draw(stone, base.asLong());
         };
         roots(level, base, plan);
         SITES.add(new Site(level, base, plan, () -> {
@@ -315,7 +317,7 @@ public final class Grand {
     }
 
     static boolean allowed(ServerLevel level, ServerPlayer p, BlockPos q) {
-        return level.mayInteract(p, q) && !NeoForge.EVENT_BUS.post(new BlockEvent.BreakEvent(level, q, level.getBlockState(q), p)).isCanceled();
+        return !net.hfstack.rallyguard.compat.Claims.foreign(level, q, p.getUUID()) && level.mayInteract(p, q) && !NeoForge.EVENT_BUS.post(new BlockEvent.BreakEvent(level, q, level.getBlockState(q), p)).isCanceled();
     }
 
     /** Walls that would hang over a dip go down to the ground. */

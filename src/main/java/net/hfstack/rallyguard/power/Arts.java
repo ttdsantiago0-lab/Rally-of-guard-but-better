@@ -155,10 +155,13 @@ public final class Arts {
 
     /** Lasers and fire swords leave flames on the ground: the ones that weren't there before go out by themselves. */
     private static void noFire(Act a) {
-        net.minecraft.core.BlockPos at = a.target.blockPosition();
-        java.util.Set<net.minecraft.core.BlockPos> before = new java.util.HashSet<>(flames(a.level, at));
-        for (int wait : new int[]{a.hold + 20, a.hold + 60, a.hold + 120}) Kit.later(a.level.getServer(), wait, () -> {
-            for (net.minecraft.core.BlockPos q : flames(a.level, at)) if (!before.contains(q)) a.level.removeBlock(q, false);
+        noFire(a.level, a.target.blockPosition(), a.hold);
+    }
+
+    public static void noFire(ServerLevel level, net.minecraft.core.BlockPos at, int hold) {
+        java.util.Set<net.minecraft.core.BlockPos> before = new java.util.HashSet<>(flames(level, at));
+        for (int wait : new int[]{hold + 20, hold + 60, hold + 120}) Kit.later(level.getServer(), wait, () -> {
+            for (net.minecraft.core.BlockPos q : flames(level, at)) if (!before.contains(q)) level.removeBlock(q, false);
         });
     }
 
