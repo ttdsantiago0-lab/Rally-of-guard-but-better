@@ -182,7 +182,10 @@ public final class GuardPack {
     /** True while this guard holds only an empty ranged weapon - the combat gate then
      *  refuses it targets (it would stand there drawing a bow with nothing to shoot). */
     public static boolean isOutOfAmmo(Guard guard) {
-        return DRY.contains(guard.getUUID());
+        if (!DRY.contains(guard.getUUID())) return false;
+        if (!isMelee(guard.getMainHandItem())) return true;
+        DRY.remove(guard.getUUID()); // it was handed a blade since the last look: it fights at once
+        return false;
     }
 
     /**

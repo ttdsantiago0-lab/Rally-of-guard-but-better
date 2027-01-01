@@ -87,7 +87,8 @@ reales del paquete de David, **sin jugadores**: falta la prueba con dos clientes
 | Mercado con pantalla y rarezas | `campaign/Stall`, `MarketScreen` | clic derecho en la mesa | precios |
 | Prisioneros | `campaign/Prisoners` | mercado o panel | |
 | Asesinos | `campaign/Missions` | `/mision asesinar` | |
-| Silla de dos plazas | `friends/TandemSaddle` | clic derecho en el dragón | verlo con dos jugadores |
+| Silla de dos plazas | `friends/TandemSaddle` | clic derecho en el dragón; agachado + clic sube a un guardia (visto en pantalla) | verlo con dos jugadores |
+| Se busca | `campaign/Bounties` | mercado; `/recompensa poner` | precios |
 | Planificador fácil | `force/EasyPlans`, Mapa de Batalla | seis planes a un clic | |
 - **Partes de la suite por separado:** `-Drally.from=magic|kin|oval|town|sea|trade|plan`. La suite entera tarda unos 12 minutos.
 - **Prueba:** `-Drally.powersTest=true`. **Rendimiento con jugadores simulados:** `-Drally.playersPerf=4` en un mundo normal; deja grabaciones JFR en `/tmp/players-*.jfr`.

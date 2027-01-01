@@ -75,6 +75,9 @@ Con motivo propio:
 21. **Facciones vestidas** (operador): `/faccion aparecer fortaleza`. El jefe con menos del 60 % de vida llama a su bestia.
 22. **Prisioneros:** 3 de cada 10 enemigos vencidos en guerra quedan presos. Mercado, pestaña Prisioneros, o panel, Guerra.
 23. **Asesinar** (los dos conectados y en guerra): `/mision asesinar <jugador>`, 5 de Tributo.
-24. **Silla de dos plazas** para dragones de Ice and Fire: clic derecho en el dragón propio; el segundo jugador sube igual.
+24. **Silla de dos plazas** para dragones de Ice and Fire: clic derecho con la silla en el dragón propio y domado. Sube primero el dueño y el otro
+    jugador hace clic con la mano vacía. Agachado + clic, el dueño sube o baja a uno de sus guardias, que dispara desde atrás.
+25. **Se busca:** en el mercado, la cabeza de cada jefe de banda paga Tributo al primero que llegue; "Rastro" dice dónde está.
+    `/recompensa poner <jugador> <tributo>` pone precio a un amigo: se cobra solo si cae en guerra.
 
 **Anotar** lo que se vea raro con la hora: el registro del servidor (`logs/latest.log`) lo explica casi siempre.
