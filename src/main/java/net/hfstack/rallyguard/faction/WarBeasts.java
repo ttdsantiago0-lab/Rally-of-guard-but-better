@@ -46,7 +46,7 @@ import java.util.WeakHashMap;
  * nothing, and goes when its time is up.
  */
 public final class WarBeasts {
-    private static final String OWNER = "rallyguard:beastOwner", UNTIL = "rallyguard:beastUntil";
+    private static final String OWNER = "rallyguard:beastOwner", UNTIL = "rallyguard:beastUntil", BY = "rallyguard:beastBy";
     public static final int LASTS = 3 * 60 * 20;
     private static final Set<Mob> OUT = java.util.Collections.newSetFromMap(new WeakHashMap<>());
     private static final Map<Culture, String[]> LESSER = Map.of(
@@ -112,6 +112,26 @@ public final class WarBeasts {
             return m;
         }
         return null;
+    }
+
+    /** A lesser one that somebody's spell or staff brought: on that side from now on, without counting as the one a seal calls. */
+    public static void adopt(Mob m, UUID owner, UUID by, int ticks) {
+        m.getPersistentData().putUUID(OWNER, owner);
+        m.getPersistentData().putUUID(BY, by);
+        m.getPersistentData().putLong(UNTIL, m.level().getGameTime() + ticks);
+        OUT.add(m);
+    }
+
+    /** How many of this caster's are still about. */
+    public static int count(UUID by) {
+        int n = 0;
+        for (Mob m : OUT) if (m.isAlive() && !m.isRemoved() && m.getPersistentData().hasUUID(BY) && m.getPersistentData().getUUID(BY).equals(by)) n++;
+        return n;
+    }
+
+    /** What came with a blow that was called off doesn't come either. */
+    public static void spare(LivingEntity e) {
+        MISSED.put(e, e.level().getGameTime());
     }
 
     @SubscribeEvent
@@ -225,7 +245,7 @@ public final class WarBeasts {
             if (!(c.getLevel() instanceof ServerLevel level) || !(c.getPlayer() instanceof ServerPlayer p)) return net.minecraft.world.InteractionResult.SUCCESS;
             if (!RallyConfig.on(RallyConfig.POWERS)) return net.minecraft.world.InteractionResult.FAIL;
             BlockPos at = c.getClickedPos().relative(c.getClickedFace());
-            if (OUT.stream().anyMatch(m -> m.isAlive() && p.getUUID().equals(owner(m)))) {
+            if (OUT.stream().anyMatch(m -> m.isAlive() && !m.getPersistentData().hasUUID(BY) && p.getUUID().equals(owner(m)))) {
                 p.displayClientMessage(Kit.text("beast.one").withStyle(ChatFormatting.GRAY), true);
                 return net.minecraft.world.InteractionResult.FAIL;
             }

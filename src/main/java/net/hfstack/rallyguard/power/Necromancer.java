@@ -119,6 +119,14 @@ public final class Necromancer {
     private static final String[][] THRALLS = {{"cataclysm:draugr", "iceandfire:dread_ghoul", "minecraft:wither_skeleton"}, {"iceandfire:dread_beast", "cataclysm:draugr", "minecraft:wither_skeleton"},
             {"cataclysm:elite_draugr", "iceandfire:dread_knight", "minecraft:wither_skeleton"}, {"iceandfire:dread_thrall", "cataclysm:elite_draugr", "minecraft:wither_skeleton"}};
     private static final String[][] HORRORS = {{"cataclysm:aptrgangr", "minecraft:ravager"}, {"cataclysm:royal_draugr", "iceandfire:dread_knight", "minecraft:ravager"}, {"cataclysm:ignited_revenant", "minecraft:ravager"}};
+
+    /** Self-test: everything it may call. */
+    public static java.util.Set<String> calls() {
+        java.util.Set<String> out = new java.util.TreeSet<>();
+        for (String[][] all : new String[][][]{THRALLS, HORRORS}) for (String[] some : all) out.addAll(List.of(some));
+        return out;
+    }
+
     private static final Map<Guard, long[]> CALLED = new WeakHashMap<>();
     public static int called;
 
@@ -139,6 +147,7 @@ public final class Necromancer {
             if (at == null || Math.abs(at.getY() - g.getY()) > 4.0D) continue;
             net.minecraft.world.entity.Mob m = net.hfstack.rallyguard.faction.WarBeasts.call(level, from[level.random.nextInt(from.length)], great, at, owner, great ? 1200 : 800);
             if (m == null) continue;
+            net.hfstack.rallyguard.faction.WarBeasts.adopt(m, owner, g.getUUID(), great ? 1200 : 800);
             next[great ? 1 : 0] = now + (great ? 3600L : 480L);
             m.setTarget(foes.stream().min(Comparator.comparingDouble(m::distanceToSqr)).orElse(null));
             level.sendParticles(ParticleTypes.SCULK_SOUL, m.getX(), m.getY(0.5D), m.getZ(), 30, 0.6D, 0.8D, 0.6D, 0.03D);
