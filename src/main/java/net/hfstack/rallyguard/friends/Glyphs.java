@@ -52,9 +52,9 @@ public final class Glyphs {
     /** Breaks, places or moves blocks, moves items, opens menus, or only makes sense in a player's hands. */
     private static final Set<String> REFUSED = Set.of("name", "craft", "ender_chest", "interact", "pickup", "toss", "wololo", "rotate", "rune", "ride", "discard_effect", "discard", "select_effect", "anchor_effect",
             "enlarge_effect", "sustain_effect", "effect_convergence", "effect_geometrize", "effect_conjure_blight", "conjure_voxel_effect", "redstone_signal", "insert", "telefeast", "pack", "carve", "polish", "press", "fuse", "whirl", "apply", "feed", "resize",
-            "place_block", "phantom_block", "prestidigitation", "exchange", "break", "animate_block", "summon_steed", "mist");
+            "place_block", "phantom_block", "prestidigitation", "exchange", "break", "animate_block", "summon_steed", "summon_decoy", "mist", "grow", "ender_inventory");
     private static final Set<String> SUPPORT = Set.of("heal", "dispel", "infuse", "slowfall", "glide", "bounce", "invisibility", "sense_magic", "light", "bubble_shield", "life_link", "cauterize", "rewind", "conjure_arcane_shield_effect");
-    private static final Set<String> HARM = Set.of("harm", "launch", "knockback", "pull", "gravity", "wind_shear", "wind_burst", "windburst", "bubble", "freeze", "cold_snap", "ignite", "flare", "lightning", "fangs", "firework", "explosion", "snare", "hex", "wither",
+    private static final Set<String> HARM = Set.of("harm", "launch", "knockback", "gust", "pull", "gravity", "wind_shear", "wind_burst", "windburst", "bubble", "freeze", "cold_snap", "ignite", "flare", "lightning", "fangs", "firework", "explosion", "snare", "hex", "wither",
             "charm", "rage", "envenom", "spores", "oxidize", "geyser", "slipper", "zero_gravity_effect", "push_effect", "effect_beam", "obliterate", "flatten", "phantom", "conjure_water", "crush", "cut", "nullify_defense");
     private static final Set<String> MOVE = Set.of("blink", "leap");
     /** Harmful ones that, aimed at oneself, act around the caster. */
@@ -128,16 +128,16 @@ public final class Glyphs {
 
     private static Kind read(String key, Object part) throws ReflectiveOperationException {
         String s = bare(key);
-        if (augment.isInstance(part)) return Kind.AUGMENT;
+        Set<String> says = new java.util.HashSet<>(); // what its author says it is for
+        if (tags != null) for (Object t : (Set<?>) tags.invoke(null, (ResourceLocation) name.invoke(part))) says.add(((ResourceLocation) t).getPath());
+        if (augment.isInstance(part)) return says.contains("attack") ? Kind.HARM : Kind.AUGMENT; // Cataclysm & Nouveau's missiles: an augment that turns the projectile into something else
         if (form.isInstance(part)) return LAME.contains(s) ? Kind.REFUSED : Kind.FORM;
         if (filter != null && filter.isInstance(part) || s.startsWith("propagat") || s.startsWith("filter") || s.endsWith("_filter") || s.startsWith("contingency") || CARRY.contains(s)) return Kind.CARRY;
         if (REFUSED.contains(s)) return Kind.REFUSED;
         if (SUPPORT.contains(s)) return Kind.SUPPORT;
         if (MOVE.contains(s)) return Kind.MOVE;
         if (HARM.contains(s)) return Kind.HARM;
-        if (tags != null) { // what its author says it is for
-            Set<String> says = new java.util.HashSet<>();
-            for (Object t : (Set<?>) tags.invoke(null, (ResourceLocation) name.invoke(part))) says.add(((ResourceLocation) t).getPath());
+        if (!says.isEmpty()) {
             if (says.contains("player_only")) return Kind.REFUSED;
             if (says.contains("summoning")) return Kind.SUMMON;
             if (says.contains("attack") || says.contains("control")) return Kind.HARM;
@@ -236,10 +236,40 @@ public final class Glyphs {
                 else if (!friend && k == Kind.SUPPORT && !(key.equals("heal") && who.isInvertedHealAndHarm()) && !key.equals("dispel") && Sides.foe(level, owner, who)) no = true;
                 if (friend && no) spared++;
             }
+            if (!no && SUMMONS.containsKey(key)) { // the mod only lets players summon
+                bring(level, g, owner, SUMMONS.get(key), at.getLocation());
+                no = true;
+            }
             if (no) ((ICancellableEvent) event).setCanceled(true);
             else now = new Cast(g, owner);
         } catch (ReflectiveOperationException e) {
             LOG.warn("[rallyguard] a guard's glyph could not be read: {}", e.toString());
+        }
+    }
+
+    private static final Map<String, Object[]> SUMMONS = Map.of("summon_wolves", new Object[]{"ars_nouveau:summon_wolf", 2}, "summon_vex", new Object[]{"ars_nouveau:ally_vex", 3}, "summon_undead", new Object[]{"ars_nouveau:summon_skeleton", 3},
+            "ars_elemental:summon_bee", new Object[]{"ars_elemental:summon_bee", 3}, "ars_elemental:summon_slime", new Object[]{"ars_elemental:summon_slime", 3});
+    private static final int STAYS = 800;
+
+    /** The same creatures the glyph would bring for a player, on the mage's side, for as long as they last. */
+    private static void bring(ServerLevel level, Guard g, UUID owner, Object[] what, net.minecraft.world.phys.Vec3 at) throws ReflectiveOperationException {
+        var type = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getOptional(ResourceLocation.parse((String) what[0])).orElse(null);
+        if (type == null) return;
+        Class<?> summon = Class.forName("com.hollingsworth.arsnouveau.api.entity.ISummon");
+        for (int i = 0; i < (int) what[1]; i++) {
+            if (!(type.create(level) instanceof Mob m)) return;
+            double a = Math.PI * 2.0D * i / (int) what[1];
+            m.moveTo(at.x + Math.cos(a) * 0.7D, at.y + 0.1D, at.z + Math.sin(a) * 0.7D, g.getYRot(), 0.0F);
+            if (!level.noCollision(m)) m.setPos(g.position());
+            if (summon.isInstance(m)) {
+                summon.getMethod("setTicksLeft", int.class).invoke(m, STAYS);
+                summon.getMethod("setOwnerID", UUID.class).invoke(m, owner);
+            }
+            if (m instanceof net.minecraft.world.entity.monster.AbstractSkeleton) m.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_SWORD));
+            WarBeasts.adopt(m, owner, g.getUUID(), STAYS);
+            level.addFreshEntity(m);
+            if (g.getTarget() != null) m.setTarget(g.getTarget());
+            level.sendParticles(net.minecraft.core.particles.ParticleTypes.POOF, m.getX(), m.getY(0.5D), m.getZ(), 8, 0.3D, 0.3D, 0.3D, 0.02D);
         }
     }
 

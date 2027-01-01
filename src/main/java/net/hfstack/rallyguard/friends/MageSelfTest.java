@@ -140,8 +140,8 @@ public final class MageSelfTest {
         out.add(new Case("self lobos", List.of(s("self", "summon_wolves")), 10, 1, false, false, hurts.and(r -> r.pets > 0)));
         out.add(new Case("self vex", List.of(s("self", "summon_vex")), 10, 1, false, false, hurts.and(r -> r.pets > 0)));
         out.add(new Case("toque esqueletos", List.of(s("touch", "summon_undead")), 10, 1, false, false, hurts.and(r -> r.pets > 0)));
-        out.add(new Case("toque abejas", List.of(s("touch", "any:summon_bees")), 10, 1, false, false, hurts.and(r -> r.pets > 0)));
-        out.add(new Case("proyectil slimes", List.of(s("projectile", "any:summon_slimes")), 10, 1, false, false, r -> r.pets > 0));
+        out.add(new Case("toque abejas", List.of(s("touch", "any:summon_bee")), 10, 1, false, false, hurts.and(r -> r.pets > 0)));
+        out.add(new Case("proyectil slimes", List.of(s("projectile", "any:summon_slime")), 10, 1, false, false, r -> r.pets > 0));
         out.add(new Case("toque dano se acerca", List.of(s("touch", "harm", "amplify")), 8, 1, false, false, hurts.and(r -> r.cast.contains("touch>harm+amplify"))));
         out.add(new Case("toque cura amigo", List.of(s("touch", "heal")), 12, 1, false, true, r -> r.cast.contains("touch>heal") && r.friend.getHealth() > 6.0F));
         out.add(new Case("proyectil cura amigo", List.of(s("projectile", "heal")), 12, 1, false, true, r -> r.friend.getHealth() > 6.0F));
@@ -166,13 +166,15 @@ public final class MageSelfTest {
         out.add(new Case("lanzar al suelo no mueve bloques", List.of(s("underfoot", "burst", "sensitive", "launch")), 3, 1, false, false, r -> true));
         out.add(new Case("varios: cura, huye y ataca", List.of(s("projectile", "harm"), s("self", "blink"), s("self", "heal"), s("touch", "break")), 2, 1, true, false, r -> r.cast.size() == 3 && r.far > 5.0D));
         out.add(new Case("varios: grupo", List.of(s("projectile", "harm"), s("projectile", "burst", "harm", "amplify")), 9, 4, false, false, r -> r.cast.stream().anyMatch(x -> x.contains("burst"))));
+        out.add(new Case("baston de Ars Zero", List.of(s("projectile", "harm"), s("any:temporal_context_form", "harm"), s("projectile", "ignite")), 10, 1, false, false, hurts.and(r -> r.cast.size() == 2)));
+        out.add(new Case("diadema de Ars Zero", List.of(s("projectile", "harm")), 10, 1, false, false, hurts));
         return out;
     }
 
     @SubscribeEvent
     public void onHurt(net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post event) {
         for (List<Ring> all : List.of(new ArrayList<>(rings.values()), forms)) for (Ring r : all) {
-            if (event.getEntity() == r.friend || event.getEntity() == r.mage && !r.name.contains("necro")) {
+            if (event.getNewDamage() > 0.0F && event.getEntity() == r.friend || event.getNewDamage() > 0.0F && event.getEntity() == r.mage && !r.name.contains("necro")) {
                 if (event.getEntity() == r.friend) r.friendLost += event.getNewDamage();
                 LOG.info("[MAGE] nuestro {} {} {} por {} de {} / {}", tick, r.name, event.getNewDamage(), event.getSource().getMsgId(), event.getSource().getEntity(), event.getSource().getDirectEntity());
             }
@@ -182,7 +184,7 @@ public final class MageSelfTest {
 
     private void watch(ServerLevel level, Ring r) {
         for (Mob m : r.foes) m.getActiveEffects().stream().filter(e -> e.getEffect().value().getCategory() == MobEffectCategory.HARMFUL).forEach(e -> r.foeIll.add(e.getEffect().getRegisteredName()));
-        for (LivingEntity f : List.of(r.friend)) f.getActiveEffects().stream().filter(e -> e.getEffect().value().getCategory() == MobEffectCategory.HARMFUL).forEach(e -> r.friendIll.add(e.getEffect().getRegisteredName()));
+        for (LivingEntity f : List.of(r.friend)) f.getActiveEffects().stream().filter(e -> e.getEffect().value().getCategory() == MobEffectCategory.HARMFUL && !e.is(net.minecraft.world.effect.MobEffects.HUNGER)).forEach(e -> r.friendIll.add(e.getEffect().getRegisteredName()));
         r.far = Math.max(r.far, Kit.flat(r.mage.position(), r.at.getBottomCenter()));
         if (Mage.LAST.get(r.mage) != null) r.cast.add(Mage.LAST.get(r.mage));
         r.pets = Math.max(r.pets, WarBeasts.count(r.mage.getUUID()));
@@ -206,6 +208,9 @@ public final class MageSelfTest {
                 });
             }
             if (tick == 20) for (BlockPos c : List.of(KNOWN, FORMS, NECRO)) floor(level, c.offset(70, 0, 70), 88, 88);
+            if (tick == 24) for (BlockPos c : List.of(KNOWN, FORMS)) for (int x = -13; x <= 13 + WIDE * STEP; x++) for (int z = -10; z <= 16 + 6 * STEP; z++) {
+                if (Math.floorMod(x + 13, STEP) == 0 || Math.floorMod(z + 10, STEP) == 0) for (int y = 0; y < 8; y++) level.setBlock(c.offset(x, y, z), Blocks.BARRIER.defaultBlockState(), 2); // each to its own
+            }
             if (tick == 60) start(level);
             if (tick > 60) {
                 known(level);
@@ -242,8 +247,12 @@ public final class MageSelfTest {
             Ring r = new Ring(c.name, FORMS.offset(i % WIDE * STEP, 0, i / WIDE * STEP));
             i++;
             r.what = c;
-            ItemStack book = Mage.testBook(c.book);
-            check("libro " + c.name, !book.isEmpty());
+            ItemStack book = c.name.startsWith("baston") ? Mage.testBook("ars_zero:mage_spell_staff", c.book) : c.name.startsWith("diadema") ? Mage.testBook("ars_zero:spellcasting_circlet", c.book) : Mage.testBook(c.book);
+            if (book.isEmpty()) {
+                LOG.info("[MAGE] aqui no hay glifos para: {}", c.name);
+                i--;
+                continue;
+            }
             r.mage = guard(level, r.at, book, 3);
             for (int k = 0; k < c.foes; k++) r.foes.add(husk(level, r.at.offset(k == 0 ? 0 : k == 1 ? -2 : k == 2 ? 2 : 0, 0, c.distance + (k == 3 ? 2 : 0)), 300.0D));
             r.friend = guard(level, r.at.offset(7, 0, Math.min(c.distance, 6)), ItemStack.EMPTY, 0);
@@ -262,7 +271,7 @@ public final class MageSelfTest {
         if (tick == 120 || tick == 180 || tick == 240) for (Ring r : rings.values()) {
             r.foes.getFirst().teleportTo(r.at.getX() + 0.5D, Y, r.at.getZ() + 9.5D);
             if (r.name.equals("mend")) r.friend.setHealth(4.0F);
-            r.mage.setTarget(r.foes.getFirst());
+            CommandTargeting.issue(r.mage, r.foes.getFirst());
             r.out |= Mage.speak(level, r.mage, A, r.name);
         }
         if (tick > 120 && tick < 700 && tick % 5 == 0) for (Ring r : rings.values()) watch(level, r);

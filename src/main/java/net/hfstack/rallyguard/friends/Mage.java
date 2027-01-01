@@ -114,7 +114,11 @@ public final class Mage {
     }
 
     private static final java.util.Set<String> AREA = java.util.Set.of("linger", "wall", "burst", "orbit", "aoe", "split", "chaining", "explosion", "firework", "cold_snap", "conflagrate", "flare", "discharge", "cavitate", "spores");
-    private static final Map<Object, Plan> READ = new WeakHashMap<>();
+    /** What each mage's book says, read once: the written thing itself tells when it changed. */
+    private record Shelf(Object caster, List<Plan> plans) {
+    }
+
+    private static final Map<Guard, Shelf> READ = new WeakHashMap<>();
     /** When each of a mage's slots may be used again. */
     private static final Map<Guard, Map<Integer, Long>> SLOTS = new WeakHashMap<>();
     /** Self-test and debugging: the last spell of each. */
@@ -157,11 +161,17 @@ public final class Mage {
         try {
             Object caster = casterFrom.invoke(null, book);
             if (caster == null) return repertoire(level, g, owner);
-            List<Plan> mine = new java.util.ArrayList<>();
-            for (int i = 0, n = Math.min(12, (int) slots.invoke(caster)); i < n; i++) {
-                Object spell = casterSpell.invoke(caster, i);
-                if (spell != null && !(boolean) spellEmpty.invoke(spell)) mine.add(read(i, spell));
+            Shelf shelf = READ.get(g);
+            if (shelf == null || shelf.caster != caster) {
+                List<Plan> all = new java.util.ArrayList<>();
+                for (int i = 0, n = Math.min(30, (int) slots.invoke(caster)); i < n; i++) {
+                    Object spell = casterSpell.invoke(caster, i);
+                    if (spell != null && !(boolean) spellEmpty.invoke(spell)) all.add(read(i, spell));
+                }
+                READ.put(g, shelf = new Shelf(caster, all));
+                SLOTS.remove(g);
             }
+            List<Plan> mine = shelf.plans;
             if (mine.isEmpty()) return repertoire(level, g, owner); // nothing written: what it knows
             long now = level.getGameTime();
             Map<Integer, Long> rest = SLOTS.computeIfAbsent(g, k -> new java.util.HashMap<>());
@@ -265,6 +275,7 @@ public final class Mage {
         InteractionHand hand = book == g.getMainHandItem() ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND;
         long now = level.getGameTime(), pause = 0L;
         boolean done;
+        NEXT.putIfAbsent(g, now); // a mage from now on: its own blows are told apart from the first one
         Object made = resolver(level, g, p.spell);
         boolean helps = p.support && !p.harm;
         if (p.move) {
@@ -481,6 +492,7 @@ public final class Mage {
             else {
                 net.hfstack.rallyguard.power.Arts.noFire(level, at.blockPosition(), 20);
                 ItemStack book = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("ars_nouveau", "novice_spell_book")).getDefaultInstance();
+                NEXT.putIfAbsent(g, level.getGameTime());
                 Glyphs.begin(g, owner);
                 if (!(boolean) cast.invoke(made, book, level)) {
                     if (FAILED.merge(k.name, 1, Integer::sum) == 4) {
@@ -512,6 +524,7 @@ public final class Mage {
         return switch (id.getNamespace()) {
             case "ars_nouveau" -> id.getPath().endsWith("spell_book") || id.getPath().endsWith("caster_tome");
             case "not_enough_glyphs", "ars_elemental", "ars_conflux", "ars_technica" -> id.getPath().endsWith("book") || id.getPath().endsWith("tome") || id.getPath().endsWith("binder");
+            case "ars_zero" -> id.getPath().endsWith("spell_staff") || id.getPath().startsWith("staff_") || id.getPath().equals("spellcasting_circlet"); // three spells to a slot: each counts as its own
             default -> false;
         };
     }
@@ -577,10 +590,14 @@ public final class Mage {
 
     /** Self-test: a book with these spells, one in each slot. */
     static ItemStack testBook(List<List<String>> spells) {
+        return testBook("ars_nouveau:novice_spell_book", spells);
+    }
+
+    static ItemStack testBook(String item, List<List<String>> spells) {
         if (!available()) return ItemStack.EMPTY;
         try {
             Class<?> spell = Class.forName("com.hollingsworth.arsnouveau.api.spell.Spell"), caster = Class.forName("com.hollingsworth.arsnouveau.api.spell.AbstractCaster");
-            ItemStack book = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("ars_nouveau", "novice_spell_book")).getDefaultInstance();
+            ItemStack book = BuiltInRegistries.ITEM.get(ResourceLocation.parse(item)).getDefaultInstance();
             Object written = casterFrom.invoke(null, book);
             for (int i = 0; i < spells.size(); i++) {
                 List<Object> parts = new java.util.ArrayList<>();
