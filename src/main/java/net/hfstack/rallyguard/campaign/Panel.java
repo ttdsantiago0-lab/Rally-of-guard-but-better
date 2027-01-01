@@ -208,6 +208,7 @@ public final class Panel {
         long now = p.server.overworld().getGameTime();
         List<Bands.Band> known = book.bands.values().stream().filter(b -> b.known.contains(p.getUUID()) && b.dimension.equals(Kit.dimension(level)))
                 .sorted(Comparator.comparingDouble(b -> Kit.flat(p.position(), Vec3.atCenterOf(b.pos)))).limit(24).toList();
+        row(Exposure.line(p), "see", "/faccion riesgo");
         if (known.isEmpty()) row(dim(Kit.text("bands.none")));
         for (Bands.Band b : known) {
             boolean hostile = Bands.hostileTo(book, b, p.getUUID(), now);
