@@ -20,6 +20,10 @@
     "sim.MobAiLodMixin",
     "sim.GuardMeleeSyncMixin"
   ],
+  "client": [
+    "HideArmorMixin",
+    "GuardModelMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   },

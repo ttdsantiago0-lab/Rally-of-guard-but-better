@@ -53,7 +53,7 @@ public final class DaySelfTest {
     private static final boolean ON = Boolean.getBoolean("rally.dayTest");
     private static final UUID A = new UUID(99L, 1L), B = new UUID(99L, 2L);
     private static final int Y = 200;
-    private static final BlockPos MAGES = new BlockPos(0, Y, 0), FORT = new BlockPos(0, Y, 120), HOME = new BlockPos(120, Y, 0), TRAITS = new BlockPos(240, Y, 120), ROW = new BlockPos(-110, Y, 0), CITY = new BlockPos(-120, Y, 130);
+    private static final BlockPos MAGES = new BlockPos(0, Y, 0), FORT = new BlockPos(0, Y, 120), HOME = new BlockPos(120, Y, 0), TRAITS = new BlockPos(240, Y, 120), ROW = new BlockPos(-110, Y, 0), CITY = new BlockPos(-120, Y, 130), GLYPHS = new BlockPos(0, Y, -190);
     private final List<String> lines = new ArrayList<>();
     private int tick;
 
@@ -102,14 +102,14 @@ public final class DaySelfTest {
         tick++;
         try {
             if (tick == 1) {
-                for (BlockPos c : List.of(MAGES, FORT, HOME, TRAITS, ROW, CITY)) for (int x = -5; x <= 5; x++) for (int z = -5; z <= 5; z++) level.setChunkForced((c.getX() >> 4) + x, (c.getZ() >> 4) + z, true);
+                for (BlockPos c : List.of(MAGES, FORT, HOME, TRAITS, ROW, CITY, GLYPHS)) for (int x = -5; x <= 5; x++) for (int z = -5; z <= 5; z++) level.setChunkForced((c.getX() >> 4) + x, (c.getZ() >> 4) + z, true);
                 event.getServer().tickRateManager().setTickRate(60.0F);
                 level.setDayTime(4000L);
                 WarRegistry.TEST_ONLINE.add(A);
                 WarRegistry.TEST_ONLINE.add(B);
                 WarRegistry.get(event.getServer()).set(A, B, WarRegistry.Relation.WAR);
             }
-            if (tick == 40) for (BlockPos c : List.of(MAGES, FORT, HOME, TRAITS, ROW, CITY)) floor(level, c, c == FORT ? 68 : 50, c == FORT ? 68 : 50, 22);
+            if (tick == 40) for (BlockPos c : List.of(MAGES, FORT, HOME, TRAITS, ROW, CITY, GLYPHS)) floor(level, c, c == FORT || c == GLYPHS ? 68 : 50, c == FORT || c == GLYPHS ? 68 : 50, 22);
             mages(level);
             fort(level);
             home(level);
@@ -151,9 +151,9 @@ public final class DaySelfTest {
         if (!Mage.knows()) return;
         List<String> names = Mage.names();
         if (tick == 60) for (int i = 0; i < names.size(); i++) {
-            BlockPos p = MAGES.offset(-44 + i % 7 * 14, 0, -40 + i / 7 * 30);
+            BlockPos p = i < 14 ? MAGES.offset(-44 + i % 7 * 14, 0, -40 + i / 7 * 30) : GLYPHS.offset(-44 + i % 7 * 14, 0, -56 + (i - 14) / 7 * 30);
             Guard g = guard(level, p, A, new ItemStack(ModItems.SCEPTRE.get()), ItemStack.EMPTY);
-            rank(level, g, 3);
+            rank(level, g, 5);
             mages.put(names.get(i), g);
             marks.put(names.get(i), husk(level, p.offset(0, 0, 9), 400.0D));
             Guard f = guard(level, p.offset(4, 0, 4), A, new ItemStack(Items.IRON_SWORD), ItemStack.EMPTY);
@@ -164,11 +164,11 @@ public final class DaySelfTest {
         if (tick == 100) for (String n : names) {
             spots.put(n, marks.get(n).blockPosition());
             soil.put(n, solid(level, spots.get(n)));
-            if (n.equals("mend")) friends.get(n).setHealth(4.0F);
+            if (n.equals("mend") || n.equals("ward")) friends.get(n).setHealth(4.0F);
             CommandTargeting.issue(mages.get(n), marks.get(n));
             check("hechizo de Ars " + n + ": sale", Mage.speak(level, mages.get(n), A, n));
         }
-        if (tick == 104 || tick == 150) for (String n : names) if (!n.equals("mend") && !n.equals("wolves") && tick == 150) {
+        if (tick == 104 || tick == 150) for (String n : names) if (!n.equals("mend") && !n.equals("ward") && tick == 150) {
             CommandTargeting.issue(mages.get(n), marks.get(n));
             Mage.speak(level, mages.get(n), A, n);
         }
@@ -176,10 +176,10 @@ public final class DaySelfTest {
             Mob h = marks.get(n);
             Guard f = friends.get(n);
             if (n.equals("mend")) check("hechizo de Ars mend: cura al herido", f.getHealth() > 4.0F, f.getHealth());
-            else if (n.equals("wolves")) continue;
+            else if (n.equals("ward")) check("hechizo de Ars ward: protege al herido", !f.getActiveEffects().isEmpty(), f.getActiveEffects());
             else check("hechizo de Ars " + n + ": hiere o frena", h.getHealth() < 400.0F || !h.getActiveEffects().isEmpty(), h.getHealth(), h.getActiveEffects(), h.position());
             LOG.info("[DAY] .. {} {} {}", n, 400.0F - h.getHealth(), h.getActiveEffects().stream().map(e -> e.getEffect().getRegisteredName()).toList());
-            check("hechizo de Ars " + n + ": ni un bloque, ni un amigo", solid(level, spots.get(n)) == soil.get(n) && (n.equals("mend") || f.getHealth() >= f.getMaxHealth()), solid(level, spots.get(n)) == soil.get(n), f.getHealth());
+            check("hechizo de Ars " + n + ": ni un bloque, ni un amigo", solid(level, spots.get(n)) == soil.get(n) && (n.equals("mend") || n.equals("ward") || f.getHealth() >= f.getMaxHealth()), solid(level, spots.get(n)) == soil.get(n), f.getHealth());
         }
         if (tick == 330) for (Guard g : mages.values()) Schools.set(g, Schools.School.STORM);
     }

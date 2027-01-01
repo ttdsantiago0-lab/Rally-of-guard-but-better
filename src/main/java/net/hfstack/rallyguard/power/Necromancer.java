@@ -114,6 +114,42 @@ public final class Necromancer {
         return new int[]{2, 3, 4, 6, 8, 10}[Math.clamp(rank, 0, 5)];
     }
 
+    /** From rank 4 it calls what never was a person, and at rank 5 something worse (David: "un necromancer demasiado avanzado podría invocar ciertos mobs"). */
+    static final int CALLS = 4;
+    private static final String[][] THRALLS = {{"cataclysm:draugr", "iceandfire:dread_ghoul", "minecraft:wither_skeleton"}, {"iceandfire:dread_beast", "cataclysm:draugr", "minecraft:wither_skeleton"},
+            {"cataclysm:elite_draugr", "iceandfire:dread_knight", "minecraft:wither_skeleton"}, {"iceandfire:dread_thrall", "cataclysm:elite_draugr", "minecraft:wither_skeleton"}};
+    private static final String[][] HORRORS = {{"cataclysm:aptrgangr", "minecraft:ravager"}, {"cataclysm:royal_draugr", "iceandfire:dread_knight", "minecraft:ravager"}, {"cataclysm:ignited_revenant", "minecraft:ravager"}};
+    private static final Map<Guard, long[]> CALLED = new WeakHashMap<>();
+    public static int called;
+
+    /** A creature of the dead at its side for a while: two lesser ones at a time; and, for the very best, a great one against many. */
+    public static boolean conjure(ServerLevel level, Guard g, UUID owner, boolean now_) {
+        int rank = Veterancy.rank(g);
+        if (rank < CALLS || !RallyConfig.on(RallyConfig.POWERS)) return false;
+        long now = level.getGameTime();
+        long[] next = CALLED.computeIfAbsent(g, x -> new long[2]);
+        List<LivingEntity> foes = Sides.foes(level, owner, g.position(), 28.0D);
+        if (foes.isEmpty()) return false;
+        boolean great = rank >= 5 && now >= next[1] && (foes.size() >= 5 || foes.stream().mapToDouble(LivingEntity::getHealth).sum() >= 150.0D);
+        if (!great && now < next[0] && !(now_ && now >= next[0] - 300L)) return false;
+        String[][] from = great ? HORRORS : THRALLS;
+        for (int i = 0; i < 6; i++) {
+            double a = level.random.nextDouble() * Math.PI * 2.0D, r = (great ? 4.0D : 2.5D) + i * 0.5D;
+            BlockPos at = Kit.ground(level, g.getX() + Math.cos(a) * r, g.getZ() + Math.sin(a) * r);
+            if (at == null || Math.abs(at.getY() - g.getY()) > 4.0D) continue;
+            net.minecraft.world.entity.Mob m = net.hfstack.rallyguard.faction.WarBeasts.call(level, from[level.random.nextInt(from.length)], great, at, owner, great ? 1200 : 800);
+            if (m == null) continue;
+            next[great ? 1 : 0] = now + (great ? 3600L : 480L);
+            m.setTarget(foes.stream().min(Comparator.comparingDouble(m::distanceToSqr)).orElse(null));
+            level.sendParticles(ParticleTypes.SCULK_SOUL, m.getX(), m.getY(0.5D), m.getZ(), 30, 0.6D, 0.8D, 0.6D, 0.03D);
+            g.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+            Techniques.sign(level, g, Component.translatable(great ? "message.rallyguard.necro.horror" : "message.rallyguard.necro.thrall"));
+            called++;
+            return true;
+        }
+        return false;
+    }
+
     @Nullable
     public static Guard raise(ServerLevel level, LivingEntity by, UUID owner, int max) {
         if (!RallyConfig.on(RallyConfig.POWERS)) return null;
@@ -173,6 +209,7 @@ public final class Necromancer {
             UUID owner = GuardOwnership.getOwner(g);
             if (!is(g) || owner == null || now < NEXT.getOrDefault(g, 0L)) continue;
             if (g.getTarget() == null && Sides.foes(level, owner, g.position(), 20.0D).isEmpty()) continue; // not for show
+            conjure(level, g, owner, false);
             boolean done = raise(level, g, owner, most(Veterancy.rank(g))) != null;
             if (done) g.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
             NEXT.put(g, now + (done ? 140 - 20 * Math.min(4, Veterancy.rank(g)) : 20));

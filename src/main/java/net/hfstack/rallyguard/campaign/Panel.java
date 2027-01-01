@@ -243,6 +243,8 @@ public final class Panel {
         }
         for (int i = 0; i < lost.size(); i++) row(Kit.text("panel.lost", lost.get(i).name, Chronicle.playerName(p.server, lost.get(i).captor)).withStyle(ChatFormatting.RED), "pay:" + lost.get(i).price, "/prisionero pagar " + (i + 1));
         row(Kit.text("panel.uniform"), "wear", "/uniforme", "off", "/uniforme quitar");
+        row(Kit.text("panel.uniform_cut"), "dress", "/uniforme corte gala", "field", "/uniforme corte campana", "line", "/uniforme corte linea", "tactical", "/uniforme corte tactico", "banner", "/uniforme corte estandarte");
+        row(Kit.text("panel.uniform_armour"), "over", "/uniforme armadura encima", "hidden", "/uniforme armadura oculta", "under", "/uniforme armadura debajo", "me", "/uniforme yo");
         row(Kit.text("panel.arena"), "state", "/arena estado", "make", "/arena crear 12");
         row(Kit.text("panel.arena_play"), "red", "/arena equipo rojo", "blue", "/arena equipo azul");
         row(Kit.text("panel.gauntlet"), "start", "/arena desafio");

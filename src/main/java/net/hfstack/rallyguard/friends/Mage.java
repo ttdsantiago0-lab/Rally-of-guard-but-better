@@ -160,7 +160,41 @@ public final class Mage {
             new Known(net.hfstack.rallyguard.power.Schools.School.EARTH, 0, "stone", "projectile", "harm", "gust"),
             new Known(net.hfstack.rallyguard.power.Schools.School.EARTH, 2, "fall", "projectile", "launch", "amplify", "delay", "gravity", "harm"),
             new Known(net.hfstack.rallyguard.power.Schools.School.EARTH, 3, "fangs", "projectile", "fangs", "amplify"),
+            // 2027-01-01: what Ars Elemental and Cataclysm & Nouveau teach, when they are there
+            new Known(net.hfstack.rallyguard.power.Schools.School.ARCANE, 1, "seeker", "ars_elemental:homing_projectile", "harm", "amplify", "amplify"),
+            new Known(net.hfstack.rallyguard.power.Schools.School.ARCANE, 3, "rune", "projectile", "cataclysm_nouveau:void_rune"),
+            new Known(net.hfstack.rallyguard.power.Schools.School.ARCANE, 4, "phantom", "projectile", "cataclysm_nouveau:phantom_arrow"),
+            new Known(net.hfstack.rallyguard.power.Schools.School.ARCANE, 5, "abyss", "projectile", "cataclysm_nouveau:abyss_orb_array"),
+            new Known(net.hfstack.rallyguard.power.Schools.School.FIRE, 1, "sear", "projectile", "ignite", "ars_elemental:conflagrate"),
+            new Known(net.hfstack.rallyguard.power.Schools.School.FIRE, 3, "jet", "projectile", "cataclysm_nouveau:flame_jet"),
+            new Known(net.hfstack.rallyguard.power.Schools.School.FIRE, 4, "ignis", "projectile", "cataclysm_nouveau:ignis_fireball"),
+            new Known(net.hfstack.rallyguard.power.Schools.School.FIRE, 5, "rings", "projectile", "cataclysm_nouveau:flame_ring"),
+            new Known(net.hfstack.rallyguard.power.Schools.School.FROST, 1, "squirt", "projectile", "ars_elemental:water_jet"),
+            new Known(net.hfstack.rallyguard.power.Schools.School.FROST, 3, "spear", "projectile", "cataclysm_nouveau:water_spear"),
+            new Known(net.hfstack.rallyguard.power.Schools.School.FROST, 4, "wave", "projectile", "cataclysm_nouveau:wave"),
+            new Known(net.hfstack.rallyguard.power.Schools.School.FROST, 5, "tentacle", "projectile", "cataclysm_nouveau:tidal_tentacle"),
+            new Known(net.hfstack.rallyguard.power.Schools.School.STORM, 1, "spark", "projectile", "ars_elemental:spark", "amplify"),
+            new Known(net.hfstack.rallyguard.power.Schools.School.STORM, 3, "javelin", "projectile", "cataclysm_nouveau:lightning_spear"),
+            new Known(net.hfstack.rallyguard.power.Schools.School.STORM, 4, "serpents", "projectile", "cataclysm_nouveau:storm_serpent"),
+            new Known(net.hfstack.rallyguard.power.Schools.School.STORM, 5, "tempest", "projectile", "cataclysm_nouveau:lightning_storm"),
+            new Known(net.hfstack.rallyguard.power.Schools.School.EARTH, 1, "spike", "projectile", "ars_elemental:spike"),
+            new Known(net.hfstack.rallyguard.power.Schools.School.EARTH, 3, "amethyst", "projectile", "cataclysm_nouveau:amethyst_cluster"),
+            new Known(net.hfstack.rallyguard.power.Schools.School.EARTH, 4, "stele", "projectile", "cataclysm_nouveau:desert_stele"),
+            new Known(net.hfstack.rallyguard.power.Schools.School.EARTH, 5, "steles", "projectile", "cataclysm_nouveau:desert_stele_array"),
+            new Known(net.hfstack.rallyguard.power.Schools.School.LIFE, 2, "ward", "projectile", "ars_elemental:bubble_shield"),
             new Known(net.hfstack.rallyguard.power.Schools.School.LIFE, 0, "mend", "projectile", "heal", "amplify"));
+
+    /** Whether the mods its glyphs come from are installed. */
+    private static boolean taught(Known k) {
+        for (String s : k.glyphs) if (s.contains(":") && !net.neoforged.fml.ModList.get().isLoaded(s.substring(0, s.indexOf(':')))) return false;
+        return !MISSING.contains(k.name);
+    }
+
+    private static final java.util.Set<String> MISSING = new java.util.HashSet<>();
+
+    private static boolean supports(Known k) {
+        return k.name.equals("mend") || k.name.equals("ward");
+    }
 
     private static Method glyph;
     private static Constructor<?> written;
@@ -175,14 +209,15 @@ public final class Mage {
         if (!knows()) return false;
         var school = net.hfstack.rallyguard.power.Schools.of(g);
         int rank = Veterancy.rank(g);
-        List<Known> mine = KNOWN.stream().filter(k -> k.school == school && k.rank <= rank).toList();
+        List<Known> mine = KNOWN.stream().filter(k -> k.school == school && k.rank <= rank && taught(k)).sorted(java.util.Comparator.comparingInt(Known::rank)).toList();
         if (mine.isEmpty()) return false;
-        Known k = mine.size() > 1 && level.random.nextInt(5) < 2 ? mine.getFirst() : mine.get(mine.size() - 1 - (mine.size() > 2 ? level.random.nextInt(2) : 0));
+        Known k = mine.size() > 1 && level.random.nextInt(5) < 2 ? mine.getFirst() : mine.get(mine.size() - 1 - (mine.size() > 2 ? level.random.nextInt(Math.min(3, mine.size() - 1)) : 0));
+        if (school == net.hfstack.rallyguard.power.Schools.School.LIFE && mine.size() > 1 && wounded(level, g, owner) == null) return false;
         return speak(level, g, owner, k);
     }
 
     public static List<String> names() {
-        return KNOWN.stream().map(Known::name).toList();
+        return KNOWN.stream().filter(Mage::taught).map(Known::name).toList();
     }
 
     public static boolean speak(ServerLevel level, Guard g, UUID owner, String name) {
@@ -197,14 +232,15 @@ public final class Mage {
             }
             List<Object> parts = new java.util.ArrayList<>();
             for (String s : k.glyphs) {
-                Object part = glyph.invoke(null, ResourceLocation.fromNamespaceAndPath("ars_nouveau", "glyph_" + s));
+                Object part = glyph.invoke(null, s.contains(":") ? ResourceLocation.fromNamespaceAndPath(s.substring(0, s.indexOf(':')), "glyph_" + s.substring(s.indexOf(':') + 1)) : ResourceLocation.fromNamespaceAndPath("ars_nouveau", "glyph_" + s));
                 if (part == null) {
                     LOG.warn("[rallyguard] Ars Nouveau has no glyph {}", s);
+                    MISSING.add(k.name);
                     return false; // another version: that one isn't there
                 }
                 parts.add(part);
             }
-            boolean heals = k.name.equals("mend"), self = k.glyphs[0].equals("self");
+            boolean heals = supports(k), self = k.glyphs[0].equals("self");
             LivingEntity at = heals ? wounded(level, g, owner) : target(level, g, owner);
             if (at == null) return false;
             g.lookAt(EntityAnchorArgument.Anchor.EYES, at.getBoundingBox().getCenter());

@@ -8,6 +8,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.DyeColor;
@@ -25,18 +26,52 @@ import java.util.UUID;
 public final class UniformRegistry extends SavedData {
     private static final String DATA_ID = "rallyguard_uniforms";
 
-    /** One owner's banner. */
-    public record Uniform(UUID owner, DyeColor base, BannerPatternLayers patterns) {
+    /** 2027-01-01: the banner hanging on the chest, as until now, or a whole dress in its colours ({@code client/Tailor}). */
+    public enum Cut {
+        BANNER, DRESS, FIELD, LINE, TACTICAL;
+
+        public String id() {
+            return name().toLowerCase(java.util.Locale.ROOT);
+        }
+
+        public static Cut byName(String s) {
+            for (Cut c : values()) if (c.id().equals(s)) return c;
+            return BANNER;
+        }
+    }
+
+    /** With a suit of armour on: the uniform over it, the armour not drawn (it protects the same), or the uniform below it. */
+    public enum Armour {
+        OVER, HIDDEN, UNDER;
+
+        public String id() {
+            return name().toLowerCase(java.util.Locale.ROOT);
+        }
+
+        public static Armour byName(String s) {
+            for (Armour c : values()) if (c.id().equals(s)) return c;
+            return OVER;
+        }
+    }
+
+    /** One owner's banner, how it is worn, and whether the owner wears it too. */
+    public record Uniform(UUID owner, DyeColor base, BannerPatternLayers patterns, Cut cut, Armour armour, boolean self) {
         public static final Codec<Uniform> CODEC = RecordCodecBuilder.create(i -> i.group(
                 UUIDUtil.CODEC.fieldOf("owner").forGetter(Uniform::owner),
                 DyeColor.CODEC.fieldOf("base").forGetter(Uniform::base),
-                BannerPatternLayers.CODEC.optionalFieldOf("patterns", BannerPatternLayers.EMPTY).forGetter(Uniform::patterns)
+                BannerPatternLayers.CODEC.optionalFieldOf("patterns", BannerPatternLayers.EMPTY).forGetter(Uniform::patterns),
+                Codec.STRING.optionalFieldOf("cut", "banner").xmap(Cut::byName, Cut::id).forGetter(Uniform::cut),
+                Codec.STRING.optionalFieldOf("armour", "over").xmap(Armour::byName, Armour::id).forGetter(Uniform::armour),
+                Codec.BOOL.optionalFieldOf("self", false).forGetter(Uniform::self)
         ).apply(i, Uniform::new));
 
         public static final StreamCodec<RegistryFriendlyByteBuf, Uniform> STREAM_CODEC = StreamCodec.composite(
                 UUIDUtil.STREAM_CODEC, Uniform::owner,
                 DyeColor.STREAM_CODEC, Uniform::base,
                 BannerPatternLayers.STREAM_CODEC, Uniform::patterns,
+                ByteBufCodecs.STRING_UTF8.map(Cut::byName, Cut::id), Uniform::cut,
+                ByteBufCodecs.STRING_UTF8.map(Armour::byName, Armour::id), Uniform::armour,
+                ByteBufCodecs.BOOL, Uniform::self,
                 Uniform::new);
     }
 
@@ -78,7 +113,12 @@ public final class UniformRegistry extends SavedData {
     }
 
     public void set(UUID owner, DyeColor base, BannerPatternLayers patterns) {
-        uniforms.put(owner, new Uniform(owner, base, patterns));
+        Uniform had = uniforms.get(owner);
+        set(had == null ? new Uniform(owner, base, patterns, Cut.DRESS, Armour.OVER, false) : new Uniform(owner, base, patterns, had.cut, had.armour, had.self));
+    }
+
+    public void set(Uniform u) {
+        uniforms.put(u.owner(), u);
         setDirty();
     }
 

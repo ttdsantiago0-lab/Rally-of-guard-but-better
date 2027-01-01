@@ -115,6 +115,10 @@ public final class Uniforms {
                 if (captain != null) now.add(captain.getUUID());
             }
         }
+        for (ServerLevel level : server.getAllLevels()) for (Guard g : GuardStanceHandler.loaded(level.dimension())) {
+            UUID owner = GuardOwnership.getOwner(g);
+            if (owner != null && g.isAlive() && registry.of(owner) != null) Badge.pin(g, Badge.earned(g, now.contains(g.getUUID())));
+        }
         if (now.equals(sentCaptains)) return;
         sentCaptains = now;
         PacketDistributor.sendToAllPlayers(state(server));
@@ -124,7 +128,37 @@ public final class Uniforms {
     public void onCommands(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal("uniforme")
                 .executes(Uniforms::choose)
-                .then(Commands.literal("quitar").executes(Uniforms::takeOff)));
+                .then(Commands.literal("quitar").executes(Uniforms::takeOff))
+                .then(cuts())
+                .then(Commands.literal("armadura").then(Commands.literal("encima").executes(c -> change(c, "over", u -> new UniformRegistry.Uniform(u.owner(), u.base(), u.patterns(), u.cut(), UniformRegistry.Armour.OVER, u.self()))))
+                        .then(Commands.literal("oculta").executes(c -> change(c, "hidden", u -> new UniformRegistry.Uniform(u.owner(), u.base(), u.patterns(), u.cut(), UniformRegistry.Armour.HIDDEN, u.self()))))
+                        .then(Commands.literal("debajo").executes(c -> change(c, "under", u -> new UniformRegistry.Uniform(u.owner(), u.base(), u.patterns(), u.cut(), UniformRegistry.Armour.UNDER, u.self())))))
+                .then(Commands.literal("yo").executes(c -> change(c, "self", u -> new UniformRegistry.Uniform(u.owner(), u.base(), u.patterns(), u.cut(), u.armour(), !u.self())))));
+    }
+
+    private static com.mojang.brigadier.builder.LiteralArgumentBuilder<CommandSourceStack> cuts() {
+        var corte = Commands.literal("corte");
+        String[] names = {"estandarte", "gala", "campana", "linea", "tactico"};
+        for (int i = 0; i < names.length; i++) {
+            UniformRegistry.Cut cut = UniformRegistry.Cut.values()[i];
+            corte.then(Commands.literal(names[i]).executes(c -> change(c, cut.id(), u -> new UniformRegistry.Uniform(u.owner(), u.base(), u.patterns(), cut, u.armour(), u.self()))));
+        }
+        return corte;
+    }
+
+    private static int change(CommandContext<CommandSourceStack> c, String said, java.util.function.UnaryOperator<UniformRegistry.Uniform> how) throws CommandSyntaxException {
+        ServerPlayer player = c.getSource().getPlayerOrException();
+        UniformRegistry r = UniformRegistry.get(player.serverLevel());
+        UniformRegistry.Uniform u = r.of(player.getUUID());
+        if (u == null) { // no banner chosen yet: the one in hand, or plain white
+            ItemStack held = player.getMainHandItem();
+            r.set(player.getUUID(), held.getItem() instanceof BannerItem b ? b.getColor() : DyeColor.BLUE, held.getOrDefault(DataComponents.BANNER_PATTERNS, BannerPatternLayers.EMPTY));
+            u = r.of(player.getUUID());
+        }
+        r.set(how.apply(u));
+        PacketDistributor.sendToAllPlayers(state(player.server));
+        c.getSource().sendSuccess(() -> Component.translatable("gui.rallyguard.uniform." + said), false);
+        return 1;
     }
 
     private static int choose(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
@@ -169,9 +203,10 @@ public final class Uniforms {
             UUID owner = UUID.randomUUID();
             UniformRegistry r = new UniformRegistry();
             r.set(owner, DyeColor.RED, patterns);
+            r.set(new UniformRegistry.Uniform(owner, DyeColor.RED, patterns, UniformRegistry.Cut.LINE, UniformRegistry.Armour.HIDDEN, true));
             UniformRegistry back = UniformRegistry.load(r.save(new CompoundTag(), registries), registries);
             UniformRegistry.Uniform u = back.of(owner);
-            out.add((u != null && u.base() == DyeColor.RED && u.patterns().equals(patterns) ? "PASS" : "FAIL")
+            out.add((u != null && u.base() == DyeColor.RED && u.patterns().equals(patterns) && u.cut() == UniformRegistry.Cut.LINE && u.armour() == UniformRegistry.Armour.HIDDEN && u.self() ? "PASS" : "FAIL")
                     + " uniforme: se guarda y se relee con color y dibujo (" + u + ")");
             boolean removed = back.remove(owner);
             UniformRegistry empty = UniformRegistry.load(back.save(new CompoundTag(), registries), registries);

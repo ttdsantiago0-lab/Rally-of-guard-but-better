@@ -226,7 +226,7 @@ public final class Powers {
             case NECROMANCER -> {
                 int n = 0;
                 while (n < 10 && Necromancer.raise(level, g, owner, Necromancer.most(rank) + 1) != null) n++;
-                return n > 0;
+                return Necromancer.conjure(level, g, owner, true) || n > 0;
             }
             case MAGE -> {
                 if (!Schools.unleash(level, g, owner, aim)) return false;

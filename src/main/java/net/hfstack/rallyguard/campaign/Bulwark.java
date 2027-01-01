@@ -76,6 +76,10 @@ public final class Bulwark {
             Map.entry("chicxulub", 1500), Map.entry("black_hole_tnt", 700), Map.entry("supernova", 1200), Map.entry("doomsday", 1500), Map.entry("lucky_doomsday", 1500), Map.entry("extinction", 1500), Map.entry("heat_death", 1500), Map.entry("global_disaster", 1200),
             Map.entry("vredefort", 1500), Map.entry("continental_drift", 1200), Map.entry("air_strike", 300), Map.entry("cluster_bomb", 250), Map.entry("meteor_tnt", 200), Map.entry("meteor_storm", 500), Map.entry("chunk_tnt", 400));
 
+    private static final String AIR_WAR = "create_the_air_wars";
+    private static final Map<String, Integer> AIR = Map.ofEntries(Map.entry("fab_1500", 350), Map.entry("fab_3000", 600), Map.entry("sc_250", 150), Map.entry("m_24", 30), Map.entry("tomahawk", 300), Map.entry("kh101", 350), Map.entry("x25ml", 180), Map.entry("vihr", 90),
+            Map.entry("c75", 150), Map.entry("c_25", 90), Map.entry("c_25a", 110), Map.entry("aim9x", 90), Map.entry("rim_7", 90), Map.entry("nine_k_119m", 90), Map.entry("cannon_shell", 20));
+
     private static boolean looked;
     private static Class<?> controller, generator;
     private static Method active, energy, most, damage, fuel, placed, sync;
@@ -301,12 +305,14 @@ public final class Bulwark {
     private static boolean bomb(Entity e) {
         if (e instanceof PrimedTnt) return true;
         var id = BuiltInRegistries.ENTITY_TYPE.getKey(e.getType());
+        if (id.getNamespace().equals(AIR_WAR)) return !(e instanceof LivingEntity) && AIR.containsKey(id.getPath()); // bombs and missiles from aircraft
         return id.getNamespace().equals("luckytntmod") && !(e instanceof LivingEntity) && !(e instanceof ItemEntity) && (e instanceof TraceableEntity || e.getClass().getName().startsWith("luckytnt"))
                 || id.getNamespace().equals("createbigcannons") && id.getPath().matches(".*(shell|shot|mortar|grapeshot|smoke).*");
     }
 
     private static int size(Entity e) {
         var id = BuiltInRegistries.ENTITY_TYPE.getKey(e.getType());
+        if (id.getNamespace().equals(AIR_WAR)) return AIR.getOrDefault(id.getPath(), 120);
         if (id.getNamespace().equals("createbigcannons")) return 70;
         if (id.getNamespace().equals("minecraft")) return 25;
         return SIZES.getOrDefault(id.getPath(), id.getPath().contains("dynamite") ? 40 : 150);
@@ -491,8 +497,19 @@ public final class Bulwark {
         double far = size >= 300 ? 64.0D : size >= 50 ? 44.0D : 28.0D;
         if (away.distanceTo(Vec3.atCenterOf(at)) < far) away = Vec3.atCenterOf(at).add(g.position().subtract(Vec3.atCenterOf(at)).add(away.subtract(Vec3.atCenterOf(at))).multiply(1, 0, 1).normalize().scale(far));
         g.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED, 240, 2, false, false));
-        BlockPos q = Kit.ground(level, away.x, away.z);
-        GuardModes.postAndMove(g, q == null ? away : Vec3.atBottomCenterOf(q), 1.5D);
+        Vec3 c = Vec3.atCenterOf(at), best = null;
+        double most = 0.0D;
+        for (float turn : new float[]{0.0F, 0.7F, -0.7F, 1.4F, -1.4F}) for (double share : new double[]{1.0D, 0.6D}) { // wherever the legs take it farthest
+            Vec3 to = c.add(away.subtract(c).multiply(1, 0, 1).yRot(turn).scale(share));
+            BlockPos q = Kit.ground(level, to.x, to.z);
+            var path = q == null ? null : g.getNavigation().createPath(q, 1);
+            if (path == null || path.getEndNode() == null) continue;
+            double d = Vec3.atBottomCenterOf(path.getEndNode().asBlockPos()).distanceTo(c);
+            if (d <= most + 1.0D) continue;
+            most = d;
+            best = Vec3.atBottomCenterOf(path.getEndNode().asBlockPos());
+        }
+        GuardModes.postAndMove(g, best == null ? away : best, 1.5D);
     }
 
     static void testDome(ServerLevel level, BlockPos pos, UUID owner, int rank) {

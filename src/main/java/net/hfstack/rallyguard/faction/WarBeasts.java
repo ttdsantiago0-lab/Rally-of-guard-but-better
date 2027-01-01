@@ -76,7 +76,15 @@ public final class WarBeasts {
     /** Out of the ground, with noise. Null when there is no room or nothing to call. */
     @Nullable
     public static Mob call(ServerLevel level, Culture culture, boolean great, BlockPos at, UUID owner, int ticks) {
-        for (String id : (great ? GREAT : LESSER).get(culture)) {
+        Mob m = call(level, (great ? GREAT : LESSER).get(culture), great, at, owner, ticks);
+        if (m != null && BuiltInRegistries.ENTITY_TYPE.getKey(m.getType()).getNamespace().equals("minecraft")) m.setCustomName(Kit.text("beast.name." + culture.name().toLowerCase(java.util.Locale.ROOT)));
+        return m;
+    }
+
+    /** The first of these creatures that the mods installed have. */
+    @Nullable
+    public static Mob call(ServerLevel level, String[] ids, boolean great, BlockPos at, UUID owner, int ticks) {
+        for (String id : ids) {
             var type = BuiltInRegistries.ENTITY_TYPE.getOptional(ResourceLocation.parse(id)).orElse(null);
             if (type == null || !(type.create(level) instanceof Mob m)) continue;
             m.getPersistentData().putUUID(OWNER, owner); // before it joins, so nothing sees it without a side
@@ -95,7 +103,6 @@ public final class WarBeasts {
                 if (health != null) health.setBaseValue(great ? 300.0D : 160.0D);
                 if (size != null) size.setBaseValue(great ? 1.6D : 1.25D);
                 m.setHealth(m.getMaxHealth());
-                m.setCustomName(Kit.text("beast.name." + culture.name().toLowerCase(java.util.Locale.ROOT)));
             }
             Vec3 v = Vec3.atBottomCenterOf(at);
             Relics.ring(level, v, 4.0D, ParticleTypes.SOUL_FIRE_FLAME);
