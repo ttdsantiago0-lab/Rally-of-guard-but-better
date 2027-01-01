@@ -131,6 +131,7 @@ public final class ArtsSweep {
         float ours = friendWas - friend.getHealth();
         double moved = user.position().distanceTo(from);
         int broke = ground - solid(level, at);
+        if (broke != 0) for (BlockPos q : BlockPos.betweenClosed(at.offset(-14, -3, -14), at.offset(14, 10, 20))) if (level.getBlockState(q).isAir() == q.getY() < at.getY()) born.merge(q.toShortString() + " " + level.getBlockState(q).getBlock(), 1, Integer::sum);
         if (hurt > 0 || ours > 0 || !born.isEmpty() || moved > 1.0D || broke != 0 || !foe.getActiveEffects().isEmpty())
             LOG.info("[ARTS] {} @{} dmg {} friend {} moved {} blocks {} fx {} own {} born {}", BuiltInRegistries.ITEM.getKey(item), range, hurt, ours, String.format("%.1f", moved), broke, foe.getActiveEffects().stream().map(e -> e.getEffect().getRegisteredName()).toList(), user.getActiveEffects().stream().map(e -> e.getEffect().getRegisteredName()).toList(), born);
     }

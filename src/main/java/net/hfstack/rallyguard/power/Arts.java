@@ -102,10 +102,13 @@ public final class Arts {
         place(a);
         hands.setDeltaMovement(Vec3.ZERO);
         hands.setItemInHand(InteractionHand.MAIN_HAND, a.weapon);
+        arm(hands, a.weapon);
+        hands.setShiftKeyDown(how.equals("sneak"));
         if (how.equals("dual")) hands.setItemInHand(InteractionHand.OFF_HAND, a.weapon.copy()); // made to be held in both hands
         hands.getCooldowns().removeCooldown(a.weapon.getItem());
         ACTS.add(a);
         done++;
+        noFire(a);
         g.swing(InteractionHand.MAIN_HAND);
         try {
             switch (how) {
@@ -127,6 +130,50 @@ public final class Arts {
         }
         lend(a);
         if (!hands.isUsingItem()) Kit.later(level.getServer(), 1, () -> over(a));
+    }
+
+    private static java.lang.reflect.Field swing;
+
+    /** The stand-in never ticks, so nothing gives it the weapon's own damage nor a rested arm: both are put here. */
+    private static void arm(FakePlayer hands, ItemStack weapon) {
+        double[] hit = {1.0D};
+        weapon.forEachModifier(net.minecraft.world.entity.EquipmentSlot.MAINHAND, (attribute, m) -> {
+            if (attribute.is(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE) && m.operation() == net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE) hit[0] += m.amount();
+        });
+        var damage = hands.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE);
+        if (damage != null) damage.setBaseValue(hit[0]);
+        try {
+            if (swing == null) {
+                swing = LivingEntity.class.getDeclaredField("attackStrengthTicker");
+                swing.setAccessible(true);
+            }
+            swing.setInt(hands, 200);
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            // a weapon that asks for a rested arm will not answer
+        }
+    }
+
+    /** Lasers and fire swords leave flames on the ground: the ones that weren't there before go out by themselves. */
+    private static void noFire(Act a) {
+        net.minecraft.core.BlockPos at = a.target.blockPosition();
+        java.util.Set<net.minecraft.core.BlockPos> before = new java.util.HashSet<>(flames(a.level, at));
+        for (int wait : new int[]{a.hold + 20, a.hold + 60, a.hold + 120}) Kit.later(a.level.getServer(), wait, () -> {
+            for (net.minecraft.core.BlockPos q : flames(a.level, at)) if (!before.contains(q)) a.level.removeBlock(q, false);
+        });
+    }
+
+    private static List<net.minecraft.core.BlockPos> flames(ServerLevel level, net.minecraft.core.BlockPos at) {
+        List<net.minecraft.core.BlockPos> out = new ArrayList<>();
+        if (!level.isLoaded(at)) return out;
+        for (net.minecraft.core.BlockPos q : net.minecraft.core.BlockPos.betweenClosed(at.offset(-9, -3, -9), at.offset(9, 4, 9))) if (level.getBlockState(q).getBlock() instanceof net.minecraft.world.level.block.BaseFireBlock) out.add(q.immutable());
+        return out;
+    }
+
+    /** Nothing these weapons blow up breaks the ground. */
+    @SubscribeEvent
+    public void onDetonate(net.neoforged.neoforge.event.level.ExplosionEvent.Detonate event) {
+        net.minecraft.world.entity.Entity by = event.getExplosion().getDirectSourceEntity();
+        if (event.getExplosion().getIndirectSourceEntity() instanceof FakePlayer p && HANDS.containsValue(p) || by instanceof FakePlayer q && HANDS.containsValue(q)) event.getAffectedBlocks().clear();
     }
 
     private static void place(Act a) {
@@ -197,7 +244,7 @@ public final class Arts {
         else event.setNewAboutToBeSetTarget(to);
     }
 
-    public static boolean standIn(Player p) {
+    public static boolean standIn(@Nullable net.minecraft.world.entity.Entity p) {
         return p instanceof FakePlayer f && HANDS.containsValue(f);
     }
 
