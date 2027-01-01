@@ -190,6 +190,7 @@ public final class RangedFireGoal extends Goal {
             if (fired) net.hfstack.rallyguard.debug.Perf.shot(); // F195: arrows per tick (measure only)
             cooldown = fired ? (int) Math.max(5, Math.round(ruleTicks
                     * MasteryEffects.cooldownFactor(guard, guard.getMainHandItem()))) : 10; // E3A A8: cadence/reload
+            if (fired && Brace.crowded(guard)) cooldown *= 2;
             if (!fired && retargeted && FireWindows.quickRetarget()) { // F379/F382: default on (key quickRetarget; sim tags force it)
                 cooldown = 2;
                 net.hfstack.rallyguard.debug.SimProbe.count(guard, "act:quickRetarget"); // no-op outside a sim (SimProbe.active)

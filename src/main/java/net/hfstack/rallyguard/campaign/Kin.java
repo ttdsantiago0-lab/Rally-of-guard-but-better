@@ -164,20 +164,20 @@ public final class Kin {
             return;
         }
         Item hand = bomber ? Items.STONE_SWORD : switch (b.culture) {
-            case FOREST -> i % 3 == 0 ? Items.STONE_AXE : Items.BOW;
+            case FOREST -> i % 2 == 0 ? Items.STONE_AXE : Items.BOW;
             case DESERT -> i % 2 == 0 ? Items.BOW : Items.IRON_SWORD;
-            case SNOW -> i % 4 == 0 ? Items.IRON_AXE : Items.CROSSBOW;
+            case SNOW -> i % 2 == 0 ? Items.IRON_AXE : Items.CROSSBOW;
             case PLAINS -> i % 3 == 0 ? Items.CROSSBOW : Items.IRON_SWORD;
             case WILD -> i % 2 == 0 ? Items.STONE_SWORD : Items.BOW;
-            case SEA -> i % 3 == 0 ? Items.CROSSBOW : Items.IRON_SWORD;
-            case ASH -> i % 3 == 0 ? Items.CROSSBOW : i % 3 == 1 ? Items.DIAMOND_AXE : Items.GOLDEN_SWORD;
+            case SEA -> i % 3 == 0 ? Items.CROSSBOW : i % 3 == 1 ? Items.IRON_SWORD : Items.STONE_SWORD;
+            case ASH -> i % 3 == 0 ? Items.CROSSBOW : i % 3 == 1 ? Items.DIAMOND_AXE : Items.IRON_SWORD;
             case VOID -> i % 2 == 0 ? Items.BOW : Items.DIAMOND_SWORD;
         };
         boolean shoots = hand == Items.BOW || hand == Items.CROSSBOW;
-        ItemStack off = bomber ? new ItemStack(Items.TNT, 4) : shoots ? new ItemStack(Items.ARROW, 48) : b.culture == Culture.PLAINS ? new ItemStack(Items.SHIELD) : ItemStack.EMPTY;
+        ItemStack off = bomber ? new ItemStack(Items.TNT, 4) : shoots ? new ItemStack(Items.ARROW, 48) : b.culture == Culture.PLAINS && i % 6 == 1 || b.culture == Culture.VOID && i % 4 == 1 ? new ItemStack(Items.SHIELD) : ItemStack.EMPTY;
         Item[] kit = switch (b.culture) {
             case SNOW, FOREST -> new Item[]{Items.LEATHER_HELMET, Items.LEATHER_CHESTPLATE};
-            case PLAINS -> new Item[]{Items.IRON_HELMET, Items.CHAINMAIL_CHESTPLATE};
+            case PLAINS -> new Item[]{Items.LEATHER_HELMET, Items.CHAINMAIL_CHESTPLATE};
             case DESERT -> new Item[]{Items.LEATHER_HELMET, Items.CHAINMAIL_CHESTPLATE};
             case WILD, SEA -> new Item[]{Items.AIR, Items.LEATHER_CHESTPLATE};
             case ASH, VOID -> new Item[]{Items.IRON_HELMET, Items.IRON_CHESTPLATE};

@@ -88,3 +88,33 @@ Con motivo propio:
     planificador en ese punto; agachado + clic cambia la escala.
 
 **Anotar** lo que se vea raro con la hora: el registro del servidor (`logs/latest.log`) lo explica casi siempre.
+
+### Lo nuevo de la noche del 1-ene (40 minutos más; cada paso va suelto)
+30. **Técnicas:** un guardia de rango 2 o más, con práctica en su arma, las hace solo en combate: descarga de flechas, tiro que atraviesa,
+    remolino, puñalada, golpe que quiebra el suelo. El nombre le sale encima.
+31. **Armas especiales:** dale a un guardia un arma con poder de Cataclysm, Ice and Fire, Alex's Caves o Alex's Mobs. La usa solo, no hiere a
+    los tuyos ni rompe bloques. La lista está en `config/rallyguard-common.toml`, `weaponArts`.
+32. **Botín:** al acabar una pelea se reparten lo que dejaron los caídos, se ponen lo mejor y llevan el resto a los cofres del cuartel.
+    Un cofre llamado "privado" no lo toca nadie.
+33. **Lealtad:** `/lealtad` la muestra; `/lealtad premiar` la sube. Sin paga baja; por debajo de 15 se pueden ir, pasarse al enemigo o
+    fundar una banda. Solo con el dueño conectado.
+34. **Diplomacia:** `/faccion fama`, `/faccion regalo <tributo> <banda>`, `/faccion pacto <banda>`, `/faccion rehen <banda>` (queda allá un
+    guardia tuyo y el pacto sale más barato). Si matas a un jefe, alguien de su sangre puede volver a cobrarlo.
+35. **Espía y mensajero:** `/espia ver <jugador o banda>`, `/espia sobornar <jugador>` (10 de Tributo, solo en guerra y con el otro
+    conectado), `/mensajero <escuadra>`.
+36. **Hipogrifo o anfíptero** de Ice and Fire, domado y con montura: monta a un guardia y dale un enemigo. El arquero da vueltas arriba; el de
+    espada baja en picada.
+37. **Trenes y naves de Create:** sube guardias a los asientos con agacharse + G sobre uno o `/abordo`; `/abordo bajar` (en el aire, con
+    paracaídas). Disparan desde ahí.
+38. **Mar (Small Ships):** con guardias a bordo y balas de cañón en la bodega, disparan los cañones. `/timonel seguir|ir|quieto` da el timón a
+    un guardia. El **arpón** (3 de hierro, un palo y una cadena) engancha un barco a 30 bloques y lo acerca.
+39. **Página Obras del planificador:** dibuja en el mapa casas, aldea, mercado, coliseo y una muralla trazada punto a punto, con altura y
+    puertas. La cuadrilla va hasta allá a construirla.
+40. **Aldeas que crecen:** con cuartel y tres guardias o más, cada tantas mañanas levantan otra casa y llega alguien. Un asalto las atrasa.
+41. **Caravana fija:** `/caravana ruta <tributo> <mercado > mercado>` va y viene sola; `/caravana parar`.
+42. **Nether y End:** el pueblo de la Ceniza tiene campamentos en el Nether. El del Vacío se instala en el End unos días después de que alguien
+    llegue y muera el dragón; luego visita de vez en cuando a quien lo despertó. Para verlos ya, con permisos: `/faccion aparecer ceniza` o
+    `/faccion aparecer vacio`, estando en esa dimensión.
+
+**Explosion Overhaul:** ese mod abría cráteres hasta con las explosiones que no deben romper nada (minas, TNT del bombardero, armas
+especiales). Rally ya lo evita para las suyas; las de creepers y TNT normales siguen igual.

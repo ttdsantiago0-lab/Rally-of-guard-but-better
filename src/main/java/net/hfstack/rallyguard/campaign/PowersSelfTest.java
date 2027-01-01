@@ -1022,7 +1022,7 @@ public final class PowersSelfTest {
         var all = net.hfstack.rallyguard.faction.Culture.values();
         if (t == 0) level.getEntitiesOfClass(Entity.class, new AABB(magic).inflate(100.0D, 30.0D, 45.0D)).forEach(Entity::discard);
         if (t == 2) for (int i = 0; i < all.length; i++) {
-            Bands.Band b = Bands.create(level, magic.offset(-76 + 38 * i, 0, 0), Bands.Kind.MILITIA, all[i]);
+            Bands.Band b = Bands.create(level, magic.offset(-108 + 30 * i, 0, 0), Bands.Kind.MILITIA, all[i]);
             b.power = 11;
             Bands.place(level, Bands.Book.get(level), b);
             peoples.add(b);

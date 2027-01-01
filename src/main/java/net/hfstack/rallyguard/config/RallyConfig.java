@@ -185,6 +185,8 @@ public final class RallyConfig {
     public static final ModConfigSpec.BooleanValue WORKS;
     // 2027-01-01
     public static final ModConfigSpec.BooleanValue TECHNIQUES, ARTS, SPOILS, LOYALTY, DIPLOMACY, WINGS, SEATS, SHIP_GUNS, SPIES, GROWTH, LESSONS, DIMENSIONS;
+    public static final ModConfigSpec.DoubleValue ARROWS_AT_GUARDS;
+    public static final ModConfigSpec.BooleanValue CROWDED_ARCHERS;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> WEAPON_ARTS;
     public static final ModConfigSpec.BooleanValue PARACHUTES;
     public static final ModConfigSpec.BooleanValue WORLD_CHRONICLE;
@@ -247,6 +249,8 @@ public final class RallyConfig {
         VOLLEY_ARROWS_PER_SQUAD_PER_SECOND = b.defineInRange("volleyArrowsPerSquadPerSecond", 10, 1, 200);
         // 2026-11-08 (David): the bow's physical limit, one full draw per second (was 1.5 s; sonda de techo, rondas 23-24:
         // esqueletos 80 -> 100 % with it). New key so existing configs pick up the new default instead of keeping 30.
+        ARROWS_AT_GUARDS = b.comment("How much an arrow shot by a guard hurts another guard or a player (1 = as it hurts a monster). On level ground a line of shields should be able to reach a line of bows").defineInRange("arrowsAtGuards", 0.75D, 0.1D, 2.0D);
+        CROWDED_ARCHERS = b.comment("An archer with an enemy guard or player within three blocks shoots at half the pace").define("crowdedArchers", true);
         RANGED_COOLDOWN_TICKS = b.comment("Ticks between two Rally-fired shots of one archer (20 = one full bow draw per second)")
                 .defineInRange("bowCadenceTicks", 20, 20, 200);
         LEGACY_POWER_WEAPONS = b.comment("Weapon classes whose own release code adds Power to the arrow's base damage "
@@ -827,7 +831,7 @@ public final class RallyConfig {
         GROWTH = b.comment("A protected village of Rally's grows by itself").define("villageGrowth", true);
         LESSONS = b.comment("Armies and bands remember which plan worked against whom").define("lessons", true);
         DIMENSIONS = b.comment("Peoples of the Nether and, some days after somebody has reached it, of the End").define("otherDimensions", true);
-        WEAPON_ARTS = b.comment("item, ticks to hold it, nearest, farthest (blocks), rest (ticks) and, if needed, how: ground, dual, left, sneak").defineListAllowEmpty("weaponArts", List.of("cataclysm:the_incinerator 62 3 20 320", "cataclysm:infernal_forge 0 0 6 240 ground", "cataclysm:void_forge 0 0 12 260 ground", "cataclysm:the_immolator 46 0 6 300 dual", "cataclysm:the_annihilator 41 0 6 300 dual", "cataclysm:ancient_spear 0 2 14 120 left", "cataclysm:coral_spear 20 5 24 100", "cataclysm:coral_bardiche 20 5 24 100", "cataclysm:gauntlet_of_maelstrom 20 4 16 300", "cataclysm:gauntlet_of_bulwark 22 0 6 200", "cataclysm:cursed_bow 22 4 30 120", "cataclysm:wrath_of_the_desert 25 3 24 160", "cataclysm:astrape 22 4 24 160", "cataclysm:brontes 22 4 20 200", "cataclysm:ceraunus 22 3 16 160", "cataclysm:laser_gatling 40 4 28 200", "cataclysm:wither_assault_shoulder_weapon 20 6 32 260", "cataclysm:meat_shredder 30 0 3 160", "iceandfire:lich_staff 5 3 28 120", "iceandfire:cockatrice_scepter 40 2 16 220", "iceandfire:tide_trident 20 5 28 120", "alexscaves:raygun 40 4 24 200", "alexscaves:sea_staff 5 4 24 100", "alexscaves:ortholance 22 3 12 160", "alexscaves:dreadbow 30 4 30 140", "alexscaves:sugar_staff 5 3 16 160", "alexsmobs:stink_ray 20 2 12 200"), o -> o instanceof String);
+        WEAPON_ARTS = b.comment("item, ticks to hold it, nearest, farthest (blocks), rest (ticks) and, if needed, how: ground, dual, left, sneak").defineListAllowEmpty("weaponArts", List.of("cataclysm:the_incinerator 62 3 20 320", "cataclysm:infernal_forge 0 0 6 240 ground", "cataclysm:void_forge 0 0 12 260 ground", "cataclysm:the_immolator 46 0 6 300 dual", "cataclysm:the_annihilator 41 0 6 300 dual", "cataclysm:ancient_spear 0 2 14 120 left", "cataclysm:coral_spear 20 5 24 100", "cataclysm:coral_bardiche 20 5 24 100", "cataclysm:gauntlet_of_maelstrom 20 4 16 300", "cataclysm:gauntlet_of_bulwark 22 0 6 200", "cataclysm:cursed_bow 22 4 30 120", "cataclysm:wrath_of_the_desert 25 3 24 160", "cataclysm:astrape 22 4 24 160", "cataclysm:brontes 22 4 20 200", "cataclysm:ceraunus 22 3 16 160", "cataclysm:laser_gatling 40 4 28 200", "cataclysm:wither_assault_shoulder_weapon 20 6 32 260", "cataclysm:meat_shredder 30 0 3 160", "iceandfire:lich_staff 5 3 28 70", "iceandfire:cockatrice_scepter 40 2 16 220", "iceandfire:tide_trident 20 5 28 120", "alexscaves:raygun 40 4 24 200", "alexscaves:sea_staff 5 4 24 100", "alexscaves:ortholance 22 3 12 160", "alexscaves:dreadbow 30 4 30 140", "alexscaves:sugar_staff 5 3 16 160", "alexsmobs:stink_ray 20 2 12 200"), o -> o instanceof String);
         WORKS = b.comment("/obra: a coliseum or a market hall, raised on natural ground").define("works", true);
         FAR_MOBS = b.comment("Animals and monsters more than 48 blocks from every player think once every this many ticks; 1 = every tick, as without Rally").defineInRange("farMobThinkEvery", 3, 1, 10);
         PARACHUTES = b.comment("A parachute opens by itself in a fall of more than 6 blocks").define("parachutes", true);

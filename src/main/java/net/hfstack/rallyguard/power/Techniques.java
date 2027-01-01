@@ -94,7 +94,7 @@ public final class Techniques {
     }
 
     public static boolean knows(Guard g) {
-        return Veterancy.rank(g) >= RANK && WeaponMastery.level(g) >= MASTERY && of(g.getMainHandItem()) != null;
+        return !g.getPersistentData().getBoolean("rallyguard:plain") && Veterancy.rank(g) >= RANK && WeaponMastery.level(g) >= MASTERY && of(g.getMainHandItem()) != null;
     }
 
     public static Component name(Art a) {
@@ -102,7 +102,7 @@ public final class Techniques {
     }
 
     private static int rest(Guard g) {
-        return 300 - 30 * Math.min(5, Veterancy.rank(g));
+        return 360 - 30 * Math.min(5, Veterancy.rank(g));
     }
 
     @SubscribeEvent
@@ -111,7 +111,13 @@ public final class Techniques {
         long now = level.getGameTime();
         for (Guard g : List.copyOf(GuardStanceHandler.loaded(level.dimension()))) {
             LivingEntity t = g.getTarget();
-            if (t == null || !t.isAlive() || !g.isAlive() || now < READY.getOrDefault(g.getUUID(), 0L) || !knows(g)) continue;
+            if (t == null || !t.isAlive() || !g.isAlive()) continue;
+            long ready = READY.getOrDefault(g.getUUID(), 0L);
+            if (now < ready || !knows(g)) continue;
+            if (ready < now - 900L) { // never with the first blow: a fight has to be a fight first
+                READY.put(g.getUUID(), now + 50 + level.random.nextInt(110));
+                continue;
+            }
             UUID owner = GuardOwnership.getOwner(g);
             if (owner == null || !g.hasLineOfSight(t)) continue;
             Art a = of(g.getMainHandItem());
@@ -146,8 +152,8 @@ public final class Techniques {
                     double lift = flat * flat * 0.025D / (speed * speed), turn = Math.toRadians((i - (n - 1) / 2.0D) * 2.2D);
                     arrow.shoot(dx * Math.cos(turn) - dz * Math.sin(turn), dy + lift, dx * Math.sin(turn) + dz * Math.cos(turn), speed, 0.6F);
                     if (a == Art.PIERCE) {
-                        ((net.hfstack.rallyguard.mixin.ArrowPierce) arrow).rallyguard$pierce((byte) 4);
-                        arrow.setBaseDamage(arrow.getBaseDamage() + 1.5D + rank * 0.5D);
+                        ((net.hfstack.rallyguard.mixin.ArrowPierce) arrow).rallyguard$pierce((byte) 3);
+                        arrow.setBaseDamage(arrow.getBaseDamage() + rank * 0.4D);
                     }
                     arrow.setCritArrow(true);
                     level.addFreshEntity(arrow);
@@ -168,7 +174,9 @@ public final class Techniques {
                     int k = i;
                     Kit.later(level.getServer(), 1 + i / 2, () -> level.sendParticles(ParticleTypes.SWEEP_ATTACK, at.x + Math.cos(k * 0.785D) * 2.0D, at.y + 1.0D, at.z + Math.sin(k * 0.785D) * 2.0D, 1, 0, 0, 0, 0));
                 }
-                for (LivingEntity e : round) strike(g, e, hit * 0.9F, by, 0.7D);
+                round = new java.util.ArrayList<>(round);
+                round.sort(java.util.Comparator.comparingDouble(g::distanceToSqr));
+                for (LivingEntity e : round.subList(0, Math.min(4, round.size()))) strike(g, e, hit * 0.55F, by, 0.7D);
                 Relics.sound(level, at, SoundEvents.PLAYER_ATTACK_SWEEP, 0.7F);
                 g.swing(InteractionHand.MAIN_HAND);
             }
@@ -186,12 +194,12 @@ public final class Techniques {
             }
             case CLEAVE -> {
                 if (d > 2.8D) return false;
-                strike(g, t, hit * 1.3F, by, 0.6D);
+                strike(g, t, hit * 1.15F, by, 0.6D);
                 if (t instanceof Player p && p.isUsingItem()) p.disableShield();
                 else if (t.isBlocking()) t.stopUsingItem();
                 if (t instanceof Guard foe) foe.getPersistentData().putLong("rallyguard:broken", level.getGameTime() + 100);
                 t.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 120, 0), g);
-                for (int i = 1; i <= 4; i++) Kit.later(level.getServer(), i * 20, () -> {
+                for (int i = 1; i <= 3; i++) Kit.later(level.getServer(), i * 20, () -> {
                     if (t.isAlive()) t.hurt(level.damageSources().indirectMagic(g, g), 1.0F); // it bleeds
                 });
                 level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, net.minecraft.world.level.block.Blocks.REDSTONE_BLOCK.defaultBlockState()), t.getX(), t.getY(0.6D), t.getZ(), 24, 0.3D, 0.3D, 0.3D, 0.1D);

@@ -502,7 +502,7 @@ public final class Bands {
             if (walls != null && i > 0 && i <= walls.size() + 1) q = walls.get((i - 1) % walls.size());
             if (walls != null && i > walls.size() + 1) q = Kit.ground(level, c.getX() - 7 + (i * 5) % 15, c.getZ() + 2 + (i * 3) % 7); // in the yard, not on the roof
             if (walls != null && i == 0) q = c.offset(0, 0, -8); // the chief, by the high seat
-            Guard g = soldier(level, b, q == null ? c.above() : q, i == 0 ? 3 : level.random.nextInt(2), i, false);
+            Guard g = soldier(level, b, q == null ? c.above() : q, i == 0 ? 3 : level.random.nextInt(2) + seasoned(b.culture), i, false);
             if (g == null) continue;
             b.members.add(g.getUUID());
             if (i == 0 && b.parent == null) Chiefs.crown(level, b, g);
@@ -513,13 +513,18 @@ public final class Bands {
         return true;
     }
 
-    @Nullable
-    static Guard sailor(ServerLevel level, Band b, BlockPos at, int i) {
-        return soldier(level, b, at, level.random.nextInt(2), i, false);
+    /** Those of the Nether are harder than anybody up here, and those of the End, than anybody. */
+    static int seasoned(Culture c) {
+        return c == Culture.VOID ? 2 : c == Culture.ASH ? 1 : 0;
     }
 
     @Nullable
-    private static Guard soldier(ServerLevel level, Band b, BlockPos at, int rank, int i, boolean raider) {
+    static Guard sailor(ServerLevel level, Band b, BlockPos at, int i) {
+        return soldier(level, b, at, level.random.nextInt(2) + seasoned(b.culture), i, false);
+    }
+
+    @Nullable
+    static Guard soldier(ServerLevel level, Band b, BlockPos at, int rank, int i, boolean raider) {
         Guard g = GuardEntityType.GUARD.get().spawn(level, at, MobSpawnType.COMMAND);
         if (g == null) return null;
         g.setOwnerId(b.id);
@@ -534,7 +539,10 @@ public final class Bands {
             if (m != null) g.startRiding(m, true);
         }
         // Guard Villagers dresses a new guard a moment after it appears: the band's kit goes on afterwards.
-        Kit.later(level.getServer(), 12, () -> Kin.dress(g, b, i, raider));
+        Kit.later(level.getServer(), 12, () -> {
+            Kin.dress(g, b, i, raider);
+            if (rank >= 2 && !g.getMainHandItem().isEmpty()) Veterancy.edit(level, g.getUUID()).weaponXp.merge(net.hfstack.rallyguard.veterancy.WeaponMastery.archetype(g.getMainHandItem()), 800.0D, Math::max);
+        });
         return g;
     }
 
@@ -567,7 +575,7 @@ public final class Bands {
         int men = Math.min(3 + b.power / 4, Math.max(2, seen + 1)) + more;
         for (int i = 0; i < men; i++) {
             BlockPos q = Kit.ground(level, from.getX() + (i % 3) * 2, from.getZ() + (i / 3) * 2);
-            Guard g = soldier(level, b, q == null ? from : q, i == 0 && more >= 3 ? 3 : level.random.nextInt(2) + (more > 0 ? 1 : 0), i, true);
+            Guard g = soldier(level, b, q == null ? from : q, i == 0 && more >= 3 ? 3 : level.random.nextInt(2) + (more > 0 ? 1 : 0) + seasoned(b.culture), i, true);
             if (g != null) r.men.add(g.getUUID());
         }
         if (r.men.isEmpty()) return false;
