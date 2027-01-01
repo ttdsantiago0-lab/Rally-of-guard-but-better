@@ -23,7 +23,7 @@ public final class Sides {
     }
 
     @Nullable
-    static UUID of(LivingEntity e) {
+    public static UUID of(LivingEntity e) {
         UUID id = e instanceof Player p ? p.getUUID() : GuardOwnership.getOwner(e);
         if (id == null && e instanceof OwnableEntity o) id = o.getOwnerUUID();
         if (id == null) id = Relics.packOwner(e);
@@ -53,7 +53,7 @@ public final class Sides {
         return friends(level, owner, at, r).size();
     }
 
-    static List<LivingEntity> foes(ServerLevel level, UUID owner, Vec3 at, double r) {
+    public static List<LivingEntity> foes(ServerLevel level, UUID owner, Vec3 at, double r) {
         return level.getEntitiesOfClass(LivingEntity.class, AABB.ofSize(at, r * 2, r * 2, r * 2), e -> e.position().distanceToSqr(at) <= r * r && foe(level, owner, e));
     }
 }

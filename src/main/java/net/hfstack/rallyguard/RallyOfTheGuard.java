@@ -119,6 +119,8 @@ public final class RallyOfTheGuard {
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.friends.Medic());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.friends.GuardCrimes());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.friends.Mage());
+        if (net.neoforged.fml.ModList.get().isLoaded("ars_nouveau")) NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.friends.Glyphs());
+        if (Boolean.getBoolean("rally.mageTest")) NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.friends.MageSelfTest());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.friends.Arena());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.power.Relics()); // 2026-12-31
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.power.Necromancer());
