@@ -42,7 +42,7 @@ import java.util.*;
  * bridges the gap ahead of the player (up to {@value #GAP} blocks, two wide, gone by itself in 8 minutes);
  * {@code /ingeniero parapeto} puts five sandbags across the player's front, from its backpack or a container within 8
  * blocks; {@code trinchera} digs a trench of {@value #TRENCH}; {@code plano} builds a Create schematic ({@link Blueprints});
- * {@code manivela} and {@code canon} post it at a machine ({@link Duties}); {@code libre} ends that. By itself, it digs its way out (earth only) when it can't get to its post. Never houses or walls (David). Every
+ * {@code manivela} and {@code canon} post it at a machine ({@link Duties}); {@code libre} ends that; {@code operar} posts it at a Create Radars network ({@link CreateRadars}). By itself, it digs its way out (earth only) when it can't get to its post. Houses and walls are the works of a crew ({@link Grand}). Every
  * block is placed in the owner's name, so claims say no.
  */
 public final class Engineers {
@@ -94,36 +94,36 @@ public final class Engineers {
                         .then(Commands.literal("quitar").executes(c -> Catapults.remove(c.getSource().getPlayerOrException()))))
                 .then(Commands.literal("torreta").executes(c -> order(c, "torreta")))
                 .then(Commands.literal("radar").executes(c -> order(c, "radar")))
+                .then(Commands.literal("trabuquete").executes(c -> order(c, "trabuquete")))
+                .then(Commands.literal("operar").executes(c -> order(c, "operar")))
                 .then(Commands.literal("libre").executes(Engineers::release)));
     }
 
     /** An engineer at the player's orders that isn't in the middle of something: a selected one first, then the nearest. */
-    @Nullable
-    private static Guard idle(ServerPlayer p) {
-        return idle(p, false);
-    }
-
     /** {@code gunner}: somebody with a ramrod will do as well, and before. */
     @Nullable
-    private static Guard idle(ServerPlayer p, boolean gunner) {
+    static Guard idle(ServerPlayer p, boolean gunner, int rank) {
         Set<UUID> selected = net.hfstack.rallyguard.order.CommanderSelection.of(p.getUUID());
         return p.serverLevel().getEntitiesOfClass(Guard.class, p.getBoundingBox().inflate(24.0D), x -> x.isAlive() && GuardOwnership.isOwnedBy(x, p.getUUID()) && (is(x) || gunner && Gunner.is(x)) && !Travel.busy(x)
-                && !Blueprints.working(x.getUUID()) && !Crafts.working(x.getUUID()) && !Duties.has(x) && JOBS.stream().noneMatch(j -> j.guard.equals(x.getUUID()))).stream()
-                .min(Comparator.comparingDouble(x -> (gunner && !Gunner.is(x) ? 40000.0D : 0.0D) + (selected.contains(x.getUUID()) ? 0.0D : 10000.0D) + x.distanceToSqr(p))).orElse(null);
+                && !Blueprints.working(x.getUUID()) && !Crafts.working(x.getUUID()) && !Duties.has(x) && !Grand.working(x.getUUID()) && JOBS.stream().noneMatch(j -> j.guard.equals(x.getUUID()))).stream()
+                .min(Comparator.comparingDouble(x -> (net.hfstack.rallyguard.veterancy.Veterancy.rank(x) < rank ? 1.0E6D : 0.0D) + (gunner && !Gunner.is(x) ? 40000.0D : 0.0D) + (selected.contains(x.getUUID()) ? 0.0D : 10000.0D) + x.distanceToSqr(p))).orElse(null);
     }
 
     private static int order(CommandContext<CommandSourceStack> c, String what) throws CommandSyntaxException {
         ServerPlayer p = c.getSource().getPlayerOrException();
         if (!RallyConfig.on(RallyConfig.ENGINEERS)) return Kit.fail(p, "off");
         ServerLevel level = p.serverLevel();
-        Guard g = idle(p, what.equals("canon"));
+        Guard g = idle(p, what.equals("canon"), Trade.need(what));
         if (g == null) return Kit.fail(p, "engineer.none");
+        if (!Trade.able(p, g, what, false)) return 0;
         if (what.equals("plano")) return Blueprints.order(p, g);
         if (what.equals("manivela") || what.equals("canon")) return Duties.order(p, g, what.equals("canon"));
         if (what.equals("muelle")) return Crafts.dock(p, g);
         if (what.equals("molino")) return Crafts.windmill(p, g);
         if (what.equals("catapulta")) return Catapults.build(p, g);
         if (what.equals("torreta")) return Catapults.build(p, g, Catapults.Kind.BALLISTA);
+        if (what.equals("trabuquete")) return Catapults.build(p, g, Catapults.Kind.TREBUCHET);
+        if (what.equals("operar")) return Duties.operate(p, g);
         if (what.equals("radar")) return Catapults.build(p, g, Catapults.Kind.RADAR);
         boolean bags = what.equals("parapeto"), dig = what.equals("trinchera");
         if (dig && !level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)) return Kit.fail(p, "off");
@@ -138,8 +138,8 @@ public final class Engineers {
     private static int ship(CommandContext<CommandSourceStack> c, String kind) throws CommandSyntaxException {
         ServerPlayer p = c.getSource().getPlayerOrException();
         if (!RallyConfig.on(RallyConfig.ENGINEERS)) return Kit.fail(p, "off");
-        Guard g = idle(p);
-        return g == null ? Kit.fail(p, "engineer.none") : Crafts.ship(p, g, kind);
+        Guard g = idle(p, false, Trade.need("barco"));
+        return g == null ? Kit.fail(p, "engineer.none") : Trade.able(p, g, "barco", false) ? Crafts.ship(p, g, kind) : 0;
     }
 
     private static int release(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
@@ -228,6 +228,7 @@ public final class Engineers {
         if (g == null || next == null || (j.waited += 5) > 20 * 40) {
             JOBS.remove(j);
             if (g != null) GuardModes.postHere(g);
+            if (g != null) Trade.learn(j.level, g, j.placed * 1.2D);
             Kit.tell(j.level.getServer(), j.owner, Kit.text(j.placed > 0 ? "engineer.done" : "engineer.gave_up", j.placed));
             return;
         }

@@ -124,6 +124,7 @@ public final class Panel {
         List<Guard> all = level.getEntitiesOfClass(Guard.class, p.getBoundingBox().inflate(24.0D), g -> g.isAlive() && GuardOwnership.isOwnedBy(g, p.getUUID()) && Engineers.is(g));
         long posted = all.stream().filter(Duties::has).count();
         row(all.isEmpty() ? dim(Kit.text("panel.no_engineer")) : Kit.text("panel.engineers", all.size(), posted));
+        all.stream().max(Comparator.comparingInt(net.hfstack.rallyguard.veterancy.Veterancy::rank)).ifPresent(g -> row(Kit.text("panel.trade", g.getDisplayName(), net.hfstack.rallyguard.veterancy.Veterancy.rank(g)).withStyle(ChatFormatting.GOLD)));
         row(Kit.text("panel.bridge"), "go", "/ingeniero puente");
         row(Kit.text("panel.trench"), "go", "/ingeniero trinchera");
         row(Kit.text("panel.parapet"), "go", "/ingeniero parapeto");
@@ -133,6 +134,8 @@ public final class Panel {
         }
         if (net.neoforged.fml.ModList.get().isLoaded("createbigcannons")) row(Kit.text("panel.cannon"), "go", "/ingeniero canon");
         row(Kit.text("panel.catapult"), "build", "/ingeniero catapulta", "fire", "/ingeniero catapulta fuego");
+        row(Kit.text("panel.trebuchet"), "build", "/ingeniero trabuquete");
+        if (CreateRadars.installed()) row(Kit.text("panel.operate"), "go", "/ingeniero operar");
         row(Kit.text("panel.turret"), "build", "/ingeniero torreta", "radar", "/ingeniero radar", "take_down", "/ingeniero catapulta quitar");
         row(Kit.text("panel.ship"), "ship", "/ingeniero barco ", "dock", "/ingeniero muelle");
         if (Blueprints.installed()) row(Kit.text("panel.mill"), "build", "/ingeniero molino");

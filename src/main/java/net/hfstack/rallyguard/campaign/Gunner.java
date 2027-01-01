@@ -56,6 +56,8 @@ public final class Gunner {
                             .min(Comparator.comparingDouble(m -> m.at().distanceToSqr(g.position()))).ifPresent(m -> GuardModes.postAndMove(g, m.at().add(Vec3.directionFromRotation(0.0F, m.yaw).scale(-2.0D)), 1.0D));
                     continue;
                 }
+                if (!serving && near.isEmpty() && !g.isFollowing() && g.getTarget() == null && !Duties.has(g) && net.neoforged.fml.ModList.get().isLoaded("createbigcannons") && now % 200 < 40 && Duties.volunteer(level, g, false)) continue;
+                if (Duties.has(g)) continue;
                 LivingEntity t = g.getTarget();
                 if (serving || t == null || !t.isAlive() || NEXT.getOrDefault(g, 0L) > now || net.hfstack.rallyguard.friends.Duels.inDuel(g) || net.hfstack.rallyguard.friends.Arena.fighting(g)) continue;
                 double d = g.distanceTo(t);

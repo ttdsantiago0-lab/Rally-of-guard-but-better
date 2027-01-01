@@ -44,11 +44,12 @@ public final class CreateSelfTest {
 
     private int turned;
     private final BlockPos model = new BlockPos(-40, Y, -30), site = new BlockPos(-20, Y, -30), crank = new BlockPos(0, Y, -30), auto = new BlockPos(20, Y, -30), big = new BlockPos(20, Y, 0);
-    private Guard mason, miller, gunner, bombardier;
+    private final BlockPos turret = new BlockPos(60, Y, -30), desk = new BlockPos(52, Y, -24), radar = new BlockPos(52, Y, -36);
+    private Guard mason, miller, gunner, bombardier, loader, operator, foe2, friend2;
     private Husk near, far;
     private Guard foe, friend;
     private ItemStack plan;
-    private int planks;
+    private int planks, sees, may;
 
     private void check(String what, boolean ok, Object... seen) {
         lines.add((ok ? "PASS " : "FAIL ") + what + (ok ? "" : " " + Arrays.toString(seen)));
@@ -91,14 +92,15 @@ public final class CreateSelfTest {
     }
 
     private void run(ServerLevel level) throws Exception {
-        if (tick == 1) for (int x = -4; x <= 6; x++) for (int z = -4; z <= 2; z++) level.setChunkForced(x, z, true);
+        if (tick == 1) for (int x = -4; x <= 6; x++) for (int z = -6; z <= 2; z++) level.setChunkForced(x, z, true);
         if (tick == 40) {
             level.setDayTime(1000L);
-            for (int x = -60; x <= 100; x++) for (int z = -50; z <= 30; z++) level.setBlock(new BlockPos(x, Y - 1, z), Blocks.STONE.defaultBlockState(), 2);
+            for (int x = -60; x <= 100; x++) for (int z = -95; z <= 30; z++) level.setBlock(new BlockPos(x, Y - 1, z), Blocks.STONE.defaultBlockState(), 2);
             WarRegistry.TEST_ONLINE.addAll(List.of(A, B));
             model(level);
             cannons(level);
             mason = guard(level, site.offset(-4, 0, 2), A);
+            if (CreateRadars.installed()) turret(level);
             miller = guard(level, crank.offset(4, 0, 0), A);
             gunner = guard(level, auto.offset(-4, 0, 0), A);
             bombardier = guard(level, big.offset(-4, 0, 0), A);
@@ -114,14 +116,15 @@ public final class CreateSelfTest {
             Duties.assign(level, miller, crank, false);
             Duties.assign(level, gunner, auto, true);
             Duties.assign(level, bombardier, big, true);
-            near = husk(level, auto.offset(30, 0, 0));
+            near = husk(level, auto.offset(4, 0, -30)); // away from the turret: a round that misses breaks what it hits
             far = husk(level, big.offset(45, 0, 3));
         }
         if (tick > 60 && tick % 200 == 0) LOG.info("[CREATE] .. t={} obra={} canon={} | grande={} | {} {}", tick, Blueprints.working(mason.getUUID()), Duties.state(gunner), Duties.state(bombardier), near.getHealth(), far.getHealth());
         if (tick >= 200 && tick <= 500 && speed(level) != 0.0F) turned++; // most of the time: it may leave for a moment and come back
+        if (CreateRadars.installed()) network(level);
         if (tick == 500) check("manivela: gira", turned > 150, turned, miller.position());
         if (tick == 900) {
-            check("autocanon: carga, apunta y mata a 30 bloques", !near.isAlive(), near.getHealth(), Duties.state(gunner));
+            check("autocanon: carga, apunta y mata a 30 bloques", !near.isAlive() && chest(level, auto).countItem(item("createbigcannons:autocannon_cartridge")) < 64, near.getHealth(), chest(level, auto).countItem(item("createbigcannons:autocannon_cartridge")), Duties.state(gunner));
             check("canon grande: carga, apunta y mata a 45 bloques", !far.isAlive(), far.getHealth(), Duties.state(bombardier));
             if (!far.isAlive()) check("canon grande: gasta polvora y bala del cofre", chest(level, big).countItem(item("createbigcannons:solid_shot")) < 16
                     && chest(level, big).countItem(item("createbigcannons:powder_charge")) < 32);
@@ -154,6 +157,74 @@ public final class CreateSelfTest {
         if (tick == 2300) {
             check("plano: repite y repara; dice lo que falta", wrong(level).size() == 1 && Blueprints.last.contains("oak_planks=1"), Blueprints.last, wrong(level));
             finish(level);
+        }
+    }
+
+    /** A turret as a player would make it: an autocannon with automatic yaw, pitch and fire controllers, a radar and a network between them. */
+    private void turret(ServerLevel level) {
+        BlockState motor = block("create:creative_motor").defaultBlockState();
+        level.setBlockAndUpdate(turret.below(2), motor.setValue(BlockStateProperties.FACING, Direction.UP));
+        level.setBlockAndUpdate(turret.below(), block("create_radar:auto_yaw_controller").defaultBlockState().setValue(BlockStateProperties.FACING, Direction.DOWN));
+        mount(level, turret, "createbigcannons.cannons.autocannon.AutocannonBlock", "cast_iron_autocannon_breech", "cast_iron_autocannon_recoil_spring", "cast_iron_autocannon_barrel", "cast_iron_autocannon_barrel");
+        level.setBlockAndUpdate(turret.north(), block("create_radar:auto_pitch_controller").defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.SOUTH));
+        level.setBlockAndUpdate(turret.north(2), motor.setValue(BlockStateProperties.FACING, Direction.SOUTH));
+        level.setBlockAndUpdate(turret.east(), block("create_radar:fire_controller").defaultBlockState());
+        ((Container) level.getBlockEntity(turret.offset(0, 0, 2))).setItem(0, rounds());
+        level.setBlockAndUpdate(desk, block("create_radar:network_filterer").defaultBlockState());
+        level.setBlockAndUpdate(radar.below(), motor.setValue(BlockStateProperties.FACING, Direction.UP));
+        level.setBlockAndUpdate(radar, block("create_radar:radar_bearing").defaultBlockState().setValue(BlockStateProperties.FACING, Direction.UP));
+        level.setBlockAndUpdate(radar.above(), block("create_radar:radar_receiver_block").defaultBlockState().setValue(BlockStateProperties.FACING, Direction.EAST));
+        level.setBlockAndUpdate(radar.above(2), block("create_radar:creative_radar_plate").defaultBlockState());
+        CreateRadars.claim(level, radar, A);
+        CreateRadars.claim(level, desk, A);
+    }
+
+    private void network(ServerLevel level) {
+        if (tick == 64) for (BlockPos q : List.of(turret.below(2), turret.north(2), radar.below())) Reflect.call(Reflect.get(level.getBlockEntity(q), "generatedSpeed"), "setValue", q.equals(radar.below()) ? 64 : 128);
+        if (tick == 62) level.setBlockAndUpdate(turret.west(), Blocks.REDSTONE_BLOCK.defaultBlockState());
+        if (tick == 70) {
+            check("torreta de Create: armada", (boolean) Reflect.call(level.getBlockEntity(turret), "isRunning"));
+            Object bearing = level.getBlockEntity(radar);
+            Reflect.call(bearing, "assemble");
+            check("radar de Create: gira", (boolean) Reflect.call(bearing, "isRunning"), Reflect.get(bearing, "lastException"), Reflect.call(bearing, "getSpeed"), Reflect.call(bearing, "getRange"));
+            Object weapons = Reflect.callStatic(Reflect.type("com.happysg.radar.block.behavior.networks.WeaponNetworkData"), "get", level), gun = Reflect.call(weapons, "getOrCreateGroup", level.dimension(), turret);
+            check("torreta de Create: controladores puestos", (boolean) Reflect.call(weapons, "tryMergeIntoGroup", gun, turret.below(), turret.north(), turret.east()));
+            Object net = Reflect.callStatic(Reflect.type("com.happysg.radar.block.behavior.networks.NetworkData"), "get", level), group = Reflect.call(net, "getOrCreateGroup", level.dimension(), desk);
+            Class<?> kind = Reflect.type("com.happysg.radar.block.behavior.networks.NetworkData$RadarKind");
+            Reflect.call(net, "attachRadar", group, radar, java.util.Arrays.stream(kind.getEnumConstants()).filter(k -> k.toString().equals("BEARING")).findFirst().orElseThrow());
+            Reflect.call(net, "attachWeaponEndpoint", group, turret.north(), turret);
+            loader = guard(level, turret.offset(-3, 0, 2), A);
+            operator = guard(level, desk.offset(2, 0, 0), A);
+        }
+        if (tick == 90) {
+            loader.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(net.hfstack.rallyguard.item.ModItems.RAMROD.get()));
+            operator.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.IRON_SHOVEL));
+            GuardModes.postHere(loader);
+            GuardModes.postHere(operator);
+        }
+        if (tick == 110) check("operador: va al radar", Duties.volunteer(level, operator, true) && Duties.has(operator));
+        if (tick == 700) check("artillero: va solo a la torreta y solo la carga", Duties.has(loader) && CreateRadars.selfAiming(level, turret), Duties.state(loader), Reflect.call(level.getBlockEntity(turret), "isRunning"), loader.position(), loader.getTarget(), loader.getMainHandItem());
+        if (tick == 1000) {
+            gunner.discard(); // only the turret is left on this side
+            foe2 = guard(level, turret.offset(22, 0, -24), B);
+            foe2.setNoAi(true);
+            friend2 = guard(level, turret.offset(20, 0, -14), A);
+            friend2.setNoAi(true);
+        }
+        if (tick == 1090) check("radar de Create: avisa y marca al enemigo, no al nuestro", foe2.hasEffect(net.minecraft.world.effect.MobEffects.GLOWING) && !friend2.hasEffect(net.minecraft.world.effect.MobEffects.GLOWING) || !foe2.isAlive(), foe2.getActiveEffects(),
+                ((java.util.Collection<?>) Reflect.call(level.getBlockEntity(radar), "getTracks")).size(), Reflect.call(level.getBlockEntity(radar), "getRange"));
+        if (tick > 1000 && tick < 1400 && tick % 40 == 0) LOG.info("[CREATE] .. torreta: {} blanco={} vida={} carga={} pistas={}", CreateRadars.picked, Reflect.get(level.getBlockEntity(desk), "activeTrackCache"), foe2.getHealth(), Duties.state(loader), ((java.util.Collection<?>) Reflect.get(level.getBlockEntity(desk), "cachedTracks")).size());
+        if (tick > 1010 && tick < 1290) {
+            var all = new java.util.ArrayList<Object>((java.util.Collection<?>) Reflect.call(level.getBlockEntity(radar), "getTracks"));
+            String id = friend2.getUUID().toString();
+            if (all.stream().anyMatch(t -> id.equals(Reflect.call(t, "id")))) sees++;
+            if (CreateRadars.fair(level.getBlockEntity(desk), all).stream().anyMatch(t -> id.equals(Reflect.call(t, "id")))) may++;
+        }
+        if (tick == 1290) {
+            check("operador: elige al enemigo de guerra", CreateRadars.picked > 0, CreateRadars.picked);
+            check("torreta de Create: mata al guardia enemigo", !foe2.isAlive(), foe2.getHealth());
+            check("torreta de Create: el nuestro sigue entero", friend2.isAlive() && friend2.getHealth() == friend2.getMaxHealth(), friend2.getHealth());
+            check("torreta automatica: nunca elige a uno de los nuestros", sees > 20 && may == 0, sees, may);
         }
     }
 
@@ -233,9 +304,14 @@ public final class CreateSelfTest {
         mount(level, auto, "createbigcannons.cannons.autocannon.AutocannonBlock", "cast_iron_autocannon_breech", "cast_iron_autocannon_recoil_spring", "cast_iron_autocannon_barrel", "cast_iron_autocannon_barrel");
         mount(level, big, "createbigcannons.cannons.big_cannons.BigCannonBlock", "cast_iron_sliding_breech", "cast_iron_cannon_chamber", "cast_iron_cannon_chamber", "cast_iron_cannon_barrel", "cast_iron_cannon_barrel", "cast_iron_cannon_barrel");
         Container a = (Container) level.getBlockEntity(auto.offset(0, 0, 2)), b = (Container) level.getBlockEntity(big.offset(0, 0, 2));
-        a.setItem(0, new ItemStack(item("createbigcannons:ap_autocannon_round"), 64));
+        a.setItem(0, rounds());
         b.setItem(0, new ItemStack(item("createbigcannons:powder_charge"), 32));
         b.setItem(1, new ItemStack(item("createbigcannons:solid_shot"), 16));
+    }
+
+    /** Whole cartridges: a loose round is no use to an autocannon. */
+    private static ItemStack rounds() {
+        return ((ItemStack) Reflect.call(item("createbigcannons:ap_autocannon_round"), "getCreativeTabCartridgeItem")).copyWithCount(64);
     }
 
     private void mount(ServerLevel level, BlockPos at, String type, String... parts) {
@@ -248,6 +324,7 @@ public final class CreateSelfTest {
             level.setBlockAndUpdate(q, s);
             Reflect.callStatic(Reflect.type("rbasamoyai." + type), "onPlace", level, q);
         }
+        if (at == turret) return; // put together with redstone, as a player would
         Object be = level.getBlockEntity(at);
         Reflect.call(be, "onRedstoneUpdate", true, false, false, false, 0);
         check("banco: canon armado en " + at.toShortString(), (boolean) Reflect.call(be, "isRunning"), Reflect.get(be, "lastException"));

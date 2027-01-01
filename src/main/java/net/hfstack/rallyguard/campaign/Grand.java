@@ -25,6 +25,8 @@ import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
+import tallestegg.guardvillagers.common.entities.Guard;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
@@ -37,7 +39,8 @@ import java.util.function.Consumer;
 /**
  * 2026-12-31: the two great works, {@code /obra coliseo} and {@code /obra mercado}. Drawn by code ({@link Coliseum},
  * {@link Bazaar}) in the stone of the country, raised layer by layer in a few seconds, only on natural ground: nothing
- * anybody built is ever touched, and the land has to be the player's to build on.
+ * anybody built is ever touched, and the land has to be the player's to build on. What a player orders is put up by a crew: every engineer
+ * of theirs around it, faster the more there are and the more they know ({@link Trade}).
  */
 public final class Grand {
     static final int FAST = 700;
@@ -70,17 +73,97 @@ public final class Grand {
         final List<Map.Entry<BlockPos, BlockState>> todo;
         final Runnable done;
         int next;
+        /** Whoever ordered it: then a crew of engineers builds it. Null: it goes up by itself (the world's own). */
+        UUID owner;
+        final List<UUID> crew = new ArrayList<>();
+        double owed;
+        boolean idle, ring;
+        int rx, rz, reach;
 
         Site(ServerLevel level, BlockPos base, Plan plan, Runnable done) {
             this.level = level;
             this.base = base;
             this.done = done;
+            for (BlockPos q : plan.blocks.keySet()) {
+                rx = Math.max(rx, Math.abs(q.getX()));
+                rz = Math.max(rz, Math.abs(q.getZ()));
+            }
+            reach = Math.max(rx, rz);
             todo = new ArrayList<>(plan.blocks.entrySet());
             todo.sort(Comparator.<Map.Entry<BlockPos, BlockState>>comparingInt(e -> e.getKey().getY()).thenComparingDouble(e -> Math.atan2(e.getKey().getZ(), e.getKey().getX())));
         }
     }
 
     private static final List<Site> SITES = new ArrayList<>();
+
+    static boolean working(UUID guard) {
+        return SITES.stream().anyMatch(s -> s.crew.contains(guard));
+    }
+
+    /** The work that has just been started is for a crew to build. */
+    static void hire(UUID owner, Guard foreman) {
+        hire(owner, foreman, false);
+    }
+
+    /** {@code ring}: a wall, built from the inside. */
+    static void hire(UUID owner, Guard foreman, boolean ring) {
+        Site s = SITES.getLast();
+        s.ring = ring;
+        s.owner = owner;
+        s.crew.add(foreman.getUUID());
+        gather(s);
+    }
+
+    /** Every free engineer of the owner's around the site joins in. */
+    private static void gather(Site s) {
+        s.crew.removeIf(id -> !(s.level.getEntity(id) instanceof Guard g) || !g.isAlive() || !Engineers.is(g) || g.isFollowing() || !s.owner.equals(net.hfstack.rallyguard.contract.GuardOwnership.getOwner(g)));
+        double reach = s.reach + 24.0D;
+        for (Guard g : s.level.getEntitiesOfClass(Guard.class, new net.minecraft.world.phys.AABB(s.base).inflate(reach, 32.0D, reach), g -> g.isAlive() && Engineers.is(g) && s.owner.equals(net.hfstack.rallyguard.contract.GuardOwnership.getOwner(g)))) {
+            if (s.crew.contains(g.getUUID()) || working(g.getUUID()) || Duties.has(g) || Blueprints.working(g.getUUID()) || Crafts.working(g.getUUID()) || Travel.busy(g) || g.getTarget() != null) continue;
+            if (s.crew.size() >= 8) break;
+            s.crew.add(g.getUUID());
+            net.hfstack.rallyguard.order.GuardModes.postHere(g);
+        }
+        if (s.crew.isEmpty() != s.idle) {
+            s.idle = s.crew.isEmpty();
+            if (s.idle) Kit.tell(s.level.getServer(), s.owner, Kit.text("work.idle").withStyle(net.minecraft.ChatFormatting.YELLOW));
+        }
+    }
+
+    /** They walk round it as it grows, each on its own side, and hammer. Blocks per tick among them all. */
+    private static double crew(Site s) {
+        double rate = 0.0D;
+        long now = s.level.getGameTime();
+        int i = 0;
+        for (UUID id : s.crew) {
+            i++;
+            if (!(s.level.getEntity(id) instanceof Guard g) || g.getTarget() != null) continue;
+            rate += 4.0D + 4.0D * net.hfstack.rallyguard.veterancy.Veterancy.rank(g);
+            if ((now + i * 7L) % 50 == 0 && s.next < s.todo.size()) {
+                BlockPos at = s.todo.get(s.next).getKey();
+                double a = Math.atan2(at.getZ(), at.getX()) + (i - 1) * Math.PI * 2.0D / s.crew.size(), r = s.ring ? Math.sqrt(at.getX() * at.getX() + at.getZ() * at.getZ()) - 5.0D : Math.min(s.rx / Math.max(0.01D, Math.abs(Math.cos(a))), s.rz / Math.max(0.01D, Math.abs(Math.sin(a)))) + 2.5D;
+                BlockPos to = Kit.ground(s.level, s.base.getX() + Math.cos(a) * r, s.base.getZ() + Math.sin(a) * r);
+                if (to != null && s.level.isPositionEntityTicking(to)) net.hfstack.rallyguard.order.GuardModes.postAndMove(g, net.minecraft.world.phys.Vec3.atBottomCenterOf(to), 1.15D);
+            }
+            if ((now + i * 3L) % 12 == 0) {
+                g.getLookControl().setLookAt(s.base.getX(), s.base.getY() + 2.0D, s.base.getZ());
+                g.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+            }
+        }
+        return rate;
+    }
+
+    private static void paid(Site s) {
+        double pool = s.todo.size() / 12.0D;
+        for (UUID id : s.crew) if (s.level.getEntity(id) instanceof Guard g) {
+            Trade.learn(s.level, g, pool / Math.sqrt(s.crew.size()));
+            net.hfstack.rallyguard.order.GuardModes.postHere(g);
+        }
+    }
+
+    static boolean busy(UUID owner) {
+        return SITES.stream().anyMatch(s -> owner.equals(s.owner));
+    }
 
     static boolean busy() {
         return !SITES.isEmpty();
@@ -116,7 +199,12 @@ public final class Grand {
         ServerLevel level = p.serverLevel();
         var ahead = p.getDirection();
         BlockPos mid = p.blockPosition().relative(ahead, (ahead.getAxis() == net.minecraft.core.Direction.Axis.X ? w.rx : w.rz) + 3);
-        int half = drawings(p, w.name().toLowerCase(java.util.Locale.ROOT)) ? 2 : 1, emeralds = w.emeralds / half, tribute = (w.tribute + half - 1) / half;
+        boolean plans = drawings(p, w.name().toLowerCase(java.util.Locale.ROOT));
+        String trade = w == Work.AMPHITHEATRE ? "coliseo" : w == Work.COLISEUM ? "coliseo_chico" : w == Work.BAZAAR ? "mercado" : w == Work.HAMLET ? "aldea" : "casa";
+        Guard master = Engineers.idle(p, false, Trade.need(trade));
+        if (master == null) return Kit.fail(p, "engineer.none");
+        if (!Trade.able(p, master, trade, plans)) return 0;
+        int half = plans ? 2 : 1, rank = net.hfstack.rallyguard.veterancy.Veterancy.rank(master), emeralds = Trade.price(w.emeralds / half, rank), tribute = Trade.price((w.tribute + half - 1) / half, rank);
         Hamlet.House house = w == Work.HOUSE ? Arrays.stream(Hamlet.House.values()).filter(h -> h.name().equalsIgnoreCase(com.mojang.brigadier.arguments.StringArgumentType.getString(c, "tipo"))).findFirst().orElse(Hamlet.House.CASA) : null;
         for (int x = -w.rx - 6; x <= w.rx + 6; x += 8) for (int z = -w.rz - 6; z <= w.rz + 6; z += 8) if (!level.isLoaded(mid.offset(x, 0, z))) return Kit.fail(p, "work.far");
         Integer y = ground(level, mid, w.rx, w.rz);
@@ -129,9 +217,11 @@ public final class Grand {
         if (w == Work.HOUSE) {
             UUID owner = p.getUUID();
             raise(level, base, Hamlet.house(Bands.culture(level, base), house, ahead.getOpposite()), () -> Hamlet.settle(level, base.relative(ahead.getOpposite(), 6), owner, house == Hamlet.House.ESTABLO ? 0 : house == Hamlet.House.CASA ? 2 : 1));
+            hire(owner, master);
             return Kit.ok(p, "work.house");
         }
         raise(level, base, w, p.getUUID(), p.getGameProfile().getName());
+        hire(p.getUUID(), master);
         Chronicle.add(level, w == Work.BAZAAR ? "bazaar" : w == Work.HAMLET ? "hamlet" : "coliseum", p.getGameProfile().getName());
         return Kit.ok(p, w == Work.BAZAAR ? "work.bazaar" : w == Work.HAMLET ? "work.hamlet" : "work.coliseum");
     }
@@ -229,7 +319,18 @@ public final class Grand {
 
     @SubscribeEvent
     public void onServerTick(ServerTickEvent.Post event) {
-        for (Site s : SITES.isEmpty() ? List.<Site>of() : List.copyOf(SITES)) work(s, FAST);
+        for (Site s : SITES.isEmpty() ? List.<Site>of() : List.copyOf(SITES)) {
+            if (s.owner == null) {
+                work(s, FAST);
+                continue;
+            }
+            if (s.level.getGameTime() % 40 == 11) gather(s);
+            ServerPlayer p = Kit.player(s.level.getServer(), s.owner);
+            s.owed += p != null && p.hasInfiniteMaterials() ? FAST / 4.0D : crew(s);
+            int n = (int) s.owed;
+            s.owed -= n;
+            if (n > 0) work(s, n);
+        }
     }
 
     private static void work(Site s, int most) {
@@ -248,6 +349,7 @@ public final class Grand {
         }
         if (s.next < s.todo.size()) return;
         SITES.remove(s);
+        if (s.owner != null) paid(s);
         // fences, bars and walls look at their neighbours once everything is there
         for (var e : s.todo) {
             if (!(e.getValue().getBlock() instanceof net.minecraft.world.level.block.CrossCollisionBlock) && !(e.getValue().getBlock() instanceof net.minecraft.world.level.block.WallBlock)

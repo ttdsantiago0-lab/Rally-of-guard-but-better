@@ -254,6 +254,8 @@ public final class Veterancy {
         if (amount <= 0.0D) return;
         if (net.hfstack.rallyguard.debug.SimProbe.blocksXp(guard)) return; // simulation ranks stay fixed
         VeterancyRegistry.Record r = edit(level, guard.getUUID());
+        amount = net.hfstack.rallyguard.campaign.Trade.fighting(guard, amount, r.xp); // 2026-12-31: an engineer learns the rest by building
+        if (amount <= 0.0D) return;
         if (command) r.commandXp += amount;
         if (r.rank >= MAX_RANK) {
             r.paths[overflow.ordinal()] += amount;

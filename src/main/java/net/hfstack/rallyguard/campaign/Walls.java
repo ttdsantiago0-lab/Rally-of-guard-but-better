@@ -325,13 +325,17 @@ final class Walls {
         ServerLevel level = p.serverLevel();
         BlockPos heart = heart(level, p.blockPosition(), p.getUUID());
         if (heart == null) return Kit.fail(p, "wall.no_village");
-        if (Grand.busy()) return Kit.fail(p, "work.busy");
+        if (Grand.busy(p.getUUID())) return Kit.fail(p, "work.busy");
         Ring r = ring(level, heart);
         if (!draw(level, r, Bands.culture(level, heart))) return Kit.fail(p, "wall.ground");
         if (r.gaps * 3 > r.length * 2) return Kit.fail(p, "wall.already");
         for (BlockPos t : r.towers) if (!Grand.allowed(level, p, r.mid.offset(t.getX(), 0, t.getZ()))) return Kit.fail(p, "protected");
         Quote q = QUOTES.get(p.getUUID());
-        int half = Grand.drawings(p, "wall") ? 2 : 1, e = emeralds(r) / half, t = (tribute(r) + half - 1) / half;
+        boolean plans = Grand.drawings(p, "wall");
+        tallestegg.guardvillagers.common.entities.Guard master = Engineers.idle(p, false, Trade.need("muralla"));
+        if (master == null) return Kit.fail(p, "engineer.none");
+        if (!Trade.able(p, master, "muralla", plans)) return 0;
+        int half = plans ? 2 : 1, rank = net.hfstack.rallyguard.veterancy.Veterancy.rank(master), e = Trade.price(emeralds(r) / half, rank), t = Trade.price((tribute(r) + half - 1) / half, rank);
         if (q == null || !q.heart.equals(heart) || q.until < level.getGameTime()) {
             QUOTES.put(p.getUUID(), new Quote(heart, level.getGameTime() + 600));
             return Kit.ok(p, "wall.quote", r.length, r.towers.size(), r.gates.size(), e, t);
@@ -339,6 +343,7 @@ final class Walls {
         if (!Grand.charge(p, e, t)) return Kit.fail(p, "work.poor", e, t);
         QUOTES.remove(p.getUUID());
         Grand.raise(level, r.mid, r.plan, () -> Kit.tell(level.getServer(), p.getUUID(), Kit.text("wall.done", r.towers.size()).withStyle(net.minecraft.ChatFormatting.GOLD)));
+        Grand.hire(p.getUUID(), master, true);
         Chronicle.add(level, "wall", p.getGameProfile().getName());
         return Kit.ok(p, "wall.start");
     }

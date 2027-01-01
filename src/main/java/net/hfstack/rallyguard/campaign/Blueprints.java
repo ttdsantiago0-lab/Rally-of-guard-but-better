@@ -276,6 +276,7 @@ public final class Blueprints {
             return;
         }
         j.placed++;
+        Trade.learn(j.level, g, 0.5D);
         j.wait = Math.max(3, 10 - 2 * Veterancy.rank(g));
         g.swing(InteractionHand.MAIN_HAND);
         if (done[0] != null) {

@@ -81,7 +81,7 @@ public final class Crafts {
         final Deque<Step> todo = new ArrayDeque<>();
         final Runnable done;
         final int each;
-        int waited, left;
+        int waited, left, placed;
 
         Job(ServerLevel level, UUID guard, UUID owner, BlockPos at, List<Step> steps, int each, int ticks, Runnable done) {
             this.level = level;
@@ -168,6 +168,7 @@ public final class Crafts {
             if (was.equals(s.state) || !was.canBeReplaced() && !was.is(Blocks.WATER)) continue; // nobody's block is replaced
             j.level.setBlock(s.pos, s.state, 3);
             last = s.pos;
+            j.placed++;
             i++;
         }
         if (last != null) {
@@ -182,6 +183,7 @@ public final class Crafts {
         if (!j.todo.isEmpty() || j.left > 0) return;
         JOBS.remove(j);
         GuardModes.postHere(g);
+        Trade.learn(j.level, g, 20.0D + j.placed * 0.6D);
         try {
             j.done.run();
         } catch (RuntimeException e) {

@@ -43,7 +43,8 @@ import java.util.*;
 /**
  * 2026-12-31: an engineer posted at one of Create's machines. {@code /ingeniero manivela}: turns the nearest hand crank for
  * as long as it stays there. {@code /ingeniero canon}: crews the nearest Create Big Cannons mount - loads it from its
- * backpack and the containers around it, aims at the enemies it can see and fires. The machine does what the machine does;
+ * backpack and the containers around it, aims at the enemies it can see and fires; with Create Radars' automatic controllers on the mount it only keeps it loaded. {@code /ingeniero operar}: at a radar's
+ * network controller, it picks the targets ({@link CreateRadars}). The machine does what the machine does;
  * the guard only works it. The duty is kept with the guard (it survives a restart) and ends with its next order.
  */
 public final class Duties {
@@ -53,7 +54,7 @@ public final class Duties {
     /** Nobody fires a gun with friends this close to where it lands, or to its line. */
     private static final double SPLASH = 6.0D;
 
-    private enum Kind {CRANK, CANNON}
+    private enum Kind {CRANK, CANNON, RADAR}
 
     private static final class Post {
         final Kind kind;
@@ -61,7 +62,9 @@ public final class Duties {
         LivingEntity target;
         float yaw, pitch;
         boolean aimed, firing;
-        int wait, silent, off;
+        int wait, silent, off, looked;
+        /** The mount aims by itself (Create Radars): only load it. */
+        boolean loader;
 
         Post(Kind kind, BlockPos machine, BlockPos stand) {
             this.kind = kind;
@@ -87,6 +90,24 @@ public final class Duties {
         return Kit.ok(p, cannon ? "duty.cannon" : "duty.crank", g.getDisplayName());
     }
 
+    /** At a Create Radars network: chooses whom its turrets go for. */
+    static int operate(ServerPlayer p, Guard g) {
+        if (!CreateRadars.installed()) return Kit.fail(p, "radar.no_mod");
+        BlockPos at = find(p.serverLevel(), p.blockPosition(), "create_radar:network_filterer");
+        if (at == null) return Kit.fail(p, "radar.no_network");
+        CreateRadars.claim(p.serverLevel(), at, p.getUUID());
+        assign(p.serverLevel(), g, at, Kind.RADAR);
+        return Kit.ok(p, "radar.operating", g.getDisplayName());
+    }
+
+    /** A gunner with nothing to do goes to the nearest gun with nobody at it; an engineer who knows how, to the radar. */
+    static boolean volunteer(ServerLevel level, Guard g, boolean radar) {
+        BlockPos at = find(level, g.blockPosition(), radar ? "create_radar:network_filterer" : "createbigcannons:cannon_mount");
+        if (at == null || !radar && contraption(level, at) == null || radar && !java.util.Objects.equals(CreateRadars.owner(level, at), GuardOwnership.getOwner(g))) return false;
+        assign(level, g, at, radar ? Kind.RADAR : Kind.CANNON);
+        return true;
+    }
+
     @Nullable
     private static BlockPos find(ServerLevel level, BlockPos from, String id) {
         BlockPos best = null;
@@ -99,6 +120,10 @@ public final class Duties {
     }
 
     static void assign(ServerLevel level, Guard g, BlockPos machine, boolean cannon) {
+        assign(level, g, machine, cannon ? Kind.CANNON : Kind.CRANK);
+    }
+
+    private static void assign(ServerLevel level, Guard g, BlockPos machine, Kind kind) {
         BlockPos stand = null;
         for (int r = 1; r <= 2 && stand == null; r++) {
             for (int dy = 1; dy >= -2 && stand == null; dy--) {
@@ -116,11 +141,12 @@ public final class Duties {
         CommandTargeting.disengage(g);
         BlockPos post = GuardModes.postAndMove(g, Vec3.atBottomCenterOf(stand), 1.1D);
         CompoundTag t = new CompoundTag();
-        t.putBoolean("Cannon", cannon);
+        t.putBoolean("Cannon", kind == Kind.CANNON);
+        t.putBoolean("Radar", kind == Kind.RADAR);
         t.putLong("Machine", machine.asLong());
         t.putLong("Post", (post == null ? stand : post).asLong());
         g.getPersistentData().put(TAG, t);
-        ON.put(g, new Post(cannon ? Kind.CANNON : Kind.CRANK, machine, post == null ? stand : post));
+        ON.put(g, new Post(kind, machine, post == null ? stand : post));
     }
 
     static void clear(Guard g) {
@@ -152,6 +178,7 @@ public final class Duties {
             }
             try {
                 if (p.kind == Kind.CRANK) crank(g, p, t);
+                else if (p.kind == Kind.RADAR) radar((ServerLevel) g.level(), g, p, t);
                 else gun((ServerLevel) g.level(), g, p, t);
             } catch (RuntimeException e) {
                 LOG.warn("[rallyguard] a machine could not be worked", e);
@@ -163,11 +190,18 @@ public final class Duties {
     private static void resume(Guard g) {
         if (!has(g) || ON.containsKey(g) || !g.isAlive()) return;
         CompoundTag t = g.getPersistentData().getCompound(TAG);
-        ON.put(g, new Post(t.getBoolean("Cannon") ? Kind.CANNON : Kind.CRANK, BlockPos.of(t.getLong("Machine")), BlockPos.of(t.getLong("Post"))));
+        ON.put(g, new Post(t.getBoolean("Cannon") ? Kind.CANNON : t.getBoolean("Radar") ? Kind.RADAR : Kind.CRANK, BlockPos.of(t.getLong("Machine")), BlockPos.of(t.getLong("Post"))));
     }
 
     private static boolean there(Guard g, Post p) {
         return g.position().distanceToSqr(Vec3.atCenterOf(p.machine)) < 16.0D;
+    }
+
+    private static void radar(ServerLevel level, Guard g, Post p, int t) {
+        if (t % 10 != 0 || !level.isLoaded(p.machine) || !there(g, p) || g.getTarget() != null && g.distanceToSqr(g.getTarget()) < 36.0D) return;
+        if (g.getTarget() != null) CommandTargeting.disengage(g); // the turrets do the fighting
+        g.getLookControl().setLookAt(Vec3.atCenterOf(p.machine));
+        if (!CreateRadars.operate(level, g, p.machine)) clear(g);
     }
 
     private static void crank(Guard g, Post p, int t) {
@@ -225,7 +259,11 @@ public final class Duties {
                 }
                 shot = shot(works, auto);
             }
-            p.target = shot == null ? null : pick(level, g, p, pivot, auto ? 4.0D : 14.0D);
+            if (p.looked-- <= 0) {
+                p.looked = 10;
+                p.loader = CreateRadars.selfAiming(level, p.machine);
+            }
+            p.target = shot == null || p.loader ? null : pick(level, g, p, pivot, auto ? 4.0D : 14.0D);
             p.aimed = p.target != null && aim(p, pivot, shot, (float) Reflect.call(cannon, "maximumDepression"), (float) Reflect.call(cannon, "maximumElevation"));
         }
         if (!p.aimed || p.target == null || !p.target.isAlive()) {
@@ -371,9 +409,12 @@ public final class Duties {
 
     @Nullable
     private static LivingEntity pick(ServerLevel level, Guard g, Post p, Vec3 pivot, double nearest) {
+        UUID mine = GuardOwnership.getOwner(g);
+        List<LivingEntity> told = mine == null ? List.of() : CreateRadars.seen(level, mine, p.machine, 72.0D); // a radar of ours calls them out from further away
         List<LivingEntity> foes = level.getEntitiesOfClass(LivingEntity.class, new AABB(pivot, pivot).inflate(REACH, 32.0D, REACH),
                 o -> o != g && o.isAlive() && enemy(level, g, o) && Kit.flat(o.position(), pivot) >= nearest && Kit.flat(o.position(), pivot) <= REACH);
-        foes.sort(Comparator.comparingDouble(o -> o == p.target ? 0.0D : o.distanceToSqr(pivot)));
+        for (LivingEntity o : told) if (!foes.contains(o) && Kit.flat(o.position(), pivot) >= nearest && Kit.flat(o.position(), pivot) <= REACH * 1.6D) foes.add(o);
+        foes.sort(Comparator.comparingDouble(o -> o == p.target ? 0.0D : o.distanceToSqr(pivot) * (told.contains(o) ? 0.5D : 1.0D)));
         int looked = 0;
         for (LivingEntity o : foes) {
             if (++looked > 12) break;
@@ -395,7 +436,7 @@ public final class Duties {
                 && CommandTargeting.wouldAccept(g, o);
     }
 
-    private static boolean friends(ServerLevel level, Guard g, Vec3 from, Vec3 to) {
+    static boolean friends(ServerLevel level, Guard g, Vec3 from, Vec3 to) {
         Vec3 line = to.subtract(from);
         double length = line.lengthSqr();
         for (LivingEntity o : level.getEntitiesOfClass(LivingEntity.class, new AABB(from, to).inflate(SPLASH), x -> x != g && x.isAlive() && !enemy(level, g, x))) {
