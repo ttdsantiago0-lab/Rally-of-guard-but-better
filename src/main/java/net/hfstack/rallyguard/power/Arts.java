@@ -1,0 +1,197 @@
+package net.hfstack.rallyguard.power;
+
+import com.mojang.authlib.GameProfile;
+import net.hfstack.rallyguard.campaign.Kit;
+import net.hfstack.rallyguard.config.RallyConfig;
+import net.hfstack.rallyguard.contract.GuardOwnership;
+import net.hfstack.rallyguard.event.GuardStanceHandler;
+import net.hfstack.rallyguard.veterancy.Veterancy;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.common.util.FakePlayer;
+import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+import net.neoforged.neoforge.event.tick.LevelTickEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import tallestegg.guardvillagers.common.entities.Guard;
+
+import javax.annotation.Nullable;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+
+/**
+ * 2027-01-01 (David): the special weapons of other mods do in a guard's hand what they do in a player's. Their powers are
+ * written for players only, so for a moment a stand-in of the guard's owner takes the guard's place, looks where the guard
+ * looks and uses the very same weapon; whatever comes out (a blast, a spear, a storm) is the owner's, and the usual rules
+ * about friends and enemies hold. Which weapons: the list in {@code [campaign] weaponArts}, each tried one by one.
+ */
+public final class Arts {
+    private static final class Act {
+        ServerLevel level;
+        Guard guard;
+        LivingEntity target;
+        FakePlayer hands;
+        ItemStack weapon;
+        int age, hold;
+    }
+
+    private static final List<Act> ACTS = new ArrayList<>();
+    private static final Map<UUID, FakePlayer> HANDS = new HashMap<>();
+    private static final Map<UUID, Long> READY = new HashMap<>();
+    public static int done;
+
+    /** How long to hold it, how near the enemy must be and how often, or null when it has nothing to show. */
+    public record Way(int hold, double near, double far, int rest) {
+    }
+
+    @Nullable
+    public static Way of(ItemStack s) {
+        if (s.isEmpty()) return null;
+        String id = BuiltInRegistries.ITEM.getKey(s.getItem()).toString();
+        for (String line : RallyConfig.WEAPON_ARTS.get()) {
+            String[] p = line.split("\\s+");
+            if (p.length < 5 || !p[0].equals(id)) continue;
+            try {
+                return new Way(Integer.parseInt(p[1]), Double.parseDouble(p[2]), Double.parseDouble(p[3]), Integer.parseInt(p[4]));
+            } catch (NumberFormatException e) {
+                return null;
+            }
+        }
+        return null;
+    }
+
+    @SubscribeEvent
+    public void onLevelTick(LevelTickEvent.Post event) {
+        if (!(event.getLevel() instanceof ServerLevel level) || level.getGameTime() % 10 != 1 || !RallyConfig.on(RallyConfig.ARTS)) return;
+        long now = level.getGameTime();
+        for (Guard g : List.copyOf(GuardStanceHandler.loaded(level.dimension()))) {
+            LivingEntity t = g.getTarget();
+            if (t == null || !t.isAlive() || !g.isAlive() || now < READY.getOrDefault(g.getUUID(), 0L)) continue;
+            Way w = of(g.getMainHandItem());
+            UUID owner = GuardOwnership.getOwner(g);
+            if (w == null || owner == null || g.distanceTo(t) < w.near || g.distanceTo(t) > w.far || !g.hasLineOfSight(t) || !Sides.foe(level, owner, t)) continue;
+            READY.put(g.getUUID(), now + Math.max(60, w.rest - 20 * Veterancy.rank(g)));
+            if (!Sides.friends(level, owner, t.position(), 2.5D).isEmpty() && w.far > 6.0D) continue; // one of ours is in the way
+            act(level, g, owner, t, w.hold);
+        }
+    }
+
+    public static void act(ServerLevel level, Guard g, UUID owner, LivingEntity t, int hold) {
+        if (g.getMainHandItem().isEmpty() || ACTS.stream().anyMatch(a -> a.guard == g)) return;
+        FakePlayer hands = HANDS.get(g.getUUID());
+        if (hands == null || hands.level() != level) HANDS.put(g.getUUID(), hands = new FakePlayer(level, new GameProfile(owner, "Rally")));
+        Act a = new Act();
+        a.level = level;
+        a.guard = g;
+        a.target = t;
+        a.hands = hands;
+        a.weapon = g.getMainHandItem();
+        a.hold = hold;
+        hands.getAbilities().instabuild = true; // it asks for no ammunition of its own
+        place(a);
+        hands.setDeltaMovement(Vec3.ZERO);
+        hands.setItemInHand(InteractionHand.MAIN_HAND, a.weapon);
+        hands.getCooldowns().removeCooldown(a.weapon.getItem());
+        ACTS.add(a);
+        done++;
+        g.swing(InteractionHand.MAIN_HAND);
+        try {
+            a.weapon.use(level, hands, InteractionHand.MAIN_HAND);
+        } catch (RuntimeException | LinkageError e) {
+            over(a);
+            return;
+        }
+        lend(a);
+        if (!hands.isUsingItem()) Kit.later(level.getServer(), 1, () -> over(a));
+    }
+
+    private static void place(Act a) {
+        Vec3 from = a.guard.getEyePosition(), to = a.target.getBoundingBox().getCenter().subtract(from);
+        a.hands.moveTo(a.guard.getX(), a.guard.getY(), a.guard.getZ(), (float) Math.toDegrees(Math.atan2(-to.x, to.z)), (float) -Math.toDegrees(Math.atan2(to.y, to.horizontalDistance())));
+        a.hands.setYHeadRot(a.hands.getYRot());
+        a.hands.setOnGround(a.guard.onGround());
+        a.hands.setHealth(a.hands.getMaxHealth());
+    }
+
+    /** A weapon that throws its bearer forward throws the guard. */
+    private static void lend(Act a) {
+        Vec3 v = a.hands.getDeltaMovement();
+        if (v.lengthSqr() < 0.02D) return;
+        a.guard.setDeltaMovement(v.length() > 2.0D ? v.normalize().scale(2.0D) : v);
+        a.guard.hurtMarked = true;
+        a.hands.setDeltaMovement(Vec3.ZERO);
+    }
+
+    private static void over(Act a) {
+        if (!ACTS.remove(a)) return;
+        if (a.hands.isUsingItem()) a.hands.stopUsingItem();
+        a.hands.getInventory().clearContent();
+    }
+
+    @SubscribeEvent
+    public void onServerTick(ServerTickEvent.Post event) {
+        if (!ACTS.isEmpty()) for (Act a : List.copyOf(ACTS)) {
+            if (!a.hands.isUsingItem()) continue;
+            a.age++;
+            if (!a.guard.isAlive() || a.guard.getMainHandItem() != a.weapon || a.age > 120) {
+                over(a);
+                continue;
+            }
+            if (a.target.isAlive()) place(a);
+            try {
+                int left = a.weapon.getUseDuration(a.hands) - a.age;
+                if (a.age < a.hold && left > 0) a.weapon.onUseTick(a.level, a.hands, left);
+                else if (left > 0) {
+                    a.weapon.releaseUsing(a.level, a.hands, left);
+                    lend(a);
+                    over(a);
+                } else {
+                    a.weapon.finishUsingItem(a.level, a.hands);
+                    over(a);
+                }
+            } catch (RuntimeException | LinkageError e) {
+                over(a);
+            }
+            lend(a);
+        }
+    }
+
+    /** The stand-in never hurts the owner's people, nor anyone who isn't an enemy. */
+    @SubscribeEvent
+    public void onHurt(LivingIncomingDamageEvent event) {
+        if (event.getSource().getEntity() instanceof FakePlayer p && HANDS.containsValue(p) && p.level() instanceof ServerLevel level && !Sides.foe(level, p.getUUID(), event.getEntity())) event.setCanceled(true);
+        if (event.getEntity() instanceof FakePlayer p && HANDS.containsValue(p)) event.setCanceled(true);
+    }
+
+    /** Whoever is hit turns on the guard, not on a pair of hands that is no longer there. */
+    @SubscribeEvent
+    public void onTarget(LivingChangeTargetEvent event) {
+        if (!(event.getNewAboutToBeSetTarget() instanceof FakePlayer p) || !HANDS.containsValue(p)) return;
+        LivingEntity to = null;
+        for (Map.Entry<UUID, FakePlayer> e : HANDS.entrySet()) if (e.getValue() == p && p.level() instanceof ServerLevel level && level.getEntity(e.getKey()) instanceof Guard g && g.isAlive()) to = g;
+        if (to == null || !(event.getEntity() instanceof Mob m) || !m.canAttack(to)) event.setCanceled(true);
+        else event.setNewAboutToBeSetTarget(to);
+    }
+
+    public static boolean standIn(Player p) {
+        return p instanceof FakePlayer f && HANDS.containsValue(f);
+    }
+
+    @SubscribeEvent
+    public void onStopped(ServerStoppedEvent event) {
+        ACTS.clear();
+        HANDS.clear();
+        READY.clear();
+    }
+}

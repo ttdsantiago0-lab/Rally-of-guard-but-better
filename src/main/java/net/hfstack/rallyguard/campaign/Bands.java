@@ -113,7 +113,35 @@ public final class Bands {
 
     /** What decides a deal with a player: a garrison keeps its band's word. */
     static boolean hostileTo(Book book, Band b, UUID player, long now) {
-        return root(book, b).hostileTo(player, now);
+        Band r = root(book, b);
+        return r.hostileTo(player, now) || r.kind == Kind.MILITIA && book.level != null && r.truce.getOrDefault(player, 0L) <= now && Diplomacy.hated(book.level, player, r.culture);
+    }
+
+    static Band head(ServerLevel level, Band b) {
+        return root(Book.get(level), b);
+    }
+
+    static void dirty(ServerLevel level) {
+        Book.get(level).setDirty();
+    }
+
+    @Nullable
+    static Band named(ServerLevel level, String name) {
+        return Book.get(level).named(name);
+    }
+
+    /** Whoever takes up the vow: the nearest of that people, or new ones who come for it. */
+    @Nullable
+    static Band avenger(ServerLevel level, Vec3 home, Culture c) {
+        Band b = Book.get(level).bands.values().stream().filter(x -> x.parent == null && x.culture == c && x.dimension.equals(Kit.dimension(level)) && Kit.flat(home, Vec3.atCenterOf(x.pos)) < 1500.0D)
+                .min(Comparator.comparingDouble(x -> Kit.flat(home, Vec3.atCenterOf(x.pos)))).orElse(null);
+        if (b == null) {
+            b = found(level, home, Kind.GUERRILLA);
+            if (b == null) return null;
+            b.culture = c;
+        }
+        b.power = Math.min(TOP_POWER, b.power + 2);
+        return b;
     }
 
     private static boolean rivals(Book book, Band a, Band b) {
@@ -267,6 +295,7 @@ public final class Bands {
         }
         for (Band b : book.bands.values()) if (b.parent != null) b.treasury = Math.min(PLUNDER, b.treasury + 2); // what the village gives them
         if (!server.getPlayerList().getPlayers().isEmpty()) politics(server, book);
+        Diplomacy.morning(server, day);
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
             ServerLevel level = p.serverLevel();
             if (level.dimension() != net.minecraft.world.level.Level.OVERWORLD) continue;
@@ -280,7 +309,7 @@ public final class Bands {
             if (last == null || day - last <= REST_DAYS) continue;
             if (level.random.nextInt(100) >= RallyConfig.i(RallyConfig.RAID_CHANCE, 25)) continue;
             long now = server.overworld().getGameTime();
-            book.bands.values().stream().filter(b -> b.parent == null && b.kind != Kind.MILITIA && b.dimension.equals(Kit.dimension(level)) && b.hostileTo(p.getUUID(), now)
+            book.bands.values().stream().filter(b -> b.parent == null && b.kind != Kind.MILITIA && b.dimension.equals(Kit.dimension(level)) && b.hostileTo(p.getUUID(), now) && Diplomacy.dares(level, b, p.getUUID())
                             && Kit.flat(home, Vec3.atCenterOf(b.pos)) < NEAR_PLAYER)
                     .min(Comparator.comparingDouble(b -> Kit.flat(home, Vec3.atCenterOf(b.pos)))).ifPresent(b -> {
                         if (raid(level, b, p.getUUID(), seats.getFirst().pos)) book.raided.put(p.getUUID(), day);
@@ -506,6 +535,11 @@ public final class Bands {
     // ==== Raids ====
 
     static boolean raid(ServerLevel level, Band b, UUID target, BlockPos goal) {
+        return raid(level, b, target, goal, 0);
+    }
+
+    /** {@code more}: people than usual; with three or more, a captain of their own leads them. */
+    static boolean raid(ServerLevel level, Band b, UUID target, BlockPos goal, int more) {
         if (!level.isPositionEntityTicking(goal) || RAIDS.stream().anyMatch(r -> r.target.equals(target))) return false;
         BlockPos from = null;
         Vec3 dir = Vec3.atCenterOf(b.pos).subtract(Vec3.atCenterOf(goal)).multiply(1, 0, 1).normalize();
@@ -524,10 +558,10 @@ public final class Bands {
         r.until = level.getGameTime() + RAID_TICKS;
         // as many as they think it takes: one more than the guards they have seen there
         int seen = level.getEntitiesOfClass(Guard.class, new net.minecraft.world.phys.AABB(goal).inflate(48.0D), g -> g.isAlive() && GuardOwnership.isOwnedBy(g, target)).size();
-        int men = Math.min(3 + b.power / 4, Math.max(2, seen + 1));
+        int men = Math.min(3 + b.power / 4, Math.max(2, seen + 1)) + more;
         for (int i = 0; i < men; i++) {
             BlockPos q = Kit.ground(level, from.getX() + (i % 3) * 2, from.getZ() + (i / 3) * 2);
-            Guard g = soldier(level, b, q == null ? from : q, level.random.nextInt(2), i, true);
+            Guard g = soldier(level, b, q == null ? from : q, i == 0 && more >= 3 ? 3 : level.random.nextInt(2) + (more > 0 ? 1 : 0), i, true);
             if (g != null) r.men.add(g.getUUID());
         }
         if (r.men.isEmpty()) return false;
@@ -699,7 +733,8 @@ public final class Bands {
         long now = level.getServer().overworld().getGameTime();
         Band r = root(Book.get(level), b);
         if (r.kind == Kind.MILITIA) r.anger.remove(player);
-        else r.truce.merge(player, now + 2 * DAY, (x, y) -> Math.max(x, now) + 2 * DAY);
+        Diplomacy.change(level, player, r.culture, 6);
+        if (r.kind != Kind.MILITIA) r.truce.merge(player, now + 2 * DAY, (x, y) -> Math.max(x, now) + 2 * DAY);
         Book.get(level).setDirty();
     }
 
@@ -719,6 +754,7 @@ public final class Bands {
         if (b.kind == Kind.MILITIA && killer != null && byId(level, killer) == null) b.anger.put(killer, level.getServer().overworld().getGameTime() + ANGER);
         Book book = Book.get(level);
         book.setDirty();
+        if (killer != null) Diplomacy.killed(level, b, killer, Chiefs.is(g), g.getName().getString());
         if (!b.members.remove(g.getUUID()) || !b.members.isEmpty() || !b.placed) return;
         book.bands.remove(b.id);
         Captives.freeAll(level, b.pos, b.id);
@@ -785,7 +821,7 @@ public final class Bands {
         return b != null && raid(level, b, p.getUUID(), goal) ? 1 : Kit.fail(p, "bands.no_raid");
     }
 
-    private static List<String> names(CommandContext<CommandSourceStack> c) {
+    static List<String> names(CommandContext<CommandSourceStack> c) {
         ServerPlayer p = c.getSource().getPlayer();
         return p == null ? List.of() : Book.get(p.serverLevel()).bands.values().stream().filter(b -> b.parent == null && b.known.contains(p.getUUID())).map(b -> b.name).toList();
     }
@@ -807,7 +843,7 @@ public final class Bands {
             }
             int held = towns(Book.get(p.serverLevel()), b).size();
             if (held > 0) line.append(" ").append(Kit.text("bands.villages", held).withStyle(ChatFormatting.GOLD));
-            if (hostile) line.append(" ").append(Kit.button(Kit.text("bands.b.truce", cost(b)), "/faccion tregua " + b.name, false));
+            if (hostile) line.append(" ").append(Kit.button(Kit.text("bands.b.truce", Diplomacy.price(p.serverLevel(), p.getUUID(), b.culture, cost(b))), "/faccion tregua " + b.name, false));
             else if (b.kind == Kind.MILITIA) line.append(" ").append(Kit.button(Kit.text("bands.b.hire", CONTRACT), "/faccion contratar " + b.name, false)).append(" ")
                     .append(b.ally.getOrDefault(p.getUUID(), 0L) > now ? Kit.text("bands.is_ally").withStyle(ChatFormatting.AQUA) : Kit.button(Kit.text("bands.b.ally", ALLY), "/faccion aliar " + b.name, false));
             p.sendSystemMessage(line);
@@ -833,7 +869,9 @@ public final class Bands {
     }
 
     private static int truce(ServerPlayer p, Markets.Market m, Band b) {
-        if (!Markets.spend(p.serverLevel(), m, p.getUUID(), cost(b))) return Kit.fail(p, "market.poor", cost(b), m.reserve(p.getUUID()));
+        int cost = Diplomacy.price(p.serverLevel(), p.getUUID(), b.culture, cost(b));
+        if (!Markets.spend(p.serverLevel(), m, p.getUUID(), cost)) return Kit.fail(p, "market.poor", cost, m.reserve(p.getUUID()));
+        Diplomacy.change(p.serverLevel(), p.getUUID(), b.culture, 2);
         long now = p.server.overworld().getGameTime();
         b.truce.put(p.getUUID(), Math.max(now, b.truce.getOrDefault(p.getUUID(), 0L)) + TRUCE);
         b.anger.remove(p.getUUID());
@@ -845,7 +883,9 @@ public final class Bands {
     private static int alliance(ServerPlayer p, Markets.Market m, Band b) {
         long now = p.server.overworld().getGameTime();
         if (b.kind != Kind.MILITIA || b.hostileTo(p.getUUID(), now)) return Kit.fail(p, "bands.wont");
-        if (!Markets.spend(p.serverLevel(), m, p.getUUID(), ALLY)) return Kit.fail(p, "market.poor", ALLY, m.reserve(p.getUUID()));
+        int cost = Diplomacy.fame(p.serverLevel(), p.getUUID(), b.culture) >= 60 ? 0 : Diplomacy.price(p.serverLevel(), p.getUUID(), b.culture, ALLY);
+        if (cost > 0 && !Markets.spend(p.serverLevel(), m, p.getUUID(), cost)) return Kit.fail(p, "market.poor", cost, m.reserve(p.getUUID()));
+        Diplomacy.change(p.serverLevel(), p.getUUID(), b.culture, 4);
         b.ally.put(p.getUUID(), Math.max(now, b.ally.getOrDefault(p.getUUID(), 0L)) + TRUCE);
         Book.get(p.serverLevel()).setDirty();
         Chronicle.add(p.serverLevel(), "alliance", p.getGameProfile().getName(), b.name);
@@ -926,9 +966,12 @@ public final class Bands {
         /** Player -> the day of the last raid on them (or of their first morning with a headquarters). */
         final Map<UUID, Long> raided = new HashMap<>();
         long day = -1;
+        ServerLevel level;
 
         static Book get(ServerLevel level) {
-            return level.getServer().overworld().getDataStorage().computeIfAbsent(new SavedData.Factory<>(Book::new, Book::load, null), "rallyguard_bands");
+            Book b = level.getServer().overworld().getDataStorage().computeIfAbsent(new SavedData.Factory<>(Book::new, Book::load, null), "rallyguard_bands");
+            b.level = level.getServer().overworld();
+            return b;
         }
 
         @Nullable

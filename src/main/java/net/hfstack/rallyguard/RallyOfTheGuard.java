@@ -125,6 +125,15 @@ public final class RallyOfTheGuard {
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.power.Parachutes());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.power.Powers());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.power.Ambush());
+        NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.power.Techniques()); // 2027-01-01
+        NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.power.Arts());
+        NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.campaign.Spoils());
+        NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.campaign.Diplomacy());
+        NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.campaign.Loyalty());
+        NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.campaign.Wings());
+        NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.campaign.Seats());
+        NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.campaign.Fleet());
+        NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.power.ArtsSweep());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.power.Schools());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.campaign.Prisoners());
         NeoForge.EVENT_BUS.register(new net.hfstack.rallyguard.campaign.Bounties());

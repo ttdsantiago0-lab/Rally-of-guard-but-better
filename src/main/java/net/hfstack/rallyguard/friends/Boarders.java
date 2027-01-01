@@ -54,6 +54,7 @@ public final class Boarders {
         Entity ours, theirs;
         UUID owner;
         long until;
+        double snaps;
         Consumer<Boolean> done;
         final Map<UUID, Long> rest = new HashMap<>();
     }
@@ -96,6 +97,10 @@ public final class Boarders {
         v.hurtMarked = true;
     }
 
+    public static void stop(Entity v) {
+        speed(v, 0.0F);
+    }
+
     private static boolean steered(Entity v) {
         return v.getControllingPassenger() instanceof Player;
     }
@@ -118,7 +123,12 @@ public final class Boarders {
 
     /** {@code done}: told whether it was taken. */
     public static boolean grapple(ServerLevel level, UUID owner, Entity ours, Entity theirs, Consumer<Boolean> done) {
-        if (ours == theirs || grappled(ours) || grappled(theirs) || ours.distanceTo(theirs) > THROW + (ours.getBbWidth() + theirs.getBbWidth()) * 0.5F) return false;
+        return grapple(level, owner, ours, theirs, done, THROW);
+    }
+
+    /** {@code reach}: hooks are thrown from near, a harpoon from further. */
+    public static boolean grapple(ServerLevel level, UUID owner, Entity ours, Entity theirs, Consumer<Boolean> done, double reach) {
+        if (ours == theirs || grappled(ours) || grappled(theirs) || ours.distanceTo(theirs) > reach + (ours.getBbWidth() + theirs.getBbWidth()) * 0.5F) return false;
         Fight f = new Fight();
         f.level = level;
         f.owner = owner;
@@ -126,6 +136,7 @@ public final class Boarders {
         f.theirs = theirs;
         f.until = level.getGameTime() + LASTS;
         f.done = done;
+        f.snaps = Math.max(SNAPS, reach + 10.0D);
         FIGHTS.add(f);
         Relics.sound(level, theirs.position(), SoundEvents.CHAIN_PLACE, 0.6F);
         Relics.sound(level, ours.position(), SoundEvents.RAID_HORN.value(), 1.3F);
@@ -175,7 +186,7 @@ public final class Boarders {
     }
 
     private static void step(Fight f, long now) {
-        if (f.ours.isRemoved() || f.theirs.isRemoved() || now > f.until || f.ours.distanceTo(f.theirs) > SNAPS) {
+        if (f.ours.isRemoved() || f.theirs.isRemoved() || now > f.until || f.ours.distanceTo(f.theirs) > f.snaps) {
             end(f, false);
             return;
         }

@@ -162,6 +162,7 @@ public final class Panel {
             row(Component.empty(), "earth", "/mago escuela earth", "life", "/mago escuela life");
         }
         row(Kit.text("panel.train"), "train", "/entrenar");
+        row(Kit.text("panel.loyalty"), "see", "/lealtad", "reward", "/lealtad premiar");
         for (String[] l : net.hfstack.rallyguard.power.Necromancer.lines(p)) row(Kit.text("panel.fallen", l[0]).withStyle(ChatFormatting.DARK_AQUA), "revive:" + l[2], "/nigromante revivir " + l[3]);
     }
 
@@ -197,10 +198,13 @@ public final class Panel {
             MutableComponent text = Kit.text("bands.line", b.name, Kit.text("bands.kind." + b.kind.name().toLowerCase(Locale.ROOT)), Kit.text("bands.culture." + b.culture.name().toLowerCase(Locale.ROOT)),
                     b.placed ? b.members.size() : b.power, Math.round(Kit.flat(p.position(), at)), Kit.heading(p.position(), at)).withStyle(hostile ? ChatFormatting.RED : ChatFormatting.GREEN);
             if (b.parent != null) row(text.append(" ").append(Kit.text("bands.holds_village").withStyle(ChatFormatting.GOLD)));
-            else if (hostile) row(text, "truce:" + Bands.cost(b), "/faccion tregua " + b.name);
+            else if (hostile) row(text, "truce:" + Diplomacy.price(level, p.getUUID(), b.culture, Bands.cost(b)), "/faccion tregua " + b.name);
             else if (b.kind == Bands.Kind.MILITIA) row(text, "hire:" + Bands.CONTRACT, "/faccion contratar " + b.name, "ally:" + Bands.ALLY, "/faccion aliar " + b.name);
             else row(text.append(" ").append(Kit.text("panel.at_truce").withStyle(ChatFormatting.GRAY)));
+            if (b.parent == null) row(Kit.text("panel.fame", Kit.text("fame." + Diplomacy.step(Diplomacy.fame(level, p.getUUID(), b.culture))), Diplomacy.fame(level, p.getUUID(), b.culture)).withStyle(ChatFormatting.GRAY),
+                    "gift", "/faccion regalo 5 " + b.name, "pact", "/faccion pacto " + b.name, "hostage", "/faccion rehen " + b.name);
         }
+        row(Kit.text("panel.fames"), "see", "/faccion fama");
         row(dim(Kit.text("panel.prices")));
     }
 

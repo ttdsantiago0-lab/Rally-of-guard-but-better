@@ -62,7 +62,7 @@ public final class GuardMounts {
     }
 
     private static boolean usable(@Nullable UUID commander, PathfinderMob m) {
-        if (!m.isAlive() || m.isVehicle() || m instanceof Enemy || !MountDriver.isDrivable(m)) return false;
+        if (!m.isAlive() || m.isVehicle() || m instanceof Enemy || !MountDriver.isDrivable(m) || !net.hfstack.rallyguard.campaign.Wings.mayRide(commander, m)) return false;
         if (m instanceof AbstractHorse horse) {
             UUID owner = horse.getOwnerUUID();
             return horse.isTamed() && (owner == null || owner.equals(commander));

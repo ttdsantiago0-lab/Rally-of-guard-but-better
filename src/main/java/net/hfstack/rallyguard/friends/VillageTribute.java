@@ -54,7 +54,8 @@ import java.util.UUID;
  * loaded headquarters leaves physical Tribute in a chest next to it - 1 per {@code villagersPerTribute} working
  * villagers (at least 1), only while one of that player's guards defends it. Anyone can open that chest: stealing it is
  * the reason to go to war. Then the owner's guards beyond {@code wagesFreeGuards} are paid out of the same chest; after
- * {@code wagesGraceDays} unpaid mornings in a row the extra guards are weak and slow for the day. Nobody ever leaves.
+ * {@code wagesGraceDays} unpaid mornings in a row the extra guards are weak and slow for the day, and everybody
+ * likes it less ({@code campaign/Loyalty}).
  * <p>
  * A headquarters whose chunk isn't loaded at dawn is settled when it loads (one day only, never a backlog). The very
  * first day a headquarters is seen nothing is paid: the first Tribute comes the next morning.
@@ -102,7 +103,9 @@ public final class VillageTribute {
             own.day = day;
             account.day = day;
             ledger.setDirty();
-            tell(server, seat, settle(level, seat, seats, ledger, day));
+            Payday pay = settle(level, seat, seats, ledger, day);
+            tell(server, seat, pay);
+            if (wages && pay != null) net.hfstack.rallyguard.campaign.Loyalty.payday(level, seat.owner(), pay.paid(), pay.unpaidDays());
         }
     }
 

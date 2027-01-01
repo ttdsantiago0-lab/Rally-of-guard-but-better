@@ -238,8 +238,13 @@ public final class CommanderHotkeys {
 
     private static void manage(ServerPlayer player) {
         HitResult hit = look(player);
+        if (net.hfstack.rallyguard.campaign.Seats.look(player, hit)) return; // 2027-01-01: Create's seats
         if (hit instanceof EntityHitResult eh) {
             Entity entity = eh.getEntity();
+            if (net.hfstack.rallyguard.campaign.Seats.isContraption(entity)) {
+                if (net.hfstack.rallyguard.campaign.Seats.all(player) == 0) net.hfstack.rallyguard.campaign.Seats.off(player);
+                return;
+            }
             if (entity instanceof Guard guard && GuardOwnership.isOwnedBy(guard, player.getUUID())) {
                 boolean now = CommanderSelection.toggle(player.getUUID(), guard.getUUID());
                 say(player, Component.translatable(now ? "gui.rallyguard.key.added" : "gui.rallyguard.key.removed",

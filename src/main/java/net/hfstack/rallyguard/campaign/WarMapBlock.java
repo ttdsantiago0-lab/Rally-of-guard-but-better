@@ -319,7 +319,7 @@ public class WarMapBlock extends BaseEntityBlock {
             } else if (who != null && WarRegistry.allied(level, owner, who)) add(out, in, ALLY, x.position(), 0, 0);
         }
         List<Guard> eyes = GuardStanceHandler.loaded(level.dimension()).stream().filter(x -> x.isAlive() && owner.equals(GuardOwnership.getOwner(x)) && in.contains(x.position())).toList();
-        for (int i = 0; i < eyes.size(); i += Math.max(1, eyes.size() / 12)) foes.addAll(level.getEntitiesOfClass(LivingEntity.class, eyes.get(i).getBoundingBox().inflate(28.0D, 12.0D, 28.0D), e -> Sides.foe(level, owner, e)));
+        for (int i = 0; i < eyes.size(); i += Math.max(1, eyes.size() / 12)) foes.addAll(level.getEntitiesOfClass(LivingEntity.class, eyes.get(i).getBoundingBox().inflate(Wings.flying(eyes.get(i)) ? 64.0D : 28.0D, Wings.flying(eyes.get(i)) ? 40.0D : 12.0D, Wings.flying(eyes.get(i)) ? 64.0D : 28.0D), e -> Sides.foe(level, owner, e)));
         foes.addAll(Catapults.seenBy(level, owner));
         if (CreateRadars.installed()) foes.addAll(CreateRadars.seen(level, owner, BlockPos.containing(c), 1.0E5D));
         for (LivingEntity f : foes) add(out, in, FOE, f.position(), f.getMaxHealth() >= 80.0F ? 1 : 0, 0);

@@ -183,6 +183,9 @@ public final class RallyConfig {
     public static final ModConfigSpec.BooleanValue POWERS;
     public static final ModConfigSpec.IntValue FAR_MOBS;
     public static final ModConfigSpec.BooleanValue WORKS;
+    // 2027-01-01
+    public static final ModConfigSpec.BooleanValue TECHNIQUES, ARTS, SPOILS, LOYALTY, DIPLOMACY, WINGS, SEATS, SHIP_GUNS, SPIES, GROWTH, LESSONS, DIMENSIONS;
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> WEAPON_ARTS;
     public static final ModConfigSpec.BooleanValue PARACHUTES;
     public static final ModConfigSpec.BooleanValue WORLD_CHRONICLE;
     public static final ModConfigSpec.BooleanValue GUIDE;
@@ -812,6 +815,19 @@ public final class RallyConfig {
         MISSIONS = b.comment("/mision: scout, burn, plunder and kidnap").define("missions", true);
         ENGINEERS = b.comment("Guards with a shovel: bridges, sandbag parapets and digging themselves out").define("engineers", true);
         POWERS = b.comment("Relics, necromancers and each role's power (/poder)").define("powers", true);
+        TECHNIQUES = b.comment("A veteran (rank 2) who masters a weapon uses its technique in a fight").define("techniques", true);
+        ARTS = b.comment("Guards use the powers of other mods' special weapons (the list is weaponArts)").define("weaponArtsOn", true);
+        SPOILS = b.comment("After a battle the guards pick up what is worth it, and share it through the chests of their headquarters").define("spoils", true);
+        LOYALTY = b.comment("Guards have a loyalty: unpaid and badly led ones leave, sell themselves or form a band").define("loyalty", true);
+        DIPLOMACY = b.comment("Every people of the world remembers what a player did: gifts, pacts, hostages, revenge").define("diplomacy", true);
+        WINGS = b.comment("Guards fly tamed hippogryphs and the like").define("wings", true);
+        SEATS = b.comment("Guards take the seats of Create: trains, contraptions, airships").define("createSeats", true);
+        SHIP_GUNS = b.comment("Guards aboard fire the ship's cannons and harpoons, and one of them can steer").define("shipGuns", true);
+        SPIES = b.comment("/mision espiar and sobornar, and messengers").define("spies", true);
+        GROWTH = b.comment("A protected village of Rally's grows by itself").define("villageGrowth", true);
+        LESSONS = b.comment("Armies and bands remember which plan worked against whom").define("lessons", true);
+        DIMENSIONS = b.comment("Peoples of the Nether and, some days after somebody has reached it, of the End").define("otherDimensions", true);
+        WEAPON_ARTS = b.comment("item, ticks to hold it, nearest, farthest (blocks), rest (ticks)").defineListAllowEmpty("weaponArts", List.of(), o -> o instanceof String);
         WORKS = b.comment("/obra: a coliseum or a market hall, raised on natural ground").define("works", true);
         FAR_MOBS = b.comment("Animals and monsters more than 48 blocks from every player think once every this many ticks; 1 = every tick, as without Rally").defineInRange("farMobThinkEvery", 3, 1, 10);
         PARACHUTES = b.comment("A parachute opens by itself in a fall of more than 6 blocks").define("parachutes", true);

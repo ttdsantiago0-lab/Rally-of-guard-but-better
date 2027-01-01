@@ -173,6 +173,7 @@ public final class ModItems {
     public static Item outfit(net.hfstack.rallyguard.faction.Culture c, boolean chief) {
         return OUTFITS.get((chief ? "regalia_" : "outfit_") + c.name().toLowerCase(java.util.Locale.ROOT)).get();
     }
+    public static final DeferredHolder<Item, Item> HARPOON = REGISTER.register("harpoon", () -> new net.hfstack.rallyguard.campaign.Fleet.Harpoon(new Item.Properties().durability(96)));
     public static final DeferredHolder<Item, Item> PARACHUTE = REGISTER.register("parachute", () -> new Item(new Item.Properties().durability(48)) {
         @Override
         public void appendHoverText(net.minecraft.world.item.ItemStack stack, TooltipContext context, java.util.List<net.minecraft.network.chat.Component> lines, net.minecraft.world.item.TooltipFlag flag) {
@@ -237,6 +238,7 @@ public final class ModItems {
             OUTFITS.values().forEach(o -> event.accept(o.get()));
             SEALS.values().forEach(o -> event.accept(o.get()));
             event.accept(PARACHUTE.get());
+            event.accept(HARPOON.get());
             event.accept(MINE.get());
             event.accept(RETREAT_HORN.get());
             event.accept(SANDBAG.get());
