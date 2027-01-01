@@ -184,7 +184,7 @@ public final class RallyConfig {
     public static final ModConfigSpec.IntValue FAR_MOBS;
     public static final ModConfigSpec.BooleanValue WORKS;
     // 2027-01-01
-    public static final ModConfigSpec.BooleanValue TECHNIQUES, ARTS, SPOILS, LOYALTY, DIPLOMACY, WINGS, SEATS, SHIP_GUNS, SPIES, GROWTH, LESSONS, DIMENSIONS, PACK_MULES, DUTIES, BARRACKS, TERRITORY, ARS_REPERTOIRE;
+    public static final ModConfigSpec.BooleanValue TECHNIQUES, ARTS, SPOILS, LOYALTY, DIPLOMACY, WINGS, SEATS, SHIP_GUNS, SPIES, GROWTH, LESSONS, DIMENSIONS, WILDS, ENCOUNTERS, SCOUTS, PACK_MULES, DUTIES, BARRACKS, TERRITORY, ARS_REPERTOIRE;
     public static final ModConfigSpec.DoubleValue ARROWS_AT_GUARDS;
     public static final ModConfigSpec.BooleanValue CROWDED_ARCHERS;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> WEAPON_ARTS;
@@ -192,7 +192,7 @@ public final class RallyConfig {
     public static final ModConfigSpec.BooleanValue WORLD_CHRONICLE;
     public static final ModConfigSpec.BooleanValue GUIDE;
     public static final ModConfigSpec.IntValue CONSECRATED_DAMAGE;
-    public static final ModConfigSpec.IntValue RAID_CHANCE;
+    public static final ModConfigSpec.IntValue RAID_CHANCE, FIRST_DAY, MAX_BANDS;
     public static final ModConfigSpec.BooleanValue GUARD_CRIMES;
     /** F576 (D-0030, D-0034): one chronicle line in the owner's chat when a squad's fight closes. */
     public static final ModConfigSpec.BooleanValue CHRONICLE_CHAT_LINE;
@@ -815,7 +815,12 @@ public final class RallyConfig {
         MARKET = b.comment("Market tables: Tribute reserves, sealed loads, trade and guards for hire or sale").define("market", true);
         CARAVANS = b.comment("/caravana: Tribute sent from market to market with an escort").define("caravans", true);
         BANDS = b.comment("Armed bands: camps, ambushes on the road, raids on headquarters, truces and hired militia").define("bands", true);
-        RAID_CHANCE = b.comment("Chance (%) each morning that a hostile band raids an online player's headquarters").defineInRange("raidChance", 25, 0, 100);
+        RAID_CHANCE = b.comment("Chance (%) each morning that a hostile band raids an online player's base of middling exposure (score 62 of 100, /faccion riesgo); up to twice that for the most exposed, never for a small, poor or hidden one; 0 = no raids").defineInRange("raidChance", 25, 0, 100);
+        WILDS = b.comment("Bands also live around players without a headquarters, wherever they explore or sleep (never within 200 blocks of a bed, a headquarters or claimed land)").define("bandsWithoutHq", true);
+        FIRST_DAY = b.comment("The day of the world from which they do; 0 = the first").defineInRange("bandsFirstDay", 2, 0, 1000);
+        MAX_BANDS = b.comment("No more bands than these in the world, garrisons of villages apart").defineInRange("maxBands", 24, 1, 200);
+        ENCOUNTERS = b.comment("On the road: patrols of the bands around, and now and then a peddler").define("bandEncounters", true);
+        SCOUTS = b.comment("A band of six or more sends somebody to look for the weakest side before a raid; without them they come blind").define("bandScouts", true);
         MISSIONS = b.comment("/mision: scout, burn, plunder and kidnap").define("missions", true);
         ENGINEERS = b.comment("Guards with a shovel: bridges, sandbag parapets and digging themselves out").define("engineers", true);
         POWERS = b.comment("Relics, necromancers and each role's power (/poder)").define("powers", true);
