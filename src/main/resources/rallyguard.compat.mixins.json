@@ -9,6 +9,7 @@
     "GuardFactionMixin",
     "MagnetScanMixin",
     "LuckyBlastMixin",
+    "ShieldGridMixin",
     "CraterMixin",
     "TandemSaddleMixin",
     "RadarNetworkMixin",

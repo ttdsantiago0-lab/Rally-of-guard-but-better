@@ -1798,5 +1798,17 @@
   "message.rallyguard.campaign.house.torre": "uma torre",
   "message.rallyguard.campaign.house.puestos": "uma fila de barracas",
   "message.rallyguard.campaign.house.fuente": "uma fonte",
-  "message.rallyguard.campaign.house.huerto": "uma horta"
+  "message.rallyguard.campaign.house.huerto": "uma horta",
+  "message.rallyguard.campaign.bulwark.no_mod": "ShieldGrid não está instalado",
+  "message.rallyguard.campaign.bulwark.none": "Nenhum escudo a 20 blocos, nem as peças num baú próximo (controlador, módulo, estabilizador e gerador)",
+  "message.rallyguard.campaign.bulwark.works": "%s opera o escudo: alimenta e dá energia. Do posto %s em diante cobre a cidade",
+  "message.rallyguard.campaign.bulwark.dome": "%s opera o escudo: engole as bombas inimigas a %s blocos enquanto houver energia",
+  "message.rallyguard.campaign.bulwark.swallowed": "A cúpula engoliu %s (-%s de energia, restam %s)",
+  "message.rallyguard.campaign.bulwark.too_big": "%s é demais para o escudo: pede %s e há %s. Corram!",
+  "message.rallyguard.campaign.bulwark.defused": "%s apagou uma bomba",
+  "message.rallyguard.campaign.bulwark.no_bomb": "Nenhuma TNT na mão do engenheiro nem num baú próximo",
+  "message.rallyguard.campaign.bulwark.goes": "%s vai colocar %s",
+  "message.rallyguard.campaign.panel.bulwark": "Operar o escudo de energia (posto 3: cobre a cidade de bombas grandes)",
+  "message.rallyguard.campaign.panel.bomb": "Colocar TNT ou Lucky TNT onde você olha",
+  "message.rallyguard.campaign.panel.rounds": "Os escolhidos fazem a ronda ao redor daqui"
 }

@@ -214,6 +214,8 @@ public final class Mage {
                 net.hfstack.rallyguard.power.Arts.noFire(level, at.blockPosition(), 20);
                 ItemStack book = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("ars_nouveau", "novice_spell_book")).getDefaultInstance();
                 cast.invoke(made, book, level);
+                FIRES.removeIf(f -> f.until < level.getGameTime());
+                FIRES.add(new Fire(level, at.position(), owner, level.getGameTime() + 80L));
                 for (int wait : new int[]{12, 30, 50}) Kit.later(level.getServer(), wait, () -> { // what burns the enemy doesn't burn ours
                     for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, at.getBoundingBox().inflate(8.0D), e -> e.isOnFire() && friend(level, owner, e))) e.clearFire();
                 });
@@ -259,9 +261,21 @@ public final class Mage {
         return t;
     }
 
+    /** Where a spell of ours has just set fire to something. */
+    private record Fire(ServerLevel level, net.minecraft.world.phys.Vec3 at, UUID owner, long until) {
+    }
+
+    private static final java.util.List<Fire> FIRES = new java.util.ArrayList<>();
+
     /** A spell that spreads spares the side of whoever cast it. */
     @SubscribeEvent
     public void onHurt(net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent event) {
+        if (!FIRES.isEmpty() && event.getSource().getEntity() == null && (event.getSource().is(net.minecraft.tags.DamageTypeTags.IS_FIRE) || event.getSource().getDirectEntity() != null && BuiltInRegistries.ENTITY_TYPE.getKey(event.getSource().getDirectEntity().getType()).getNamespace().equals("ars_nouveau")) && event.getEntity().level() instanceof ServerLevel l) for (Fire f : FIRES) {
+            if (f.level != l || f.until < l.getGameTime() || f.at.distanceToSqr(event.getEntity().position()) > 100.0D || !friend(l, f.owner, event.getEntity())) continue;
+            event.getEntity().clearFire();
+            event.setCanceled(true);
+            return;
+        }
         if (!(event.getSource().getEntity() instanceof Guard g) || event.getSource().is(net.minecraft.world.damagesource.DamageTypes.MOB_ATTACK) || !NEXT.containsKey(g) || !(g.level() instanceof ServerLevel level)) return;
         UUID owner = GuardOwnership.getOwner(g);
         if (owner != null && event.getEntity() != g && friend(level, owner, event.getEntity())) event.setCanceled(true);

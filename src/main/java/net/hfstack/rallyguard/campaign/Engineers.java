@@ -95,6 +95,8 @@ public final class Engineers {
                 .then(Commands.literal("torreta").executes(c -> order(c, "torreta")))
                 .then(Commands.literal("radar").executes(c -> order(c, "radar")))
                 .then(Commands.literal("trabuquete").executes(c -> order(c, "trabuquete")))
+                .then(Commands.literal("escudo").executes(c -> order(c, "escudo")))
+                .then(Commands.literal("bomba").executes(c -> order(c, "bomba")))
                 .then(Commands.literal("operar").executes(c -> order(c, "operar")))
                 .then(Commands.literal("libre").executes(Engineers::release)));
     }
@@ -105,7 +107,7 @@ public final class Engineers {
     static Guard idle(ServerPlayer p, boolean gunner, int rank) {
         Set<UUID> selected = net.hfstack.rallyguard.order.CommanderSelection.of(p.getUUID());
         return p.serverLevel().getEntitiesOfClass(Guard.class, p.getBoundingBox().inflate(24.0D), x -> x.isAlive() && GuardOwnership.isOwnedBy(x, p.getUUID()) && (is(x) || gunner && Gunner.is(x)) && !Travel.busy(x)
-                && !Blueprints.working(x.getUUID()) && !Crafts.working(x.getUUID()) && !Duties.has(x) && !Grand.working(x.getUUID()) && JOBS.stream().noneMatch(j -> j.guard.equals(x.getUUID()))).stream()
+                && !Blueprints.working(x.getUUID()) && !Crafts.working(x.getUUID()) && !Duties.has(x) && !Bulwark.has(x) && !Grand.working(x.getUUID()) && JOBS.stream().noneMatch(j -> j.guard.equals(x.getUUID()))).stream()
                 .min(Comparator.comparingDouble(x -> (net.hfstack.rallyguard.veterancy.Veterancy.rank(x) < rank ? 1.0E6D : 0.0D) + (gunner && !Gunner.is(x) ? 40000.0D : 0.0D) + (selected.contains(x.getUUID()) ? 0.0D : 10000.0D) + x.distanceToSqr(p))).orElse(null);
     }
 
@@ -124,6 +126,8 @@ public final class Engineers {
         if (what.equals("torreta")) return Catapults.build(p, g, Catapults.Kind.BALLISTA);
         if (what.equals("trabuquete")) return Catapults.build(p, g, Catapults.Kind.TREBUCHET);
         if (what.equals("operar")) return Duties.operate(p, g);
+        if (what.equals("escudo")) return Bulwark.order(p, g);
+        if (what.equals("bomba")) return Bulwark.demolish(p, g);
         if (what.equals("radar")) return Catapults.build(p, g, Catapults.Kind.RADAR);
         boolean bags = what.equals("parapeto"), dig = what.equals("trinchera");
         if (dig && !level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)) return Kit.fail(p, "off");
@@ -145,8 +149,9 @@ public final class Engineers {
     private static int release(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
         ServerPlayer p = c.getSource().getPlayerOrException();
         int n = 0;
-        for (Guard g : p.serverLevel().getEntitiesOfClass(Guard.class, p.getBoundingBox().inflate(24.0D), x -> GuardOwnership.isOwnedBy(x, p.getUUID()) && Duties.has(x))) {
+        for (Guard g : p.serverLevel().getEntitiesOfClass(Guard.class, p.getBoundingBox().inflate(24.0D), x -> GuardOwnership.isOwnedBy(x, p.getUUID()) && (Duties.has(x) || Bulwark.has(x)))) {
             Duties.clear(g);
+            Bulwark.clear(g);
             GuardModes.follow(g);
             n++;
         }

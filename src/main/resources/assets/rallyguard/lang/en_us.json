@@ -1798,5 +1798,17 @@
   "message.rallyguard.campaign.house.torre": "a watchtower",
   "message.rallyguard.campaign.house.puestos": "a row of stalls",
   "message.rallyguard.campaign.house.fuente": "a fountain",
-  "message.rallyguard.campaign.house.huerto": "a garden"
+  "message.rallyguard.campaign.house.huerto": "a garden",
+  "message.rallyguard.campaign.bulwark.no_mod": "ShieldGrid isn't installed",
+  "message.rallyguard.campaign.bulwark.none": "No shield within 20 blocks, nor the parts in a chest at hand (controller, module, stabilizer and generator)",
+  "message.rallyguard.campaign.bulwark.works": "%s works the shield: feeds it and adds energy. From rank %s it covers the town",
+  "message.rallyguard.campaign.bulwark.dome": "%s works the shield: enemy bombs are swallowed %s blocks around while there is energy",
+  "message.rallyguard.campaign.bulwark.swallowed": "The dome swallowed %s (-%s energy, %s left)",
+  "message.rallyguard.campaign.bulwark.too_big": "%s is too much for the shield: it asks %s and there are %s. Run!",
+  "message.rallyguard.campaign.bulwark.defused": "%s put out a bomb",
+  "message.rallyguard.campaign.bulwark.no_bomb": "No TNT in the engineer's hand nor in a chest at hand",
+  "message.rallyguard.campaign.bulwark.goes": "%s goes to plant %s",
+  "message.rallyguard.campaign.panel.bulwark": "Work the energy shield (rank 3: it covers the town from big bombs)",
+  "message.rallyguard.campaign.panel.bomb": "Plant TNT or Lucky TNT where you look",
+  "message.rallyguard.campaign.panel.rounds": "The chosen go the rounds around here"
 }

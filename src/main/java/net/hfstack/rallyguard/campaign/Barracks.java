@@ -71,6 +71,8 @@ public final class Barracks {
             if (BEDS.containsKey(g.getUUID()) || !g.isAlive() || g.isPassenger() || g.getTarget() != null || g.isFollowing() || g.getPersistentData().contains("rallyguard:round") || Math.floorMod(g.getUUID().hashCode() + level.getDayTime() / 24000L, 3L) == 0) continue;
             BlockPos hq = home(level, g), bed = hq == null ? null : free(level, hq);
             if (bed == null) continue;
+            UUID owner = GuardOwnership.getOwner(g);
+            if (GuardStanceHandler.loaded(level.dimension()).stream().noneMatch(x -> x != g && x.isAlive() && !BEDS.containsKey(x.getUUID()) && java.util.Objects.equals(owner, GuardOwnership.getOwner(x)) && x.blockPosition().closerThan(hq, 40.0D))) continue; // the last one up stays up
             boolean relaxed = HqRelax.isRelaxed(g);
             BlockPos post = net.hfstack.rallyguard.order.CommandTargeting.postOf(g), side = net.hfstack.rallyguard.order.GuardPosts.standableNear(level, Vec3.atBottomCenterOf(bed));
             if (relaxed) GuardModes.postRelaxed(g, side);

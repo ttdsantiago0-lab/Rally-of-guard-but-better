@@ -117,6 +117,7 @@ public final class Panel {
         row(Kit.text("panel.ambush"), "hide", "/emboscada");
         row(Kit.text("panel.spy"), "look", "/espia ver ", "bribe", "/espia sobornar ");
         row(Kit.text("panel.messenger"), "go", "/mensajero ");
+        row(Kit.text("panel.rounds"), "start", "/ronda", "cancel", "/ronda parar");
         row(Kit.text("panel.mule"), "go", "/acemila");
         if (Seats.ready()) row(Kit.text("panel.seats"), "sit", "/abordo", "off", "/abordo bajar");
         if (net.neoforged.fml.ModList.get().isLoaded("smallships")) row(Kit.text("panel.helm"), "follow", "/timonel seguir", "hunt", "/timonel ir", "still", "/timonel quieto");
@@ -141,6 +142,8 @@ public final class Panel {
         row(Kit.text("panel.catapult"), "build", "/ingeniero catapulta", "fire", "/ingeniero catapulta fuego");
         row(Kit.text("panel.trebuchet"), "build", "/ingeniero trabuquete");
         if (CreateRadars.installed()) row(Kit.text("panel.operate"), "go", "/ingeniero operar");
+        if (Bulwark.installed()) row(Kit.text("panel.bulwark"), "go", "/ingeniero escudo");
+        row(Kit.text("panel.bomb"), "go", "/ingeniero bomba");
         row(Kit.text("panel.turret"), "build", "/ingeniero torreta", "radar", "/ingeniero radar", "take_down", "/ingeniero catapulta quitar");
         row(Kit.text("panel.ship"), "ship", "/ingeniero barco ", "dock", "/ingeniero muelle");
         if (Blueprints.installed()) row(Kit.text("panel.mill"), "build", "/ingeniero molino");

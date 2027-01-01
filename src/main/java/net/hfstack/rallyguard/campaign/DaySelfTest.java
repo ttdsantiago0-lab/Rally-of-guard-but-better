@@ -53,7 +53,7 @@ public final class DaySelfTest {
     private static final boolean ON = Boolean.getBoolean("rally.dayTest");
     private static final UUID A = new UUID(99L, 1L), B = new UUID(99L, 2L);
     private static final int Y = 200;
-    private static final BlockPos MAGES = new BlockPos(0, Y, 0), FORT = new BlockPos(0, Y, 120), HOME = new BlockPos(120, Y, 0), TRAITS = new BlockPos(120, Y, 120), ROW = new BlockPos(-110, Y, 0);
+    private static final BlockPos MAGES = new BlockPos(0, Y, 0), FORT = new BlockPos(0, Y, 120), HOME = new BlockPos(120, Y, 0), TRAITS = new BlockPos(120, Y, 120), ROW = new BlockPos(-110, Y, 0), CITY = new BlockPos(-120, Y, 130);
     private final List<String> lines = new ArrayList<>();
     private int tick;
 
@@ -102,19 +102,20 @@ public final class DaySelfTest {
         tick++;
         try {
             if (tick == 1) {
-                for (BlockPos c : List.of(MAGES, FORT, HOME, TRAITS, ROW)) for (int x = -4; x <= 4; x++) for (int z = -4; z <= 4; z++) level.setChunkForced((c.getX() >> 4) + x, (c.getZ() >> 4) + z, true);
+                for (BlockPos c : List.of(MAGES, FORT, HOME, TRAITS, ROW, CITY)) for (int x = -4; x <= 4; x++) for (int z = -4; z <= 4; z++) level.setChunkForced((c.getX() >> 4) + x, (c.getZ() >> 4) + z, true);
                 event.getServer().tickRateManager().setTickRate(60.0F);
                 level.setDayTime(4000L);
                 WarRegistry.TEST_ONLINE.add(A);
                 WarRegistry.TEST_ONLINE.add(B);
                 WarRegistry.get(event.getServer()).set(A, B, WarRegistry.Relation.WAR);
             }
-            if (tick == 40) for (BlockPos c : List.of(MAGES, FORT, HOME, TRAITS, ROW)) floor(level, c, 50, 50, 22);
+            if (tick == 40) for (BlockPos c : List.of(MAGES, FORT, HOME, TRAITS, ROW, CITY)) floor(level, c, 50, 50, 22);
             mages(level);
             fort(level);
             home(level);
             traits(level);
             houses(level);
+            shield(level);
         } catch (RuntimeException e) {
             LOG.error("[DAY]", e);
             lines.add("FAIL tick " + tick + " threw " + e);
@@ -134,6 +135,11 @@ public final class DaySelfTest {
     private final Map<String, Guard> mages = new HashMap<>(), friends = new HashMap<>();
     private final Map<String, BlockPos> spots = new HashMap<>();
     private final Map<String, Integer> soil = new HashMap<>();
+
+    @SubscribeEvent
+    public void onHurt(net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post event) {
+        if (ON && friends.containsValue(event.getEntity())) LOG.info("[DAY] amigo {} {} por {} de {} / {} en {}", tick, event.getNewDamage(), event.getSource().getMsgId(), event.getSource().getEntity(), event.getSource().getDirectEntity(), event.getEntity().blockPosition());
+    }
 
     private static int solid(ServerLevel level, BlockPos c) {
         int n = 0;
@@ -330,6 +336,94 @@ public final class DaySelfTest {
         if (tick == 900) {
             VeterancyRegistry.Record r = Veterancy.record(pupil);
             check("instructor: los novatos aprenden", RareDeeds.lessons >= 1 && r != null && r.xp > 0.0D, RareDeeds.lessons);
+        }
+    }
+
+    // ==== The energy shield and the big bombs ====
+
+    private Guard smith, sapper;
+    private net.minecraft.server.level.ServerPlayer me;
+    private BlockPos grid;
+
+    private static Entity bomb(ServerLevel level, String id, BlockPos p, int fuse) {
+        EntityType<?> t = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.get(net.minecraft.resources.ResourceLocation.parse(id));
+        Entity e = t.create(level);
+        e.setPos(Vec3.atBottomCenterOf(p));
+        if (e instanceof net.minecraft.world.entity.item.PrimedTnt x) x.setFuse(fuse);
+        else try {
+            e.getClass().getMethod("setTNTFuse", int.class).invoke(e, fuse);
+        } catch (ReflectiveOperationException ignored) {
+        }
+        level.addFreshEntity(e);
+        return e;
+    }
+
+    private static ItemStack item(String id, int n) {
+        return new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(id)), n);
+    }
+
+    private void shield(ServerLevel level) {
+        boolean grids = Bulwark.installed(), lucky = ModList.get().isLoaded("luckytntmod");
+        if (tick == 60) {
+            smith = guard(level, CITY, A, new ItemStack(Items.IRON_SHOVEL), ItemStack.EMPTY);
+            sapper = guard(level, CITY.offset(0, 0, -40), A, new ItemStack(Items.IRON_SHOVEL), new ItemStack(Items.TNT));
+            me = net.neoforged.neoforge.common.util.FakePlayerFactory.get(level, new com.mojang.authlib.GameProfile(A, "Prueba"));
+        }
+        if (tick == 100) {
+            rank(level, smith, 5);
+            rank(level, sapper, 2);
+            bomb(level, "minecraft:tnt", CITY.offset(6, 0, -40), 200);
+        }
+        if (tick == 220) check("zapador: apaga la bomba encendida", Bulwark.defused >= 1, Bulwark.defused);
+        if (tick == 230) {
+            me.setPos(Vec3.atBottomCenterOf(CITY.offset(3, 0, -40)));
+            me.setYRot(-90.0F);
+            me.setXRot(8.0F);
+            level.setBlockAndUpdate(CITY.offset(14, 0, -40), Blocks.STONE.defaultBlockState());
+            level.setBlockAndUpdate(CITY.offset(14, 1, -40), Blocks.STONE.defaultBlockState());
+            sapper.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND, lucky ? item("luckytntmod:tnt_x5", 1) : new ItemStack(Items.TNT));
+            check("zapador: acepta poner la bomba", Bulwark.demolish(me, sapper) > 0);
+        }
+        if (tick == 420) check("zapador: la pone, la enciende y se va", Bulwark.planted >= 1 && sapper.isAlive() && sapper.distanceToSqr(Vec3.atCenterOf(CITY.offset(13, 0, -40))) > 100.0D, Bulwark.planted, sapper.isAlive(), sapper.blockPosition());
+        if (!grids) return;
+        try {
+            if (tick > 105 && tick <= 400 && tick % 25 == 0) LOG.info("[DAY] herrero {} {} puesto {} sigue {} camina {} blanco {} metas {}", tick, smith.blockPosition(), CommandTargeting.postOf(smith), smith.isFollowing(), smith.getNavigation().getTargetPos(), smith.getTarget(), smith.goalSelector.getAvailableGoals().stream().filter(x -> x.isRunning()).map(x -> x.getGoal().getClass().getSimpleName()).toList());
+            if (tick == 110) {
+                level.setBlockAndUpdate(CITY.offset(0, 0, 2), Blocks.CHEST.defaultBlockState());
+                var chest = (net.minecraft.world.Container) level.getBlockEntity(CITY.offset(0, 0, 2));
+                String[] parts = {"netherite_shield_grid", "shield_projector", "shield_stabilizer", "shield_generator", "shield_battery"};
+                for (int i = 0; i < parts.length; i++) chest.setItem(i, item("shieldgrid:" + parts[i], i == 4 ? 3 : 1));
+                chest.setItem(9, new ItemStack(Items.COAL, 64));
+                me.setPos(Vec3.atBottomCenterOf(CITY.offset(0, 0, -2)));
+                check("escudo: lo arma con las piezas del cofre", Bulwark.order(me, smith) > 0);
+                for (BlockPos q : BlockPos.betweenClosed(CITY.offset(-9, -1, -9), CITY.offset(9, 2, 9))) if (net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(level.getBlockState(q).getBlock()).getPath().equals("netherite_shield_grid")) grid = q.immutable();
+                check("escudo: esta puesto", grid != null);
+            }
+            if (grid == null) return;
+            if (tick == 400) {
+                LOG.info("[DAY] escudo: energia {} de {}, {} a {} rango {} {}", Bulwark.testEnergy(level, grid, -1), level.getBlockState(grid), smith.blockPosition(), grid, Veterancy.rank(smith), smith.getPersistentData());
+                check("escudo: el ingeniero lo enciende", Bulwark.testEnergy(level, grid, -1) > 20, Bulwark.testEnergy(level, grid, -1));
+                soil.put("city", solid(level, CITY.offset(30, 0, 0)));
+                for (int i = 0; i < 3; i++) bomb(level, "minecraft:tnt", CITY.offset(30, 1, i), 30);
+                Bulwark.testEnergy(level, grid, 1000);
+            }
+            if (tick == 480) {
+                check("escudo: se traga TNT a 30 bloques", Bulwark.swallowed >= 3 && soil.get("city") == solid(level, CITY.offset(30, 0, 0)), Bulwark.swallowed);
+                before = Bulwark.testEnergy(level, grid, 1400);
+                if (lucky) {
+                    bomb(level, "luckytntmod:tnt_x2000", CITY.offset(-30, 1, 0), 20);
+                    bomb(level, "luckytntmod:nuclear_tnt", CITY.offset(0, 1, 30), 20);
+                }
+            }
+            if (tick == 600 && lucky) {
+                check("escudo: se traga TNT x2000 y la nuclear", Bulwark.swallowed >= 5 && level.getBlockState(CITY.offset(-30, -1, 0)).is(Blocks.GRASS_BLOCK) && level.getBlockState(CITY.offset(0, -1, 30)).is(Blocks.GRASS_BLOCK), Bulwark.swallowed, Bulwark.testEnergy(level, grid, -1));
+                Bulwark.testEnergy(level, grid, 200);
+                bomb(level, "luckytntmod:tnt_x100", CITY.offset(-45, 1, 0), 60);
+                bomb(level, "luckytntmod:tnt_x500", CITY.offset(-45, 1, 8), 60);
+            }
+            if (tick == 620 && lucky) check("escudo: sin energia la grande pasa", Bulwark.failed >= 1, Bulwark.failed, Bulwark.swallowed, Bulwark.testEnergy(level, grid, -1));
+        } catch (ReflectiveOperationException e) {
+            check("escudo: " + e, false);
         }
     }
 
