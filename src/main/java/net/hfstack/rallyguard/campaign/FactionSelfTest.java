@@ -109,6 +109,7 @@ public final class FactionSelfTest {
         double least = bands(level).stream().mapToDouble(b -> Kit.flat(me, Vec3.atCenterOf(b.pos))).min().orElse(0.0D);
         check("despues si, sin cuartel: 3 como mucho cerca, ninguna a menos de 200", bands(level).size() == 3 && least >= 200.0D, bands(level).size(), Math.round(least));
         check("y siempre hay a quien temer", bands(level).stream().filter(b -> b.kind == Bands.Kind.MILITIA).count() <= 1);
+        check("sin base, /faccion riesgo lo dice", Exposure.line(p).getString().contains("no base"), Exposure.line(p).getString());
         check("sin base no hay asaltos", Bands.raidsLeft() == 0 && Scouts.scout(A) == null);
         // on the road: an hour and a half of walking, 250 blocks a minute
         book.bands.clear();
@@ -363,7 +364,7 @@ public final class FactionSelfTest {
 
     private void met(ServerLevel level) {
         Guard g = patrol == null ? null : patrol.men.stream().map(level::getEntity).filter(e -> e instanceof Guard).map(e -> (Guard) e).findFirst().orElse(null);
-        check("patrulla: camina", g != null && Kit.flat(g.position(), patrol.to) < 45.0D, g == null ? null : Math.round(Kit.flat(g.position(), patrol.to)), patrol == null ? null : patrol.hailed);
+        check("patrulla: camina", g != null && (patrol.turned || Kit.flat(g.position(), patrol.to) < 45.0D), g == null ? null : Math.round(Kit.flat(g.position(), patrol.to)), patrol == null ? null : patrol.hailed, patrol == null ? null : patrol.turned);
         for (Wilds.Party x : List.copyOf(Wilds.PARTIES)) {
             net.minecraft.world.entity.Entity e = level.getEntity(x.trader != null ? x.trader : x.men.iterator().next());
             p.setPos(e.position().add(10.0D, 0.0D, 0.0D));

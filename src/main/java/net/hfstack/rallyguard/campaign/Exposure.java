@@ -254,7 +254,7 @@ final class Exposure {
         ServerLevel level = p.serverLevel();
         if (!RallyConfig.on(RallyConfig.BANDS)) return Kit.text("off").withStyle(ChatFormatting.GRAY);
         Base b = base(level, p);
-        if (b == null) return Kit.text("risk.no_base").withStyle(ChatFormatting.GRAY);
+        if (b == null) return Kit.text(p.getRespawnPosition() != null || !HqRegistry.get(level).ownedBy(p.getUUID()).isEmpty() ? "risk.far" : "risk.no_base").withStyle(ChatFormatting.GRAY);
         Report r = of(level, p.getUUID(), b, false);
         if (r == null) return Kit.text("risk.far").withStyle(ChatFormatting.GRAY);
         return Kit.text("risk.line", Kit.text("risk." + r.level()), because(r)).withStyle(r.level() == 0 ? ChatFormatting.GREEN : r.level() == 1 ? ChatFormatting.YELLOW : ChatFormatting.RED);

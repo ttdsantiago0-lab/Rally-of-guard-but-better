@@ -59,7 +59,7 @@ public final class Wilds {
         Bands.Band band;
         UUID player, trader;
         final Set<UUID> men = new LinkedHashSet<>();
-        Vec3 to;
+        Vec3 to, last;
         long until;
         boolean hailed, turned;
         /** The rivals they have met: they fight it out. */
@@ -212,6 +212,7 @@ public final class Wilds {
         List<Guard> men = x.men.stream().map(level::getEntity).filter(e -> e instanceof Guard g && g.isAlive()).map(e -> (Guard) e).toList();
         WanderingTrader t = x.trader != null && level.getEntity(x.trader) instanceof WanderingTrader w && w.isAlive() ? w : null;
         Vec3 at = t != null ? t.position() : men.isEmpty() ? null : men.getFirst().position();
+        if (at != null) x.last = at;
         long now = level.getGameTime();
         double near = at == null ? 0.0D : Kit.nearestPlayer(level, at);
         boolean fights = men.stream().anyMatch(g -> g.getTarget() != null);
@@ -219,7 +220,7 @@ public final class Wilds {
             PARTIES.remove(x);
             for (Guard g : men) Bands.leave(g);
             if (t != null && (near > 110.0D || now > x.until)) t.discard();
-            if (at == null && x.trader == null && x.band != null && !x.band.placed && Bands.byId(level, x.band.id) != null) { // none came back
+            if (at == null && x.trader == null && x.last != null && level.isPositionEntityTicking(BlockPos.containing(x.last)) && x.band != null && !x.band.placed && Bands.byId(level, x.band.id) != null) { // none came back; those left behind in an unloaded chunk did
                 x.band.power = Math.max(3, x.band.power - 1);
                 Bands.dirty(level);
             }

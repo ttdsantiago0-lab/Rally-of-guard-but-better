@@ -65,6 +65,7 @@ final class Scouts {
             OUT.remove(s);
             if (g != null) Bands.leave(g); // back with the others
             if (!online || Bands.byId(s.level, s.band.id) == null) continue;
+            if (!s.level.isPositionEntityTicking(s.goal)) continue; // their owner is far away: another day
             if (g == null) Kit.tell(s.level.getServer(), s.target, Kit.text("scout.blind", s.band.name).withStyle(ChatFormatting.GREEN));
             Bands.raid(s.level, s.band, s.target, s.goal, 0, g == null ? null : s.side);
         }
