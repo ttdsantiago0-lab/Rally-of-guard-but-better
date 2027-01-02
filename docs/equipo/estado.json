@@ -1,9 +1,9 @@
 {
   "pausa": true,
   "ultimo_turno": "2026-12-29T19:00:00Z",
-  "dia": "2026-12-29",
+  "dia": "2027-01-02",
   "turnos_hoy": {
-    "orquestador": 2,
+    "orquestador": 1,
     "ejecutor": 0,
     "analista": 0
   },
@@ -118,7 +118,7 @@
     "8. O11 reserva: el rojo lo mueve drive() de la sim, no ordenes del juego; medir el plan m80 contra un rojo con ordenes del juego (Rally individual) cuando haya hueco."
   ],
   "ultimo_por_rol": {
-    "orquestador": "2026-12-29T18:57:02Z",
+    "orquestador": "2027-01-02T03:32:55Z",
     "ejecutor": "2026-12-27T17:43:48Z",
     "analista": "2026-12-27T18:01:58Z"
   },
