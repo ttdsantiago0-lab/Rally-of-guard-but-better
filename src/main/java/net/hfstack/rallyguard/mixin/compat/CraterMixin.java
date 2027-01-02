@@ -30,6 +30,7 @@ public abstract class CraterMixin {
     private void rallyguard$begin(ServerLevel level, Explosion explosion, List<BlockPos> blocks, CallbackInfo ci) {
         rallyguard$quiet = explosion.getBlockInteraction() == Explosion.BlockInteraction.KEEP
                 || Bomber.spareLand(explosion.getDirectSourceEntity())
+                || net.hfstack.rallyguard.friends.Glyphs.spell(explosion)
                 || Arts.standIn(explosion.getIndirectSourceEntity());
     }
 

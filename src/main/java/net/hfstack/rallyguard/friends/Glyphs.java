@@ -291,9 +291,12 @@ public final class Glyphs {
 
     @SubscribeEvent
     public void onDetonate(net.neoforged.neoforge.event.level.ExplosionEvent.Detonate event) {
-        Entity by = event.getExplosion().getDirectSourceEntity();
-        if (now == null && owner(by) == null && !(event.getExplosion().getIndirectSourceEntity() instanceof Guard g && Mage.casting(g))) return;
-        event.getAffectedBlocks().clear();
+        if (spell(event.getExplosion())) event.getAffectedBlocks().clear();
+    }
+
+    /** A blast out of a guard's spell: it hurts, it does not dig. {@code mixin/compat/CraterMixin} asks too. */
+    public static boolean spell(net.minecraft.world.level.Explosion x) {
+        return now != null || owner(x.getDirectSourceEntity()) != null || x.getIndirectSourceEntity() instanceof Guard g && Mage.casting(g);
     }
 
     @SubscribeEvent

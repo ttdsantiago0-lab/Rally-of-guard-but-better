@@ -429,7 +429,8 @@ public final class Bulwark {
         PrimedTnt lit = level.getEntitiesOfClass(PrimedTnt.class, g.getBoundingBox().inflate(12.0D, 6.0D, 12.0D), e -> e.getFuse() > 8 && !ours(level, owner, e)).stream().min(Comparator.comparingDouble(g::distanceToSqr)).orElse(null);
         if (lit == null) return;
         if (g.distanceToSqr(lit) > 7.0D) {
-            g.getNavigation().moveTo(lit, 1.5D);
+            // Guard Villagers calls any way finished for a guard standing on its very post: the first step has to be given by hand
+            if (!g.getNavigation().moveTo(lit, 1.5D) && g.getNavigation().getPath() != null) g.setDeltaMovement(lit.position().subtract(g.position()).multiply(1.0D, 0.0D, 1.0D).normalize().scale(0.45D).add(0.0D, g.getDeltaMovement().y, 0.0D));
             return;
         }
         Block b = BuiltInRegistries.BLOCK.get(BuiltInRegistries.ENTITY_TYPE.getKey(lit.getType()));

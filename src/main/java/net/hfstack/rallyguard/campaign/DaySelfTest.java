@@ -397,6 +397,7 @@ public final class DaySelfTest {
             sapper.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND, lucky ? item("luckytntmod:tnt_x5", 1) : new ItemStack(Items.TNT));
             check("zapador: acepta poner la bomba", Bulwark.demolish(me, sapper) > 0);
         }
+        if (tick > 230 && tick <= 420 && tick % 10 == 0) LOG.info("[DAY] .. zapador {} {} puestas {} apagadas {} puesto {} bombas {}", tick, sapper.position(), Bulwark.planted, Bulwark.defused, sapper.getPatrolPos(), level.getEntitiesOfClass(net.minecraft.world.entity.item.PrimedTnt.class, sapper.getBoundingBox().inflate(20.0D)).stream().map(e -> e.position() + "/" + e.getFuse() + "/" + e.getOwner()).toList());
         if (tick == 420) check("zapador: la pone, la enciende y se va", Bulwark.planted >= 1 && sapper.isAlive() && sapper.distanceToSqr(Vec3.atCenterOf(CITY.offset(13, 0, -40))) > 100.0D, Bulwark.planted, sapper.isAlive(), sapper.blockPosition());
         if (!grids) return;
         try {
