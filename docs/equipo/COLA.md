@@ -28,6 +28,7 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 - [[Indicaciones 2026-12-23]] (`docs/equipo/indicaciones/Indicaciones 2026-12-23.md`)
 - [[Indicaciones 2026-12-26]] (`docs/equipo/indicaciones/Indicaciones 2026-12-26.md`)
 - [[Indicaciones 2026-12-27]] (`docs/equipo/indicaciones/Indicaciones 2026-12-27.md`)
+- [[Indicaciones 2026-12-30]] (`docs/equipo/indicaciones/Indicaciones 2026-12-30.md`)
 
 ## Vivas (49)
 
@@ -124,6 +125,6 @@ Norma estadística (aprobada por David el 2026-11-11): semillas pareadas entre b
 
 ## Bitácora
 
-[[Turnos 2026-12-22]] · [[Turnos 2026-12-23]] · [[Turnos 2026-12-24]] · [[Turnos 2026-12-26]] · [[Turnos 2026-12-27]] · [[Turnos 2026-12-28]] · [[Turnos 2026-12-29]] (las anteriores en `docs/equipo/turnos/`)
+[[Turnos 2026-12-23]] · [[Turnos 2026-12-24]] · [[Turnos 2026-12-26]] · [[Turnos 2026-12-27]] · [[Turnos 2026-12-28]] · [[Turnos 2026-12-29]] · [[Turnos 2027-01-02]] (las anteriores en `docs/equipo/turnos/`)
 
 <!-- fin del índice: lo que se escriba debajo de esta línea se migra a notas con tools/cola_grafo.py -->
