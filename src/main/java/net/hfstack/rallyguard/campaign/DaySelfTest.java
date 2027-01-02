@@ -147,6 +147,14 @@ public final class DaySelfTest {
         return n;
     }
 
+    private final Map<String, Map<BlockPos, net.minecraft.world.level.block.state.BlockState>> ground = new HashMap<>();
+
+    private static Map<BlockPos, net.minecraft.world.level.block.state.BlockState> shot(ServerLevel level, BlockPos c) {
+        Map<BlockPos, net.minecraft.world.level.block.state.BlockState> m = new HashMap<>();
+        for (BlockPos q : BlockPos.betweenClosed(c.offset(-4, -3, -4), c.offset(4, 6, 4))) m.put(q.immutable(), level.getBlockState(q));
+        return m;
+    }
+
     private void mages(ServerLevel level) {
         if (!Mage.knows()) return;
         List<String> names = Mage.names();
@@ -164,6 +172,7 @@ public final class DaySelfTest {
         if (tick == 100) for (String n : names) {
             spots.put(n, marks.get(n).blockPosition());
             soil.put(n, solid(level, spots.get(n)));
+            ground.put(n, shot(level, spots.get(n)));
             if (n.equals("mend") || n.equals("ward")) friends.get(n).setHealth(4.0F);
             CommandTargeting.issue(mages.get(n), marks.get(n));
             check("hechizo de Ars " + n + ": sale", Mage.speak(level, mages.get(n), A, n));
@@ -179,6 +188,10 @@ public final class DaySelfTest {
             else if (n.equals("ward")) check("hechizo de Ars ward: protege al herido", !f.getActiveEffects().isEmpty(), f.getActiveEffects());
             else check("hechizo de Ars " + n + ": hiere o frena", h.getHealth() < 400.0F || !h.getActiveEffects().isEmpty(), h.getHealth(), h.getActiveEffects(), h.position());
             LOG.info("[DAY] .. {} {} {}", n, 400.0F - h.getHealth(), h.getActiveEffects().stream().map(e -> e.getEffect().getRegisteredName()).toList());
+            String cambio = n;
+            ground.get(n).forEach((q, b) -> {
+                if (level.getBlockState(q) != b) LOG.info("[DAY] .. {} cambia {} {} -> {}", cambio, q.subtract(spots.get(cambio)), b, level.getBlockState(q));
+            });
             check("hechizo de Ars " + n + ": ni un bloque, ni un amigo", solid(level, spots.get(n)) == soil.get(n) && (n.equals("mend") || n.equals("ward") || f.getHealth() >= f.getMaxHealth()), solid(level, spots.get(n)) == soil.get(n), f.getHealth());
         }
         if (tick == 330) for (Guard g : mages.values()) Schools.set(g, Schools.School.STORM);
@@ -296,7 +309,7 @@ public final class DaySelfTest {
                 for (var m : d.getClass().getMethods()) if (m.getName().equals("setWard") && m.getParameterCount() == 3) m.invoke(d, e.getUUID(), w.getUUID(), "x");
             } catch (ReflectiveOperationException ignored) {
             }
-            friends.put("ward", w);
+            friends.put("escoltado", w);
         }
         if (tick == 130) {
             check("corazon de hierro: tres corazones mas", rare.get(RareTrait.IRON_HEART).getMaxHealth() >= rare.get(RareTrait.BAIT).getMaxHealth() + 5.9F, rare.get(RareTrait.IRON_HEART).getMaxHealth());
@@ -326,7 +339,7 @@ public final class DaySelfTest {
         }
         if (tick == 260) check("cebo: atrae al que iba por el herido", RareDeeds.pulled >= 1, marks.get("bait").getTarget());
         if (tick == 270) {
-            Guard w = friends.get("ward"), e = rare.get(RareTrait.ESCORT);
+            Guard w = friends.get("escoltado"), e = rare.get(RareTrait.ESCORT);
             Mob h = husk(level, w.blockPosition().offset(0, 0, 10), 50.0D);
             before = e.getHealth();
             w.hurt(level.damageSources().mobAttack(h), 9.0F);
